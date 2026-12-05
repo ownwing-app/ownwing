@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Photos</title>
+    <meta name="description" content="OwnWing Photos: your photo library on your own server." />
+    <meta name="theme-color" content="#f2f1f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#18171a" media="(prefers-color-scheme: dark)" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Photos" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <script>
+      // before first paint, so nothing flashes or jumps: light or dark (this browser's copy of the
+      // person's OwnWing setting; the server's value follows from /api/session), the accent, and the
+      // sidebar open or closed (this browser's choice; with none, open from 1100 px wide)
+      (function () {
+        var root = document.documentElement, side = null;
+        try {
+          var t = localStorage.getItem("ownwing-theme");
+          if (t === "light" || t === "dark") root.dataset.theme = t;
+          root.dataset.accent = localStorage.getItem("photos-accent") || "yellow";
+          side = localStorage.getItem("ownwing-sidebar");
+        } catch (e) {}
+        root.dataset.sidebar = side === "open" || side === "closed" ? side : innerWidth >= 1100 ? "open" : "closed";
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

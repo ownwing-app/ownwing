@@ -1,0 +1,11 @@
+# One-off image to convert models to OpenVINO IR and run the model bake-off (not deployed).
+FROM openvino/ubuntu24_runtime:2026.4.1
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends python3-pip git && rm -rf /var/lib/apt/lists/*
+RUN pip install --break-system-packages --no-cache-dir torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cpu \
+ && pip install --break-system-packages --no-cache-dir transformers==5.24.1 open-clip-torch==4.2.2 sentencepiece==0.2.3 \
+      tokenizers==0.23.3 pillow==13.0.0 numpy==2.5.5 einops timm protobuf
+# NNCF (INT8 weight compression, convert_int8.py) needs numpy < 2.5: this one-off image takes 2.4.6
+RUN pip install --break-system-packages --no-cache-dir nncf==3.4.0 numpy==2.4.6
+ENV HF_HOME=/models/hf PYTHONUNBUFFERED=1
+WORKDIR /work

@@ -1,0 +1,39 @@
+{
+  "invitations": [
+    {
+      "alerts": [],
+      "allDay": false,
+      "attendees": [
+        {
+          "name": "Alex",
+          "status": "needs-action",
+          "sub": "owner"
+        }
+      ],
+      "busy": true,
+      "calendar": "_family/family",
+      "created": 1796300563000,
+      "end": "2026-12-06T01:00:00Z",
+      "etag": "\"78a0d4a53afa7e3a66ca\"",
+      "id": "_family/family/13258A84-FA03-3273-77E0-73CFECF25C41",
+      "location": "",
+      "myStatus": "needs-action",
+      "notes": "",
+      "occurrence": null,
+      "exdates": [],
+      "organizer": {
+        "name": "Sam",
+        "sub": "u_samsamsams"
+      },
+      "readonly": true,
+      "repeat": null,
+      "rrule": null,
+      "start": "2026-12-05T23:00:00Z",
+      "timeZone": "America/Toronto",
+      "title": "Dinner at Grandma's",
+      "uid": "13258A84-FA03-3273-77E0-73CFECF25C41",
+      "updated": 1796300563000,
+      "url": ""
+    }
+  ]
+}

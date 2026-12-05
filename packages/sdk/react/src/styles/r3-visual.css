@@ -1,0 +1,16 @@
+/* revision 3: visual (packages/contracts/ui/README.md, revision 3 items) */
+.ow-chart-plot { position: relative; }
+.ow-chart.is-compact { align-self: auto; }
+.ow-chart.is-compact .ow-chart-plot { width: 100%; }
+.ow-donut-text { position: absolute; inset-inline-start: 50%; transform: translate(-50%, -50%); text-align: center; font-size: 17px; font-weight: 600; line-height: 1.25; color: var(--ink); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; pointer-events: none; font-variant-numeric: tabular-nums; }
+[dir="rtl"] .ow-donut-text { transform: translate(50%, -50%); }
+.ow-gauge-box { position: relative; margin-inline: auto; max-width: 100%; }
+.ow-gauge-box svg { display: block; }
+.ow-gauge-text { position: absolute; inset-inline: 0; margin-inline: auto; width: max-content; inset-block-start: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden; pointer-events: none; }
+.ow-gauge-box.is-half .ow-gauge-text { inset-block-start: auto; inset-block-end: 2px; transform: none; }
+.ow-gauge-value { font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ow-gauge-label { font-size: 13px; line-height: 1.3; color: var(--ink-3); }
+.ow-row-leading { width: 40px; height: 40px; max-width: 40px; max-height: 40px; overflow: hidden; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 8px; }
+.ow-row-leading > * { max-width: 100%; max-height: 100%; }
+.ow-counting { font-variant-numeric: tabular-nums; }
+.ow-zstack > .ow-gauge { align-self: auto; justify-self: auto; }

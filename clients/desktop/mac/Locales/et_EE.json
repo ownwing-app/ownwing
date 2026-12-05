@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "Finderis kuvatavad kaustad",
+  "desktop.menu.open": "Ava Finderis",
+  "desktop.menu.pause": "Peata sünkroonimine",
+  "desktop.menu.quit": "Lahku OwnWing-ist",
+  "desktop.menu.resume": "Jätka sünkroonimist",
+  "desktop.menu.signout": "Logi välja",
+  "desktop.signin.address": "OwnWing ID aadress",
+  "desktop.signin.button": "Logi sisse",
+  "desktop.signin.https": "Aadress algab https://",
+  "desktop.status.offline": "OwnWing-ga ei saa ühendust: proovime uuesti",
+  "desktop.status.paused": "Peatatud",
+  "desktop.status.signedout": "Pole sisse logitud",
+  "desktop.status.signinfailed": "Sisselogimine ei lõppenud: {error}",
+  "desktop.status.uptodate": "Ajakohane"
+}

@@ -1,0 +1,226 @@
+// Coding agents (packages/contracts/auth/README.md § Coding agents, tools/agent/design/mcp.md § 2): the consent page
+// an agent sends the browser to (`/agent`, a brand page), and Sign-in & security › Connected agents,
+// where each one is listed with what it may do, when it last acted and on what, edited or
+// disconnected. The iPhone has the same page (clients/ios/OwnWing/App/AgentsView.swift).
+import { useEffect, useState } from "react";
+import { ago, call, safeReturn } from "./api";
+import { AppMark } from "./marks";
+import { Redirecting } from "./SignIn";
+import { BrandPage, Chip, Group, Loading, NavBar, Picker, Row, Sheet, Spinner, Toggle, WithOwnWing, useApi, useConfirm } from "./ui";
+import { t } from "./i18n";
+
+type Access = "read" | "write";
+type Choice = Access | "off";
+export type AgentApp = { id: string; name: string; detail?: string; icon?: string; color?: string };
+export type LastAction = { at: number; app: string; tool: string; targets: string[]; result: string };
+export type Agent = {
+  id: string;
+  name: string;
+  host: string;
+  loopback: boolean;
+  clientUri?: string | null;
+  apps: Record<string, Access>;
+  admin: boolean;
+  scopes: string[];
+  createdAt: number;
+  connectedAt?: number | null;
+  lastUsedAt?: number | null;
+  lastAction?: LastAction | null;
+};
+type Grant = { apps: Record<string, Access>; admin: boolean };
+type ConsentInfo = { agent: Agent; software?: string | null; apps: AgentApp[]; canAdmin: boolean; connected: boolean; fresh: boolean };
+type List = { agents: Agent[]; apps: AgentApp[]; canAdmin: boolean };
+
+const security = () => ({ href: "/security", label: t("settings.security", "Sign-in & security") });
+
+/** "On this computer (127.0.0.1)" or "The app cursor:": where the agent runs. */
+export function runsOn(a: Agent): string {
+  return a.loopback ? t("agents.runs.loopback", "On this computer ({host})", { host: a.host }) : t("agents.runs.app", "In the app {host}", { host: a.host });
+}
+
+/** "Photos (read only), Files": what it may use. */
+function summary(a: Agent, apps: AgentApp[]): string {
+  const name = (id: string) => apps.find((x) => x.id === id)?.name ?? id;
+  const parts = Object.entries(a.apps).map(([id, x]) => (x === "read" ? t("agents.read_only", "{app} (read only)", { app: name(id) }) : name(id)));
+  if (a.admin) parts.push(t("agents.admin.short", "OwnWing ID admin"));
+  return parts.length ? parts.join(", ") : t("agents.nothing", "No apps");
+}
+
+/** "Used 5 minutes ago · create_album in Photos": its last activity. */
+function lastSeen(a: Agent, apps: AgentApp[]): string {
+  const act = a.lastAction;
+  if (act) return t("agents.last_action", "{tool} in {app} {when}", { tool: act.tool, app: apps.find((x) => x.id === act.app)?.name ?? act.app, when: ago(act.at) });
+  if (a.lastUsedAt) return t("agents.last_used", "Used {when}", { when: ago(a.lastUsedAt) });
+  return t("agents.never_used", "Not used yet");
+}
+
+/** Each app with Off, Read or Read and write, then the admin switch for an admin. */
+function GrantGroups({ apps, canAdmin, grant, onChange, foot }: { apps: AgentApp[]; canAdmin: boolean; grant: Grant; onChange: (g: Grant) => void; foot?: string | null }) {
+  const options = (): { id: Choice; label: string }[] => [
+    { id: "off", label: t("agents.access.off", "Off") },
+    { id: "read", label: t("agents.access.read", "Read") },
+    { id: "write", label: t("agents.access.write", "Read and write") },
+  ];
+  const set = (id: string, v: Choice) => {
+    const next = { ...grant.apps };
+    if (v === "off") delete next[id];
+    else next[id] = v;
+    onChange({ ...grant, apps: next });
+  };
+  return (
+    <>
+      <Group head={t("agents.apps", "Apps")} foot={foot ?? t("agents.apps.foot", "Read lets it look and search; read and write lets it change and delete too, as you. It never sees the Vault, locked notes or anyone else's things.")} footTone={foot ? "error" : undefined}>
+        {apps.length === 0 && <li><div className="row empty">{t("agents.no_apps", "You have no apps to give it.")}</div></li>}
+        {apps.map((a) => (
+          <Row key={a.id} lead="mark" icon={<AppMark id={a.id} size={29} />} title={a.name} trailing={<Picker label={a.name} value={grant.apps[a.id] ?? "off"} options={options()} onChange={(v) => set(a.id, v)} />} />
+        ))}
+      </Group>
+      {canAdmin && (
+        <Group foot={t("agents.admin.foot", "People, roles, invitations and app passwords. Leave it off unless you ask the agent to manage OwnWing ID.")}>
+          <Row icon={<Chip glyph="shield" color="red" />} title={t("agents.admin", "Administer OwnWing ID")} trailing={<Toggle label={t("agents.admin", "Administer OwnWing ID")} checked={grant.admin} onChange={(admin) => onChange({ ...grant, admin })} />} />
+        </Group>
+      )}
+    </>
+  );
+}
+
+/** `/agent?client=<id>&return=<the authorize request>`: connect a coding agent. Who it is and where
+ * it runs, then each app with Off, Read or Read and write; "Connect" needs a sign-in from the last
+ * five minutes (a step-up: the passkey or Face ID again). */
+export function AgentConsent() {
+  const q = new URLSearchParams(location.search);
+  const client = q.get("client") ?? "";
+  const back = safeReturn(q.get("return"));
+  const [info, setInfo] = useState<ConsentInfo | null>(null);
+  const [grant, setGrant] = useState<Grant>({ apps: {}, admin: false });
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [leaving, setLeaving] = useState<string | null>(null);
+
+  useEffect(() => {
+    document.title = t("agents.consent.doc", "Connect an agent · OwnWing ID");
+    void call<ConsentInfo>("GET", `/api/agents/consent?client=${encodeURIComponent(client)}`).then((r) => {
+      if (!r.ok) {
+        if (r.status === 401) return location.replace(`/signin?return=${encodeURIComponent(location.pathname + location.search)}`);
+        return setError(r.error);
+      }
+      setInfo(r.data);
+      if (r.data.connected) setGrant({ apps: r.data.agent.apps, admin: r.data.agent.admin });
+    });
+  }, [client]);
+
+  async function connect() {
+    setBusy(true);
+    setError(null);
+    // a 403 with reauth sends them to sign in again, then back here (`call`)
+    const r = await call("POST", "/api/agents/consent", { client, apps: grant.apps, admin: grant.admin });
+    if (!r.ok) {
+      setBusy(false);
+      return setError(r.error);
+    }
+    setLeaving(back ?? "/security/agents");
+  }
+
+  async function deny() {
+    const inner = back ? new URL(back, location.origin).searchParams : new URLSearchParams();
+    const r = await call<{ redirect: string }>("POST", "/api/agents/consent", { client, deny: true, redirectUri: inner.get("redirect_uri") ?? "", state: inner.get("state") ?? "" });
+    location.replace(r.ok ? r.data.redirect : "/");
+  }
+
+  if (!info) return <Loading error={error} />;
+  if (leaving) return <Redirecting to={leaving} text={t("agents.consent.returning", "Returning to {agent}…", { agent: info.agent.name })} />;
+  const a = info.agent;
+  return (
+    <BrandPage>
+      <header className="brand-head">
+        <Chip glyph="code" color="blue" big />
+        <h1 className="large-title">{t("agents.consent.title", "Connect {agent}?", { agent: a.name })}</h1>
+        <WithOwnWing />
+        <p className="body">{t("agents.consent.lede", "{agent} will use your apps as you, through OwnWing's MCP server: only the ones you choose, and only as far as you allow.", { agent: a.name })}</p>
+      </header>
+      <Group>
+        <Row icon={<Chip glyph="code" color="gray" />} title={t("agents.consent.agent", "Agent")} value={a.name} />
+        <Row icon={<Chip glyph="laptop" color="gray" />} title={t("agents.consent.where", "Runs")} value={runsOn(a)} />
+        {info.software && <Row icon={<Chip glyph="tag" color="gray" />} title={t("agents.consent.client", "Client")} value={info.software} />}
+      </Group>
+      <GrantGroups apps={info.apps} canAdmin={info.canAdmin} grant={grant} onChange={setGrant} foot={error} />
+      <div className="brand-actions">
+        <button className="btn primary block" disabled={busy} onClick={connect}>{busy ? <Spinner onAccent label={t("agents.consent.connecting", "Connecting")} /> : t("agents.consent.connect", "Connect")}</button>
+        <button className="text-btn" onClick={deny}>{t("agents.consent.deny", "Don't Connect")}</button>
+        <p className="footnote">{info.fresh ? t("agents.consent.foot", "You can change or disconnect it any time in Sign-in & security › Connected agents.") : t("agents.consent.stepup", "You'll confirm it's you first.")}</p>
+      </div>
+    </BrandPage>
+  );
+}
+
+/** The row on Sign-in & security that leads here. */
+export function AgentsRow() {
+  const { data } = useApi<List>("/api/account/agents");
+  return <Row icon={<Chip glyph="code" color="blue" />} title={t("agents.title", "Connected agents")} value={data ? String(data.agents.length) : undefined} href="/security/agents" />;
+}
+
+/** Sign-in & security › Connected agents. */
+export function Agents() {
+  const { data, error, reload } = useApi<List>("/api/account/agents");
+  const { confirm, dialog } = useConfirm();
+  const [editing, setEditing] = useState<Agent | null>(null);
+  const [msg, setMsg] = useState<string | null>(null);
+  useEffect(() => {
+    document.title = t("ui.doc", "{page} · OwnWing ID", { page: t("agents.title", "Connected agents") });
+  }, []);
+
+  async function disconnect(a: Agent) {
+    if (!(await confirm({ title: t("agents.revoke.title", "Disconnect “{name}”?", { name: a.name }), message: t("agents.revoke.message", "It stops at once; to use it again, connect it again from the agent."), confirm: t("agents.revoke", "Disconnect"), destructive: true }))) return;
+    const r = await call("DELETE", `/api/account/agents/${encodeURIComponent(a.id)}`);
+    if (!r.ok) return setMsg(r.error);
+    setEditing(null);
+    void reload();
+  }
+
+  return (
+    <>
+      <NavBar back={security()} title={t("agents.title", "Connected agents")} sub={t("agents.sub", "Coding agents such as Claude Code that use your apps through OwnWing's MCP server.")} />
+      <Group foot={msg ?? error ?? t("agents.foot", "An agent asks to connect the first time you add OwnWing to it. Each one acts as you, in the apps you gave it.")} footTone={msg || error ? "error" : undefined}>
+        {!data && <Row title={<Spinner />} />}
+        {data?.agents.length === 0 && <li><div className="row empty">{t("agents.empty", "No agents connected.")}</div></li>}
+        {data?.agents.map((a) => (
+          <Row key={a.id} icon={<Chip glyph="code" color="blue" />} title={a.name} sub={`${summary(a, data.apps)} · ${lastSeen(a, data.apps)}`} onClick={() => setEditing(a)} chevron />
+        ))}
+      </Group>
+      {editing && data && <EditSheet agent={editing} apps={data.apps} canAdmin={data.canAdmin} onClose={() => setEditing(null)} onSaved={() => { setEditing(null); void reload(); }} onDisconnect={() => disconnect(editing)} />}
+      {dialog}
+    </>
+  );
+}
+
+/** One agent: where it runs, its last action, what it may do (saved behind a fresh check), disconnect. */
+function EditSheet({ agent, apps, canAdmin, onClose, onSaved, onDisconnect }: { agent: Agent; apps: AgentApp[]; canAdmin: boolean; onClose: () => void; onSaved: () => void; onDisconnect: () => void }) {
+  const [grant, setGrant] = useState<Grant>({ apps: agent.apps, admin: agent.admin });
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function save() {
+    setBusy(true);
+    setError(null);
+    const r = await call("PATCH", `/api/account/agents/${encodeURIComponent(agent.id)}`, grant);
+    setBusy(false);
+    if (!r.ok) return setError(r.error);
+    onSaved();
+  }
+
+  const act = agent.lastAction;
+  return (
+    <Sheet title={agent.name} onClose={onClose} action={<button className="text-btn bold" disabled={busy} onClick={save}>{busy ? <Spinner /> : t("ui.save", "Save")}</button>}>
+      <Group>
+        <Row title={t("agents.consent.where", "Runs")} value={runsOn(agent)} />
+        {agent.connectedAt && <Row title={t("agents.connected", "Connected")} value={ago(agent.connectedAt)} />}
+        <Row title={t("agents.last", "Last activity")} value={lastSeen(agent, apps)} />
+        {act && act.targets.length > 0 && <Row title={t("agents.touched", "Touched")} value={<code>{act.targets.join(", ")}</code>} />}
+      </Group>
+      <GrantGroups apps={apps} canAdmin={canAdmin} grant={grant} onChange={setGrant} foot={error} />
+      <Group>
+        <Row title={t("agents.revoke", "Disconnect")} tone="danger" center onClick={onDisconnect} />
+      </Group>
+    </Sheet>
+  );
+}

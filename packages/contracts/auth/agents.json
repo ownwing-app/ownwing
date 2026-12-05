@@ -1,0 +1,169 @@
+{
+  "register": {
+    "client_id": "ag_efub27ptwxv8d3jdzeh6",
+    "client_id_issued_at": 1796300088,
+    "client_name": "Claude Code",
+    "redirect_uris": [
+      "http://127.0.0.1:33418/callback"
+    ],
+    "grant_types": [
+      "authorization_code",
+      "refresh_token"
+    ],
+    "response_types": [
+      "code"
+    ],
+    "token_endpoint_auth_method": "none",
+    "scope": "mcp"
+  },
+  "consent": {
+    "ok": true,
+    "data": {
+      "agent": {
+        "id": "ag_efub27ptwxv8d3jdzeh6",
+        "name": "Claude Code",
+        "host": "127.0.0.1",
+        "loopback": true,
+        "clientUri": null,
+        "apps": {},
+        "admin": false,
+        "scopes": [
+          "mcp"
+        ],
+        "createdAt": 1796300088401,
+        "connectedAt": null,
+        "lastUsedAt": null,
+        "lastAction": null
+      },
+      "software": null,
+      "apps": [
+        {
+          "id": "photos",
+          "name": "Photos",
+          "detail": "Photos and videos",
+          "icon": "https://id.example.com/icons/photos.svg",
+          "color": "#F4CE23"
+        },
+        {
+          "id": "sample-notes",
+          "name": "Sample Notes",
+          "detail": "Sample Notes for the household",
+          "icon": "https://id.example.com/icons/ext/sample-notes.svg",
+          "color": "#FFD60A"
+        }
+      ],
+      "canAdmin": true,
+      "connected": false,
+      "fresh": true
+    }
+  },
+  "list": {
+    "ok": true,
+    "data": {
+      "agents": [
+        {
+          "id": "ag_gp8uqg5udgwe9c3524fb",
+          "name": "Claude Code",
+          "host": "127.0.0.1",
+          "loopback": true,
+          "clientUri": null,
+          "apps": {
+            "photos": "write",
+            "sample-notes": "read"
+          },
+          "admin": true,
+          "scopes": [
+            "mcp",
+            "photos:write",
+            "sample-notes:read",
+            "id:admin"
+          ],
+          "createdAt": 1796300088402,
+          "connectedAt": 1796300088403,
+          "lastUsedAt": 1796300088412,
+          "lastAction": {
+            "at": 1796300088412,
+            "app": "photos",
+            "tool": "create_album",
+            "targets": [
+              "album:42"
+            ],
+            "result": "ok"
+          }
+        }
+      ],
+      "apps": [
+        {
+          "id": "photos",
+          "name": "Photos",
+          "detail": "Photos and videos",
+          "icon": "https://id.example.com/icons/photos.svg",
+          "color": "#F4CE23"
+        },
+        {
+          "id": "sample-notes",
+          "name": "Sample Notes",
+          "detail": "Sample Notes for the household",
+          "icon": "https://id.example.com/icons/ext/sample-notes.svg",
+          "color": "#FFD60A"
+        }
+      ],
+      "canAdmin": true
+    }
+  },
+  "edited": {
+    "ok": true,
+    "data": {
+      "agent": {
+        "id": "ag_gp8uqg5udgwe9c3524fb",
+        "name": "Claude Code",
+        "host": "127.0.0.1",
+        "loopback": true,
+        "clientUri": null,
+        "apps": {
+          "photos": "read"
+        },
+        "admin": false,
+        "scopes": [
+          "mcp",
+          "photos:read"
+        ],
+        "createdAt": 1796300088402,
+        "connectedAt": 1796300088403,
+        "lastUsedAt": 1796300088412,
+        "lastAction": {
+          "at": 1796300088412,
+          "app": "photos",
+          "tool": "create_album",
+          "targets": [
+            "album:42"
+          ],
+          "result": "ok"
+        }
+      }
+    }
+  },
+  "introspect": {
+    "active": true,
+    "token_type": "Bearer",
+    "client_id": "ag_gp8uqg5udgwe9c3524fb",
+    "sub": "owner",
+    "username": "owner",
+    "name": "Owner",
+    "scope": "mcp photos:write sample-notes:read id:admin",
+    "aud": "https://mcp.example.com",
+    "iss": "https://id.example.com",
+    "exp": 1796303688,
+    "auth_time": 1796300088,
+    "act": {
+      "sub": "agent:ag_gp8uqg5udgwe9c3524fb",
+      "name": "Claude Code"
+    }
+  },
+  "exchange": {
+    "issued_token_type": "urn:ietf:params:oauth:token-type:jwt",
+    "token_type": "N_A",
+    "expires_in": 120,
+    "scope": "library purge links shared"
+  }
+}

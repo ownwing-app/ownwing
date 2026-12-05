@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "ໂຟນເດີທີ່ສະແດງໃນ Finder",
+  "desktop.menu.open": "ເປີດໃນ Finder",
+  "desktop.menu.pause": "ຢຸດການຊິ້ງຊົ່ວຄາວ",
+  "desktop.menu.quit": "ອອກຈາກ OwnWing",
+  "desktop.menu.resume": "ດຳເນີນການຊິ້ງຕໍ່",
+  "desktop.menu.signout": "ອອກຈາກລະບົບ",
+  "desktop.signin.address": "ທີ່ຢູ່ OwnWing ID",
+  "desktop.signin.button": "ເຂົ້າສູ່ລະບົບ",
+  "desktop.signin.https": "ທີ່ຢູ່ເລີ່ມຕົ້ນດ້ວຍ https://",
+  "desktop.status.offline": "ບໍ່ສາມາດເຊື່ອມຕໍ່ OwnWing ໄດ້: ກຳລັງລອງໃໝ່",
+  "desktop.status.paused": "ຢຸດຊົ່ວຄາວ",
+  "desktop.status.signedout": "ຍັງບໍ່ໄດ້ເຂົ້າສູ່ລະບົບ",
+  "desktop.status.signinfailed": "ການເຂົ້າສູ່ລະບົບບໍ່ສຳເລັດ: {error}",
+  "desktop.status.uptodate": "ອັບເດດແລ້ວ"
+}

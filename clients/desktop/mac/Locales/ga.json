@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "Fillteáin a thaispeántar i Finder",
+  "desktop.menu.open": "Oscail i Finder",
+  "desktop.menu.pause": "Cuir an tsioncronú ar sos",
+  "desktop.menu.quit": "Scoir de OwnWing",
+  "desktop.menu.resume": "Atosaigh an tsioncronú",
+  "desktop.menu.signout": "Logáil amach",
+  "desktop.signin.address": "Seoladh OwnWing ID",
+  "desktop.signin.button": "Logáil isteach",
+  "desktop.signin.https": "Tosaíonn an seoladh le https://",
+  "desktop.status.offline": "Ní féidir teacht ar OwnWing: ag triail arís",
+  "desktop.status.paused": "Curtha ar sos",
+  "desktop.status.signedout": "Níl tú logáilte isteach",
+  "desktop.status.signinfailed": "Níor críochnaigh an logáil isteach: {error}",
+  "desktop.status.uptodate": "Cothrom le dáta"
+}

@@ -1,0 +1,42 @@
+{
+  "links": [
+    {
+      "by": "alex",
+      "createdAt": 1796287159438,
+      "downloads": true,
+      "expired": false,
+      "expiresAt": null,
+      "id": "Pd8gmvG0w2uO",
+      "kind": "request",
+      "node": {
+        "folder": true,
+        "id": 4,
+        "kind": "folder",
+        "name": "Inbox"
+      },
+      "opened": 0,
+      "password": false,
+      "space": "own",
+      "uploads": 1
+    },
+    {
+      "by": "alex",
+      "createdAt": 1796287159420,
+      "downloads": false,
+      "expired": false,
+      "expiresAt": 1796891959396,
+      "id": "EoNG-2H-gCF2",
+      "kind": "view",
+      "node": {
+        "folder": true,
+        "id": 2,
+        "kind": "folder",
+        "name": "Trip to the coast"
+      },
+      "opened": 0,
+      "password": true,
+      "space": "own",
+      "uploads": 0
+    }
+  ]
+}

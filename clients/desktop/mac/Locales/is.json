@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "Möppur sem sjást í Finder",
+  "desktop.menu.open": "Opna í Finder",
+  "desktop.menu.pause": "Gera hlé á samstillingu",
+  "desktop.menu.quit": "Hætta í OwnWing",
+  "desktop.menu.resume": "Halda áfram samstillingu",
+  "desktop.menu.signout": "Skrá út",
+  "desktop.signin.address": "Vistfang OwnWing ID",
+  "desktop.signin.button": "Skrá inn",
+  "desktop.signin.https": "Vistfangið byrjar á https://",
+  "desktop.status.offline": "Næ ekki sambandi við OwnWing: reyni aftur",
+  "desktop.status.paused": "Í bið",
+  "desktop.status.signedout": "Ekki skráð inn",
+  "desktop.status.signinfailed": "Innskráningu lauk ekki: {error}",
+  "desktop.status.uptodate": "Uppfært"
+}

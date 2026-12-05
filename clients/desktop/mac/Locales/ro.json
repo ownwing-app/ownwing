@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "Dosare afișate în Finder",
+  "desktop.menu.open": "Deschide în Finder",
+  "desktop.menu.pause": "Suspendă sincronizarea",
+  "desktop.menu.quit": "Închide OwnWing",
+  "desktop.menu.resume": "Reia sincronizarea",
+  "desktop.menu.signout": "Deconectează-te",
+  "desktop.signin.address": "Adresa OwnWing ID",
+  "desktop.signin.button": "Autentificare",
+  "desktop.signin.https": "Adresa începe cu https://",
+  "desktop.status.offline": "Nu se poate conecta la OwnWing: se încearcă din nou",
+  "desktop.status.paused": "Suspendat",
+  "desktop.status.signedout": "Nu ești conectat",
+  "desktop.status.signinfailed": "Conectarea nu s-a încheiat: {error}",
+  "desktop.status.uptodate": "La zi"
+}

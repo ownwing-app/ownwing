@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "Priečinky zobrazené vo Finderi",
+  "desktop.menu.open": "Otvoriť vo Finderi",
+  "desktop.menu.pause": "Pozastaviť synchronizáciu",
+  "desktop.menu.quit": "Ukončiť OwnWing",
+  "desktop.menu.resume": "Obnoviť synchronizáciu",
+  "desktop.menu.signout": "Odhlásiť sa",
+  "desktop.signin.address": "Adresa OwnWing ID",
+  "desktop.signin.button": "Prihlásiť sa",
+  "desktop.signin.https": "Adresa začína na https://",
+  "desktop.status.offline": "Nepodarilo sa pripojiť k OwnWing: skúšame znova",
+  "desktop.status.paused": "Pozastavený",
+  "desktop.status.signedout": "Nie ste prihlásení",
+  "desktop.status.signinfailed": "Prihlásenie sa nedokončilo: {error}",
+  "desktop.status.uptodate": "Aktuálne"
+}

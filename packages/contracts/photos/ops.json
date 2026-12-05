@@ -1,0 +1,35 @@
+[
+ {
+  "at": 1764943161,
+  "batch": "1764943161-AXpbHdsL",
+  "done": 1,
+  "dst": "Camera/2025/IMG_0420.HEIC",
+  "failed": 0,
+  "files": 1,
+  "kind": "restore",
+  "src": "trash/191/IMG_0420.HEIC",
+  "undone": 0
+ },
+ {
+  "at": 1764943160,
+  "batch": "1764943160-u2-efpeH",
+  "done": 1,
+  "dst": "trash/191/IMG_0420.HEIC",
+  "failed": 0,
+  "files": 1,
+  "kind": "trash",
+  "src": "Camera/2025/IMG_0420.HEIC",
+  "undone": 0
+ },
+ {
+  "at": 1764943150,
+  "batch": "1764943150--1aK9Yfw",
+  "done": 0,
+  "dst": null,
+  "failed": 0,
+  "files": 1,
+  "kind": "meta",
+  "src": "Camera/2025/IMG_0422.HEIC",
+  "undone": 1
+ }
+]

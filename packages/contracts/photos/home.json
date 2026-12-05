@@ -1,0 +1,122 @@
+{
+ "categories": {
+  "favorites": {
+   "count": 2,
+   "covers": [
+    {
+     "color": 9538701,
+     "id": 192,
+     "key": "00ab12cd34ef5678"
+    }
+   ]
+  },
+  "live": {
+   "count": 10,
+   "covers": [
+    {
+     "color": 789257,
+     "id": 170,
+     "key": "00ab12cd34ef5679"
+    },
+    {
+     "color": 6643800,
+     "id": 168,
+     "key": "1a2b3c4d5e6f7081"
+    }
+   ]
+  },
+  "recent": {
+   "count": 4,
+   "covers": [
+    {
+     "color": 9538701,
+     "id": 192,
+     "key": "00ab12cd34ef5678"
+    }
+   ]
+  },
+  "videos": {
+   "count": 24,
+   "covers": [
+    {
+     "color": 4402987,
+     "id": 240,
+     "key": "0f0e0d0c0b0a0908"
+    }
+   ]
+  }
+ },
+ "marquee": [
+  {
+   "color": 9538701,
+   "id": 192,
+   "key": "00ab12cd34ef5678"
+  },
+  {
+   "color": 9142134,
+   "id": 190,
+   "key": "1a2b3c4d5e6f7081"
+  }
+ ],
+ "people": [
+  {
+   "count": 28,
+   "face": 71,
+   "id": "person-1",
+   "kind": "person",
+   "person": 1,
+   "title": null
+  }
+ ],
+ "places": [
+  {
+   "count": 40,
+   "country": "Canada",
+   "covers": [
+    {
+     "color": 3355183,
+     "id": 62,
+     "key": "00ab12cd34ef5679"
+    }
+   ],
+   "e": -73.47,
+   "n": 45.6,
+   "name": "Montréal",
+   "s": 45.41,
+   "w": -73.75
+  }
+ ],
+ "recent_days": [
+  {
+   "count": 1,
+   "covers": [
+    {
+     "color": 9538701,
+     "id": 192,
+     "key": "00ab12cd34ef5678"
+    }
+   ],
+   "from": 1764892800,
+   "place": null,
+   "to": 1764979200
+  },
+  {
+   "count": 6,
+   "covers": [
+    {
+     "color": 7563099,
+     "id": 191,
+     "key": "00ab12cd34ef5679"
+    },
+    {
+     "color": 1,
+     "id": 2,
+     "key": "1a2b3c4d5e6f7081"
+    }
+   ],
+   "from": 1764720000,
+   "place": "Québec",
+   "to": 1764806400
+  }
+ ]
+}

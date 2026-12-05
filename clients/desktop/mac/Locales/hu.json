@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "A Finderben megjelenített mappák",
+  "desktop.menu.open": "Megnyitás a Finderben",
+  "desktop.menu.pause": "Szinkronizálás szüneteltetése",
+  "desktop.menu.quit": "Kilépés az OwnWingből",
+  "desktop.menu.resume": "Szinkronizálás folytatása",
+  "desktop.menu.signout": "Kijelentkezés",
+  "desktop.signin.address": "OwnWing ID-cím",
+  "desktop.signin.button": "Bejelentkezés",
+  "desktop.signin.https": "A cím https://-sel kezdődik",
+  "desktop.status.offline": "Az OwnWing nem érhető el, újrapróbálkozás",
+  "desktop.status.paused": "Szüneteltetve",
+  "desktop.status.signedout": "Nincs bejelentkezve",
+  "desktop.status.signinfailed": "A bejelentkezés nem fejeződött be: {error}",
+  "desktop.status.uptodate": "Naprakész"
+}

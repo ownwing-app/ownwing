@@ -1,0 +1,6 @@
+{
+  "what": "SigLIP2 so400m INT8-weight (NNCF 3.4.0 int8_asym) vs the FP16 export, 2,000 library photos, 25 concepts x EN/FR/AR",
+  "int8": {"img_cos_mean": 0.9831, "img_cos_p01": 0.9191, "text_cos_mean": 0.9997, "top10_overlap_mean": 0.808, "top10_overlap_min": 0.5, "ms_per_image": 51.7},
+  "fp16_control": {"img_cos_mean": 1.0, "text_cos_mean": 1.0, "top10_overlap_mean": 0.999, "ms_per_image": 57.1},
+  "decision": "text tower INT8 (identical query vectors, half the memory, loaded an hour at a time); image tower stays FP16"
+}

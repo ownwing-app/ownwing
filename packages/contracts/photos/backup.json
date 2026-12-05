@@ -1,0 +1,53 @@
+{
+ "chunk_size": 16777216,
+ "destination": "Camera Uploads",
+ "devices": [
+  {
+   "backed_up": 1204,
+   "bytes": 5368709120,
+   "created": 1796010632,
+   "failed": 0,
+   "folder": "Camera Uploads/Test iPhone",
+   "id": 1,
+   "in_flight": 3,
+   "last_backup": 1796010634,
+   "last_seen": 1796010638,
+   "model": "iPhone18,1",
+   "name": "Test iPhone",
+   "paused": false,
+   "report": {
+    "current": "IMG_9002.HEIC",
+    "issues": 1,
+    "pending": 312,
+    "pending_bytes": 1288490188,
+    "state": "uploading"
+   },
+   "report_at": 1796010638
+  },
+  {
+   "backed_up": 40,
+   "bytes": 104857600,
+   "created": 1796010632,
+   "failed": 0,
+   "folder": "Camera Uploads/Test iPad",
+   "id": 2,
+   "in_flight": 0,
+   "last_backup": 1795900000,
+   "last_seen": 1795900000,
+   "model": "iPad16,3",
+   "name": "Test iPad",
+   "paused": true,
+   "report": null,
+   "report_at": null
+  }
+ ],
+ "max_file": 53687091200,
+ "max_parallel": 3,
+ "sorter_mode": "active",
+ "storage": {
+  "floor": 21474836480,
+  "free": 8000000000000,
+  "quota": null,
+  "used": 5473566720
+ }
+}

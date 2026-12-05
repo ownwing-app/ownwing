@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "Carpetes amosaes en Finder",
+  "desktop.menu.open": "Abrir en Finder",
+  "desktop.menu.pause": "Posar la sincronización en pausa",
+  "desktop.menu.quit": "Salir d'OwnWing",
+  "desktop.menu.resume": "Reanudar la sincronización",
+  "desktop.menu.signout": "Cerrar sesión",
+  "desktop.signin.address": "Dirección d'OwnWing ID",
+  "desktop.signin.button": "Inicia sesión",
+  "desktop.signin.https": "La dirección entama con https://",
+  "desktop.status.offline": "Nun se puede conectar con OwnWing: volviendo a intentalo",
+  "desktop.status.paused": "Pausada",
+  "desktop.status.signedout": "Nun aniciesti sesión",
+  "desktop.status.signinfailed": "El inicio de sesión nun se completó: {error}",
+  "desktop.status.uptodate": "Al día"
+}

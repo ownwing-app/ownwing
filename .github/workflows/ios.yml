@@ -1,0 +1,96 @@
+name: iOS
+# Builds and tests the OwnWing iPhone app with every extension's native module (extensions/*/ios). Core
+# targets also run on Linux (cheap, fast); the SwiftUI app and the package tests run on a macOS
+# runner with the iOS simulator. No signing in CI.
+on:
+  push:
+    branches: [main]
+    paths: ["clients/ios/**", "packages/contracts/**", "extensions/*/ios/**", "extensions/*/contract/**", "extensions/*/ownwing-extension.json", ".github/workflows/ios.yml", "tools/scripts/ci/**"]
+  pull_request:
+    paths: ["clients/ios/**", "packages/contracts/**", "extensions/*/ios/**", "extensions/*/contract/**", "extensions/*/ownwing-extension.json", ".github/workflows/ios.yml", "tools/scripts/ci/**"]
+  workflow_dispatch:
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core-linux:
+    name: Core (Linux, swift test)
+    runs-on: ubuntu-latest
+    container: swift:6.2-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: clients/ios/Packages/OwnWingCore/.build
+          key: swiftpm-linux-${{ hashFiles('clients/ios/Packages/OwnWingCore/Package.swift', 'clients/ios/Packages/OwnWingCore/Package.resolved') }}
+      - run: swift test --package-path clients/ios/Packages/OwnWingCore
+      - name: Extensions' packages
+        run: for p in extensions/*/ios; do [ -f "$p/Package.swift" ] || continue; echo "== $p"; swift test --package-path "$p"; done
+
+  app:
+    name: App (macOS, iOS simulator)
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xcode
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)"
+          xcodebuild -version
+      - name: Tools
+        run: brew install xcodegen xcbeautify
+      - uses: actions/cache@v4
+        with:
+          path: ~/Library/Developer/Xcode/DerivedData
+          key: dd-${{ runner.os }}-${{ hashFiles('clients/ios/**/*.swift', 'clients/ios/project.yml', 'extensions/*/ios/**/*.swift') }}
+          restore-keys: dd-${{ runner.os }}-
+      - name: Package tests (iOS simulator)
+        working-directory: clients/ios/Packages/OwnWingCore
+        run: |
+          set -o pipefail
+          DEST="$(../../../../tools/scripts/ci/sim-destination.sh)"
+          xcodebuild test -scheme OwnWingCore-Package -destination "$DEST" -skipMacroValidation | xcbeautify
+      - name: Extensions' package tests (iOS simulator)
+        run: |
+          set -o pipefail
+          DEST="$(tools/scripts/ci/sim-destination.sh)"
+          for p in extensions/*/ios; do
+            [ -f "$p/Package.swift" ] || continue
+            echo "== $p"
+            (cd "$p" && xcodebuild test -scheme "$(sed -n 's/^ *name: "\(.*\)",$/\1/p' Package.swift | head -1)-Package" -destination "$DEST" -skipMacroValidation | xcbeautify)
+          done
+      - name: Generate project
+        working-directory: clients/ios
+        # the extensions' modules in this checkout (git-ignored files, written here; none: the core alone)
+        run: |
+          scripts/extensions.sh
+          xcodegen generate
+      - name: Build app
+        working-directory: clients/ios
+        run: |
+          set -o pipefail
+          xcodebuild build -project OwnWing.xcodeproj -scheme OwnWing -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO | xcbeautify
+      - name: UI tests that need no server (demo mode)
+        working-directory: clients/ios
+        run: |
+          set -o pipefail
+          DEST="$(../../tools/scripts/ci/sim-destination.sh)"
+          xcodebuild test -project OwnWing.xcodeproj -scheme OwnWing -configuration Debug -destination "$DEST" \
+            -only-testing:OwnWingUITests/BackupSettingsUITests CODE_SIGNING_ALLOWED=NO | xcbeautify
+      - name: Build app for device (unsigned)
+        working-directory: clients/ios
+        run: |
+          set -o pipefail
+          xcodebuild build -project OwnWing.xcodeproj -scheme OwnWing -configuration Release \
+            -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO | xcbeautify
+      - name: Screenshot in the simulator
+        working-directory: clients/ios
+        run: ../../tools/scripts/ci/simulator-screenshot.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ownwing-simulator-screens
+          path: clients/ios/build/screens/*.png
+          if-no-files-found: ignore

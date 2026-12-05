@@ -1,0 +1,9 @@
+{
+  "app": "contacts",
+  "dav": { "url": "https://contacts.example.com/dav/", "username": "alex" },
+  "locale": null,
+  "person": { "name": "Alex", "scopes": ["contacts", "shared"], "sub": "owner", "username": "alex" },
+  "scopes": ["contacts", "shared"],
+  "settings": { "displayOrder": "given", "sortBy": "family" },
+  "theme": "system"
+}

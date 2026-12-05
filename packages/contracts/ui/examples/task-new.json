@@ -1,0 +1,66 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "title": "=if(params.id == null, 'New task', 'Edit task')",
+  "data": {
+    "task": { "url": "=if(params.id == null, null, '/api/tasks/' + params.id)" },
+    "lists": { "url": "/api/lists", "select": "items" }
+  },
+  "state": { "saving": false },
+  "body": {
+    "type": "form",
+    "id": "task",
+    "children": [
+      {
+        "type": "section",
+        "children": [
+          { "type": "field", "kind": "text", "name": "title", "label": "Title", "placeholder": "What needs doing", "value": "=data.task.title", "required": true, "maxLength": 200, "autofocus": true },
+          { "type": "field", "kind": "multiline", "name": "notes", "label": "Notes", "value": "=data.task.notes", "maxLength": 4000 }
+        ]
+      },
+      {
+        "type": "section",
+        "header": "When",
+        "children": [
+          { "type": "field", "kind": "toggle", "name": "hasDue", "label": "Due date", "value": "=data.task.due != null" },
+          { "type": "field", "kind": "datetime", "name": "due", "label": "Due", "if": "=form.hasDue",
+            "value": "=toLocal(coalesce(data.task.due, at(addDays(today(), 1), 540)))",
+            "validate": "=if(compareDates(form.due, now()) < 0, 'That time has passed.', null)" },
+          { "type": "field", "kind": "stepper", "name": "estimate", "label": "Estimate (minutes)", "value": "=coalesce(data.task.estimate, 30)", "min": 5, "max": 480, "step": 5 }
+        ]
+      },
+      {
+        "type": "section",
+        "header": "List",
+        "children": [
+          { "type": "field", "kind": "picker", "name": "list", "label": "List", "pickerStyle": "menu", "value": "=coalesce(data.task.list, first(data.lists).id)",
+            "options": "=map(data.lists, l => {value: l.id, label: l.name})" },
+          { "type": "field", "kind": "url", "name": "url", "label": "Link", "placeholder": "https://", "value": "=data.task.url",
+            "validate": "=if(isEmpty(form.url) or startsWith(form.url, 'https://'), null, 'A link starts with https://')" },
+          { "type": "field", "kind": "photo", "name": "photos", "label": "Photos", "multiple": true, "accept": ["image/jpeg", "image/png", "image/heic"] }
+        ]
+      }
+    ],
+    "submit": {
+      "label": "Save",
+      "action": {
+        "do": "http",
+        "method": "=if(params.id == null, 'POST', 'PUT')",
+        "path": "=if(params.id == null, '/api/tasks', '/api/tasks/' + params.id)",
+        "encoding": "multipart",
+        "busy": "saving",
+        "body": {
+          "title": "=trim(form.title)",
+          "notes": "=form.notes",
+          "due": "=if(form.hasDue, instant(form.due), null)",
+          "estimate": "=form.estimate",
+          "list": "=form.list",
+          "url": "=form.url",
+          "photos": "=form.photos"
+        },
+        "then": [ { "do": "haptic", "style": "success" }, { "do": "back" } ],
+        "catch": { "do": "toast", "message": "=coalesce(result.body.error, 'Not saved.')", "style": "error" }
+      }
+    }
+  }
+}

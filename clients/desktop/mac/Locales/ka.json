@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "Finder-ში ნაჩვენები საქაღალდეები",
+  "desktop.menu.open": "Finder-ში გახსნა",
+  "desktop.menu.pause": "სინქრონიზაციის შეჩერება",
+  "desktop.menu.quit": "OwnWing-ის დახურვა",
+  "desktop.menu.resume": "სინქრონიზაციის გაგრძელება",
+  "desktop.menu.signout": "გამოსვლა",
+  "desktop.signin.address": "OwnWing ID-ის მისამართი",
+  "desktop.signin.button": "შესვლა",
+  "desktop.signin.https": "მისამართი იწყება https://-ით",
+  "desktop.status.offline": "OwnWing-თან კავშირი ვერ დამყარდა: ხელახლა ცდა",
+  "desktop.status.paused": "შეჩერებული",
+  "desktop.status.signedout": "არ ხართ შესული",
+  "desktop.status.signinfailed": "შესვლა არ დასრულდა: {error}",
+  "desktop.status.uptodate": "განახლებულია"
+}

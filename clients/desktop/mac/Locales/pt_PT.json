@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "Pastas apresentadas no Finder",
+  "desktop.menu.open": "Abrir no Finder",
+  "desktop.menu.pause": "Pausar sincronização",
+  "desktop.menu.quit": "Sair do OwnWing",
+  "desktop.menu.resume": "Retomar sincronização",
+  "desktop.menu.signout": "Terminar sessão",
+  "desktop.signin.address": "Endereço do OwnWing ID",
+  "desktop.signin.button": "Iniciar sessão",
+  "desktop.signin.https": "O endereço começa por https://",
+  "desktop.status.offline": "Não é possível contactar o OwnWing: a tentar novamente",
+  "desktop.status.paused": "Suspenso",
+  "desktop.status.signedout": "Sem sessão iniciada",
+  "desktop.status.signinfailed": "O início de sessão não terminou: {error}",
+  "desktop.status.uptodate": "Atualizado"
+}

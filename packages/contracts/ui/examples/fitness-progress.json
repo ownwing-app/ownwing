@@ -1,0 +1,418 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "title": "Progress",
+  "largeTitle": true,
+  "state": {
+    "range": "12w"
+  },
+  "data": {
+    "progress": {
+      "url": "='/api/fitness/progress?range=' + state.range",
+      "on": [
+        "fitness"
+      ]
+    }
+  },
+  "events": {
+    "url": "/api/ui/events"
+  },
+  "body": {
+    "type": "scroll",
+    "onRefresh": {
+      "do": "refresh"
+    },
+    "children": [
+      {
+        "type": "vstack",
+        "spacing": "lg",
+        "padding": "lg",
+        "maxWidth": "readable",
+        "align": "stretch",
+        "children": [
+          {
+            "type": "segmented",
+            "bind": "range",
+            "options": [
+              {
+                "value": "4w",
+                "label": "4 weeks"
+              },
+              {
+                "value": "12w",
+                "label": "12 weeks"
+              },
+              {
+                "value": "6m",
+                "label": "6 months"
+              }
+            ]
+          },
+          {
+            "type": "if",
+            "cond": "=data.progress == null",
+            "then": {
+              "type": "progress",
+              "style": "spinner",
+              "label": "Loading"
+            },
+            "else": {
+              "type": "vstack",
+              "spacing": "lg",
+              "align": "stretch",
+              "children": [
+                {
+                  "type": "grid",
+                  "columns": "adaptive",
+                  "minColumnWidth": 150,
+                  "spacing": "md",
+                  "children": [
+                    {
+                      "type": "vstack",
+                      "align": "start",
+                      "spacing": "xs",
+                      "padding": "md",
+                      "background": "surface",
+                      "cornerRadius": "card",
+                      "a11y": {
+                        "label": "='Weight: ' + fixed(last(data.progress.weight).kg, 1) + ' kg'"
+                      },
+                      "children": [
+                        {
+                          "type": "icon",
+                          "name": "chartLine",
+                          "color": "blue",
+                          "size": 20
+                        },
+                        {
+                          "type": "text",
+                          "text": "=fixed(last(data.progress.weight).kg, 1) + ' kg'",
+                          "style": "title2",
+                          "weight": "bold",
+                          "monospacedDigits": true,
+                          "lines": 1
+                        },
+                        {
+                          "type": "text",
+                          "text": "Weight",
+                          "style": "footnote",
+                          "color": "ink3"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "vstack",
+                      "align": "start",
+                      "spacing": "xs",
+                      "padding": "md",
+                      "background": "surface",
+                      "cornerRadius": "card",
+                      "a11y": {
+                        "label": "='Change: ' + formatNumber(last(data.progress.weight).kg - first(data.progress.weight).kg, {decimals: 1, sign: 'always'}) + ' kg'"
+                      },
+                      "children": [
+                        {
+                          "type": "icon",
+                          "name": "arrowDown",
+                          "color": "green",
+                          "size": 20
+                        },
+                        {
+                          "type": "text",
+                          "text": "=formatNumber(last(data.progress.weight).kg - first(data.progress.weight).kg, {decimals: 1, sign: 'always'}) + ' kg'",
+                          "style": "title2",
+                          "weight": "bold",
+                          "monospacedDigits": true,
+                          "lines": 1
+                        },
+                        {
+                          "type": "text",
+                          "text": "Change",
+                          "style": "footnote",
+                          "color": "ink3"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "vstack",
+                      "align": "start",
+                      "spacing": "xs",
+                      "padding": "md",
+                      "background": "surface",
+                      "cornerRadius": "card",
+                      "a11y": {
+                        "label": "='Workouts a week: ' + fixed(avg(data.progress.volume, v => v.sessions), 1)"
+                      },
+                      "children": [
+                        {
+                          "type": "icon",
+                          "name": "dumbbell",
+                          "color": "orange",
+                          "size": 20
+                        },
+                        {
+                          "type": "text",
+                          "text": "=fixed(avg(data.progress.volume, v => v.sessions), 1)",
+                          "style": "title2",
+                          "weight": "bold",
+                          "monospacedDigits": true,
+                          "lines": 1
+                        },
+                        {
+                          "type": "text",
+                          "text": "Workouts a week",
+                          "style": "footnote",
+                          "color": "ink3"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "vstack",
+                      "align": "start",
+                      "spacing": "xs",
+                      "padding": "md",
+                      "background": "surface",
+                      "cornerRadius": "card",
+                      "a11y": {
+                        "label": "='Best streak: ' + data.progress.streak.best + ' days'"
+                      },
+                      "children": [
+                        {
+                          "type": "icon",
+                          "name": "flame",
+                          "color": "red",
+                          "size": 20
+                        },
+                        {
+                          "type": "text",
+                          "text": "=data.progress.streak.best + ' days'",
+                          "style": "title2",
+                          "weight": "bold",
+                          "monospacedDigits": true,
+                          "lines": 1
+                        },
+                        {
+                          "type": "text",
+                          "text": "Best streak",
+                          "style": "footnote",
+                          "color": "ink3"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "vstack",
+                  "align": "stretch",
+                  "spacing": "sm",
+                  "padding": "md",
+                  "background": "surface",
+                  "cornerRadius": "card",
+                  "children": [
+                    {
+                      "type": "hstack",
+                      "spacing": "md",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "name": "flame",
+                          "color": "orange",
+                          "size": 36
+                        },
+                        {
+                          "type": "vstack",
+                          "align": "start",
+                          "spacing": "none",
+                          "grow": 1,
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "=str(data.progress.streak.current)",
+                              "style": "largeTitle",
+                              "weight": "bold",
+                              "monospacedDigits": true
+                            },
+                            {
+                              "type": "text",
+                              "text": "day streak",
+                              "style": "subheadline",
+                              "color": "ink3"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "grid",
+                      "columns": 7,
+                      "spacing": "xs",
+                      "rowSpacing": "sm",
+                      "a11y": {
+                        "label": "='Last two weeks: ' + len(filter(data.progress.streak.days, d => d.done)) + ' of 14 days trained'"
+                      },
+                      "children": [
+                        {
+                          "type": "repeat",
+                          "items": "=data.progress.streak.days",
+                          "as": "d",
+                          "key": "=d.date",
+                          "template": {
+                            "type": "vstack",
+                            "align": "center",
+                            "spacing": "xxs",
+                            "a11y": {
+                              "hidden": true
+                            },
+                            "children": [
+                              {
+                                "type": "text",
+                                "text": "=formatDate(d.date, 'weekdayShort')",
+                                "style": "caption2",
+                                "color": "ink3",
+                                "lines": 1
+                              },
+                              {
+                                "type": "icon",
+                                "name": "=if(d.done, 'flame', 'circle')",
+                                "size": 22,
+                                "color": "=if(d.done, 'orange', 'surface3')"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "vstack",
+                  "align": "stretch",
+                  "spacing": "sm",
+                  "padding": "md",
+                  "background": "surface",
+                  "cornerRadius": "card",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Body weight",
+                      "style": "headline"
+                    },
+                    {
+                      "type": "chart",
+                      "kind": "line",
+                      "data": "=data.progress.weight",
+                      "x": "=item.date",
+                      "y": "=item.kg",
+                      "xType": "date",
+                      "height": 200,
+                      "colors": [
+                        "blue"
+                      ],
+                      "yMin": "=floor(min(map(data.progress.weight, w => w.kg))) - 1",
+                      "yMax": "=ceil(max(map(data.progress.weight, w => w.kg))) + 1",
+                      "yFormat": {
+                        "decimals": 0
+                      },
+                      "a11y": {
+                        "label": "Body weight over time, in kilograms"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "grid",
+                  "columns": "adaptive",
+                  "minColumnWidth": 300,
+                  "spacing": "md",
+                  "children": [
+                    {
+                      "type": "vstack",
+                      "align": "stretch",
+                      "spacing": "sm",
+                      "padding": "md",
+                      "background": "surface",
+                      "cornerRadius": "card",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Weekly volume",
+                          "style": "headline"
+                        },
+                        {
+                          "type": "text",
+                          "text": "Total kilos lifted",
+                          "style": "footnote",
+                          "color": "ink3"
+                        },
+                        {
+                          "type": "chart",
+                          "kind": "bar",
+                          "data": "=data.progress.volume",
+                          "x": "=formatDate(item.week, 'dayMonth')",
+                          "y": "=item.kg",
+                          "height": 200,
+                          "colors": [
+                            "orange"
+                          ],
+                          "yFormat": {
+                            "style": "compact"
+                          },
+                          "a11y": {
+                            "label": "Weekly training volume in kilograms"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "vstack",
+                      "align": "stretch",
+                      "spacing": "sm",
+                      "padding": "md",
+                      "background": "surface",
+                      "cornerRadius": "card",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Calories and goal",
+                          "style": "headline"
+                        },
+                        {
+                          "type": "text",
+                          "text": "Daily average per week",
+                          "style": "footnote",
+                          "color": "ink3"
+                        },
+                        {
+                          "type": "chart",
+                          "kind": "line",
+                          "legend": true,
+                          "height": 200,
+                          "colors": [
+                            "accent",
+                            "ink3"
+                          ],
+                          "data": "=flatten([map(data.progress.calories, c => {date: c.week, kcal: c.kcal, kind: 'Eaten'}), map(data.progress.calories, c => {date: c.week, kcal: c.goal, kind: 'Goal'})])",
+                          "x": "=item.date",
+                          "y": "=item.kcal",
+                          "xType": "date",
+                          "series": "=item.kind",
+                          "yMin": 1500,
+                          "yFormat": {
+                            "style": "compact"
+                          },
+                          "a11y": {
+                            "label": "Average daily calories against the goal, per week"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

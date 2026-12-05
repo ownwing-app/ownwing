@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "data": {
+    "groups": [
+      {
+        "app": "photos",
+        "name": "Photos",
+        "url": "https://photos.example.com",
+        "items": [
+          {
+            "id": "7",
+            "title": "IMG_2011.jpg",
+            "kind": "photo",
+            "url": "https://photos.example.com/search?q=lease&photo=7",
+            "subtitle": "2026-11-02 · Lyon, France",
+            "date": 1792940246941,
+            "thumb": "https://photos.example.com/t/00000000000000a7/s"
+          }
+        ]
+      }
+    ],
+    "unavailable": []
+  }
+}

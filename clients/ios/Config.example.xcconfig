@@ -1,0 +1,10 @@
+// Your own build settings for the OwnWing iPhone app. Copy this file to Config.xcconfig (same
+// folder; git-ignored) and replace the placeholders. Base.xcconfig includes it.
+
+// A reverse-DNS prefix you own: the app's bundle id becomes <prefix>.ownwing
+// (and <prefix>.ownwing.uitests for the UI tests).
+OWNWING_BUNDLE_PREFIX = com.example
+
+// Your Apple Developer team id (10 characters). A free Apple ID works too: Xcode › Settings ›
+// Accounts shows its "Personal Team" id.
+DEVELOPMENT_TEAM = ABCDE12345

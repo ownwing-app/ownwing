@@ -1,0 +1,188 @@
+{
+  "calendars": [
+    {
+      "color": "#0a84ff",
+      "count": 2,
+      "ctag": "2",
+      "family": false,
+      "grants": [
+        {
+          "grantee": {
+            "kind": "person",
+            "sub": "u_samsamsams"
+          },
+          "role": "editor"
+        }
+      ],
+      "hidden": false,
+      "icon": null,
+      "id": "alex/calendar",
+      "kind": "events",
+      "name": "Calendar",
+      "owner": {
+        "name": "Alex",
+        "sub": "owner",
+        "username": "alex"
+      },
+      "readonly": false,
+      "role": "owner",
+      "slug": "calendar",
+      "source": "local",
+      "url": null
+    },
+    {
+      "color": "#ff9f0a",
+      "count": 2,
+      "ctag": "4",
+      "family": false,
+      "grants": [],
+      "hidden": false,
+      "icon": "list",
+      "id": "alex/reminders",
+      "kind": "reminders",
+      "name": "Reminders",
+      "owner": {
+        "name": "Alex",
+        "sub": "owner",
+        "username": "alex"
+      },
+      "readonly": false,
+      "role": "owner",
+      "slug": "reminders",
+      "source": "local",
+      "url": null
+    },
+    {
+      "color": "#ff9f0a",
+      "count": 1,
+      "ctag": "1",
+      "family": false,
+      "grants": [],
+      "hidden": false,
+      "icon": null,
+      "id": "alex/work",
+      "kind": "events",
+      "name": "Work",
+      "owner": {
+        "name": "Alex",
+        "sub": "owner",
+        "username": "alex"
+      },
+      "readonly": false,
+      "role": "owner",
+      "slug": "work",
+      "source": "local",
+      "url": null
+    },
+    {
+      "color": "#ff375f",
+      "count": 1,
+      "ctag": "1",
+      "family": true,
+      "grants": [],
+      "hidden": false,
+      "icon": null,
+      "id": "_family/family",
+      "kind": "events",
+      "name": "Family",
+      "owner": {
+        "name": "Family",
+        "sub": "",
+        "username": "_family"
+      },
+      "readonly": false,
+      "role": "editor",
+      "slug": "family",
+      "source": "family",
+      "url": null
+    },
+    {
+      "color": "#bf5af2",
+      "count": 1,
+      "ctag": "1",
+      "family": true,
+      "grants": [],
+      "hidden": false,
+      "icon": "house",
+      "id": "_family/family-list",
+      "kind": "reminders",
+      "name": "Family",
+      "owner": {
+        "name": "Family",
+        "sub": "",
+        "username": "_family"
+      },
+      "readonly": false,
+      "role": "editor",
+      "slug": "family-list",
+      "source": "family",
+      "url": null
+    },
+    {
+      "color": "#64d2ff",
+      "count": 1,
+      "ctag": "1",
+      "family": false,
+      "grants": [],
+      "hidden": false,
+      "icon": null,
+      "id": "sam/school",
+      "kind": "events",
+      "name": "School",
+      "owner": {
+        "name": "Sam",
+        "sub": "u_samsamsams",
+        "username": "sam"
+      },
+      "readonly": true,
+      "role": "viewer",
+      "slug": "school",
+      "source": "local",
+      "url": null
+    },
+    {
+      "color": "#8e8e93",
+      "count": 0,
+      "ctag": "CA",
+      "family": false,
+      "grants": [],
+      "hidden": false,
+      "icon": null,
+      "id": "_holidays",
+      "kind": "events",
+      "name": "Holidays in Canada",
+      "owner": {
+        "name": "Alex",
+        "sub": "owner",
+        "username": "alex"
+      },
+      "readonly": true,
+      "role": "viewer",
+      "slug": "_holidays",
+      "source": "holidays",
+      "url": null
+    },
+    {
+      "color": "#ff6482",
+      "count": 0,
+      "ctag": "0",
+      "family": false,
+      "grants": [],
+      "hidden": false,
+      "icon": null,
+      "id": "_birthdays",
+      "kind": "events",
+      "name": "Birthdays",
+      "owner": {
+        "name": "Alex",
+        "sub": "owner",
+        "username": "alex"
+      },
+      "readonly": true,
+      "role": "viewer",
+      "slug": "_birthdays",
+      "source": "birthdays",
+      "url": null
+    }
+  ]
+}

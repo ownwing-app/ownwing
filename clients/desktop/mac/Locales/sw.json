@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "Folda zinazoonyeshwa kwenye Finder",
+  "desktop.menu.open": "Fungua kwenye Finder",
+  "desktop.menu.pause": "Sitisha usawazishaji",
+  "desktop.menu.quit": "Funga OwnWing",
+  "desktop.menu.resume": "Endelea kusawazisha",
+  "desktop.menu.signout": "Toka",
+  "desktop.signin.address": "Anwani ya OwnWing ID",
+  "desktop.signin.button": "Ingia",
+  "desktop.signin.https": "Anwani inaanza na https://",
+  "desktop.status.offline": "Imeshindwa kufikia OwnWing: inajaribu tena",
+  "desktop.status.paused": "Imesitishwa",
+  "desktop.status.signedout": "Hujaingia",
+  "desktop.status.signinfailed": "Kuingia hakukukamilika: {error}",
+  "desktop.status.uptodate": "Imesasishwa"
+}

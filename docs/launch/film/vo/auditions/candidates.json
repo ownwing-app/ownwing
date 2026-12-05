@@ -1,0 +1,52 @@
+{
+ "text": "My phone says storage full. Again. And the price just went up. One photo got flagged, and my whole account was gone. Twelve years of pictures.",
+ "custom": {
+  "cv-ryan": [
+   "ryan",
+   "Speak naturally and calmly, like a friend telling you something over coffee: relaxed, understated, quiet confidence, small natural pitch variation, unhurried but not slow. Not dramatic, not exasperated, not acted, not an announcer."
+  ],
+  "cv-vivian": [
+   "vivian",
+   "Speak naturally and calmly, like a friend telling you something over coffee: relaxed, understated, quiet confidence, small natural pitch variation, unhurried but not slow. Not dramatic, not exasperated, not acted, not an announcer."
+  ],
+  "cv-serena": [
+   "serena",
+   "Speak naturally and calmly, like a friend telling you something over coffee: relaxed, understated, quiet confidence, small natural pitch variation, unhurried but not slow. Not dramatic, not exasperated, not acted, not an announcer."
+  ],
+  "cv-dylan": [
+   "dylan",
+   "Speak naturally and calmly, like a friend telling you something over coffee: relaxed, understated, quiet confidence, small natural pitch variation, unhurried but not slow. Not dramatic, not exasperated, not acted, not an announcer."
+  ],
+  "cv-eric": [
+   "eric",
+   "Speak naturally and calmly, like a friend telling you something over coffee: relaxed, understated, quiet confidence, small natural pitch variation, unhurried but not slow. Not dramatic, not exasperated, not acted, not an announcer."
+  ],
+  "cv-aiden": [
+   "aiden",
+   "Speak naturally and calmly, like a friend telling you something over coffee: relaxed, understated, quiet confidence, small natural pitch variation, unhurried but not slow. Not dramatic, not exasperated, not acted, not an announcer."
+  ]
+ },
+ "design": {
+  "ds-woman-warm": [
+   "A relaxed American woman in her early thirties talking quietly to a close friend over coffee. Warm, low-key and understated, a soft conversational pace with natural pauses and small pitch changes, slightly lower mid register, sounds like a real person rather than a performer. Not exasperated, not acted, not bright or bubbly, not an announcer, not robotic.",
+   [
+    1,
+    2
+   ]
+  ],
+  "ds-woman-podcast": [
+   "A thoughtful woman in her mid thirties, a podcast host speaking in an easy, intimate, matter-of-fact way, as if recounting a mildly annoying day to one listener. Neutral American accent, medium pitch, even steady pace, light natural breaths, real conversational timing. Not exasperated, not theatrical, not smiling, not announcer-like, not robotic.",
+   [
+    1,
+    2
+   ]
+  ],
+  "ds-man-friend": [
+   "A friendly man in his early thirties with a relaxed, slightly husky American voice, talking to a friend about a small annoyance with his phone: easy, honest, unhurried, natural pauses, modest pitch variation. Not exasperated, not an announcer, not deep, not acted, not robotic.",
+   [
+    1,
+    2
+   ]
+  ]
+ }
+}

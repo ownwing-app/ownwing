@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "Finder'da gösterilen klasörler",
+  "desktop.menu.open": "Finder'da aç",
+  "desktop.menu.pause": "Eşitlemeyi duraklat",
+  "desktop.menu.quit": "OwnWing'den çık",
+  "desktop.menu.resume": "Eşitlemeyi sürdür",
+  "desktop.menu.signout": "Oturumu kapat",
+  "desktop.signin.address": "OwnWing ID adresi",
+  "desktop.signin.button": "Oturum aç",
+  "desktop.signin.https": "Adres https:// ile başlar",
+  "desktop.status.offline": "OwnWing'e ulaşılamıyor: yeniden deneniyor",
+  "desktop.status.paused": "Askıda",
+  "desktop.status.signedout": "Oturum açılmadı",
+  "desktop.status.signinfailed": "Oturum açma tamamlanamadı: {error}",
+  "desktop.status.uptodate": "Güncel"
+}

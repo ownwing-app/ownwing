@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "Cartafoles mostrados en Finder",
+  "desktop.menu.open": "Abrir en Finder",
+  "desktop.menu.pause": "Pausar a sincronización",
+  "desktop.menu.quit": "Saír de OwnWing",
+  "desktop.menu.resume": "Retomar a sincronización",
+  "desktop.menu.signout": "Pechar sesión",
+  "desktop.signin.address": "Enderezo de OwnWing ID",
+  "desktop.signin.button": "Iniciar sesión",
+  "desktop.signin.https": "O enderezo comeza por https://",
+  "desktop.status.offline": "Non se pode conectar con OwnWing: tentándoo de novo",
+  "desktop.status.paused": "Pausada",
+  "desktop.status.signedout": "Non iniciaches sesión",
+  "desktop.status.signinfailed": "O inicio de sesión non se completou: {error}",
+  "desktop.status.uptodate": "Ao día"
+}

@@ -1,0 +1,14 @@
+# The secret scan of tools/scripts/release/fresh-history.sh: gitleaks' own rules, minus the fixtures and
+# tests whose tokens are made up (packages/contracts/auth/vectors.json is signed with a fixed test key that
+# is never used in production, packages/contracts/auth/README.md).
+[extend]
+useDefault = true
+
+[allowlist]
+description = "made-up tokens in fixtures and tests"
+paths = [
+  '''(^|/)packages/contracts/''',
+  '''(^|/)Tests/''',
+  '''(^|/)tests?/''',
+  '''(^|/)testdata/''',
+]

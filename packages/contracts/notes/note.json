@@ -1,0 +1,30 @@
+{
+  "id": "n_q7s2u5w8y3",
+  "folder": "f_p8r3t6v2z5",
+  "title": "Lemon tart",
+  "snippet": "Preheat the oven to 180°C.",
+  "tags": ["baking", "dessert"],
+  "pinned": false,
+  "locked": false,
+  "createdAt": 1764540000000,
+  "updatedAt": 1764640000000,
+  "thumb": "a_m3n6p9r2t5",
+  "role": "owner",
+  "shared": false,
+  "words": 14,
+  "doc": "",
+  "version": "",
+  "blocks": [
+    { "type": "heading", "level": 1, "runs": [{ "text": "Lemon tart" }] },
+    { "type": "paragraph", "runs": [{ "text": "Preheat the oven to " }, { "text": "180°C", "bold": true }, { "text": ". #baking #dessert" }] },
+    { "type": "check", "checked": true, "indent": 0, "runs": [{ "text": "Lemons" }] },
+    { "type": "check", "checked": false, "indent": 0, "runs": [{ "text": "Butter", "color": "#E5484D" }] },
+    { "type": "bullet", "indent": 0, "runs": [{ "text": "Recipe from " }, { "text": "the book", "link": "https://example.com/tart", "italic": true }] },
+    { "type": "quote", "runs": [{ "text": "Don't open the oven." }] },
+    { "type": "code", "language": "", "text": "180°C · 25 min" },
+    { "type": "divider" },
+    { "type": "image", "attachment": "a_m3n6p9r2t5", "name": "tart.jpg" },
+    { "type": "file", "attachment": "a_w4y7a1c3e6", "name": "recipe.pdf", "size": 48213, "mime": "application/pdf" },
+    { "type": "table", "rows": [["Ingredient", "Grams"], ["Flour", "250"]] }
+  ]
+}

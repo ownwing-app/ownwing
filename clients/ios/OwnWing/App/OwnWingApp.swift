@@ -1,0 +1,31 @@
+import SwiftUI
+import UIKit
+import PhotosFeature
+
+@main
+struct OwnWingApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var delegate
+    @State private var app = AppModel()
+
+    var body: some Scene {
+        WindowGroup {
+            RootView()
+                .environment(app)
+                .ownwingMotion()
+        }
+    }
+}
+
+/// What has to be ready before the first screen, even when iOS launches the app in the background:
+/// Photos' phone backup registers its background tasks, and takes the answers iOS kept for its
+/// upload sessions while the app was closed.
+final class AppDelegate: NSObject, UIApplicationDelegate {
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        PhotosBackup.shared.launch()
+        return true
+    }
+
+    func application(_ application: UIApplication, handleEventsForBackgroundURLSession identifier: String, completionHandler: @escaping () -> Void) {
+        PhotosBackup.shared.handleEvents(identifier, completion: completionHandler)
+    }
+}

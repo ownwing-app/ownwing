@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "data": {
+    "deviceId": "abc",
+    "user": { "sub": "u_abcdefgh23", "username": "sam", "name": "Sam", "kind": "member" },
+    "apps": [ { "id": "photos", "name": "Photos", "detail": "Photos and videos", "url": "https://photos.example.com", "scopes": ["library", "purge", "links", "shared"], "core": true } ],
+    "admin": false,
+    "mfa": false,
+    "locale": "fr",
+    "passkeys": 2,
+    "devices": [
+      { "id": "abc", "name": "iPhone", "kind": "iphone", "createdAt": 1796000000000, "expiresAt": 1811000000000, "lastUsedAt": 1796500000000, "unlock": "faceid", "faceSignIn": true, "stepUp": true },
+      { "id": "pad", "name": "OwnWing on iPad", "kind": "ipad", "createdAt": 1795000000000, "expiresAt": 1810000000000, "lastUsedAt": null, "unlock": null, "faceSignIn": false }
+    ],
+    "browsers": [
+      { "id": "Brw0Mac1x", "device": "mac", "browser": "Safari", "amr": "passkey", "createdAt": 1796100000000, "expiresAt": 1798700000000, "lastUsedAt": 1796600000000 },
+      { "id": "Brw0Win2x", "device": "windows", "browser": "Chrome", "amr": "passcode", "createdAt": 1796200000000, "expiresAt": 1798800000000, "lastUsedAt": null }
+    ],
+    "passkeyList": [
+      { "id": "cred1", "name": "iPhone", "synced": true, "createdAt": 1795000000000, "lastUsedAt": 1796600000000, "device": "iphone", "usedOn": [ { "device": "mac", "lastUsedAt": 1796600000000 }, { "device": "iphone", "lastUsedAt": 1796000000000 } ] },
+      { "id": "cred2", "name": "Windows", "synced": false, "createdAt": 1795500000000, "device": "windows", "usedOn": [] }
+    ]
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "ok": true,
+  "data": {
+    "apps": [
+      {
+        "id": "photos",
+        "name": "Photos",
+        "kind": "web",
+        "redirectUris": [
+          "https://photos.example.com/auth/callback"
+        ],
+        "postLogoutUris": [
+          "https://photos.example.com"
+        ],
+        "clientAuth": "none",
+        "idTokenSeconds": 60,
+        "accessTokenSeconds": 600,
+        "refreshIdleDays": 0,
+        "refreshMaxDays": 0,
+        "consent": "implicit",
+        "multiUser": true,
+        "eventsUrl": "http://photos:8080",
+        "sessionLogout": true,
+        "enabled": true,
+        "updatedAt": 1796300088267,
+        "hasSecret": false,
+        "builtin": true,
+        "people": 2,
+        "scopes": [
+          {
+            "id": "library",
+            "label": "Their own photo library and phone backup"
+          },
+          {
+            "id": "purge",
+            "label": "Delete photos for good"
+          },
+          {
+            "id": "links",
+            "label": "Make public links"
+          },
+          {
+            "id": "shared",
+            "label": "See albums shared with them"
+          }
+        ]
+      },
+      {
+        "id": "files",
+        "name": "Files",
+        "kind": "web",
+        "redirectUris": [
+          "https://files.example.com/auth/callback"
+        ],
+        "postLogoutUris": [
+          "https://files.example.com"
+        ],
+        "clientAuth": "none",
+        "idTokenSeconds": 60,
+        "accessTokenSeconds": 600,
+        "refreshIdleDays": 0,
+        "refreshMaxDays": 0,
+        "consent": "implicit",
+        "multiUser": true,
+        "eventsUrl": "http://files:8080",
+        "sessionLogout": true,
+        "enabled": false,
+        "updatedAt": 1796300088271,
+        "hasSecret": false,
+        "builtin": true,
+        "people": 2,
+        "scopes": [
+          {
+            "id": "files",
+            "label": "Their own drive"
+          },
+          {
+            "id": "share",
+            "label": "Share with family members"
+          },
+          {
+            "id": "links",
+            "label": "Make public links and file requests"
+          },
+          {
+            "id": "shared",
+            "label": "See what others share with them"
+          }
+        ]
+      },
+      {
+        "id": "sample-notes",
+        "name": "Sample Notes",
+        "kind": "web",
+        "redirectUris": [
+          "https://sample-notes.example.com/auth/callback"
+        ],
+        "postLogoutUris": [
+          "https://sample-notes.example.com"
+        ],
+        "clientAuth": "none",
+        "idTokenSeconds": 60,
+        "accessTokenSeconds": 600,
+        "refreshIdleDays": 0,
+        "refreshMaxDays": 0,
+        "consent": "implicit",
+        "multiUser": false,
+        "eventsUrl": "http://sample-notes:3000",
+        "sessionLogout": false,
+        "enabled": true,
+        "updatedAt": 1796300088272,
+        "hasSecret": false,
+        "builtin": true,
+        "people": 1,
+        "scopes": [
+          {
+            "id": "view",
+            "label": "Read the shared notes"
+          },
+          {
+            "id": "edit",
+            "label": "Write and change notes"
+          },
+          {
+            "id": "share",
+            "label": "Share notes with others"
+          },
+          {
+            "id": "archive",
+            "label": "Archive old notes"
+          },
+          {
+            "id": "export",
+            "label": "Export every note"
+          },
+          {
+            "id": "purge",
+            "label": "Empty the bin for everyone"
+          }
+        ]
+      },
+      {
+        "id": "ownwing-ios",
+        "name": "OwnWing app",
+        "kind": "native",
+        "redirectUris": [
+          "ownwing://auth/callback"
+        ],
+        "postLogoutUris": [],
+        "clientAuth": "none",
+        "idTokenSeconds": 300,
+        "accessTokenSeconds": 600,
+        "refreshIdleDays": 60,
+        "refreshMaxDays": 180,
+        "consent": "implicit",
+        "multiUser": true,
+        "sessionLogout": false,
+        "enabled": true,
+        "updatedAt": 1796300088267,
+        "hasSecret": false,
+        "builtin": true,
+        "people": 0,
+        "scopes": []
+      },
+      {
+        "id": "ownwing-desktop",
+        "name": "OwnWing for Mac and Windows",
+        "kind": "native",
+        "redirectUris": [
+          "ownwing-desktop://auth/callback",
+          "http://127.0.0.1/auth/callback"
+        ],
+        "postLogoutUris": [],
+        "clientAuth": "none",
+        "idTokenSeconds": 300,
+        "accessTokenSeconds": 600,
+        "refreshIdleDays": 60,
+        "refreshMaxDays": 180,
+        "consent": "implicit",
+        "multiUser": true,
+        "sessionLogout": false,
+        "enabled": true,
+        "updatedAt": 1796300088267,
+        "hasSecret": false,
+        "builtin": true,
+        "people": 0,
+        "scopes": []
+      },
+      {
+        "id": "mcp",
+        "name": "MCP gateway",
+        "kind": "web",
+        "redirectUris": [
+          "https://mcp.example.com/auth/callback"
+        ],
+        "postLogoutUris": [],
+        "clientAuth": "secret",
+        "updatedAt": 1796300088267,
+        "idTokenSeconds": 60,
+        "accessTokenSeconds": 600,
+        "refreshIdleDays": 0,
+        "refreshMaxDays": 0,
+        "consent": "implicit",
+        "multiUser": true,
+        "sessionLogout": false,
+        "enabled": true,
+        "hasSecret": true,
+        "builtin": true,
+        "people": 0,
+        "scopes": []
+      },
+      {
+        "id": "status",
+        "name": "Status page",
+        "kind": "proxy",
+        "redirectUris": [
+          "https://status.example.com/.ownwing-auth/callback"
+        ],
+        "postLogoutUris": [
+          "https://status.example.com/"
+        ],
+        "clientAuth": "none",
+        "idTokenSeconds": 60,
+        "accessTokenSeconds": 600,
+        "refreshIdleDays": 0,
+        "refreshMaxDays": 0,
+        "consent": "implicit",
+        "multiUser": true,
+        "sessionLogout": false,
+        "enabled": true,
+        "updatedAt": 1796300088267,
+        "host": "status.example.com",
+        "allow": {
+          "admins": true,
+          "groups": [],
+          "people": []
+        },
+        "hasSecret": false,
+        "builtin": true,
+        "npmSnippet": "# OwnWing ID in front of this site (apps/auth/README.md, Protecting a site)\nauth_request /.ownwing-auth/check;\nauth_request_set $ownwing_user $upstream_http_x_ownwing_user;\nerror_page 401 = @ownwing_signin;\n\nlocation /.ownwing-auth/ {\n    auth_request off;\n    proxy_pass http://id:3000;\n    proxy_set_header Host $host;\n    proxy_set_header X-Forwarded-Proto $scheme;\n    proxy_set_header X-Real-IP $remote_addr;\n}\n\nlocation = /.ownwing-auth/check {\n    internal;\n    auth_request off;\n    proxy_pass http://id:3000/.ownwing-auth/check;\n    proxy_pass_request_body off;\n    proxy_set_header Content-Length \"\";\n    proxy_set_header Host $host;\n    proxy_set_header X-Original-URI $request_uri;\n    proxy_set_header X-Forwarded-Proto $scheme;\n}\n\nlocation @ownwing_signin {\n    auth_request off;\n    add_header Cache-Control \"no-store\" always;\n    return 302 https://$host/.ownwing-auth/start$request_uri;\n}\n",
+        "people": 1,
+        "scopes": []
+      }
+    ]
+  }
+}

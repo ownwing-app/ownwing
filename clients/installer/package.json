@@ -1,0 +1,41 @@
+{
+  "name": "ownwing",
+  "version": "0.1.1",
+  "description": "OwnWing, your agentic private cloud: your coding agent installs it (npx ownwing install, then /ownwing init) and your AI agents use it through MCP.",
+  "license": "MIT",
+  "homepage": "https://ownwing.app",
+  "bugs": {
+    "url": "https://github.com/ownwing-app/ownwing/issues"
+  },
+  "type": "module",
+  "bin": {
+    "ownwing": "bin/ownwing.mjs"
+  },
+  "files": [
+    "bin/",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "self-hosted",
+    "private-cloud",
+    "nas",
+    "photos",
+    "files",
+    "calendar",
+    "mcp",
+    "claude-code",
+    "codex",
+    "agent-skills"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ownwing-app/ownwing.git",
+    "directory": "clients/installer"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

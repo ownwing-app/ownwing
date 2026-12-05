@@ -1,0 +1,89 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "title": "Gradients",
+  "state": { "dark": false },
+  "data": {
+    "months": { "value": [{ "m": "Jul", "v": 12 }, { "m": "Aug", "v": 18 }, { "m": "Sep", "v": 15 }, { "m": "Oct", "v": 24 }, { "m": "Nov", "v": 21 }, { "m": "Dec", "v": 30 }] }
+  },
+  "body": {
+    "type": "scroll",
+    "children": [
+      {
+        "type": "vstack", "spacing": "lg", "padding": "lg", "align": "stretch", "maxWidth": "readable",
+        "children": [
+          {
+            "type": "vstack", "spacing": "xs", "align": "start", "padding": "xl", "cornerRadius": "sheet",
+            "background": { "gradient": { "kind": "linear", "angle": 135, "stops": [{ "color": "accent", "at": 0 }, { "color": "indigo", "at": 1 }] } },
+            "children": [
+              { "type": "text", "text": "Hello, Ada", "style": "largeTitle", "weight": "bold" },
+              { "type": "text", "text": "Text on a gradient takes the ink that reads best on its average colour: the tokens follow the theme.", "style": "callout", "color": "ink2" }
+            ]
+          },
+          {
+            "type": "grid", "columns": "adaptive", "minColumnWidth": 150, "spacing": "md",
+            "children": [
+              {
+                "type": "vstack", "spacing": "xs", "align": "start", "padding": "md", "cornerRadius": "card",
+                "background": { "gradient": { "kind": "linear", "angle": 180, "stops": [{ "color": "accentSoft", "at": 0 }, { "color": "surface", "at": 1 }] } },
+                "a11y": { "label": "Balance: 4,210 euros" },
+                "children": [
+                  { "type": "text", "text": "Balance", "style": "footnote", "color": "ink3" },
+                  { "type": "text", "text": "4,210", "style": "title2", "weight": "bold", "monospacedDigits": true }
+                ]
+              },
+              {
+                "type": "vstack", "spacing": "xs", "align": "start", "padding": "md", "cornerRadius": "card",
+                "background": { "gradient": { "kind": "radial", "center": { "x": 0.2, "y": 0 }, "radius": 1, "stops": [{ "color": "orange", "at": 0 }, { "color": "red", "at": 1 }] } },
+                "a11y": { "label": "Overdue: 3 invoices" },
+                "children": [
+                  { "type": "text", "text": "Overdue", "style": "footnote" },
+                  { "type": "text", "text": "3 invoices", "style": "title2", "weight": "bold" }
+                ]
+              },
+              {
+                "type": "vstack", "spacing": "xs", "align": "start", "padding": "md", "cornerRadius": "card",
+                "background": { "gradient": { "kind": "linear", "angle": 90, "stops": [{ "color": "#0F766E", "at": 0 }, { "color": "#34D399", "at": 0.6 }, { "color": "#FDE68A", "at": 1 }] } },
+                "a11y": { "label": "Paid this month: 12 invoices" },
+                "children": [
+                  { "type": "text", "text": "Paid", "style": "footnote" },
+                  { "type": "text", "text": "12 invoices", "style": "title2", "weight": "bold" }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "hstack", "spacing": "md", "align": "center",
+            "children": [
+              { "type": "shape", "shape": "circle", "width": 56, "height": 56, "fill": { "gradient": { "kind": "radial", "stops": [{ "color": "yellow", "at": 0 }, { "color": "orange", "at": 1 }] } } },
+              { "type": "shape", "shape": "rounded", "radius": "control", "width": 96, "height": 56, "fill": { "gradient": { "kind": "linear", "angle": 90, "stops": [{ "color": "pink", "at": 0 }, { "color": "purple", "at": 1 }] } } },
+              { "type": "path", "d": "M 0 40 L 20 10 L 40 40 Z", "viewBox": [40, 40], "width": 48, "height": 48, "fill": { "gradient": { "kind": "linear", "angle": 180, "stops": [{ "color": "mint", "at": 0 }, { "color": "teal", "at": 1 }] } } },
+              { "type": "spacer" }
+            ]
+          },
+          {
+            "type": "button", "label": "Get started", "icon": "play", "style": "primary", "size": "large",
+            "background": { "gradient": { "kind": "linear", "angle": 90, "stops": [{ "color": "blue", "at": 0 }, { "color": "purple", "at": 1 }] } },
+            "action": { "do": "toast", "message": "Welcome!" }
+          },
+          {
+            "type": "vstack", "spacing": "sm", "align": "stretch", "padding": "md", "background": "surface", "cornerRadius": "card",
+            "children": [
+              { "type": "text", "text": "Hours per month", "style": "headline" },
+              {
+                "type": "chart", "kind": "area", "data": "=data.months", "x": "=item.m", "y": "=item.v", "height": 180,
+                "colors": [{ "gradient": { "kind": "linear", "angle": 180, "stops": [{ "color": "accent", "at": 0 }, { "color": "#1068F000", "at": 1 }] } }],
+                "a11y": { "label": "Hours per month, July to December, rising from 12 to 30" }
+              },
+              {
+                "type": "chart", "kind": "bar", "data": "=data.months", "x": "=item.m", "y": "=item.v", "height": 140,
+                "colors": [{ "gradient": { "kind": "linear", "angle": 180, "stops": [{ "color": "teal", "at": 0 }, { "color": "blue", "at": 1 }] } }],
+                "a11y": { "label": "The same hours as bars" }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

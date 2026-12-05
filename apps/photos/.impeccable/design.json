@@ -1,0 +1,843 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T05:00:18+00:00",
+  "title": "Design System: Photos",
+  "extensions": {
+    "colorMeta": {
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Console Grey",
+        "canonical": "oklch(0.925 0.004 300)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 300)",
+          "oklch(0.27 0.004 300)",
+          "oklch(0.39 0.004 300)",
+          "oklch(0.51 0.004 300)",
+          "oklch(0.63 0.004 300)",
+          "oklch(0.75 0.004 300)",
+          "oklch(0.86 0.004 300)",
+          "oklch(0.95 0.004 300)"
+        ],
+        "dark": "oklch(0.13 0.004 285)"
+      },
+      "shell": {
+        "role": "neutral",
+        "displayName": "Shell Grey",
+        "canonical": "oklch(0.962 0.003 300)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 300)",
+          "oklch(0.27 0.003 300)",
+          "oklch(0.39 0.003 300)",
+          "oklch(0.51 0.003 300)",
+          "oklch(0.63 0.003 300)",
+          "oklch(0.75 0.003 300)",
+          "oklch(0.86 0.003 300)",
+          "oklch(0.95 0.003 300)"
+        ],
+        "dark": "oklch(0.165 0.004 285)"
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Card White",
+        "canonical": "oklch(0.996 0.001 300)",
+        "tonalRamp": [
+          "oklch(0.15 0.001 300)",
+          "oklch(0.27 0.001 300)",
+          "oklch(0.39 0.001 300)",
+          "oklch(0.51 0.001 300)",
+          "oklch(0.63 0.001 300)",
+          "oklch(0.75 0.001 300)",
+          "oklch(0.86 0.001 300)",
+          "oklch(0.95 0.001 300)"
+        ],
+        "dark": "oklch(0.205 0.005 285)"
+      },
+      "surface-2": {
+        "role": "neutral",
+        "displayName": "Well Grey",
+        "canonical": "oklch(0.955 0.003 300)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 300)",
+          "oklch(0.27 0.003 300)",
+          "oklch(0.39 0.003 300)",
+          "oklch(0.51 0.003 300)",
+          "oklch(0.63 0.003 300)",
+          "oklch(0.75 0.003 300)",
+          "oklch(0.86 0.003 300)",
+          "oklch(0.95 0.003 300)"
+        ],
+        "dark": "oklch(0.245 0.005 285)"
+      },
+      "surface-3": {
+        "role": "neutral",
+        "displayName": "Deep Well",
+        "canonical": "oklch(0.925 0.004 300)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 300)",
+          "oklch(0.27 0.004 300)",
+          "oklch(0.39 0.004 300)",
+          "oklch(0.51 0.004 300)",
+          "oklch(0.63 0.004 300)",
+          "oklch(0.75 0.004 300)",
+          "oklch(0.86 0.004 300)",
+          "oklch(0.95 0.004 300)"
+        ],
+        "dark": "oklch(0.29 0.006 285)"
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(0.915 0.004 300)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 300)",
+          "oklch(0.27 0.004 300)",
+          "oklch(0.39 0.004 300)",
+          "oklch(0.51 0.004 300)",
+          "oklch(0.63 0.004 300)",
+          "oklch(0.75 0.004 300)",
+          "oklch(0.86 0.004 300)",
+          "oklch(0.95 0.004 300)"
+        ],
+        "dark": "oklch(0.285 0.006 285)"
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Firm Hairline",
+        "canonical": "oklch(0.86 0.005 300)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 300)",
+          "oklch(0.27 0.005 300)",
+          "oklch(0.39 0.005 300)",
+          "oklch(0.51 0.005 300)",
+          "oklch(0.63 0.005 300)",
+          "oklch(0.75 0.005 300)",
+          "oklch(0.86 0.005 300)",
+          "oklch(0.95 0.005 300)"
+        ],
+        "dark": "oklch(0.36 0.007 285)"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(0.2 0.006 285)",
+        "tonalRamp": [
+          "oklch(0.15 0.006 285)",
+          "oklch(0.27 0.006 285)",
+          "oklch(0.39 0.006 285)",
+          "oklch(0.51 0.006 285)",
+          "oklch(0.63 0.006 285)",
+          "oklch(0.75 0.006 285)",
+          "oklch(0.86 0.006 285)",
+          "oklch(0.95 0.006 285)"
+        ],
+        "dark": "oklch(0.965 0.002 285)"
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink Two",
+        "canonical": "oklch(0.44 0.008 285)",
+        "tonalRamp": [
+          "oklch(0.15 0.008 285)",
+          "oklch(0.27 0.008 285)",
+          "oklch(0.39 0.008 285)",
+          "oklch(0.51 0.008 285)",
+          "oklch(0.63 0.008 285)",
+          "oklch(0.75 0.008 285)",
+          "oklch(0.86 0.008 285)",
+          "oklch(0.95 0.008 285)"
+        ],
+        "dark": "oklch(0.8 0.005 285)"
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink Three",
+        "canonical": "oklch(0.54 0.008 285)",
+        "tonalRamp": [
+          "oklch(0.15 0.008 285)",
+          "oklch(0.27 0.008 285)",
+          "oklch(0.39 0.008 285)",
+          "oklch(0.51 0.008 285)",
+          "oklch(0.63 0.008 285)",
+          "oklch(0.75 0.008 285)",
+          "oklch(0.86 0.008 285)",
+          "oklch(0.95 0.008 285)"
+        ],
+        "dark": "oklch(0.68 0.006 285)"
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "Console Black",
+        "canonical": "oklch(0.2 0.006 285)",
+        "tonalRamp": [
+          "oklch(0.15 0.006 285)",
+          "oklch(0.27 0.006 285)",
+          "oklch(0.39 0.006 285)",
+          "oklch(0.51 0.006 285)",
+          "oklch(0.63 0.006 285)",
+          "oklch(0.75 0.006 285)",
+          "oklch(0.86 0.006 285)",
+          "oklch(0.95 0.006 285)"
+        ],
+        "dark": "oklch(0.965 0.002 285)"
+      },
+      "primary-hover": {
+        "role": "primary",
+        "displayName": "Console Black, hover",
+        "canonical": "oklch(0.3 0.006 285)",
+        "tonalRamp": [
+          "oklch(0.15 0.006 285)",
+          "oklch(0.27 0.006 285)",
+          "oklch(0.39 0.006 285)",
+          "oklch(0.51 0.006 285)",
+          "oklch(0.63 0.006 285)",
+          "oklch(0.75 0.006 285)",
+          "oklch(0.86 0.006 285)",
+          "oklch(0.95 0.006 285)"
+        ],
+        "dark": "oklch(0.88 0.003 285)"
+      },
+      "primary-ink": {
+        "role": "primary",
+        "displayName": "On Black",
+        "canonical": "oklch(0.99 0 0)",
+        "tonalRamp": [
+          "oklch(0.15 0 0)",
+          "oklch(0.27 0 0)",
+          "oklch(0.39 0 0)",
+          "oklch(0.51 0 0)",
+          "oklch(0.63 0 0)",
+          "oklch(0.75 0 0)",
+          "oklch(0.86 0 0)",
+          "oklch(0.95 0 0)"
+        ],
+        "dark": "oklch(0.18 0.005 285)"
+      },
+      "accent": {
+        "role": "secondary",
+        "displayName": "Owner Accent (default Yellow)",
+        "canonical": "oklch(0.86 0.17 95)",
+        "tonalRamp": [
+          "oklch(0.15 0.17 95)",
+          "oklch(0.27 0.17 95)",
+          "oklch(0.39 0.17 95)",
+          "oklch(0.51 0.17 95)",
+          "oklch(0.63 0.17 95)",
+          "oklch(0.75 0.17 95)",
+          "oklch(0.86 0.17 95)",
+          "oklch(0.95 0.17 95)"
+        ],
+        "dark": "oklch(0.86 0.17 95)",
+        "choices": {
+          "yellow": "oklch(0.86 0.17 95) (default; ink oklch(0.22 0.03 85), text oklch(0.52 0.12 80))",
+          "orange": "--ah 37 / --ac 0.2",
+          "rose": "5 / 0.2",
+          "violet": "290 / 0.21",
+          "blue": "258 / 0.19",
+          "teal": "190 / 0.12",
+          "emerald": "158 / 0.15",
+          "amber": "70 / 0.16",
+          "graphite": "oklch(0.32 0.01 285) override"
+        },
+        "note": "Non-yellow accents derive from --ah/--ac: accent oklch(0.66 ac ah), accent-2 oklch(0.58 ac*1.05 ah-10), accent-text oklch(0.52 ac ah), accent-ink white. Stored per device in localStorage photos-accent, applied before first paint."
+      },
+      "accent-2": {
+        "role": "secondary",
+        "displayName": "Accent Deep Gold",
+        "canonical": "oklch(0.8 0.17 78)",
+        "tonalRamp": [
+          "oklch(0.15 0.17 78)",
+          "oklch(0.27 0.17 78)",
+          "oklch(0.39 0.17 78)",
+          "oklch(0.51 0.17 78)",
+          "oklch(0.63 0.17 78)",
+          "oklch(0.75 0.17 78)",
+          "oklch(0.86 0.17 78)",
+          "oklch(0.95 0.17 78)"
+        ]
+      },
+      "accent-hover": {
+        "role": "secondary",
+        "displayName": "Accent Hover",
+        "canonical": "oklch(0.82 0.17 92)",
+        "tonalRamp": [
+          "oklch(0.15 0.17 92)",
+          "oklch(0.27 0.17 92)",
+          "oklch(0.39 0.17 92)",
+          "oklch(0.51 0.17 92)",
+          "oklch(0.63 0.17 92)",
+          "oklch(0.75 0.17 92)",
+          "oklch(0.86 0.17 92)",
+          "oklch(0.95 0.17 92)"
+        ],
+        "dark": "oklch(0.9 0.16 95)"
+      },
+      "accent-ink": {
+        "role": "secondary",
+        "displayName": "On Accent",
+        "canonical": "oklch(0.22 0.03 85)",
+        "tonalRamp": [
+          "oklch(0.15 0.03 85)",
+          "oklch(0.27 0.03 85)",
+          "oklch(0.39 0.03 85)",
+          "oklch(0.51 0.03 85)",
+          "oklch(0.63 0.03 85)",
+          "oklch(0.75 0.03 85)",
+          "oklch(0.86 0.03 85)",
+          "oklch(0.95 0.03 85)"
+        ]
+      },
+      "accent-soft": {
+        "role": "secondary",
+        "displayName": "Accent Soft",
+        "canonical": "oklch(0.96 0.06 98)",
+        "tonalRamp": [
+          "oklch(0.15 0.06 98)",
+          "oklch(0.27 0.06 98)",
+          "oklch(0.39 0.06 98)",
+          "oklch(0.51 0.06 98)",
+          "oklch(0.63 0.06 98)",
+          "oklch(0.75 0.06 98)",
+          "oklch(0.86 0.06 98)",
+          "oklch(0.95 0.06 98)"
+        ],
+        "dark": "oklch(0.32 0.07 95)"
+      },
+      "accent-text": {
+        "role": "secondary",
+        "displayName": "Accent Text Gold",
+        "canonical": "oklch(0.52 0.12 80)",
+        "tonalRamp": [
+          "oklch(0.15 0.12 80)",
+          "oklch(0.27 0.12 80)",
+          "oklch(0.39 0.12 80)",
+          "oklch(0.51 0.12 80)",
+          "oklch(0.63 0.12 80)",
+          "oklch(0.75 0.12 80)",
+          "oklch(0.86 0.12 80)",
+          "oklch(0.95 0.12 80)"
+        ],
+        "dark": "oklch(0.88 0.15 95)"
+      },
+      "accent-wash": {
+        "role": "secondary",
+        "displayName": "Accent Wash",
+        "canonical": "oklch(0.86 0.17 95 / 0.32)",
+        "tonalRamp": [
+          "oklch(0.15 0.17 95)",
+          "oklch(0.27 0.17 95)",
+          "oklch(0.39 0.17 95)",
+          "oklch(0.51 0.17 95)",
+          "oklch(0.63 0.17 95)",
+          "oklch(0.75 0.17 95)",
+          "oklch(0.86 0.17 95)",
+          "oklch(0.95 0.17 95)"
+        ],
+        "dark": "oklch(0.86 0.17 95 / 0.28)"
+      },
+      "up": {
+        "role": "tertiary",
+        "displayName": "Up Green",
+        "canonical": "oklch(0.55 0.15 150)",
+        "tonalRamp": [
+          "oklch(0.15 0.15 150)",
+          "oklch(0.27 0.15 150)",
+          "oklch(0.39 0.15 150)",
+          "oklch(0.51 0.15 150)",
+          "oklch(0.63 0.15 150)",
+          "oklch(0.75 0.15 150)",
+          "oklch(0.86 0.15 150)",
+          "oklch(0.95 0.15 150)"
+        ],
+        "dark": "oklch(0.76 0.15 150)"
+      },
+      "up-soft": {
+        "role": "tertiary",
+        "displayName": "Up Green Soft",
+        "canonical": "oklch(0.95 0.05 150)",
+        "tonalRamp": [
+          "oklch(0.15 0.05 150)",
+          "oklch(0.27 0.05 150)",
+          "oklch(0.39 0.05 150)",
+          "oklch(0.51 0.05 150)",
+          "oklch(0.63 0.05 150)",
+          "oklch(0.75 0.05 150)",
+          "oklch(0.86 0.05 150)",
+          "oklch(0.95 0.05 150)"
+        ],
+        "dark": "oklch(0.3 0.06 150)"
+      },
+      "danger": {
+        "role": "tertiary",
+        "displayName": "Danger Red",
+        "canonical": "oklch(0.56 0.2 25)",
+        "tonalRamp": [
+          "oklch(0.15 0.2 25)",
+          "oklch(0.27 0.2 25)",
+          "oklch(0.39 0.2 25)",
+          "oklch(0.51 0.2 25)",
+          "oklch(0.63 0.2 25)",
+          "oklch(0.75 0.2 25)",
+          "oklch(0.86 0.2 25)",
+          "oklch(0.95 0.2 25)"
+        ],
+        "dark": "oklch(0.72 0.17 25)"
+      },
+      "danger-soft": {
+        "role": "tertiary",
+        "displayName": "Danger Red Soft",
+        "canonical": "oklch(0.95 0.035 25)",
+        "tonalRamp": [
+          "oklch(0.15 0.035 25)",
+          "oklch(0.27 0.035 25)",
+          "oklch(0.39 0.035 25)",
+          "oklch(0.51 0.035 25)",
+          "oklch(0.63 0.035 25)",
+          "oklch(0.75 0.035 25)",
+          "oklch(0.86 0.035 25)",
+          "oklch(0.95 0.035 25)"
+        ],
+        "dark": "oklch(0.3 0.07 25)"
+      },
+      "scrim": {
+        "role": "neutral",
+        "displayName": "Scrim",
+        "canonical": "oklch(0.15 0.006 285 / 0.32)",
+        "tonalRamp": [
+          "oklch(0.15 0.006 285)",
+          "oklch(0.27 0.006 285)",
+          "oklch(0.39 0.006 285)",
+          "oklch(0.51 0.006 285)",
+          "oklch(0.63 0.006 285)",
+          "oklch(0.75 0.006 285)",
+          "oklch(0.86 0.006 285)",
+          "oklch(0.95 0.006 285)"
+        ],
+        "dark": "oklch(0 0 0 / 0.5)"
+      },
+      "tile-empty": {
+        "role": "neutral",
+        "displayName": "Empty Tile",
+        "canonical": "oklch(0.925 0.004 300)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 300)",
+          "oklch(0.27 0.004 300)",
+          "oklch(0.39 0.004 300)",
+          "oklch(0.51 0.004 300)",
+          "oklch(0.63 0.004 300)",
+          "oklch(0.75 0.004 300)",
+          "oklch(0.86 0.004 300)",
+          "oklch(0.95 0.004 300)"
+        ],
+        "dark": "oklch(0.225 0.005 285)"
+      },
+      "darkroom": {
+        "role": "neutral",
+        "displayName": "Darkroom",
+        "canonical": "oklch(0.1 0.003 285)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 285)",
+          "oklch(0.27 0.003 285)",
+          "oklch(0.39 0.003 285)",
+          "oklch(0.51 0.003 285)",
+          "oklch(0.63 0.003 285)",
+          "oklch(0.75 0.003 285)",
+          "oklch(0.86 0.003 285)",
+          "oklch(0.95 0.003 285)"
+        ]
+      },
+      "darkroom-2": {
+        "role": "neutral",
+        "displayName": "Darkroom Panel",
+        "canonical": "oklch(0.165 0.004 285)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 285)",
+          "oklch(0.27 0.004 285)",
+          "oklch(0.39 0.004 285)",
+          "oklch(0.51 0.004 285)",
+          "oklch(0.63 0.004 285)",
+          "oklch(0.75 0.004 285)",
+          "oklch(0.86 0.004 285)",
+          "oklch(0.95 0.004 285)"
+        ]
+      },
+      "darkroom-3": {
+        "role": "neutral",
+        "displayName": "Darkroom Raised",
+        "canonical": "oklch(0.22 0.005 285)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 285)",
+          "oklch(0.27 0.005 285)",
+          "oklch(0.39 0.005 285)",
+          "oklch(0.51 0.005 285)",
+          "oklch(0.63 0.005 285)",
+          "oklch(0.75 0.005 285)",
+          "oklch(0.86 0.005 285)",
+          "oklch(0.95 0.005 285)"
+        ]
+      },
+      "darkroom-ink": {
+        "role": "neutral",
+        "displayName": "Darkroom Ink",
+        "canonical": "oklch(0.965 0.002 285)",
+        "tonalRamp": [
+          "oklch(0.15 0.002 285)",
+          "oklch(0.27 0.002 285)",
+          "oklch(0.39 0.002 285)",
+          "oklch(0.51 0.002 285)",
+          "oklch(0.63 0.002 285)",
+          "oklch(0.75 0.002 285)",
+          "oklch(0.86 0.002 285)",
+          "oklch(0.95 0.002 285)"
+        ]
+      },
+      "darkroom-ink-2": {
+        "role": "neutral",
+        "displayName": "Darkroom Ink Two",
+        "canonical": "oklch(0.76 0.005 285)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 285)",
+          "oklch(0.27 0.005 285)",
+          "oklch(0.39 0.005 285)",
+          "oklch(0.51 0.005 285)",
+          "oklch(0.63 0.005 285)",
+          "oklch(0.75 0.005 285)",
+          "oklch(0.86 0.005 285)",
+          "oklch(0.95 0.005 285)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The library greeting, word-by-word blur reveal; 36px on phones."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles via the page header, one per page; 30px on phones."
+      },
+      "figure-count": {
+        "displayName": "Figure Count",
+        "purpose": "Search result count; 24px on phones."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "Section headings."
+      },
+      "sheet-title": {
+        "displayName": "Sheet Title",
+        "purpose": "Sheet titles."
+      },
+      "dateline": {
+        "displayName": "Dateline",
+        "purpose": "Day-story headings in the grid; 15/14px when dense."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card titles (18px on albums), Desk headings, viewer caption dateline."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All running UI text; inputs 16px."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Buttons, menu items; nav items 14px/520."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Card meta, counts, list explanations, field labels."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Desk category pills, menu group labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-sm",
+        "value": "0 1px 2px hsl(285 10% 20% / 0.04)",
+        "purpose": "Reserved small shadow."
+      },
+      {
+        "name": "shadow-md",
+        "value": "0 2px 4px hsl(285 10% 20% / 0.04), 0 10px 24px -8px hsl(285 10% 20% / 0.12)",
+        "purpose": "Hovered cards (with a 3px lift), focused search pill, map count."
+      },
+      {
+        "name": "shadow-lg",
+        "value": "0 6px 12px hsl(285 10% 20% / 0.06), 0 28px 60px -12px hsl(285 10% 20% / 0.22)",
+        "purpose": "Menus, popovers, sheets, selection bar, toasts, login card."
+      },
+      {
+        "name": "shadow-ind",
+        "value": "0 6px 16px -6px oklch(0 0 0 / 0.45)",
+        "purpose": "Sliding nav pill and circle (0.7 alpha in dark)."
+      },
+      {
+        "name": "shadow-btn-primary",
+        "value": "0 10px 22px -12px oklch(0 0 0 / .55)",
+        "purpose": "Primary buttons."
+      },
+      {
+        "name": "shadow-accent-glow",
+        "value": "0 18px 40px -16px color-mix(in oklch, var(--accent) 70%, transparent), inset 0 1px 0 oklch(1 0 0 / 0.25)",
+        "purpose": "The memory hero card."
+      },
+      {
+        "name": "shadow-tabbar",
+        "value": "0 18px 40px -18px oklch(0 0 0 / .45)",
+        "purpose": "Phone tab bar pill."
+      },
+      {
+        "name": "shadow-tile-tick",
+        "value": "0 0 0 2px var(--surface), 0 4px 10px -4px oklch(0 0 0 / .4)",
+        "purpose": "Selection tick on a photo tile."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out / photos.out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Anything arriving or settling; GSAP default (0.28s)."
+      },
+      {
+        "name": "ease-in-out / photos.inOut",
+        "value": "cubic-bezier(0.77, 0, 0.175, 1)",
+        "purpose": "Sliding indicators (0.42s) and nav label colour."
+      },
+      {
+        "name": "ease-drawer",
+        "value": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "purpose": "Phone sheets and caption panel sliding up (0.36s)."
+      },
+      {
+        "name": "blur-text",
+        "value": "from opacity 0, y 10, blur(10px); 0.7s; stagger 0.07s",
+        "purpose": "Page titles word by word."
+      },
+      {
+        "name": "enter-cascade",
+        "value": "from y 18, scale 0.985, opacity 0, blur(8px); 0.65s; stagger 0.06s (0.5s cap)",
+        "purpose": "Cards marked data-enter; only newcomers animate; never over first paint."
+      },
+      {
+        "name": "page-transition",
+        "value": "View Transition 340ms; forward: old -24px + blur(3px) out 220ms, new from +32px; back mirrored; same-level: fade/scale .99 out 170ms, rise 6px in 260ms",
+        "purpose": "Page changes; the frame (top, side, edge, tab bar) stays still."
+      },
+      {
+        "name": "theme-spread",
+        "value": "760ms cubic-bezier(0.65, 0, 0.35, 1), radial mask with 120px soft edge from the triggering control",
+        "purpose": "Light/dark switch; fade under reduced motion."
+      },
+      {
+        "name": "accent-fade",
+        "value": "View Transition cross-fade 320ms ease",
+        "purpose": "Accent changes."
+      },
+      {
+        "name": "menu-pop",
+        "value": "scale .95 to 1, 170ms ease-out from trigger origin; out 120ms",
+        "purpose": "Menus and popovers."
+      },
+      {
+        "name": "dialog-in",
+        "value": "from translateY(8px) scale(.985) blur(4px), 240ms; out 150ms",
+        "purpose": "Desktop sheets."
+      },
+      {
+        "name": "press",
+        "value": "scale 0.97 over 140ms (0.94 icon buttons)",
+        "purpose": "Every pressable; off under reduced motion."
+      },
+      {
+        "name": "hover-lift",
+        "value": "translate 0 -3px + shadow-md, 200ms",
+        "purpose": "Interactive cards on fine pointers."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animations and transitions 0.001ms; no press scale, no lift; page VTs skipped",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "max-width: 767px"
+      },
+      {
+        "name": "desktop-frame",
+        "value": "min-width: 768px"
+      },
+      {
+        "name": "nav-icons-only",
+        "value": "768px to 1239px"
+      },
+      {
+        "name": "compact-top",
+        "value": "768px to 999px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action on a screen or sheet: black pill.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Merge 3</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;border:0;border-radius:999px;font:560 14.5px/1 var(--font);cursor:pointer;transition:background-color .16s,scale .14s cubic-bezier(0.23,1,0.32,1)}.ds-btn:active{scale:.97}.ds-btn:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}.ds-btn-primary{background:var(--primary);color:var(--primary-ink);box-shadow:0 10px 22px -12px oklch(0 0 0 / .55)}.ds-btn-primary:hover{background:var(--primary-hover)}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action beside a primary.",
+      "html": "<button class=\"ds-btn-ghost\">Cancel</button>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;height:46px;padding:0 22px;border-radius:999px;background:var(--surface);color:var(--ink);border:1px solid color-mix(in oklch,var(--line) 60%,transparent);font:560 14.5px/1 var(--font);cursor:pointer;transition:background-color .16s,scale .14s}.ds-btn-ghost:hover{background:var(--surface-2)}.ds-btn-ghost:active{scale:.97}.ds-btn-ghost:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Labelled text field; accent-text border and accent-soft halo on focus.",
+      "html": "<label class=\"ds-field\"><span>Album name</span><input placeholder=\"Summer in Gaspésie\"></label>",
+      "css": ".ds-field{display:grid;gap:6px}.ds-field span{font:560 13px var(--font);color:var(--ink-2)}.ds-field input{min-height:48px;padding:0 16px;border-radius:14px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font:400 16px var(--font);outline:0;transition:border-color .15s,box-shadow .15s}.ds-field input:focus{border-color:var(--accent-text);box-shadow:0 0 0 4px var(--accent-soft)}"
+    },
+    {
+      "name": "Sections Nav Pill",
+      "kind": "nav",
+      "refersTo": "nav-pill",
+      "description": "Floating 56px pill; the active item sits on a black pill that glides between items.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-item on\">Library</a><a class=\"ds-nav-item\">People</a><a class=\"ds-nav-item\">Places</a><a class=\"ds-nav-item\">Albums</a></nav>",
+      "css": ".ds-nav{display:inline-flex;align-items:center;height:56px;padding:6px;border-radius:999px;background:var(--surface);border:1px solid color-mix(in oklch,var(--line) 60%,transparent)}.ds-nav-item{display:flex;align-items:center;height:44px;padding:0 14px;border-radius:999px;font:520 14px var(--font);color:var(--ink-2);cursor:pointer;transition:color .42s cubic-bezier(0.77,0,0.175,1),background-color .42s cubic-bezier(0.77,0,0.175,1)}.ds-nav-item:hover{color:var(--ink)}.ds-nav-item.on{background:var(--primary);color:var(--primary-ink);box-shadow:0 6px 16px -6px oklch(0 0 0 / .45)}.ds-nav-item:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "chip",
+      "refersTo": "segmented-selected",
+      "description": "Density switch: pill track, selected option black.",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\"><button aria-checked=\"true\">Stories</button><button>Days</button><button>Months</button></div>",
+      "css": ".ds-seg{display:inline-flex;gap:2px;padding:4px;border-radius:999px;background:var(--surface);border:1px solid color-mix(in oklch,var(--line) 60%,transparent)}.ds-seg button{height:34px;padding:0 15px;border:0;border-radius:999px;background:none;font:560 13.5px var(--font);color:var(--ink-2);cursor:pointer;transition:background-color .3s cubic-bezier(0.77,0,0.175,1),color .3s}.ds-seg button:hover{color:var(--ink)}.ds-seg button[aria-checked=\"true\"]{background:var(--primary);color:var(--primary-ink)}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Search suggestion; fills black on hover.",
+      "html": "<button class=\"ds-chip\">Beach at sunset</button>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;height:38px;padding:0 16px;border:0;border-radius:999px;background:var(--surface-2);color:var(--ink);font:520 14px var(--font);cursor:pointer;transition:background-color .15s,color .15s}.ds-chip:hover{background:var(--primary);color:var(--primary-ink)}.ds-chip:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}"
+    },
+    {
+      "name": "Photo Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Album/folder/memory card: inset photo at 16px inside a white 24px card; lifts on hover.",
+      "html": "<a class=\"ds-card\"><span class=\"ds-card-photo\"></span><span class=\"ds-card-title\">Montréal, winter</span><span class=\"ds-card-meta\">214 photos · Jan 2025</span></a>",
+      "css": ".ds-card{display:grid;gap:12px;width:260px;padding:10px 10px 16px;border-radius:24px;background:var(--surface);border:1px solid color-mix(in oklch,var(--line) 60%,transparent);color:var(--ink);cursor:pointer;transition:translate .2s cubic-bezier(0.23,1,0.32,1),box-shadow .2s}.ds-card:hover{translate:0 -3px;box-shadow:0 2px 4px hsl(285 10% 20% / .04),0 10px 24px -8px hsl(285 10% 20% / .12)}.ds-card-photo{display:block;aspect-ratio:3/2;border-radius:16px;background:linear-gradient(160deg,oklch(0.7 0.06 230),oklch(0.45 0.05 250))}.ds-card-title{padding:0 8px;font:620 16px/1.25 var(--font);letter-spacing:-.015em}.ds-card-meta{padding:0 8px;margin-top:-10px;font:500 13px var(--font);color:var(--ink-3);font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Memory Hero Card",
+      "kind": "card",
+      "refersTo": "memory-hero",
+      "description": "The one accent gradient card per screen: the first on-this-day memory.",
+      "html": "<a class=\"ds-hero\"><span class=\"ds-hero-photo\"></span><span class=\"ds-hero-title\">A year ago today</span><span class=\"ds-hero-meta\">Snowdon, 2025 · 8 photos</span></a>",
+      "css": ".ds-hero{position:relative;display:grid;gap:12px;width:340px;padding:10px 10px 16px;border-radius:24px;color:var(--accent-ink);background:linear-gradient(160deg,var(--accent),var(--accent-2));box-shadow:0 18px 40px -16px color-mix(in oklch,var(--accent) 70%,transparent),inset 0 1px 0 oklch(1 0 0 / .25);cursor:pointer;transition:translate .2s cubic-bezier(0.23,1,0.32,1)}.ds-hero:hover{translate:0 -3px}.ds-hero-photo{display:block;aspect-ratio:16/10;border-radius:16px;background:linear-gradient(160deg,oklch(0.4 0.03 260),oklch(0.25 0.02 260))}.ds-hero-title{padding:0 8px;font:620 16px/1.25 var(--font);letter-spacing:-.015em}.ds-hero-meta{padding:0 8px;margin-top:-10px;font:500 13px var(--font);color:color-mix(in oklch,var(--accent-ink) 82%,transparent)}"
+    },
+    {
+      "name": "Photo Tile",
+      "kind": "custom",
+      "refersTo": "photo-tile",
+      "description": "Grid tile ghost-filled in the photo colour; selected state shrinks onto an accent wash with an accent tick.",
+      "html": "<div class=\"ds-tiles\"><span class=\"ds-tile\"></span><span class=\"ds-tile sel\"></span></div>",
+      "css": ".ds-tiles{display:flex;gap:6px}.ds-tile{position:relative;width:120px;height:120px;border-radius:8px;overflow:hidden;background:oklch(0.62 0.08 60);cursor:pointer;transition:transform .22s cubic-bezier(0.23,1,0.32,1)}.ds-tile:hover{transform:scale(1.03)}.ds-tile.sel{background:var(--accent-wash);box-shadow:inset 0 0 0 10px var(--accent-wash)}.ds-tile.sel::before{content:\"\";position:absolute;inset:8%;border-radius:6px;background:oklch(0.62 0.08 60)}.ds-tile.sel::after{content:\"\";position:absolute;right:7px;top:7px;width:22px;height:22px;border-radius:50%;background:var(--accent) var(--accent-tick) center/14px no-repeat;box-shadow:0 0 0 2px var(--surface),0 4px 10px -4px oklch(0 0 0 / .4)}"
+    },
+    {
+      "name": "Viewer Action Pill",
+      "kind": "custom",
+      "refersTo": "viewer-button",
+      "description": "Darkroom controls over the photo: dark pill at 82% with a white 8% hairline.",
+      "html": "<div class=\"ds-vbar\"><button class=\"ds-vbtn\" aria-label=\"Favorite\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"><path d=\"M8 14s-6-3.6-6-8.1A3.4 3.4 0 0 1 8 3.6a3.4 3.4 0 0 1 6 2.3C14 10.4 8 14 8 14z\"/></svg></button><button class=\"ds-vbtn on\" aria-label=\"Info\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"><circle cx=\"8\" cy=\"8\" r=\"6.5\"/><path d=\"M8 7.2v4M8 4.8v.1\" stroke-linecap=\"round\"/></svg></button></div>",
+      "css": ".ds-vbar{display:inline-flex;gap:2px;padding:5px;border-radius:999px;background:oklch(0.2 0.004 285 / .82);border:1px solid oklch(1 0 0 / .08)}.ds-vbtn{width:42px;height:42px;border:0;border-radius:50%;display:grid;place-items:center;background:none;color:var(--dark-ink);font:600 16px var(--font);cursor:pointer;transition:background-color .15s,scale .14s}.ds-vbtn:hover{background:oklch(1 0 0 / .1)}.ds-vbtn:active{scale:.93}.ds-vbtn.on{background:var(--dark-ink);color:var(--dark)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Calm Console, Developed",
+    "overview": "**Creative North Star: \"The Calm Console, Developed\"**\n\nPhotos is the suite's calm console, built around photographs. A grey canvas holds a lighter shell with 34px corners on desktop; floating white pills run along the top and down the left, each group with a black indicator that glides to wherever you are; white 24px cards sit on the shell. Black is structure (where you are, what you do next). One saturated accent, chosen by the owner (yellow by default), marks the single thing worth noticing on a screen. The photographs supply every other colour, so the chrome stays near-neutral and recedes.\n\nInside the grid the photos lead: tiles with 8px corners and quiet gutters, grouped into day stories under plain sentence-case datelines (\"Mile End, Tuesday, November 24\"), each tile painted in its photo's own average colour before the image arrives. Open a photo and the room changes: the viewer and editor are always a darkroom, whatever the theme, with dark pills of controls and an agency-style caption under the picture.\n\nMotion is the suite's grammar in GSAP and View Transitions: titles arrive word by word out of a blur, cards rise out of a blur in a cascade, indicators glide in 0.42s, pages slide under a frame that never moves, the theme spreads from the button that asked. Entrances never replay over the first paint, and every motion has a reduced-motion path in which content is simply there.",
+    "keyCharacteristics": [
+      "Three neutral layers: grey canvas, lighter shell (34px corners, 12px canvas margin), white pills and cards.",
+      "Floating pill chrome with a sliding black indicator (top sections, left collections, phone tab bar).",
+      "Black for structure and the main action; one owner-selected accent for the one highlight; photographs for everything else.",
+      "One accent gradient card per screen: the first \"on this day\" memory.",
+      "Photo tiles at 8px corners (6px on phones, 5px dense), ghost-filled in each photo's own colour.",
+      "The viewer and editor are a permanent darkroom.",
+      "Light by default; dark follows the system or the toggle; both first-class."
+    ],
+    "rules": [
+      {
+        "name": "The Owner's Accent Rule",
+        "body": "Emphasis reads `--accent` or one of its variants, never a literal hue, so all nine choices and both themes work. The choice is per device (`photos-accent`, `photos-theme` in localStorage), applied before first paint by the inline script in `index.html`, and picked from the accent dot in the left column or the More sheet on phones.",
+        "section": "colors"
+      },
+      {
+        "name": "The Legible Accent Rule",
+        "body": "The accent fill is for surfaces; marks on pale surfaces use accent-text. Focus rings, the caret, focused field borders and the person-name underline read `--accent-text`, because the default yellow fill is too light to draw a ring on white. Anything set on top of the accent (the mark's glyph, the avatar initial, hero card type, the selection tick through `--accent-tick`) reads `--accent-ink`: dark on yellow, white on the others. Never a literal white on the accent.",
+        "section": "colors"
+      },
+      {
+        "name": "The Black Is Structure Rule",
+        "body": "Black marks where you are and what you do next; the accent marks the one thing worth noticing. Do not swap them.",
+        "section": "colors"
+      },
+      {
+        "name": "The Photos Bring The Colour Rule",
+        "body": "Chrome stays in the neutral ramp. Colour on a screen comes from the photographs, the owner's accent, and the fixed state colours, nothing else.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every count, date and year a person reads as data uses tabular numerals (the `figures` utility or the counted classes).",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Labels, pills, datelines and headers are sentence case at normal tracking. There is no uppercase tracked label style.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Until Touched Rule",
+        "body": "Cards are flat at rest; they lift 3px with the Hover shadow only for a fine pointer on an interactive card. No backdrop blur anywhere.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Hero Rule",
+        "body": "Each screen has at most one accent gradient card. On the library it is the first \"on this day\" memory; every other card is white.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Darkroom Rule",
+        "body": "The viewer and the editor are always dark (darkroom ramp), whatever the theme. Their controls are dark pills at 82% over the photo with a 8% white hairline, and top and bottom gradient scrims keep text legible over any picture. This is the one place translucency belongs.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** build screens from white 24px cards on the shell, 16px apart, with at most one accent gradient card.",
+      "**Do** colour emphasis through `--accent` and its variants so every accent and both themes work.",
+      "**Do** use black (primary) for the main action, the active place and the selected option.",
+      "**Do** make everything pressable a full pill or circle; fields at 14px, menus at 20px, photo tiles at 8px (6px phone, 5px dense).",
+      "**Do** set every count, date and year in tabular figures.",
+      "**Do** use the motion grammar: photos.out (0.23, 1, 0.32, 1) for arrival, photos.inOut (0.77, 0, 0.175, 1) for indicators; word-by-word blur titles (y 10, blur 10px, 0.7s, 70ms per word); card blur-rise cascade (y 18, scale 0.985, blur 8px, 0.65s, 60ms stagger, 0.5s cap); page View Transitions under a still frame (push in from the right going deeper, from the left going back, 340ms); the theme spreading as a soft circle from its button (760ms); menus growing from their trigger (170ms); sheets out of a 4px blur (240ms).",
+      "**Do** keep the first paint complete (no entrance over boot) and give every motion a reduced-motion path.",
+      "**Do** keep the viewer and editor dark in both themes."
+    ],
+    "donts": [
+      "**Don't** hard-code a hue for emphasis, or let the accent stand in for good, bad or danger.",
+      "**Don't** add a second gradient or filled card to a screen.",
+      "**Don't** use backdrop blur, or translucency on the light console; translucent dark pills belong only to the darkroom over a photo.",
+      "**Don't** add uppercase tracked labels or eyebrows above titles.",
+      "**Don't** add square or slightly rounded buttons; buttons are pills.",
+      "**Don't** let chrome compete with the photos: no coloured panels, no decorative fills in the grid."
+    ]
+  }
+}

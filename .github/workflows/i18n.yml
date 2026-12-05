@@ -1,0 +1,21 @@
+name: Translations
+on:
+  push:
+    branches: [main]
+    paths: ["tools/i18n/**", "tools/scripts/i18n/**", "packages/sdk/typescript/src/i18n.ts", "packages/sdk/rust/src/i18n.rs", "apps/auth/web/src/**", "apps/auth/server/src/users.rs", "extensions/**", ".github/workflows/i18n.yml"]
+  pull_request:
+    paths: ["tools/i18n/**", "tools/scripts/i18n/**", "packages/sdk/typescript/src/i18n.ts", "packages/sdk/rust/src/i18n.rs", "apps/auth/web/src/**", "apps/auth/server/src/users.rs", "extensions/**", ".github/workflows/i18n.yml"]
+  workflow_dispatch:
+concurrency:
+  group: i18n-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      # catalogs match the code, every translation valid, generated files up to date (the ownwing-i18n skill)
+      - run: python3 tools/scripts/i18n/i18n.py check
+      - run: python3 -m unittest discover -s tools/scripts/i18n/tests

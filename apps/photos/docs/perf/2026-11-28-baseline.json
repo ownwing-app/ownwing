@@ -1,0 +1,23 @@
+{
+  "label": "baseline",
+  "mem_before": {
+    "rss_mb": 3311,
+    "anon_mb": 2487,
+    "shmem_mb": 2279,
+    "file_mb": 6428
+  },
+  "text_cold_s": 2.584,
+  "text_warm_s": 0.118,
+  "embed_img_per_s": 16.8,
+  "embed_cpu_s_per_100": 4.2,
+  "faces_photo_per_s": 18.5,
+  "faces_cpu_s_per_100": 5.6,
+  "mem_busy": {
+    "rss_mb": 3600,
+    "anon_mb": 2783,
+    "shmem_mb": 2281,
+    "file_mb": 6510
+  },
+  "search_p50_s": 0.141,
+  "search_p95_s": 0.283
+}

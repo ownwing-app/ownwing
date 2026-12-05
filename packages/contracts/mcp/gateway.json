@@ -1,0 +1,84 @@
+{
+  "tools": [
+    {
+      "name": "ownwing_search",
+      "description": "Search every OwnWing app this agent may use with one query (each app's own search); the results come grouped by app.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "What to look for"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "At most this many results per app (default 10)"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    },
+    {
+      "name": "ownwing_today",
+      "description": "What is next: today's calendar events, reminders due, files and notes changed this week, from the apps that are installed and granted.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    },
+    {
+      "name": "ownwing_whoami",
+      "description": "Who this agent acts for, which OwnWing apps are installed, and what this agent may do in each.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    },
+    {
+      "name": "ownwing_validate_screen",
+      "description": "Check a screen document of OwnWing's adaptive UI (packages/contracts/ui/README.md; what an extension's `ui.entry` and screens answer) before shipping it: returns `ok`, the `errors` (each a JSON Pointer `path` and a `message`; the screen won't draw until they are fixed) and `warnings` (worth fixing). Nothing is stored or sent anywhere.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "document": {
+            "description": "The screen document: a JSON object {version: 1, title, state, data, body, …}, or the same as a JSON string",
+            "type": [
+              "object",
+              "string"
+            ]
+          },
+          "accessory": {
+            "description": "true: check it as an accessory document (what `ui.accessory` answers, README § 2.1), with the accessory's rules",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "document"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

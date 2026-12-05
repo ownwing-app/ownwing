@@ -1,0 +1,6 @@
+{
+ "albums": [
+  {"id": 3, "name": "Summer at the lake", "owner": {"sub": "u_abcdefgh23", "name": "Sara"}, "role": "editor", "count": 42, "cover": "0f1e2d3c4b5a6978", "color": 8421504, "from": 1719792000, "to": 1720396800, "updated_at": 1733200000},
+  {"id": 5, "name": "Recipes", "owner": {"sub": "owner", "name": "Alex Martin"}, "role": "owner", "count": 0, "cover": null, "color": null, "from": null, "to": null, "updated_at": 1733100000}
+ ]
+}

@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "Finder'da ko'rsatilgan papkalar",
+  "desktop.menu.open": "Finder'da ochish",
+  "desktop.menu.pause": "Sinxronlashni to'xtatish",
+  "desktop.menu.quit": "OwnWing'dan chiqish",
+  "desktop.menu.resume": "Sinxronlashni davom ettirish",
+  "desktop.menu.signout": "Chiqish",
+  "desktop.signin.address": "OwnWing ID manzili",
+  "desktop.signin.button": "Kirish",
+  "desktop.signin.https": "Manzil https:// bilan boshlanadi",
+  "desktop.status.offline": "OwnWing'ga ulanib bo'lmadi: qayta urinilmoqda",
+  "desktop.status.paused": "To'xtatilgan",
+  "desktop.status.signedout": "Tizimga kirilmagan",
+  "desktop.status.signinfailed": "Kirish yakunlanmadi: {error}",
+  "desktop.status.uptodate": "Yangilangan"
+}

@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "Папки прикажани во Finder",
+  "desktop.menu.open": "Отвори во Finder",
+  "desktop.menu.pause": "Паузирај синхронизација",
+  "desktop.menu.quit": "Излези од OwnWing",
+  "desktop.menu.resume": "Продолжи синхронизација",
+  "desktop.menu.signout": "Одјава",
+  "desktop.signin.address": "Адреса на OwnWing ID",
+  "desktop.signin.button": "Најава",
+  "desktop.signin.https": "Адресата започнува со https://",
+  "desktop.status.offline": "Не може да се поврзе со OwnWing: се обидува повторно",
+  "desktop.status.paused": "Паузирано",
+  "desktop.status.signedout": "Не сте најавени",
+  "desktop.status.signinfailed": "Најавата не заврши: {error}",
+  "desktop.status.uptodate": "Ажурирано"
+}

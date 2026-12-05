@@ -1,0 +1,47 @@
+{
+  "canLink": true,
+  "canShare": true,
+  "grants": [
+    {
+      "createdAt": 1796287159367,
+      "grantee": {
+        "kind": "person",
+        "name": "sara",
+        "sub": "u_abcdefgh23"
+      },
+      "id": "bKJjJ-4-nGHVZqd5",
+      "role": "editor"
+    },
+    {
+      "createdAt": 1796287159381,
+      "grantee": {
+        "kind": "family",
+        "name": "Family",
+        "sub": "_family"
+      },
+      "id": "W5O75pfmE2Yp46G6",
+      "role": "viewer"
+    }
+  ],
+  "links": [
+    {
+      "by": "alex",
+      "createdAt": 1796287159420,
+      "downloads": false,
+      "expired": false,
+      "expiresAt": 1796891959396,
+      "id": "EoNG-2H-gCF2",
+      "kind": "view",
+      "node": {
+        "folder": true,
+        "id": 2,
+        "kind": "folder",
+        "name": "Trip to the coast"
+      },
+      "opened": 0,
+      "password": true,
+      "space": "own",
+      "uploads": 0
+    }
+  ]
+}

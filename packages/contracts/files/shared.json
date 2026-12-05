@@ -1,0 +1,30 @@
+{
+  "family": true,
+  "items": [
+    {
+      "id": "bKJjJ-4-nGHVZqd5",
+      "node": {
+        "added": 1796287159339,
+        "folder": true,
+        "id": 2,
+        "kind": "folder",
+        "mime": "",
+        "mtime": 1796287159335,
+        "name": "Trip to the coast",
+        "parent": null,
+        "size": 0,
+        "starred": false,
+        "thumb": false,
+        "ver": "621ffb354af7a"
+      },
+      "owner": {
+        "name": "alex",
+        "sub": "owner"
+      },
+      "role": "editor",
+      "sharedAt": 1796287159367,
+      "shortcut": false,
+      "viaFamily": false
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "Теки, що показані у Finder",
+  "desktop.menu.open": "Відкрити у Finder",
+  "desktop.menu.pause": "Призупинити синхронізацію",
+  "desktop.menu.quit": "Вийти з OwnWing",
+  "desktop.menu.resume": "Відновити синхронізацію",
+  "desktop.menu.signout": "Вийти",
+  "desktop.signin.address": "Адреса OwnWing ID",
+  "desktop.signin.button": "Увійти",
+  "desktop.signin.https": "Адреса починається з https://",
+  "desktop.status.offline": "Не вдається під'єднатися до OwnWing: пробуємо знову",
+  "desktop.status.paused": "Призупинено",
+  "desktop.status.signedout": "Ви не ввійшли",
+  "desktop.status.signinfailed": "Вхід не завершено: {error}",
+  "desktop.status.uptodate": "Актуально"
+}

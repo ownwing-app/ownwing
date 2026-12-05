@@ -1,0 +1,222 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "title": "Invoices",
+  "accent": "=state.accent",
+  "state": { "tab": "all", "accent": "blue", "files": [], "downloadProgress": null, "uploadProgress": null },
+  "persist": { "accent": "app", "tab": "screen" },
+  "data": {
+    "invoices": { "url": "/api/invoices", "select": "items", "on": ["invoices"] },
+    "inbox": { "url": "/api/inbox/summary", "on": ["inbox"], "interval": 300 }
+  },
+  "events": { "url": "/api/ui/events" },
+  "toolbar": [
+    { "id": "inbox", "label": "Inbox", "icon": "inbox", "badge": "=data.inbox.unread", "shortcut": "mod+shift+i", "action": { "do": "navigate", "to": "/api/ui/inbox" } },
+    { "id": "export", "label": "Export", "icon": "download", "shortcut": "mod+e",
+      "action": { "do": "download", "path": "/api/invoices/export.csv", "filename": "invoices.csv", "mode": "save", "stepUp": true, "reason": "Export every invoice", "progress": "downloadProgress",
+        "then": { "do": "toast", "message": "Invoices exported.", "style": "success" },
+        "catch": { "do": "toast", "message": "=coalesce(result.body.error, 'The export failed.')", "style": "error" } } },
+    { "label": "More", "icon": "more",
+      "menu": [
+        { "label": "Refresh", "icon": "refresh", "action": { "do": "refresh" } },
+        { "label": "Share the export", "icon": "share", "shortcut": "mod+shift+e", "action": { "do": "download", "path": "/api/invoices/export.csv", "mode": "share", "stepUp": true, "reason": "Share every invoice", "progress": "downloadProgress" } }
+      ] }
+  ],
+  "shortcuts": [
+    { "keys": "g a", "label": "Go to all invoices", "action": { "do": "set", "state": "tab", "value": "all" } },
+    { "keys": "g d", "label": "Go to drafts", "action": { "do": "set", "state": "tab", "value": "drafts" } },
+    { "keys": "g o", "label": "Go to overdue invoices", "action": { "do": "set", "state": "tab", "value": "overdue" } },
+    { "keys": "mod+slash", "label": "Show the appearance settings", "action": { "do": "set", "state": "tab", "value": "appearance" } }
+  ],
+  "body": {
+    "type": "tabs",
+    "bind": "tab",
+    "tabs": [
+      {
+        "id": "all", "label": "All", "icon": "doc",
+        "body": {
+          "type": "scroll",
+          "onRefresh": { "do": "refresh" },
+          "children": [
+            {
+              "type": "vstack", "spacing": "lg", "padding": "lg", "align": "stretch", "maxWidth": "readable",
+              "children": [
+                {
+                  "type": "vstack", "spacing": "xs", "align": "start", "padding": "lg", "background": "surface", "cornerRadius": "card",
+                  "children": [
+                    { "type": "text", "text": "Total invoiced", "style": "footnote", "color": "ink3" },
+                    {
+                      "type": "text", "style": "largeTitle", "weight": "bold", "monospacedDigits": true,
+                      "text": "=formatNumber(sum(data.invoices, i => i.amount), {style: 'currency', currency: 'EUR'})",
+                      "count": { "value": "=sum(data.invoices, i => i.amount)", "format": { "style": "currency", "currency": "EUR" }, "duration": 600 }
+                    },
+                    { "type": "text", "text": "=len(data.invoices) + ' invoices'", "style": "footnote", "color": "ink3" }
+                  ]
+                },
+                {
+                  "type": "vstack", "spacing": "sm", "align": "stretch", "padding": "lg", "background": "surface", "cornerRadius": "card",
+                  "children": [
+                    { "type": "text", "text": "Export", "style": "headline" },
+                    { "type": "text", "text": "Every invoice as a spreadsheet. You confirm it's you first.", "style": "footnote", "color": "ink3" },
+                    {
+                      "type": "button", "label": "Download CSV", "icon": "download", "style": "primary", "disabled": "=state.downloadProgress != null",
+                      "action": { "do": "download", "path": "/api/invoices/export.csv", "filename": "invoices.csv", "stepUp": true, "reason": "Export every invoice", "progress": "downloadProgress",
+                        "then": { "do": "toast", "message": "Invoices exported.", "style": "success" } }
+                    },
+                    { "type": "progress", "style": "bar", "if": "=state.downloadProgress != null", "value": "=state.downloadProgress", "label": "Downloading" }
+                  ]
+                },
+                {
+                  "type": "vstack", "spacing": "sm", "align": "stretch", "padding": "lg", "background": "surface", "cornerRadius": "card",
+                  "children": [
+                    { "type": "text", "text": "Import", "style": "headline" },
+                    { "type": "field", "kind": "file", "label": "Invoice PDFs", "bind": "files", "multiple": true, "accept": ["application/pdf"] },
+                    {
+                      "type": "button", "label": "Upload", "icon": "upload", "style": "primary", "shortcut": "mod+shift+u",
+                      "disabled": "=len(state.files) == 0 or state.uploadProgress != null",
+                      "action": { "do": "http", "path": "/api/invoices/import", "encoding": "multipart", "body": { "files": "=state.files" }, "progress": "uploadProgress", "refresh": ["invoices"],
+                        "then": [ { "do": "set", "state": "files", "value": [] }, { "do": "toast", "message": "=len(result.body.imported) + ' invoices imported.'", "style": "success" } ],
+                        "catch": { "do": "toast", "message": "=coalesce(result.body.error, 'The upload failed.')", "style": "error" } }
+                    },
+                    { "type": "progress", "style": "bar", "if": "=state.uploadProgress != null", "value": "=state.uploadProgress", "label": "Uploading" }
+                  ]
+                },
+                {
+                  "type": "list", "style": "insetGrouped",
+                  "children": [
+                    {
+                      "type": "section", "header": "Every invoice", "footer": "Swipe an invoice to delete it: the toast that follows can undo it.",
+                      "children": [
+                        {
+                          "type": "repeat", "items": "=data.invoices", "as": "invoice", "key": "=invoice.id",
+                          "template": {
+                            "type": "row",
+                            "title": "=invoice.client",
+                            "subtitle": "=invoice.number + ' · ' + invoice.status",
+                            "value": "=formatNumber(invoice.amount, {style: 'currency', currency: 'EUR'})",
+                            "accessory": "chevron",
+                            "onTap": { "do": "navigate", "to": "='/api/ui/invoices/' + invoice.id" },
+                            "swipe": [
+                              {
+                                "label": "Delete", "icon": "trash", "role": "destructive",
+                                "action": {
+                                  "do": "http", "method": "DELETE", "path": "='/api/invoices/' + invoice.id", "refresh": ["invoices"],
+                                  "then": {
+                                    "do": "toast", "message": "='Invoice ' + invoice.number + ' deleted.'", "style": "info", "duration": 6000,
+                                    "action": { "label": "Undo", "action": { "do": "http", "path": "='/api/invoices/' + invoice.id + '/restore'", "refresh": ["invoices"] } }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+          {
+            "id": "drafts", "label": "Drafts", "icon": "edit",
+            "body": {
+              "type": "list", "style": "insetGrouped",
+              "children": [
+                {
+                  "type": "repeat", "items": "=filter(data.invoices, i => i.status == 'Draft')", "as": "invoice", "key": "=invoice.id",
+                  "template": { "type": "row", "title": "=invoice.client", "subtitle": "=invoice.number + ' · ' + formatDate(invoice.date, 'dayMonth')", "value": "=formatNumber(invoice.amount, {style: 'currency', currency: 'EUR'})", "accessory": "chevron", "onTap": { "do": "navigate", "to": "='/api/ui/invoices/' + invoice.id" } }
+                },
+                { "type": "if", "cond": "=len(filter(data.invoices, i => i.status == 'Draft')) == 0", "then": { "type": "empty", "icon": "edit", "title": "No drafts invoices" } }
+              ]
+            }
+          },
+          {
+            "id": "sent", "label": "Sent", "icon": "send",
+            "body": {
+              "type": "list", "style": "insetGrouped",
+              "children": [
+                {
+                  "type": "repeat", "items": "=filter(data.invoices, i => i.status == 'Sent')", "as": "invoice", "key": "=invoice.id",
+                  "template": { "type": "row", "title": "=invoice.client", "subtitle": "=invoice.number + ' · ' + formatDate(invoice.date, 'dayMonth')", "value": "=formatNumber(invoice.amount, {style: 'currency', currency: 'EUR'})", "accessory": "chevron", "onTap": { "do": "navigate", "to": "='/api/ui/invoices/' + invoice.id" } }
+                },
+                { "type": "if", "cond": "=len(filter(data.invoices, i => i.status == 'Sent')) == 0", "then": { "type": "empty", "icon": "send", "title": "No sent invoices" } }
+              ]
+            }
+          },
+          {
+            "id": "paid", "label": "Paid", "icon": "checkCircle",
+            "body": {
+              "type": "list", "style": "insetGrouped",
+              "children": [
+                {
+                  "type": "repeat", "items": "=filter(data.invoices, i => i.status == 'Paid')", "as": "invoice", "key": "=invoice.id",
+                  "template": { "type": "row", "title": "=invoice.client", "subtitle": "=invoice.number + ' · ' + formatDate(invoice.date, 'dayMonth')", "value": "=formatNumber(invoice.amount, {style: 'currency', currency: 'EUR'})", "accessory": "chevron", "onTap": { "do": "navigate", "to": "='/api/ui/invoices/' + invoice.id" } }
+                },
+                { "type": "if", "cond": "=len(filter(data.invoices, i => i.status == 'Paid')) == 0", "then": { "type": "empty", "icon": "checkCircle", "title": "No paid invoices" } }
+              ]
+            }
+          },
+          {
+            "id": "overdue", "label": "Overdue", "icon": "warning", "badge": "=str(len(filter(data.invoices, i => i.status == 'Overdue')))",
+            "body": {
+              "type": "list", "style": "insetGrouped",
+              "children": [
+                {
+                  "type": "repeat", "items": "=filter(data.invoices, i => i.status == 'Overdue')", "as": "invoice", "key": "=invoice.id",
+                  "template": { "type": "row", "title": "=invoice.client", "subtitle": "=invoice.number + ' · ' + formatDate(invoice.date, 'dayMonth')", "value": "=formatNumber(invoice.amount, {style: 'currency', currency: 'EUR'})", "accessory": "chevron", "onTap": { "do": "navigate", "to": "='/api/ui/invoices/' + invoice.id" } }
+                },
+                { "type": "if", "cond": "=len(filter(data.invoices, i => i.status == 'Overdue')) == 0", "then": { "type": "empty", "icon": "warning", "title": "No overdue invoices" } }
+              ]
+            }
+          },
+          {
+            "id": "archived", "label": "Archived", "icon": "archive",
+            "body": {
+              "type": "list", "style": "insetGrouped",
+              "children": [
+                {
+                  "type": "repeat", "items": "=filter(data.invoices, i => i.status == 'Archived')", "as": "invoice", "key": "=invoice.id",
+                  "template": { "type": "row", "title": "=invoice.client", "subtitle": "=invoice.number + ' · ' + formatDate(invoice.date, 'dayMonth')", "value": "=formatNumber(invoice.amount, {style: 'currency', currency: 'EUR'})", "accessory": "chevron", "onTap": { "do": "navigate", "to": "='/api/ui/invoices/' + invoice.id" } }
+                },
+                { "type": "if", "cond": "=len(filter(data.invoices, i => i.status == 'Archived')) == 0", "then": { "type": "empty", "icon": "archive", "title": "No archived invoices" } }
+              ]
+            }
+          },
+      {
+        "id": "appearance", "label": "Appearance", "icon": "settings",
+        "body": {
+          "type": "list", "style": "insetGrouped",
+          "children": [
+            {
+              "type": "section", "header": "Accent colour", "footer": "Kept on this device for every screen of the app.",
+              "children": [
+                {
+                  "type": "hstack", "spacing": "md", "align": "center", "padding": { "vertical": "sm" },
+                  "children": [
+                    {
+                      "type": "repeat", "items": "=['blue', 'indigo', 'purple', 'pink', 'orange', 'green', 'teal']", "as": "swatch", "key": "=swatch",
+                      "template": {
+                        "type": "shape", "shape": "circle", "width": 32, "height": 32, "fill": "=swatch",
+                        "stroke": "=if(state.accent == swatch, 'ink', 'clear')", "strokeWidth": 3,
+                        "a11y": { "label": "=swatch + if(state.accent == swatch, ', selected', '')" },
+                        "onTap": [ { "do": "set", "state": "accent", "value": "=swatch" }, { "do": "haptic", "style": "selection" } ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "children": [
+                { "type": "button", "label": "Use the app's colour", "style": "link", "action": { "do": "set", "state": "accent", "value": "blue" } }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

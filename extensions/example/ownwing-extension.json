@@ -1,0 +1,30 @@
+{
+  "id": "links",
+  "name": "Links",
+  "description": "Bookmarks for the household, and your own",
+  "version": "0.1.0",
+  "ownwing": ">=1.0",
+  "host": "links",
+  "service": "links:3000",
+  "auth": {
+    "redirect": "/auth/callback",
+    "postLogout": "/",
+    "events": "/auth/events",
+    "roles": {
+      "view": "See the shared links and keep their own",
+      "edit": "Add and remove shared links"
+    },
+    "presets": {
+      "editor": { "name": "Editor", "roles": ["view", "edit"] },
+      "reader": { "name": "Reader", "roles": ["view"] }
+    },
+    "defaultRoles": { "admin": ["view", "edit"], "member": ["view"] }
+  },
+  "launcher": { "icon": "icon.svg", "color": "#2FBF71", "order": 90 },
+  "storage": { "perPerson": "Links" },
+  "ui": { "entry": "/api/ui/home" },
+  "mcp": { "path": "/mcp" },
+  "settings": [
+    { "env": "LINKS_PUBLIC_URL", "label": "Its own address (default https://links.<your domain>)", "optional": true }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+ "pairs": [
+  {
+   "a": {
+    "count": 214,
+    "face": 9,
+    "id": 3,
+    "name": "Sample Person"
+   },
+   "b": {
+    "count": 12,
+    "face": 31,
+    "id": 7,
+    "name": null
+   },
+   "sim": 0.51
+  }
+ ]
+}

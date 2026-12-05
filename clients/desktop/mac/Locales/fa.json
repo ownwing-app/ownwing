@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "پوشه‌های نمایش‌داده‌شده در Finder",
+  "desktop.menu.open": "باز کردن در Finder",
+  "desktop.menu.pause": "توقف همگام‌سازی",
+  "desktop.menu.quit": "خروج از OwnWing",
+  "desktop.menu.resume": "ازسرگیری همگام‌سازی",
+  "desktop.menu.signout": "خروج",
+  "desktop.signin.address": "نشانی OwnWing ID",
+  "desktop.signin.button": "ورود",
+  "desktop.signin.https": "نشانی با https:// شروع می‌شود",
+  "desktop.status.offline": "اتصال به OwnWing برقرار نشد: در حال تلاش مجدد",
+  "desktop.status.paused": "متوقف",
+  "desktop.status.signedout": "وارد نشده‌اید",
+  "desktop.status.signinfailed": "ورود کامل نشد: {error}",
+  "desktop.status.uptodate": "به‌روز"
+}

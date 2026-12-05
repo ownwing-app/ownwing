@@ -1,0 +1,10 @@
+{
+  "viewer": { "name": "Sam", "username": "sam", "canEdit": false },
+  "shared": [
+    { "id": "Xb3kP9qLw2Za", "title": "Bin day", "url": "https://example.com/bins", "addedBy": "Ana", "addedAt": "2026-11-28T08:15:00.000Z" },
+    { "id": "Qm7tR2vYc8Hd", "title": "School calendar", "url": "https://example.com/calendar", "addedBy": "Ana", "addedAt": "2026-11-20T17:40:12.345Z" }
+  ],
+  "mine": [
+    { "id": "Lp4sN6wBe1Kf", "title": "Recipes", "url": "https://example.com/recipes", "addedBy": "Sam", "addedAt": "2026-12-01T19:02:33.000Z" }
+  ]
+}

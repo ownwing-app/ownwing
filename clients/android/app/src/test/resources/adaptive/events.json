@@ -1,0 +1,102 @@
+{
+ "items": [
+  {
+   "id": "e1",
+   "title": "Standup",
+   "start": "2026-03-02T14:00:00Z",
+   "end": "2026-03-02T14:15:00Z",
+   "color": "blue"
+  },
+  {
+   "id": "e2",
+   "title": "Design review",
+   "start": "2026-03-03T15:00:00Z",
+   "end": "2026-03-03T16:30:00Z",
+   "color": "purple"
+  },
+  {
+   "id": "e3",
+   "title": "Lunch with Sam",
+   "start": "2026-03-04T17:00:00Z",
+   "end": "2026-03-04T18:00:00Z",
+   "color": "green"
+  },
+  {
+   "id": "e4",
+   "title": "Dentist",
+   "start": "2026-03-05T19:30:00Z",
+   "end": "2026-03-05T20:30:00Z",
+   "color": "orange"
+  },
+  {
+   "id": "e5",
+   "title": "Planning",
+   "start": "2026-03-05T14:00:00Z",
+   "end": "2026-03-05T15:00:00Z",
+   "color": "blue"
+  },
+  {
+   "id": "e6",
+   "title": "Run",
+   "start": "2026-03-07T12:00:00Z",
+   "end": "2026-03-07T13:00:00Z",
+   "color": "green"
+  },
+  {
+   "id": "e7",
+   "title": "Board games",
+   "start": "2026-03-07T00:00:00Z",
+   "end": "2026-03-07T02:00:00Z",
+   "color": "purple"
+  },
+  {
+   "id": "e8",
+   "title": "Standup",
+   "start": "2026-03-09T14:00:00Z",
+   "end": "2026-03-09T14:15:00Z",
+   "color": "blue"
+  },
+  {
+   "id": "e9",
+   "title": "Retro",
+   "start": "2026-03-12T16:00:00Z",
+   "end": "2026-03-12T17:00:00Z",
+   "color": "orange"
+  },
+  {
+   "id": "e10",
+   "title": "Offsite",
+   "start": "2026-03-18T14:00:00Z",
+   "end": "2026-03-18T21:00:00Z",
+   "color": "purple"
+  },
+  {
+   "id": "e11",
+   "title": "Call",
+   "start": "2026-03-10T15:00:00Z",
+   "end": "2026-03-10T15:30:00Z",
+   "color": "blue"
+  },
+  {
+   "id": "e12",
+   "title": "Gym",
+   "start": "2026-03-10T22:00:00Z",
+   "end": "2026-03-10T23:00:00Z",
+   "color": "green"
+  },
+  {
+   "id": "e13",
+   "title": "Invoice day",
+   "start": "2026-03-10T13:00:00Z",
+   "end": "2026-03-10T13:30:00Z",
+   "color": "orange"
+  },
+  {
+   "id": "e14",
+   "title": "Mentoring",
+   "start": "2026-03-10T17:00:00Z",
+   "end": "2026-03-10T18:00:00Z",
+   "color": "blue"
+  }
+ ]
+}

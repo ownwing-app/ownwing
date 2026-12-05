@@ -1,0 +1,27 @@
+{
+  "app": "calendar",
+  "dav": {
+    "url": "https://calendar.example.com/dav/",
+    "username": "alex"
+  },
+  "locale": null,
+  "person": {
+    "name": "Alex",
+    "scopes": [
+      "calendar",
+      "shared"
+    ],
+    "sub": "owner",
+    "username": "alex"
+  },
+  "scopes": [
+    "calendar",
+    "shared"
+  ],
+  "settings": {
+    "birthdays": true,
+    "holidays": "CA",
+    "weekStart": 1
+  },
+  "theme": "system"
+}

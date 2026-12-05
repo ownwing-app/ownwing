@@ -1,0 +1,49 @@
+{
+  "identification": {
+    "ok": true,
+    "data": {
+      "id": "bWrYzEdCJZdLRrsQ4qDSkTmxbzW88Mxp",
+      "flow": "native",
+      "stage": "identification",
+      "passkey": false
+    }
+  },
+  "passcode": {
+    "ok": true,
+    "data": {
+      "id": "bWrYzEdCJZdLRrsQ4qDSkTmxbzW88Mxp",
+      "flow": "native",
+      "stage": "passcode",
+      "username": "sam"
+    }
+  },
+  "totp": {
+    "ok": true,
+    "data": {
+      "id": "bWrYzEdCJZdLRrsQ4qDSkTmxbzW88Mxp",
+      "flow": "native",
+      "stage": "totp"
+    }
+  },
+  "wrongCode": {
+    "ok": false,
+    "error": "That code is not right.",
+    "mfa": "totp"
+  },
+  "done": {
+    "ok": true,
+    "data": {
+      "id": "bWrYzEdCJZdLRrsQ4qDSkTmxbzW88Mxp",
+      "flow": "native",
+      "stage": "done",
+      "user": {
+        "sub": "u_jt2vurguam",
+        "username": "sam",
+        "name": "Sam",
+        "kind": "member"
+      },
+      "code": "hac_Wz4spix1CnudhuI9K55TWFqI7U4AECzNAjjZB_Wy8dc",
+      "redirectUri": "ownwing://auth/callback"
+    }
+  }
+}

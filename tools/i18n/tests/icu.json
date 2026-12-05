@@ -1,0 +1,34 @@
+{
+  "about": "ICU MessageFormat cases every OwnWing runtime and the pipeline agree on: packages/sdk/typescript (vitest), packages/sdk/rust (cargo test) and tools/scripts/i18n (its unit tests). `out` is the formatted text; `args` the placeholders; `bad` a message every parser refuses. `intl`: the output needs Intl (grouping, ordinals), which the Rust loader leaves out.",
+  "format": [
+    { "msg": "Nothing shared yet.", "locale": "en", "vars": {}, "out": "Nothing shared yet.", "args": [] },
+    { "msg": "Sign out {name}", "locale": "en", "vars": { "name": "Sam" }, "out": "Sign out Sam", "args": ["name"] },
+    { "msg": "Couldn't sign you in", "locale": "en", "vars": {}, "out": "Couldn't sign you in", "args": [] },
+    { "msg": "It''s '{literal}' text", "locale": "en", "vars": {}, "out": "It's {literal} text", "args": [] },
+    { "msg": "{count, plural, one {# link} other {# links}}", "locale": "en", "vars": { "count": 1 }, "out": "1 link", "args": ["count"] },
+    { "msg": "{count, plural, one {# link} other {# links}}", "locale": "en", "vars": { "count": 1200 }, "out": "1,200 links", "intl": true, "args": ["count"] },
+    { "msg": "{count, plural, =0 {none} one {# link} other {# links}}", "locale": "en", "vars": { "count": 0 }, "out": "none", "args": ["count"] },
+    { "msg": "{count, plural, one {# lien} other {# liens}}", "locale": "fr", "vars": { "count": 0 }, "out": "0 lien", "args": ["count"] },
+    { "msg": "{n, plural, zero {لا روابط} one {رابط واحد} two {رابطان} few {# روابط} many {# رابطًا} other {# رابط}}", "locale": "ar", "vars": { "n": 3 }, "out": "3 روابط", "args": ["n"] },
+    { "msg": "{n, plural, zero {لا روابط} one {رابط واحد} two {رابطان} few {# روابط} many {# رابطًا} other {# رابط}}", "locale": "ar", "vars": { "n": 11 }, "out": "11 رابطًا", "args": ["n"] },
+    { "msg": "{n, plural, one {# файл} few {# файла} many {# файлов} other {# файла}}", "locale": "ru", "vars": { "n": 22 }, "out": "22 файла", "args": ["n"] },
+    { "msg": "{n, plural, one {# файл} few {# файла} many {# файлов} other {# файла}}", "locale": "ru", "vars": { "n": 25 }, "out": "25 файлов", "args": ["n"] },
+    { "msg": "{n, plural, other {# 个链接}}", "locale": "zh-Hans-CN", "vars": { "n": 2 }, "out": "2 个链接", "args": ["n"] },
+    { "msg": "{who, select, owner {You} other {{who}}} added it", "locale": "en", "vars": { "who": "Sam" }, "out": "Sam added it", "args": ["who"] },
+    { "msg": "{who, select, owner {You} other {{who}}} added it", "locale": "en", "vars": { "who": "owner" }, "out": "You added it", "args": ["who"] },
+    { "msg": "{n, plural, one {{name} has # photo} other {{name} has # photos}}", "locale": "en", "vars": { "n": 2, "name": "Ana" }, "out": "Ana has 2 photos", "args": ["n", "name"] },
+    { "msg": "{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}", "locale": "en", "vars": { "n": 23 }, "out": "23rd", "intl": true, "args": ["n"] },
+    { "msg": "{n, number} items, {p, number, percent} done", "locale": "en", "vars": { "n": 12345, "p": 0.5 }, "out": "12,345 items, 50% done", "intl": true, "args": ["n", "p"] },
+    { "msg": "Hello {name}", "locale": "en", "vars": {}, "out": "Hello {name}", "args": ["name"] },
+    { "msg": "# is just a hash here", "locale": "en", "vars": {}, "out": "# is just a hash here", "args": [] }
+  ],
+  "bad": [
+    "Unclosed {name",
+    "Stray } brace",
+    "{n, plural, one {# link}}",
+    "{n, plural, one {a} one {b} other {c}}",
+    "{n, frobnicate}",
+    "{x, select, a {A}}",
+    "'{unterminated"
+  ]
+}

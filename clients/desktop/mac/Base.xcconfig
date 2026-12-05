@@ -1,0 +1,16 @@
+// What every build of OwnWing for Mac reads (project.yml › configFiles).
+// Your own values go in Config.xcconfig, next to this file: copy Config.example.xcconfig and fill
+// it in. It is git-ignored and included last, so what it sets wins. The xcodebuild line wins over both.
+
+// The bundle id is <prefix>.ownwing.mac, the File Provider's <prefix>.ownwing.mac.files; a prefix you own.
+OWNWING_BUNDLE_PREFIX = app.ownwing.example
+OWNWING_BUNDLE_ID = $(OWNWING_BUNDLE_PREFIX).ownwing.mac
+
+// Your Apple team id (10 characters). Empty: Xcode asks, or pass DEVELOPMENT_TEAM=… to xcodebuild.
+DEVELOPMENT_TEAM =
+
+// The app and its File Provider share the state database (an app group) and the refresh token
+// (a keychain group). On macOS an app group starts with the team id.
+OWNWING_APP_GROUP = $(TeamIdentifierPrefix)$(OWNWING_BUNDLE_ID)
+
+#include? "Config.xcconfig"

@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "data": {
+    "apps": [
+      {
+        "id": "photos",
+        "name": "Photos",
+        "url": "https://photos.example.com",
+        "icon": "https://id.example.com/icons/photos.svg",
+        "color": "#F4CE23",
+        "core": true
+      },
+      {
+        "id": "sample-notes",
+        "name": "Sample Notes",
+        "url": "https://sample-notes.example.com",
+        "icon": "https://id.example.com/icons/ext/sample-notes.svg",
+        "color": "#FFD60A",
+        "core": false,
+        "ui": {
+          "entry": "/api/ui/home",
+          "accessory": "/api/ui/accessory"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "node": {
+    "added": 1796286766142,
+    "folder": false,
+    "id": 2,
+    "kind": "doc",
+    "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "mtime": 1796286766138,
+    "name": "Garden plan.docx",
+    "parent": 1,
+    "size": 1018,
+    "starred": false,
+    "thumb": false,
+    "ver": "621ff9f9aab13"
+  },
+  "preview": {
+    "blocks": [
+      {
+        "level": 1,
+        "runs": [
+          {
+            "text": "Garden plan"
+          }
+        ],
+        "type": "heading"
+      },
+      {
+        "level": 2,
+        "runs": [
+          {
+            "text": "Spring"
+          }
+        ],
+        "type": "heading"
+      },
+      {
+        "runs": [
+          {
+            "text": "Plant the "
+          },
+          {
+            "bold": true,
+            "text": "tomatoes"
+          },
+          {
+            "text": " and "
+          },
+          {
+            "italic": true,
+            "text": "basil"
+          },
+          {
+            "text": " & water."
+          }
+        ],
+        "type": "paragraph"
+      },
+      {
+        "level": 0,
+        "ordered": false,
+        "runs": [
+          {
+            "text": "Seeds"
+          }
+        ],
+        "type": "item"
+      },
+      {
+        "level": 0,
+        "ordered": true,
+        "runs": [
+          {
+            "text": "Dig"
+          }
+        ],
+        "type": "item"
+      },
+      {
+        "rows": [
+          [
+            "Bed",
+            "Crop"
+          ],
+          [
+            "North",
+            "Beans"
+          ]
+        ],
+        "type": "table"
+      }
+    ],
+    "format": "docx",
+    "kind": "doc",
+    "truncated": false
+  }
+}

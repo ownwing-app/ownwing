@@ -1,0 +1,22 @@
+{
+ "archived": 0,
+ "favorites": 2,
+ "generation": 7,
+ "jobs": {
+  "embed": 0,
+  "faces": 1,
+  "failed": 3,
+  "proxy": 0,
+  "thumbs": 4
+ },
+ "last_scan": 1764000000,
+ "missing": 11,
+ "photos": 226,
+ "scan_guard": {
+  "at": 1764000100,
+  "would_miss": 900,
+  "present": 1200
+ },
+ "trashed": 3,
+ "videos": 24
+}

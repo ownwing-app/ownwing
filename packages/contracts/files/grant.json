@@ -1,0 +1,12 @@
+{
+  "grant": {
+    "createdAt": 1796287159367,
+    "grantee": {
+      "kind": "person",
+      "name": "sara",
+      "sub": "u_abcdefgh23"
+    },
+    "id": "bKJjJ-4-nGHVZqd5",
+    "role": "editor"
+  }
+}

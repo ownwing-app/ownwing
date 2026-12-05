@@ -1,0 +1,55 @@
+{
+ "extra": 3,
+ "groups": [
+  {
+   "photos": [
+    {
+     "favorite": true,
+     "h": 4032,
+     "id": 168,
+     "key": "00ab12cd34ef5678",
+     "sharp": 0.33,
+     "w": 3024
+    },
+    {
+     "favorite": false,
+     "h": 4032,
+     "id": 166,
+     "key": "00ab12cd34ef5679",
+     "sharp": 0.29,
+     "w": 3024
+    },
+    {
+     "favorite": false,
+     "h": 4032,
+     "id": 170,
+     "key": "1a2b3c4d5e6f7081",
+     "sharp": 0.23,
+     "w": 3024
+    }
+   ],
+   "taken": 1764246387
+  },
+  {
+   "photos": [
+    {
+     "favorite": false,
+     "h": 5712,
+     "id": 154,
+     "key": "0f0e0d0c0b0a0908",
+     "sharp": 0.89,
+     "w": 4284
+    },
+    {
+     "favorite": false,
+     "h": 5712,
+     "id": 152,
+     "key": "00ab12cd34ef5679",
+     "sharp": 0.87,
+     "w": 4284
+    }
+   ],
+   "taken": 1764053183
+  }
+ ]
+}

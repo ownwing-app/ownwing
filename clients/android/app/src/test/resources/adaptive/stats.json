@@ -1,0 +1,87 @@
+{
+ "total": 1284.5,
+ "currency": "EUR",
+ "days": 7,
+ "count": 23,
+ "change": 0.082,
+ "byDay": [
+  {
+   "day": "2026-03-01",
+   "total": 30.56
+  },
+  {
+   "day": "2026-03-02",
+   "total": 54.45
+  },
+  {
+   "day": "2026-03-03",
+   "total": 40.86
+  },
+  {
+   "day": "2026-03-04",
+   "total": 59.11
+  },
+  {
+   "day": "2026-03-05",
+   "total": 60.81
+  },
+  {
+   "day": "2026-03-06",
+   "total": 17.11
+  },
+  {
+   "day": "2026-03-07",
+   "total": 13.03
+  }
+ ],
+ "byCategory": [
+  {
+   "name": "Food",
+   "total": 420
+  },
+  {
+   "name": "Travel",
+   "total": 310
+  },
+  {
+   "name": "Office",
+   "total": 260
+  },
+  {
+   "name": "Other",
+   "total": 120
+  }
+ ],
+ "byMonth": [
+  {
+   "month": "2026-01-01",
+   "total": 300,
+   "person": "Alice"
+  },
+  {
+   "month": "2026-01-01",
+   "total": 180,
+   "person": "Ben"
+  },
+  {
+   "month": "2026-02-01",
+   "total": 420,
+   "person": "Alice"
+  },
+  {
+   "month": "2026-02-01",
+   "total": 260,
+   "person": "Ben"
+  },
+  {
+   "month": "2026-03-01",
+   "total": 380,
+   "person": "Alice"
+  },
+  {
+   "month": "2026-03-01",
+   "total": 210,
+   "person": "Ben"
+  }
+ ]
+}

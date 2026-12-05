@@ -1,0 +1,23 @@
+{
+  "items": [
+    {
+      "added": 1796286766142,
+      "folder": false,
+      "folderName": "My Drive",
+      "id": 2,
+      "kind": "doc",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "mtime": 1796286766138,
+      "name": "Garden plan.docx",
+      "parent": 1,
+      "size": 1018,
+      "snippet": "Garden plan Spring Plant the tomatoes and \u0002basil\u0003 & water. Seeds Dig Bed Crop North…",
+      "starred": false,
+      "tags": [
+        "Garden"
+      ],
+      "thumb": false,
+      "ver": "621ff9f9aab13"
+    }
+  ]
+}

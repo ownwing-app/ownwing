@@ -1,0 +1,137 @@
+/* ownwing.app: the base, the frame and the parts every page shares. Colours, fonts and radii come
+   from tokens.css only. */
+@import "./tokens.css";
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 400 17px/1.55 var(--font);
+  font-feature-settings: "ss01";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, svg, video { display: block; max-width: 100%; height: auto; }
+a { color: var(--accent-text); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+code, kbd, pre { font-family: var(--mono); font-size: 0.9em; }
+h1, h2, h3 { text-wrap: balance; margin: 0; font-weight: 600; letter-spacing: -0.025em; line-height: 1.08; overflow-wrap: break-word; min-width: 0; }
+p { margin: 0; text-wrap: pretty; }
+::selection { background: var(--accent-soft); }
+
+.wrap { width: 100%; max-width: var(--page); margin-inline: auto; padding-inline: var(--gutter); }
+[hidden] { display: none !important; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ── the top bar: the mark, the places, one action */
+.top {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in oklch, var(--canvas) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 200ms var(--ease-out);
+}
+.top[data-scrolled] { border-bottom-color: var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 17px; letter-spacing: -0.01em; }
+.brand img { width: 28px; height: 28px; }
+.top nav { display: flex; gap: 4px; margin-inline-start: auto; align-items: center; }
+.top nav a { display: inline-flex; align-items: center; gap: 7px; color: var(--ink-2); text-decoration: none; font-size: 15px; padding: 8px 12px; white-space: nowrap; border-radius: var(--r-control); transition: color 150ms var(--ease-out), background-color 150ms var(--ease-out); }
+.top nav a:hover { color: var(--ink); background: var(--surface-2); }
+.top nav a[aria-current="page"] { color: var(--ink); }
+.top nav svg { width: 18px; height: 18px; flex: none; }
+
+/* ── the appearance switch: one button showing the current choice, a small menu of three */
+.theme { position: relative; margin-inline-start: 4px; }
+.theme-btn { display: grid; place-items: center; width: 38px; height: 38px; border: 0; border-radius: var(--r-control); background: transparent; color: var(--ink-2); cursor: pointer; transition: color 150ms var(--ease-out), background-color 150ms var(--ease-out); }
+.theme-btn:hover { color: var(--ink); background: var(--surface-2); }
+.theme-btn span { display: none; }
+:root[data-theme="system"] .theme-btn [data-show="system"], :root[data-theme="light"] .theme-btn [data-show="light"], :root[data-theme="dark"] .theme-btn [data-show="dark"] { display: grid; }
+.theme svg { width: 18px; height: 18px; }
+.theme-menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 20; display: grid; gap: 2px; min-width: 156px; padding: 6px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-lg); transform-origin: top right; animation: menu-in 180ms var(--ease-out); }
+.theme-menu[hidden] { display: none; }
+@keyframes menu-in { from { opacity: 0; scale: 0.96; translate: 0 -4px; } }
+.theme-menu button { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border: 0; border-radius: 9px; background: transparent; color: var(--ink-2); font: 500 14px/1 var(--font); text-align: start; cursor: pointer; }
+.theme-menu button:hover, .theme-menu button:focus-visible { background: var(--surface-2); color: var(--ink); outline: none; }
+.theme-menu button[aria-checked="true"] { color: var(--ink); }
+.theme-menu button[aria-checked="true"]::after { content: ""; width: 6px; height: 6px; margin-inline-start: auto; border-radius: 50%; background: var(--accent); }
+/* the new theme spreads in a circle (the switch's script animates it) */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* ── buttons: one primary style, one quiet one */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px;
+  border-radius: var(--r-pill); border: 1px solid transparent;
+  font: 500 15px/1 var(--font); text-decoration: none; cursor: pointer; white-space: nowrap;
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out), transform 120ms var(--ease-out);
+}
+.btn:active { transform: scale(0.98); }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn-primary { background: var(--accent-fill); color: var(--accent-ink); }
+.btn-primary:hover { background: var(--accent-fill-hover); }
+.btn-quiet { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
+.btn-quiet:hover { background: var(--surface-2); }
+.btn-sm { height: 36px; padding: 0 16px; font-size: 14px; }
+/* Discord's own blurple, for the one button that goes there */
+.btn-discord { background: #5865f2; color: #fff; }
+.btn-discord:hover { background: #4752c4; }
+.stars { color: var(--ink-3); font-variant-numeric: tabular-nums; font-size: 14px; }
+.stars:empty { display: none; }
+.stars:not(:empty) { margin-inline-start: 6px; }
+
+/* ── the install command, copyable */
+.cmd {
+  display: inline-flex; align-items: center; gap: 4px; max-width: 100%;
+  padding: 4px 4px 4px 20px; border-radius: var(--r-pill);
+  background: var(--term); color: var(--term-ink);
+  font: 450 16px/1 var(--mono);
+  border: 1px solid var(--term-line);
+}
+.cmd code { font-size: inherit; padding-block: 12px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.cmd .prompt { color: var(--term-ink-3); margin-inline-end: 8px; user-select: none; }
+.cmd button {
+  margin-inline-start: 8px; height: 40px; padding: 0 16px; border-radius: var(--r-pill); border: 0;
+  background: var(--term-2); color: var(--term-ink); font: 500 14px/1 var(--font); cursor: pointer;
+  transition: background-color 150ms var(--ease-out);
+}
+.cmd button:hover { background: color-mix(in oklch, var(--term-2) 70%, var(--term-ink)); }
+.cmd button[data-done] { color: var(--term-ok); }
+
+/* ── sections */
+section { padding-block: clamp(72px, 10vw, 128px); }
+.section-head { display: grid; gap: 16px; max-width: 720px; margin-bottom: clamp(32px, 5vw, 56px); }
+.section-head h2 { font-size: clamp(32px, 4.4vw, 48px); }
+.section-head p { color: var(--ink-2); font-size: 19px; max-width: 58ch; }
+
+/* a visitor's made-up app on the home page (src/scripts/home.ts): its colours come from its name */
+.made-tile { display: grid; place-items: center; border-radius: 22.5%; color: var(--accent-ink); font-weight: 700; background: linear-gradient(180deg, var(--c1), var(--c2)); }
+
+/* ── the footer */
+.foot { border-top: 1px solid var(--line); padding-block: 48px 64px; color: var(--ink-3); font-size: 15px; }
+.foot .wrap { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 760px); gap: 32px 48px; align-items: start; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.foot a { color: var(--ink-2); text-decoration: none; }
+.foot a:hover { color: var(--ink); }
+.foot .brand { margin-bottom: 12px; }
+@media (max-width: 720px) { .foot .wrap { grid-template-columns: minmax(0, 1fr); } }
+
+@media (max-width: 640px) {
+  .top nav .hide-sm { display: none; }
+  body { font-size: 16px; }
+}
+/* a phone: the brand, then the links as icons (their names stay for screen readers) */
+@media (max-width: 540px) {
+  .top .wrap { gap: 8px; }
+  .top nav { gap: 2px; }
+  .top nav a { padding: 10px; }
+  .top nav .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .top nav svg { width: 21px; height: 21px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0ms !important; animation: none !important; }
+}

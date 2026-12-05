@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "Thư mục hiển thị trong Finder",
+  "desktop.menu.open": "Mở trong Finder",
+  "desktop.menu.pause": "Tạm dừng đồng bộ",
+  "desktop.menu.quit": "Thoát OwnWing",
+  "desktop.menu.resume": "Tiếp tục đồng bộ",
+  "desktop.menu.signout": "Đăng xuất",
+  "desktop.signin.address": "Địa chỉ OwnWing ID",
+  "desktop.signin.button": "Đăng nhập",
+  "desktop.signin.https": "Địa chỉ bắt đầu bằng https://",
+  "desktop.status.offline": "Không kết nối được tới OwnWing: đang thử lại",
+  "desktop.status.paused": "Đã tạm dừng",
+  "desktop.status.signedout": "Chưa đăng nhập",
+  "desktop.status.signinfailed": "Đăng nhập chưa hoàn tất: {error}",
+  "desktop.status.uptodate": "Đã cập nhật"
+}

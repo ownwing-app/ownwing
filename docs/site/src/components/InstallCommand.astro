@@ -1,0 +1,24 @@
+---
+import { INSTALL } from "../lib/site";
+---
+
+<div class="cmd" data-cmd>
+  <code><span class="prompt" aria-hidden="true">$</span>{INSTALL}</code>
+  <button type="button" data-copy={INSTALL} aria-label={`Copy ${INSTALL}`}>Copy</button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("button[data-copy]").forEach((b) =>
+    b.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy ?? "");
+        b.textContent = "Copied";
+        b.setAttribute("data-done", "");
+        setTimeout(() => {
+          b.textContent = "Copy";
+          b.removeAttribute("data-done");
+        }, 1600);
+      } catch {}
+    }),
+  );
+</script>

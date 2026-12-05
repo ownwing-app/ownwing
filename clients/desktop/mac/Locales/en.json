@@ -1,0 +1,17 @@
+{
+  "desktop.conflict.copy": "{name} ({device})",
+  "desktop.menu.folders": "Folders shown in Finder",
+  "desktop.menu.open": "Open in Finder",
+  "desktop.menu.pause": "Pause syncing",
+  "desktop.menu.quit": "Quit OwnWing",
+  "desktop.menu.resume": "Resume syncing",
+  "desktop.menu.signout": "Sign out",
+  "desktop.signin.address": "OwnWing ID address",
+  "desktop.signin.button": "Sign in",
+  "desktop.signin.https": "The address starts with https://",
+  "desktop.status.offline": "Can't reach OwnWing: trying again",
+  "desktop.status.paused": "Paused",
+  "desktop.status.signedout": "Not signed in",
+  "desktop.status.signinfailed": "Sign-in didn't finish: {error}",
+  "desktop.status.uptodate": "Up to date"
+}

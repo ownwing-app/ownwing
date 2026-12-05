@@ -1,0 +1,39 @@
+name: Photos
+on:
+  push:
+    branches: [main]
+    paths: ["apps/photos/**", ".github/workflows/photos.yml"]
+  pull_request:
+    paths: ["apps/photos/**", ".github/workflows/photos.yml"]
+  workflow_dispatch:
+concurrency:
+  group: photos-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: apps/photos/web } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: apps/photos/web/package-lock.json }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+  server:
+    runs-on: ubuntu-latest
+    # same toolchain + native libraries as apps/photos/dev/Dockerfile
+    container: rust:1.100.0-trixie
+    defaults: { run: { working-directory: apps/photos/server } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          apt-get update && apt-get install -y --no-install-recommends \
+            libvips-dev libheif-dev libimage-exiftool-perl ffmpeg clang libclang-dev pkg-config sqlite3
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            apps/photos/server/target
+          key: cargo-${{ hashFiles('apps/photos/server/Cargo.lock') }}
+      - run: cargo test --release

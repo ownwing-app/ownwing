@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "Finder дээр харагдах фолдерууд",
+  "desktop.menu.open": "Finder дээр нээх",
+  "desktop.menu.pause": "Синк хийхийг түр зогсоох",
+  "desktop.menu.quit": "OwnWing-с гарах",
+  "desktop.menu.resume": "Синк хийхийг үргэлжлүүлэх",
+  "desktop.menu.signout": "Гарах",
+  "desktop.signin.address": "OwnWing ID хаяг",
+  "desktop.signin.button": "Нэвтрэх",
+  "desktop.signin.https": "Хаяг https://-ээр эхэлнэ",
+  "desktop.status.offline": "OwnWing-д холбогдож чадсангүй: дахин оролдож байна",
+  "desktop.status.paused": "Түр зогсоосон",
+  "desktop.status.signedout": "Нэвтрээгүй байна",
+  "desktop.status.signinfailed": "Нэвтрэлт дуусаагүй: {error}",
+  "desktop.status.uptodate": "Шинэчлэгдсэн"
+}

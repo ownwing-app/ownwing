@@ -1,0 +1,23 @@
+{
+  "app": "photos",
+  "items": [
+    {
+      "id": "412",
+      "title": "IMG_0420.HEIC",
+      "subtitle": "2025-08-15 · Lisbon, Portugal",
+      "kind": "photo",
+      "url": "/search?q=beach&photo=412",
+      "date": 1755254096000,
+      "thumb": "/t/0000000000a1b2c3/s"
+    },
+    {
+      "id": "415",
+      "title": "IMG_0423.MOV",
+      "subtitle": "2025-08-15",
+      "kind": "video",
+      "url": "/search?q=beach&photo=415",
+      "date": 1755261000000,
+      "thumb": "/t/0000000000a1b2c6/s"
+    }
+  ]
+}

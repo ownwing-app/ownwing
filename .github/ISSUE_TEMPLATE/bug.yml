@@ -1,0 +1,36 @@
+name: Bug report
+description: Something in OwnWing doesn't work as it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      multiple: true
+      options: [Web, iPhone, Android, Mac, Windows, Setup or the ./ownwing CLI, MCP gateway, An extension]
+    validations:
+      required: true
+  - type: dropdown
+    id: app
+    attributes:
+      label: Which app
+      multiple: true
+      options: [OwnWing ID (sign-in), Photos, Files, Calendar, Reminders, Contacts, Notes, Links, Other]
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The commit or release (./ownwing status shows it), and the phone app's version if it's on a phone.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: ./ownwing logs <service> helps. Remove anything private (your domain, names, tokens) first.
+      render: text

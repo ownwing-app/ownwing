@@ -1,0 +1,170 @@
+/* Files design tokens: Photos' Calm Console (apps/photos/web/src/styles/tokens.css).
+   A grey canvas, a lighter shell, white cards, black for structure and one saturated accent the
+   accent: iris for Files (Photos is yellow). Light by default;
+   dark follows the system or OwnWing ID's light or dark (html[data-theme], look.ts). */
+
+:root {
+  color-scheme: light;
+  --ah: 95;
+  --ac: 0.17;
+
+  --canvas: oklch(0.925 0.004 300);
+  --shell: oklch(0.962 0.003 300);
+  --surface: oklch(0.996 0.001 300);
+  --surface-2: oklch(0.955 0.003 300);
+  --surface-3: oklch(0.925 0.004 300);
+  --line: oklch(0.915 0.004 300);
+  --line-strong: oklch(0.86 0.005 300);
+  --ink: oklch(0.2 0.006 285);
+  --ink-2: oklch(0.44 0.008 285);
+  --ink-3: oklch(0.54 0.008 285);
+  --primary: oklch(0.2 0.006 285);
+  --primary-hover: oklch(0.3 0.006 285);
+  --primary-ink: oklch(0.99 0 0);
+
+  --accent: oklch(0.66 var(--ac) var(--ah));
+  --accent-2: oklch(0.58 calc(var(--ac) * 1.05) calc(var(--ah) - 10));
+  --accent-hover: oklch(0.6 var(--ac) var(--ah));
+  --accent-ink: oklch(0.99 0 0);
+  --accent-soft: oklch(0.955 calc(var(--ac) * 0.2) var(--ah));
+  --accent-text: oklch(0.52 var(--ac) var(--ah));
+  --accent-wash: oklch(0.66 var(--ac) var(--ah) / 0.22);
+  /* the tick on a selected item */
+  --accent-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.4l2.6 2.6L12 5.6'/%3E%3C/svg%3E");
+
+  --up: oklch(0.55 0.15 150);
+  --up-soft: oklch(0.95 0.05 150);
+  --danger: oklch(0.56 0.2 25);
+  --danger-soft: oklch(0.95 0.035 25);
+  --scrim: oklch(0.15 0.006 285 / 0.32);
+  --tile-empty: oklch(0.925 0.004 300);
+
+  --shadow-tint: 285 10% 20%;
+  --shadow-sm: 0 1px 2px hsl(var(--shadow-tint) / 0.04);
+  --shadow-md: 0 2px 4px hsl(var(--shadow-tint) / 0.04), 0 10px 24px -8px hsl(var(--shadow-tint) / 0.12);
+  --shadow-lg: 0 6px 12px hsl(var(--shadow-tint) / 0.06), 0 28px 60px -12px hsl(var(--shadow-tint) / 0.22);
+  --shadow-ind: 0 6px 16px -6px oklch(0 0 0 / 0.45);
+
+  /* the viewer is always a darkroom */
+  --dark: oklch(0.1 0.003 285);
+  --dark-2: oklch(0.165 0.004 285);
+  --dark-3: oklch(0.22 0.005 285);
+  --dark-ink: oklch(0.965 0.002 285);
+  --dark-ink-2: oklch(0.76 0.005 285);
+
+  --font: "Geist Variable", "Noto Sans Arabic Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-ar: "Noto Sans Arabic Variable", "Geist Variable", system-ui, sans-serif;
+
+  --r-control: 14px;
+  --r-pill: 999px;
+  --r-card: 24px;
+  --r-sheet: 28px;
+  --r-shell: 34px;
+  --r-tile: 8px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* the desktop frame: canvas margin, shell padding, pill height, side column */
+  --frame: 12px;
+  --inset: 16px;
+  --pill-h: 56px;
+  --top-h: calc(var(--frame) + var(--inset) + var(--pill-h) + 18px);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  /* the safe areas and a slide's direction along the reading direction (turned round in right to left) */
+  --safe-s: var(--safe-l);
+  --safe-e: var(--safe-r);
+  --dx: 1;
+}
+
+/* Files' one accent: iris (tools/agent/design/drive.md); white ink on it */
+:root {
+  --ah: 268; --ac: 0.19;
+  --accent: oklch(0.58 0.19 268);
+  --accent-2: oklch(0.5 0.21 272);
+  --accent-hover: oklch(0.53 0.2 268);
+  --accent-ink: oklch(0.99 0 0);
+  --accent-soft: oklch(0.955 0.035 268);
+  --accent-text: oklch(0.5 0.19 268);
+  --accent-wash: oklch(0.58 0.19 268 / 0.16);
+  --drop: oklch(0.58 0.19 268 / 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --canvas: oklch(0.13 0.004 285);
+    --shell: oklch(0.165 0.004 285);
+    --surface: oklch(0.205 0.005 285);
+    --surface-2: oklch(0.245 0.005 285);
+    --surface-3: oklch(0.29 0.006 285);
+    --line: oklch(0.285 0.006 285);
+    --line-strong: oklch(0.36 0.007 285);
+    --ink: oklch(0.965 0.002 285);
+    --ink-2: oklch(0.8 0.005 285);
+    --ink-3: oklch(0.68 0.006 285);
+    --primary: oklch(0.965 0.002 285);
+    --primary-hover: oklch(0.88 0.003 285);
+    --primary-ink: oklch(0.18 0.005 285);
+    --accent: oklch(0.66 0.17 268);
+    --accent-2: oklch(0.58 0.19 272);
+    --accent-hover: oklch(0.76 var(--ac) var(--ah));
+    --accent-soft: oklch(0.3 calc(var(--ac) * 0.4) var(--ah));
+    --accent-text: oklch(0.8 0.12 268);
+    --accent-wash: oklch(0.7 var(--ac) var(--ah) / 0.26);
+    --up: oklch(0.76 0.15 150);
+    --up-soft: oklch(0.3 0.06 150);
+    --danger: oklch(0.72 0.17 25);
+    --danger-soft: oklch(0.3 0.07 25);
+    --scrim: oklch(0 0 0 / 0.5);
+    --tile-empty: oklch(0.225 0.005 285);
+    --shadow-tint: 285 20% 2%;
+    --shadow-ind: 0 6px 16px -6px oklch(0 0 0 / 0.7);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: oklch(0.13 0.004 285);
+  --shell: oklch(0.165 0.004 285);
+  --surface: oklch(0.205 0.005 285);
+  --surface-2: oklch(0.245 0.005 285);
+  --surface-3: oklch(0.29 0.006 285);
+  --line: oklch(0.285 0.006 285);
+  --line-strong: oklch(0.36 0.007 285);
+  --ink: oklch(0.965 0.002 285);
+  --ink-2: oklch(0.8 0.005 285);
+  --ink-3: oklch(0.68 0.006 285);
+  --primary: oklch(0.965 0.002 285);
+  --primary-hover: oklch(0.88 0.003 285);
+  --primary-ink: oklch(0.18 0.005 285);
+  --accent: oklch(0.66 0.17 268);
+  --accent-2: oklch(0.58 0.19 272);
+  --accent-hover: oklch(0.76 var(--ac) var(--ah));
+  --accent-soft: oklch(0.3 calc(var(--ac) * 0.4) var(--ah));
+  --accent-text: oklch(0.8 0.12 268);
+  --accent-wash: oklch(0.7 var(--ac) var(--ah) / 0.26);
+  --up: oklch(0.76 0.15 150);
+  --up-soft: oklch(0.3 0.06 150);
+  --danger: oklch(0.72 0.17 25);
+  --danger-soft: oklch(0.3 0.07 25);
+  --scrim: oklch(0 0 0 / 0.5);
+  --tile-empty: oklch(0.225 0.005 285);
+  --shadow-tint: 285 20% 2%;
+  --shadow-ind: 0 6px 16px -6px oklch(0 0 0 / 0.7);
+}
+
+@media (max-width: 767px) {
+  :root { --r-tile: 6px; }
+}
+
+/* right to left: what a number can't mirror by itself */
+:root[dir="rtl"] {
+  --safe-s: var(--safe-r);
+  --safe-e: var(--safe-l);
+  --dx: -1;
+}

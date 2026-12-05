@@ -1,0 +1,35 @@
+{
+  "app": "calendar",
+  "items": [
+    {
+      "id": "ev_91c0",
+      "title": "Alice's birthday",
+      "kind": "event",
+      "url": "/event/ev_91c0",
+      "start": 1796083200000,
+      "end": 1796169600000,
+      "allDay": true,
+      "color": "#34C759"
+    },
+    {
+      "id": "ev_7f3a",
+      "title": "Dentist",
+      "subtitle": "Dr. Martin · 12 Main Street",
+      "kind": "event",
+      "url": "/event/ev_7f3a",
+      "start": 1796115600000,
+      "end": 1796119200000,
+      "allDay": false,
+      "color": "#FF3B30"
+    },
+    {
+      "id": "rm_22d1",
+      "title": "Pay the electricity bill",
+      "subtitle": "Home",
+      "kind": "reminder",
+      "url": "/reminder/rm_22d1",
+      "due": 1796126400000,
+      "color": "#007AFF"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+ "signed_in": true,
+ "theme": "dark",
+ "locale": "fr",
+ "user": {
+  "name": "Alex Martin",
+  "username": "alex",
+  "sub": "owner"
+ },
+ "sharing": true,
+ "family": true
+}

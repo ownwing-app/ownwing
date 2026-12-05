@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "Carpetes mostrades al Finder",
+  "desktop.menu.open": "Obre al Finder",
+  "desktop.menu.pause": "Posa la sincronització en pausa",
+  "desktop.menu.quit": "Surt d'OwnWing",
+  "desktop.menu.resume": "Reprèn la sincronització",
+  "desktop.menu.signout": "Tanca la sessió",
+  "desktop.signin.address": "Adreça d'OwnWing ID",
+  "desktop.signin.button": "Inicia sessió",
+  "desktop.signin.https": "L'adreça comença per https://",
+  "desktop.status.offline": "No es pot connectar amb OwnWing: tornant-ho a provar",
+  "desktop.status.paused": "Pausat",
+  "desktop.status.signedout": "No has iniciat la sessió",
+  "desktop.status.signinfailed": "L'inici de sessió no s'ha acabat: {error}",
+  "desktop.status.uptodate": "Al dia"
+}

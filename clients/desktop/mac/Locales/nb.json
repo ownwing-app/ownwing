@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "Mapper som vises i Finder",
+  "desktop.menu.open": "Åpne i Finder",
+  "desktop.menu.pause": "Sett synkronisering på pause",
+  "desktop.menu.quit": "Avslutt OwnWing",
+  "desktop.menu.resume": "Fortsett synkronisering",
+  "desktop.menu.signout": "Logg ut",
+  "desktop.signin.address": "OwnWing ID-adresse",
+  "desktop.signin.button": "Logg inn",
+  "desktop.signin.https": "Adressen begynner med https://",
+  "desktop.status.offline": "Får ikke kontakt med OwnWing: prøver igjen",
+  "desktop.status.paused": "På pause",
+  "desktop.status.signedout": "Ikke logget inn",
+  "desktop.status.signinfailed": "Innlogging ble ikke fullført: {error}",
+  "desktop.status.uptodate": "Oppdatert"
+}

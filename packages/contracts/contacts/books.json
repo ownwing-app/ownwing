@@ -1,0 +1,8 @@
+{
+  "books": [
+    { "color": "#0a84ff", "count": 2, "ctag": "4", "family": false, "grants": [ { "grantee": { "kind": "person", "sub": "u_samsamsamsam" }, "role": "viewer" } ],
+      "id": "alex/contacts", "name": "Contacts", "owner": { "name": "Alex", "sub": "owner", "username": "alex" }, "readonly": false, "role": "owner", "slug": "contacts" },
+    { "color": "#ff375f", "count": 1, "ctag": "2", "family": true, "grants": [],
+      "id": "_family/family", "name": "Family", "owner": { "name": "Family", "sub": "", "username": "_family" }, "readonly": false, "role": "editor", "slug": "family" }
+  ]
+}

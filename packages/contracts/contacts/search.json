@@ -1,0 +1,6 @@
+{
+  "app": "contacts",
+  "items": [
+    { "id": "alex/contacts/6F1A2B3C-0000-4000-8000-000000000001", "kind": "contact", "subtitle": "Example Co", "title": "Sam Rivera", "url": "/contact/alex/contacts/6F1A2B3C-0000-4000-8000-000000000001" }
+  ]
+}

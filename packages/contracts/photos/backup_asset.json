@@ -1,0 +1,31 @@
+{
+ "asset_id": null,
+ "device": 1,
+ "error": null,
+ "id": 7,
+ "resources": [
+  {
+   "chunk_size": 16777216,
+   "chunks": 1,
+   "missing": [],
+   "name": "IMG_9002.HEIC",
+   "path": null,
+   "role": "photo",
+   "size": 2411520,
+   "upload": "b25e5b8cecaa2f6baf8caaa5"
+  },
+  {
+   "chunk_size": 16777216,
+   "chunks": 2,
+   "missing": [
+    1
+   ],
+   "name": "IMG_9002.MOV",
+   "path": null,
+   "role": "live_video",
+   "size": 20971520,
+   "upload": "0f3a91c2d4e5f60718293a4b"
+  }
+ ],
+ "state": "receiving"
+}

@@ -1,0 +1,62 @@
+---
+// The iPhone app's launcher as Apple draws a list: a large title, then inset grouped sections, each
+// with its header, rows of a 29 pt icon, a title and a subtitle, a chevron, and separators that start
+// at the text. Groups: "OwnWing" (its own apps), then "More apps" (the extensions). Rows added later by
+// src/scripts/home.ts use the same markup (rowHTML there), so these styles are global under .ios.
+type App = { id: string; name: string; mark: string; note: string };
+interface Props {
+  groups: { title: string; key: string; apps: App[] }[];
+}
+const { groups } = Astro.props;
+---
+
+<div class="ios">
+  <p class="ios-title">OwnWing</p>
+  {groups.map((g) => (
+    <>
+      <p class="ios-h">{g.title}</p>
+      <ul class="ios-list" data-ios-list={g.key}>
+        {g.apps.map((a) => (
+          <li data-row={a.id}>
+            <i class="hl"></i>
+            <img class="app-icon" src={a.mark} alt="" width="29" height="29" />
+            <span class="ios-t">{a.name}<small>{a.note}</small></span>
+            <svg class="ios-chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </li>
+        ))}
+      </ul>
+    </>
+  ))}
+</div>
+
+<style is:global>
+  .ios { padding: 36px 10px 16px; }
+  .ios-title { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin: 0 6px 4px; }
+  .ios-h { font-size: 11.5px; color: var(--ink-3); margin: 14px 12px 6px; }
+  .ios-list { list-style: none; margin: 0; padding: 0; background: var(--surface); border-radius: 12px; overflow: hidden; }
+  .ios-list li { position: relative; display: grid; grid-template-columns: 26px minmax(0, 1fr) 7px; gap: 10px; align-items: center; min-height: 44px; padding: 6px 12px; }
+  /* the separator starts at the text, as in Settings */
+  .ios-list li + li::before { content: ""; position: absolute; top: 0; left: 48px; right: 0; border-top: 1px solid var(--line); }
+  .ios-list .hl { position: absolute; inset: 0; background: var(--accent-soft); opacity: 0; }
+  .ios-list li > :not(.hl) { position: relative; }
+  .ios-list .app-icon { width: 26px; height: 26px; font-size: 13px; border-radius: 22.5%; }
+  .ios-t { display: grid; font-size: 14px; line-height: 1.2; min-width: 0; }
+  .ios-t small { font-size: 11.5px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ios-chev { width: 7px; height: 12px; color: var(--ink-3); opacity: 0.55; }
+</style>
+
+<style is:global>
+  /* a small iPhone (the home page on a phone): the same list, drawn smaller */
+  @media (max-width: 900px) {
+    .ios { padding: 20px 5px 8px; }
+    .ios-title { font-size: 14px; margin: 0 4px 2px; }
+    .ios-h { font-size: 7.5px; margin: 8px 6px 3px; }
+    .ios-list { border-radius: 7px; }
+    .ios-list li { grid-template-columns: 15px minmax(0, 1fr) 4px; gap: 6px; min-height: 26px; padding: 3px 6px; }
+    .ios-list li + li::before { left: 27px; }
+    .ios-list .app-icon { width: 15px; height: 15px; font-size: 8px; }
+    .ios-t { font-size: 8.5px; }
+    .ios-t small { font-size: 7px; }
+    .ios-chev { width: 4px; height: 7px; }
+  }
+</style>

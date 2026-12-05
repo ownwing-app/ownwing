@@ -1,0 +1,11 @@
+*.xcodeproj
+DerivedData/
+build/
+xcuserdata/
+# your own bundle id and Apple team (copy Config.example.xcconfig)
+Config.xcconfig
+# the engine's static library, built by scripts/build-engine.sh
+/Engine/
+# written by xcodegen from project.yml
+App/Info.plist
+FileProvider/Info.plist

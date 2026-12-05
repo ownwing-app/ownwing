@@ -1,0 +1,28 @@
+{
+ "items": [
+  {
+   "id": "e1",
+   "merchant": "Cafe Lune",
+   "date": "2026-03-06",
+   "amount": 12.5,
+   "currency": "EUR",
+   "color": "orange"
+  },
+  {
+   "id": "e2",
+   "merchant": "Rail Pass",
+   "date": "2026-03-05",
+   "amount": 86,
+   "currency": "EUR",
+   "color": "blue"
+  },
+  {
+   "id": "e3",
+   "merchant": "Paper & Co",
+   "date": "2026-03-02",
+   "amount": 23.4,
+   "currency": "EUR",
+   "color": "green"
+  }
+ ]
+}

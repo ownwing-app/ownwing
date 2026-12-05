@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "Finderで表示されたフォルダ",
+  "desktop.menu.open": "Finderで開く",
+  "desktop.menu.pause": "同期を一時停止",
+  "desktop.menu.quit": "OwnWingを終了",
+  "desktop.menu.resume": "同期を再開",
+  "desktop.menu.signout": "サインアウト",
+  "desktop.signin.address": "OwnWing IDのアドレス",
+  "desktop.signin.button": "サインイン",
+  "desktop.signin.https": "アドレスは https:// で始まります",
+  "desktop.status.offline": "OwnWingに接続できません。再試行中",
+  "desktop.status.paused": "一時停止中",
+  "desktop.status.signedout": "サインインしていません",
+  "desktop.status.signinfailed": "サインインが完了しませんでした: {error}",
+  "desktop.status.uptodate": "最新の状態です"
+}

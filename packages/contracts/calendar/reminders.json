@@ -1,0 +1,81 @@
+{
+  "reminders": [
+    {
+      "allDay": true,
+      "assignee": {
+        "name": "Sam",
+        "sub": "u_samsamsams"
+      },
+      "completed": false,
+      "completedAt": null,
+      "created": 1796300563000,
+      "due": "2026-12-03",
+      "etag": "\"3d794883b926cda07472\"",
+      "flagged": false,
+      "id": "_family/family-list/2DF6C51D-6A04-94FF-0041-5198ADD86AC2",
+      "list": "_family/family-list",
+      "notes": "",
+      "order": 1,
+      "parent": null,
+      "priority": 0,
+      "repeat": {
+        "byDay": [],
+        "byMonth": [],
+        "byMonthDay": [],
+        "count": null,
+        "freq": "weekly",
+        "interval": 1,
+        "until": null
+      },
+      "rrule": "FREQ=WEEKLY",
+      "title": "Milk",
+      "uid": "2DF6C51D-6A04-94FF-0041-5198ADD86AC2",
+      "updated": 1796300563000,
+      "url": ""
+    },
+    {
+      "allDay": false,
+      "assignee": null,
+      "completed": false,
+      "completedAt": null,
+      "created": 1796300563000,
+      "due": "2026-12-04T22:00:00Z",
+      "etag": "\"bc6457a2dd8455393d82\"",
+      "flagged": true,
+      "id": "alex/reminders/9B974632-3A5F-2757-6525-5A141A7E8B59",
+      "list": "alex/reminders",
+      "notes": "The forms are in Files",
+      "order": 2,
+      "parent": null,
+      "priority": 1,
+      "repeat": null,
+      "rrule": null,
+      "title": "File the taxes",
+      "uid": "9B974632-3A5F-2757-6525-5A141A7E8B59",
+      "updated": 1796300563000,
+      "url": ""
+    },
+    {
+      "allDay": false,
+      "assignee": null,
+      "completed": false,
+      "completedAt": null,
+      "created": 1796300563000,
+      "due": null,
+      "etag": "\"5f238a7b5490f2fe5441\"",
+      "flagged": false,
+      "id": "alex/reminders/76117D71-1B07-0470-77DC-A1EBE7EF317A",
+      "list": "alex/reminders",
+      "notes": "",
+      "order": null,
+      "parent": "9B974632-3A5F-2757-6525-5A141A7E8B59",
+      "priority": 0,
+      "repeat": null,
+      "rrule": null,
+      "title": "Print the forms",
+      "uid": "76117D71-1B07-0470-77DC-A1EBE7EF317A",
+      "updated": 1796300563000,
+      "url": ""
+    }
+  ]
+}

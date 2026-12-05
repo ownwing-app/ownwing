@@ -1,0 +1,1426 @@
+{
+  "app": "reminders",
+  "prompts": [
+    {
+      "description": "What is overdue: list it and suggest new dates.",
+      "name": "whats_overdue",
+      "title": "What's overdue"
+    },
+    {
+      "arguments": [
+        {
+          "description": "The notes or text to take tasks from",
+          "name": "text",
+          "required": true
+        }
+      ],
+      "description": "Turn a note or some text into reminders.",
+      "name": "reminders_from_text",
+      "title": "Turn this into reminders"
+    }
+  ],
+  "resourceTemplates": [
+    {
+      "description": "One reminder as JSON (id <owner>/<list>/<name>, percent-encoded).",
+      "mimeType": "application/json",
+      "name": "A reminder",
+      "uriTemplate": "ownwing://reminders/reminder/{id}"
+    },
+    {
+      "description": "A reminder list and its open reminders, as JSON (id <owner>/<list>, percent-encoded).",
+      "mimeType": "application/json",
+      "name": "A list",
+      "uriTemplate": "ownwing://reminders/list/{id}"
+    }
+  ],
+  "tools": [
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "The reminder lists this person can see: their own, the family's and those shared with them, each with its id (<owner>/<list>), colour, role and the number of open reminders.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "list_lists",
+      "outputSchema": {
+        "properties": {
+          "lists": {
+            "items": {
+              "properties": {
+                "color": {
+                  "type": "string"
+                },
+                "count": {
+                  "description": "Open reminders",
+                  "type": "integer"
+                },
+                "family": {
+                  "type": "boolean"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "readonly": {
+                  "type": "boolean"
+                },
+                "role": {
+                  "enum": [
+                    "owner",
+                    "editor",
+                    "viewer"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "role"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "lists"
+        ],
+        "type": "object"
+      },
+      "title": "List reminder lists"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Reminders across the person's lists (or one `list`), overdue and due first, then undated. By default only open ones (`completed` true lists done ones). `smart` applies the app's own lists (today includes overdue; scheduled; flagged); `due_before` / `due_after` narrow by time. Paginated: pass `cursor`.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "assignee": {
+            "description": "Only reminders assigned to this person (username or id)",
+            "type": "string"
+          },
+          "completed": {
+            "description": "true: done reminders only; false (default): open ones only",
+            "type": "boolean"
+          },
+          "cursor": {
+            "description": "The nextCursor of the previous page",
+            "type": "string"
+          },
+          "due_after": {
+            "description": "Only reminders due after this",
+            "type": "string"
+          },
+          "due_before": {
+            "description": "Only reminders due before this (RFC 3339 or date); overdue ones included",
+            "type": "string"
+          },
+          "flagged": {
+            "type": "boolean"
+          },
+          "limit": {
+            "description": "At most this many (default 20)",
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "list": {
+            "description": "Only this list (<owner>/<list>)",
+            "type": "string"
+          },
+          "query": {
+            "description": "Only reminders whose title or notes contain this",
+            "type": "string"
+          },
+          "smart": {
+            "description": "One of the app's smart lists",
+            "enum": [
+              "today",
+              "scheduled",
+              "flagged",
+              "completed",
+              "all"
+            ],
+            "type": "string"
+          },
+          "timezone": {
+            "description": "IANA zone for `smart` today; default the server's",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "list_reminders",
+      "outputSchema": {
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "nextCursor": {
+            "type": "string"
+          },
+          "reminders": {
+            "items": {
+              "properties": {
+                "allDay": {
+                  "type": "boolean"
+                },
+                "assignee": {
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "sub": {
+                      "type": "string"
+                    }
+                  },
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "completed": {
+                  "type": "boolean"
+                },
+                "due": {
+                  "description": "RFC 3339 UTC, or YYYY-MM-DD when it has no time",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "etag": {
+                  "type": "string"
+                },
+                "flagged": {
+                  "type": "boolean"
+                },
+                "id": {
+                  "description": "The reminder's id: <owner>/<list>/<name>",
+                  "type": "string"
+                },
+                "list": {
+                  "description": "The list's id: <owner>/<list>",
+                  "type": "string"
+                },
+                "notes": {
+                  "type": "string"
+                },
+                "parent": {
+                  "description": "The UID of the reminder this is a subtask of",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "priority": {
+                  "description": "0 none, 1 high, 5 medium, 9 low",
+                  "type": "integer"
+                },
+                "rrule": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "title": {
+                  "type": "string"
+                },
+                "uid": {
+                  "type": "string"
+                },
+                "updatedBy": {
+                  "description": "When the last change was an agent's: \"Alice, through Claude Code\"",
+                  "type": "string"
+                },
+                "uri": {
+                  "description": "The reminder as a resource",
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "list",
+                "completed"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "reminders",
+          "count"
+        ],
+        "type": "object"
+      },
+      "title": "List reminders"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "One reminder with everything it holds, and who changed it last.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "The reminder's id (<owner>/<list>/<name>)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "get_reminder",
+      "outputSchema": {
+        "properties": {
+          "reminder": {
+            "properties": {
+              "allDay": {
+                "type": "boolean"
+              },
+              "assignee": {
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "sub": {
+                    "type": "string"
+                  }
+                },
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "completed": {
+                "type": "boolean"
+              },
+              "due": {
+                "description": "RFC 3339 UTC, or YYYY-MM-DD when it has no time",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "etag": {
+                "type": "string"
+              },
+              "flagged": {
+                "type": "boolean"
+              },
+              "id": {
+                "description": "The reminder's id: <owner>/<list>/<name>",
+                "type": "string"
+              },
+              "list": {
+                "description": "The list's id: <owner>/<list>",
+                "type": "string"
+              },
+              "notes": {
+                "type": "string"
+              },
+              "parent": {
+                "description": "The UID of the reminder this is a subtask of",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "priority": {
+                "description": "0 none, 1 high, 5 medium, 9 low",
+                "type": "integer"
+              },
+              "rrule": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "title": {
+                "type": "string"
+              },
+              "uid": {
+                "type": "string"
+              },
+              "updatedBy": {
+                "description": "When the last change was an agent's: \"Alice, through Claude Code\"",
+                "type": "string"
+              },
+              "uri": {
+                "description": "The reminder as a resource",
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "list",
+              "completed"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "reminder"
+        ],
+        "type": "object"
+      },
+      "title": "Read a reminder"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Add a reminder to a list (default: the person's own Reminders list). Needs `title`; `due` is a time, or a date with allDay. `assignee` (id from list_people) hands it to someone in the household. Returns the new reminder.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "allDay": {
+            "description": "Due on a day, no time",
+            "type": "boolean"
+          },
+          "assignee": {
+            "description": "A person of the household (id from list_people); null unassigns",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "due": {
+            "description": "RFC 3339 UTC, or YYYY-MM-DD with allDay; null clears it",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "flagged": {
+            "type": "boolean"
+          },
+          "list": {
+            "description": "The list's id (<owner>/<list>); default the person's own Reminders list",
+            "type": "string"
+          },
+          "notes": {
+            "description": "Details",
+            "type": "string"
+          },
+          "parent": {
+            "description": "The uid of the reminder this is a subtask of; null makes it a top one",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "priority": {
+            "description": "0 none, 1 high, 5 medium, 9 low",
+            "enum": [
+              0,
+              1,
+              5,
+              9
+            ],
+            "type": "integer"
+          },
+          "rrule": {
+            "description": "Repeat rule, e.g. FREQ=WEEKLY; null stops repeating",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "description": "What to do",
+            "type": "string"
+          },
+          "url": {
+            "description": "A link",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "type": "object"
+      },
+      "name": "create_reminder",
+      "outputSchema": {
+        "properties": {
+          "reminder": {
+            "properties": {
+              "allDay": {
+                "type": "boolean"
+              },
+              "assignee": {
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "sub": {
+                    "type": "string"
+                  }
+                },
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "completed": {
+                "type": "boolean"
+              },
+              "due": {
+                "description": "RFC 3339 UTC, or YYYY-MM-DD when it has no time",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "etag": {
+                "type": "string"
+              },
+              "flagged": {
+                "type": "boolean"
+              },
+              "id": {
+                "description": "The reminder's id: <owner>/<list>/<name>",
+                "type": "string"
+              },
+              "list": {
+                "description": "The list's id: <owner>/<list>",
+                "type": "string"
+              },
+              "notes": {
+                "type": "string"
+              },
+              "parent": {
+                "description": "The UID of the reminder this is a subtask of",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "priority": {
+                "description": "0 none, 1 high, 5 medium, 9 low",
+                "type": "integer"
+              },
+              "rrule": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "title": {
+                "type": "string"
+              },
+              "uid": {
+                "type": "string"
+              },
+              "updatedBy": {
+                "description": "When the last change was an agent's: \"Alice, through Claude Code\"",
+                "type": "string"
+              },
+              "uri": {
+                "description": "The reminder as a resource",
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "list",
+              "completed"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "reminder"
+        ],
+        "type": "object"
+      },
+      "title": "Create a reminder"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Change fields of a reminder; what you leave out stays. Giving `due` null clears the date; `list` moves it to another list. Pass the `etag` you read to refuse the change if it changed meanwhile. Returns the reminder.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "allDay": {
+            "description": "Due on a day, no time",
+            "type": "boolean"
+          },
+          "assignee": {
+            "description": "A person of the household (id from list_people); null unassigns",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "completed": {
+            "type": "boolean"
+          },
+          "due": {
+            "description": "RFC 3339 UTC, or YYYY-MM-DD with allDay; null clears it",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "etag": {
+            "description": "The etag you read",
+            "type": "string"
+          },
+          "flagged": {
+            "type": "boolean"
+          },
+          "id": {
+            "description": "The reminder's id (<owner>/<list>/<name>)",
+            "type": "string"
+          },
+          "list": {
+            "description": "Move it to this list (<owner>/<list>)",
+            "type": "string"
+          },
+          "notes": {
+            "description": "Details",
+            "type": "string"
+          },
+          "parent": {
+            "description": "The uid of the reminder this is a subtask of; null makes it a top one",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "priority": {
+            "description": "0 none, 1 high, 5 medium, 9 low",
+            "enum": [
+              0,
+              1,
+              5,
+              9
+            ],
+            "type": "integer"
+          },
+          "rrule": {
+            "description": "Repeat rule, e.g. FREQ=WEEKLY; null stops repeating",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "description": "What to do",
+            "type": "string"
+          },
+          "url": {
+            "description": "A link",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "update_reminder",
+      "outputSchema": {
+        "properties": {
+          "reminder": {
+            "properties": {
+              "allDay": {
+                "type": "boolean"
+              },
+              "assignee": {
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "sub": {
+                    "type": "string"
+                  }
+                },
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "completed": {
+                "type": "boolean"
+              },
+              "due": {
+                "description": "RFC 3339 UTC, or YYYY-MM-DD when it has no time",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "etag": {
+                "type": "string"
+              },
+              "flagged": {
+                "type": "boolean"
+              },
+              "id": {
+                "description": "The reminder's id: <owner>/<list>/<name>",
+                "type": "string"
+              },
+              "list": {
+                "description": "The list's id: <owner>/<list>",
+                "type": "string"
+              },
+              "notes": {
+                "type": "string"
+              },
+              "parent": {
+                "description": "The UID of the reminder this is a subtask of",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "priority": {
+                "description": "0 none, 1 high, 5 medium, 9 low",
+                "type": "integer"
+              },
+              "rrule": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "title": {
+                "type": "string"
+              },
+              "uid": {
+                "type": "string"
+              },
+              "updatedBy": {
+                "description": "When the last change was an agent's: \"Alice, through Claude Code\"",
+                "type": "string"
+              },
+              "uri": {
+                "description": "The reminder as a resource",
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "list",
+              "completed"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "reminder"
+        ],
+        "type": "object"
+      },
+      "title": "Change a reminder"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Mark a reminder done (or open again with `completed` false). Completing a repeating one moves its due date on to the next time. Returns the reminder.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "completed": {
+            "description": "default true",
+            "type": "boolean"
+          },
+          "id": {
+            "description": "The reminder's id (<owner>/<list>/<name>)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "complete",
+      "outputSchema": {
+        "properties": {
+          "reminder": {
+            "properties": {
+              "allDay": {
+                "type": "boolean"
+              },
+              "assignee": {
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "sub": {
+                    "type": "string"
+                  }
+                },
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "completed": {
+                "type": "boolean"
+              },
+              "due": {
+                "description": "RFC 3339 UTC, or YYYY-MM-DD when it has no time",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "etag": {
+                "type": "string"
+              },
+              "flagged": {
+                "type": "boolean"
+              },
+              "id": {
+                "description": "The reminder's id: <owner>/<list>/<name>",
+                "type": "string"
+              },
+              "list": {
+                "description": "The list's id: <owner>/<list>",
+                "type": "string"
+              },
+              "notes": {
+                "type": "string"
+              },
+              "parent": {
+                "description": "The UID of the reminder this is a subtask of",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "priority": {
+                "description": "0 none, 1 high, 5 medium, 9 low",
+                "type": "integer"
+              },
+              "rrule": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "title": {
+                "type": "string"
+              },
+              "uid": {
+                "type": "string"
+              },
+              "updatedBy": {
+                "description": "When the last change was an agent's: \"Alice, through Claude Code\"",
+                "type": "string"
+              },
+              "uri": {
+                "description": "The reminder as a resource",
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "list",
+              "completed"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "reminder"
+        ],
+        "type": "object"
+      },
+      "title": "Complete a reminder"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Delete a reminder for good, and its subtasks. Only in lists the person may edit. To keep it, complete it instead.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "The reminder's id (<owner>/<list>/<name>)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "delete",
+      "outputSchema": {
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "type": "object"
+      },
+      "title": "Delete a reminder"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Hand a reminder to a person of the household (ids from list_people), or give no `assignee` to take the assignment away. Returns the reminder.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "assignee": {
+            "description": "A username or person id; omit to unassign",
+            "type": "string"
+          },
+          "id": {
+            "description": "The reminder's id (<owner>/<list>/<name>)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "assign",
+      "outputSchema": {
+        "properties": {
+          "reminder": {
+            "properties": {
+              "allDay": {
+                "type": "boolean"
+              },
+              "assignee": {
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "sub": {
+                    "type": "string"
+                  }
+                },
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "completed": {
+                "type": "boolean"
+              },
+              "due": {
+                "description": "RFC 3339 UTC, or YYYY-MM-DD when it has no time",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "etag": {
+                "type": "string"
+              },
+              "flagged": {
+                "type": "boolean"
+              },
+              "id": {
+                "description": "The reminder's id: <owner>/<list>/<name>",
+                "type": "string"
+              },
+              "list": {
+                "description": "The list's id: <owner>/<list>",
+                "type": "string"
+              },
+              "notes": {
+                "type": "string"
+              },
+              "parent": {
+                "description": "The UID of the reminder this is a subtask of",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "priority": {
+                "description": "0 none, 1 high, 5 medium, 9 low",
+                "type": "integer"
+              },
+              "rrule": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "title": {
+                "type": "string"
+              },
+              "uid": {
+                "type": "string"
+              },
+              "updatedBy": {
+                "description": "When the last change was an agent's: \"Alice, through Claude Code\"",
+                "type": "string"
+              },
+              "uri": {
+                "description": "The reminder as a resource",
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "list",
+              "completed"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "reminder"
+        ],
+        "type": "object"
+      },
+      "title": "Assign a reminder"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "The people of the household who use reminders, with the ids that assigning and sharing take.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "list_people",
+      "outputSchema": {
+        "properties": {
+          "people": {
+            "items": {
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "sub": {
+                  "type": "string"
+                },
+                "username": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sub",
+                "username",
+                "name"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "people"
+        ],
+        "type": "object"
+      },
+      "title": "List the household"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Change who a list is shared with. Each grant names a person (username or id) or the whole household and a role: viewer, editor, or none to stop sharing; the others stay as they were. Only the owner may share, and not the family's list. Without grants it just returns the current ones.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "grants": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "family": {
+                  "description": "true for everyone in the household",
+                  "type": "boolean"
+                },
+                "person": {
+                  "description": "A username or person id (list_people)",
+                  "type": "string"
+                },
+                "role": {
+                  "description": "none stops sharing with them",
+                  "enum": [
+                    "viewer",
+                    "editor",
+                    "none"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "role"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "list": {
+            "description": "The list's id (<owner>/<list>)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "list"
+        ],
+        "type": "object"
+      },
+      "name": "share_list",
+      "outputSchema": {
+        "properties": {
+          "grants": {
+            "items": {
+              "properties": {
+                "grantee": {
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "person",
+                        "family"
+                      ],
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "sub": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "role": {
+                  "enum": [
+                    "viewer",
+                    "editor"
+                  ],
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "grants"
+        ],
+        "type": "object"
+      },
+      "title": "Share a list"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Find reminders by the words in their title or notes (two letters at least), across every list the person sees. Returns summaries: read one with get_reminder.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "description": "At most this many (default 20)",
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "query": {
+            "description": "Words to look for",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "name": "search",
+      "outputSchema": {
+        "properties": {
+          "app": {
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "properties": {
+                "date": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "id": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "subtitle": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "kind"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "title": "Search reminders"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Gather the overdue open reminders (and, with `include_undated`, those with no date) and suggest a new date for each: high priority first, at most `per_day` a day, from today, skipping weekends. It only suggests: apply a suggestion with update_reminder once the person agrees.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "include_undated": {
+            "description": "Also suggest dates for reminders without one",
+            "type": "boolean"
+          },
+          "per_day": {
+            "description": "At most this many suggestions per day (default 3)",
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "timezone": {
+            "description": "IANA zone for \"today\"; default the server's",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "triage",
+      "outputSchema": {
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "overdue": {
+            "items": {
+              "properties": {
+                "daysOverdue": {
+                  "type": "integer"
+                },
+                "reminder": {
+                  "properties": {
+                    "allDay": {
+                      "type": "boolean"
+                    },
+                    "assignee": {
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "sub": {
+                          "type": "string"
+                        }
+                      },
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "completed": {
+                      "type": "boolean"
+                    },
+                    "due": {
+                      "description": "RFC 3339 UTC, or YYYY-MM-DD when it has no time",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "etag": {
+                      "type": "string"
+                    },
+                    "flagged": {
+                      "type": "boolean"
+                    },
+                    "id": {
+                      "description": "The reminder's id: <owner>/<list>/<name>",
+                      "type": "string"
+                    },
+                    "list": {
+                      "description": "The list's id: <owner>/<list>",
+                      "type": "string"
+                    },
+                    "notes": {
+                      "type": "string"
+                    },
+                    "parent": {
+                      "description": "The UID of the reminder this is a subtask of",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "priority": {
+                      "description": "0 none, 1 high, 5 medium, 9 low",
+                      "type": "integer"
+                    },
+                    "rrule": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "uid": {
+                      "type": "string"
+                    },
+                    "updatedBy": {
+                      "description": "When the last change was an agent's: \"Alice, through Claude Code\"",
+                      "type": "string"
+                    },
+                    "uri": {
+                      "description": "The reminder as a resource",
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "title",
+                    "list",
+                    "completed"
+                  ],
+                  "type": "object"
+                },
+                "suggestedDue": {
+                  "description": "YYYY-MM-DD, an all-day date",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reminder",
+                "suggestedDue"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "today": {
+            "type": "string"
+          },
+          "undated": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "overdue",
+          "count"
+        ],
+        "type": "object"
+      },
+      "title": "Triage overdue reminders"
+    }
+  ]
+}

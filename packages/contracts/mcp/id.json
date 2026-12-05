@@ -1,0 +1,881 @@
+{
+  "server": "ownwing-id",
+  "tools": [
+    {
+      "name": "whoami",
+      "description": "Who this agent acts for in OwnWing ID (the person, their kind) and what the agent may do here: whether it can administer OwnWing ID and whether it can make changes. Call it first when unsure what is allowed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "person": {
+            "type": "object",
+            "properties": {
+              "sub": {
+                "type": "string"
+              },
+              "username": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "sub",
+              "username",
+              "name",
+              "kind"
+            ]
+          },
+          "agent": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "admin": {
+                "type": "boolean",
+                "description": "The admin tools are available"
+              },
+              "write": {
+                "type": "boolean",
+                "description": "Changes are allowed (otherwise read only)"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "admin",
+              "write"
+            ]
+          }
+        },
+        "required": [
+          "person",
+          "agent"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_apps",
+      "description": "The OwnWing apps this person can open (Photos, Files, extensions...), each with its address and what the person may do there. This is the person's own access, not what this agent was granted.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "apps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "scopes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "scopes"
+              ]
+            }
+          }
+        },
+        "required": [
+          "apps"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_people",
+      "description": "Everyone with an account (not removed): kind, status, the apps and roles each has, how many passkeys and devices (never secrets). Admin tool: only for an admin's agent that was given the \"Administer OwnWing ID\" switch.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "people": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "description": "A person as admins see them: never a passcode, passkey, two-step secret or token.",
+              "properties": {
+                "sub": {
+                  "type": "string",
+                  "description": "Their id: `owner` or `u_` and ten characters"
+                },
+                "username": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "admin",
+                    "member",
+                    "child",
+                    "guest"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "invited",
+                    "active",
+                    "suspended",
+                    "removed"
+                  ]
+                },
+                "apps": {
+                  "type": "object",
+                  "description": "App id to role id",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                },
+                "access": {
+                  "type": "array",
+                  "description": "The apps they can open now, with their scopes",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "groups": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "createdAt": {
+                  "type": "integer",
+                  "description": "Unix ms"
+                },
+                "updatedAt": {
+                  "type": "integer",
+                  "description": "Unix ms"
+                },
+                "quotaBytes": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "hasPasscode": {
+                  "type": "boolean"
+                },
+                "passkeys": {
+                  "type": "integer",
+                  "description": "How many they have (never the keys)"
+                },
+                "devices": {
+                  "type": "integer",
+                  "description": "Browsers and phones signed in"
+                },
+                "owner": {
+                  "type": "boolean"
+                },
+                "mfa": {
+                  "type": "boolean",
+                  "description": "Two-step codes are on"
+                },
+                "setup": {
+                  "type": "object",
+                  "description": "An invite or reset waiting for them: its purpose and when it ends"
+                }
+              },
+              "required": [
+                "sub",
+                "username",
+                "name",
+                "kind",
+                "status"
+              ]
+            }
+          }
+        },
+        "required": [
+          "people"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "invite_person",
+      "description": "Invite someone: creates their account and returns the invite link they open to choose a passcode (shown once, valid a short while; hand it to them, do not post it anywhere public). Without `apps` they get the default role of their kind in each app. Admin tool: only for an admin's agent that was given the \"Administer OwnWing ID\" switch. A change: it needs write access and a recent confirmation (sign-in) in OwnWing ID, like the web's admin pages; if it says to confirm, ask the person to do that in OwnWing ID (Settings, Connected agents) and try again. It is recorded in the audit log as the person, through this agent.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "description": "2-24 lowercase letters, digits or hyphens, starting with a letter; never reused"
+          },
+          "name": {
+            "type": "string",
+            "description": "Their display name"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "admin",
+              "member",
+              "child",
+              "guest"
+            ],
+            "description": "Default member"
+          },
+          "apps": {
+            "type": "object",
+            "description": "App id to role id; the roles are listed in OwnWing ID's People page",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "username",
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "person": {
+            "type": "object",
+            "description": "A person as admins see them: never a passcode, passkey, two-step secret or token.",
+            "properties": {
+              "sub": {
+                "type": "string",
+                "description": "Their id: `owner` or `u_` and ten characters"
+              },
+              "username": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "admin",
+                  "member",
+                  "child",
+                  "guest"
+                ]
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "invited",
+                  "active",
+                  "suspended",
+                  "removed"
+                ]
+              },
+              "apps": {
+                "type": "object",
+                "description": "App id to role id",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "access": {
+                "type": "array",
+                "description": "The apps they can open now, with their scopes",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "groups": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "createdAt": {
+                "type": "integer",
+                "description": "Unix ms"
+              },
+              "updatedAt": {
+                "type": "integer",
+                "description": "Unix ms"
+              },
+              "quotaBytes": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "hasPasscode": {
+                "type": "boolean"
+              },
+              "passkeys": {
+                "type": "integer",
+                "description": "How many they have (never the keys)"
+              },
+              "devices": {
+                "type": "integer",
+                "description": "Browsers and phones signed in"
+              },
+              "owner": {
+                "type": "boolean"
+              },
+              "mfa": {
+                "type": "boolean",
+                "description": "Two-step codes are on"
+              },
+              "setup": {
+                "type": "object",
+                "description": "An invite or reset waiting for them: its purpose and when it ends"
+              }
+            },
+            "required": [
+              "sub",
+              "username",
+              "name",
+              "kind",
+              "status"
+            ]
+          },
+          "setupLink": {
+            "type": "string",
+            "description": "The one-time invite link"
+          },
+          "expiresAt": {
+            "type": "integer",
+            "description": "Unix ms"
+          }
+        },
+        "required": [
+          "person",
+          "setupLink",
+          "expiresAt"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "set_roles",
+      "description": "Change a person's kind and/or their role in each app. `apps` is the complete map of app id to role id and replaces what they had (read it with list_people first and send it whole); a change of kind or apps signs them in again in every app so it applies at once. The owner always stays an admin. Admin tool: only for an admin's agent that was given the \"Administer OwnWing ID\" switch. A change: it needs write access and a recent confirmation (sign-in) in OwnWing ID, like the web's admin pages; if it says to confirm, ask the person to do that in OwnWing ID (Settings, Connected agents) and try again. It is recorded in the audit log as the person, through this agent.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sub": {
+            "type": "string",
+            "description": "The person's id from list_people (`owner` or `u_…`)"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "admin",
+              "member",
+              "child",
+              "guest"
+            ]
+          },
+          "apps": {
+            "type": "object",
+            "description": "The complete app id to role id map",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "sub"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "person": {
+            "type": "object",
+            "description": "A person as admins see them: never a passcode, passkey, two-step secret or token.",
+            "properties": {
+              "sub": {
+                "type": "string",
+                "description": "Their id: `owner` or `u_` and ten characters"
+              },
+              "username": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "admin",
+                  "member",
+                  "child",
+                  "guest"
+                ]
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "invited",
+                  "active",
+                  "suspended",
+                  "removed"
+                ]
+              },
+              "apps": {
+                "type": "object",
+                "description": "App id to role id",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "access": {
+                "type": "array",
+                "description": "The apps they can open now, with their scopes",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "groups": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "createdAt": {
+                "type": "integer",
+                "description": "Unix ms"
+              },
+              "updatedAt": {
+                "type": "integer",
+                "description": "Unix ms"
+              },
+              "quotaBytes": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "hasPasscode": {
+                "type": "boolean"
+              },
+              "passkeys": {
+                "type": "integer",
+                "description": "How many they have (never the keys)"
+              },
+              "devices": {
+                "type": "integer",
+                "description": "Browsers and phones signed in"
+              },
+              "owner": {
+                "type": "boolean"
+              },
+              "mfa": {
+                "type": "boolean",
+                "description": "Two-step codes are on"
+              },
+              "setup": {
+                "type": "object",
+                "description": "An invite or reset waiting for them: its purpose and when it ends"
+              }
+            },
+            "required": [
+              "sub",
+              "username",
+              "name",
+              "kind",
+              "status"
+            ]
+          }
+        },
+        "required": [
+          "person"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "pause_person",
+      "description": "Pause a person: they cannot sign in, every browser, phone, app password and connected agent of theirs is signed out at once; their data stays. Not for your own account or the owner. Resuming, resetting a sign-in and removing a person are done in OwnWing ID itself, with a step-up. Admin tool: only for an admin's agent that was given the \"Administer OwnWing ID\" switch. A change: it needs write access and a recent confirmation (sign-in) in OwnWing ID, like the web's admin pages; if it says to confirm, ask the person to do that in OwnWing ID (Settings, Connected agents) and try again. It is recorded in the audit log as the person, through this agent.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sub": {
+            "type": "string",
+            "description": "The person's id from list_people (`owner` or `u_…`)"
+          }
+        },
+        "required": [
+          "sub"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "person": {
+            "type": "object",
+            "description": "A person as admins see them: never a passcode, passkey, two-step secret or token.",
+            "properties": {
+              "sub": {
+                "type": "string",
+                "description": "Their id: `owner` or `u_` and ten characters"
+              },
+              "username": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "admin",
+                  "member",
+                  "child",
+                  "guest"
+                ]
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "invited",
+                  "active",
+                  "suspended",
+                  "removed"
+                ]
+              },
+              "apps": {
+                "type": "object",
+                "description": "App id to role id",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "access": {
+                "type": "array",
+                "description": "The apps they can open now, with their scopes",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "groups": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "createdAt": {
+                "type": "integer",
+                "description": "Unix ms"
+              },
+              "updatedAt": {
+                "type": "integer",
+                "description": "Unix ms"
+              },
+              "quotaBytes": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "hasPasscode": {
+                "type": "boolean"
+              },
+              "passkeys": {
+                "type": "integer",
+                "description": "How many they have (never the keys)"
+              },
+              "devices": {
+                "type": "integer",
+                "description": "Browsers and phones signed in"
+              },
+              "owner": {
+                "type": "boolean"
+              },
+              "mfa": {
+                "type": "boolean",
+                "description": "Two-step codes are on"
+              },
+              "setup": {
+                "type": "object",
+                "description": "An invite or reset waiting for them: its purpose and when it ends"
+              }
+            },
+            "required": [
+              "sub",
+              "username",
+              "name",
+              "kind",
+              "status"
+            ]
+          }
+        },
+        "required": [
+          "person"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_app_passwords",
+      "description": "The app passwords a person has made for sync clients (their device name, apps and when last used). The passwords themselves are never available: they are shown once, to the person. Admin tool: only for an admin's agent that was given the \"Administer OwnWing ID\" switch.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sub": {
+            "type": "string",
+            "description": "The person's id from list_people (`owner` or `u_…`)"
+          }
+        },
+        "required": [
+          "sub"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "sub": {
+            "type": "string"
+          },
+          "passwords": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "The device it is for"
+                },
+                "apps": {
+                  "type": "object",
+                  "description": "App id to read or write",
+                  "additionalProperties": {
+                    "type": "string",
+                    "enum": [
+                      "read",
+                      "write"
+                    ]
+                  }
+                },
+                "createdAt": {
+                  "type": "integer"
+                },
+                "lastUsedAt": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "lastAddress": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "apps"
+              ]
+            }
+          }
+        },
+        "required": [
+          "sub",
+          "passwords"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "revoke_app_password",
+      "description": "Revoke one of a person's app passwords (a lost device): the client holding it stops working at once. Admin tool: only for an admin's agent that was given the \"Administer OwnWing ID\" switch. A change: it needs write access and a recent confirmation (sign-in) in OwnWing ID, like the web's admin pages; if it says to confirm, ask the person to do that in OwnWing ID (Settings, Connected agents) and try again. It is recorded in the audit log as the person, through this agent.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sub": {
+            "type": "string",
+            "description": "The person's id from list_people (`owner` or `u_…`)"
+          },
+          "id": {
+            "type": "string",
+            "description": "The app password's id from list_app_passwords"
+          }
+        },
+        "required": [
+          "sub",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "revoked": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "revoked",
+          "id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "audit_log",
+      "description": "What happened in OwnWing ID, newest first: sign-ins (refused ones too), admin changes, agents' calls. Each entry has `at` (Unix ms), `event`, `actor` and `subject` (people ids), and for what an agent did, `detail.by` reading \"<person>, through <agent>\". Page back with `before`. Admin tool: only for an admin's agent that was given the \"Administer OwnWing ID\" switch.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sub": {
+            "type": "string",
+            "description": "Only what this person did or had done to them"
+          },
+          "before": {
+            "type": "integer",
+            "description": "Only entries older than this Unix ms (the `at` of the last one you have)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "description": "Default 50"
+          }
+        },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "at": {
+                  "type": "integer"
+                },
+                "event": {
+                  "type": "string"
+                },
+                "actor": {
+                  "type": "string"
+                },
+                "subject": {
+                  "type": "string"
+                },
+                "ip": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "at",
+                "event"
+              ]
+            }
+          }
+        },
+        "required": [
+          "events"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ],
+  "resources": [
+    "ownwing://id/person/{sub}"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "about": "This extension's catalogs in OwnWing's translation pipeline (tools/scripts/i18n/i18n, the ownwing-i18n skill), paths from this folder (extensions/example). Its name (ownwing-extension.json) is kept as written in every language; other terms to keep go in .agents/glossary.tsv.",
+  "apps": [
+    {
+      "id": "links",
+      "name": "Links (the example extension)",
+      "catalog": "src/locales",
+      "code": ["src"]
+    }
+  ]
+}

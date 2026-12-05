@@ -1,0 +1,70 @@
+{
+  "downloads": true,
+  "folder": {
+    "added": 1796287159339,
+    "folder": true,
+    "id": 2,
+    "kind": "folder",
+    "mime": "",
+    "mtime": 1796287159335,
+    "name": "Trip to the coast",
+    "parent": null,
+    "size": 0,
+    "starred": false,
+    "thumb": false,
+    "ver": "621ffb354af7a"
+  },
+  "items": [
+    {
+      "added": 1796287159590,
+      "folder": true,
+      "id": 7,
+      "kind": "folder",
+      "mime": "",
+      "mtime": 1796287159587,
+      "name": "Photos of the beach",
+      "parent": 2,
+      "size": 0,
+      "starred": false,
+      "thumb": false,
+      "ver": "621ffb3586186"
+    },
+    {
+      "added": 1796287159362,
+      "folder": false,
+      "id": 3,
+      "kind": "text",
+      "mime": "text/markdown",
+      "mtime": 1796287159347,
+      "name": "Itinerary.md",
+      "parent": 2,
+      "size": 26,
+      "starred": false,
+      "thumb": false,
+      "ver": "621ffb354dfad"
+    },
+    {
+      "added": 1796287159589,
+      "folder": false,
+      "id": 6,
+      "kind": "text",
+      "mime": "text/plain",
+      "mtime": 1796287159575,
+      "name": "Packing list.txt",
+      "parent": 2,
+      "size": 7,
+      "starred": false,
+      "thumb": false,
+      "ver": "621ffb3583552"
+    }
+  ],
+  "offset": 0,
+  "path": [
+    {
+      "id": 2,
+      "name": "Trip to the coast"
+    }
+  ],
+  "role": "editor",
+  "total": 3
+}

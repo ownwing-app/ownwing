@@ -1,0 +1,23 @@
+{
+  "link": {
+    "by": "alex",
+    "createdAt": 1796287159420,
+    "downloads": false,
+    "expired": false,
+    "expiresAt": 1796891959396,
+    "id": "EoNG-2H-gCF2",
+    "kind": "view",
+    "node": {
+      "folder": true,
+      "id": 2,
+      "kind": "folder",
+      "name": "Trip to the coast"
+    },
+    "opened": 0,
+    "password": true,
+    "space": "own",
+    "token": "<token>",
+    "uploads": 0,
+    "url": "http://127.0.0.1:8197/s/<token>"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "Mappen weergegeven in Finder",
+  "desktop.menu.open": "Openen in Finder",
+  "desktop.menu.pause": "Synchronisatie pauzeren",
+  "desktop.menu.quit": "OwnWing afsluiten",
+  "desktop.menu.resume": "Synchronisatie hervatten",
+  "desktop.menu.signout": "Afmelden",
+  "desktop.signin.address": "OwnWing ID-adres",
+  "desktop.signin.button": "Aanmelden",
+  "desktop.signin.https": "Het adres begint met https://",
+  "desktop.status.offline": "OwnWing is niet bereikbaar: opnieuw proberen",
+  "desktop.status.paused": "Gepauzeerd",
+  "desktop.status.signedout": "Niet aangemeld",
+  "desktop.status.signinfailed": "Aanmelden is niet voltooid: {error}",
+  "desktop.status.uptodate": "Up-to-date"
+}

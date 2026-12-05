@@ -1,0 +1,1948 @@
+{
+  "app": "notes",
+  "prompts": [
+    {
+      "arguments": [
+        {
+          "description": "A folder (f_…) that holds the meeting notes; otherwise the notes tagged #meeting or with \"meeting\" in them",
+          "name": "folder",
+          "required": false
+        },
+        {
+          "description": "How many days back to look (default 7)",
+          "name": "days",
+          "required": false
+        }
+      ],
+      "description": "Summarize my meeting notes: what was decided, what is open, who owes what.",
+      "name": "summarize_meeting_notes",
+      "title": "Summarize my meeting notes"
+    },
+    {
+      "arguments": [
+        {
+          "description": "The note's id (n_…)",
+          "name": "note",
+          "required": true
+        }
+      ],
+      "description": "List the tasks in one note, ready to become reminders.",
+      "name": "tasks_from_note",
+      "title": "Tasks from a note"
+    }
+  ],
+  "resourceTemplates": [
+    {
+      "description": "A note as Markdown. Add ?offset=<bytes>&limit=<bytes> to read a long one in ranges (256 KB at most per read).",
+      "mimeType": "text/markdown",
+      "name": "A note",
+      "uriTemplate": "ownwing://notes/note/{id}"
+    },
+    {
+      "description": "A folder's notes and folders, as a Markdown list.",
+      "mimeType": "text/markdown",
+      "name": "A folder",
+      "uriTemplate": "ownwing://notes/folder/{id}"
+    }
+  ],
+  "tools": [
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Find notes by the words in their title and text (prefix matches, all words must match), among the person's own notes and those shared with them. With an empty query it lists notes instead, newest change first; `modified_after`, `tag`, `folder` and `sort` narrow either. Locked and trashed notes never appear. Returns summaries: read a note with get_note.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "description": "The nextCursor of the previous page",
+            "type": "string"
+          },
+          "folder": {
+            "description": "Only notes inside this folder (f_…) or below it",
+            "type": "string"
+          },
+          "limit": {
+            "description": "At most this many (default 20)",
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "modified_after": {
+            "description": "Only notes changed after this RFC 3339 time",
+            "type": "string"
+          },
+          "query": {
+            "description": "Words to look for; empty lists notes",
+            "type": "string"
+          },
+          "sort": {
+            "description": "relevance (default with a query) or modified (newest first)",
+            "enum": [
+              "relevance",
+              "modified"
+            ],
+            "type": "string"
+          },
+          "tag": {
+            "description": "Only notes with this #tag (without the #)",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "search",
+      "outputSchema": {
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "nextCursor": {
+            "description": "Pass as `cursor` for the next page; absent at the end",
+            "type": "string"
+          },
+          "notes": {
+            "items": {
+              "properties": {
+                "createdAt": {
+                  "description": "Milliseconds since 1970",
+                  "type": "integer"
+                },
+                "folder": {
+                  "description": "The folder's id; null at the top",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "id": {
+                  "description": "The note's id (n_…)",
+                  "type": "string"
+                },
+                "owner": {
+                  "description": "Whose it is, when it was shared with this person",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "sub": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pinned": {
+                  "type": "boolean"
+                },
+                "role": {
+                  "description": "What this person may do with it",
+                  "enum": [
+                    "owner",
+                    "editor",
+                    "viewer"
+                  ],
+                  "type": "string"
+                },
+                "shared": {
+                  "type": "boolean"
+                },
+                "snippet": {
+                  "description": "The start of the text",
+                  "type": "string"
+                },
+                "tags": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "trashedAt": {
+                  "type": "integer"
+                },
+                "updated": {
+                  "description": "updatedAt, RFC 3339",
+                  "type": "string"
+                },
+                "updatedAt": {
+                  "description": "Milliseconds since 1970",
+                  "type": "integer"
+                },
+                "url": {
+                  "description": "Where a person opens it in Notes",
+                  "type": "string"
+                },
+                "words": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "role"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "notes",
+          "count"
+        ],
+        "type": "object"
+      },
+      "title": "Search notes"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "The folders and notes directly inside a folder, or at the top level when `folder` is left out (the person's own top level, plus what others shared with them). The way to see how the notes are organised. Counts leave out locked notes.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "description": "The nextCursor of the previous page",
+            "type": "string"
+          },
+          "folder": {
+            "description": "A folder's id (f_…); omit for the top level",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "list_folder",
+      "outputSchema": {
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "folder": {
+            "description": "The folder itself; null at the top level",
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "folders": {
+            "items": {
+              "properties": {
+                "count": {
+                  "description": "Notes directly inside",
+                  "type": "integer"
+                },
+                "id": {
+                  "description": "The folder's id (f_…)",
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "parent": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "role": {
+                  "enum": [
+                    "owner",
+                    "editor",
+                    "viewer"
+                  ],
+                  "type": "string"
+                },
+                "shared": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "role"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "nextCursor": {
+            "type": "string"
+          },
+          "notes": {
+            "items": {
+              "properties": {
+                "createdAt": {
+                  "description": "Milliseconds since 1970",
+                  "type": "integer"
+                },
+                "folder": {
+                  "description": "The folder's id; null at the top",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "id": {
+                  "description": "The note's id (n_…)",
+                  "type": "string"
+                },
+                "owner": {
+                  "description": "Whose it is, when it was shared with this person",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "sub": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pinned": {
+                  "type": "boolean"
+                },
+                "role": {
+                  "description": "What this person may do with it",
+                  "enum": [
+                    "owner",
+                    "editor",
+                    "viewer"
+                  ],
+                  "type": "string"
+                },
+                "shared": {
+                  "type": "boolean"
+                },
+                "snippet": {
+                  "description": "The start of the text",
+                  "type": "string"
+                },
+                "tags": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "trashedAt": {
+                  "type": "integer"
+                },
+                "updated": {
+                  "description": "updatedAt, RFC 3339",
+                  "type": "string"
+                },
+                "updatedAt": {
+                  "description": "Milliseconds since 1970",
+                  "type": "integer"
+                },
+                "url": {
+                  "description": "Where a person opens it in Notes",
+                  "type": "string"
+                },
+                "words": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "role"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "sharedNotes": {
+            "description": "At the top level: single notes others shared with this person",
+            "items": {
+              "properties": {
+                "createdAt": {
+                  "description": "Milliseconds since 1970",
+                  "type": "integer"
+                },
+                "folder": {
+                  "description": "The folder's id; null at the top",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "id": {
+                  "description": "The note's id (n_…)",
+                  "type": "string"
+                },
+                "owner": {
+                  "description": "Whose it is, when it was shared with this person",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "sub": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pinned": {
+                  "type": "boolean"
+                },
+                "role": {
+                  "description": "What this person may do with it",
+                  "enum": [
+                    "owner",
+                    "editor",
+                    "viewer"
+                  ],
+                  "type": "string"
+                },
+                "shared": {
+                  "type": "boolean"
+                },
+                "snippet": {
+                  "description": "The start of the text",
+                  "type": "string"
+                },
+                "tags": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "trashedAt": {
+                  "type": "integer"
+                },
+                "updated": {
+                  "description": "updatedAt, RFC 3339",
+                  "type": "string"
+                },
+                "updatedAt": {
+                  "description": "Milliseconds since 1970",
+                  "type": "integer"
+                },
+                "url": {
+                  "description": "Where a person opens it in Notes",
+                  "type": "string"
+                },
+                "words": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "role"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "folders",
+          "notes"
+        ],
+        "type": "object"
+      },
+      "title": "List a folder"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "A note as Markdown (headings, lists, checklists as `- [ ]`, tables, code, quotes, links; images and files show as `attachment:<id>`), with its title, tags, folder and role. The text is cut at 256 KB: use `offset` (bytes) for the rest. The `revision` it returns lets `update` keep edits other people make while you work. Locked notes are not available.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "The note's id (n_…)",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Most bytes to return (default and most 262144)",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offset": {
+            "description": "Byte offset into the Markdown (default 0)",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "get_note",
+      "outputSchema": {
+        "properties": {
+          "attachments": {
+            "description": "Ids of the attachments the note holds",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "grants": {
+            "description": "Who it is shared with (owner only)",
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "markdown": {
+            "type": "string"
+          },
+          "nextOffset": {
+            "type": "integer"
+          },
+          "note": {
+            "properties": {
+              "createdAt": {
+                "description": "Milliseconds since 1970",
+                "type": "integer"
+              },
+              "folder": {
+                "description": "The folder's id; null at the top",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "id": {
+                "description": "The note's id (n_…)",
+                "type": "string"
+              },
+              "owner": {
+                "description": "Whose it is, when it was shared with this person",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "sub": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "pinned": {
+                "type": "boolean"
+              },
+              "role": {
+                "description": "What this person may do with it",
+                "enum": [
+                  "owner",
+                  "editor",
+                  "viewer"
+                ],
+                "type": "string"
+              },
+              "shared": {
+                "type": "boolean"
+              },
+              "snippet": {
+                "description": "The start of the text",
+                "type": "string"
+              },
+              "tags": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "title": {
+                "type": "string"
+              },
+              "trashedAt": {
+                "type": "integer"
+              },
+              "updated": {
+                "description": "updatedAt, RFC 3339",
+                "type": "string"
+              },
+              "updatedAt": {
+                "description": "Milliseconds since 1970",
+                "type": "integer"
+              },
+              "url": {
+                "description": "Where a person opens it in Notes",
+                "type": "string"
+              },
+              "words": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "role"
+            ],
+            "type": "object"
+          },
+          "revision": {
+            "description": "Pass to update as base_revision",
+            "type": "string"
+          },
+          "totalBytes": {
+            "type": "integer"
+          },
+          "truncated": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "note",
+          "markdown",
+          "revision"
+        ],
+        "type": "object"
+      },
+      "title": "Read a note"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Make a new note from Markdown (the first line becomes its title; `title` adds a top heading). Lands in `folder`, else at the top of the person's notes. Checklists (`- [ ] item`), headings, tables and #tags work. Returns the new note's summary.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "folder": {
+            "description": "The folder (f_…) to put it in",
+            "type": "string"
+          },
+          "markdown": {
+            "description": "The note's text as Markdown",
+            "type": "string"
+          },
+          "title": {
+            "description": "Put this as the first heading",
+            "type": "string"
+          }
+        },
+        "required": [
+          "markdown"
+        ],
+        "type": "object"
+      },
+      "name": "create_note",
+      "outputSchema": {
+        "properties": {
+          "note": {
+            "properties": {
+              "createdAt": {
+                "description": "Milliseconds since 1970",
+                "type": "integer"
+              },
+              "folder": {
+                "description": "The folder's id; null at the top",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "id": {
+                "description": "The note's id (n_…)",
+                "type": "string"
+              },
+              "owner": {
+                "description": "Whose it is, when it was shared with this person",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "sub": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "pinned": {
+                "type": "boolean"
+              },
+              "role": {
+                "description": "What this person may do with it",
+                "enum": [
+                  "owner",
+                  "editor",
+                  "viewer"
+                ],
+                "type": "string"
+              },
+              "shared": {
+                "type": "boolean"
+              },
+              "snippet": {
+                "description": "The start of the text",
+                "type": "string"
+              },
+              "tags": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "title": {
+                "type": "string"
+              },
+              "trashedAt": {
+                "type": "integer"
+              },
+              "updated": {
+                "description": "updatedAt, RFC 3339",
+                "type": "string"
+              },
+              "updatedAt": {
+                "description": "Milliseconds since 1970",
+                "type": "integer"
+              },
+              "url": {
+                "description": "Where a person opens it in Notes",
+                "type": "string"
+              },
+              "words": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "role"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "note"
+        ],
+        "type": "object"
+      },
+      "title": "Create a note"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Add Markdown to the end of a note without touching the rest: safe while people are editing it, who see the text arrive live. Use it for logs, new checklist items and meeting follow-ups. Returns the note's summary.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "The note's id (n_…)",
+            "type": "string"
+          },
+          "markdown": {
+            "description": "What to add, as Markdown",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "markdown"
+        ],
+        "type": "object"
+      },
+      "name": "append",
+      "outputSchema": {
+        "properties": {
+          "note": {
+            "properties": {
+              "createdAt": {
+                "description": "Milliseconds since 1970",
+                "type": "integer"
+              },
+              "folder": {
+                "description": "The folder's id; null at the top",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "id": {
+                "description": "The note's id (n_…)",
+                "type": "string"
+              },
+              "owner": {
+                "description": "Whose it is, when it was shared with this person",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "sub": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "pinned": {
+                "type": "boolean"
+              },
+              "role": {
+                "description": "What this person may do with it",
+                "enum": [
+                  "owner",
+                  "editor",
+                  "viewer"
+                ],
+                "type": "string"
+              },
+              "shared": {
+                "type": "boolean"
+              },
+              "snippet": {
+                "description": "The start of the text",
+                "type": "string"
+              },
+              "tags": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "title": {
+                "type": "string"
+              },
+              "trashedAt": {
+                "type": "integer"
+              },
+              "updated": {
+                "description": "updatedAt, RFC 3339",
+                "type": "string"
+              },
+              "updatedAt": {
+                "description": "Milliseconds since 1970",
+                "type": "integer"
+              },
+              "url": {
+                "description": "Where a person opens it in Notes",
+                "type": "string"
+              },
+              "words": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "role"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "note"
+        ],
+        "type": "object"
+      },
+      "title": "Add to a note"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Replace a note's text with new Markdown (the note as it was is kept as a version first, so it can be restored). Pass the `revision` get_note gave as `base_revision`: only the parts you changed are written, and what people edited elsewhere in the meantime is kept; without it the whole text is replaced. Images and files are not carried through Markdown: rewriting removes them, so prefer append when you only add. Returns the note's summary.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "base_revision": {
+            "description": "The revision of the get_note you edited",
+            "type": "string"
+          },
+          "id": {
+            "description": "The note's id (n_…)",
+            "type": "string"
+          },
+          "markdown": {
+            "description": "The whole new text, as Markdown",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "markdown"
+        ],
+        "type": "object"
+      },
+      "name": "update",
+      "outputSchema": {
+        "properties": {
+          "merged": {
+            "description": "true when base_revision was known and the change was merged into newer edits",
+            "type": "boolean"
+          },
+          "note": {
+            "properties": {
+              "createdAt": {
+                "description": "Milliseconds since 1970",
+                "type": "integer"
+              },
+              "folder": {
+                "description": "The folder's id; null at the top",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "id": {
+                "description": "The note's id (n_…)",
+                "type": "string"
+              },
+              "owner": {
+                "description": "Whose it is, when it was shared with this person",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "sub": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "pinned": {
+                "type": "boolean"
+              },
+              "role": {
+                "description": "What this person may do with it",
+                "enum": [
+                  "owner",
+                  "editor",
+                  "viewer"
+                ],
+                "type": "string"
+              },
+              "shared": {
+                "type": "boolean"
+              },
+              "snippet": {
+                "description": "The start of the text",
+                "type": "string"
+              },
+              "tags": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "title": {
+                "type": "string"
+              },
+              "trashedAt": {
+                "type": "integer"
+              },
+              "updated": {
+                "description": "updatedAt, RFC 3339",
+                "type": "string"
+              },
+              "updatedAt": {
+                "description": "Milliseconds since 1970",
+                "type": "integer"
+              },
+              "url": {
+                "description": "Where a person opens it in Notes",
+                "type": "string"
+              },
+              "words": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "role"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "note"
+        ],
+        "type": "object"
+      },
+      "title": "Rewrite a note"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Move a note or a whole folder into another folder, or to the top level when `to_folder` is left out. A folder can't go inside itself.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "A note (n_…) or folder (f_…)",
+            "type": "string"
+          },
+          "to_folder": {
+            "description": "The destination folder (f_…); omit for the top level",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "move",
+      "outputSchema": {
+        "properties": {
+          "folder": {
+            "properties": {
+              "count": {
+                "description": "Notes directly inside",
+                "type": "integer"
+              },
+              "id": {
+                "description": "The folder's id (f_…)",
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "parent": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "role": {
+                "enum": [
+                  "owner",
+                  "editor",
+                  "viewer"
+                ],
+                "type": "string"
+              },
+              "shared": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "role"
+            ],
+            "type": "object"
+          },
+          "note": {
+            "properties": {
+              "createdAt": {
+                "description": "Milliseconds since 1970",
+                "type": "integer"
+              },
+              "folder": {
+                "description": "The folder's id; null at the top",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "id": {
+                "description": "The note's id (n_…)",
+                "type": "string"
+              },
+              "owner": {
+                "description": "Whose it is, when it was shared with this person",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "sub": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "pinned": {
+                "type": "boolean"
+              },
+              "role": {
+                "description": "What this person may do with it",
+                "enum": [
+                  "owner",
+                  "editor",
+                  "viewer"
+                ],
+                "type": "string"
+              },
+              "shared": {
+                "type": "boolean"
+              },
+              "snippet": {
+                "description": "The start of the text",
+                "type": "string"
+              },
+              "tags": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "title": {
+                "type": "string"
+              },
+              "trashedAt": {
+                "type": "integer"
+              },
+              "updated": {
+                "description": "updatedAt, RFC 3339",
+                "type": "string"
+              },
+              "updatedAt": {
+                "description": "Milliseconds since 1970",
+                "type": "integer"
+              },
+              "url": {
+                "description": "Where a person opens it in Notes",
+                "type": "string"
+              },
+              "words": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "role"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
+      "title": "Move a note or folder"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Pin a note to the top of the person's lists, or unpin it.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "The note's id (n_…)",
+            "type": "string"
+          },
+          "pinned": {
+            "description": "true to pin (default), false to unpin",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "pin",
+      "outputSchema": {
+        "properties": {
+          "note": {
+            "properties": {
+              "createdAt": {
+                "description": "Milliseconds since 1970",
+                "type": "integer"
+              },
+              "folder": {
+                "description": "The folder's id; null at the top",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "id": {
+                "description": "The note's id (n_…)",
+                "type": "string"
+              },
+              "owner": {
+                "description": "Whose it is, when it was shared with this person",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "sub": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "pinned": {
+                "type": "boolean"
+              },
+              "role": {
+                "description": "What this person may do with it",
+                "enum": [
+                  "owner",
+                  "editor",
+                  "viewer"
+                ],
+                "type": "string"
+              },
+              "shared": {
+                "type": "boolean"
+              },
+              "snippet": {
+                "description": "The start of the text",
+                "type": "string"
+              },
+              "tags": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "title": {
+                "type": "string"
+              },
+              "trashedAt": {
+                "type": "integer"
+              },
+              "updated": {
+                "description": "updatedAt, RFC 3339",
+                "type": "string"
+              },
+              "updatedAt": {
+                "description": "Milliseconds since 1970",
+                "type": "integer"
+              },
+              "url": {
+                "description": "Where a person opens it in Notes",
+                "type": "string"
+              },
+              "words": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "role"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "note"
+        ],
+        "type": "object"
+      },
+      "title": "Pin or unpin a note"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Tag a note: Notes' tags are the #words in the text, so this adds the missing #tags as a last line. Tags are lowercase letters, digits, `_` and `-`. Returns the note with its tags.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "The note's id (n_…)",
+            "type": "string"
+          },
+          "tags": {
+            "description": "Tags to add, with or without the #",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "tags"
+        ],
+        "type": "object"
+      },
+      "name": "tag",
+      "outputSchema": {
+        "properties": {
+          "note": {
+            "properties": {
+              "createdAt": {
+                "description": "Milliseconds since 1970",
+                "type": "integer"
+              },
+              "folder": {
+                "description": "The folder's id; null at the top",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "id": {
+                "description": "The note's id (n_…)",
+                "type": "string"
+              },
+              "owner": {
+                "description": "Whose it is, when it was shared with this person",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "sub": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "pinned": {
+                "type": "boolean"
+              },
+              "role": {
+                "description": "What this person may do with it",
+                "enum": [
+                  "owner",
+                  "editor",
+                  "viewer"
+                ],
+                "type": "string"
+              },
+              "shared": {
+                "type": "boolean"
+              },
+              "snippet": {
+                "description": "The start of the text",
+                "type": "string"
+              },
+              "tags": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "title": {
+                "type": "string"
+              },
+              "trashedAt": {
+                "type": "integer"
+              },
+              "updated": {
+                "description": "updatedAt, RFC 3339",
+                "type": "string"
+              },
+              "updatedAt": {
+                "description": "Milliseconds since 1970",
+                "type": "integer"
+              },
+              "url": {
+                "description": "Where a person opens it in Notes",
+                "type": "string"
+              },
+              "words": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "role"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "note"
+        ],
+        "type": "object"
+      },
+      "title": "Add tags to a note"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Move a note to the trash, where its owner can restore it for 30 days (then it is deleted for good). Nothing is deleted now.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "The note's id (n_…)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "trash",
+      "outputSchema": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "type": "object"
+      },
+      "title": "Move a note to the trash"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Take one of the person's own notes out of the trash, back into its folder (or the top level when the folder is gone).",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "The trashed note's id (n_…)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "restore",
+      "outputSchema": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "type": "object"
+      },
+      "title": "Restore a note from the trash"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "The saved versions of a note, newest first, with who made each (\"Alice, through Claude Code\" for an agent's changes), when, its title and word count. Restore one with restore_version.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "The note's id (n_…)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "list_versions",
+      "outputSchema": {
+        "properties": {
+          "versions": {
+            "items": {
+              "properties": {
+                "by": {
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "sub": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "createdAt": {
+                  "type": "integer"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "words": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "id",
+                "createdAt",
+                "by"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "versions"
+        ],
+        "type": "object"
+      },
+      "title": "List a note's versions"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Put an earlier version's text back into the note, live (the text as it is now is kept as a version first, so nothing is lost). Returns the note's summary.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "The note's id (n_…)",
+            "type": "string"
+          },
+          "version": {
+            "description": "A version's id (v_…) from list_versions",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "version"
+        ],
+        "type": "object"
+      },
+      "name": "restore_version",
+      "outputSchema": {
+        "properties": {
+          "note": {
+            "properties": {
+              "createdAt": {
+                "description": "Milliseconds since 1970",
+                "type": "integer"
+              },
+              "folder": {
+                "description": "The folder's id; null at the top",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "id": {
+                "description": "The note's id (n_…)",
+                "type": "string"
+              },
+              "owner": {
+                "description": "Whose it is, when it was shared with this person",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "sub": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "pinned": {
+                "type": "boolean"
+              },
+              "role": {
+                "description": "What this person may do with it",
+                "enum": [
+                  "owner",
+                  "editor",
+                  "viewer"
+                ],
+                "type": "string"
+              },
+              "shared": {
+                "type": "boolean"
+              },
+              "snippet": {
+                "description": "The start of the text",
+                "type": "string"
+              },
+              "tags": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "title": {
+                "type": "string"
+              },
+              "trashedAt": {
+                "type": "integer"
+              },
+              "updated": {
+                "description": "updatedAt, RFC 3339",
+                "type": "string"
+              },
+              "updatedAt": {
+                "description": "Milliseconds since 1970",
+                "type": "integer"
+              },
+              "url": {
+                "description": "Where a person opens it in Notes",
+                "type": "string"
+              },
+              "words": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "role"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "note"
+        ],
+        "type": "object"
+      },
+      "title": "Restore a version"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Change who a note or folder is shared with (a folder's sharing reaches everything inside). Each grant names a person by username or id, or the whole household, and a role: viewer, editor, or none to stop sharing. Only the owner may share, and only when their OwnWing role allows sharing. Without grants it just returns the current ones.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "grants": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "family": {
+                  "description": "true for everyone in the household with Notes",
+                  "type": "boolean"
+                },
+                "person": {
+                  "description": "A username or person id",
+                  "type": "string"
+                },
+                "role": {
+                  "enum": [
+                    "viewer",
+                    "editor",
+                    "none"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "role"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "id": {
+            "description": "A note (n_…) or folder (f_…)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "share",
+      "outputSchema": {
+        "properties": {
+          "grants": {
+            "items": {
+              "properties": {
+                "grantee": {
+                  "properties": {
+                    "kind": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "sub": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "role": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "grants"
+        ],
+        "type": "object"
+      },
+      "title": "Share a note or folder"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Collect what is needed to summarize several notes at once: for each, its title, folder, tags, headings (the outline), the start of its text, open and done checklist items and when it changed. Pick the notes by `ids`, a `folder` (and what is inside it), a `query`, or leave all out for the most recently changed (optionally within `days`). You write the summary from the structured result.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "days": {
+            "description": "Only notes changed in the last this many days",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "folder": {
+            "description": "Summarize the notes in this folder (f_…) and below",
+            "type": "string"
+          },
+          "ids": {
+            "description": "Specific notes (n_…)",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "limit": {
+            "description": "At most this many notes (default 10)",
+            "maximum": 25,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "query": {
+            "description": "Notes matching these words",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "summarize_notes",
+      "outputSchema": {
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "notes": {
+            "items": {
+              "properties": {
+                "checklist": {
+                  "properties": {
+                    "done": {
+                      "type": "integer"
+                    },
+                    "open": {
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object"
+                },
+                "excerpt": {
+                  "description": "The first 600 characters of the text",
+                  "type": "string"
+                },
+                "folder": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "id": {
+                  "type": "string"
+                },
+                "outline": {
+                  "description": "The headings, in order",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "tags": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "updated": {
+                  "type": "string"
+                },
+                "words": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "notes",
+          "count"
+        ],
+        "type": "object"
+      },
+      "title": "Gather notes to summarize"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Find the tasks in notes: unchecked checklist items (`- [ ]`, with `include_done` the checked ones too) and lines starting with TODO, \"To do:\", \"Action:\" or \"Action item:\". Each comes with its note and the heading it sits under. This only reads: to turn tasks into reminders, create them in the Reminders app with the reminders tools. Pick the notes like summarize_notes does.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "days": {
+            "description": "Only notes changed in the last this many days",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "folder": {
+            "description": "The notes in this folder (f_…) and below",
+            "type": "string"
+          },
+          "ids": {
+            "description": "Specific notes (n_…)",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "include_done": {
+            "description": "Also the checked items (default false)",
+            "type": "boolean"
+          },
+          "limit": {
+            "description": "Look in at most this many notes (default 10)",
+            "maximum": 25,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "query": {
+            "description": "Notes matching these words",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "extract_tasks",
+      "outputSchema": {
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "tasks": {
+            "items": {
+              "properties": {
+                "checked": {
+                  "type": "boolean"
+                },
+                "kind": {
+                  "enum": [
+                    "checklist",
+                    "todo_line"
+                  ],
+                  "type": "string"
+                },
+                "noteId": {
+                  "type": "string"
+                },
+                "noteTitle": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "under": {
+                  "description": "The nearest heading above it",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "noteId",
+                "noteTitle",
+                "text",
+                "checked",
+                "kind"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "tasks",
+          "count"
+        ],
+        "type": "object"
+      },
+      "title": "Extract tasks from notes"
+    }
+  ]
+}

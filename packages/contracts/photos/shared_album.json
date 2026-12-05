@@ -1,0 +1,15 @@
+{
+ "id": 3,
+ "name": "Summer at the lake",
+ "owner": "u_abcdefgh23",
+ "role": "editor",
+ "grants": [
+  {"grantee": {"kind": "person", "sub": "owner"}, "role": "viewer"},
+  {"grantee": {"kind": "family", "sub": "_family"}, "role": "editor"}
+ ],
+ "items": [
+  {"id": 12, "added_by": "owner", "added_at": 1733200000},
+  {"id": 11, "added_by": "u_abcdefgh23", "added_at": 1733190000}
+ ],
+ "names": {"u_abcdefgh23": "Sara", "owner": "Alex Martin"}
+}
