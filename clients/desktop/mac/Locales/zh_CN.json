@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "在 Finder 中显示的文件夹",
+  "desktop.menu.open": "在 Finder 中打开",
+  "desktop.menu.pause": "暂停同步",
+  "desktop.menu.quit": "退出 OwnWing",
+  "desktop.menu.resume": "继续同步",
+  "desktop.menu.signout": "登出",
+  "desktop.signin.address": "OwnWing ID 地址",
+  "desktop.signin.button": "登录",
+  "desktop.signin.https": "地址以 https:// 开头",
+  "desktop.status.offline": "无法连接到 OwnWing，正在重试",
+  "desktop.status.paused": "已暂停",
+  "desktop.status.signedout": "未登录",
+  "desktop.status.signinfailed": "登录未完成：{error}",
+  "desktop.status.uptodate": "已是最新"
+}

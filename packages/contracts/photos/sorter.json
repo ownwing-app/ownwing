@@ -1,0 +1,124 @@
+{
+ "agreement": {
+  "agree": 1,
+  "checked": 2,
+  "differences": [
+   {
+    "file": "IMG_0001.PNG",
+    "ours": "Screenshots",
+    "theirs": "Documents & receipts"
+   }
+  ]
+ },
+ "categories": [
+  {
+   "folder": "Camera",
+   "key": "camera"
+  },
+  {
+   "folder": "Photos without camera info",
+   "key": "received"
+  },
+  {
+   "folder": "Screenshots",
+   "key": "screenshot"
+  },
+  {
+   "folder": "Memes & graphics",
+   "key": "meme"
+  },
+  {
+   "folder": "Documents & receipts",
+   "key": "document"
+  },
+  {
+   "folder": "To review",
+   "key": "unsure"
+  }
+ ],
+ "confident": 0,
+ "inbox_exists": false,
+ "learned": {
+  "accuracy": 0.96,
+  "by_hand": 4,
+  "classes": [
+   "photo",
+   "meme",
+   "screenshot",
+   "document"
+  ],
+  "confusion": [
+   [
+    36,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    3,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    7
+   ]
+  ],
+  "held_out": 50,
+  "photos": 249,
+  "thresholds": [
+   0.75,
+   0.97,
+   0.84,
+   0.75
+  ],
+  "trained_at": 1764932003,
+  "trusted_precision": 1,
+  "trusted_share": 0.96
+ },
+ "min_conf": 0.4000000059604645,
+ "mode": "shadow",
+ "recent": [
+  {
+   "applied": false,
+   "asset": 4242,
+   "at": 1764932100,
+   "batch": null,
+   "category": "camera",
+   "dest": "Camera/2025",
+   "duration_ms": null,
+   "final_path": null,
+   "key": "00ab12cd34ef5678",
+   "kind": "photo",
+   "now_path": "Inbox/IMG_0420.HEIC",
+   "path": "Inbox/IMG_0420.HEIC",
+   "reason": "camera: Apple iPhone 12 Pro"
+  },
+  {
+   "applied": true,
+   "asset": null,
+   "at": 1764932000,
+   "batch": "1764932000-abcdef12",
+   "category": "duplicate",
+   "dest": "",
+   "duration_ms": null,
+   "final_path": "Camera/2025/IMG_0421.HEIC",
+   "key": null,
+   "kind": null,
+   "now_path": null,
+   "path": "Inbox/IMG_0421.HEIC",
+   "reason": "exact copy of Camera/2025/IMG_0421.HEIC"
+  }
+ ],
+ "review_count": 1,
+ "temperature": 50
+}

@@ -1,0 +1,9 @@
+// Your own build settings for OwnWing for Mac. Copy this file to Config.xcconfig (same folder;
+// git-ignored) and replace the placeholders. Base.xcconfig includes it.
+
+// A reverse-DNS prefix you own: the app becomes <prefix>.ownwing.mac.
+OWNWING_BUNDLE_PREFIX = com.example
+
+// Your Apple Developer team id (10 characters). A File Provider needs a paid membership's
+// app group and keychain sharing; a free Personal Team builds but can't sign the extension.
+DEVELOPMENT_TEAM = ABCDE12345

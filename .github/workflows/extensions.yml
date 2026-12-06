@@ -1,0 +1,70 @@
+name: Extensions
+# Every extension's check areas, as tools/scripts/agent/checks.sh finds them (`--extensions`): those its
+# extensions/<folder>/.agents/checks.sh lists, or one npm area for a Node extension without one. One
+# job per area, so a new extension, or a new area of one, needs no edit here. Then every manifest
+# (`./ownwing ext check`) and the generator itself (tools/scripts/agent/test-ext-new.sh). Swift packages
+# run in ios.yml, catalogs in i18n.yml.
+on:
+  push:
+    branches: [main]
+    paths: ["extensions/**", "packages/sdk/**", "tools/templates/**", "tools/scripts/ext-new.py", "tools/scripts/agent/**", "ownwing", "tools/i18n/**", ".github/workflows/extensions.yml"]
+  pull_request:
+    paths: ["extensions/**", "packages/sdk/**", "tools/templates/**", "tools/scripts/ext-new.py", "tools/scripts/agent/**", "ownwing", "tools/i18n/**", ".github/workflows/extensions.yml"]
+  workflow_dispatch:
+concurrency:
+  group: extensions-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    outputs:
+      areas: ${{ steps.find.outputs.areas }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: find
+        run: |
+          tools/scripts/agent/checks.sh --extensions
+          # an area whose line ends in [macos] runs on a Mac runner, the rest on Linux
+          echo "areas=$(tools/scripts/agent/checks.sh --extensions | jq -R 'split(" ")[0] as $a | {area: $a, os: (if endswith("[macos]") then "macos-15" else "ubuntu-latest" end)}' | jq -sc .)" >> "$GITHUB_OUTPUT"
+  area:
+    needs: find
+    if: needs.find.outputs.areas != '[]'
+    name: ${{ matrix.area }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.find.outputs.areas) }}
+    steps:
+      - uses: actions/checkout@v4
+      # checks.sh's logs, cargo.sh's cargo home and targets (tools/scripts/agent/lib.sh)
+      - run: echo "OWNWING_AGENT_CACHE=$RUNNER_TEMP/agent-cache" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ${{ runner.temp }}/agent-cache/cargo-home
+            ${{ runner.temp }}/agent-cache/cargo-target
+          key: ext-${{ matrix.area }}-${{ hashFiles('extensions/**/Cargo.lock') }}
+          restore-keys: ext-${{ matrix.area }}-
+      - run: tools/scripts/agent/checks.sh "${{ matrix.area }}"
+      - name: Its log
+        if: always()
+        run: cat "$OWNWING_AGENT_CACHE/checks/${{ matrix.area }}.log" || true
+  manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: for d in extensions/*/; do [ -f "$d/ownwing-extension.json" ] || continue; ./ownwing ext check "${d%/}" || exit 1; done
+  generator:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      # ./ownwing ext new into a copy of the repo, then its npm, ext check, compose, i18n and
+      # iPhone-wiring checks (its Swift Core tests run on the Mac or with the local `ext-new` area)
+      - run: tools/scripts/agent/test-ext-new.sh --no-swift

@@ -1,0 +1,87 @@
+# OwnWing for Mac: a menu-bar app and its File Provider (OwnWing in Finder's sidebar), both on the
+# Rust sync engine (clients/desktop/engine, a static library through include/ownwing_sync.h).
+#   scripts/build-engine.sh        # the engine for arm64 and x86_64 → Engine/libownwing_sync.a
+#   xcodegen generate              # this project (OwnWingMac.xcodeproj is not committed)
+# Your bundle id and team: Config.xcconfig (copy Config.example.xcconfig). tools/agent/trees/desktop.md.
+name: OwnWingMac
+configFiles:
+  Debug: Base.xcconfig
+  Release: Base.xcconfig
+options:
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.1"
+    CURRENT_PROJECT_VERSION: "100100"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    ENABLE_HARDENED_RUNTIME: YES
+    SWIFT_OBJC_BRIDGING_HEADER: Shared/Bridging.h
+    HEADER_SEARCH_PATHS: $(SRCROOT)/../engine/include
+    LIBRARY_SEARCH_PATHS: $(SRCROOT)/Engine
+    OTHER_LDFLAGS: -lownwing_sync -framework Security -framework SystemConfiguration
+    OWNWING_KEYCHAIN_GROUP: $(AppIdentifierPrefix)$(OWNWING_BUNDLE_ID)
+targets:
+  OwnWingMac:
+    type: application
+    platform: macOS
+    sources:
+      - App
+      - Shared
+      - path: Locales
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - target: OwnWingFiles
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(OWNWING_BUNDLE_ID)
+        PRODUCT_NAME: OwnWing
+        CODE_SIGN_ENTITLEMENTS: App/OwnWing.entitlements
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: OwnWing
+        LSUIElement: true
+        LSApplicationCategoryType: public.app-category.productivity
+        OwnWingAppGroup: $(OWNWING_APP_GROUP)
+        OwnWingKeychainGroup: $(OWNWING_KEYCHAIN_GROUP)
+        CFBundleURLTypes:
+          - CFBundleURLName: OwnWing sign-in
+            CFBundleURLSchemes: [ownwing-desktop]
+  OwnWingFiles:
+    type: app-extension
+    platform: macOS
+    sources:
+      - FileProvider
+      - Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(OWNWING_BUNDLE_ID).files
+        PRODUCT_NAME: OwnWingFiles
+        CODE_SIGN_ENTITLEMENTS: FileProvider/OwnWingFiles.entitlements
+    info:
+      path: FileProvider/Info.plist
+      properties:
+        CFBundleDisplayName: OwnWing
+        OwnWingAppGroup: $(OWNWING_APP_GROUP)
+        OwnWingKeychainGroup: $(OWNWING_KEYCHAIN_GROUP)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.fileprovider-nonui
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).FileProviderExtension
+          NSExtensionFileProviderDocumentGroup: $(OWNWING_APP_GROUP)
+          NSExtensionFileProviderSupportsEnumeration: true
+  OwnWingMacTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - Tests
+      - Shared/Words.swift
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: $(OWNWING_BUNDLE_ID).tests

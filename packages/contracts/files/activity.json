@@ -1,0 +1,84 @@
+{
+  "items": [
+    {
+      "at": 1796287159591,
+      "id": 10,
+      "item": "Photos of the beach",
+      "node": 7,
+      "what": "folder",
+      "who": {
+        "name": "sara",
+        "sub": "u_abcdefgh23"
+      }
+    },
+    {
+      "at": 1796287159589,
+      "id": 9,
+      "item": "Packing list.txt",
+      "node": 6,
+      "what": "upload",
+      "who": {
+        "name": "sara",
+        "sub": "u_abcdefgh23"
+      }
+    },
+    {
+      "at": 1796287159436,
+      "detail": "view",
+      "id": 6,
+      "item": "Trip to the coast",
+      "node": 2,
+      "what": "link",
+      "who": {
+        "name": "alex",
+        "sub": "owner"
+      }
+    },
+    {
+      "at": 1796287159394,
+      "detail": "Family (viewer)",
+      "id": 5,
+      "item": "Trip to the coast",
+      "node": 2,
+      "what": "share",
+      "who": {
+        "name": "alex",
+        "sub": "owner"
+      }
+    },
+    {
+      "at": 1796287159378,
+      "detail": "sara (editor)",
+      "id": 4,
+      "item": "Trip to the coast",
+      "node": 2,
+      "what": "share",
+      "who": {
+        "name": "alex",
+        "sub": "owner"
+      }
+    },
+    {
+      "at": 1796287159363,
+      "id": 2,
+      "item": "Itinerary.md",
+      "node": 3,
+      "what": "upload",
+      "who": {
+        "name": "alex",
+        "sub": "owner"
+      }
+    },
+    {
+      "at": 1796287159340,
+      "id": 1,
+      "item": "Trip to the coast",
+      "node": 2,
+      "what": "folder",
+      "who": {
+        "name": "alex",
+        "sub": "owner"
+      }
+    }
+  ]
+}

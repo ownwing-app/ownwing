@@ -1,0 +1,24 @@
+[
+ {
+  "album_id": null,
+  "allow_download": true,
+  "count": 3,
+  "created_at": 1764665139,
+  "expires_at": 1765269939,
+  "id": 1,
+  "password": true,
+  "title": "Test share",
+  "token": "SAMPLEtokenSAMPLEtoken00"
+ },
+ {
+  "album_id": 2,
+  "allow_download": false,
+  "count": null,
+  "created_at": 1764000000,
+  "expires_at": null,
+  "id": 2,
+  "password": false,
+  "title": "Summer",
+  "token": "SAMPLEtokenSAMPLEtoken01"
+ }
+]

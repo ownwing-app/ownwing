@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "author": {
+        "name": "alex",
+        "sub": "owner",
+        "username": "alex"
+      },
+      "body": "Send this to the gardener on Friday.",
+      "created": 1796286766176,
+      "id": 1,
+      "mine": true
+    }
+  ]
+}

@@ -1,0 +1,1361 @@
+[
+  {
+    "annotations": {
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "Search photos"
+    },
+    "description": "Find photos in the person's own library by what they show, who is in them, where and when, all in plain words: 'beach Rabat last summer', 'Sara and Tom 2023', 'screenshots', 'videos in March'. Photos matches names, captions, places and people exactly, then what the image model sees (English, French or Arabic). Results are the best match first, up to `limit` (default 30, at most 100); `total` is how many matched. With empty `query`, `taken_from`/`taken_to` (YYYY-MM-DD) list the photos of that range. Private photos (ID documents, cards) never appear.",
+    "inputSchema": {
+      "properties": {
+        "limit": {
+          "description": "How many results to return (default 30, max 100)",
+          "type": "integer"
+        },
+        "offset": {
+          "description": "Skip this many results (paging)",
+          "type": "integer"
+        },
+        "query": {
+          "description": "Words to search for; may be empty when taken_from/taken_to are given",
+          "type": "string"
+        },
+        "sort": {
+          "description": "relevance (default) or newest first",
+          "enum": [
+            "relevance",
+            "date"
+          ],
+          "type": "string"
+        },
+        "space": {
+          "description": "own (default): the person's library; family or both: the family library too, by dates only (no words yet)",
+          "enum": [
+            "own",
+            "family",
+            "both"
+          ],
+          "type": "string"
+        },
+        "taken_from": {
+          "description": "YYYY-MM-DD, first day, with or without a query",
+          "type": "string"
+        },
+        "taken_to": {
+          "description": "YYYY-MM-DD, last day",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "name": "search",
+    "outputSchema": {
+      "properties": {
+        "offset": {
+          "description": "Where this page starts",
+          "type": "integer"
+        },
+        "query": {
+          "description": "What was searched",
+          "type": "string"
+        },
+        "results": {
+          "description": "This page of matches",
+          "items": {
+            "properties": {
+              "albums": {
+                "description": "Detail only: [{id, name}] of the albums it is in",
+                "type": "array"
+              },
+              "archived": {
+                "description": "Hidden from the main library view",
+                "type": "boolean"
+              },
+              "auto_caption": {
+                "description": "What Photos' image model says it shows",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "camera": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "caption": {
+                "description": "The caption the person wrote (set_caption)",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "duration_s": {
+                "description": "Videos: seconds",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "family": {
+                "description": "In the family library, not the person's own",
+                "type": "boolean"
+              },
+              "favourite": {
+                "description": "Marked as a favourite",
+                "type": "boolean"
+              },
+              "folder": {
+                "description": "Folder in the library",
+                "type": "string"
+              },
+              "height": {
+                "description": "Pixels",
+                "type": "integer"
+              },
+              "id": {
+                "description": "The photo's id (a family-library photo's id is above 2147483647)",
+                "type": "integer"
+              },
+              "kind": {
+                "description": "A still, a video, or a Live Photo",
+                "enum": [
+                  "photo",
+                  "video",
+                  "live"
+                ],
+                "type": "string"
+              },
+              "location": {
+                "description": "Detail only: {lat, lon}",
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "name": {
+                "description": "File name",
+                "type": "string"
+              },
+              "people": {
+                "description": "Named people in it",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "place": {
+                "description": "Where it was taken, as 'Town, Region, Country'",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "status": {
+                "description": "trashed: in Photos' trash, restorable",
+                "enum": [
+                  "present",
+                  "trashed"
+                ],
+                "type": "string"
+              },
+              "taken": {
+                "description": "When it was taken, local time, YYYY-MM-DDTHH:MM:SS; null when unknown",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "thumbnail_key": {
+                "description": "Read the thumbnail as the resource ownwing://photos/photo/<id>",
+                "type": "string"
+              },
+              "width": {
+                "description": "Pixels",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "status",
+              "name",
+              "folder",
+              "favourite",
+              "people"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "total": {
+          "description": "Matches in all",
+          "type": "integer"
+        },
+        "understood": {
+          "description": "How Photos read the question: [{kind: person|place|when|kind, label}]",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "total",
+        "results"
+      ],
+      "type": "object"
+    },
+    "title": "Search photos"
+  },
+  {
+    "annotations": {
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "Get one photo"
+    },
+    "description": "Everything Photos knows about one photo: when and where it was taken, camera, who is in it, its caption and the albums it is in. Use the ids that search, list_albums resources or find_duplicates return. A private photo, or one that is not the person's, is 'not found'.",
+    "inputSchema": {
+      "properties": {
+        "photo_id": {
+          "description": "The photo's id",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "photo_id"
+      ],
+      "type": "object"
+    },
+    "name": "get_photo",
+    "outputSchema": {
+      "properties": {
+        "albums": {
+          "description": "Detail only: [{id, name}] of the albums it is in",
+          "type": "array"
+        },
+        "archived": {
+          "description": "Hidden from the main library view",
+          "type": "boolean"
+        },
+        "auto_caption": {
+          "description": "What Photos' image model says it shows",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "camera": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "caption": {
+          "description": "The caption the person wrote (set_caption)",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "duration_s": {
+          "description": "Videos: seconds",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "family": {
+          "description": "In the family library, not the person's own",
+          "type": "boolean"
+        },
+        "favourite": {
+          "description": "Marked as a favourite",
+          "type": "boolean"
+        },
+        "folder": {
+          "description": "Folder in the library",
+          "type": "string"
+        },
+        "height": {
+          "description": "Pixels",
+          "type": "integer"
+        },
+        "id": {
+          "description": "The photo's id (a family-library photo's id is above 2147483647)",
+          "type": "integer"
+        },
+        "kind": {
+          "description": "A still, a video, or a Live Photo",
+          "enum": [
+            "photo",
+            "video",
+            "live"
+          ],
+          "type": "string"
+        },
+        "location": {
+          "description": "Detail only: {lat, lon}",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "File name",
+          "type": "string"
+        },
+        "people": {
+          "description": "Named people in it",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "place": {
+          "description": "Where it was taken, as 'Town, Region, Country'",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "description": "trashed: in Photos' trash, restorable",
+          "enum": [
+            "present",
+            "trashed"
+          ],
+          "type": "string"
+        },
+        "taken": {
+          "description": "When it was taken, local time, YYYY-MM-DDTHH:MM:SS; null when unknown",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "thumbnail_key": {
+          "description": "Read the thumbnail as the resource ownwing://photos/photo/<id>",
+          "type": "string"
+        },
+        "width": {
+          "description": "Pixels",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "status",
+        "name",
+        "folder",
+        "favourite",
+        "people"
+      ],
+      "type": "object"
+    },
+    "title": "Get one photo"
+  },
+  {
+    "annotations": {
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "List albums"
+    },
+    "description": "The person's own albums, the shared albums they take part in (with their role), and the people they could share an album with. An album's photos are the resource ownwing://photos/album/<id> (own) or ownwing://photos/shared_album/<id>.",
+    "inputSchema": {
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "name": "list_albums",
+    "outputSchema": {
+      "properties": {
+        "albums": {
+          "description": "Own albums, newest first",
+          "items": {
+            "properties": {
+              "count": {
+                "description": "Photos in it",
+                "type": "integer"
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "from": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "id": {
+                "description": "Album id (use it as album_id)",
+                "type": "integer"
+              },
+              "name": {
+                "description": "Name",
+                "type": "string"
+              },
+              "to": {
+                "description": "First and last photo date, YYYY-MM-DD",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "count"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "people_to_share_with": {
+          "description": "People an album can be shared with",
+          "items": {
+            "properties": {
+              "name": {
+                "description": "Display name",
+                "type": "string"
+              },
+              "sub": {
+                "description": "Use as person in share_album",
+                "type": "string"
+              },
+              "username": {
+                "description": "Username",
+                "type": "string"
+              }
+            },
+            "required": [
+              "sub"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "shared_albums": {
+          "description": "Shared albums the person is in",
+          "items": {
+            "properties": {
+              "count": {
+                "description": "Photos in it",
+                "type": "integer"
+              },
+              "grants": {
+                "description": "Who it is shared with: {grantee: {kind: person|family, sub, name}, role}; owner only",
+                "items": {
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "id": {
+                "description": "Shared album id (use it as shared_album_id)",
+                "type": "integer"
+              },
+              "name": {
+                "description": "Name",
+                "type": "string"
+              },
+              "owner": {
+                "description": "Who owns it",
+                "type": "string"
+              },
+              "role": {
+                "description": "What the person may do in it",
+                "enum": [
+                  "owner",
+                  "editor",
+                  "viewer"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "role"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "albums",
+        "shared_albums",
+        "people_to_share_with"
+      ],
+      "type": "object"
+    },
+    "title": "List albums"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false,
+      "title": "Make an album from a search"
+    },
+    "description": "Task: search the person's library (same words and dates as search) and put every match, up to `limit` (default 200, at most 500), in a new album with the given name. Creates nothing when nothing matches. To choose the photos yourself, use search then create_album.",
+    "inputSchema": {
+      "properties": {
+        "description": {
+          "description": "Optional album description",
+          "type": "string"
+        },
+        "limit": {
+          "description": "At most this many photos (default 200, max 500)",
+          "type": "integer"
+        },
+        "name": {
+          "description": "The new album's name",
+          "type": "string"
+        },
+        "query": {
+          "description": "What to search for",
+          "type": "string"
+        },
+        "taken_from": {
+          "description": "YYYY-MM-DD",
+          "type": "string"
+        },
+        "taken_to": {
+          "description": "YYYY-MM-DD",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "name": "make_album_from_search",
+    "outputSchema": {
+      "properties": {
+        "added": {
+          "description": "Photos put in it",
+          "type": "integer"
+        },
+        "album_id": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "created": {
+          "description": "false when nothing matched and no album was made",
+          "type": "boolean"
+        },
+        "matches": {
+          "description": "Photos that matched (more than `added` when it was capped)",
+          "type": "integer"
+        },
+        "name": {
+          "description": "Album name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "created",
+        "added",
+        "matches"
+      ],
+      "type": "object"
+    },
+    "title": "Make an album from a search"
+  },
+  {
+    "annotations": {
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "Find duplicate photos"
+    },
+    "description": "Task: groups of near-identical photos in the person's library (bursts, retakes), each with the photo Photos would keep (favourites, then the sharpest). Read-only: to clean up, trash the others with trash, which can be undone with restore.",
+    "inputSchema": {
+      "properties": {
+        "limit": {
+          "description": "At most this many groups (default 20, max 100)",
+          "type": "integer"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "name": "find_duplicates",
+    "outputSchema": {
+      "properties": {
+        "groups": {
+          "description": "Groups of two or more",
+          "items": {
+            "properties": {
+              "photo_ids": {
+                "description": "The look-alikes, best first",
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              "suggested_keep": {
+                "description": "The one to keep",
+                "type": "integer"
+              },
+              "taken": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "photo_ids",
+              "suggested_keep"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "total_groups": {
+          "description": "Groups in all",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "groups",
+        "total_groups"
+      ],
+      "type": "object"
+    },
+    "title": "Find duplicate photos"
+  },
+  {
+    "annotations": {
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "List people"
+    },
+    "description": "The people Photos recognised in the library, named ones first, with how many photos each is in. Photos the person hid are left out. Name an unnamed person with name_person; search finds photos by a person's name.",
+    "inputSchema": {
+      "properties": {
+        "limit": {
+          "description": "At most this many (default 50, max 200)",
+          "type": "integer"
+        },
+        "named_only": {
+          "description": "Only people that have a name",
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "name": "list_people",
+    "outputSchema": {
+      "properties": {
+        "people": {
+          "description": "People",
+          "items": {
+            "properties": {
+              "id": {
+                "description": "Person id (name_person)",
+                "type": "integer"
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "photo_count": {
+                "description": "Photos they are in",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "photo_count"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "total": {
+          "description": "People in all",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "people",
+        "total"
+      ],
+      "type": "object"
+    },
+    "title": "List people"
+  },
+  {
+    "annotations": {
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "List places"
+    },
+    "description": "The places the library's photos were taken in (towns, with the country), most photos first. To see a place's photos, search for its name.",
+    "inputSchema": {
+      "properties": {
+        "limit": {
+          "description": "At most this many (default 50, max 200)",
+          "type": "integer"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "name": "list_places",
+    "outputSchema": {
+      "properties": {
+        "places": {
+          "description": "Places",
+          "items": {
+            "properties": {
+              "country": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "name": {
+                "description": "Town",
+                "type": "string"
+              },
+              "photo_count": {
+                "description": "Photos taken there",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "name",
+              "photo_count"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "places"
+      ],
+      "type": "object"
+    },
+    "title": "List places"
+  },
+  {
+    "annotations": {
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "List memories"
+    },
+    "description": "Photos' memories: on this day, trips, seasons, moments and people shelves. Each has a title, a date range and a few cover photos; search with taken_from/taken_to to get its photos.",
+    "inputSchema": {
+      "properties": {
+        "limit": {
+          "description": "At most this many (default 20, max 100)",
+          "type": "integer"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "name": "list_memories",
+    "outputSchema": {
+      "properties": {
+        "memories": {
+          "description": "Memories",
+          "items": {
+            "properties": {
+              "count": {
+                "description": "Photos in it",
+                "type": "integer"
+              },
+              "cover_photo_ids": {
+                "description": "A few photos of it",
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              "from": {
+                "description": "YYYY-MM-DD",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "id": {
+                "description": "Memory id",
+                "type": "string"
+              },
+              "kind": {
+                "description": "on_this_day, trip, season, moment, person, year…",
+                "type": "string"
+              },
+              "place": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "title": {
+                "description": "Its title",
+                "type": "string"
+              },
+              "to": {
+                "description": "YYYY-MM-DD",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "count"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "memories"
+      ],
+      "type": "object"
+    },
+    "title": "List memories"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false,
+      "title": "Create an album"
+    },
+    "description": "Make a new album in the person's own library, optionally with photos in it. Photos of the family library can't be in a personal album. For a shared album, use share_album.",
+    "inputSchema": {
+      "properties": {
+        "description": {
+          "description": "Optional description",
+          "type": "string"
+        },
+        "name": {
+          "description": "The album's name",
+          "type": "string"
+        },
+        "photo_ids": {
+          "description": "Photos to start it with",
+          "items": {
+            "type": "integer"
+          },
+          "maxItems": 200,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "name": "create_album",
+    "outputSchema": {
+      "properties": {
+        "added": {
+          "description": "Photos put in it",
+          "type": "integer"
+        },
+        "album_id": {
+          "description": "The new album's id",
+          "type": "integer"
+        },
+        "name": {
+          "description": "Its name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "album_id",
+        "name",
+        "added"
+      ],
+      "type": "object"
+    },
+    "title": "Create an album"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false,
+      "title": "Add photos to an album"
+    },
+    "description": "Put photos in one of the person's albums (they stay where they are; an album is a list), or in a shared album, where they are copied in and recorded as added by the person through this agent. Adding what is already there does nothing.",
+    "inputSchema": {
+      "properties": {
+        "album_id": {
+          "description": "One of the person's own albums (list_albums)",
+          "type": "integer"
+        },
+        "photo_ids": {
+          "description": "Photos to add",
+          "items": {
+            "type": "integer"
+          },
+          "maxItems": 200,
+          "minItems": 1,
+          "type": "array"
+        },
+        "shared_album_id": {
+          "description": "Or a shared album (list_albums): photos added there are copied into it, and removal is of what you added",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "photo_ids"
+      ],
+      "type": "object"
+    },
+    "name": "add_to_album",
+    "outputSchema": {
+      "properties": {
+        "added": {
+          "description": "Photos that were not in it yet",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "added"
+      ],
+      "type": "object"
+    },
+    "title": "Add photos to an album"
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false,
+      "title": "Remove photos from an album"
+    },
+    "description": "Take photos out of an album. The photos themselves stay in the library. In a shared album the person can remove only what they added (the owner anything), and the copy of it in the album is deleted.",
+    "inputSchema": {
+      "properties": {
+        "album_id": {
+          "description": "One of the person's own albums (list_albums)",
+          "type": "integer"
+        },
+        "photo_ids": {
+          "description": "Photos to take out",
+          "items": {
+            "type": "integer"
+          },
+          "maxItems": 200,
+          "minItems": 1,
+          "type": "array"
+        },
+        "shared_album_id": {
+          "description": "Or a shared album (list_albums): photos added there are copied into it, and removal is of what you added",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "photo_ids"
+      ],
+      "type": "object"
+    },
+    "name": "remove_from_album",
+    "outputSchema": {
+      "properties": {
+        "removed": {
+          "description": "Photos taken out",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "removed"
+      ],
+      "type": "object"
+    },
+    "title": "Remove photos from an album"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false,
+      "title": "Share an album"
+    },
+    "description": "Share photos with people in the home through a shared album: pass `shared_album_id` to change who an existing one is shared with, or `name` to make a new one. Give the person (`person`, a `sub` from list_albums' people_to_share_with) or `family: true`, and a role: viewer (sees), editor (also adds their own photos) or none (stops sharing with them). Only the owner of a shared album changes who is in it. Never makes a public link.",
+    "inputSchema": {
+      "properties": {
+        "family": {
+          "description": "Share with the whole family",
+          "type": "boolean"
+        },
+        "name": {
+          "description": "Or a name for a new shared album",
+          "type": "string"
+        },
+        "person": {
+          "description": "The person's sub",
+          "type": "string"
+        },
+        "role": {
+          "description": "What they may do; none removes them",
+          "enum": [
+            "viewer",
+            "editor",
+            "none"
+          ],
+          "type": "string"
+        },
+        "shared_album_id": {
+          "description": "An existing shared album you own",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "role"
+      ],
+      "type": "object"
+    },
+    "name": "share_album",
+    "outputSchema": {
+      "properties": {
+        "count": {
+          "description": "Photos in it",
+          "type": "integer"
+        },
+        "grants": {
+          "description": "Who it is shared with: {grantee: {kind: person|family, sub, name}, role}; owner only",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "id": {
+          "description": "Shared album id (use it as shared_album_id)",
+          "type": "integer"
+        },
+        "name": {
+          "description": "Name",
+          "type": "string"
+        },
+        "owner": {
+          "description": "Who owns it",
+          "type": "string"
+        },
+        "role": {
+          "description": "What the person may do in it",
+          "enum": [
+            "owner",
+            "editor",
+            "viewer"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "role"
+      ],
+      "type": "object"
+    },
+    "title": "Share an album"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false,
+      "title": "Write a caption"
+    },
+    "description": "Set the caption (description) of a photo. Photos writes it into the photo's own metadata, so it follows the file everywhere. An empty caption clears it.",
+    "inputSchema": {
+      "properties": {
+        "caption": {
+          "description": "The caption, at most 2000 characters",
+          "type": "string"
+        },
+        "photo_id": {
+          "description": "The photo",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "photo_id",
+        "caption"
+      ],
+      "type": "object"
+    },
+    "name": "set_caption",
+    "outputSchema": {
+      "properties": {
+        "changed": {
+          "description": "Photos changed (0 when the photo can't be edited, e.g. it is in the trash)",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "changed"
+      ],
+      "type": "object"
+    },
+    "title": "Write a caption"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false,
+      "title": "Favourite or unfavourite photos"
+    },
+    "description": "Mark photos as favourites, or take the mark off.",
+    "inputSchema": {
+      "properties": {
+        "favourite": {
+          "description": "true to mark, false to unmark",
+          "type": "boolean"
+        },
+        "photo_ids": {
+          "description": "The photos",
+          "items": {
+            "type": "integer"
+          },
+          "maxItems": 200,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "photo_ids",
+        "favourite"
+      ],
+      "type": "object"
+    },
+    "name": "set_favourite",
+    "outputSchema": {
+      "properties": {
+        "changed": {
+          "description": "Photos changed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "changed"
+      ],
+      "type": "object"
+    },
+    "title": "Favourite or unfavourite photos"
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false,
+      "title": "Move photos to the trash"
+    },
+    "description": "Move photos to Photos' trash. They can be put back with restore until the trash is emptied by the person (an agent can never empty it or delete for good).",
+    "inputSchema": {
+      "properties": {
+        "photo_ids": {
+          "description": "The photos",
+          "items": {
+            "type": "integer"
+          },
+          "maxItems": 200,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "photo_ids"
+      ],
+      "type": "object"
+    },
+    "name": "trash",
+    "outputSchema": {
+      "properties": {
+        "trashed": {
+          "description": "Photos moved",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "trashed"
+      ],
+      "type": "object"
+    },
+    "title": "Move photos to the trash"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false,
+      "title": "Restore photos from the trash"
+    },
+    "description": "Put photos back from Photos' trash, where they were.",
+    "inputSchema": {
+      "properties": {
+        "photo_ids": {
+          "description": "The photos (get_photo shows status trashed)",
+          "items": {
+            "type": "integer"
+          },
+          "maxItems": 200,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "photo_ids"
+      ],
+      "type": "object"
+    },
+    "name": "restore",
+    "outputSchema": {
+      "properties": {
+        "restored": {
+          "description": "Photos put back",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "restored"
+      ],
+      "type": "object"
+    },
+    "title": "Restore photos from the trash"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false,
+      "title": "Name a person"
+    },
+    "description": "Give a recognised person a name (or rename them); an empty name clears it. Photos then finds their photos by that name. People the person hid can't be named.",
+    "inputSchema": {
+      "properties": {
+        "name": {
+          "description": "The name, at most 100 characters",
+          "type": "string"
+        },
+        "person_id": {
+          "description": "From list_people",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "person_id",
+        "name"
+      ],
+      "type": "object"
+    },
+    "name": "name_person",
+    "outputSchema": {
+      "properties": {
+        "id": {
+          "description": "The person",
+          "type": "integer"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "title": "Name a person"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false,
+      "title": "Move photos to or from the family library"
+    },
+    "description": "Move photos between the person's own library and the family library, which everyone in the family sees and changes. The files move for real. `to` is 'family' (from their own) or 'personal' (back). Only for people who take part in the family library.",
+    "inputSchema": {
+      "properties": {
+        "photo_ids": {
+          "description": "The photos: their own for 'family', the family's for 'personal'",
+          "items": {
+            "type": "integer"
+          },
+          "maxItems": 200,
+          "minItems": 1,
+          "type": "array"
+        },
+        "to": {
+          "description": "Where they go",
+          "enum": [
+            "family",
+            "personal"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "photo_ids",
+        "to"
+      ],
+      "type": "object"
+    },
+    "name": "move_to_family",
+    "outputSchema": {
+      "properties": {
+        "moved": {
+          "description": "Photos moved",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "moved"
+      ],
+      "type": "object"
+    },
+    "title": "Move photos to or from the family library"
+  }
+]

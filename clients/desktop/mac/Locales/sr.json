@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "Фасцикле приказане у Финдер-у",
+  "desktop.menu.open": "Отвори у Финдер-у",
+  "desktop.menu.pause": "Паузирај синхронизацију",
+  "desktop.menu.quit": "Изађи из OwnWing-а",
+  "desktop.menu.resume": "Настави синхронизацију",
+  "desktop.menu.signout": "Одјави се",
+  "desktop.signin.address": "Адреса OwnWing ID",
+  "desktop.signin.button": "Пријава",
+  "desktop.signin.https": "Адреса почиње са хттпс://",
+  "desktop.status.offline": "Не могу да се повежем са OwnWing-ом: покушавамо поново",
+  "desktop.status.paused": "Паузирано",
+  "desktop.status.signedout": "Нисте пријављени",
+  "desktop.status.signinfailed": "Пријава није завршена: {error}",
+  "desktop.status.uptodate": "Ажурно"
+}

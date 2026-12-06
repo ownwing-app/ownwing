@@ -1,0 +1,49 @@
+{
+  "node": {
+    "added": 1796286766148,
+    "folder": false,
+    "id": 3,
+    "kind": "sheet",
+    "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "mtime": 1796286766145,
+    "name": "Budget.xlsx",
+    "parent": 1,
+    "size": 1327,
+    "starred": false,
+    "thumb": false,
+    "ver": "621ff9f9aeac6"
+  },
+  "preview": {
+    "format": "xlsx",
+    "kind": "sheet",
+    "sheets": [
+      {
+        "name": "Budget",
+        "rows": [
+          [
+            "Item",
+            "Cost",
+            ""
+          ],
+          [
+            "Compost",
+            "12.5",
+            ""
+          ],
+          [
+            "",
+            "",
+            ""
+          ],
+          [
+            "Total",
+            "",
+            "12.5"
+          ]
+        ],
+        "totalRows": 3
+      }
+    ],
+    "truncated": false
+  }
+}

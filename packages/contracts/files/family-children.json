@@ -1,0 +1,42 @@
+{
+  "downloads": true,
+  "folder": {
+    "added": 1796287159574,
+    "folder": true,
+    "id": 1,
+    "kind": "folder",
+    "mime": "",
+    "mtime": 1796287159491,
+    "name": "Family",
+    "parent": null,
+    "size": 0,
+    "starred": false,
+    "thumb": false,
+    "ver": "621ffb356f91b"
+  },
+  "items": [
+    {
+      "added": 1796287159594,
+      "folder": true,
+      "id": 2,
+      "kind": "folder",
+      "mime": "",
+      "mtime": 1796287159591,
+      "name": "Recipes",
+      "parent": 1,
+      "size": 0,
+      "starred": false,
+      "thumb": false,
+      "ver": "621ffb358708b"
+    }
+  ],
+  "offset": 0,
+  "path": [
+    {
+      "id": 1,
+      "name": "Family"
+    }
+  ],
+  "role": "editor",
+  "total": 1
+}

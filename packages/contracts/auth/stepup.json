@@ -1,0 +1,34 @@
+{
+  "bio": {
+    "ok": true,
+    "data": {
+      "id": "DIpwMQe531c_Agj-zxcGeGEV0oNuJAnD",
+      "flow": "stepup",
+      "stage": "bio",
+      "challenge": "I8tWXJDDmhzBaIc5oEHGuA20zIYa7fK4UkFsz1VCfNg",
+      "message": "ownwing-stepup:v1\nI8tWXJDDmhzBaIc5oEHGuA20zIYa7fK4UkFsz1VCfNg\na7dfKmTu\nsample-notes",
+      "audience": "sample-notes"
+    }
+  },
+  "passcode": {
+    "ok": true,
+    "data": {
+      "id": "-YmJbAaHL0_wgKhELMgkW2Ft8jDloly2",
+      "flow": "stepup",
+      "stage": "passcode",
+      "username": "owner"
+    }
+  },
+  "done": {
+    "ok": true,
+    "data": {
+      "id": "DIpwMQe531c_Agj-zxcGeGEV0oNuJAnD",
+      "flow": "stepup",
+      "stage": "done",
+      "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCIsImtpZCI6Il9vRXNFdk9yVE9ZIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUuY29tIiwic3ViIjoib3duZXIiLCJhdWQiOiJzYW1wbGUtbm90ZXMiLCJpYXQiOjE3OTYyMjkwMzEsImV4cCI6MTc5NjIyOTA5MSwianRpIjoid1lRRzBUT2NfWXNTejd5MjV4SHA2dyIsImF1dGhfdGltZSI6MTc5NjIyOTAzMSwiYW1yIjpbImRldmljZSJdLCJuYW1lIjoiT3duZXIiLCJ1c3IiOiJvd25lciIsImtpbmQiOiJhZG1pbiIsInNjb3BlIjoidmlldyBlZGl0IHNoYXJlIGFyY2hpdmUgZXhwb3J0IHB1cmdlIiwidGhlbWUiOiJzeXN0ZW0iLCJzaWQiOiJkX2E3ZGZLbVR1IiwiYWNyIjoiYmlvIn0.oQn49_LVGrG6MhXdqE97bTpbxUvN4514x0S1QL61U0NBEuBeTpDh7l9jcH6nBGmzrDboPpbbBZEUEIdNAyBxBQ",
+      "expiresIn": 60,
+      "acr": "bio",
+      "audience": "sample-notes"
+    }
+  }
+}

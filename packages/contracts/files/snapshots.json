@@ -1,0 +1,15 @@
+{
+  "days": [
+    {
+      "day": "2026-12-01",
+      "items": 3,
+      "snapshot": "daily-2026-12-01_0300"
+    },
+    {
+      "day": "2026-11-30",
+      "items": 1,
+      "snapshot": "daily-2026-11-30_0300"
+    }
+  ],
+  "enabled": true
+}

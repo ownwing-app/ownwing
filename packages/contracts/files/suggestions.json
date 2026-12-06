@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "folder": {
+        "id": null,
+        "name": "Invoices",
+        "new": true,
+        "path": "Invoices"
+      },
+      "item": {
+        "added": 1796303220427,
+        "doctype": "invoice",
+        "folder": false,
+        "folderName": "My Drive",
+        "id": 4,
+        "kind": "text",
+        "mime": "text/plain",
+        "mtime": 1796303220399,
+        "name": "Facture mars.txt",
+        "parent": 1,
+        "size": 35,
+        "starred": false,
+        "thumb": false,
+        "ver": "622034e24da46"
+      },
+      "why": "type"
+    }
+  ]
+}

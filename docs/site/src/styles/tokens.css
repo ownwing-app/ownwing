@@ -1,0 +1,92 @@
+/* OwnWing's tokens (the apps' own: apps/files/web/src/styles/tokens.css, OwnWing ID's blue),
+   for the site. Every colour, font and radius below goes through these. Light unless the page is
+   dark: html.dark, set by the theme switch (src/layouts/Base.astro: light by default, or dark, or
+   the system's) before the first paint. */
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+:root {
+  color-scheme: light;
+
+  --canvas: oklch(0.962 0.003 300);
+  --surface: oklch(0.996 0.001 300);
+  --surface-2: oklch(0.945 0.003 300);
+  --surface-3: oklch(0.915 0.004 300);
+  --line: oklch(0.2 0.006 285 / 0.09);
+  --line-strong: oklch(0.2 0.006 285 / 0.16);
+  --ink: oklch(0.2 0.006 285);
+  --ink-2: oklch(0.44 0.008 285);
+  --ink-3: oklch(0.54 0.008 285);
+
+  --accent: #1068f0;
+  /* buttons keep this blue in both modes: white on it reads at 4.9:1 */
+  --accent-fill: #1068f0;
+  --accent-fill-hover: #0b57cc;
+  --accent-ink: #ffffff;
+  --accent-soft: oklch(0.95 0.03 258);
+  /* caution: the ongoing-project notice, nothing else */
+  --caution: oklch(0.52 0.13 70);
+  --caution-soft: oklch(0.965 0.06 92);
+  --caution-line: oklch(0.82 0.13 85);
+  --accent-text: #0b5bd6;
+  --ok: oklch(0.55 0.15 150);
+
+  --term: oklch(0.17 0.005 285);
+  --term-2: oklch(0.22 0.006 285);
+  --term-line: transparent;
+  --term-ink: oklch(0.93 0.003 285);
+  --term-ink-2: oklch(0.7 0.006 285);
+  --term-ink-3: oklch(0.56 0.006 285);
+  --term-accent: #6aa8ff;
+  --term-ok: oklch(0.78 0.14 150);
+
+  --font: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --r-control: 12px;
+  --r-card: 20px;
+  --r-panel: 28px;
+  --r-pill: 999px;
+
+  --shadow-sm: 0 1px 2px oklch(0.2 0.01 285 / 0.05);
+  --tile-shadow: oklch(0.2 0.01 285 / 0.12);
+  /* the iPhone's frame on the home page: near black in both modes */
+  --bezel: oklch(0.2 0.006 285);
+  --shadow-lg: 0 2px 6px oklch(0.2 0.01 285 / 0.05), 0 24px 56px -16px oklch(0.2 0.01 285 / 0.22);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --measure: 66ch;
+  /* the page grows on big screens instead of floating small in the middle */
+  --page: clamp(1200px, 76vw, 1720px);
+  --gutter: clamp(16px, 4vw, 32px);
+}
+
+:root.dark {
+  color-scheme: dark;
+  --canvas: oklch(0.135 0.004 285);
+  --surface: oklch(0.185 0.005 285);
+  --surface-2: oklch(0.225 0.006 285);
+  --surface-3: oklch(0.26 0.006 285);
+  --line: oklch(0.97 0.003 285 / 0.08);
+  --line-strong: oklch(0.97 0.003 285 / 0.15);
+  --ink: oklch(0.965 0.002 285);
+  --ink-2: oklch(0.76 0.005 285);
+  --ink-3: oklch(0.64 0.006 285);
+
+  --accent: #3d8bff;
+  --accent-fill-hover: #2a74f2;
+  --accent-ink: #ffffff;
+  --accent-soft: oklch(0.27 0.05 258);
+  --caution: oklch(0.86 0.15 88);
+  --caution-soft: oklch(0.86 0.15 88 / 0.1);
+  --caution-line: oklch(0.86 0.15 88 / 0.35);
+  --accent-text: #6aa8ff;
+
+  --term: oklch(0.105 0.004 285);
+  --term-line: oklch(0.97 0.003 285 / 0.1);
+  --bezel: oklch(0.32 0.006 285);
+  --term-2: oklch(0.16 0.005 285);
+
+  --shadow-sm: none;
+  --shadow-lg: 0 0 0 1px oklch(0.97 0.003 285 / 0.06), 0 24px 56px -16px oklch(0 0 0 / 0.6);
+}

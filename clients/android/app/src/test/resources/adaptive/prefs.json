@@ -1,0 +1,12 @@
+{
+ "reminders": true,
+ "digest": "weekly",
+ "sound": true,
+ "lists": [
+  "Work",
+  "Home"
+ ],
+ "bytes": 4300000,
+ "version": "1.4.0",
+ "host": "tasks.example.com"
+}

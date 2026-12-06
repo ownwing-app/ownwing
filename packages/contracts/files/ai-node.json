@@ -1,0 +1,7 @@
+{
+  "indexed": true,
+  "ocr": true,
+  "sensitive": [
+    "iban"
+  ]
+}

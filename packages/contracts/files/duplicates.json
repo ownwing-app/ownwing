@@ -1,0 +1,41 @@
+{
+  "groups": [
+    {
+      "items": [
+        {
+          "added": 1796303220448,
+          "folder": false,
+          "folderName": "My Drive",
+          "id": 5,
+          "kind": "image",
+          "mime": "image/png",
+          "mtime": 1796303220423,
+          "name": "boiler.png",
+          "parent": 1,
+          "size": 22,
+          "starred": false,
+          "thumb": true,
+          "ver": "622034e2532cc"
+        },
+        {
+          "added": 1796303220467,
+          "folder": false,
+          "folderName": "My Drive",
+          "id": 7,
+          "kind": "image",
+          "mime": "image/png",
+          "mtime": 1796303220455,
+          "name": "copy of boiler.png",
+          "parent": 1,
+          "size": 22,
+          "starred": false,
+          "thumb": true,
+          "ver": "622034e25aaee"
+        }
+      ],
+      "kind": "copies",
+      "wasted": 22
+    }
+  ],
+  "wasted": 22
+}

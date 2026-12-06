@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "Cartelle visualizzate nel Finder",
+  "desktop.menu.open": "Apri nel Finder",
+  "desktop.menu.pause": "Sospendi sincronizzazione",
+  "desktop.menu.quit": "Esci da OwnWing",
+  "desktop.menu.resume": "Riprendi sincronizzazione",
+  "desktop.menu.signout": "Esci",
+  "desktop.signin.address": "Indirizzo di OwnWing ID",
+  "desktop.signin.button": "Accedi",
+  "desktop.signin.https": "L'indirizzo inizia con https://",
+  "desktop.status.offline": "Impossibile raggiungere OwnWing: nuovo tentativo",
+  "desktop.status.paused": "Sospeso",
+  "desktop.status.signedout": "Non hai effettuato l'accesso",
+  "desktop.status.signinfailed": "Accesso non completato: {error}",
+  "desktop.status.uptodate": "Aggiornato"
+}

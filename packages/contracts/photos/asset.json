@@ -1,0 +1,92 @@
+{
+ "albums": [
+  {
+   "id": 2,
+   "name": "Summer"
+  }
+ ],
+ "alt": 30.5,
+ "archived": false,
+ "backup": {
+  "at": 1796010634,
+  "device": "Test iPhone"
+ },
+ "caption": "A street at dusk with lit shop windows.",
+ "description": null,
+ "duration_ms": null,
+ "edited": true,
+ "exposure": 0.008,
+ "faces": [
+  {
+   "h": 0.14,
+   "id": 9,
+   "name": "Sample Person",
+   "person_id": 3,
+   "w": 0.1,
+   "x": 0.41,
+   "y": 0.22
+  },
+  {
+   "h": 0.12,
+   "id": 10,
+   "name": null,
+   "person_id": null,
+   "w": 0.09,
+   "x": 0.7,
+   "y": 0.3
+  }
+ ],
+ "favorite": true,
+ "files": [
+  {
+   "mtime": 1755210125,
+   "path": "Camera/2025/IMG_0420.HEIC",
+   "role": "main",
+   "size": 2400000
+  },
+  {
+   "mtime": 1755210125,
+   "path": "Camera/2025/IMG_0420.MOV",
+   "role": "live",
+   "size": 3100000
+  }
+ ],
+ "fnumber": 1.6,
+ "focal": 4.2,
+ "height": 3024,
+ "id": 4242,
+ "iso": 64,
+ "key": "00ab12cd34ef5678",
+ "kind": "live",
+ "lat": 45.5017,
+ "lens": "iPhone 12 Pro back triple camera 4.2mm f/1.6",
+ "lines": true,
+ "live_video_codec": "hvc1",
+ "live_video_id": 4243,
+ "lon": -73.5673,
+ "make": "Apple",
+ "mime": "image/heic",
+ "model": "iPhone 12 Pro",
+ "orientation": 6,
+ "place": {
+  "admin1": "Quebec",
+  "country": "Canada",
+  "name": "Montréal",
+  "name_ar": "مونتريال",
+  "name_fr": "Montréal"
+ },
+ "private": false,
+ "private_by": null,
+ "private_reason": null,
+ "raw_id": null,
+ "status": "present",
+ "taken_at": 1755195725,
+ "taken_src": "exif",
+ "text": "OPEN\nCAFÉ",
+ "thumbs_ok": true,
+ "trash_files": [],
+ "trashed_at": null,
+ "tz_offset": -240,
+ "video_codec": null,
+ "width": 4032
+}

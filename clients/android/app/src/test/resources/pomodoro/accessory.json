@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "data": {
+    "s": {
+      "url": "='/api/state?tz=' + urlEncode(coalesce(env.timeZone, 'UTC'))",
+      "on": [
+        "changed"
+      ]
+    }
+  },
+  "events": {
+    "url": "/api/ui/events"
+  },
+  "body": {
+    "type": "hstack",
+    "spacing": "sm",
+    "padding": {
+      "start": "md",
+      "end": "none"
+    },
+    "if": "=data.s != null and data.s.timer.status != 'idle'",
+    "onTap": {
+      "do": "navigate",
+      "to": "/api/ui/home"
+    },
+    "children": [
+      {
+        "type": "shape",
+        "shape": "circle",
+        "width": 8,
+        "height": 8,
+        "fill": "=if(data.s.timer.phase == 'focus', 'accent', 'teal')"
+      },
+      {
+        "type": "text",
+        "style": "subheadline",
+        "weight": "semibold",
+        "lines": 1,
+        "text": "=if(data.s.timer.phase == 'short', \"Short break\", if(data.s.timer.phase == 'long', \"Long break\", \"Focus\"))"
+      },
+      {
+        "type": "if",
+        "cond": "=data.s.currentTask != null",
+        "then": {
+          "type": "text",
+          "style": "subheadline",
+          "color": "ink2",
+          "lines": 1,
+          "truncate": "end",
+          "grow": 1,
+          "text": "=data.s.currentTask.title"
+        },
+        "else": {
+          "type": "spacer"
+        }
+      },
+      {
+        "type": "timer",
+        "until": "=coalesce(data.s.timer.endsAt, 0)",
+        "running": "=data.s.timer.status == 'running'",
+        "base": "=coalesce(data.s.timer.remaining, 0)",
+        "format": "ms",
+        "style": "subheadline",
+        "weight": "semibold",
+        "a11y": {
+          "label": "=if(data.s.timer.phase == 'short', \"Short break\", if(data.s.timer.phase == 'long', \"Long break\", \"Focus\"))"
+        },
+        "fallback": {
+          "type": "text",
+          "text": "=formatDuration(coalesce(data.s.timer.remaining, 0), 'ms')"
+        }
+      },
+      {
+        "type": "button",
+        "icon": "=if(data.s.timer.status == 'running', 'pause', 'play')",
+        "iconOnly": true,
+        "style": "plain",
+        "label": "=if(data.s.timer.status == 'running', \"Pause\", \"Resume\")",
+        "action": {
+          "do": "http",
+          "method": "POST",
+          "path": "/api/timer/toggle",
+          "refresh": [
+            "s"
+          ]
+        }
+      }
+    ]
+  }
+}

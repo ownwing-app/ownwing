@@ -1,0 +1,29 @@
+{
+  "id": "pomodoro",
+  "name": "Pomodoro",
+  "description": "A focus timer: rounds, breaks, tasks and your streak",
+  "version": "0.1.0",
+  "ownwing": ">=1.0",
+  "host": "pomodoro",
+  "service": "pomodoro:3000",
+  "auth": {
+    "redirect": "/auth/callback",
+    "postLogout": "/",
+    "events": "/auth/events",
+    "roles": {
+      "use": "Use the timer and keep their own tasks and history"
+    },
+    "presets": {
+      "user": { "name": "User", "roles": ["use"] }
+    },
+    "defaultRoles": { "admin": ["use"], "member": ["use"] }
+  },
+  "launcher": { "icon": "icon.svg", "color": "#EE5596", "order": 90 },
+  "storage": { "perPerson": "Pomodoro" },
+  "ui": { "entry": "/api/ui/home", "accessory": "/api/ui/accessory", "live": "/api/live" },
+  "mcp": { "path": "/mcp" },
+  "search": { "path": "/api/search" },
+  "settings": [
+    { "env": "POMODORO_PUBLIC_URL", "label": "Its own address (default https://pomodoro.<your domain>)", "optional": true }
+  ]
+}

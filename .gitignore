@@ -1,0 +1,43 @@
+# dependencies and builds, every app
+node_modules/
+.next/
+dist/
+target/
+.build/
+*.tsbuildinfo
+DerivedData/
+# secrets and local data never leave the machine
+.env
+.env.*
+!.env.example
+**/secrets/
+**/.data/
+**/prefs/
+.DS_Store
+.claude/settings.local.json
+
+# Claude Code worktrees for parallel sessions (each is its own checkout)
+.claude/worktrees/
+
+# The owner's own install: a separate private repo (ownwing-local), checked out here
+/local/
+
+# an OwnWing install made here (./ownwing init; .env is above): its data, people's files,
+# backups, the extension list ./ownwing ext writes, and local changes to the stack
+/data/
+/users/
+/backups/
+/compose.extensions.yaml
+/compose.override.yaml
+# an install's extensions are its own (cloned by ./ownwing ext add, made by ext new, or linked in
+# from elsewhere); the repo ships only Pomodoro, the example and the generator's template, and the
+# manifest schema
+/extensions/*
+!/extensions/pomodoro/
+!/extensions/schema/
+
+# extensions' agent material, attached by tools/scripts/agent/sync-agents.sh (each extension keeps its own
+# in extensions/<folder>/.agents/): the links to their skills (listed in .claude/skills/.gitignore,
+# which it writes) and the index of extensions
+/.claude/skills/.gitignore
+/tools/agent/extensions.md

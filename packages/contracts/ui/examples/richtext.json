@@ -1,0 +1,74 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "title": "Reminder email",
+  "data": {
+    "template": {
+      "value": {
+        "subject": "Invoice INV-0042 is due on 31 December",
+        "body": {
+          "blocks": [
+            { "type": "paragraph", "inline": ["Hello ", { "type": "text", "text": "Sample Client", "bold": true }, ","] },
+            { "type": "paragraph", "inline": ["A friendly reminder that invoice ", { "type": "text", "text": "INV-0042", "code": true }, " is due soon."] },
+            { "type": "paragraph", "align": "center", "inline": [{ "type": "link", "href": "https://example.com/pay/INV-0042", "inline": [{ "type": "text", "text": "View and pay the invoice", "bold": true, "color": "accent" }] }] }
+          ]
+        }
+      }
+    }
+  },
+  "body": {
+    "type": "scroll",
+    "children": [
+      {
+        "type": "vstack", "spacing": "lg", "padding": "lg", "align": "stretch", "maxWidth": "readable",
+        "children": [
+          { "type": "text", "text": "=data.template.subject", "style": "title3" },
+          {
+            "type": "richtext",
+            "id": "preview",
+            "padding": "lg",
+            "background": "surface",
+            "cornerRadius": "card",
+            "maxWidth": "readable",
+            "content": {
+              "blocks": [
+                { "type": "heading", "level": 1, "inline": ["Your invoice is due"] },
+                { "type": "paragraph", "inline": [
+                  "Hello ", { "type": "text", "text": "Sample Client", "bold": true }, ",", { "type": "br" },
+                  "here is a summary of ", { "type": "text", "text": "INV-0042", "code": true }, ". Questions? ",
+                  { "type": "link", "href": "mailto:billing@example.com", "inline": ["Write to us"] }, " or read the ",
+                  { "type": "link", "href": "https://example.com/terms", "inline": [{ "type": "text", "text": "payment terms", "underline": true }] }, "."
+                ] },
+                { "type": "heading", "level": 2, "inline": ["What you owe"] },
+                { "type": "table",
+                  "header": [{ "inline": ["Item"] }, { "inline": ["Hours"], "align": "end" }, { "inline": ["Amount"], "align": "end" }],
+                  "rows": [
+                    [{ "inline": ["Website redesign, discovery"] }, { "inline": ["6.0"], "align": "end" }, { "inline": ["EUR 540.00"], "align": "end" }],
+                    [{ "inline": ["Website redesign, design"] }, { "inline": ["14.5"], "align": "end" }, { "inline": ["EUR 1,305.00"], "align": "end" }],
+                    [{ "inline": [{ "type": "text", "text": "Total", "bold": true }] }, { "inline": [] }, { "inline": [{ "type": "text", "text": "EUR 1,845.00", "bold": true }], "align": "end" }]
+                  ] },
+                { "type": "spacer", "size": 12 },
+                { "type": "heading", "level": 3, "inline": ["How to pay"] },
+                { "type": "numberedList", "items": [
+                  { "blocks": [{ "type": "paragraph", "inline": ["Open the invoice with the button below."] }] },
+                  { "blocks": [{ "type": "paragraph", "inline": ["Choose ", { "type": "text", "text": "bank transfer", "italic": true }, " or card."] }] },
+                  { "blocks": [{ "type": "paragraph", "inline": ["Keep the confirmation."] }, { "type": "bulletList", "items": [
+                    { "blocks": [{ "type": "paragraph", "inline": ["It carries the invoice number."] }] },
+                    { "blocks": [{ "type": "paragraph", "inline": [{ "type": "text", "text": "Late payments", "strike": true }, " Nothing is charged for paying early."] }] }
+                  ] }] }
+                ] },
+                { "type": "quote", "blocks": [{ "type": "paragraph", "inline": [{ "type": "text", "text": "Thank you for working with us.", "italic": true, "color": "ink2" }] }] },
+                { "type": "divider" },
+                { "type": "image", "src": "/api/branding/signature.png", "alt": "Example Studio signature", "width": 160, "align": "start" },
+                { "type": "paragraph", "align": "end", "inline": [{ "type": "text", "text": "Sent by Example Studio", "color": "gray" }] }
+              ]
+            },
+            "fallback": { "type": "text", "text": "Your invoice is due", "style": "title3" }
+          },
+          { "type": "text", "text": "The same format from the server's data:", "style": "footnote", "color": "ink3" },
+          { "type": "richtext", "content": "=data.template.body", "padding": "lg", "background": "surface", "cornerRadius": "card", "maxWidth": "readable", "selectable": true }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+ "items": [
+  {
+   "id": "1",
+   "title": "Send the invoice to Atelier Nord",
+   "notes": "Quote 2026-014",
+   "due": "2026-03-09T14:00:00Z",
+   "done": false
+  },
+  {
+   "id": "2",
+   "title": "Renew the domain",
+   "notes": "",
+   "due": "2026-03-09T20:00:00Z",
+   "done": true,
+   "doneAt": "2026-03-07T12:00:00Z"
+  },
+  {
+   "id": "3",
+   "title": "Book the dentist",
+   "notes": "Before April",
+   "due": "2026-03-12T15:00:00Z",
+   "done": false
+  },
+  {
+   "id": "4",
+   "title": "Read the contract",
+   "notes": "",
+   "due": null,
+   "done": false
+  }
+ ],
+ "next": null
+}

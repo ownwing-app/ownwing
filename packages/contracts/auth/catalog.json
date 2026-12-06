@@ -1,0 +1,215 @@
+{
+  "ok": true,
+  "data": {
+    "apps": [
+      {
+        "id": "photos",
+        "name": "Photos",
+        "detail": "Photos and videos",
+        "ready": true,
+        "scopes": [
+          {
+            "id": "library",
+            "label": "Their own photo library and phone backup",
+            "adminOnly": false
+          },
+          {
+            "id": "purge",
+            "label": "Delete photos for good",
+            "adminOnly": false
+          },
+          {
+            "id": "links",
+            "label": "Make public links",
+            "adminOnly": false
+          },
+          {
+            "id": "shared",
+            "label": "See albums shared with them",
+            "adminOnly": false
+          }
+        ],
+        "defaults": {
+          "admin": "photos.library",
+          "member": "photos.library",
+          "child": "photos.child",
+          "guest": "photos.shared"
+        }
+      },
+      {
+        "id": "files",
+        "name": "Files",
+        "detail": "Your drive",
+        "ready": true,
+        "scopes": [
+          {
+            "id": "files",
+            "label": "Their own drive",
+            "adminOnly": false
+          },
+          {
+            "id": "share",
+            "label": "Share with family members",
+            "adminOnly": false
+          },
+          {
+            "id": "links",
+            "label": "Make public links and file requests",
+            "adminOnly": false
+          },
+          {
+            "id": "shared",
+            "label": "See what others share with them",
+            "adminOnly": false
+          }
+        ],
+        "defaults": {
+          "admin": "files.drive",
+          "member": "files.drive",
+          "child": "files.child",
+          "guest": "files.shared"
+        }
+      },
+      {
+        "id": "sample-notes",
+        "name": "Sample Notes",
+        "detail": "Sample Notes for the household",
+        "ready": false,
+        "scopes": [
+          {
+            "id": "view",
+            "label": "Read the shared notes",
+            "adminOnly": false
+          },
+          {
+            "id": "edit",
+            "label": "Write and change notes",
+            "adminOnly": false
+          },
+          {
+            "id": "share",
+            "label": "Share notes with others",
+            "adminOnly": false
+          },
+          {
+            "id": "archive",
+            "label": "Archive old notes",
+            "adminOnly": false
+          },
+          {
+            "id": "export",
+            "label": "Export every note",
+            "adminOnly": true
+          },
+          {
+            "id": "purge",
+            "label": "Empty the bin for everyone",
+            "adminOnly": true
+          }
+        ],
+        "defaults": {
+          "admin": "sample-notes.admin"
+        }
+      }
+    ],
+    "roles": [
+      {
+        "id": "photos.library",
+        "app": "photos",
+        "name": "Own library",
+        "scopes": [
+          "library",
+          "purge",
+          "links",
+          "shared"
+        ],
+        "builtin": true
+      },
+      {
+        "id": "photos.child",
+        "app": "photos",
+        "name": "Child library",
+        "scopes": [
+          "library",
+          "shared"
+        ],
+        "builtin": true
+      },
+      {
+        "id": "photos.shared",
+        "app": "photos",
+        "name": "Shared albums only",
+        "scopes": [
+          "shared"
+        ],
+        "builtin": true
+      },
+      {
+        "id": "files.drive",
+        "app": "files",
+        "name": "Own drive",
+        "scopes": [
+          "files",
+          "share",
+          "links",
+          "shared"
+        ],
+        "builtin": true
+      },
+      {
+        "id": "files.child",
+        "app": "files",
+        "name": "Child drive",
+        "scopes": [
+          "files",
+          "share",
+          "shared"
+        ],
+        "builtin": true
+      },
+      {
+        "id": "files.shared",
+        "app": "files",
+        "name": "Shared files only",
+        "scopes": [
+          "shared"
+        ],
+        "builtin": true
+      },
+      {
+        "id": "sample-notes.admin",
+        "app": "sample-notes",
+        "name": "Admin",
+        "scopes": [
+          "view",
+          "edit",
+          "share",
+          "archive",
+          "export",
+          "purge"
+        ],
+        "builtin": true
+      },
+      {
+        "id": "sample-notes.household",
+        "app": "sample-notes",
+        "name": "Household",
+        "scopes": [
+          "view",
+          "edit",
+          "share"
+        ],
+        "builtin": true
+      },
+      {
+        "id": "sample-notes.viewer",
+        "app": "sample-notes",
+        "name": "Viewer",
+        "scopes": [
+          "view"
+        ],
+        "builtin": true
+      }
+    ]
+  }
+}

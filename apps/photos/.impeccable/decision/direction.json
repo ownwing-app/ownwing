@@ -1,0 +1,155 @@
+{
+  "title": "Choose the visual world for Photos",
+  "question": "The roll assigned The Picture Desk. Keep it, take an alternate, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "The Picture Desk",
+      "kicker": "THE ROLL",
+      "lineage": "weekend-magazine picture desks and newspaper photo archives (the 'morgue')",
+      "thesis": "Your library as an archive being edited into stories: every day is a picture story with a lead photo and a dateline.",
+      "palette": ["#f6f6f3", "#161616", "#2f5fd0", "#a9dcf2", "#0d0e10"],
+      "materials": ["press white and darkroom black grounds", "blue-pencil editor marks", "news-gothic datelines and captions"],
+      "viewport": "Today's edition: a slim masthead with search in three languages, then day stories, each a bold dateline ('Montréal, 6 August, 23 photos') over a double-size lead photo and a justified run of the rest; a year index runs down the right edge as the scrubber.",
+      "risk": "Can tip into 'editorial template' (hairlines, italic serif) if the captions are styled instead of written; the photos must stay the loudest thing on the page.",
+      "raised": [
+        {"from": "challenger-seven-segment", "raise": "Ghost cells: every tile that has not loaded holds its exact size in the picture's own blurred colour, so nothing pops or reflows."},
+        {"from": "challenger-zine", "raise": "The desk explains every sort in one plain line, for example 'Camera: iPhone 12 Pro in the file'."},
+        {"from": "challenger-cyclorama", "raise": "Every edition (day, month, year) is a deep link, and the scrubber is a cue list you can type into ('août 2023')."},
+        {"from": "challenger-daylight", "raise": "Captions pin each photo to its moment with tabular time stamps (08:12), the way a section drawing pins sun angles."}
+      ],
+      "wireframe": {"cols": 12, "rows": 10, "regions": [
+        {"label": "masthead + search", "x": 0, "y": 0, "w": 12, "h": 1},
+        {"label": "dateline", "x": 0, "y": 1, "w": 11, "h": 1, "accent": true},
+        {"label": "lead photo", "x": 0, "y": 2, "w": 6, "h": 4},
+        {"label": "story run", "x": 6, "y": 2, "w": 5, "h": 4},
+        {"label": "dateline", "x": 0, "y": 6, "w": 11, "h": 1, "accent": true},
+        {"label": "story run", "x": 0, "y": 7, "w": 11, "h": 3},
+        {"label": "year index", "x": 11, "y": 1, "w": 1, "h": 9}
+      ]},
+      "case": "Topped my list on product fit: the built-in sorter becomes the picture editor's triage ('Needs your eye'), memories become features from the archive, and file names read as frame numbers."
+    },
+    {
+      "id": "model-pick",
+      "label": "The Wall Label",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "the white-cube gallery and its museum tombstone labels",
+      "thesis": "Every photo hung like a work with its label beside it: title (the file name), date, place and medium (HEIC, 12 MP), and nothing else on the wall.",
+      "palette": ["#fafaf9", "#1d1d1f", "#8a8a8e", "#0a0a0b"],
+      "materials": ["gallery white wall and dark-room black", "small precise labels", "one owner-chosen accent, as across the suite"],
+      "viewport": "A quiet wall: a uniform justified grid with generous gutters and a label strip under the scrubber position; the viewer is a single hung work with its tombstone label.",
+      "risk": "The most familiar of the set: close to what Apple Photos and many minimal galleries already look like.",
+      "wireframe": {"cols": 12, "rows": 10, "regions": [
+        {"label": "label strip", "x": 0, "y": 0, "w": 12, "h": 1},
+        {"label": "uniform grid", "x": 0, "y": 1, "w": 11, "h": 9},
+        {"label": "scrubber", "x": 11, "y": 1, "w": 1, "h": 9, "accent": true}
+      ]}
+    },
+    {
+      "id": "challenger-metro",
+      "label": "Metro Tiles",
+      "verdict": "competitive",
+      "lineage": "Metro typographic tiles: giant lowercase, flat colour, chrome deleted",
+      "thesis": "Type and photos are the whole interface: section names in giant cropped lowercase, live tiles that flip to a fresh memory, and no buttons where a word will do.",
+      "palette": ["#000000", "#ffffff", "#1ba1e2", "#2b2b2b"],
+      "materials": ["flat black ground", "giant light lowercase", "one accent owning every live state"],
+      "viewport": "A panorama of 'timeline · people · places · desk' headers peeking in from the right, over a full-bleed justified grid; tiles tilt toward the finger on press.",
+      "case": "Fuses cleanly and holds product clarity (the chrome disappears so the photos lead), but it loses on audience: the owner lives on iPhone, not Windows Phone.",
+      "risk": "Reads as a Windows Phone revival if the type is set timidly or tiles get borders.",
+      "hero": "https://impeccable.style/worlds/cards/digital-design-canon-metro-typographic-tiles-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/digital-design-canon-metro-typographic-tiles.webp",
+      "wireframe": {"cols": 12, "rows": 10, "regions": [
+        {"label": "giant section word (cropped)", "x": 0, "y": 0, "w": 12, "h": 2, "accent": true},
+        {"label": "full-bleed grid", "x": 0, "y": 2, "w": 12, "h": 8}
+      ]}
+    },
+    {
+      "id": "challenger-bluenote",
+      "label": "Session Sleeves",
+      "verdict": "competitive",
+      "lineage": "jazz session sleeves: hard-cropped photo, flat spot-colour band, angled caps",
+      "thesis": "Albums and memories as record sleeves: the cover photo cropped hard into a corner, a flat band in that photo's own colour carrying the title.",
+      "palette": ["#111111", "#e5833a", "#f2efe8", "#2d5f8a"],
+      "materials": ["flat spot-colour fields", "hard photographic crops", "tight sans caps at an angle"],
+      "viewport": "Albums and memories as a wall of sleeves; the timeline itself stays a clean grid, and opening an album recrops its sleeve into the header.",
+      "case": "Holds audience identification for albums and memories, but loses product clarity across the whole library, because colour fields compete with 11,000 photos.",
+      "risk": "Strong on covers, but repetitive and loud across a whole library.",
+      "hero": "https://impeccable.style/worlds/cards/posters-covers-sleeves-blue-note-session-sleeve-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/posters-covers-sleeves-blue-note-session-sleeve.webp",
+      "wireframe": {"cols": 12, "rows": 10, "regions": [
+        {"label": "sleeve", "x": 0, "y": 0, "w": 4, "h": 5, "accent": true},
+        {"label": "sleeve", "x": 4, "y": 0, "w": 4, "h": 5},
+        {"label": "sleeve", "x": 8, "y": 0, "w": 4, "h": 5, "accent": true},
+        {"label": "grid", "x": 0, "y": 5, "w": 12, "h": 5}
+      ]}
+    },
+    {
+      "id": "challenger-seven-segment",
+      "label": "Seven-Segment",
+      "verdict": "declined",
+      "lineage": "bedside clocks and scoreboards",
+      "thesis": "Dates and counts lit as segment digits on black.",
+      "palette": ["#0b0b0b", "#ff3b1f", "#2a1410"],
+      "materials": ["LED segments", "ghost cells"],
+      "viewport": "A segment-digit year counter over the grid.",
+      "case": "Fuses poorly: the digits fight the photos and the owner does not identify with it.",
+      "risk": "Novelty that wears thin in a day.",
+      "kept": "Ghost cells: empty states designed as carefully as full ones.",
+      "hero": "https://impeccable.style/worlds/cards/signals-instruments-seven-segment-alarm-clock-hero.webp"
+    },
+    {
+      "id": "challenger-zine",
+      "label": "Hand-drawn Zine",
+      "verdict": "declined",
+      "lineage": "marker-and-mascot explainers",
+      "thesis": "A friend sketching your library on a napkin.",
+      "palette": ["#f3ecd9", "#151515", "#ffd84a", "#ff6fa3"],
+      "materials": ["marker lettering", "doodle arrows"],
+      "viewport": "Doodled call-outs around the grid.",
+      "case": "Fuses poorly: a playful explainer, not an archive you live in.",
+      "risk": "Childish at library scale.",
+      "kept": "Plain explanations of every decision the app makes.",
+      "hero": "https://impeccable.style/worlds/cards/hand-drawn-zine-explainer-hero.webp"
+    },
+    {
+      "id": "challenger-cyclorama",
+      "label": "Cyclorama Dawn",
+      "verdict": "declined",
+      "lineage": "theatre lighting on a curved backdrop",
+      "thesis": "The timeline lit from night to day by the hour each photo was taken.",
+      "palette": ["#05060a", "#1d3fa8", "#e79bb0", "#f7f4ee"],
+      "materials": ["light bands", "cue states"],
+      "viewport": "Day groups washed in their time of day.",
+      "case": "Fuses partly: beautiful, but coloured washes behind photos change how they look.",
+      "risk": "Colour casts on the photos themselves.",
+      "kept": "Named, deep-linkable cue states and a scrubbable timeline.",
+      "hero": "https://impeccable.style/worlds/cards/stagecraft-theater-lighting-cyclorama-dawn-hero.webp"
+    },
+    {
+      "id": "challenger-daylight",
+      "label": "Daylight Section",
+      "verdict": "declined",
+      "lineage": "architectural sun-path sections",
+      "thesis": "Rooms of photos lit by a moving beam of time.",
+      "palette": ["#f1efe9", "#2b2b2b", "#e6b450", "#6d86a8"],
+      "materials": ["limewash", "section poché"],
+      "viewport": "One long section drawing of the year.",
+      "case": "Fuses poorly: an architectural drawing is not how anyone browses photos.",
+      "risk": "Too conceptual for daily use.",
+      "kept": "Precise tabular time stamps pinned to the moment.",
+      "hero": "https://impeccable.style/worlds/cards/architecture-inhabitable-space-daylight-section-hero.webp"
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "buildPath": {"value": "code", "toggle": false},
+  "canon": true,
+  "canonCard": {
+    "label": "The category standard",
+    "thesis": "Apple/Google Photos played straight: a uniform justified grid, a sidebar, a search bar, built at the suite's level of craft.",
+    "palette": ["#ffffff", "#111111", "#0a84ff", "#000000"],
+    "materials": ["system type", "uniform grid", "translucent bars"],
+    "viewport": "Sidebar (Library, People, Places, Albums), search on top, a uniform grid with month headers.",
+    "risk": "Looks like every photo app by design."
+  },
+  "steer": true
+}

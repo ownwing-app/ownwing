@@ -1,0 +1,45 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+5 0 obj
+<< /Length 968 >>
+stream
+BT
+/F1 22 Tf 1 0 0 1 50 780 Tm (INVOICE INV-0042) Tj
+/F1 11 Tf 1 0 0 1 50 756 Tm (Example Studio, 1 Sample Street, Springfield) Tj
+/F1 11 Tf 1 0 0 1 50 700 Tm (Billed to: Sample Client Ltd) Tj
+/F1 11 Tf 1 0 0 1 50 684 Tm (Issued: 2026-12-01     Due: 2026-12-31) Tj
+/F1 12 Tf 1 0 0 1 50 630 Tm (Description                                         Hours      Amount) Tj
+/F1 12 Tf 1 0 0 1 50 610 Tm (Website redesign, discovery                        6.0        EUR 540.00) Tj
+/F1 12 Tf 1 0 0 1 50 592 Tm (Website redesign, design                           14.5       EUR 1,305.00) Tj
+/F1 12 Tf 1 0 0 1 50 574 Tm (Hosting, December                                  1          EUR 30.00) Tj
+/F1 13 Tf 1 0 0 1 50 530 Tm (Total                                              EUR 1,875.00) Tj
+/F1 10 Tf 1 0 0 1 50 480 Tm (Payment by bank transfer. Thank you.) Tj
+/F1 9 Tf 1 0 0 1 50 60 Tm (This is a made-up document for OwnWing's UI examples.) Tj
+ET
+0.8 w 50 650 m 545 650 l S
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000309 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1328
+%%EOF

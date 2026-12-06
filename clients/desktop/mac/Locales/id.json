@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "Folder yang ditampilkan di Finder",
+  "desktop.menu.open": "Buka di Finder",
+  "desktop.menu.pause": "Jeda sinkronisasi",
+  "desktop.menu.quit": "Keluar dari OwnWing",
+  "desktop.menu.resume": "Lanjutkan sinkronisasi",
+  "desktop.menu.signout": "Keluar",
+  "desktop.signin.address": "Alamat OwnWing ID",
+  "desktop.signin.button": "Masuk",
+  "desktop.signin.https": "Alamat diawali dengan https://",
+  "desktop.status.offline": "Tidak dapat terhubung ke OwnWing: mencoba lagi",
+  "desktop.status.paused": "Dijeda",
+  "desktop.status.signedout": "Belum masuk",
+  "desktop.status.signinfailed": "Proses masuk belum selesai: {error}",
+  "desktop.status.uptodate": "Terbaru"
+}

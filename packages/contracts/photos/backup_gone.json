@@ -1,0 +1,19 @@
+{
+ "gone": [
+  {
+   "key": "A1B2C3D4-0004/L0/001",
+   "why": "trash",
+   "asset": 4211
+  },
+  {
+   "key": "A1B2C3D4-0005/L0/001",
+   "why": "deleted",
+   "asset": null
+  },
+  {
+   "key": "A1B2C3D4-0006/L0/001",
+   "why": "missing",
+   "asset": null
+  }
+ ]
+}

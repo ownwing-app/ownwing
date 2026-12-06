@@ -1,0 +1,73 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "title": "Time entries",
+  "largeTitle": true,
+  "state": { "sort": { "by": "date", "dir": "desc" }, "selected": [] },
+  "data": {
+    "entries": {
+      "value": [
+        { "id": "e1", "date": "2026-12-03", "client": "Sample Client Ltd", "project": "Website redesign", "duration": 21600000, "amount": 540, "currency": "EUR", "status": "Invoiced" },
+        { "id": "e2", "date": "2026-12-02", "client": "Northwind Example", "project": "Brand guide", "duration": 14400000, "amount": 360, "currency": "EUR", "status": "Draft" },
+        { "id": "e3", "date": "2026-12-02", "client": "Sample Client Ltd", "project": "Website redesign", "duration": 52200000, "amount": 1305, "currency": "EUR", "status": "Invoiced" },
+        { "id": "e4", "date": "2026-11-28", "client": "alpha Example", "project": "Support", "duration": 3600000, "amount": 90, "currency": "EUR", "status": "Paid" },
+        { "id": "e5", "date": "2026-11-27", "client": "Northwind Example", "project": "Brand guide", "duration": 9000000, "amount": 225, "currency": "EUR", "status": "Paid" },
+        { "id": "e6", "date": "2026-11-26", "client": "Sample Client Ltd", "project": "Hosting", "duration": 0, "amount": 30, "currency": "EUR", "status": "Draft" }
+      ]
+    }
+  },
+  "body": {
+    "type": "vstack", "spacing": "md", "padding": "lg", "align": "stretch",
+    "children": [
+      {
+        "type": "table",
+        "id": "entries",
+        "rows": "=data.entries",
+        "key": "=item.id",
+        "density": "regular",
+        "sort": "sort",
+        "stickyHeader": true,
+        "resizable": true,
+        "selection": "multi",
+        "selected": "selected",
+        "columns": [
+          { "id": "date", "title": "Date", "value": "=item.date", "format": "date", "dateStyle": "date", "width": 120, "minWidth": 90, "sortable": true },
+          { "id": "client", "title": "Client", "value": "=item.client", "width": "fill", "minWidth": 140, "sortable": true, "sortValue": "=lower(item.client)" },
+          { "id": "project", "title": "Project", "value": "=item.project", "width": "fill", "minWidth": 140, "sortable": true, "sortValue": "=lower(item.project)" },
+          { "id": "duration", "title": "Time", "value": "=item.duration", "format": "duration", "durationFormat": "hm", "width": 90, "sortable": true },
+          { "id": "amount", "title": "Amount", "value": "=item.amount", "format": "currency", "currency": "=item.currency", "width": 120, "sortable": true },
+          { "id": "status", "title": "Status", "value": "=item.status", "width": 110, "align": "center", "sortable": true }
+        ],
+        "rowActions": [
+          { "label": "Open", "icon": "doc", "action": { "do": "navigate", "to": "='/api/ui/entries/' + event.key" } },
+          { "label": "Duplicate", "icon": "copy", "action": { "do": "http", "path": "='/api/entries/' + event.key + '/duplicate'", "refresh": true } },
+          { "divider": true },
+          { "label": "Delete", "icon": "trash", "role": "destructive", "action": { "do": "confirm", "title": "Delete this entry?", "role": "destructive", "then": { "do": "http", "method": "DELETE", "path": "='/api/entries/' + event.key", "refresh": true } } }
+        ],
+        "footer": {
+          "label": "Total",
+          "cells": {
+            "duration": "=sum(rows, r => r.duration)",
+            "amount": "=sum(rows, r => r.amount)"
+          }
+        },
+        "empty": { "type": "empty", "icon": "clock", "title": "No entries", "message": "Time you track shows up here." },
+        "compact": {
+          "type": "row",
+          "title": "=item.project",
+          "subtitle": "=item.client + ' · ' + formatDate(item.date, 'dayMonth')",
+          "value": "=formatNumber(item.amount, {style: 'currency', currency: item.currency})",
+          "badge": "=item.status"
+        }
+      },
+      {
+        "type": "hstack", "spacing": "sm", "align": "center", "if": "=len(state.selected) > 0",
+        "children": [
+          { "type": "text", "text": "=len(state.selected) + ' selected'", "style": "subheadline", "color": "ink3" },
+          { "type": "spacer" },
+          { "type": "button", "label": "Invoice selected", "icon": "doc", "style": "primary", "action": { "do": "http", "path": "/api/entries/invoice", "body": { "ids": "=state.selected" }, "refresh": true, "then": { "do": "set", "state": "selected", "value": [] } } }
+        ]
+      }
+    ]
+  }
+}

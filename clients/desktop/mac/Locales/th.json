@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "โฟลเดอร์ที่แสดงใน Finder",
+  "desktop.menu.open": "เปิดใน Finder",
+  "desktop.menu.pause": "หยุดการซิงค์ชั่วคราว",
+  "desktop.menu.quit": "ออกจาก OwnWing",
+  "desktop.menu.resume": "เริ่มการซิงค์ต่อ",
+  "desktop.menu.signout": "ออกจากระบบ",
+  "desktop.signin.address": "ที่อยู่ OwnWing ID",
+  "desktop.signin.button": "ลงชื่อเข้าใช้",
+  "desktop.signin.https": "ที่อยู่ขึ้นต้นด้วย https://",
+  "desktop.status.offline": "เชื่อมต่อ OwnWing ไม่ได้ กำลังลองอีกครั้ง",
+  "desktop.status.paused": "พักอยู่",
+  "desktop.status.signedout": "ยังไม่ได้ลงชื่อเข้าใช้",
+  "desktop.status.signinfailed": "การลงชื่อเข้าใช้ไม่เสร็จสมบูรณ์: {error}",
+  "desktop.status.uptodate": "อัปเดตล่าสุดแล้ว"
+}

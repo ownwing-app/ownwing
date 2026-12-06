@@ -1,0 +1,169 @@
+---
+import "../styles/site.css";
+import { DISCORD, REPO, NPM, DOCS_HOME } from "../lib/site";
+import { ICONS } from "../lib/icons";
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+}
+const { title, description, path = Astro.url.pathname } = Astro.props;
+const canonical = new URL(path, Astro.site);
+const docs = path.startsWith("/docs/");
+const store = path.startsWith("/apps/");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#f3f3f6" />
+    <!-- the theme, before the first paint: light by default, or what the visitor chose (dark, or the
+         system's), kept in this browser. Sets html.dark, the screenshots' dark copies and the
+         browser's colour; follows the system live while "system" is chosen -->
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const system = matchMedia("(prefers-color-scheme: dark)");
+        let theme = "light";
+        try { theme = localStorage.getItem("theme") || "light"; } catch {}
+        const apply = () => {
+          const dark = theme === "dark" || (theme === "system" && system.matches);
+          root.classList.toggle("dark", dark);
+          root.dataset.theme = theme;
+          document.querySelectorAll("source[data-dark]").forEach((s) => (s.media = dark ? "all" : "not all"));
+          document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#111114" : "#f3f3f6");
+        };
+        window.ownwingTheme = {
+          get: () => theme,
+          set: (t) => { theme = t; try { localStorage.setItem("theme", t); } catch {} apply(); },
+        };
+        apply();
+        system.addEventListener("change", apply);
+        document.addEventListener("DOMContentLoaded", apply);
+      })();
+    </script>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL("/og.png", Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="visually-hidden" href="#main">Skip to the content</a>
+    <header class="top" data-top>
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="OwnWing"><img src="/favicon.svg" alt="" width="28" height="28" /><span>OwnWing</span></a>
+        <nav aria-label="Main">
+          <a href="/apps/" aria-current={store ? "page" : undefined}><Fragment set:html={ICONS.store} /><span class="lbl">Store</span></a>
+          <a href={DOCS_HOME} aria-current={docs ? "page" : undefined}><Fragment set:html={ICONS.docs} /><span class="lbl">Docs</span></a>
+          <a class="hide-sm" href={NPM}><Fragment set:html={ICONS.npm} /><span class="lbl">npm</span></a>
+          <a href={DISCORD}><Fragment set:html={ICONS.discord} /><span class="lbl">Discord</span></a>
+          <a href={REPO} data-github><Fragment set:html={ICONS.github} /><span class="lbl">GitHub</span><span class="stars" data-stars></span></a>
+        </nav>
+        <div class="theme" data-theme-switch>
+          <button type="button" class="theme-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Appearance">
+            <span data-show="system"><Fragment set:html={ICONS.system} /></span><span data-show="light"><Fragment set:html={ICONS.sun} /></span><span data-show="dark"><Fragment set:html={ICONS.moon} /></span>
+          </button>
+          <div class="theme-menu" role="menu" aria-label="Appearance" hidden>
+            <button type="button" role="menuitemradio" data-set="system"><Fragment set:html={ICONS.system} />System</button>
+            <button type="button" role="menuitemradio" data-set="light"><Fragment set:html={ICONS.sun} />Light</button>
+            <button type="button" role="menuitemradio" data-set="dark"><Fragment set:html={ICONS.moon} />Dark</button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="foot">
+      <div class="wrap">
+        <div>
+          <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28" />OwnWing</a>
+          <p>Open source under the MIT License. Nothing to sign up for: it runs on your machine.</p>
+        </div>
+        <nav aria-label="Footer">
+          <a href="/docs/coding-agents/">Get started</a>
+          <a href="/docs/install/">Install by hand</a>
+          <a href="/#download">Download</a>
+          <a href="/docs/iphone/">iPhone</a>
+          <a href="/docs/android/">Android</a>
+          <a href="/docs/mac/">Mac</a>
+          <a href="/docs/windows/">Windows</a>
+          <a href="/docs/extensions/">Extensions</a>
+          <a href="/apps/">Store</a>
+          <a href={REPO}>GitHub</a>
+          <a href={NPM}>npm</a>
+          <a href={DISCORD}>Discord</a>
+        </nav>
+      </div>
+    </footer>
+    <script>
+      // the appearance menu: System, Light or Dark (the head's script applies it). A new theme
+      // spreads from the button in a circle where the browser can (view transitions), at once where
+      // it can't or motion is reduced
+      type Theme = "system" | "light" | "dark";
+      const themes = (window as unknown as { ownwingTheme: { get: () => Theme; set: (t: Theme) => void } }).ownwingTheme;
+      const sw = document.querySelector<HTMLElement>("[data-theme-switch]");
+      if (sw && themes) {
+        const btn = sw.querySelector<HTMLButtonElement>(".theme-btn")!;
+        const menu = sw.querySelector<HTMLElement>(".theme-menu")!;
+        const items = [...menu.querySelectorAll<HTMLButtonElement>("[data-set]")];
+        const mark = () => items.forEach((b) => b.setAttribute("aria-checked", String(b.dataset.set === themes.get())));
+        const toggle = (open: boolean) => {
+          menu.hidden = !open;
+          btn.setAttribute("aria-expanded", String(open));
+          if (open) { mark(); items.find((b) => b.dataset.set === themes.get())?.focus(); }
+        };
+        btn.addEventListener("click", () => toggle(menu.hidden));
+        items.forEach((b) =>
+          b.addEventListener("click", () => {
+            const t = b.dataset.set as Theme;
+            toggle(false);
+            btn.focus();
+            if (t === themes.get()) return;
+            const r = btn.getBoundingClientRect();
+            const x = r.left + r.width / 2, y = r.top + r.height / 2;
+            const go = (document as Document & { startViewTransition?: (f: () => void) => { ready: Promise<void> } }).startViewTransition;
+            if (!go || matchMedia("(prefers-reduced-motion: reduce)").matches) return themes.set(t);
+            const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+            go.call(document, () => themes.set(t)).ready.then(() =>
+              document.documentElement.animate(
+                { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+                { duration: 650, easing: "cubic-bezier(0.23, 1, 0.32, 1)", pseudoElement: "::view-transition-new(root)" },
+              ),
+            );
+          }),
+        );
+        menu.addEventListener("keydown", (e) => {
+          const i = items.indexOf(document.activeElement as HTMLButtonElement);
+          if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); items[(i + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length].focus(); }
+          if (e.key === "Escape") { toggle(false); btn.focus(); }
+        });
+        document.addEventListener("click", (e) => { if (!sw.contains(e.target as Node)) toggle(false); });
+      }
+
+      // the top bar's hairline once the page moves; the star count, when GitHub answers
+      const top = document.querySelector("[data-top]");
+      const mark = () => top?.toggleAttribute("data-scrolled", scrollY > 8);
+      addEventListener("scroll", mark, { passive: true });
+      mark();
+      const repo = document.querySelector<HTMLAnchorElement>("[data-github]")?.href.replace("https://github.com/", "");
+      fetch(`https://api.github.com/repos/${repo}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((j) => {
+          if (!j || typeof j.stargazers_count !== "number") return;
+          const n = j.stargazers_count;
+          if (n < 1) return; // no "0" next to GitHub
+          const text = n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}k` : String(n);
+          document.querySelectorAll("[data-stars]").forEach((el) => (el.textContent = text));
+        })
+        .catch(() => {});
+    </script>
+  </body>
+</html>

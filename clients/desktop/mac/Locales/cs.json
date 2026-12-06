@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "Složky zobrazené ve Finderu",
+  "desktop.menu.open": "Otevřít ve Finderu",
+  "desktop.menu.pause": "Pozastavit synchronizaci",
+  "desktop.menu.quit": "Ukončit OwnWing",
+  "desktop.menu.resume": "Obnovit synchronizaci",
+  "desktop.menu.signout": "Odhlásit se",
+  "desktop.signin.address": "Adresa OwnWing ID",
+  "desktop.signin.button": "Přihlásit se",
+  "desktop.signin.https": "Adresa začíná na https://",
+  "desktop.status.offline": "OwnWing není dostupný, zkouším znovu",
+  "desktop.status.paused": "Pozastaveno",
+  "desktop.status.signedout": "Nepřihlášen",
+  "desktop.status.signinfailed": "Přihlášení se nepodařilo dokončit: {error}",
+  "desktop.status.uptodate": "Aktuální"
+}

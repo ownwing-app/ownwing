@@ -1,0 +1,41 @@
+/* revision 3: shell (packages/contracts/ui/README.md, revision 3 items) */
+
+/* the accessory (README § 2.1): the top bar from 768 px (360 × 32 at most), a bar over the tab bar below (52 at most) */
+.ow-accessory-slot { display: contents; }
+.ow-accessory { display: flex; align-items: center; min-width: 0; overflow: hidden; padding-inline: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow-sm); }
+/* its body fills the pill, so a growing title pushes the time and the button to the end */
+.ow-accessory > * { flex: 1 1 auto; min-width: 0; }
+.ow-accessory-slot.is-top .ow-accessory { max-width: 360px; height: 32px; max-height: 32px; }
+.ow-accessory-slot.is-top .ow-accessory > * { max-height: 32px; min-width: 0; }
+.ow-accessory-slot.is-top .ow-btn, .ow-accessory-slot.is-top .ow-tool { height: 28px; min-height: 0; }
+.ow-accessory-slot.is-bottom { display: none; }
+@media (max-width: 767px), (max-height: 499px) {
+  .ow-accessory-slot.is-top { display: none; }
+  /* the phone's gutter (16) from the sides, 8 above the home indicator or the tab bar (65 tall) */
+  .ow-accessory-slot.is-bottom { display: block; position: absolute; inset-inline: 16px; bottom: calc(8px + env(safe-area-inset-bottom)); z-index: 5; pointer-events: none; }
+  .ow-main:has(.ow-tablist) .ow-accessory-slot.is-bottom { bottom: calc(73px + env(safe-area-inset-bottom)); }
+  /* nothing hides behind the bar: the page under it ends above it (--ow-accessory-space: its height and a gap on each side, set by accessory.tsx) */
+  .ow-main .ow-tabpanel, .ow-main:not(:has(.ow-tablist)) .ow-body { padding-block-end: var(--ow-accessory-space, 0px); }
+  .ow-accessory-slot.is-bottom .ow-accessory { pointer-events: auto; max-height: 52px; min-height: 44px; box-shadow: var(--shadow-md); backdrop-filter: blur(16px) saturate(1.4); }
+  .ow-accessory-slot.is-bottom .ow-accessory > * { max-height: 52px; min-width: 0; }
+}
+/* the short tab bar of a phone on its side (49 tall, ui.css) */
+@media (max-height: 499px) {
+  .ow-main:has(.ow-tablist) .ow-accessory-slot.is-bottom { bottom: calc(57px + env(safe-area-inset-bottom)); }
+}
+
+/* toolbar badges (README § 4.4) */
+.ow-tool.has-badge { position: relative; }
+.ow-badge { position: absolute; inset-block-start: 2px; inset-inline-end: 0; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--danger); color: #fff; font-size: 11px; font-weight: 650; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; box-shadow: 0 0 0 2px var(--shell); }
+.ow-badge.is-dot { min-width: 10px; width: 10px; height: 10px; padding: 0; inset-block-start: 7px; inset-inline-end: 7px; border-radius: 50%; }
+.ow-tool:not(.is-icon) .ow-badge { position: static; box-shadow: none; }
+
+/* shortcut keys in a menu row */
+.ow-menu-keys { margin-inline-start: auto; padding-inline-start: 24px; font: inherit; font-size: 13px; color: var(--ink-3); letter-spacing: 0.02em; white-space: nowrap; }
+
+/* a toast with a button (Undo) */
+.ow-toast { pointer-events: auto; display: inline-flex; align-items: center; gap: 14px; }
+.ow-toast.has-action { padding-inline-end: 8px; }
+.ow-toast-action { border: 0; border-radius: 999px; padding: 6px 12px; background: color-mix(in oklab, currentColor 18%, transparent); color: inherit; font: inherit; font-size: 14px; font-weight: 650; cursor: pointer; }
+.ow-toast-action:hover { background: color-mix(in oklab, currentColor 28%, transparent); }
+.ow-toast-action:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

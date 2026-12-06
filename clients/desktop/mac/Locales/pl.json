@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "Foldery wyświetlane w Finderze",
+  "desktop.menu.open": "Otwórz w Finderze",
+  "desktop.menu.pause": "Wstrzymaj synchronizację",
+  "desktop.menu.quit": "Zakończ OwnWing",
+  "desktop.menu.resume": "Wznów synchronizację",
+  "desktop.menu.signout": "Wyloguj",
+  "desktop.signin.address": "Adres OwnWing ID",
+  "desktop.signin.button": "Zaloguj się",
+  "desktop.signin.https": "Adres zaczyna się od https://",
+  "desktop.status.offline": "Nie można połączyć się z OwnWing: ponawianie próby",
+  "desktop.status.paused": "Wstrzymane",
+  "desktop.status.signedout": "Nie zalogowano",
+  "desktop.status.signinfailed": "Logowanie nie zostało zakończone: {error}",
+  "desktop.status.uptodate": "Aktualne"
+}

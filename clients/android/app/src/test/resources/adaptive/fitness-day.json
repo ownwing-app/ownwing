@@ -1,0 +1,121 @@
+{
+ "goal": {
+  "kcal": 2200,
+  "protein": 150,
+  "carbs": 240,
+  "fat": 70
+ },
+ "meals": [
+  {
+   "id": "breakfast",
+   "name": "Breakfast",
+   "icon": "sunrise",
+   "color": "orange",
+   "items": [
+    {
+     "id": "f1",
+     "name": "Oatmeal with berries",
+     "kcal": 320,
+     "protein": 11,
+     "carbs": 54,
+     "fat": 6
+    },
+    {
+     "id": "f2",
+     "name": "Greek yoghurt",
+     "kcal": 140,
+     "protein": 17,
+     "carbs": 8,
+     "fat": 4
+    }
+   ]
+  },
+  {
+   "id": "lunch",
+   "name": "Lunch",
+   "icon": "sun",
+   "color": "green",
+   "items": [
+    {
+     "id": "f3",
+     "name": "Chicken and rice bowl",
+     "kcal": 640,
+     "protein": 46,
+     "carbs": 72,
+     "fat": 16
+    }
+   ]
+  },
+  {
+   "id": "dinner",
+   "name": "Dinner",
+   "icon": "moon",
+   "color": "indigo",
+   "items": []
+  },
+  {
+   "id": "snacks",
+   "name": "Snacks",
+   "icon": "star",
+   "color": "pink",
+   "items": [
+    {
+     "id": "f4",
+     "name": "Almonds",
+     "kcal": 170,
+     "protein": 6,
+     "carbs": 6,
+     "fat": 15
+    }
+   ]
+  }
+ ],
+ "workout": {
+  "name": "Push day",
+  "minutes": 50,
+  "exercises": [
+   {
+    "id": "x1",
+    "name": "Bench press",
+    "sets": [
+     {
+      "id": "s1",
+      "reps": 8,
+      "weight": 60,
+      "done": true
+     },
+     {
+      "id": "s2",
+      "reps": 8,
+      "weight": 60,
+      "done": true
+     },
+     {
+      "id": "s3",
+      "reps": 6,
+      "weight": 65,
+      "done": false
+     }
+    ]
+   },
+   {
+    "id": "x2",
+    "name": "Overhead press",
+    "sets": [
+     {
+      "id": "s4",
+      "reps": 10,
+      "weight": 35,
+      "done": false
+     },
+     {
+      "id": "s5",
+      "reps": 10,
+      "weight": 35,
+      "done": false
+     }
+    ]
+   }
+  ]
+ }
+}

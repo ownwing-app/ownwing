@@ -1,0 +1,16 @@
+# OwnWing's desktop sync apps: one engine, two native shells (tools/agent/trees/desktop.md).
+#   engine/   the Rust sync engine (a library, a static lib and a C header for the Mac)
+#   windows/  the Windows app on the Cloud Files API (a Rust binary; a stub on other systems)
+#   mac/      the Mac menu-bar app and its File Provider (SwiftUI, XcodeGen), linking the engine
+[workspace]
+resolver = "3"
+members = ["engine", "windows"]
+
+[workspace.package]
+version = "0.1.1"
+edition = "2024"
+license = "MIT"
+
+[profile.release]
+lto = "thin"
+strip = true

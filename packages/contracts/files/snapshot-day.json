@@ -1,0 +1,27 @@
+{
+  "day": "2026-12-01",
+  "items": [
+    {
+      "folder": true,
+      "mtime": 1796303227423,
+      "name": "Old",
+      "size": 0,
+      "state": "missing"
+    },
+    {
+      "folder": false,
+      "mtime": 1796303227000,
+      "name": "Receipts.txt",
+      "size": 4,
+      "state": "same"
+    },
+    {
+      "folder": false,
+      "mtime": 1796000000000,
+      "name": "Return 2025.pdf",
+      "size": 12,
+      "state": "changed"
+    }
+  ],
+  "snapshot": "daily-2026-12-01_0300"
+}

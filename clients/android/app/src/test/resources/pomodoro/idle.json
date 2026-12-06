@@ -1,0 +1,280 @@
+{
+  "version": 1,
+  "title": "Pomodoro",
+  "ambient": {
+    "keepAwake": true,
+    "dim": 0,
+    "shift": true
+  },
+  "data": {
+    "s": {
+      "url": "='/api/state?tz=' + urlEncode(coalesce(env.timeZone, 'UTC'))",
+      "on": [
+        "changed"
+      ]
+    }
+  },
+  "events": {
+    "url": "/api/ui/events"
+  },
+  "shortcuts": [
+    {
+      "keys": "space",
+      "label": "Start or pause",
+      "action": {
+        "do": "http",
+        "method": "POST",
+        "path": "/api/timer/toggle",
+        "refresh": [
+          "s"
+        ]
+      }
+    }
+  ],
+  "body": {
+    "type": "switch",
+    "default": {
+      "type": "vstack",
+      "spacing": "xl",
+      "align": "center",
+      "padding": "xl",
+      "width": "fill",
+      "height": "fill",
+      "children": [
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "timer",
+          "until": "=coalesce(data.s.timer.endsAt, 0)",
+          "running": "=data.s.timer.status == 'running'",
+          "base": "=coalesce(data.s.timer.remaining, 0)",
+          "format": "ms",
+          "size": "=min(coalesce(env.width, 360) * 0.8, coalesce(env.height, 640) * 0.55) / 4.2",
+          "weight": "semibold",
+          "align": "center",
+          "width": "=min(coalesce(env.width, 360) * 0.8, coalesce(env.height, 640) * 0.55)",
+          "height": "=min(coalesce(env.width, 360) * 0.8, coalesce(env.height, 640) * 0.55)",
+          "ring": {
+            "total": "=coalesce(data.s.timer.total, 0)",
+            "width": 6,
+            "color": "=if(data.s.timer.phase == 'focus', 'accent', 'teal')",
+            "track": "surface3"
+          },
+          "a11y": {
+            "label": "=if(data.s.timer.phase == 'short', \"Short break\", if(data.s.timer.phase == 'long', \"Long break\", \"Focus\"))"
+          },
+          "fallback": {
+            "type": "text",
+            "style": "largeTitle",
+            "monospacedDigits": true,
+            "text": "=formatDuration(coalesce(data.s.timer.remaining, 0), 'ms')"
+          }
+        },
+        {
+          "type": "vstack",
+          "spacing": "lg",
+          "align": "center",
+          "children": [
+            {
+              "type": "vstack",
+              "spacing": "xs",
+              "align": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "style": "title2",
+                  "weight": "semibold",
+                  "color": "ink2",
+                  "align": "center",
+                  "text": "=if(data.s.timer.phase == 'short', \"Short break\", if(data.s.timer.phase == 'long', \"Long break\", \"Focus\"))"
+                },
+                {
+                  "type": "if",
+                  "cond": "=data.s.currentTask != null",
+                  "then": {
+                    "type": "text",
+                    "style": "title3",
+                    "color": "ink",
+                    "align": "center",
+                    "lines": 2,
+                    "text": "=data.s.currentTask.title"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "hstack",
+              "spacing": "xs",
+              "a11y": {
+                "hidden": true
+              },
+              "children": [
+                {
+                  "type": "repeat",
+                  "items": "=range(coalesce(data.s.settings.longEvery, 4))",
+                  "key": "=dot",
+                  "as": "dot",
+                  "template": {
+                    "type": "shape",
+                    "shape": "circle",
+                    "width": 10,
+                    "height": 10,
+                    "fill": "=if(dot < min(data.s.timer.round, data.s.settings.longEvery), 'accent', 'surface3')"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "vstack",
+              "spacing": "xxs",
+              "align": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "style": "subheadline",
+                  "color": "ink2",
+                  "align": "center",
+                  "text": "=replace(replace(\"Round {round} of {rounds}\", \"{round}\", formatNumber(if(data.s.timer.phase == 'focus', min(data.s.timer.round + 1, data.s.settings.longEvery), if(data.s.timer.phase == 'long', data.s.settings.longEvery, max(data.s.timer.round, 1))))), \"{rounds}\", formatNumber(data.s.settings.longEvery))"
+                },
+                {
+                  "type": "text",
+                  "style": "subheadline",
+                  "color": "ink2",
+                  "align": "center",
+                  "text": "=replace(\"Next: {phase}\", \"{phase}\", if(data.s.timer.next == 'short', \"Short break\", if(data.s.timer.next == 'long', \"Long break\", \"Focus\")))"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "spacer"
+        }
+      ]
+    },
+    "value": "=coalesce(env.orientation, 'portrait')",
+    "cases": {
+      "landscape": {
+        "type": "hstack",
+        "spacing": "xxl",
+        "align": "center",
+        "padding": "xl",
+        "width": "fill",
+        "height": "fill",
+        "children": [
+          {
+            "type": "spacer"
+          },
+          {
+            "type": "timer",
+            "until": "=coalesce(data.s.timer.endsAt, 0)",
+            "running": "=data.s.timer.status == 'running'",
+            "base": "=coalesce(data.s.timer.remaining, 0)",
+            "format": "ms",
+            "size": "=min(coalesce(env.height, 400) * 0.8, coalesce(env.width, 800) * 0.5) / 4.2",
+            "weight": "semibold",
+            "align": "center",
+            "width": "=min(coalesce(env.height, 400) * 0.8, coalesce(env.width, 800) * 0.5)",
+            "height": "=min(coalesce(env.height, 400) * 0.8, coalesce(env.width, 800) * 0.5)",
+            "ring": {
+              "total": "=coalesce(data.s.timer.total, 0)",
+              "width": 6,
+              "color": "=if(data.s.timer.phase == 'focus', 'accent', 'teal')",
+              "track": "surface3"
+            },
+            "a11y": {
+              "label": "=if(data.s.timer.phase == 'short', \"Short break\", if(data.s.timer.phase == 'long', \"Long break\", \"Focus\"))"
+            },
+            "fallback": {
+              "type": "text",
+              "style": "largeTitle",
+              "monospacedDigits": true,
+              "text": "=formatDuration(coalesce(data.s.timer.remaining, 0), 'ms')"
+            }
+          },
+          {
+            "type": "vstack",
+            "spacing": "lg",
+            "align": "start",
+            "children": [
+              {
+                "type": "vstack",
+                "spacing": "xs",
+                "align": "start",
+                "children": [
+                  {
+                    "type": "text",
+                    "style": "title2",
+                    "weight": "semibold",
+                    "color": "ink2",
+                    "align": "start",
+                    "text": "=if(data.s.timer.phase == 'short', \"Short break\", if(data.s.timer.phase == 'long', \"Long break\", \"Focus\"))"
+                  },
+                  {
+                    "type": "if",
+                    "cond": "=data.s.currentTask != null",
+                    "then": {
+                      "type": "text",
+                      "style": "title3",
+                      "color": "ink",
+                      "align": "start",
+                      "lines": 2,
+                      "text": "=data.s.currentTask.title"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "hstack",
+                "spacing": "xs",
+                "a11y": {
+                  "hidden": true
+                },
+                "children": [
+                  {
+                    "type": "repeat",
+                    "items": "=range(coalesce(data.s.settings.longEvery, 4))",
+                    "key": "=dot",
+                    "as": "dot",
+                    "template": {
+                      "type": "shape",
+                      "shape": "circle",
+                      "width": 10,
+                      "height": 10,
+                      "fill": "=if(dot < min(data.s.timer.round, data.s.settings.longEvery), 'accent', 'surface3')"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "vstack",
+                "spacing": "xxs",
+                "align": "start",
+                "children": [
+                  {
+                    "type": "text",
+                    "style": "subheadline",
+                    "color": "ink2",
+                    "align": "start",
+                    "text": "=replace(replace(\"Round {round} of {rounds}\", \"{round}\", formatNumber(if(data.s.timer.phase == 'focus', min(data.s.timer.round + 1, data.s.settings.longEvery), if(data.s.timer.phase == 'long', data.s.settings.longEvery, max(data.s.timer.round, 1))))), \"{rounds}\", formatNumber(data.s.settings.longEvery))"
+                  },
+                  {
+                    "type": "text",
+                    "style": "subheadline",
+                    "color": "ink2",
+                    "align": "start",
+                    "text": "=replace(\"Next: {phase}\", \"{phase}\", if(data.s.timer.next == 'short', \"Short break\", if(data.s.timer.next == 'long', \"Long break\", \"Focus\")))"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "spacer"
+          }
+        ]
+      }
+    }
+  }
+}

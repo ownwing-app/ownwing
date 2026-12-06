@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Help installing or running OwnWing
+    url: https://discord.gg/jek3qUzUzv
+    about: Ask in #install-help on Discord; someone from the community can answer quickly.
+  - name: Report a security problem
+    url: https://github.com/ownwing-app/ownwing/security/advisories/new
+    about: Please report it privately, as SECURITY.md explains, not in a public issue.
+  - name: Share or find a community app
+    url: https://github.com/ownwing-app/ownwing-store
+    about: The OwnWing Store lists apps people built; publish yours with ./ownwing ext publish.

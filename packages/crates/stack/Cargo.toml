@@ -1,0 +1,24 @@
+[package]
+name = "ownwing-stack"
+version = "0.1.0"
+edition = "2024"
+description = "The stack's trust between its own services: the client's address believed only from the proxy, and the keys to each other's internal routes"
+license = "MIT"
+publish = false
+
+[lib]
+name = "stack"
+
+[features]
+default = ["proxy"]
+# `stack::proxy`: the axum middleware that believes X-Real-IP only from the proxy (async: DNS)
+proxy = ["dep:axum", "dep:tokio"]
+
+[dependencies]
+http = "1"
+axum = { version = "0.8", optional = true, default-features = false, features = ["tokio"] }
+tokio = { version = "1", optional = true, features = ["net", "time", "sync"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "time", "sync"] }
+tower = { version = "0.5", features = ["util"] }

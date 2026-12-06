@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "Φάκελοι που εμφανίζονται στο Finder",
+  "desktop.menu.open": "Άνοιγμα στο Finder",
+  "desktop.menu.pause": "Παύση συγχρονισμού",
+  "desktop.menu.quit": "Έξοδος από το OwnWing",
+  "desktop.menu.resume": "Συνέχιση συγχρονισμού",
+  "desktop.menu.signout": "Αποσύνδεση",
+  "desktop.signin.address": "Διεύθυνση OwnWing ID",
+  "desktop.signin.button": "Σύνδεση",
+  "desktop.signin.https": "Η διεύθυνση αρχίζει με https://",
+  "desktop.status.offline": "Δεν είναι δυνατή η σύνδεση με το OwnWing: νέα προσπάθεια",
+  "desktop.status.paused": "Σε παύση",
+  "desktop.status.signedout": "Δεν έχετε συνδεθεί",
+  "desktop.status.signinfailed": "Η σύνδεση δεν ολοκληρώθηκε: {error}",
+  "desktop.status.uptodate": "Ενημερωμένο"
+}

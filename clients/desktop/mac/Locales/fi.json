@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "Finderissa näkyvät kansiot",
+  "desktop.menu.open": "Avaa Finderissa",
+  "desktop.menu.pause": "Keskeytä synkronointi",
+  "desktop.menu.quit": "Lopeta OwnWing",
+  "desktop.menu.resume": "Jatka synkronointia",
+  "desktop.menu.signout": "Kirjaudu ulos",
+  "desktop.signin.address": "OwnWing ID -osoite",
+  "desktop.signin.button": "Kirjaudu sisään",
+  "desktop.signin.https": "Osoite alkaa https://",
+  "desktop.status.offline": "OwnWing-iin ei saada yhteyttä, yritetään uudelleen",
+  "desktop.status.paused": "Keskeytetty",
+  "desktop.status.signedout": "Ei kirjauduttu sisään",
+  "desktop.status.signinfailed": "Kirjautuminen ei onnistunut: {error}",
+  "desktop.status.uptodate": "Ajan tasalla"
+}

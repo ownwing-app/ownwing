@@ -1,0 +1,36 @@
+---
+// The link-preview card (public/og.png, 1200×630), drawn here and photographed: see README.md.
+import "../styles/site.css";
+import { INSTALL } from "../lib/site";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>OwnWing card</title>
+  </head>
+  <body>
+    <div class="card">
+      <div class="brand"><img src="/favicon.svg" alt="" width="56" height="56" />OwnWing</div>
+      <div class="head">
+        <h1>Your agentic private cloud</h1>
+        <p>Your coding agent installs it. Your AI agents use it through MCP.</p>
+      </div>
+      <div class="cmd"><code><span class="prompt">$</span>{INSTALL}</code></div>
+    </div>
+  </body>
+</html>
+
+<style>
+  body { background: var(--canvas); }
+  .card { width: 1200px; height: 630px; padding: 72px 80px; display: grid; align-content: space-between; }
+  .brand { font-size: 32px; gap: 16px; }
+  .brand img { width: 56px; height: 56px; }
+  .head { display: grid; gap: 20px; }
+  h1 { font-size: 76px; letter-spacing: -0.04em; line-height: 1; max-width: 16ch; }
+  p { font-size: 30px; color: var(--ink-2); }
+  .cmd { font-size: 26px; padding: 8px 32px; justify-self: start; }
+  .cmd .prompt { margin-inline-end: 16px; }
+</style>

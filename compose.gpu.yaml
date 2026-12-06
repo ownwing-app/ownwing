@@ -1,0 +1,15 @@
+# Photos on an Intel GPU: VA-API video transcoding in photos, OpenVINO models in photos-ml (and with
+# them Files' ask and summaries: the language model runs only on the GPU). Added on
+# top of compose.yaml when OWNWING_GPU=1 (./ownwing puts it in COMPOSE_FILE).
+# PHOTOS_RENDER_GID and PHOTOS_VIDEO_GID are the host's `render` and `video` groups
+# (`stat -c %g /dev/dri/renderD128`; `getent group video`); ./ownwing init fills them in.
+services:
+  photos:
+    group_add: ["${PHOTOS_RENDER_GID:?set PHOTOS_RENDER_GID to the host's render group id}", "${PHOTOS_VIDEO_GID:-44}"]
+    devices: ["/dev/dri:/dev/dri"]
+
+  photos-ml:
+    group_add: ["${PHOTOS_RENDER_GID:?set PHOTOS_RENDER_GID to the host's render group id}", "${PHOTOS_VIDEO_GID:-44}"]
+    devices: ["/dev/dri:/dev/dri"]
+    environment:
+      DEVICE: GPU

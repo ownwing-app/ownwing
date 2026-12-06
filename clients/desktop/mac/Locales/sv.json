@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "Mappar som visas i Finder",
+  "desktop.menu.open": "Öppna i Finder",
+  "desktop.menu.pause": "Pausa synkronisering",
+  "desktop.menu.quit": "Avsluta OwnWing",
+  "desktop.menu.resume": "Återuppta synkronisering",
+  "desktop.menu.signout": "Logga ut",
+  "desktop.signin.address": "OwnWing ID-adress",
+  "desktop.signin.button": "Logga in",
+  "desktop.signin.https": "Adressen börjar med https://",
+  "desktop.status.offline": "Det går inte att nå OwnWing: försöker igen",
+  "desktop.status.paused": "Pausad",
+  "desktop.status.signedout": "Inte inloggad",
+  "desktop.status.signinfailed": "Inloggningen slutfördes inte: {error}",
+  "desktop.status.uptodate": "Uppdaterad"
+}

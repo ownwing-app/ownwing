@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "Finder دا كۆرسىتىلگەن ھۆججەت قىسقۇچلار",
+  "desktop.menu.open": "Finder دا ئېچىش",
+  "desktop.menu.pause": "ماسلاشتۇرۇشنى توختىتىش",
+  "desktop.menu.quit": "OwnWing دىن چېكىنىش",
+  "desktop.menu.resume": "ماسلاشتۇرۇشنى داۋاملاشتۇرۇش",
+  "desktop.menu.signout": "چىقىش",
+  "desktop.signin.address": "OwnWing ID ئادرېسى",
+  "desktop.signin.button": "كىر",
+  "desktop.signin.https": "ئادرېس https:// بىلەن باشلىنىدۇ",
+  "desktop.status.offline": "OwnWing غا ئۇلىنالمىدى: قايتا سىناۋاتىدۇ",
+  "desktop.status.paused": "توختىتىلدى",
+  "desktop.status.signedout": "كىرىش قىلىنمىدى",
+  "desktop.status.signinfailed": "كىرىش ئاخىرلاشمىدى: {error}",
+  "desktop.status.uptodate": "يېڭىلانغان"
+}

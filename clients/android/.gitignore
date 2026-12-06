@@ -1,0 +1,10 @@
+# your own application id and signing (copy config.example.properties)
+config.properties
+local.properties
+.gradle/
+.kotlin/
+build/
+app/build/
+*.iml
+.idea/
+captures/

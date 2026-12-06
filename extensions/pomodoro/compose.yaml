@@ -1,0 +1,33 @@
+# Pomodoro in the OwnWing stack. `./ownwing ext add extensions/pomodoro` includes this file, read
+# with the stack's .env.
+# No network named here: the service joins the stack's own (named after the install), where Caddy
+# reaches pomodoro:3000 (manifest `service`) and Pomodoro reaches id:3000. No published ports.
+services:
+  pomodoro:
+    build:
+      context: .
+      additional_contexts:
+        sdk: ../../packages/sdk
+    # no image name: compose names it after the install (<project>-pomodoro), like the stack's own
+    restart: unless-stopped
+    # as the install's user, like every app: what it writes in people's folders is theirs
+    user: "${OWNWING_UID:-1000}:${OWNWING_GID:-1000}"
+    environment:
+      TZ: ${OWNWING_TZ:-UTC}
+      OWNWING_DOMAIN: ${OWNWING_DOMAIN:-ownwing.localhost}
+      # its own address and OwnWing ID's, as browsers see them (OWNWING_URL_PORT: the published
+      # HTTPS port when it isn't 443)
+      POMODORO_PUBLIC_URL: ${POMODORO_PUBLIC_URL:-https://${OWNWING_HOST_POMODORO:-pomodoro.${OWNWING_DOMAIN:-ownwing.localhost}}${OWNWING_URL_PORT:-}}
+      POMODORO_CLIENT_ID: ${POMODORO_CLIENT_ID:-pomodoro}
+      # OwnWing ID: where browsers go, where this server trades codes, and its public key
+      OWNWING_ID_ISSUER: https://${OWNWING_HOST_ID:-id.${OWNWING_DOMAIN:-ownwing.localhost}}${OWNWING_URL_PORT:-}
+      OWNWING_ID_TOKEN_URL: http://id:3000/oauth/token
+      OWNWING_ID_PUBLIC_KEY: ${OWNWING_ID_PUBLIC_KEY:-}
+    volumes:
+      # its own folder in the stack's data (`ext add` makes it); Pomodoro keeps nothing shared there yet
+      - ${OWNWING_DATA:-./data}/extensions/pomodoro:/data
+      # everyone's files; Pomodoro only touches /users/<username>/Pomodoro (manifest storage.perPerson)
+      - ${OWNWING_USERS:-./users}:/users
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]

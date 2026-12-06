@@ -1,0 +1,65 @@
+{
+  "folder": {
+    "added": 1796050646879,
+    "color": "green",
+    "emoji": "🧾",
+    "folder": true,
+    "id": 3,
+    "kind": "folder",
+    "mime": "",
+    "mtime": 1796050646877,
+    "name": "Taxes 2026",
+    "parent": 2,
+    "size": 0,
+    "starred": false,
+    "thumb": false,
+    "ver": "621cac76f3c6c"
+  },
+  "items": [
+    {
+      "added": 1796050646896,
+      "folder": false,
+      "id": 7,
+      "kind": "sheet",
+      "mime": "text/csv",
+      "mtime": 1795359446889,
+      "name": "Budget 2026.csv",
+      "parent": 3,
+      "size": 8,
+      "starred": false,
+      "thumb": false,
+      "ver": "621301f748a74"
+    },
+    {
+      "added": 1796050646947,
+      "folder": false,
+      "id": 14,
+      "kind": "pdf",
+      "mime": "application/pdf",
+      "mtime": 1792940246941,
+      "name": "Lease 2026.pdf",
+      "opened_at": 1796050876085,
+      "parent": 3,
+      "size": 442,
+      "starred": true,
+      "thumb": true,
+      "ver": "61f12d387723d"
+    }
+  ],
+  "offset": 0,
+  "path": [
+    {
+      "id": 1,
+      "name": "My Drive"
+    },
+    {
+      "id": 2,
+      "name": "Documents"
+    },
+    {
+      "id": 3,
+      "name": "Taxes 2026"
+    }
+  ],
+  "total": 2
+}

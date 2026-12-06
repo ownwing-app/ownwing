@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "المجلدات المعروضة في Finder",
+  "desktop.menu.open": "فتح في Finder",
+  "desktop.menu.pause": "إيقاف المزامنة مؤقتاً",
+  "desktop.menu.quit": "إنهاء OwnWing",
+  "desktop.menu.resume": "استئناف المزامنة",
+  "desktop.menu.signout": "تسجيل الخروج",
+  "desktop.signin.address": "عنوان OwnWing ID",
+  "desktop.signin.button": "تسجيل الدخول",
+  "desktop.signin.https": "يبدأ العنوان بـ https://",
+  "desktop.status.offline": "تعذّر الوصول إلى OwnWing: جارٍ إعادة المحاولة",
+  "desktop.status.paused": "موقوف مؤقتًا",
+  "desktop.status.signedout": "لم يتم تسجيل الدخول",
+  "desktop.status.signinfailed": "لم يكتمل تسجيل الدخول: {error}",
+  "desktop.status.uptodate": "محدّث"
+}

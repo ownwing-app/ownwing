@@ -1,0 +1,16 @@
+{
+  "app": "calendar",
+  "items": [
+    {
+      "id": "alex/calendar/7F3A2C10-5B1E-4D0A-9C2B-1E4F6A8B9C01",
+      "title": "Dentist",
+      "kind": "event",
+      "url": "/event/alex/calendar/7F3A2C10-5B1E-4D0A-9C2B-1E4F6A8B9C01",
+      "subtitle": "12 Main Street",
+      "start": 1796400000000,
+      "end": 1796403600000,
+      "allDay": false,
+      "color": "#0a84ff"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+ "backed_up": 0,
+ "bytes": 0,
+ "created": 1796010632,
+ "failed": 0,
+ "folder": "Camera Uploads/Test iPhone",
+ "id": 1,
+ "in_flight": 0,
+ "last_backup": null,
+ "last_seen": 1796010632,
+ "model": "iPhone18,1",
+ "name": "Test iPhone",
+ "paused": false,
+ "report": null,
+ "report_at": null
+}

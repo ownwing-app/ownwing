@@ -1,0 +1,37 @@
+{
+  "id": "sample-notes",
+  "name": "Sample Notes",
+  "description": "Sample Notes for the household",
+  "version": "0.1.0",
+  "ownwing": ">=1.0",
+  "host": "sample-notes",
+  "service": "sample-notes:3000",
+  "auth": {
+    "redirect": "/auth/callback",
+    "postLogout": "/",
+    "events": "/auth/events",
+    "roles": {
+      "view": "Read the shared notes",
+      "edit": "Write and change notes",
+      "share": "Share notes with others",
+      "archive": "Archive old notes",
+      "export": "Export every note",
+      "purge": "Empty the bin for everyone"
+    },
+    "adminOnly": ["export", "purge"],
+    "presets": {
+      "admin": { "name": "Admin", "roles": ["view", "edit", "share", "archive", "export", "purge"] },
+      "household": { "name": "Household", "roles": ["view", "edit", "share"] },
+      "viewer": { "name": "Viewer", "roles": ["view"] }
+    },
+    "defaultRoles": { "admin": ["view", "edit", "share", "archive", "export", "purge"] }
+  },
+  "launcher": { "icon": "icon.svg", "color": "#FFD60A", "order": 0 },
+  "mcp": {},
+  "search": { "path": "/api/v1/search" },
+  "ui": { "entry": "/api/ui/home", "accessory": "/api/ui/accessory", "live": "/api/live" },
+  "settings": [
+    { "env": "SAMPLE_NOTES_PUBLIC_URL", "label": "Its own address", "optional": true }
+  ],
+  "ios": { "module": "SampleNotesModule", "product": "SampleNotesFeature" }
+}

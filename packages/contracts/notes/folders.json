@@ -1,0 +1,7 @@
+{
+  "folders": [
+    { "id": "f_k2m9q4w7x1", "parent": null, "name": "Home", "count": 3, "createdAt": 1764500000000, "updatedAt": 1764600000000, "role": "owner", "shared": true },
+    { "id": "f_p8r3t6v2z5", "parent": "f_k2m9q4w7x1", "name": "Recipes", "count": 1, "createdAt": 1764510000000, "updatedAt": 1764610000000, "role": "owner", "shared": false },
+    { "id": "f_b4c7d1e9g3", "parent": null, "name": "Trip to Lisbon", "count": 2, "createdAt": 1764520000000, "updatedAt": 1764620000000, "role": "editor", "shared": true, "owner": { "sub": "u_zyxwvuts76", "name": "Sam Rivera" } }
+  ]
+}

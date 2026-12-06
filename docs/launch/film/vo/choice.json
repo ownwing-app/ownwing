@@ -1,0 +1,419 @@
+{
+ "m01": {
+  "seed": 3,
+  "score": 0.9699,
+  "conf": 0.9605,
+  "p_lang": 0.99901,
+  "end_rise": 0.15,
+  "wps": 3.23,
+  "asr": "Sound familiar? Your photos and files live in someone else's cloud, under their rules.",
+  "kept": 3,
+  "of": 4,
+  "runner_up": [
+   2,
+   0.9673
+  ],
+  "dropped_question": [
+   1
+  ]
+ },
+ "m02": {
+  "seed": 4,
+  "score": 0.9953,
+  "conf": 0.9809,
+  "p_lang": 0.99962,
+  "end_rise": -3.75,
+  "wps": 4.08,
+  "asr": "Leaving is hard by design, and half the family is on a different phone.",
+  "kept": 4,
+  "of": 4,
+  "runner_up": [
+   2,
+   0.9798
+  ],
+  "dropped_question": []
+ },
+ "m03": {
+  "seed": 8,
+  "score": 0.95,
+  "conf": 0.9433,
+  "p_lang": 0.99861,
+  "end_rise": -2.95,
+  "wps": 2.76,
+  "asr": "Meet Ownwing, your agentic private cloud running at home on hardware you own.",
+  "kept": 8,
+  "of": 8,
+  "runner_up": [
+   4,
+   0.9282
+  ],
+  "dropped_question": []
+ },
+ "m04": {
+  "seed": 2,
+  "score": 0.9782,
+  "conf": 0.9571,
+  "p_lang": 0.99965,
+  "end_rise": -1.9,
+  "wps": 3.16,
+  "asr": "It starts with six apps your family uses every day. Photos, files, calendar, reminders, contacts, and notes. They're only the start. Your coding agent builds the custom apps your family needs.",
+  "kept": 8,
+  "of": 8,
+  "runner_up": [
+   3,
+   0.9763
+  ],
+  "dropped_question": []
+ },
+ "m05": {
+  "seed": 2,
+  "score": 0.9767,
+  "conf": 0.968,
+  "p_lang": 0.99892,
+  "end_rise": -2.6,
+  "wps": 2.65,
+  "asr": "Photos backs up every picture and video from every phone automatically in full quality.",
+  "kept": 4,
+  "of": 4,
+  "runner_up": [
+   3,
+   0.9666
+  ],
+  "dropped_question": []
+ },
+ "m06": {
+  "seed": 2,
+  "score": 0.9855,
+  "conf": 0.9663,
+  "p_lang": 0.99978,
+  "end_rise": -3.25,
+  "wps": 3.76,
+  "asr": "It finds the faces of the people you love and the places you've been, builds memories from your best days, and shares albums in one family library everyone adds to, all on your own disc.",
+  "kept": 4,
+  "of": 4,
+  "runner_up": [
+   1,
+   0.9803
+  ],
+  "dropped_question": []
+ },
+ "m07": {
+  "seed": 1,
+  "score": 0.9843,
+  "conf": 0.9679,
+  "p_lang": 0.99974,
+  "end_rise": -5.4,
+  "wps": 4.0,
+  "asr": "Files is your drive, share a folder with the family, or send a link to anyone at home.",
+  "kept": 4,
+  "of": 4,
+  "runner_up": [
+   3,
+   0.9793
+  ],
+  "dropped_question": []
+ },
+ "m08": {
+  "seed": 2,
+  "score": 0.9814,
+  "conf": 0.9736,
+  "p_lang": 0.9991,
+  "end_rise": 2.0,
+  "wps": 3.62,
+  "asr": "Every version is kept, so nothing is lost. Private papers go in the vault, which only opens once you prove it's you.",
+  "kept": 4,
+  "of": 4,
+  "runner_up": [
+   4,
+   0.9694
+  ],
+  "dropped_question": []
+ },
+ "m09": {
+  "seed": 4,
+  "score": 0.9558,
+  "conf": 0.9397,
+  "p_lang": 0.99984,
+  "end_rise": -0.4,
+  "wps": 3.53,
+  "asr": "Search finds the words inside your documents, and AI Search understands what you mean running on your own hardware.",
+  "kept": 4,
+  "of": 4,
+  "runner_up": [
+   3,
+   0.9457
+  ],
+  "dropped_question": []
+ },
+ "m10": {
+  "seed": 1,
+  "score": 0.9508,
+  "conf": 0.941,
+  "p_lang": 0.99924,
+  "end_rise": 2.2,
+  "wps": 3.56,
+  "asr": "Your files show up in Finder, File Explorer, and the phone's file pickers under a name of your own.",
+  "kept": 1,
+  "of": 8,
+  "runner_up": null,
+  "dropped_question": []
+ },
+ "m11": {
+  "seed": 2,
+  "score": 0.9597,
+  "conf": 0.9665,
+  "p_lang": 0.99709,
+  "end_rise": -3.4,
+  "wps": 2.93,
+  "asr": "Calendar, reminders, and contacts sync with the apps already on your phone, the family calendar, the grocery list, every birthday. Bring your Google or Outlook calendar along.",
+  "kept": 8,
+  "of": 8,
+  "runner_up": [
+   7,
+   0.9459
+  ],
+  "dropped_question": []
+ },
+ "m12": {
+  "seed": 4,
+  "score": 0.9949,
+  "conf": 0.9743,
+  "p_lang": 0.99956,
+  "end_rise": -3.5,
+  "wps": 3.2,
+  "asr": "Notes are written together, live, and keep working offline. Bring your notes from Notion, Evernote, or Google Keep.",
+  "kept": 8,
+  "of": 8,
+  "runner_up": [
+   3,
+   0.9884
+  ],
+  "dropped_question": []
+ },
+ "m13": {
+  "seed": 4,
+  "score": 0.986,
+  "conf": 0.9707,
+  "p_lang": 0.99939,
+  "end_rise": -11.4,
+  "wps": 2.84,
+  "asr": "Everyone signs in once. Face ID, Touch ID, Windows Hello, a fingerprint, whatever quick sign in their device supports. Each person gets their own account.",
+  "kept": 4,
+  "of": 4,
+  "runner_up": [
+   2,
+   0.9642
+  ],
+  "dropped_question": []
+ },
+ "m14": {
+  "seed": 1,
+  "score": 0.9126,
+  "conf": 0.9092,
+  "p_lang": 0.99884,
+  "end_rise": 9.7,
+  "wps": 2.8,
+  "asr": "Native apps for the web, iPhone, Android, Mac, and Windows in 53 languages. Free and open source.",
+  "kept": 4,
+  "of": 4,
+  "runner_up": [
+   4,
+   0.9091
+  ],
+  "dropped_question": []
+ },
+ "m15": {
+  "seed": 3,
+  "score": 0.9377,
+  "conf": 0.9177,
+  "p_lang": 0.99971,
+  "end_rise": -4.2,
+  "wps": 2.99,
+  "asr": "Setup is one command, npx ownwing install. Your coding agent asks a few questions and does the rest on a laptop, a server, or a NAS.",
+  "kept": 4,
+  "of": 4,
+  "runner_up": [
+   2,
+   0.9308
+  ],
+  "dropped_question": []
+ },
+ "m16": {
+  "seed": 4,
+  "score": 0.9913,
+  "conf": 0.981,
+  "p_lang": 0.99982,
+  "end_rise": -2.5,
+  "wps": 4.69,
+  "asr": "And here's the best part. Need an app that doesn't exist yet? Just describe it.",
+  "kept": 4,
+  "of": 4,
+  "runner_up": [
+   1,
+   0.984
+  ],
+  "dropped_question": []
+ },
+ "m17": {
+  "seed": 4,
+  "score": 0.9146,
+  "conf": 0.9004,
+  "p_lang": 0.99891,
+  "end_rise": -2.2,
+  "wps": 3.39,
+  "asr": "Your coding agent builds it as an ownwing app, on the web, on iPhone, and on Android, signed in right in your launcher.",
+  "kept": 4,
+  "of": 4,
+  "runner_up": [
+   3,
+   0.9037
+  ],
+  "dropped_question": []
+ },
+ "m18": {
+  "seed": 4,
+  "score": 0.9879,
+  "conf": 0.9792,
+  "p_lang": 0.99848,
+  "end_rise": -5.3,
+  "wps": 3.09,
+  "asr": "Today's meals with calories and macros, the day's workout with sets and reps, and charts of your progress. One sentence, and it runs on every device, with nothing extra to install.",
+  "kept": 4,
+  "of": 4,
+  "runner_up": [
+   3,
+   0.9817
+  ],
+  "dropped_question": []
+ },
+ "m19": {
+  "seed": 3,
+  "score": 0.9677,
+  "conf": 0.9448,
+  "p_lang": 0.99971,
+  "end_rise": -9.56,
+  "wps": 3.32,
+  "asr": "Underneath, a fast engine written in rust keeps it quick and light, even on a small box.",
+  "kept": 4,
+  "of": 4,
+  "runner_up": [
+   4,
+   0.9584
+  ],
+  "dropped_question": []
+ },
+ "m20": {
+  "seed": 2,
+  "score": 0.9531,
+  "conf": 0.936,
+  "p_lang": 0.99945,
+  "end_rise": -4.0,
+  "wps": 3.64,
+  "asr": "And your agent can work inside your apps for you over MCP. Ask it to put dinner at grandma's on Saturday and it's done.",
+  "kept": 4,
+  "of": 4,
+  "runner_up": [
+   3,
+   0.9367
+  ],
+  "dropped_question": []
+ },
+ "m21": {
+  "seed": 4,
+  "score": 0.8661,
+  "conf": 0.903,
+  "p_lang": 0.99467,
+  "end_rise": -6.9,
+  "wps": 2.34,
+  "asr": "Ownwing, your agentic private cloud.",
+  "kept": 8,
+  "of": 8,
+  "runner_up": [
+   8,
+   0.8497
+  ],
+  "dropped_question": []
+ },
+ "q01": {
+  "seed": 4,
+  "score": 1.0039,
+  "conf": 0.9824,
+  "p_lang": 0.99982,
+  "end_rise": -1.95,
+  "wps": 3.57,
+  "asr": "Your phone says storage full, again, and the price just went up.",
+  "kept": 8,
+  "of": 8,
+  "runner_up": [
+   3,
+   1.0036
+  ],
+  "dropped_question": []
+ },
+ "q02": {
+  "seed": 8,
+  "score": 0.9207,
+  "conf": 0.9029,
+  "p_lang": 0.99928,
+  "end_rise": -9.55,
+  "wps": 3.4,
+  "asr": "One photo gets flagged and the whole account is gone, 12 years of pictures.",
+  "kept": 8,
+  "of": 8,
+  "runner_up": [
+   2,
+   0.9197
+  ],
+  "dropped_question": []
+ },
+ "q03": {
+  "seed": 1,
+  "score": 1.003,
+  "conf": 0.9904,
+  "p_lang": 0.99933,
+  "end_rise": -0.15,
+  "wps": 3.37,
+  "asr": "Now their AI is reading your documents. Nobody asked for that.",
+  "kept": 8,
+  "of": 8,
+  "runner_up": [
+   7,
+   0.9938
+  ],
+  "dropped_question": []
+ },
+ "q04": {
+  "seed": 3,
+  "score": 0.9672,
+  "conf": 0.9537,
+  "p_lang": 0.99882,
+  "end_rise": -3.8,
+  "wps": 3.23,
+  "asr": "So you run a home server, but every app means redoing the plumbing. 10 apps, 10 logins, and every update breaks something.",
+  "kept": 8,
+  "of": 8,
+  "runner_up": [
+   1,
+   0.9623
+  ],
+  "dropped_question": []
+ },
+ "q05": {
+  "seed": 4,
+  "score": 0.9671,
+  "conf": 0.9497,
+  "p_lang": 0.9994,
+  "end_rise": -4.9,
+  "wps": 3.56,
+  "asr": "An app that plans my meals and tracks my gym workouts.",
+  "kept": 7,
+  "of": 8,
+  "runner_up": [
+   3,
+   0.961
+  ],
+  "dropped_question": [
+   2
+  ]
+ }
+}

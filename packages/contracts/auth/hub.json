@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "data": {
+    "today": [
+      {
+        "id": "e1",
+        "title": "Standup",
+        "kind": "event",
+        "url": "https://calendar.example.com/event/alex/calendar/e1",
+        "start": 1792940400000,
+        "end": 1792941300000,
+        "allDay": false,
+        "color": "#0A84FF",
+        "app": "calendar"
+      },
+      {
+        "id": "r1",
+        "title": "Call the landlord",
+        "kind": "reminder",
+        "url": "https://reminders.example.com/list/alex/home/r1",
+        "due": 1792944000000,
+        "color": "#FF9500",
+        "app": "reminders"
+      },
+      {
+        "id": "e2",
+        "title": "Dentist",
+        "kind": "event",
+        "url": "https://calendar.example.com/event/alex/calendar/e2",
+        "subtitle": "12 Main Street",
+        "start": 1792951200000,
+        "end": 1792954800000,
+        "allDay": false,
+        "color": "#FF3B30",
+        "app": "calendar"
+      }
+    ]
+  }
+}

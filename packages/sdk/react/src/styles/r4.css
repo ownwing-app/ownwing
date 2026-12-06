@@ -1,0 +1,34 @@
+/* revision 4 (packages/contracts/ui/README.md § 2.2, § 2.3, § 4.7): ambient screens, the timer's size and ring */
+
+/* an ambient screen: the whole viewport over the shell's frame (top bar, accessory), on the page's colour (`canvas` in
+   README § 2.3: the web draws a screen on --shell, and its --canvas is as dark as --surface-3, a ring's track), true black in dark */
+.ow-screen.is-ambient { position: relative; }
+.ow-ambient { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; background: var(--shell); color: var(--ink); overflow: hidden; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ow-ambient { --shell: #000; }
+}
+:root[data-theme="dark"] .ow-ambient { --shell: #000; }
+.ow-ambient-body { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+.ow-ambient-body > * { flex: 1 1 auto; min-height: 0; }
+.ow-ambient-body.is-wrapped { overflow: auto; scrollbar-width: none; }
+.ow-ambient-body.is-wrapped > * { flex: 0 0 auto; margin-block: auto; }
+.ow-ambient[data-dimmed] { cursor: none; }
+/* Close and full screen: the top trailing corner, shown for 3 s after a touch or a mouse move */
+.ow-ambient-bar { position: absolute; inset-block-start: max(14px, env(safe-area-inset-top)); inset-inline-end: max(14px, env(safe-area-inset-right)); display: flex; gap: 10px; opacity: 0; transition: opacity 240ms var(--ease-out); pointer-events: none; }
+.ow-ambient[data-chrome] .ow-ambient-bar { opacity: 1; pointer-events: auto; }
+.ow-ambient-btn { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: color-mix(in oklab, var(--surface) 86%, transparent); color: var(--ink); backdrop-filter: blur(16px) saturate(1.4); box-shadow: var(--shadow-md); transition: transform 120ms var(--ease-out), background 150ms var(--ease-out); }
+.ow-ambient-btn:hover { background: var(--surface-2); }
+.ow-ambient-btn:active { transform: scale(0.94); }
+.ow-ambient-btn[aria-pressed="true"] { color: var(--accent); }
+/* presented full screen: the dialog takes the ambient's canvas, so nothing of the page shows at the edges */
+.ow-fullscreen:has(.ow-ambient) { background: var(--canvas); }
+@media (prefers-reduced-motion: reduce) {
+  .ow-ambient-bar { transition: none; }
+}
+
+/* the timer's size (it shrinks to fit) and ring */
+.ow-timer.has-size { max-width: 100%; min-width: 0; overflow: hidden; white-space: nowrap; }
+.ow-timer.has-ring { position: relative; display: grid !important; place-items: center; aspect-ratio: 1; max-width: 100%; }
+.ow-timer.has-ring.is-auto { width: min(280px, 100%); }
+.ow-timer-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.ow-timer-digits { position: relative; white-space: nowrap; line-height: 1; }

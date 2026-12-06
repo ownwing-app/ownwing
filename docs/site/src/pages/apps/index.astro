@@ -1,0 +1,103 @@
+---
+// The Store's catalog: every app in the Store's index (src/data/store.json). The whole list is in the
+// HTML; the search box and the category chips are added by the script below and only hide cards.
+import Base from "../../layouts/Base.astro";
+import AppCard from "../../components/AppCard.astro";
+import { apps, categoryLabel } from "../../lib/store";
+
+const cats = [...new Set(apps.flatMap((a) => a.categories ?? []))].sort();
+---
+
+<Base title="The OwnWing Store" description="Apps people built for their homes, open source: add one to your OwnWing in one command.">
+  <section class="head wrap">
+    <h1>The OwnWing Store</h1>
+    <p class="lede">Community apps for your OwnWing, built with a coding agent or by hand. Every one is open source, runs on your own server and keeps its data there. Add one with a single command.</p>
+    <div class="tools" data-tools hidden>
+      <label class="search">
+        <span class="visually-hidden">Search apps</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" /></svg>
+        <input type="search" placeholder="Search apps" autocomplete="off" data-search />
+      </label>
+      {cats.length > 1 && (
+        <div class="chips" role="group" aria-label="Categories">
+          <button type="button" class="chip" aria-pressed="true" data-cat="">All</button>
+          {cats.map((c) => <button type="button" class="chip" aria-pressed="false" data-cat={c}>{categoryLabel(c)}</button>)}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="list wrap" aria-label="Apps">
+    <ul class="grid" data-grid>
+      {apps.map((a) => <AppCard app={a} />)}
+    </ul>
+    <p class="empty" data-empty hidden>No app matches that. <a href="/apps/publish/">Publish the one you need</a>, or ask your coding agent to build it.</p>
+    <p class="count" data-count aria-live="polite"></p>
+  </section>
+
+  <section class="cta wrap">
+    <div class="panel">
+      <h2>Built an app for your home?</h2>
+      <p>Share it. A listing is a pull request, checked by a bot and read by a person.</p>
+      <a class="btn btn-primary" href="/apps/publish/">Publish your app</a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const tools = document.querySelector<HTMLElement>("[data-tools]")!;
+  const input = tools.querySelector<HTMLInputElement>("[data-search]")!;
+  const chips = [...tools.querySelectorAll<HTMLButtonElement>("[data-cat]")];
+  const cards = [...document.querySelectorAll<HTMLElement>("[data-app]")];
+  const empty = document.querySelector<HTMLElement>("[data-empty]")!;
+  const count = document.querySelector<HTMLElement>("[data-count]")!;
+  let cat = "";
+  const apply = () => {
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const c of cards) {
+      const text = c.dataset.text ?? "";
+      const ok = words.every((w) => text.includes(w)) && (!cat || (c.dataset.cats ?? "").split(" ").includes(cat));
+      c.hidden = !ok;
+      if (ok) shown++;
+    }
+    empty.hidden = shown > 0;
+    count.textContent = words.length || cat ? `${shown} of ${cards.length} apps` : "";
+  };
+  input.addEventListener("input", apply);
+  chips.forEach((b) =>
+    b.addEventListener("click", () => {
+      cat = b.dataset.cat ?? "";
+      chips.forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+      apply();
+    }),
+  );
+  tools.hidden = false;
+</script>
+
+<style>
+  .head { display: grid; justify-items: start; gap: 24px; padding-block: clamp(56px, 8vw, 112px) clamp(32px, 4vw, 48px); }
+  .head h1 { font-size: clamp(44px, 6.6vw, 104px); letter-spacing: -0.045em; line-height: 0.98; font-weight: 650; }
+  .lede { font-size: clamp(19px, 1.8vw, 24px); color: var(--ink-2); max-width: 52ch; line-height: 1.4; }
+  .tools { display: grid; gap: 16px; width: 100%; margin-top: 8px; }
+  .search { position: relative; display: block; max-width: 480px; }
+  .search svg { position: absolute; inset-inline-start: 16px; top: 50%; width: 20px; height: 20px; translate: 0 -50%; fill: none; stroke: var(--ink-3); stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+  .search input { width: 100%; height: 48px; padding: 0 16px 0 46px; border-radius: var(--r-pill); border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: 400 16px/1 var(--font); }
+  .search input::placeholder { color: var(--ink-3); }
+  .search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { height: 36px; padding: 0 16px; border-radius: var(--r-pill); border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-2); font: 500 14px/1 var(--font); cursor: pointer; transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out); }
+  .chip:hover { background: var(--surface-2); color: var(--ink); }
+  .chip[aria-pressed="true"] { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-ink); }
+  .list { padding-block: 16px clamp(48px, 6vw, 80px); }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .empty { padding: 48px 0; color: var(--ink-2); font-size: 18px; }
+  .count { margin-top: 16px; color: var(--ink-3); font-size: 14px; }
+  .count:empty { display: none; }
+  .cta { padding-block: 0 clamp(72px, 9vw, 120px); }
+  .panel { display: grid; justify-items: start; gap: 12px; padding: clamp(28px, 4vw, 48px); border-radius: var(--r-panel); background: var(--surface); border: 1px solid var(--line); }
+  .panel h2 { font-size: clamp(26px, 3vw, 36px); }
+  .panel p { color: var(--ink-2); margin-bottom: 8px; }
+  @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+</style>

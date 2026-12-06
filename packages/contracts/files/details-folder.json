@@ -1,0 +1,34 @@
+{
+  "contents": {
+    "bytes": 450,
+    "files": 2,
+    "folders": 0
+  },
+  "node": {
+    "added": 1796050646879,
+    "color": "green",
+    "emoji": "🧾",
+    "folder": true,
+    "id": 3,
+    "kind": "folder",
+    "mime": "",
+    "mtime": 1796050646877,
+    "name": "Taxes 2026",
+    "parent": 2,
+    "size": 0,
+    "starred": false,
+    "thumb": false,
+    "ver": "621cac76f3c6c"
+  },
+  "path": [
+    {
+      "id": 1,
+      "name": "My Drive"
+    },
+    {
+      "id": 2,
+      "name": "Documents"
+    }
+  ],
+  "where": "/users/alex/Documents/Taxes 2026"
+}

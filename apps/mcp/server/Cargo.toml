@@ -1,0 +1,39 @@
+[package]
+name = "mcp"
+version = "0.1.1"
+license = "MIT"
+edition = "2024"
+description = "OwnWing MCP gateway: one MCP server for coding agents, in front of every app's own"
+publish = false
+
+[[bin]]
+name = "mcp"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0.100"
+async-trait = "0.1"
+axum = { version = "0.8.9", features = ["macros"] }
+base64 = "0.22.1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+ed25519-dalek = "2"
+futures-util = "0.3"
+http = "1"
+# the official Rust MCP SDK: the gateway is a server to the agent and a client to each app
+rmcp = { version = "3.12.1", features = ["server", "client", "reqwest", "transport-streamable-http-server", "transport-streamable-http-client-reqwest"] }
+# server to server over the Docker network (plain HTTP); rmcp's own client already brings rustls
+reqwest = { version = "0.12", default-features = false, features = ["json"] }
+# validates a screen document for ownwing_validate_screen (the adaptive UI, packages/contracts/ui)
+ownwing-sdk = { path = "../../../packages/sdk/rust", default-features = false, features = ["ui"] }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.145"
+tokio = { version = "1.54.1", features = ["full"] }
+tokio-util = "0.7"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+
+

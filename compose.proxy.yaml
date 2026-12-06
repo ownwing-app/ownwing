@@ -1,0 +1,47 @@
+# Behind a reverse proxy you already run (Nginx Proxy Manager, Traefik, your own nginx or Caddy):
+# the bundled Caddy stays off, and OwnWing ID and the apps join that proxy's Docker network, where
+# it reaches them by service name: id:3000, photos:8080, files:8080, notes:8080, calendar:8080, contacts:8080, mcp:8080. Added on top
+# of compose.yaml when OWNWING_PROXY_NETWORK is set (./ownwing puts it in COMPOSE_FILE).
+# docs/install.md § Behind a proxy you already run says what the proxy must pass on. The apps that
+# read the client's address believe X-Real-IP only from OWNWING_PROXY_HOST, your proxy's container
+# name on that network (empty: nobody's, and every client looks like the proxy: ./ownwing doctor says so).
+services:
+  caddy:
+    # off: a profile nothing turns on
+    profiles: !override [off]
+
+  id:
+    networks: [default, proxy]
+    environment:
+      OWNWING_PROXY_HOST: ${OWNWING_PROXY_HOST:-}
+
+  files:
+    networks: [default, proxy]
+    environment:
+      OWNWING_PROXY_HOST: ${OWNWING_PROXY_HOST:-}
+
+  notes:
+    networks: [default, proxy]
+
+  calendar:
+    networks: [default, proxy]
+    environment:
+      OWNWING_PROXY_HOST: ${OWNWING_PROXY_HOST:-}
+
+  contacts:
+    networks: [default, proxy]
+    environment:
+      OWNWING_PROXY_HOST: ${OWNWING_PROXY_HOST:-}
+
+  photos:
+    networks: [default, photos, proxy]
+    environment:
+      OWNWING_PROXY_HOST: ${OWNWING_PROXY_HOST:-}
+
+  mcp:
+    networks: [default, proxy]
+
+networks:
+  proxy:
+    name: ${OWNWING_PROXY_NETWORK:?OWNWING_PROXY_NETWORK names your proxy's Docker network}
+    external: true

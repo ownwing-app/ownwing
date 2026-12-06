@@ -1,0 +1,22 @@
+{
+  "app": "files",
+  "items": [
+    {
+      "date": 1792940246941,
+      "id": "14",
+      "kind": "pdf",
+      "subtitle": "Taxes 2026",
+      "thumb": "/t/14/s?v=61f12d387723d",
+      "title": "Lease 2026.pdf",
+      "url": "/drive/3?open=14"
+    },
+    {
+      "date": 1792940246900,
+      "id": "3",
+      "kind": "folder",
+      "subtitle": "My Drive",
+      "title": "Taxes 2026",
+      "url": "/drive/3"
+    }
+  ]
+}

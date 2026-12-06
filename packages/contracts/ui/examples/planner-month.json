@@ -1,0 +1,96 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "title": "=formatDate(state.month, 'monthYear')",
+  "state": {
+    "month": "=startOfMonth(coalesce(params.month, today()))"
+  },
+  "data": {
+    "events": {
+      "url": "='/api/events?from=' + instant(first(monthGrid(state.month))) + '&to=' + instant(addDays(last(monthGrid(state.month)), 1))",
+      "select": "items",
+      "on": ["events"]
+    }
+  },
+  "events": { "url": "/api/ui/events" },
+  "toolbar": [
+    { "id": "prev", "label": "Previous month", "icon": "chevronStart", "placement": "primary",
+      "action": { "do": "set", "state": "month", "value": "=addMonths(state.month, -1)", "animate": { "type": "ease", "duration": 200 } } },
+    { "id": "next", "label": "Next month", "icon": "chevronEnd", "placement": "primary",
+      "action": { "do": "set", "state": "month", "value": "=addMonths(state.month, 1)", "animate": { "type": "ease", "duration": 200 } } },
+    { "id": "today", "label": "Today", "placement": "secondary", "action": { "do": "set", "state": "month", "value": "=startOfMonth(today())" } }
+  ],
+  "body": {
+    "type": "vstack",
+    "spacing": "none",
+    "align": "stretch",
+    "children": [
+      {
+        "type": "grid",
+        "columns": 7,
+        "spacing": "none",
+        "padding": { "vertical": "xs" },
+        "children": [
+          { "type": "repeat", "items": "=days(startOfWeek(state.month), 7)", "as": "d", "key": "=weekday(d)",
+            "template": { "type": "text", "text": "=formatDate(d, 'weekdayShort')", "style": "caption", "color": "ink3", "align": "center", "a11y": { "hidden": true } } }
+        ]
+      },
+      { "type": "divider" },
+      {
+        "type": "grid",
+        "columns": 7,
+        "spacing": "none",
+        "rowSpacing": "none",
+        "grow": 1,
+        "onDrag": { "axis": "x", "minDistance": 40,
+                    "end": { "do": "set", "state": "month", "value": "=addMonths(state.month, if(event.dx < 0, 1, -1))", "if": "=abs(event.dx) > 60" } },
+        "a11y": { "label": "=formatDate(state.month, 'monthYear')", "hint": "Swipe for the next or previous month" },
+        "children": [
+          {
+            "type": "repeat",
+            "items": "=monthGrid(state.month)",
+            "as": "d",
+            "key": "=d",
+            "template": {
+              "type": "vstack",
+              "align": "stretch",
+              "spacing": "xxs",
+              "padding": "xxs",
+              "minHeight": 72,
+              "border": { "color": "line", "width": 0.5 },
+              "background": "=if(month(d) == month(state.month), 'surface', 'surface2')",
+              "a11y": { "label": "=formatDate(d, 'dateLong') + ', ' + count(data.events, e => sameDay(e.start, d)) + ' events'" },
+              "onTap": { "do": "navigate", "to": "='/api/ui/planner/week?start=' + startOfWeek(d)" },
+              "children": [
+                {
+                  "type": "overlay",
+                  "align": "center",
+                  "alignSelf": "center",
+                  "children": [
+                    { "type": "shape", "shape": "circle", "fill": "=if(d == today(), 'accent', 'clear')", "width": 26, "height": 26 },
+                    { "type": "text", "text": "=formatNumber(day(d))", "style": "subheadline", "weight": "=if(d == today(), 'bold', 'regular')",
+                      "color": "=if(d == today(), 'primaryInk', if(month(d) == month(state.month), 'ink', 'ink3'))", "monospacedDigits": true }
+                  ]
+                },
+                {
+                  "type": "repeat",
+                  "items": "=slice(sort(filter(data.events, e => sameDay(e.start, d)), e => e.start), 0, 3)",
+                  "as": "e",
+                  "key": "=e.id",
+                  "template": {
+                    "type": "text", "text": "=e.title", "style": "caption2", "lines": 1, "color": "primaryInk",
+                    "padding": { "horizontal": "xxs" }, "background": "=coalesce(e.color, 'blue')", "cornerRadius": "small"
+                  }
+                },
+                {
+                  "type": "text", "if": "=count(data.events, e => sameDay(e.start, d)) > 3",
+                  "text": "='+' + formatNumber(count(data.events, e => sameDay(e.start, d)) - 3)", "style": "caption2", "color": "ink3"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

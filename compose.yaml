@@ -1,0 +1,393 @@
+# OwnWing: the whole stack (tools/agent/design/ownwing.md § One stack). `./ownwing` drives it and
+# `.env` configures it (`./ownwing init` writes it from .env.example, which explains every variable).
+#
+#   profiles   core (caddy, id, files) · photos (photos, photos-ml) · notes · calendar (Calendar and
+#              Reminders) · contacts · mcp (the MCP gateway); COMPOSE_PROFILES in .env picks
+#   network    one shared network, named after the project (`ownwing`): every app and extension
+#              reaches the others by service name (id:3000, photos:8080, files:8080). Photos' models
+#              sit on a private network of their own, with no route out
+#   ports      only Caddy publishes any: OWNWING_HTTP_PORT / OWNWING_HTTPS_PORT
+#   trust      X-Real-IP is believed only from the proxy (OWNWING_PROXY_HOST: caddy here, your own
+#              proxy in compose.proxy.yaml); a service's internal routes (/internal/) answer only the
+#              services holding its key, secrets/service/<service>, mounted at /run/service/ into
+#              it and its callers alone (tools/agent/design/ownwing.md § Trust inside the stack)
+#   data       OWNWING_DATA (apps' own state, secrets in secrets/) and OWNWING_USERS (people's
+#              files: <users>/<username>/{Photos,…}). Each app's folder can live elsewhere
+#              (OWNWING_ID_DATA, FILES_DATA, PHOTOS_DATA…: .env.example)
+#   extras     compose.gpu.yaml (an Intel GPU for Photos), compose.proxy.yaml (behind a proxy you
+#              already run: Caddy off), compose.extensions.yaml (extensions, written by
+#              `./ownwing ext`), compose.override.yaml (your own changes): ./ownwing lists the
+#              ones in use in COMPOSE_FILE
+#
+# No container_name anywhere: names stay inside the project, so several installs can share a machine.
+name: ownwing
+
+x-hardened: &hardened
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  logging:
+    driver: json-file
+    options: { max-size: "20m", max-file: "5" }
+
+# what every app needs to sign people in with OwnWing ID (packages/contracts/auth/README.md)
+x-ownwing-id: &ownwing-id
+  TZ: ${OWNWING_TZ:-UTC}
+  OWNWING_ID_PUBLIC_KEY: ${OWNWING_ID_PUBLIC_KEY:-}
+  # every public address names the published HTTPS port when it isn't 443 (OWNWING_URL_PORT is
+  # `:<port>` or empty, kept by ./ownwing from OWNWING_HTTPS_PORT)
+  OWNWING_ID_ISSUER: https://${OWNWING_HOST_ID:-id.${OWNWING_DOMAIN:-ownwing.localhost}}${OWNWING_URL_PORT:-}
+  OWNWING_ID_URL: https://${OWNWING_HOST_ID:-id.${OWNWING_DOMAIN:-ownwing.localhost}}${OWNWING_URL_PORT:-}
+  # a sign-in's code is redeemed server to server, on the shared network, never through Caddy
+  OWNWING_ID_TOKEN_URL: http://id:3000/oauth/token
+
+services:
+  # ------------------------------------------------------------------------------- core
+  # The only door in: HTTPS for every host (Caddyfile), its own local CA by default.
+  caddy:
+    <<: *hardened
+    profiles: [core]
+    image: caddy:2.11.7-alpine
+    # not root: it listens on 8080/8443 inside (Caddyfile) and owns its data folder. The image's
+    # binary carries the NET_BIND_SERVICE file capability, which the kernel refuses to exec unless
+    # the container may hold it (no-new-privileges keeps it from being granted)
+    user: "${OWNWING_UID:-1000}:${OWNWING_GID:-1000}"
+    cap_add: [NET_BIND_SERVICE]
+    read_only: true
+    ports:
+      - "${OWNWING_BIND:-0.0.0.0}:${OWNWING_HTTP_PORT:-80}:8080"
+      - "${OWNWING_BIND:-0.0.0.0}:${OWNWING_HTTPS_PORT:-443}:8443"
+    environment:
+      # where browsers reach HTTPS (the http:// redirect names it)
+      OWNWING_HTTPS_PORT: ${OWNWING_HTTPS_PORT:-443}
+      OWNWING_DOMAIN: ${OWNWING_DOMAIN:-ownwing.localhost}
+      OWNWING_HOST_ID: ${OWNWING_HOST_ID:-id.${OWNWING_DOMAIN:-ownwing.localhost}}
+      OWNWING_HOST_PHOTOS: ${OWNWING_HOST_PHOTOS:-photos.${OWNWING_DOMAIN:-ownwing.localhost}}
+      OWNWING_HOST_FILES: ${OWNWING_HOST_FILES:-files.${OWNWING_DOMAIN:-ownwing.localhost}}
+      OWNWING_HOST_NOTES: ${OWNWING_HOST_NOTES:-notes.${OWNWING_DOMAIN:-ownwing.localhost}}
+      OWNWING_HOST_MCP: ${OWNWING_HOST_MCP:-mcp.${OWNWING_DOMAIN:-ownwing.localhost}}
+      OWNWING_HOST_CALENDAR: ${OWNWING_HOST_CALENDAR:-calendar.${OWNWING_DOMAIN:-ownwing.localhost}}
+      OWNWING_HOST_REMINDERS: ${OWNWING_HOST_REMINDERS:-reminders.${OWNWING_DOMAIN:-ownwing.localhost}}
+      OWNWING_HOST_CONTACTS: ${OWNWING_HOST_CONTACTS:-contacts.${OWNWING_DOMAIN:-ownwing.localhost}}
+      # `internal` (Caddy's own CA, `./ownwing ca`) or an email: certificates from Let's Encrypt
+      OWNWING_TLS: ${OWNWING_ACME_EMAIL:-internal}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # extensions' sites (written by ./ownwing) and your own (*.caddy)
+      - ${OWNWING_DATA:-./data}/caddy/sites:/etc/caddy/sites:ro
+      # certificates and the local CA
+      - ${OWNWING_DATA:-./data}/caddy/data:/data
+      - ${OWNWING_DATA:-./data}/caddy/config:/config
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:2019/config/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  # OwnWing ID: the one sign-in (apps/auth). Seeds its applications from the hosts below on its
+  # first start; extensions register from the manifests `./ownwing ext add` puts in data/id/extensions.
+  id:
+    <<: *hardened
+    profiles: [core]
+    build:
+      context: apps/auth
+      # the stack's trust crate lives outside the app's folder
+      additional_contexts:
+        crates: packages/crates
+    user: "${OWNWING_UID:-1000}:${OWNWING_GID:-1000}"
+    read_only: true
+    environment:
+      TZ: ${OWNWING_TZ:-UTC}
+      OWNWING_DOMAIN: ${OWNWING_DOMAIN:-ownwing.localhost}
+      OWNWING_APPS: ${OWNWING_APPS:-photos,files,notes,calendar,reminders,contacts}
+      # each app's public address, as browsers reach it (an extension's: compose.extensions.yaml)
+      OWNWING_HOST_ID: https://${OWNWING_HOST_ID:-id.${OWNWING_DOMAIN:-ownwing.localhost}}${OWNWING_URL_PORT:-}
+      OWNWING_HOST_PHOTOS: https://${OWNWING_HOST_PHOTOS:-photos.${OWNWING_DOMAIN:-ownwing.localhost}}${OWNWING_URL_PORT:-}
+      OWNWING_HOST_FILES: https://${OWNWING_HOST_FILES:-files.${OWNWING_DOMAIN:-ownwing.localhost}}${OWNWING_URL_PORT:-}
+      # the MCP gateway: the resource coding agents' tokens are bound to (apps/auth agents.rs)
+      OWNWING_HOST_MCP: https://${OWNWING_HOST_MCP:-mcp.${OWNWING_DOMAIN:-ownwing.localhost}}${OWNWING_URL_PORT:-}
+      OWNWING_EVENTS_PHOTOS: http://photos:8080
+      OWNWING_EVENTS_FILES: http://files:8080
+      OWNWING_HOST_NOTES: https://${OWNWING_HOST_NOTES:-notes.${OWNWING_DOMAIN:-ownwing.localhost}}${OWNWING_URL_PORT:-}
+      OWNWING_EVENTS_NOTES: http://notes:8080
+      OWNWING_HOST_CALENDAR: https://${OWNWING_HOST_CALENDAR:-calendar.${OWNWING_DOMAIN:-ownwing.localhost}}${OWNWING_URL_PORT:-}
+      OWNWING_HOST_REMINDERS: https://${OWNWING_HOST_REMINDERS:-reminders.${OWNWING_DOMAIN:-ownwing.localhost}}${OWNWING_URL_PORT:-}
+      OWNWING_EVENTS_CALENDAR: http://calendar:8080
+      OWNWING_EVENTS_REMINDERS: http://calendar:8080
+      OWNWING_HOST_CONTACTS: https://${OWNWING_HOST_CONTACTS:-contacts.${OWNWING_DOMAIN:-ownwing.localhost}}${OWNWING_URL_PORT:-}
+      OWNWING_EVENTS_CONTACTS: http://contacts:8080
+      OWNWING_PROTECTED_SITES: ${OWNWING_PROTECTED_SITES:-}
+      # App Attest for the iPhone's Face ID key (apps/auth/README.md § Configuration)
+      OWNWING_ID_APP_ID: ${OWNWING_ID_APP_ID:-}
+      OWNWING_ID_APP_ATTEST: ${OWNWING_ID_APP_ATTEST:-}
+      OWNWING_EXTENSIONS_DIR: /data/extensions
+      # how Caddy reaches it (the outpost's snippet)
+      OWNWING_ID_INTERNAL_URL: http://id:3000
+      OWNWING_ID_SIGNING_KEY_FILE: /run/secrets/signing_key
+      OWNWING_ID_SECRET_FILE: /run/secrets/session_secret
+      # the gateway's client secret (token exchange, introspection); the gateway mounts the same file
+      OWNWING_ID_MCP_SECRET_FILE: /run/secrets/mcp_client_secret
+      # the only peer whose X-Real-IP is believed (compose.proxy.yaml: your own proxy's)
+      OWNWING_PROXY_HOST: caddy
+    volumes:
+      # people, passkeys, sessions, applications, the audit log; extensions/<id>/ the manifests
+      - ${OWNWING_ID_DATA:-${OWNWING_DATA:-./data}/id}:/data
+      - ${OWNWING_ID_SECRETS:-${OWNWING_DATA:-./data}/secrets/id}:/run/secrets:ro
+      # the key to its internal routes (the app-password check): Files, Calendar and Contacts hold it too
+      - { type: bind, source: "${OWNWING_DATA:-./data}/secrets/service/id", target: /run/service/id, read_only: true, bind: { create_host_path: false } }
+    mem_limit: 128m
+    pids_limit: 64
+    healthcheck:
+      # the image has no HTTP client: bash's /dev/tcp asks for the public keys
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/3000 && printf 'GET /.well-known/jwks.json HTTP/1.0\\r\\nHost: localhost\\r\\n\\r\\n' >&3 && head -c 12 <&3 | grep -q ' 200'"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  # Files: the drive, every person's /users/<username> (apps/files)
+  files:
+    <<: *hardened
+    profiles: [core]
+    build:
+      context: apps/files
+      # the DAV layer (WebDAV at /dav/) lives outside the app's folder
+      additional_contexts:
+        crates: packages/crates
+    user: "${OWNWING_UID:-1000}:${OWNWING_GID:-1000}"
+    read_only: true
+    tmpfs: ["/tmp:size=512m"]
+    environment:
+      <<: *ownwing-id
+      FILES_PUBLIC_URL: https://${OWNWING_HOST_FILES:-files.${OWNWING_DOMAIN:-ownwing.localhost}}${OWNWING_URL_PORT:-}
+      FILES_USERS_ROOT: /users
+      FILES_USERS_LABEL: ${OWNWING_USERS_LABEL:-}
+      FILES_DATA: /data
+      FILES_TRASH_DAYS: ${FILES_TRASH_DAYS:-30}
+      FILES_LINK_NETWORKS: ${FILES_LINK_NETWORKS:-}
+      # earlier days of a folder: set only when FILES_SNAPSHOTS_DIR is (the mount below; Files reads it, never writes)
+      FILES_SNAPSHOTS: ${FILES_SNAPSHOTS_DIR:+/snapshots}
+      # Files' AI (P4): Photos' models, over Photos' private network; away when Photos isn't in the
+      # stack (search by meaning, OCR and ask then say so), ask and summaries only with compose.gpu.yaml
+      FILES_ML_URL: http://photos-ml:8000
+      # the extensions' folders in each person's home (manifest storage.perPerson): kept for their
+      # app, read-only when the app manages it (storage.managed); written by ./ownwing
+      OWNWING_APP_FOLDERS: ${OWNWING_APP_FOLDERS:-}
+      # the only peer whose X-Real-IP is believed (links answer at home only; compose.proxy.yaml: your own proxy's)
+      OWNWING_PROXY_HOST: caddy
+    volumes:
+      # create_host_path: false, so a drive missing at boot never becomes an empty folder
+      - { type: bind, source: "${OWNWING_USERS:-./users}", target: /users, bind: { create_host_path: false } }
+      - { type: bind, source: "${FILES_DATA:-${OWNWING_DATA:-./data}/files}", target: /data, bind: { create_host_path: false } }
+      # the snapshots folder, read-only; unset, the users share stands in (nothing reads it then)
+      - { type: bind, source: "${FILES_SNAPSHOTS_DIR:-${OWNWING_USERS:-./users}}", target: /snapshots, read_only: true, bind: { create_host_path: false } }
+      # the key to OwnWing ID's internal routes (WebDAV's app passwords)
+      - { type: bind, source: "${OWNWING_DATA:-./data}/secrets/service/id", target: /run/service/id, read_only: true, bind: { create_host_path: false } }
+    networks: [default, photos]
+    mem_limit: ${FILES_MEMORY:-2g}
+
+  # ------------------------------------------------------------------------------- notes
+  # Notes: rich-text notes, one database per person (apps/notes)
+  notes:
+    <<: *hardened
+    profiles: [notes]
+    build: apps/notes
+    user: "${OWNWING_UID:-1000}:${OWNWING_GID:-1000}"
+    read_only: true
+    tmpfs: ["/tmp:size=256m"]
+    environment:
+      <<: *ownwing-id
+      NOTES_PUBLIC_URL: https://${OWNWING_HOST_NOTES:-notes.${OWNWING_DOMAIN:-ownwing.localhost}}${OWNWING_URL_PORT:-}
+      NOTES_DATA: /data
+      NOTES_TRASH_DAYS: ${NOTES_TRASH_DAYS:-30}
+    volumes:
+      # people/<sub>/ each person's notes.db and attachments/; notes.db: sessions and sharing
+      - { type: bind, source: "${NOTES_DATA:-${OWNWING_DATA:-./data}/notes}", target: /data, bind: { create_host_path: false } }
+    mem_limit: ${NOTES_MEMORY:-512m}
+  # ------------------------------------------------------------------------------- mcp
+  # The MCP gateway (apps/mcp): one MCP server for coding agents at mcp.<domain>, in front of every
+  # app's own /mcp (reached on this network, never through Caddy). Holds no data.
+  mcp:
+    <<: *hardened
+    profiles: [mcp]
+    build:
+      context: apps/mcp
+      additional_contexts:
+        sdk: packages/sdk
+    user: "${OWNWING_UID:-1000}:${OWNWING_GID:-1000}"
+    read_only: true
+    environment:
+      <<: *ownwing-id
+      OWNWING_ID_INTERNAL_URL: http://id:3000
+      # the gateway's client secret at OwnWing ID (token exchange, introspection): made by ./ownwing init
+      OWNWING_MCP_CLIENT_SECRET_FILE: /run/secrets/mcp_client_secret
+      OWNWING_MCP_PUBLIC_URL: https://${OWNWING_HOST_MCP:-mcp.${OWNWING_DOMAIN:-ownwing.localhost}}${OWNWING_URL_PORT:-}
+      OWNWING_MCP_MAX_TEXT_KB: ${OWNWING_MCP_MAX_TEXT_KB:-256}
+      OWNWING_MCP_MAX_UPLOAD_MB: ${OWNWING_MCP_MAX_UPLOAD_MB:-25}
+      OWNWING_MCP_RATE_PER_MINUTE: ${OWNWING_MCP_RATE_PER_MINUTE:-120}
+      OWNWING_MCP_TIMEOUT_SECONDS: ${OWNWING_MCP_TIMEOUT_SECONDS:-60}
+    volumes:
+      - { type: bind, source: "${OWNWING_ID_SECRETS:-${OWNWING_DATA:-./data}/secrets/id}/mcp_client_secret", target: /run/secrets/mcp_client_secret, read_only: true, bind: { create_host_path: false } }
+    mem_limit: 256m
+    pids_limit: 128
+    healthcheck:
+      # the image has no HTTP client: bash's /dev/tcp asks for /healthz
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /healthz HTTP/1.0\\r\\nHost: localhost\\r\\n\\r\\n' >&3 && head -c 12 <&3 | grep -q ' 200'"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  # ------------------------------------------------------------------------------- calendar
+  # Calendar and Reminders: one server for both hosts (apps/calendar), every calendar a folder of
+  # .ics files in its person's home (<users>/<username>/Calendar/), CalDAV for the phones' own apps
+  calendar:
+    <<: *hardened
+    profiles: [calendar]
+    build:
+      context: apps/calendar
+      # the DAV layer and the SDK live outside the app's folder
+      additional_contexts:
+        crates: packages/crates
+        sdk: packages/sdk
+    user: "${OWNWING_UID:-1000}:${OWNWING_GID:-1000}"
+    read_only: true
+    tmpfs: ["/tmp:size=64m"]
+    environment:
+      <<: *ownwing-id
+      CALENDAR_PUBLIC_URL: https://${OWNWING_HOST_CALENDAR:-calendar.${OWNWING_DOMAIN:-ownwing.localhost}}${OWNWING_URL_PORT:-}
+      REMINDERS_PUBLIC_URL: https://${OWNWING_HOST_REMINDERS:-reminders.${OWNWING_DOMAIN:-ownwing.localhost}}${OWNWING_URL_PORT:-}
+      CALENDAR_USERS_ROOT: /users
+      CALENDAR_DATA: /data
+      CALENDAR_SUBSCRIPTION_MINUTES: ${CALENDAR_SUBSCRIPTION_MINUTES:-60}
+      # the Birthdays calendar asks Contacts (the service network only; no Contacts: no birthdays)
+      CALENDAR_CONTACTS_URL: http://contacts:8080
+      # app passwords (CalDAV), checked on the shared network, never through Caddy
+      OWNWING_ID_APP_PASSWORDS_URL: http://id:3000/internal/app-passwords/verify
+      OWNWING_PROXY_HOST: caddy
+    volumes:
+      - { type: bind, source: "${OWNWING_USERS:-./users}", target: /users, bind: { create_host_path: false } }
+      - { type: bind, source: "${CALENDAR_DATA:-${OWNWING_DATA:-./data}/calendar}", target: /data, bind: { create_host_path: false } }
+      # the keys to OwnWing ID's internal routes (app passwords) and Contacts' (birthdays)
+      - { type: bind, source: "${OWNWING_DATA:-./data}/secrets/service/id", target: /run/service/id, read_only: true, bind: { create_host_path: false } }
+      - { type: bind, source: "${OWNWING_DATA:-./data}/secrets/service/contacts", target: /run/service/contacts, read_only: true, bind: { create_host_path: false } }
+    mem_limit: ${CALENDAR_MEMORY:-512m}
+
+  # ------------------------------------------------------------------------------- contacts
+  # Contacts: one server (apps/contacts), every address book a folder of .vcf files in its person's
+  # home (<users>/<username>/Contacts/), CardDAV for the phones' own apps; Photos' faces and Calendar's
+  # birthdays over the service network
+  contacts:
+    <<: *hardened
+    profiles: [contacts]
+    build:
+      context: apps/contacts
+      # the DAV layer and the SDK live outside the app's folder
+      additional_contexts:
+        crates: packages/crates
+        sdk: packages/sdk
+    user: "${OWNWING_UID:-1000}:${OWNWING_GID:-1000}"
+    read_only: true
+    tmpfs: ["/tmp:size=64m"]
+    environment:
+      <<: *ownwing-id
+      CONTACTS_PUBLIC_URL: https://${OWNWING_HOST_CONTACTS:-contacts.${OWNWING_DOMAIN:-ownwing.localhost}}${OWNWING_URL_PORT:-}
+      CONTACTS_USERS_ROOT: /users
+      CONTACTS_DATA: /data
+      # Photos' people and faces for "linked to Photos" (a Photos that isn't running: the link is hidden)
+      CONTACTS_PHOTOS_URL: http://photos:8080
+      # where a person's page in Photos opens for a person (the browser's address, not the network's)
+      CONTACTS_PHOTOS_PUBLIC_URL: https://${OWNWING_HOST_PHOTOS:-photos.${OWNWING_DOMAIN:-ownwing.localhost}}${OWNWING_URL_PORT:-}
+      # app passwords (CardDAV), checked on the shared network, never through Caddy
+      OWNWING_ID_APP_PASSWORDS_URL: http://id:3000/internal/app-passwords/verify
+      OWNWING_PROXY_HOST: caddy
+    volumes:
+      - { type: bind, source: "${OWNWING_USERS:-./users}", target: /users, bind: { create_host_path: false } }
+      - { type: bind, source: "${CONTACTS_DATA:-${OWNWING_DATA:-./data}/contacts}", target: /data, bind: { create_host_path: false } }
+      # the key to its own internal routes (Calendar holds it too), and to OwnWing ID's (app
+      # passwords) and Photos' (people and faces)
+      - { type: bind, source: "${OWNWING_DATA:-./data}/secrets/service/contacts", target: /run/service/contacts, read_only: true, bind: { create_host_path: false } }
+      - { type: bind, source: "${OWNWING_DATA:-./data}/secrets/service/id", target: /run/service/id, read_only: true, bind: { create_host_path: false } }
+      - { type: bind, source: "${OWNWING_DATA:-./data}/secrets/service/photos", target: /run/service/photos, read_only: true, bind: { create_host_path: false } }
+    mem_limit: ${CONTACTS_MEMORY:-256m}
+
+  # ------------------------------------------------------------------------------- photos
+  # Photos: a gateway in front of one library process per person (apps/photos)
+  photos:
+    <<: *hardened
+    profiles: [photos]
+    build:
+      context: apps/photos
+      # the stack's trust crate lives outside the app's folder
+      additional_contexts:
+        crates: packages/crates
+    command: ["photos", "gateway"]
+    user: "${OWNWING_UID:-1000}:${OWNWING_GID:-1000}"
+    read_only: true
+    tmpfs: ["/tmp:size=1g"]
+    environment:
+      <<: *ownwing-id
+      PHOTOS_WORKERS: ${PHOTOS_WORKERS:-6}
+      PHOTOS_ML_URL: http://photos-ml:8000
+      PHOTOS_PLACES: /geo/places.tsv
+      PHOTOS_ALLOW_NON_BTRFS: ${PHOTOS_ALLOW_NON_BTRFS:-}
+      PHOTOS_PUBLIC_URL: https://${OWNWING_HOST_PHOTOS:-photos.${OWNWING_DOMAIN:-ownwing.localhost}}${OWNWING_URL_PORT:-}
+      PHOTOS_GATEWAY_HOME: /data/gateway
+      PHOTOS_USERS_ROOT: /users
+      PHOTOS_USERS_LABEL: ${OWNWING_USERS_LABEL:-}
+      PHOTOS_LIBRARY_LABEL: ${PHOTOS_LIBRARY_LABEL:-}
+      PHOTOS_PEOPLE_DATA: /data/libraries
+      PHOTOS_PEOPLE_DATA_ML: libraries
+      PHOTOS_PEOPLE_APPDATA: /appdata/libraries
+      # the only peer whose X-Real-IP is believed (share-link passwords; compose.proxy.yaml: your own proxy's)
+      OWNWING_PROXY_HOST: caddy
+    volumes:
+      # the owner's library: their own Photos folder
+      - { type: bind, source: "${OWNWING_USERS:-./users}/${OWNWING_OWNER:-owner}/Photos", target: /photos, bind: { create_host_path: false } }
+      - { type: bind, source: "${OWNWING_USERS:-./users}", target: /users, bind: { create_host_path: false } }
+      # trash and kept originals, on the same filesystem as the photos (moves stay renames)
+      - { type: bind, source: "${PHOTOS_APPDATA:-${OWNWING_USERS:-./users}/.ownwing/photos}", target: /appdata, bind: { create_host_path: false } }
+      # catalogues, thumbnails, sessions
+      - { type: bind, source: "${PHOTOS_DATA:-${OWNWING_DATA:-./data}/photos/data}", target: /data, bind: { create_host_path: false } }
+      - { type: bind, source: "${PHOTOS_MODELS:-${OWNWING_DATA:-./data}/photos/models}/geo", target: /geo, read_only: true, bind: { create_host_path: false } }
+      - { type: bind, source: "${PHOTOS_MODELS:-${OWNWING_DATA:-./data}/photos/models}/map", target: /map, read_only: true, bind: { create_host_path: false } }
+      # the key to its internal routes (people and faces): Contacts holds it too
+      - { type: bind, source: "${OWNWING_DATA:-./data}/secrets/service/photos", target: /run/service/photos, read_only: true, bind: { create_host_path: false } }
+    networks: [default, photos]
+    depends_on:
+      photos-ml: { condition: service_started }
+    mem_limit: ${PHOTOS_MEMORY:-6g}
+
+  # the models (OpenVINO, CPU unless compose.gpu.yaml): search, translation, faces, OCR; Files' AI too
+  # (its documents' vectors, and with a GPU its language model). Internal only.
+  photos-ml:
+    <<: *hardened
+    profiles: [photos]
+    build: apps/photos/ml
+    user: "${OWNWING_UID:-1000}:${OWNWING_GID:-1000}"
+    read_only: true
+    tmpfs: ["/tmp:size=512m"]
+    environment:
+      DEVICE: CPU
+      IDLE_GPU_SECONDS: "300"
+      IDLE_CPU_SECONDS: "3600"
+    volumes:
+      - { type: bind, source: "${PHOTOS_MODELS:-${OWNWING_DATA:-./data}/photos/models}", target: /models, bind: { create_host_path: false } }
+      - { type: bind, source: "${PHOTOS_DATA:-${OWNWING_DATA:-./data}/photos/data}", target: /data, read_only: true, bind: { create_host_path: false } }
+    networks: [photos]
+    mem_limit: ${PHOTOS_ML_MEMORY:-10g}
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+
+networks:
+  # the one shared network: Caddy, OwnWing ID, the apps and every extension
+  default:
+    name: ${COMPOSE_PROJECT_NAME:-ownwing}
+  # private back rooms: no route to the outside world
+  photos:
+    internal: true

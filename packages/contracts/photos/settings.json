@@ -1,0 +1,23 @@
+{
+ "library": {
+  "albums": 0,
+  "last_scan": 1764944599,
+  "missing": 11,
+  "path": "/users/alex/Photos",
+  "people": 3,
+  "photos": 226,
+  "shares": 1,
+  "trashed": 3,
+  "videos": 34
+ },
+ "ml": true,
+ "nightly_hour": 1,
+ "started": 1764944599,
+ "storage": {
+  "catalog": 3203072,
+  "thumbnails": 154406186,
+  "videos": 26079751
+ },
+ "trash_days": 30,
+ "version": "0.1.0"
+}

@@ -1,0 +1,160 @@
+{
+ "lines": [
+  {
+   "id": "q01",
+   "act": "problem",
+   "voice": "narrator-m",
+   "text": "Your phone says storage full. Again. And the price just went up."
+  },
+  {
+   "id": "m01",
+   "act": "problem",
+   "voice": "narrator-m",
+   "text": "Sound familiar? Your photos and files live in someone else's cloud, under their rules."
+  },
+  {
+   "id": "q02",
+   "act": "problem",
+   "voice": "narrator-m",
+   "text": "One photo gets flagged, and the whole account is gone. Twelve years of pictures."
+  },
+  {
+   "id": "q03",
+   "act": "problem",
+   "voice": "narrator-m",
+   "text": "Now their AI is reading your documents. Nobody asked for that."
+  },
+  {
+   "id": "m02",
+   "act": "problem",
+   "voice": "narrator-m",
+   "text": "Leaving is hard by design, and half the family is on a different phone."
+  },
+  {
+   "id": "q04",
+   "act": "problem",
+   "voice": "narrator-m",
+   "text": "So you run a home server. But every app means redoing the plumbing: ten apps, ten logins, and every update breaks something."
+  },
+  {
+   "id": "m03",
+   "act": "solution",
+   "voice": "narrator-m",
+   "text": "Meet OwnWing. Your agentic private cloud, running at home, on hardware you own."
+  },
+  {
+   "id": "m04",
+   "act": "solution",
+   "voice": "narrator-m",
+   "text": "It starts with six apps your family uses every day: Photos, Files, Calendar, Reminders, Contacts and Notes. They're only the start: your coding agent builds the custom apps your family needs."
+  },
+  {
+   "id": "m05",
+   "act": "solution",
+   "voice": "narrator-m",
+   "text": "Photos backs up every picture and video from every phone, automatically, in full quality."
+  },
+  {
+   "id": "m06",
+   "act": "solution",
+   "voice": "narrator-m",
+   "text": "It finds the faces of the people you love and the places you've been, builds memories from your best days, and shares albums in one family library everyone adds to. All on your own disk."
+  },
+  {
+   "id": "m07",
+   "act": "solution",
+   "voice": "narrator-m",
+   "text": "Files is your drive. Share a folder with the family, or send a link to anyone at home."
+  },
+  {
+   "id": "m08",
+   "act": "solution",
+   "voice": "narrator-m",
+   "text": "Every version is kept, so nothing is lost. Private papers go in the Vault, which only opens once you prove it's you."
+  },
+  {
+   "id": "m09",
+   "act": "solution",
+   "voice": "narrator-m",
+   "text": "Search finds the words inside your documents, and AI search understands what you mean, running on your own hardware."
+  },
+  {
+   "id": "m10",
+   "act": "solution",
+   "voice": "narrator-m",
+   "text": "Your files show up in Finder, File Explorer and the phones' file pickers, under a name of your own."
+  },
+  {
+   "id": "m11",
+   "act": "solution",
+   "voice": "narrator-m",
+   "text": "Calendar, Reminders and Contacts sync with the apps already on your phone: the family calendar, the grocery list, every birthday. Bring your Google or Outlook calendar along."
+  },
+  {
+   "id": "m12",
+   "act": "solution",
+   "voice": "narrator-m",
+   "text": "Notes are written together, live, and keep working offline. Bring your notes from Notion, Evernote or Google Keep."
+  },
+  {
+   "id": "m13",
+   "act": "solution",
+   "voice": "narrator-m",
+   "text": "Everyone signs in once: Face ID, Touch ID, Windows Hello, a fingerprint, whatever quick sign-in their device supports. Each person gets their own account."
+  },
+  {
+   "id": "m14",
+   "act": "solution",
+   "voice": "narrator-m",
+   "text": "Native apps for the web, iPhone, Android, Mac and Windows, in fifty-three languages. Free and open source."
+  },
+  {
+   "id": "m15",
+   "act": "solution",
+   "voice": "narrator-m",
+   "text": "Setup is one command: N-P-X OwnWing install. Your coding agent asks a few questions and does the rest, on a laptop, a server or a NAS."
+  },
+  {
+   "id": "m16",
+   "act": "solution",
+   "voice": "narrator-m",
+   "text": "And here's the best part. Need an app that doesn't exist yet? Just describe it."
+  },
+  {
+   "id": "q05",
+   "act": "solution",
+   "voice": "narrator-m",
+   "text": "An app that plans my meals and tracks my gym workouts."
+  },
+  {
+   "id": "m17",
+   "act": "solution",
+   "voice": "narrator-m",
+   "text": "Your coding agent builds it as an OwnWing app: on the web, on iPhone and on Android, signed in, right in your launcher."
+  },
+  {
+   "id": "m18",
+   "act": "solution",
+   "voice": "narrator-m",
+   "text": "Today's meals with calories and macros, the day's workout with sets and reps, and charts of your progress. One sentence, and it runs on every device, with nothing extra to install."
+  },
+  {
+   "id": "m19",
+   "act": "solution",
+   "voice": "narrator-m",
+   "text": "Underneath, a fast engine written in Rust keeps it quick and light, even on a small box."
+  },
+  {
+   "id": "m20",
+   "act": "solution",
+   "voice": "narrator-m",
+   "text": "And your agent can work inside your apps for you, over M-C-P. Ask it to put dinner at Grandma's on Saturday, and it's done."
+  },
+  {
+   "id": "m21",
+   "act": "solution",
+   "voice": "narrator-m",
+   "text": "OwnWing. Your agentic private cloud."
+  }
+ ]
+}

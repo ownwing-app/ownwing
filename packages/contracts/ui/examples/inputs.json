@@ -1,0 +1,111 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "title": "New expense",
+  "state": { "clientQuery": "", "saving": false },
+  "data": {
+    "clients": { "url": "='/api/clients?q=' + urlEncode(state.clientQuery)", "select": "items" },
+    "recent": {
+      "value": [
+        { "id": "c1", "name": "Sample Client Ltd", "city": "Lyon", "tint": "blue", "spent": 1240 },
+        { "id": "c2", "name": "Northwind Example", "city": "Brussels", "tint": "orange", "spent": 365.5 },
+        { "id": "c3", "name": "alpha Example", "city": "Geneva", "tint": "green", "spent": 90 }
+      ]
+    }
+  },
+  "body": {
+    "type": "form",
+    "id": "expense",
+    "children": [
+      {
+        "type": "section",
+        "header": "Receipt",
+        "footer": "The camera opens straight away; a long contract is scanned into one PDF.",
+        "children": [
+          { "type": "field", "kind": "photo", "name": "receipt", "label": "Receipt photo", "source": "camera", "accept": ["image/jpeg", "image/heic"], "required": true },
+          { "type": "field", "kind": "photo", "name": "contract", "label": "Signed contract", "scan": true, "scanFormat": "pdf" },
+          { "type": "button", "label": "Take the photo again", "icon": "camera", "style": "plain", "action": { "do": "capture", "field": "expense.receipt" } }
+        ]
+      },
+      {
+        "type": "section",
+        "header": "Details",
+        "children": [
+          { "type": "field", "kind": "text", "name": "label", "label": "What for", "placeholder": "Train to Lyon", "required": true, "maxLength": 200 },
+          { "type": "field", "kind": "number", "name": "amount", "label": "Amount", "placeholder": "0.00", "min": 0, "step": 0.01, "required": true },
+          {
+            "type": "field", "kind": "picker", "name": "client", "label": "Client", "placeholder": "Search clients",
+            "searchable": true, "search": "clientQuery",
+            "optionsFrom": { "source": "clients", "value": "=item.id", "label": "=item.name", "subtitle": "=item.city" },
+            "help": "Type a few letters: the server looks the clients up."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "header": "Send a copy",
+        "children": [
+          {
+            "type": "field", "kind": "tokens", "name": "to", "label": "To", "placeholder": "name@example.com",
+            "tokenKind": "email", "maxItems": 10,
+            "suggestions": [
+              { "value": "ada@example.com", "label": "Ada Lovelace" },
+              { "value": "accounts@example.com", "label": "Accounts" },
+              { "value": "alice@example.com", "label": "Alice Martin" }
+            ],
+            "help": "Press Enter or a comma after each address."
+          },
+          {
+            "type": "field", "kind": "secret", "name": "password", "label": "Your password", "autocomplete": "current-password",
+            "minLength": 8, "maxLength": 200,
+            "help": "Sending from your own address asks for your mail password once."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "header": "Recent clients",
+        "children": [
+          {
+            "type": "repeat", "items": "=data.recent", "as": "client", "key": "=client.id",
+            "template": {
+              "type": "row",
+              "title": "=client.name",
+              "subtitle": "=client.city",
+              "value": "=formatNumber(client.spent, {style: 'currency', currency: 'EUR'})",
+              "accessory": "chevron",
+              "leading": {
+                "type": "zstack", "width": 36, "height": 36,
+                "children": [
+                  { "type": "shape", "shape": "circle", "fill": "=client.tint" },
+                  { "type": "text", "text": "=upper(slice(client.name, 0, 1))", "style": "headline", "weight": "bold", "color": "#FFFFFF", "a11y": { "hidden": true } }
+                ]
+              },
+              "onTap": { "do": "navigate", "to": "='/api/ui/clients/' + client.id" }
+            }
+          }
+        ]
+      }
+    ],
+    "submit": {
+      "label": "Save",
+      "action": {
+        "do": "http",
+        "path": "/api/expenses",
+        "encoding": "multipart",
+        "busy": "saving",
+        "body": {
+          "label": "=trim(form.label)",
+          "amount": "=form.amount",
+          "client": "=form.client",
+          "to": "=form.to",
+          "password": "=form.password",
+          "receipt": "=form.receipt",
+          "contract": "=form.contract"
+        },
+        "then": [ { "do": "toast", "message": "Expense saved.", "style": "success" }, { "do": "back" } ],
+        "catch": { "do": "toast", "message": "=coalesce(result.body.error, 'Not saved.')", "style": "error" }
+      }
+    }
+  }
+}

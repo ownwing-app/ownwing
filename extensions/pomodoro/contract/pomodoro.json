@@ -1,0 +1,12 @@
+{
+  "now": 1765012045000,
+  "settings": { "focus": 25, "short": 5, "long": 15, "longEvery": 4, "autoStartBreaks": false, "autoStartFocus": false, "dailyGoal": 8, "focusSound": "brown", "soundVolume": 0.4, "endSound": true },
+  "timer": { "phase": "focus", "status": "running", "startedAt": 1765010845000, "endsAt": 1765012345000, "remaining": 300000, "total": 1500000, "round": 1, "taskId": "Lp4sN6wBe1Kf", "next": "short" },
+  "currentTask": { "id": "Lp4sN6wBe1Kf", "title": "Write the report", "estimate": 4, "done": 1, "completed": false, "notes": "Two pages, for Friday", "createdAt": 1764950400000, "completedAt": null },
+  "tasks": [
+    { "id": "Lp4sN6wBe1Kf", "title": "Write the report", "estimate": 4, "done": 1, "completed": false, "notes": "Two pages, for Friday", "createdAt": 1764950400000, "completedAt": null },
+    { "id": "Xb3kP9qLw2Za", "title": "Answer the school", "estimate": 1, "done": 1, "completed": true, "notes": "", "createdAt": 1764864000000, "completedAt": 1764870000000 }
+  ],
+  "today": { "pomodoros": 3, "focusMinutes": 80, "goal": 8 },
+  "streak": { "current": 4, "best": 9 }
+}

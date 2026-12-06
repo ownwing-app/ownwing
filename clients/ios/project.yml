@@ -1,0 +1,334 @@
+# OwnWing for iPhone. Generate the Xcode project with
+# `xcodegen` (brew install xcodegen); the generated OwnWing.xcodeproj is not committed. Core modules live
+# in Packages/OwnWingCore; every extension's native module (extensions/*/ios) comes in through
+# Extensions.yml, which scripts/extensions.sh writes from the extensions' manifests in this checkout
+# (git-ignored; run it before `xcodegen generate`; dev-sim.sh, install-on-iphone.sh and CI do). See tools/agent/trees/ios.md.
+#
+# Your own bundle id and Apple team: copy Config.example.xcconfig to Config.xcconfig (git-ignored)
+# and fill it in. Base.xcconfig holds the defaults and includes it when it exists.
+name: OwnWing
+include:
+  - Extensions.yml
+configFiles:
+  Debug: Base.xcconfig
+  Release: Base.xcconfig
+options:
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.1"
+    CURRENT_PROJECT_VERSION: "100100"
+    # DEVELOPMENT_TEAM comes from Config.xcconfig (or DEVELOPMENT_TEAM=… on the xcodebuild line)
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    # the app, OwnWing in the Files app and the share sheet's "Save to OwnWing" meet in these two groups:
+    # the keychain (the session the app holds for Files) and a folder (what the File Provider knows)
+    OWNWING_KEYCHAIN_GROUP: $(AppIdentifierPrefix)$(OWNWING_BUNDLE_ID)
+    OWNWING_APP_GROUP: group.$(OWNWING_BUNDLE_ID)
+packages:
+  OwnWingCore:
+    path: Packages/OwnWingCore
+targets:
+  OwnWing:
+    type: application
+    platform: iOS
+    sources:
+      - path: OwnWing
+        excludes:
+          - Resources/Locales
+      # the translations (tools/scripts/i18n/i18n build, app "ios"): a folder reference, so the bundle
+      # holds Locales/<code>.json, which OwnWingCore's I18n loads (ownwing-i18n skill)
+      - path: OwnWing/Resources/Locales
+        type: folder
+      # the live activities' attributes, control intent and faces: compiled here and in OwnWingLive (ActivityKit and
+      # App Intents want the same types on both sides)
+      - path: Live/Shared
+    dependencies:
+      - package: OwnWingCore
+        product: OwnWingCore
+      - package: OwnWingCore
+        product: OwnWingUI
+      - package: OwnWingCore
+        product: PhotosCore
+      - package: OwnWingCore
+        product: PhotosFeature
+      - package: OwnWingCore
+        product: FilesCore
+      - package: OwnWingCore
+        product: FilesFeature
+      - package: OwnWingCore
+        product: NotesCore
+      - package: OwnWingCore
+        product: NotesFeature
+      - package: OwnWingCore
+        product: CalendarCore
+      - package: OwnWingCore
+        product: CalendarFeature
+      - package: OwnWingCore
+        product: RemindersCore
+      - package: OwnWingCore
+        product: RemindersFeature
+      - package: OwnWingCore
+        product: ContactsCore
+      - package: OwnWingCore
+        product: ContactsFeature
+      - package: OwnWingCore
+        product: UICore
+      - package: OwnWingCore
+        product: UIFeature
+      - target: OwnWingFiles
+        embed: true
+      - target: OwnWingShare
+        embed: true
+      - target: OwnWingLive
+        embed: true
+    info:
+      path: OwnWing/Info.plist
+      properties:
+        CFBundleDisplayName: OwnWing
+        # every language OwnWing speaks, so iOS lists them under Settings › OwnWing › Language and
+        # Bundle.main.preferredLocalizations picks one; written by `tools/scripts/i18n/i18n build`
+        CFBundleLocalizations:
+          # <locales>
+          - "en"
+          - "ar"
+          - "ast"
+          - "be"
+          - "bg"
+          - "ca"
+          - "cs"
+          - "da"
+          - "de"
+          - "de-DE"
+          - "el"
+          - "en-GB"
+          - "es"
+          - "es-MX"
+          - "et-EE"
+          - "eu"
+          - "fa"
+          - "fi"
+          - "fr"
+          - "ga"
+          - "gl"
+          - "hr"
+          - "hu"
+          - "id"
+          - "is"
+          - "it"
+          - "ja"
+          - "ka"
+          - "ko"
+          - "lo"
+          - "lt-LT"
+          - "mk"
+          - "mn"
+          - "nb"
+          - "nl"
+          - "pl"
+          - "pt-BR"
+          - "pt-PT"
+          - "ro"
+          - "ru"
+          - "sk"
+          - "sl"
+          - "sr"
+          - "sv"
+          - "sw"
+          - "th"
+          - "tr"
+          - "ug"
+          - "uk"
+          - "uz"
+          - "vi"
+          - "zh-Hans-CN"
+          - "zh-Hant-HK"
+          - "zh-Hant-TW"
+          # </locales>
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen:
+          UIColorName: ""
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSPhotoLibraryAddUsageDescription: OwnWing saves the photos and videos you choose from OwnWing Photos into your photo library, at full quality.
+        NSPhotoLibraryUsageDescription: OwnWing Photos backs up your photos and videos to your own server, at full quality. Nothing goes anywhere else.
+        UIBackgroundModes:
+          - fetch
+          - processing
+          # a live activity's focus sound keeps playing on the Lock Screen (packages/contracts/ui/README.md § 2.2)
+          - audio
+        # the adaptive extensions' live activities: the Lock Screen and the Dynamic Island (OwnWingLive)
+        NSSupportsLiveActivities: true
+        # ownwing://live?ext=…&path=…: a tap on a Live Activity opens its extension's screen
+        CFBundleURLTypes:
+          - CFBundleURLName: $(PRODUCT_BUNDLE_IDENTIFIER).live
+            CFBundleURLSchemes:
+              - ownwing
+        BGTaskSchedulerPermittedIdentifiers:
+          - $(PRODUCT_BUNDLE_IDENTIFIER).photos.backup.process
+          - $(PRODUCT_BUNDLE_IDENTIFIER).photos.backup.refresh
+          - $(PRODUCT_BUNDLE_IDENTIFIER).photos.backup.now.*
+        NSCameraUsageDescription: OwnWing uses the camera to scan documents and take photos, for a note in Notes, a PDF in Files or a form in one of your apps.
+        OwnWingAppBundleID: $(PRODUCT_BUNDLE_IDENTIFIER)
+        OwnWingKeychainGroup: $(OWNWING_KEYCHAIN_GROUP)
+        OwnWingAppGroup: $(OWNWING_APP_GROUP)
+        NSFaceIDUsageDescription: OwnWing checks it's you before it opens, so your photos, files and everything else stay yours.
+        NSLocalNetworkUsageDescription: OwnWing talks to your own server (Photos, Files and your other apps) when it is on your network.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(OWNWING_BUNDLE_ID)
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: Entitlements/OwnWing.entitlements
+  # OwnWing in the Files app (tools/agent/trees/ios.md § Files on the iPhone): a replicated File Provider on
+  # the session the app holds; the Vault is never listed
+  OwnWingFiles:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: FileProvider
+      - path: OwnWing/Resources/Locales
+        type: folder
+    dependencies:
+      - package: OwnWingCore
+        product: OwnWingCore
+      - package: OwnWingCore
+        product: FilesCore
+    info:
+      path: FileProvider/Info.plist
+      properties:
+        CFBundleDisplayName: OwnWing
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        OwnWingAppBundleID: $(OWNWING_BUNDLE_ID)
+        OwnWingKeychainGroup: $(OWNWING_KEYCHAIN_GROUP)
+        OwnWingAppGroup: $(OWNWING_APP_GROUP)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.fileprovider-nonui
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).FileProviderExtension
+          NSExtensionFileProviderDocumentGroup: $(OWNWING_APP_GROUP)
+          NSExtensionFileProviderSupportsEnumeration: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(OWNWING_BUNDLE_ID).files
+        PRODUCT_NAME: OwnWingFiles
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: Entitlements/OwnWingFiles.entitlements
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+  # "Save to OwnWing" in the share sheet: files, photos and videos into a folder of the drive
+  OwnWingShare:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: ShareExtension
+      - path: OwnWing/Resources/Locales
+        type: folder
+    dependencies:
+      - package: OwnWingCore
+        product: OwnWingCore
+      - package: OwnWingCore
+        product: FilesCore
+    info:
+      path: ShareExtension/Info.plist
+      properties:
+        CFBundleDisplayName: OwnWing
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        OwnWingAppBundleID: $(OWNWING_BUNDLE_ID)
+        OwnWingKeychainGroup: $(OWNWING_KEYCHAIN_GROUP)
+        OwnWingAppGroup: $(OWNWING_APP_GROUP)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareViewController
+          NSExtensionAttributes:
+            NSExtensionActivationRule:
+              NSExtensionActivationSupportsFileWithMaxCount: 50
+              NSExtensionActivationSupportsImageWithMaxCount: 50
+              NSExtensionActivationSupportsMovieWithMaxCount: 20
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(OWNWING_BUNDLE_ID).share
+        PRODUCT_NAME: OwnWingShare
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: Entitlements/OwnWingShare.entitlements
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+  # The adaptive extensions' Live Activities (tools/agent/trees/ios.md § Live activities): the Lock Screen and the
+  # Dynamic Island, drawn from what the app sends (LiveCenter); its buttons run OwnWingLiveControlIntent in the app
+  OwnWingLive:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Live
+    dependencies:
+      - package: OwnWingCore
+        product: OwnWingCore
+      - package: OwnWingCore
+        product: UICore
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
+      - sdk: ActivityKit.framework
+    info:
+      path: Live/Widget/Info.plist
+      properties:
+        CFBundleDisplayName: OwnWing
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(OWNWING_BUNDLE_ID).live
+        PRODUCT_NAME: OwnWingLive
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+  OwnWingUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: OwnWingUITests
+    dependencies:
+      - target: OwnWing
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(OWNWING_BUNDLE_ID).uitests
+        TEST_TARGET_NAME: OwnWing
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+schemes:
+  OwnWing:
+    build:
+      targets:
+        OwnWing: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - OwnWingUITests
+    archive:
+      config: Release

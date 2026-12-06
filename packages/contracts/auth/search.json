@@ -1,0 +1,90 @@
+{
+  "ok": true,
+  "data": {
+    "groups": [
+      {
+        "app": "photos",
+        "name": "Photos",
+        "url": "https://photos.example.com",
+        "items": [
+          {
+            "id": "7",
+            "title": "IMG_2011.jpg",
+            "kind": "photo",
+            "url": "https://photos.example.com/search?q=lease&photo=7",
+            "subtitle": "2026-11-02 · Lyon, France",
+            "date": 1792940246941,
+            "thumb": "/api/hub/thumb?app=photos&path=%2Ft%2F00000000000000a7%2Fs"
+          }
+        ]
+      },
+      {
+        "app": "files",
+        "name": "Files",
+        "url": "https://files.example.com",
+        "items": [
+          {
+            "id": "42",
+            "title": "Lease 2026.pdf",
+            "kind": "pdf",
+            "url": "https://files.example.com/drive/3?open=42",
+            "subtitle": "Documents / Home",
+            "date": 1792940246941
+          },
+          {
+            "id": "3",
+            "title": "Lease",
+            "kind": "folder",
+            "url": "https://files.example.com/drive/3",
+            "subtitle": "Documents"
+          }
+        ]
+      },
+      {
+        "app": "notes",
+        "name": "Notes",
+        "url": "https://notes.example.com",
+        "items": [
+          {
+            "id": "n1",
+            "title": "Lease renewal checklist",
+            "kind": "note",
+            "url": "https://notes.example.com/n/n1",
+            "subtitle": "Home",
+            "date": 1792940246941
+          }
+        ]
+      },
+      {
+        "app": "calendar",
+        "name": "Calendar",
+        "url": "https://calendar.example.com",
+        "items": [
+          {
+            "id": "alex/calendar/e3",
+            "title": "Lease signing",
+            "kind": "event",
+            "url": "https://calendar.example.com/event/alex/calendar/e3",
+            "subtitle": "Agency · 12 Main Street",
+            "date": 1793030400000
+          }
+        ]
+      },
+      {
+        "app": "reminders",
+        "name": "Reminders",
+        "url": "https://reminders.example.com",
+        "items": [
+          {
+            "id": "r1",
+            "title": "Call the landlord about the lease",
+            "kind": "reminder",
+            "url": "https://reminders.example.com/list/alex/home/r1",
+            "subtitle": "Home"
+          }
+        ]
+      }
+    ],
+    "unavailable": []
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "title": "Overview",
+  "state": { "range": "month" },
+  "data": {
+    "stats": { "url": "='/api/stats?range=' + state.range", "interval": 300, "on": ["expenses"] },
+    "recent": { "url": "/api/expenses?limit=5", "select": "items", "on": ["expenses"] }
+  },
+  "events": { "url": "/api/ui/events" },
+  "body": {
+    "type": "scroll",
+    "onRefresh": { "do": "refresh" },
+    "children": [
+      {
+        "type": "vstack",
+        "spacing": "lg",
+        "padding": "lg",
+        "maxWidth": "readable",
+        "children": [
+          { "type": "segmented", "bind": "range",
+            "options": [ { "value": "week", "label": "Week" }, { "value": "month", "label": "Month" }, { "value": "year", "label": "Year" } ] },
+          {
+            "type": "grid",
+            "columns": "adaptive",
+            "minColumnWidth": 150,
+            "spacing": "md",
+            "children": [
+              {
+                "type": "repeat",
+                "items": "=[{label: 'Spent', value: formatNumber(data.stats.total, {style: 'currency', currency: data.stats.currency}), icon: 'creditCard', tint: 'blue'}, {label: 'Per day', value: formatNumber(data.stats.total / max(1, data.stats.days), {style: 'currency', currency: data.stats.currency}), icon: 'calendar', tint: 'orange'}, {label: 'Receipts', value: formatNumber(data.stats.count), icon: 'doc', tint: 'green'}, {label: 'Change', value: formatNumber(data.stats.change, {style: 'percent', sign: 'always'}), icon: 'chartLine', tint: if(data.stats.change > 0, 'red', 'green')}]",
+                "as": "tile",
+                "key": "=tile.label",
+                "template": {
+                  "type": "vstack", "align": "start", "spacing": "xs", "padding": "md", "background": "surface", "cornerRadius": "card",
+                  "a11y": { "label": "=tile.label + ': ' + tile.value" },
+                  "children": [
+                    { "type": "icon", "name": "=tile.icon", "color": "=tile.tint", "size": 20 },
+                    { "type": "text", "text": "=tile.value", "style": "title2", "weight": "bold", "monospacedDigits": true, "lines": 1 },
+                    { "type": "text", "text": "=tile.label", "style": "footnote", "color": "ink3" }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "type": "vstack", "align": "stretch", "spacing": "sm", "padding": "md", "background": "surface", "cornerRadius": "card",
+            "children": [
+              { "type": "text", "text": "Spending", "style": "headline" },
+              { "type": "chart", "kind": "area", "data": "=data.stats.byDay", "x": "=item.day", "y": "=item.total", "xType": "date", "height": 200,
+                "yFormat": { "style": "compact" }, "colors": ["accent"], "a11y": { "label": "Spending per day" } }
+            ]
+          },
+          {
+            "type": "grid", "columns": "adaptive", "minColumnWidth": 280, "spacing": "md",
+            "children": [
+              {
+                "type": "vstack", "align": "stretch", "spacing": "sm", "padding": "md", "background": "surface", "cornerRadius": "card",
+                "children": [
+                  { "type": "text", "text": "By category", "style": "headline" },
+                  { "type": "chart", "kind": "pie", "data": "=data.stats.byCategory", "x": "=item.name", "y": "=item.total", "legend": true, "height": 220,
+                    "a11y": { "label": "Spending by category" } }
+                ]
+              },
+              {
+                "type": "vstack", "align": "stretch", "spacing": "sm", "padding": "md", "background": "surface", "cornerRadius": "card",
+                "children": [
+                  { "type": "text", "text": "Month by month", "style": "headline" },
+                  { "type": "chart", "kind": "bar", "data": "=data.stats.byMonth", "x": "=formatDate(item.month, 'monthShort')", "y": "=item.total",
+                    "series": "=item.person", "stacked": true, "legend": true, "height": 220, "a11y": { "label": "Spending per month, per person" } }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "style": "insetGrouped",
+            "children": [
+              {
+                "type": "section",
+                "header": "Recent",
+                "children": [
+                  { "type": "repeat", "items": "=data.recent", "as": "x", "key": "=x.id",
+                    "template": { "type": "row", "title": "=x.merchant", "subtitle": "=formatRelative(x.date)",
+                                  "value": "=formatNumber(x.amount, {style: 'currency', currency: x.currency})", "icon": "creditCard", "iconColor": "=x.color",
+                                  "accessory": "chevron", "onTap": { "do": "navigate", "to": "='/api/ui/expenses/' + x.id" } } }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

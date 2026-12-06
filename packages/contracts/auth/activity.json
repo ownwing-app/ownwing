@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "data": {
+    "events": [
+      {
+        "at": 1796041484975,
+        "event": "admin.create",
+        "actor": "owner",
+        "subject": "u_b3saqwhjkp",
+        "ip": "local",
+        "detail": {
+          "username": "robin",
+          "kind": "child",
+          "apps": {
+            "photos": "photos.library"
+          }
+        }
+      },
+      {
+        "at": 1796041484966,
+        "event": "admin.create",
+        "actor": "owner",
+        "subject": "u_lbymphbwja",
+        "ip": "local",
+        "detail": {
+          "username": "sam",
+          "kind": "member",
+          "apps": {
+            "photos": "photos.library"
+          }
+        }
+      },
+      {
+        "at": 1796041484939,
+        "event": "signin.passcode",
+        "actor": "owner",
+        "ip": "local",
+        "detail": {
+          "device": "other"
+        }
+      },
+      {
+        "at": 1796041362204,
+        "event": "setup.owner",
+        "actor": "owner",
+        "ip": "local"
+      }
+    ]
+  }
+}

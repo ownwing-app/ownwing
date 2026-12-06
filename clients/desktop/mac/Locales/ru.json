@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "Папки, показанные в Finder",
+  "desktop.menu.open": "Открыть в Finder",
+  "desktop.menu.pause": "Приостановить синхронизацию",
+  "desktop.menu.quit": "Завершить OwnWing",
+  "desktop.menu.resume": "Возобновить синхронизацию",
+  "desktop.menu.signout": "Выход",
+  "desktop.signin.address": "Адрес OwnWing ID",
+  "desktop.signin.button": "Войти",
+  "desktop.signin.https": "Адрес начинается с https://",
+  "desktop.status.offline": "Не удаётся подключиться к OwnWing: повторная попытка",
+  "desktop.status.paused": "Приостановлен",
+  "desktop.status.signedout": "Вы не вошли в систему",
+  "desktop.status.signinfailed": "Вход не завершён: {error}",
+  "desktop.status.uptodate": "Актуально"
+}

@@ -1,0 +1,138 @@
+{
+  "about": "Every catalog the pipeline knows (tools/scripts/i18n/i18n). `catalog`: the folder with en.json (written by `extract`) and one <code>.json per language (written by `build`). `code`: where `extract` reads t(\"id\", \"English\") calls. `runtime`: a copy of the runtime that `build` keeps identical, for an app whose Docker build can't reach packages/sdk/: packages/sdk/typescript/src/i18n.ts, or packages/sdk/rust/src/i18n.rs when the path ends in .rs (a Rust server). Add a core app here when it gets its first string; an extension lists its own in extensions/<folder>/.agents/i18n.json (paths from its folder), so this file names none (ownwing-i18n skill, references/add-app.md).",
+  "apps": [
+    {
+      "id": "id",
+      "name": "OwnWing ID (web)",
+      "catalog": "apps/auth/web/src/locales",
+      "code": ["apps/auth/web/src"],
+      "runtime": "apps/auth/web/src/i18n/runtime.ts"
+    },
+    {
+      "id": "id-server",
+      "name": "OwnWing ID (server)",
+      "catalog": "apps/auth/server/locales",
+      "code": ["apps/auth/server/src"],
+      "runtime": "apps/auth/server/src/i18n.rs"
+    },
+    {
+      "id": "files",
+      "name": "Files (web)",
+      "catalog": "apps/files/web/src/locales",
+      "code": ["apps/files/web/src"],
+      "runtime": "apps/files/web/src/i18n/runtime.ts"
+    },
+    {
+      "id": "files-server",
+      "name": "Files (the server's pages)",
+      "catalog": "apps/files/server/locales",
+      "code": ["apps/files/server/src"],
+      "runtime": "apps/files/server/src/i18n.rs"
+    },
+    {
+      "id": "notes",
+      "name": "Notes (web)",
+      "catalog": "apps/notes/web/src/locales",
+      "code": ["apps/notes/web/src"],
+      "runtime": "apps/notes/web/src/i18n/runtime.ts"
+    },
+    {
+      "id": "notes-server",
+      "name": "Notes (the server's pages)",
+      "catalog": "apps/notes/server/locales",
+      "code": ["apps/notes/server/src"],
+      "runtime": "apps/notes/server/src/i18n.rs"
+    },
+    {
+      "id": "photos",
+      "name": "Photos (web)",
+      "catalog": "apps/photos/web/src/locales",
+      "code": ["apps/photos/web/src"],
+      "runtime": "apps/photos/web/src/i18n/runtime.ts"
+    },
+    {
+      "id": "photos-server",
+      "name": "Photos (the server's pages)",
+      "catalog": "apps/photos/server/locales",
+      "code": ["apps/photos/server/src"],
+      "runtime": "apps/photos/server/src/i18n.rs"
+    },
+    {
+      "id": "calendar",
+      "name": "Calendar and Reminders (web)",
+      "catalog": "apps/calendar/web/src/locales",
+      "code": ["apps/calendar/web/src"],
+      "runtime": "apps/calendar/web/src/i18n/runtime.ts"
+    },
+    {
+      "id": "calendar-server",
+      "name": "Calendar and Reminders (the server's pages and errors)",
+      "catalog": "apps/calendar/server/locales",
+      "code": ["apps/calendar/server/src"]
+    },
+    {
+      "id": "contacts",
+      "name": "Contacts (web)",
+      "catalog": "apps/contacts/web/src/locales",
+      "code": ["apps/contacts/web/src"],
+      "runtime": "apps/contacts/web/src/i18n/runtime.ts"
+    },
+    {
+      "id": "contacts-server",
+      "name": "Contacts (the server's pages and errors)",
+      "catalog": "apps/contacts/server/locales",
+      "code": ["apps/contacts/server/src"]
+    },
+    {
+      "id": "ui-web",
+      "name": "Adaptive UI renderer (web)",
+      "catalog": "packages/sdk/react/src/locales",
+      "code": ["packages/sdk/react/src"],
+      "runtime": "packages/sdk/react/src/i18n/runtime.ts"
+    },
+    {
+      "id": "ios",
+      "name": "OwnWing for iPhone (core modules)",
+      "catalog": "clients/ios/OwnWing/Resources/Locales",
+      "code": [
+        "clients/ios/OwnWing",
+        "clients/ios/FileProvider",
+        "clients/ios/ShareExtension",
+        "clients/ios/Packages/OwnWingCore/Sources/OwnWingCore",
+        "clients/ios/Packages/OwnWingCore/Sources/OwnWingUI",
+        "clients/ios/Packages/OwnWingCore/Sources/PhotosCore",
+        "clients/ios/Packages/OwnWingCore/Sources/PhotosFeature",
+        "clients/ios/Packages/OwnWingCore/Sources/FilesCore",
+        "clients/ios/Packages/OwnWingCore/Sources/FilesFeature",
+        "clients/ios/Packages/OwnWingCore/Sources/NotesCore",
+        "clients/ios/Packages/OwnWingCore/Sources/NotesFeature",
+        "clients/ios/Packages/OwnWingCore/Sources/CalendarCore",
+        "clients/ios/Packages/OwnWingCore/Sources/CalendarFeature",
+        "clients/ios/Packages/OwnWingCore/Sources/RemindersCore",
+        "clients/ios/Packages/OwnWingCore/Sources/RemindersFeature",
+        "clients/ios/Packages/OwnWingCore/Sources/ContactsCore",
+        "clients/ios/Packages/OwnWingCore/Sources/ContactsFeature",
+        "clients/ios/Packages/OwnWingCore/Sources/UICore",
+        "clients/ios/Packages/OwnWingCore/Sources/UIFeature"
+      ]
+    },
+    {
+      "id": "android",
+      "name": "OwnWing for Android (core modules)",
+      "catalog": "clients/android/app/src/main/assets/locales",
+      "code": ["clients/android/app/src/main/java"]
+    },
+    {
+      "id": "desktop-mac",
+      "name": "OwnWing for Mac",
+      "catalog": "clients/desktop/mac/Locales",
+      "code": ["clients/desktop/mac/App", "clients/desktop/mac/Shared", "clients/desktop/mac/FileProvider"]
+    },
+    {
+      "id": "desktop-windows",
+      "name": "OwnWing for Windows",
+      "catalog": "clients/desktop/windows/locales",
+      "code": ["clients/desktop/windows/src"]
+    }
+  ]
+}

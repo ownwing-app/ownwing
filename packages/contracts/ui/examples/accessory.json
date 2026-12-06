@@ -1,0 +1,47 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "state": { "stopping": false },
+  "data": {
+    "running": { "url": "/api/timer/current", "on": ["timer"], "interval": 30 }
+  },
+  "events": { "url": "/api/ui/events" },
+  "cache": true,
+  "body": {
+    "type": "if",
+    "cond": "=data.running.running",
+    "then": {
+      "type": "hstack", "spacing": "sm", "align": "center", "padding": { "horizontal": "md", "vertical": "xs" },
+      "children": [
+        { "type": "icon", "name": "timer", "color": "accent", "size": 18, "a11y": { "hidden": true } },
+        {
+          "type": "button", "label": "=data.running.project", "style": "plain", "grow": 1,
+          "a11y": { "label": "='Timer running for ' + data.running.project + ', open it'" },
+          "action": { "do": "navigate", "to": "/api/ui/timer" }
+        },
+        {
+          "type": "timer",
+          "since": "=data.running.startedAt",
+          "running": true,
+          "base": "=data.running.counted",
+          "format": "hms",
+          "style": "headline",
+          "weight": "semibold",
+          "a11y": { "label": "=data.running.project" },
+          "fallback": { "type": "text", "text": "=formatDuration(data.running.counted + durationSince(data.running.startedAt), 'hm')", "style": "headline", "monospacedDigits": true }
+        },
+        {
+          "type": "button", "label": "Stop the timer", "icon": "stop", "iconOnly": true, "style": "plain",
+          "disabled": "=state.stopping",
+          "action": {
+            "do": "http", "method": "POST", "path": "/api/timer/stop", "busy": "stopping",
+            "body": { "id": "=data.running.id" },
+            "refresh": true,
+            "then": { "do": "haptic", "style": "success" },
+            "catch": { "do": "toast", "message": "=coalesce(result.body.error, 'The timer did not stop.')", "style": "error" }
+          }
+        }
+      ]
+    }
+  }
+}

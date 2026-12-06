@@ -1,0 +1,11 @@
+{
+  "all": 3,
+  "completed": 1,
+  "flagged": 1,
+  "lists": {
+    "_family/family-list": 1,
+    "alex/reminders": 2
+  },
+  "scheduled": 2,
+  "today": 1
+}

@@ -1,0 +1,1830 @@
+#!/usr/bin/env bash
+# OwnWing: your own photos, files and apps, on your own machine.
+#
+#   ./ownwing init            ask a few questions, write .env, make every secret
+#   ./ownwing up              build what's missing, start, wait until healthy, print the addresses
+#   ./ownwing help            everything else
+#
+# The stack itself is compose.yaml (+ compose.gpu.yaml, compose.extensions.yaml,
+# compose.override.yaml) and Caddyfile; this script only drives Docker Compose, so plain
+# `docker compose …` in this folder works on the same stack. Design: tools/agent/design/ownwing.md.
+# Written for bash 3.2 too (macOS): no associative arrays, no `sed -i`.
+set -euo pipefail
+
+ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+START_DIR=$PWD
+cd "$ROOT"
+ENV_FILE=$ROOT/.env
+EXAMPLE=$ROOT/.env.example
+EXT_FILE=$ROOT/compose.extensions.yaml
+MIN_COMPOSE=2.24   # include:, !reset and !override in extensions' compose files
+
+# --- output ---------------------------------------------------------------------------------------
+
+if [ -t 1 ]; then B=$'\033[1m' D=$'\033[2m' R=$'\033[31m' G=$'\033[32m' Y=$'\033[33m' N=$'\033[0m'; else B= D= R= G= Y= N=; fi
+say() { printf '%s·%s %s\n' "$D" "$N" "$*"; }
+good() { printf '%sok%s %s\n' "$G" "$N" "$*"; }
+warn() { printf '%s!%s %s\n' "$Y" "$N" "$*" >&2; }
+die() { printf '%sownwing:%s %s\n' "$R" "$N" "$*" >&2; exit 1; }
+title() { printf '\n%s%s%s\n' "$B" "$*" "$N"; }
+
+# --- .env -----------------------------------------------------------------------------------------
+
+# the value of KEY in an env file (default .env): its last line, surrounding quotes dropped, never run
+env_get() {
+  local file=${2:-$ENV_FILE}
+  [ -f "$file" ] || return 0
+  awk -v k="$1" 'index($0, k "=") == 1 { v = substr($0, length(k) + 2) } END {
+    if (v ~ /^".*"$/ || v ~ /^'\''.*'\''$/) v = substr(v, 2, length(v) - 2); print v }' "$file"
+}
+
+# set KEY=VALUE in .env: its line replaced in place, or added at the end
+env_set() {
+  local tmp
+  tmp=$(mktemp "$ROOT/.env.XXXXXX")
+  K="$1" V="$2" awk 'BEGIN { k = ENVIRON["K"]; v = ENVIRON["V"] }
+    index($0, k "=") == 1 { if (!done) print k "=" v; done = 1; next } { print }
+    END { if (!done) print k "=" v }' "$ENV_FILE" > "$tmp"
+  chmod 644 "$tmp" && mv "$tmp" "$ENV_FILE"
+}
+
+need_env() {
+  [ -f "$ENV_FILE" ] || die "there is no .env here yet: run ./ownwing init first."
+}
+
+# the settings the script itself uses, from .env (with compose.yaml's defaults)
+load() {
+  need_env
+  PROJECT=$(env_get COMPOSE_PROJECT_NAME); PROJECT=${PROJECT:-ownwing}
+  PROFILES=$(env_get COMPOSE_PROFILES); PROFILES=${PROFILES:-core,photos,notes,calendar,contacts,mcp}
+  DOMAIN=$(env_get OWNWING_DOMAIN); DOMAIN=${DOMAIN:-ownwing.localhost}
+  DATA=$(abs_path "$(env_get OWNWING_DATA)" "$ROOT/data")
+  USERS=$(abs_path "$(env_get OWNWING_USERS)" "$ROOT/users")
+  OWNER=$(env_get OWNWING_OWNER); OWNER=${OWNER:-owner}
+  HTTPS_PORT=$(env_get OWNWING_HTTPS_PORT); HTTPS_PORT=${HTTPS_PORT:-443}
+  HTTP_PORT=$(env_get OWNWING_HTTP_PORT); HTTP_PORT=${HTTP_PORT:-80}
+  RUN_UID=$(env_get OWNWING_UID); RUN_UID=${RUN_UID:-$(id -u)}
+  RUN_GID=$(env_get OWNWING_GID); RUN_GID=${RUN_GID:-$(id -g)}
+  # compose resolves relative paths against the file that names them: an extension's compose.yaml
+  # sits in its own folder, so the stack's folders are kept absolute
+  [ "$(env_get OWNWING_DATA)" = "$DATA" ] || env_set OWNWING_DATA "$DATA"
+  [ "$(env_get OWNWING_USERS)" = "$USERS" ] || env_set OWNWING_USERS "$USERS"
+  # each app's own folder: in OWNWING_DATA, unless .env puts it elsewhere; compose.yaml has the
+  # same defaults
+  ID_DATA=$(abs_path "$(env_get OWNWING_ID_DATA)" "$DATA/id")
+  ID_SECRETS=$(abs_path "$(env_get OWNWING_ID_SECRETS)" "$DATA/secrets/id")
+  FILES_DATA=$(abs_path "$(env_get FILES_DATA)" "$DATA/files")
+  PHOTOS_DATA=$(abs_path "$(env_get PHOTOS_DATA)" "$DATA/photos/data")
+  NOTES_DATA=$(abs_path "$(env_get NOTES_DATA)" "$DATA/notes")
+  CALENDAR_DATA=$(abs_path "$(env_get CALENDAR_DATA)" "$DATA/calendar")
+  CONTACTS_DATA=$(abs_path "$(env_get CONTACTS_DATA)" "$DATA/contacts")
+  # behind a proxy the install already runs (compose.proxy.yaml): no Caddy
+  PROXY_NETWORK=$(env_get OWNWING_PROXY_NETWORK)
+}
+
+# true when every app keeps its folder in OWNWING_DATA (restore puts a backup back only there)
+default_folders() {
+  [ "$ID_DATA" = "$DATA/id" ] && [ "$ID_SECRETS" = "$DATA/secrets/id" ] && [ "$FILES_DATA" = "$DATA/files" ] \
+    && [ "$PHOTOS_DATA" = "$DATA/photos/data" ] && [ "$NOTES_DATA" = "$DATA/notes" ] && [ "$CALENDAR_DATA" = "$DATA/calendar" ] \
+    && [ "$CONTACTS_DATA" = "$DATA/contacts" ]
+}
+
+# a folder that belongs to a container's user (OwnWing ID's, a database's), which this user can't look
+# into: it is there, but what it holds can only be checked from the container
+sealed() { [ -d "$1" ] && [ ! -r "$1" ]; }
+
+# an absolute path for $1 (relative to the repo), or $2 when $1 is empty
+abs_path() {
+  local p=${1:-$2}
+  case $p in /*) ;; ~/*) p=$HOME/${p#\~/} ;; *) p=$ROOT/${p#./} ;; esac
+  printf '%s\n' "${p%/}"
+}
+
+has_profile() { case ",$PROFILES," in *",$1,"*) return 0 ;; esac; return 1; }
+
+host_of() { # host_of <app> [label]: OWNWING_HOST_<APP>, else <label or app>.<domain>
+  local key v
+  key=OWNWING_HOST_$(printf '%s' "$1" | tr '[:lower:]-' '[:upper:]_')
+  v=$(env_get "$key")
+  v=${v#https://}; v=${v%%/*}
+  printf '%s\n' "${v:-${2:-$1}.$DOMAIN}"
+}
+
+url_of() { # url_of <app> [label]
+  local h; h=$(host_of "$@")
+  case $h in *:*) printf 'https://%s\n' "$h" ;; *) if [ "$HTTPS_PORT" = 443 ]; then printf 'https://%s\n' "$h"; else printf 'https://%s:%s\n' "$h" "$HTTPS_PORT"; fi ;; esac
+}
+
+# files to remove however the script ends (a half-cloned extension)
+CLEANUP=
+trap '[ -z "$CLEANUP" ] || rm -rf "$CLEANUP"' EXIT
+
+# --- docker ---------------------------------------------------------------------------------------
+
+dc() { docker compose "$@"; }
+
+need_docker() {
+  command -v docker >/dev/null 2>&1 || die "Docker isn't installed: https://docs.docker.com/get-docker/ (Docker Desktop on a Mac)."
+  docker info >/dev/null 2>&1 || die "Docker is installed but not answering: start Docker (or Docker Desktop), or add yourself to the docker group."
+  local v
+  v=$(docker compose version --short 2>/dev/null) || die "Docker Compose v2 is missing (the 'docker compose' plugin): https://docs.docker.com/compose/install/"
+  version_ge "${v#v}" "$MIN_COMPOSE" || die "Docker Compose $v is too old: OwnWing needs $MIN_COMPOSE or newer."
+}
+
+version_ge() { # version_ge 2.30.1 2.24
+  local IFS=. a b i
+  read -r -a a <<< "$1"; read -r -a b <<< "$2"
+  for i in 0 1 2; do
+    [ "${a[i]:-0}" -gt "${b[i]:-0}" ] 2>/dev/null && return 0
+    [ "${a[i]:-0}" -lt "${b[i]:-0}" ] 2>/dev/null && return 1
+  done
+  return 0
+}
+
+need_jq() { command -v jq >/dev/null 2>&1 || die "this needs jq (apt install jq, brew install jq)."; }
+
+# keep the files compose reads, the apps OwnWing ID registers and the extensions' folders Files
+# keeps for them, in step with .env
+sync_env() {
+  local files=compose.yaml apps=files
+  [ "$(env_get OWNWING_GPU)" = 1 ] && files="$files:compose.gpu.yaml"
+  [ -n "$(env_get OWNWING_PROXY_NETWORK)" ] && files="$files:compose.proxy.yaml"
+  [ -n "$(ext_dirs)" ] && files="$files:compose.extensions.yaml"
+  [ -f "$ROOT/compose.override.yaml" ] && files="$files:compose.override.yaml"
+  [ "$(env_get COMPOSE_FILE)" = "$files" ] || env_set COMPOSE_FILE "$files"
+  # the port every public address names (compose.yaml appends it): none on 443, else :<port>
+  local port=
+  [ "$HTTPS_PORT" = 443 ] || port=":$HTTPS_PORT"
+  [ "$(env_get OWNWING_URL_PORT)" = "$port" ] || env_set OWNWING_URL_PORT "$port"
+  has_profile photos && apps="photos,$apps"
+  has_profile notes && apps="$apps,notes"
+  has_profile calendar && apps="$apps,calendar,reminders"
+  has_profile contacts && apps="$apps,contacts"
+  [ "$(env_get OWNWING_APPS)" = "$apps" ] || env_set OWNWING_APPS "$apps"
+  # each app folder in people's homes: Calendar's and Contacts', and each added extension's (manifest
+  # storage.perPerson), `:ro` when the app manages it (storage.managed): Files keeps the name for it
+  # (OWNWING_APP_FOLDERS)
+  local folders= d
+  # OwnWing's own apps that keep people's data as files in their homes: Files keeps those folders for them, read only
+  has_profile calendar && folders="$folders,calendar=Calendar:ro"
+  has_profile contacts && folders="$folders,contacts=Contacts:ro"
+  if command -v jq >/dev/null 2>&1; then
+    for d in $(ext_dirs); do
+      folders="$folders$(jq -r 'select(.storage.perPerson) | ",\(.id)=\(.storage.perPerson)" + (if .storage.managed then ":ro" else "" end)' "$d/ownwing-extension.json" 2>/dev/null || true)"
+    done
+  fi
+  folders=${folders#,}
+  [ "$(env_get OWNWING_APP_FOLDERS)" = "$folders" ] || env_set OWNWING_APP_FOLDERS "$folders"
+}
+
+# the folders the stack mounts (bind mounts never create them: a drive missing at boot must not
+# turn into an empty folder)
+MADE=
+make_dirs() {
+  [ -d "$USERS" ] || die "the people's folder $USERS (OWNWING_USERS) doesn't exist. Is its drive mounted? (./ownwing init creates it on a new install.)"
+  MADE=
+  mk "$DATA" "$ID_DATA" "$FILES_DATA" "$DATA"/extensions "$ID_SECRETS"
+  has_profile notes && mk "$NOTES_DATA"
+  # extensions' manifests, in OwnWing ID's folder (one a container's user owns is left to it)
+  sealed "$ID_DATA" || mk "$ID_DATA"/extensions
+  [ -n "$PROXY_NETWORK" ] || mk "$DATA"/caddy/sites "$DATA"/caddy/data "$DATA"/caddy/config
+  mk "$DATA"/secrets && chmod 700 "$DATA"/secrets
+  if has_profile photos; then
+    local models appdata
+    models=$(env_get PHOTOS_MODELS); models=${models:-$DATA/photos/models}
+    appdata=$(env_get PHOTOS_APPDATA); appdata=${appdata:-$USERS/.ownwing/photos}
+    mk "$PHOTOS_DATA" "$models"/geo "$models"/map "$appdata" "$USERS/$OWNER/Photos"
+  fi
+  # Calendar and Reminders: their index and sessions (the calendars are .ics files in people's homes)
+  has_profile calendar && mk "$CALENDAR_DATA"
+  # Contacts: its index and sessions (the address books are .vcf files in people's homes)
+  has_profile contacts && mk "$CONTACTS_DATA"
+  # run as root with the apps' user set: the folders this run made are theirs. Never one that was
+  # already there: an existing install's folders keep their owners (a database folder belongs to
+  # its container's user, a library to its person)
+  if [ "$(id -u)" = 0 ] && [ "$RUN_UID" != 0 ] && [ -n "$MADE" ]; then
+    printf '%s\n' "$MADE" | while IFS= read -r d; do [ -z "$d" ] || chown -R "$RUN_UID:$RUN_GID" "$d"; done
+  fi
+  return 0
+}
+
+# mkdir -p for each folder, remembering in MADE the topmost one it had to make
+mk() {
+  local want d top
+  for want in "$@"; do
+    d=$want top=
+    while [ ! -d "$d" ]; do top=$d; d=$(dirname "$d"); done
+    [ -n "$top" ] || continue
+    mkdir -p "$want"
+    MADE="$MADE
+$top"
+  done
+  return 0
+}
+
+random_secret() { head -c "${1:-48}" /dev/urandom | base64 | tr -d '\n/+='; }
+
+# every secret, made once: rerunning never replaces one
+# (a secrets folder a container's user owns is never touched: it was made, and is kept, by that app)
+make_secrets() {
+  local made=
+  # first: OwnWing ID's container (its signing key, below) mounts its key
+  make_service_keys
+  sealed "$ID_SECRETS" && say "OwnWing ID's secrets: $ID_SECRETS belongs to its container's user (kept as they are)"
+  ( umask 077
+    if ! sealed "$ID_SECRETS"; then
+      mkdir -p "$ID_SECRETS"
+      [ -s "$ID_SECRETS/session_secret" ] || { random_secret 48 > "$ID_SECRETS/session_secret"; echo "OwnWing ID's session secret"; }
+      [ -s "$ID_SECRETS/mcp_client_secret" ] || { random_secret 48 > "$ID_SECRETS/mcp_client_secret"; echo "the MCP gateway's client secret"; }
+    fi
+  ) | while read -r line; do say "made $line"; done
+  if ! sealed "$ID_SECRETS" && [ ! -s "$ID_SECRETS/signing_key" ]; then
+    say "building OwnWing ID to make its signing key (the first build takes a few minutes)"
+    dc build -q id
+    # made inside the container (`ownwing-id keygen`): the key never passes through this shell
+    dc --progress quiet run --rm --no-deps -T -v "$ID_SECRETS:/out" --entrypoint sh id -c 'umask 077; [ -s /out/signing_key ] || ownwing-id keygen > /out/signing_key'
+    [ -s "$ID_SECRETS/signing_key" ] || die "OwnWing ID didn't make a signing key (see the output above)."
+    made=1
+    say "made OwnWing ID's signing key"
+  fi
+  sealed "$ID_SECRETS" || chmod 600 "$ID_SECRETS"/* 2>/dev/null || true
+  public_key "$made"
+}
+
+# The keys to the services' internal routes (/internal/), one per service that answers them:
+# secrets/service/<service>, 32 random bytes in hex, mounted by compose.yaml into that service and the
+# services that call it, never into an extension (tools/agent/design/ownwing.md § Trust inside the
+# stack). Made by init, and by up when one is missing (an install from before them); never replaced.
+SERVICE_KEYS="id photos contacts"
+make_service_keys() {
+  local dir=$DATA/secrets/service k
+  ( umask 077; mkdir -p "$dir"
+    for k in $SERVICE_KEYS; do
+      [ -s "$dir/$k" ] && continue
+      head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n' > "$dir/$k.tmp" && mv "$dir/$k.tmp" "$dir/$k"
+      echo "the key to the internal routes of $k"
+    done ) | while read -r line; do say "made $line"; done
+  # the folder (in secrets/, 700 too) keeps them from this machine's other users; the files are
+  # readable by any user so a service that runs as another user than OWNWING_UID (an install's
+  # compose.override.yaml) still reads the one file mounted into it
+  chmod 700 "$dir"; chmod 644 "$dir"/*
+  # a root run: the folder is the apps' user's
+  if [ "$(id -u)" = 0 ] && [ "$RUN_UID" != 0 ]; then chown -R "$RUN_UID:$RUN_GID" "$dir"; fi
+  return 0
+}
+
+# Behind your own proxy, the apps believe X-Real-IP only from OWNWING_PROXY_HOST: without it, from
+# nobody, and every client has the proxy's address (one shared brake for everyone, and Files' links
+# take the whole internet for the home network). Returns 1 when that is so.
+proxy_host_check() {
+  [ -n "$PROXY_NETWORK" ] || return 0
+  local host; host=$(env_get OWNWING_PROXY_HOST)
+  if [ -z "$host" ]; then
+    warn "OWNWING_PROXY_NETWORK is set but OWNWING_PROXY_HOST is empty: the apps believe no one's X-Real-IP, so every client looks like your proxy (one brake for all, Files' links open to anyone it lets in). Set OWNWING_PROXY_HOST to your proxy's container name on $PROXY_NETWORK, then ./ownwing up."
+    return 1
+  fi
+  return 0
+}
+
+# OWNWING_ID_PUBLIC_KEY in .env, derived from the signing key
+public_key() {
+  local key
+  if [ -z "${1:-}" ] && [ -n "$(env_get OWNWING_ID_PUBLIC_KEY)" ] && [ -z "${FORCE_PUBLIC_KEY:-}" ]; then return 0; fi
+  docker image inspect "$PROJECT-id" >/dev/null 2>&1 || dc build -q id
+  key=$(dc --progress quiet run --rm --no-deps -T --entrypoint sh id -c 'ownwing-id public-key < /run/secrets/signing_key' | tail -n 1 | tr -d '\r')
+  printf '%s' "$key" | grep -Eq '^[A-Za-z0-9_-]{43}$' || die "couldn't read OwnWing ID's public key (got: $key)."
+  if [ "$(env_get OWNWING_ID_PUBLIC_KEY)" != "$key" ]; then env_set OWNWING_ID_PUBLIC_KEY "$key"; say "OWNWING_ID_PUBLIC_KEY=$key (in .env)"; fi
+}
+
+# Photos and Files build on their pinned toolchain images (apps/*/dev), shared with their dev scripts
+base_images() {
+  local force=${1:-}
+  if has_profile photos && { [ -n "$force" ] || ! docker image inspect photos-dev:1 >/dev/null 2>&1; }; then
+    say "building photos-dev:1 (Photos' toolchain)"; docker build -q -t photos-dev:1 apps/photos/dev >/dev/null
+  fi
+  if [ -n "$force" ] || ! docker image inspect files-dev:1 >/dev/null 2>&1; then
+    say "building files-dev:1 (Files' toolchain)"; docker build -q -t files-dev:1 apps/files/dev >/dev/null
+  fi
+}
+
+# wait until every container is running and every health check passes, twice in a row (a
+# container that crashes at once can look "running" between two restarts). A one-shot that exited
+# 0 (an extension's init, say) is done, not down
+wait_healthy() {
+  local deadline=$(( $(date +%s) + ${OWNWING_WAIT:-900} )) last= line bad pending good_polls=0
+  while :; do
+    line=$(dc ps -a --format '{{.Service}}|{{.State}}|{{.Health}}|{{.Status}}|{{.ExitCode}}' 2>/dev/null | sort)
+    bad=$(printf '%s\n' "$line" | awk -F'|' '($2 == "exited" && $5 != 0) || $2 ~ /^(dead|restarting)$/ || $3 == "unhealthy" || $4 ~ /^Restarting/ { print $1 }')
+    pending=$(printf '%s\n' "$line" | awk -F'|' 'NF && !($2 == "exited" && $5 == 0) && ($2 != "running" || $3 == "starting" || $4 ~ /health: starting/) { print $1 }')
+    if [ -n "$bad" ]; then
+      warn "not healthy: $(echo $bad)"
+      for s in $bad; do printf '%s--- %s (last lines)%s\n' "$D" "$s" "$N"; dc logs --no-log-prefix --tail 15 "$s" 2>&1 | cut -c1-400 | sed 's/^/  /'; done
+      return 1
+    fi
+    if [ -z "$pending" ]; then
+      good_polls=$((good_polls + 1))
+      [ "$good_polls" -ge 2 ] && { good "every service is up and healthy"; return 0; }
+    else
+      good_polls=0
+    fi
+    [ "$(date +%s)" -lt "$deadline" ] || { warn "still starting after ${OWNWING_WAIT:-900}s: $(echo $pending)"; return 1; }
+    [ -z "$pending" ] || [ "$pending" = "$last" ] || say "waiting for: $(echo $pending)"
+    last=$pending
+    sleep 3
+  done
+}
+
+# OwnWing ID's one-time setup link, while nobody has an account
+setup_link() {
+  local f=$ID_DATA/setup.json link age
+  [ -f "$f" ] || return 0
+  link=$(dc logs --no-log-prefix id 2>/dev/null | grep -o "https://[^ ]*/setup#[A-Za-z0-9_-]*" | tail -n 1 || true)
+  age=$(( $(date +%s) - $(stat -c %Y "$f" 2>/dev/null || stat -f %m "$f") ))
+  # the log's link lasts 15 minutes: an older one is replaced by a new one
+  if [ -z "$link" ] || [ "$age" -gt 840 ]; then link=$(dc exec -T id ownwing-id setup-link 2>/dev/null | tail -n 1 || true); fi
+  [ -n "$link" ] || return 0
+  # OwnWing ID names the port itself (OWNWING_URL_PORT); an install from before that doesn't
+  if [ "$HTTPS_PORT" != 443 ]; then link=$(printf '%s' "$link" | sed "s#^https://\([^/:]*\)/#https://\1:$HTTPS_PORT/#"); fi
+  title "Create the owner's account (works once, for 15 minutes)"
+  printf '  %s\n' "$link"
+  printf '  %sChoose the username %s%s%s: your photos and documents are already waiting in %s.%s\n' "$D" "$B" "$OWNER" "$N$D" "$USERS/$OWNER" "$N"
+  printf '  %sA new link: ./ownwing setup-link%s\n' "$D" "$N"
+}
+
+print_urls() {
+  title "Your OwnWing"
+  printf '  %-12s %s\n' "OwnWing ID" "$(url_of id)"
+  has_profile photos && printf '  %-12s %s\n' Photos "$(url_of photos)"
+  printf '  %-12s %s\n' Files "$(url_of files)"
+  has_profile notes && printf '  %-12s %s\n' Notes "$(url_of notes)"
+  has_profile mcp && printf '  %-12s %s\n' MCP "$(url_of mcp)/mcp"
+  has_profile calendar && printf '  %-12s %s\n' Calendar "$(url_of calendar)" && printf '  %-12s %s\n' Reminders "$(url_of reminders)"
+  has_profile contacts && printf '  %-12s %s\n' Contacts "$(url_of contacts)"
+  local e name
+  for e in $(ext_ids); do
+    name=$(jq -r '.name' "$(ext_dir "$e")/ownwing-extension.json" 2>/dev/null || echo "$e")
+    printf '  %-12s %s\n' "$name" "$(url_of "$e" "$(ext_label "$e")")"
+  done
+  if [ -n "$PROXY_NETWORK" ]; then
+    printf '  %sBehind your own proxy (on %s): each address needs a proxy host there.%s\n' "$D" "$PROXY_NETWORK" "$N"
+  elif [ -z "$(env_get OWNWING_ACME_EMAIL)" ]; then
+    printf '  %sCertificates come from this install'\''s own CA: ./ownwing ca shows how to trust it.%s\n' "$D" "$N"
+  fi
+}
+
+caddy_reload() {
+  [ -n "$(dc ps -q caddy 2>/dev/null)" ] || return 0
+  local i
+  # a Caddy compose just recreated needs a moment before it takes a reload
+  for i in 1 2 3 4 5 6 7 8 9 10; do
+    dc exec -T caddy caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile >/dev/null 2>&1 && return 0
+    sleep 2
+  done
+  warn "Caddy didn't take the new sites: ./ownwing logs caddy"
+}
+
+# --- commands: install and run --------------------------------------------------------------------
+
+cmd_init() {
+  local yes= domain= data= users= owner= apps= http= https= bind= acme= gpu=
+  while [ $# -gt 0 ]; do
+    case $1 in
+      --yes|-y) yes=1 ;;
+      --domain) domain=${2:?--domain needs a value}; shift ;;
+      --data) data=${2:?--data needs a folder}; shift ;;
+      --users) users=${2:?--users needs a folder}; shift ;;
+      --owner) owner=${2:?--owner needs a username}; shift ;;
+      --apps) apps=${2?--apps needs a list (photos, notes, calendar, contacts, or none)}; shift ;;
+      --http-port) http=${2:?}; shift ;;
+      --https-port) https=${2:?}; shift ;;
+      --bind) bind=${2:?}; shift ;;
+      --acme-email) acme=${2:?}; shift ;;
+      --gpu) gpu=1 ;;
+      -h|--help) help_init; return 0 ;;
+      *) die "init: unknown option $1 (./ownwing init --help)" ;;
+    esac
+    shift
+  done
+  [ -t 0 ] || yes=1
+  need_docker
+  [ -f "$EXAMPLE" ] || die ".env.example is missing: is this the OwnWing folder?"
+
+  # each value: the flag, else the environment, else the current .env, else the default
+  pick() { local v=$1 key=$2 def=$3; [ -n "$v" ] || v=$(printenv "$key" || true); [ -n "$v" ] || v=$(env_get "$key"); printf '%s\n' "${v:-$def}"; }
+  ask() { # ask <question> <default>: the answer, or the default (--yes, no terminal)
+    local a
+    if [ -n "$yes" ]; then printf '%s\n' "$2"; return; fi
+    read -r -p "  $1 [$2]: " a < /dev/tty || true
+    printf '%s\n' "${a:-$2}"
+  }
+  yesno() { local a; a=$(ask "$1 (y/n)" "$2"); case $a in y|Y|yes|Yes) echo y ;; *) echo n ;; esac; }
+
+  title "OwnWing: setting up this machine"
+  [ -f "$ENV_FILE" ] && say "found .env: its values are the defaults; every secret already made stays"
+  local me default_owner
+  # a username is what OwnWing ID accepts: 2-24 of a-z, 0-9 and '-', starting with a letter (john.smith -> john-smith)
+  me=$(id -un 2>/dev/null | tr '[:upper:]' '[:lower:]' | tr '._' '--' | tr -cd 'a-z0-9-' | sed 's/^[^a-z]*//' | cut -c1-24)
+  default_owner=$me; [ "${#default_owner}" -ge 2 ] && [ "$default_owner" != root ] || default_owner=owner
+
+  domain=$(ask "Domain (every app is <name>.<domain>)" "$(pick "$domain" OWNWING_DOMAIN ownwing.localhost)")
+  data=$(ask "Where the apps keep their data" "$(pick "$data" OWNWING_DATA "$ROOT/data")")
+  users=$(ask "Where people's files live" "$(pick "$users" OWNWING_USERS "$ROOT/users")")
+  owner=$(ask "Your username (you'll create this account at first start)" "$(pick "$owner" OWNWING_OWNER "$default_owner")")
+  printf '%s' "$owner" | grep -Eq '^[a-z][a-z0-9-]{1,23}$' || die "the username $owner: 2 to 24 of a-z, 0-9 and '-', starting with a letter."
+  printf '%s' "$domain" | grep -Eq '^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$' || die "$domain isn't a domain name (for example ownwing.localhost or example.com)."
+
+  # the MCP gateway always comes (docs/mcp.md); the other apps are asked
+  local profiles=core,mcp current
+  current=$(pick "" COMPOSE_PROFILES core,photos,notes,calendar,contacts,mcp)
+  if [ -n "$apps" ]; then
+    case ",$apps," in *,photos,*) profiles="$profiles,photos" ;; esac
+    case ",$apps," in *,notes,*) profiles="$profiles,notes" ;; esac
+    case ",$apps," in *,calendar,*) profiles="$profiles,calendar" ;; esac
+    case ",$apps," in *,contacts,*) profiles="$profiles,contacts" ;; esac
+  else
+    local p
+    case ",$current," in *,photos,*) p=y ;; *) p=n ;; esac
+    [ "$(yesno "Photos?" "$p")" = y ] && profiles="$profiles,photos"
+    case ",$current," in *,notes,*) p=y ;; *) p=n ;; esac
+    [ "$(yesno "Notes?" "$p")" = y ] && profiles="$profiles,notes"
+    case ",$current," in *,calendar,*) p=y ;; *) p=n ;; esac
+    [ "$(yesno "Calendar and Reminders?" "$p")" = y ] && profiles="$profiles,calendar"
+    case ",$current," in *,contacts,*) p=y ;; *) p=n ;; esac
+    [ "$(yesno "Contacts?" "$p")" = y ] && profiles="$profiles,contacts"
+  fi
+
+  data=$(abs_path "$data" "$ROOT/data"); users=$(abs_path "$users" "$ROOT/users")
+  mkdir -p "$data" "$users"
+  data=$(cd "$data" && pwd); users=$(cd "$users" && pwd)
+
+  # .env: .env.example's layout and comments, with the old .env's values, then these
+  local vals tmp
+  vals=$(mktemp); tmp=$(mktemp "$ROOT/.env.XXXXXX")
+  if [ -f "$ENV_FILE" ]; then grep -E '^[A-Za-z_][A-Za-z0-9_]*=' "$ENV_FILE" > "$vals" || true; fi
+  {
+    echo "COMPOSE_PROJECT_NAME=$(pick "" COMPOSE_PROJECT_NAME ownwing)"
+    echo "COMPOSE_PROFILES=$profiles"
+    echo "OWNWING_DOMAIN=$domain"
+    echo "OWNWING_DATA=$data"
+    echo "OWNWING_USERS=$users"
+    echo "OWNWING_OWNER=$owner"
+    echo "OWNWING_UID=$(pick "" OWNWING_UID "$(id -u)")"
+    echo "OWNWING_GID=$(pick "" OWNWING_GID "$(id -g)")"
+    echo "OWNWING_HTTP_PORT=$(pick "$http" OWNWING_HTTP_PORT 80)"
+    echo "OWNWING_HTTPS_PORT=$(pick "$https" OWNWING_HTTPS_PORT 443)"
+    echo "OWNWING_BIND=$(pick "$bind" OWNWING_BIND 0.0.0.0)"
+    echo "OWNWING_ACME_EMAIL=$(pick "$acme" OWNWING_ACME_EMAIL "")"
+    echo "OWNWING_TZ=$(pick "" OWNWING_TZ "$(local_tz)")"
+    # Photos guards against a library that isn't on Btrfs (a drive that failed to mount)
+    if [ -z "$(env_get PHOTOS_ALLOW_NON_BTRFS)" ] && [ "$(stat -f -c %T "$users" 2>/dev/null)" != btrfs ]; then echo "PHOTOS_ALLOW_NON_BTRFS=1"; fi
+    if [ -n "$gpu" ]; then
+      [ -e /dev/dri/renderD128 ] || die "--gpu: there is no /dev/dri/renderD128 on this machine."
+      echo "OWNWING_GPU=1"
+      echo "PHOTOS_RENDER_GID=$(stat -c %g /dev/dri/renderD128)"
+      echo "PHOTOS_VIDEO_GID=$(getent group video | cut -d: -f3)"
+    fi
+  } >> "$vals"
+  awk -F= 'NR == FNR { v[$1] = substr($0, length($1) + 2); next }
+           /^[A-Za-z_][A-Za-z0-9_]*=/ && ($1 in v) { print $1 "=" v[$1]; seen[$1] = 1; next }
+           { print }
+           END { for (k in v) if (!(k in seen)) extra = extra k "=" v[k] "\n"
+                 if (extra != "") printf "\n# kept from the previous .env\n%s", extra }' "$vals" "$EXAMPLE" > "$tmp"
+  rm -f "$vals"
+  chmod 644 "$tmp" && mv "$tmp" "$ENV_FILE"
+  good "wrote .env"
+  [ "$(env_get PHOTOS_ALLOW_NON_BTRFS)" = 1 ] && say "people's files aren't on Btrfs: PHOTOS_ALLOW_NON_BTRFS=1"
+
+  load
+  sync_env
+  make_dirs
+  make_secrets
+  good "secrets are in $DATA/secrets (never in git; ./ownwing backup copies them)"
+  title "Next"
+  printf '  ./ownwing up\n'
+}
+
+local_tz() {
+  local tz=
+  if [ -n "${TZ:-}" ]; then tz=$TZ
+  elif [ -f /etc/timezone ]; then tz=$(cat /etc/timezone)
+  elif [ -L /etc/localtime ]; then tz=$(readlink /etc/localtime | sed 's#.*/zoneinfo/##')
+  fi
+  printf '%s\n' "${tz:-UTC}"
+}
+
+cmd_up() {
+  local build=
+  [ "${1:-}" = --build ] && build=--build
+  need_docker; load; sync_env; make_dirs
+  { [ -s "$ID_SECRETS/signing_key" ] || sealed "$ID_SECRETS"; } && [ -n "$(env_get OWNWING_ID_PUBLIC_KEY)" ] || die "the secrets aren't made yet: run ./ownwing init."
+  make_service_keys
+  proxy_host_check || true
+  [ -z "$(ext_dirs)" ] || { need_jq; write_ext_file $(ext_dirs); write_ext_sites; }
+  base_images "$build"
+  local caddy_was_up=
+  [ -z "$(dc ps -q caddy 2>/dev/null)" ] || caddy_was_up=1
+  # OwnWing ID reads the extensions' manifests only as it starts: after ext add/remove, a new one
+  if [ -n "${RELOAD_ID:-}" ] && [ -n "$(dc ps -q id 2>/dev/null)" ]; then
+    say "restarting OwnWing ID so it reads the extensions' manifests"
+    dc rm -sf id >/dev/null 2>&1
+  fi
+  say "starting $PROJECT ($PROFILES$( [ -n "$(ext_dirs)" ] && printf ', extensions: %s' "$(echo $(ext_ids))"))"
+  dc up -d $build --remove-orphans --quiet-pull
+  [ -z "$caddy_was_up" ] || caddy_reload
+  wait_healthy || die "something didn't start: ./ownwing logs <service>, ./ownwing status"
+  ca_for_id
+  print_urls
+  setup_link
+}
+
+cmd_down() { need_docker; load; dc down --remove-orphans; }
+
+cmd_status() {
+  need_docker; load
+  dc ps -a --format 'table {{.Service}}\t{{.State}}\t{{.Status}}'
+  print_urls
+}
+
+cmd_logs() { need_docker; load; dc logs -f --tail "${OWNWING_LOG_LINES:-200}" "$@"; }
+
+# The newest OwnWing from where this checkout came from, then a rebuild. What is the install's own
+# (.env, compose.override.yaml, compose.extensions.yaml, data/, users/, backups/, extensions/,
+# local/) is git-ignored, so an update never touches it; OwnWing's own files must be as released.
+# A release can replace the repository's history (before a version is out it is cut again): with
+# no history in common, the checkout moves to the new one instead of merging.
+cmd_update() {
+  need_docker; load
+  # --new-code: the release's own script, run by the old one once git moved (below)
+  if [ "${1:-}" != --new-code ] && [ -d .git ]; then
+    local changed branch up remote before after was
+    changed=$(git status --porcelain --untracked-files=no)
+    [ -z "$changed" ] || die "these are OwnWing's own files, and an update replaces them:
+$changed
+Put the change where updates keep it (.env, or compose.override.yaml: docs/configuration.md, Your own changes), undo it here (git checkout -- <file>), then update again."
+    branch=$(git symbolic-ref --quiet --short HEAD) || die "this checkout is on no branch: git checkout main, then update again."
+    up=$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null) || up=origin/$branch
+    remote=${up%%/*}
+    before=$(git describe --tags --always); was=$(git rev-parse HEAD)
+    say "fetching $(git remote get-url "$remote" 2>/dev/null || echo "$remote")"
+    git fetch --quiet --prune --tags --force "$remote" || die "couldn't reach $remote: check the network, then update again."
+    if git merge-base --is-ancestor HEAD "$up"; then
+      git merge --quiet --ff-only "$up"
+    elif ! git merge-base HEAD "$up" >/dev/null; then
+      say "$up was released again with a new history: moving to it (your settings stay)"
+      git reset --quiet --keep "$up" || die "couldn't move to $up: git status shows what is in the way."
+    else
+      die "this checkout has commits of its own (git log $up..HEAD): OwnWing's files are the release's; keep your changes in .env or compose.override.yaml, then git reset --keep $up."
+    fi
+    after=$(git describe --tags --always)
+    if [ "$(git rev-parse HEAD)" = "$was" ]; then say "already the newest: $after"
+    elif [ "$before" = "$after" ]; then say "OwnWing $after, released again"
+    else say "OwnWing $before → $after"; fi
+    # bash keeps running the script it loaded: the new release's own script does the rest
+    # (its compose files may need what only its up makes, a new secret for one)
+    [ "$(git rev-parse HEAD)" = "$was" ] || exec "$ROOT/ownwing" update --new-code
+  fi
+  # the apps added from the Store or a git address move on their own: say so once
+  local d from=
+  for d in "$ROOT"/extensions/*/; do
+    [ -f "$d/ownwing-extension.json" ] || continue
+    case $(ext_source "${d%/}") in store|git) from="$from $(basename "$d")" ;; esac
+  done
+  [ -z "$from" ] || say "apps from the Store or a git address (${from# }): ./ownwing ext update moves them"
+  dc pull --ignore-buildable --quiet || warn "couldn't pull every image; going on with what's here"
+  cmd_up --build
+}
+
+cmd_setup_link() {
+  need_docker; load
+  [ -f "$ID_DATA/setup.json" ] || [ ! -s "$ID_DATA/users.json" ] || die "OwnWing ID is already set up. Locked out? docker compose exec id ownwing-id recover <username>"
+  dc exec -T id ownwing-id setup-link
+}
+
+# --- commands: backups ----------------------------------------------------------------------------
+
+# a consistent copy of a live SQLite database
+sqlite_copy() {
+  if command -v sqlite3 >/dev/null 2>&1; then sqlite3 "$1" ".backup '$2'"
+  elif command -v python3 >/dev/null 2>&1; then python3 -c 'import sqlite3,sys; s=sqlite3.connect(sys.argv[1]); d=sqlite3.connect(sys.argv[2]); s.backup(d); d.close()' "$1" "$2"
+  else die "backup needs sqlite3 or python3 for the apps' databases."; fi
+}
+
+cmd_backup() {
+  need_docker; load
+  local base out f rel n=0 d e m svc
+  [ -z "$(ext_dirs)" ] || need_jq
+  # a folder a container's user owns (an older OwnWing ID's, kept where it was) is readable by root only
+  if [ "$(id -u)" != 0 ]; then
+    for d in "$ID_DATA" "$ID_SECRETS" "$PHOTOS_DATA" "$FILES_DATA" "$NOTES_DATA" "$CALENDAR_DATA" "$CONTACTS_DATA"; do
+      ! sealed "$d" || die "$d belongs to a container's user: run the backup as root (sudo ./ownwing backup)."
+    done
+  fi
+  base=$(abs_path "${1:-}" "$ROOT/backups")
+  out=$base/ownwing-$(date +%Y-%m-%d-%H%M%S)
+  mkdir -p "$out" && chmod 700 "$out"
+  ( umask 077
+    title "Backing up to $out"
+    cp "$ENV_FILE" "$out/env"
+    [ -f "$EXT_FILE" ] && cp "$EXT_FILE" "$out/compose.extensions.yaml"
+    [ -f "$ROOT/compose.override.yaml" ] && cp "$ROOT/compose.override.yaml" "$out/compose.override.yaml"
+    # every app's folder under its usual name in the backup (secrets/id, id), wherever .env keeps
+    # it: links in a staging folder, followed by tar (-h)
+    local stage=$out/.stage
+    mkdir -p "$stage/secrets"
+    ln -s "$ID_SECRETS" "$stage/secrets/id"; ln -s "$ID_DATA" "$stage/id"
+    [ -d "$DATA/secrets/service" ] && ln -s "$DATA/secrets/service" "$stage/secrets/service"
+    tar -C "$stage" -chzf "$out/secrets.tar.gz" secrets; say "secrets"
+    tar -C "$stage" -chzf "$out/id.tar.gz" id; say "OwnWing ID (people, passkeys, apps, audit log)"
+    # each app database, through SQLite's own backup (safe while the app runs)
+    { find "$PHOTOS_DATA" -name '*.db' -type f 2>/dev/null | while IFS= read -r f; do printf '%s|photos/data/%s\n' "$f" "${f#"$PHOTOS_DATA"/}"; done
+      find "$FILES_DATA" -name '*.db' -type f 2>/dev/null | while IFS= read -r f; do printf '%s|files/%s\n' "$f" "${f#"$FILES_DATA"/}"; done
+      find "$NOTES_DATA" -name '*.db' -type f 2>/dev/null | while IFS= read -r f; do printf '%s|notes/%s\n' "$f" "${f#"$NOTES_DATA"/}"; done
+      find "$CALENDAR_DATA" -name '*.db' -type f 2>/dev/null | while IFS= read -r f; do printf '%s|calendar/%s\n' "$f" "${f#"$CALENDAR_DATA"/}"; done
+      find "$CONTACTS_DATA" -name '*.db' -type f 2>/dev/null | while IFS= read -r f; do printf '%s|contacts/%s\n' "$f" "${f#"$CONTACTS_DATA"/}"; done; } > "$out/.dbs" || true
+    while IFS='|' read -r f rel; do
+      mkdir -p "$out/sqlite/$(dirname "$rel")"
+      sqlite_copy "$f" "$out/sqlite/$rel"
+      n=$((n + 1))
+    done < "$out/.dbs"
+    rm -f "$out/.dbs"
+    say "$n app databases (Photos, Files, Notes, Calendar and Reminders, Contacts; some keep one per person); thumbnails are rebuilt by the apps"
+    # Notes' attachments (pictures and files in notes), beside each person's notes database
+    [ -d "$NOTES_DATA/people" ] && { tar -C "$NOTES_DATA" -czf "$out/notes-attachments.tar.gz" --exclude='*.db*' people; say "Notes' attachments"; }
+    rm -rf "$stage"
+    # an extension's database through its manifest's `backup`: a dump, consistent while it runs
+    # (dumps/<id>.gz); the folders its `skip` names stay out of extensions.tar.gz
+    local skip=()
+    for e in $(ext_ids); do
+      m=$(ext_dir "$e")/ownwing-extension.json
+      svc=$(jq -r '.backup.service // empty' "$m" 2>/dev/null || true)
+      [ -n "$svc" ] || continue
+      [ -n "$(dc ps -q "$svc")" ] || dc up -d --wait "$svc" >/dev/null
+      mkdir -p "$out/dumps"
+      dc exec -T "$svc" sh -c "$(jq -r '.backup.dump' "$m")" | gzip > "$out/dumps/$e.gz"
+      say "$e's database ($svc)"
+      for d in $(jq -r '.backup.skip[]?' "$m"); do skip+=("--exclude=extensions/$e/$d"); done
+    done
+    [ -d "$DATA/extensions" ] && { tar -C "$DATA" ${skip[@]+"${skip[@]}"} -czf "$out/extensions.tar.gz" extensions 2>/dev/null || warn "some extension files are unreadable from here (owned by a container's root)"; say "extensions' data"; }
+    # Caddy's certificates and CA belong to the container's root: copied through the container
+    if [ -n "$PROXY_NETWORK" ]; then say "no Caddy (behind $PROXY_NETWORK's proxy): its certificates are that proxy's"
+    elif [ -n "$(dc ps -q caddy)" ]; then dc exec -T caddy tar -C /data -czf - . > "$out/caddy.tar.gz"; say "Caddy's certificates and local CA"
+    else dc run --rm --no-deps -T --entrypoint tar caddy -C /data -czf - . > "$out/caddy.tar.gz"; say "Caddy's certificates and local CA"; fi
+    { echo "OwnWing backup $(date -u +%Y-%m-%dT%H:%M:%SZ) of $PROJECT ($PROFILES)"; echo "data: $DATA"; ls -l "$out"; } > "$out/MANIFEST.txt"
+  )
+  good "backup done: $out"
+  printf '  %sPeople'\''s files (%s) are not in it: back that folder up on its own.%s\n' "$D" "$USERS" "$N"
+}
+
+cmd_restore() {
+  local from=${1:-} yes=${2:-}
+  [ -n "$from" ] || die "restore: which backup? ./ownwing restore <folder made by ./ownwing backup>"
+  from=$(abs_path "$from" "")
+  [ -f "$from/MANIFEST.txt" ] && [ -f "$from/secrets.tar.gz" ] || die "$from isn't an OwnWing backup (no MANIFEST.txt, secrets.tar.gz)."
+  need_docker; load
+  [ -z "$(ext_dirs)" ] || need_jq
+  default_folders || die "this install keeps some apps' folders outside $DATA (OWNWING_ID_DATA, FILES_DATA, PHOTOS_DATA, NOTES_DATA, CALENDAR_DATA, CONTACTS_DATA): restore puts a backup back into $DATA only. Put each part back by hand (docs/backup.md)."
+  local aside=$DATA/before-restore-$(date +%Y%m%d-%H%M%S) f rel
+  title "Restoring $from"
+  printf '  This stops %s and replaces its secrets, OwnWing ID, the app databases, the extensions'\'' data and\n  Caddy with the backup'\''s. What is there now moves to %s.\n' "$PROJECT" "$aside"
+  if [ "$yes" != --yes ] && [ -t 0 ]; then read -r -p "  Go on? (y/n) " a; case $a in y|Y|yes) ;; *) die "nothing changed." ;; esac; fi
+  dc down --remove-orphans
+  mkdir -p "$aside"
+  for d in secrets id extensions; do
+    [ -e "$DATA/$d" ] && { mkdir -p "$aside/$(dirname "$d")"; mv "$DATA/$d" "$aside/$d"; }
+  done
+  tar -C "$DATA" -xzf "$from/secrets.tar.gz"; say "secrets"
+  tar -C "$DATA" -xzf "$from/id.tar.gz"; say "OwnWing ID"
+  [ -f "$from/extensions.tar.gz" ] && tar -C "$DATA" -xzf "$from/extensions.tar.gz"
+  [ -f "$from/notes-attachments.tar.gz" ] && { [ -d "$DATA/notes/people" ] && { mkdir -p "$aside/notes"; mv "$DATA/notes/people" "$aside/notes/people"; }; mkdir -p "$DATA/notes"; tar -C "$DATA/notes" -xzf "$from/notes-attachments.tar.gz"; say "Notes' attachments"; }
+  if [ -d "$from/sqlite" ]; then
+    ( cd "$from/sqlite" && find . -name '*.db' -type f ) | while read -r rel; do
+      rel=${rel#./}; f=$DATA/$rel
+      mkdir -p "$(dirname "$f")" "$aside/sqlite/$(dirname "$rel")"
+      [ -f "$f" ] && mv "$f" "$aside/sqlite/$rel"
+      rm -f "$f-wal" "$f-shm"
+      cp "$from/sqlite/$rel" "$f"
+    done
+    say "app databases"
+  fi
+  if [ -f "$from/caddy.tar.gz" ]; then
+    dc run --rm --no-deps -T --entrypoint sh caddy -c 'rm -rf /data/* && tar -C /data -xzf -' < "$from/caddy.tar.gz"; say "Caddy"
+  fi
+  # each extension's database dump, back through its manifest's `restore` into a fresh database
+  local dump e m svc
+  for dump in "$from"/dumps/*.gz; do
+    [ -f "$dump" ] || continue
+    e=$(basename "$dump" .gz)
+    ext_ids | grep -qx "$e" || { warn "$e isn't added here: its database stays in $dump"; continue; }
+    m=$(ext_dir "$e")/ownwing-extension.json
+    svc=$(jq -r '.backup.service // empty' "$m")
+    [ -n "$svc" ] && [ -n "$(jq -r '.backup.restore // empty' "$m")" ] || { warn "$e's manifest no longer says how to restore it: its database stays in $dump"; continue; }
+    dc up -d --wait "$svc" >/dev/null
+    gunzip -c "$dump" | dc exec -T "$svc" sh -c "$(jq -r '.backup.restore' "$m")" >/dev/null 2>"$aside/$e-restore.log" || true
+    dc stop "$svc" >/dev/null
+    say "$e's database (messages in $aside/$e-restore.log)"
+  done
+  FORCE_PUBLIC_KEY=1 public_key 1
+  good "restored; the previous state is in $aside"
+  cmd_up
+}
+
+# --- commands: certificates and checks ------------------------------------------------------------
+
+# ca_for_id: OwnWing ID puts the install's root certificate in the iPhone and Mac setup profiles
+# (its <data>/ca-root.crt, OWNWING_ID_CA_FILE): kept while Caddy uses its own CA, gone otherwise.
+# Best effort: Caddy makes its CA on its first certificate
+ca_for_id() {
+  local src=/data/caddy/pki/authorities/local/root.crt pem=
+  if [ -n "$(env_get OWNWING_ACME_EMAIL)" ] || [ -n "$PROXY_NETWORK" ]; then
+    id_data_sh 'rm -f "$D/ca-root.crt"' >/dev/null 2>&1 || true
+    return 0
+  fi
+  [ -n "$(dc ps -q caddy 2>/dev/null)" ] && pem=$(dc exec -T caddy cat "$src" 2>/dev/null) || return 0
+  case $pem in
+    *'BEGIN CERTIFICATE'*) printf '%s\n' "$pem" | id_data_sh 'cat > "$D/ca-root.crt.tmp" && mv "$D/ca-root.crt.tmp" "$D/ca-root.crt"' >/dev/null 2>&1 || true ;;
+  esac
+}
+
+cmd_ca() {
+  need_docker; load
+  ca_for_id
+  if [ -n "$(env_get OWNWING_ACME_EMAIL)" ]; then good "this install uses Let's Encrypt: nothing to trust by hand."; return 0; fi
+  if [ -n "$PROXY_NETWORK" ]; then good "Caddy is off (OWNWING_PROXY_NETWORK): your own proxy's certificates are the ones to trust."; return 0; fi
+  local out=$DATA/ownwing-root-ca.crt src=/data/caddy/pki/authorities/local/root.crt
+  if [ -n "$(dc ps -q caddy)" ]; then dc exec -T caddy cat "$src" > "$out.tmp" 2>/dev/null || true
+  else dc run --rm --no-deps -T --entrypoint cat caddy "$src" > "$out.tmp" 2>/dev/null || true; fi
+  grep -q 'BEGIN CERTIFICATE' "$out.tmp" 2>/dev/null || { rm -f "$out.tmp"; die "Caddy hasn't made its CA yet: run ./ownwing up and open one of the addresses once."; }
+  mv "$out.tmp" "$out"
+  title "This install's root certificate"
+  printf '  %s\n  (Caddy keeps it in %s, inside the container: %s)\n' "$out" "$DATA/caddy/data/caddy/pki/authorities/local/" "$src"
+  cat <<EOF
+
+${B}Mac${N}       sudo security add-trusted-cert -d -r trustRoot -k /Library/Keychains/System.keychain "$out"
+          (or open it in Keychain Access, then Get Info › Trust › Always Trust)
+${B}iPhone${N}    AirDrop or mail it to the phone, open it, then Settings › Profile Downloaded › Install;
+          then Settings › General › About › Certificate Trust Settings › turn it on.
+${B}Linux${N}     Debian/Ubuntu: sudo cp "$out" /usr/local/share/ca-certificates/ownwing.crt && sudo update-ca-certificates
+          Fedora/Arch:   sudo trust anchor --store "$out"
+          Firefox keeps its own list: Settings › Privacy & Security › Certificates › View › Import.
+${B}Windows${N}   certutil -addstore -f ROOT ownwing-root-ca.crt (as administrator)
+
+It only vouches for this install's own addresses (*.${DOMAIN}). Keep it to your own devices.
+EOF
+}
+
+cmd_doctor() {
+  local fails=0 v
+  title "OwnWing doctor"
+  if command -v docker >/dev/null 2>&1; then good "docker $(docker version --format '{{.Server.Version}}' 2>/dev/null || echo '(daemon not answering)')"; else warn "docker isn't installed"; fails=1; fi
+  if docker info >/dev/null 2>&1; then
+    v=$(docker compose version --short 2>/dev/null || true)
+    if [ -z "$v" ]; then warn "Docker Compose v2 is missing"; fails=1
+    elif version_ge "${v#v}" "$MIN_COMPOSE"; then good "docker compose $v"
+    else warn "docker compose $v: needs $MIN_COMPOSE or newer"; fails=1; fi
+  else warn "the Docker daemon isn't answering (is it running? are you in the docker group?)"; fails=1; fi
+  command -v jq >/dev/null 2>&1 && good "jq (extensions)" || warn "jq is missing: ./ownwing ext needs it"
+  command -v git >/dev/null 2>&1 && good "git (update, extensions from a URL)" || warn "git is missing: ./ownwing update and ext add <url> need it"
+  { command -v sqlite3 >/dev/null 2>&1 || command -v python3 >/dev/null 2>&1; } && good "sqlite3 or python3 (backup)" || warn "neither sqlite3 nor python3: ./ownwing backup needs one"
+
+  if [ -f "$ENV_FILE" ]; then
+    load
+    good ".env ($PROJECT: $PROFILES)"
+    if sealed "$ID_SECRETS"; then good "OwnWing ID's secrets in $ID_SECRETS (its container's user's)"
+    elif [ -s "$ID_SECRETS/signing_key" ]; then good "secrets in $ID_SECRETS"
+    else warn "secrets aren't made: ./ownwing init"; fails=1; fi
+    local k missing=
+    for k in $SERVICE_KEYS; do [ -s "$DATA/secrets/service/$k" ] || missing="$missing $k"; done
+    if [ -z "$missing" ]; then good "the services' internal keys in $DATA/secrets/service"
+    else warn "the keys to the services' internal routes are missing (${missing# }): ./ownwing up makes them"; fails=1; fi
+    if [ -n "$PROXY_NETWORK" ]; then
+      proxy_host_check || fails=1
+      local ph names; ph=$(env_get OWNWING_PROXY_HOST)
+      if [ -n "$ph" ] && ! printf '%s' "$ph" | grep -Eq '^[0-9.]+$|:' && docker info >/dev/null 2>&1; then
+        # each container's name and aliases on that network (what its DNS answers to)
+        names=" $(docker network inspect -f '{{range $id, $c := .Containers}}{{$id}} {{end}}' "$PROXY_NETWORK" 2>/dev/null | xargs -r docker inspect -f "{{.Name}} {{with index .NetworkSettings.Networks \"$PROXY_NETWORK\"}}{{join .Aliases \" \"}}{{end}}" 2>/dev/null | tr '/\n' '  ') "
+        case $names in
+          *" $ph "*) good "your proxy $ph is on $PROXY_NETWORK: the apps believe its X-Real-IP" ;;
+          *) warn "no container named $ph on $PROXY_NETWORK: the apps believe X-Real-IP from OWNWING_PROXY_HOST only (its container name, or its address)" ;;
+        esac
+      fi
+    fi
+    [ -d "$USERS" ] && good "people's files: $USERS" || { warn "$USERS (OWNWING_USERS) doesn't exist"; fails=1; }
+  else
+    warn "no .env yet: ./ownwing init"
+    PROJECT=ownwing DOMAIN=ownwing.localhost DATA=$ROOT/data HTTP_PORT=80 HTTPS_PORT=443
+  fi
+
+  # ports: free, or Caddy's own
+  local p ours=
+  [ -f "$ENV_FILE" ] && docker info >/dev/null 2>&1 && [ -n "$(dc ps -q caddy 2>/dev/null)" ] && ours=1
+  for p in "$HTTP_PORT" "$HTTPS_PORT"; do
+    if [ -n "${PROXY_NETWORK:-}" ]; then good "port $p: your proxy's (Caddy is off; the apps are on $PROXY_NETWORK)"; continue
+    elif [ -n "$ours" ]; then good "port $p: OwnWing's Caddy"
+    elif port_busy "$p"; then warn "port $p is taken by something else: set OWNWING_HTTP_PORT / OWNWING_HTTPS_PORT, or stop it"; fails=1
+    else good "port $p is free"; fi
+  done
+
+  # disk: Docker's own folder holds the images (~10 GB before the first build), $DATA the apps' state
+  local avail root built
+  root=$(docker info -f '{{.DockerRootDir}}' 2>/dev/null || true)
+  avail=$( [ -n "$root" ] && df -Pk "$root" 2>/dev/null | awk 'NR == 2 { print int($4 / 1048576) }' || true)
+  built=$(docker images -q "$PROJECT-id" 2>/dev/null | head -n 1)
+  if [ -n "$avail" ]; then
+    if [ -z "$built" ] && [ "$avail" -lt 10 ]; then warn "only ${avail} GB free for Docker's images ($root): the first build needs ~10 GB"; fails=1
+    elif [ "$avail" -lt 2 ]; then warn "only ${avail} GB free for Docker's images ($root): rebuilds need room"; fails=1
+    else good "${avail} GB free for Docker's images"; fi
+  fi
+  mkdir -p "$DATA" 2>/dev/null || true
+  avail=$(df -Pk "$DATA" 2>/dev/null | awk 'NR == 2 { print int($4 / 1048576) }')
+  if [ -n "$avail" ]; then
+    if [ "$avail" -lt 2 ]; then warn "only ${avail} GB free where the apps keep their state ($DATA)"; fails=1
+    else good "${avail} GB free for $DATA"; fi
+  fi
+
+  # names
+  local h ip
+  h=$(host_of id 2>/dev/null || echo "id.$DOMAIN")
+  ip=$(resolve "$h")
+  case $DOMAIN in
+    localhost|*.localhost)
+      if [ -n "$ip" ]; then good "$h → $ip"
+      else say "$h: browsers find it by themselves (*.localhost is always this machine); for curl and other tools, --resolve $h:$HTTPS_PORT:127.0.0.1"; fi ;;
+    *)
+      if [ -n "$ip" ]; then good "$h → $ip"
+      else warn "$h doesn't resolve: point *.$DOMAIN at this machine (your DNS, Pi-hole, or /etc/hosts)"; fi ;;
+  esac
+  [ "$fails" = 0 ] && good "ready" || die "fix the lines marked ! above."
+}
+
+port_busy() {
+  if command -v ss >/dev/null 2>&1; then ss -ltnH 2>/dev/null | awk '{ print $4 }' | grep -Eq "[:.]$1\$"
+  elif command -v lsof >/dev/null 2>&1; then lsof -nP -iTCP:"$1" -sTCP:LISTEN >/dev/null 2>&1
+  else (exec 3<>"/dev/tcp/127.0.0.1/$1") 2>/dev/null; fi
+}
+
+resolve() { # the first address this machine's resolver gives a name (nothing if none)
+  if command -v getent >/dev/null 2>&1; then { getent hosts "$1" || true; } | awk 'NR == 1 { print $1 }'
+  elif command -v dscacheutil >/dev/null 2>&1; then { dscacheutil -q host -a name "$1" || true; } | awk '/address:/ { print $2; exit }'
+  fi
+  return 0
+}
+
+# --- extensions (tools/agent/design/extensions.md) ------------------------------------------------------
+
+# the folders of the extensions this install runs (extensions/<folder>), from compose.extensions.yaml
+ext_dirs() {
+  [ -f "$EXT_FILE" ] || return 0
+  sed -n 's#^  - path: \(extensions/[A-Za-z0-9._-]*\)/compose.yaml$#\1#p' "$EXT_FILE"
+}
+
+# their ids (each manifest's `id`: a folder's name needn't be its id, e.g. extensions/my-recipes holding recipes)
+ext_ids() {
+  local d
+  for d in $(ext_dirs); do jq -r .id "$d/ownwing-extension.json" 2>/dev/null || basename "$d"; done
+}
+
+ext_dir() { # ext_dir <id>: its folder (extensions/<id> when it isn't added)
+  local d
+  for d in $(ext_dirs); do
+    [ "$(jq -r .id "$d/ownwing-extension.json" 2>/dev/null)" = "$1" ] && { printf '%s\n' "$d"; return 0; }
+  done
+  printf 'extensions/%s\n' "$1"
+}
+
+# compose.extensions.yaml with exactly these folders (extensions/<folder>…), rewritten on every up:
+# each one's compose file, and its public address for OwnWing ID (OWNWING_HOST_<ID>: the host
+# Caddy serves it at, with the published port), which registers it from its manifest
+write_ext_file() {
+  if [ $# -eq 0 ]; then rm -f "$EXT_FILE"; return 0; fi
+  local d id
+  {
+    echo "# Written by ./ownwing ext: the extensions this install runs (git-ignored; don't edit by hand)."
+    echo "include:"
+    for d in "$@"; do printf '  - path: %s/compose.yaml\n    env_file: .env\n' "$d"; done
+    echo "services:"
+    echo "  id:"
+    echo "    environment:"
+    for d in "$@"; do
+      id=$(jq -r .id "$d/ownwing-extension.json")
+      printf '      OWNWING_HOST_%s: %s\n' "$(printf '%s' "$id" | tr '[:lower:]-' '[:upper:]_')" "$(url_of "$id" "$(jq -r .host "$d/ownwing-extension.json")")"
+    done
+  } > "$EXT_FILE"
+}
+
+ext_label() { jq -r '.host' "$(ext_dir "$1")/ownwing-extension.json"; } # its manifest's host label
+
+# Caddy's site for each extension, from its manifest (rewritten on every `up`):
+# OWNWING_HOST_<ID> in .env, else <manifest host>.<domain>
+write_ext_sites() {
+  local dir=$DATA/caddy/sites e f host name service
+  mkdir -p "$dir"
+  for f in "$dir"/ext-*.caddy; do
+    [ -e "$f" ] || continue
+    e=${f##*/ext-}; e=${e%.caddy}
+    ext_ids | grep -qx "$e" || rm -f "$f"
+  done
+  for e in $(ext_ids); do
+    f=$(ext_dir "$e")/ownwing-extension.json
+    [ -f "$f" ] || { warn "extension $e: $f is missing"; continue; }
+    host=$(host_of "$e" "$(ext_label "$e")")
+    name=$(jq -r '.name' "$f" | tr -d '"{}\n')
+    service=$(jq -r '.service' "$f")
+    cat > "$dir/ext-$e.caddy" <<EOF
+# Written by ./ownwing from $f (rewritten on every up: don't edit)
+$host {
+	import site
+	import down "$name"
+	reverse_proxy $service {
+		import upstream
+		flush_interval -1
+	}
+}
+EOF
+  done
+}
+
+# what's wrong with a manifest, one line each (nothing: it's fine). The main rules of
+# extensions/schema/ownwing-extension.schema.json and of OwnWing ID, which skips a manifest that
+# breaks them (apps/auth/server/src/extensions.rs `validate`)
+manifest_problems() {
+  jq -r '
+    def need(f; ok; msg): if (try (f | ok) catch false) then empty else msg end;
+    (.auth.roles // {} | keys) as $roles |
+    need(.id; type == "string" and test("^[a-z][a-z0-9-]{1,23}$"); "id: 2-24 of a-z, 0-9 and -, starting with a letter"),
+    need(.id; IN("photos", "files", "notes", "calendar", "reminders", "contacts", "ownwing-ios", "ownwing-id") | not; "id: \(.id) belongs to OwnWing itself"),
+    need(.name; type == "string" and length > 0 and length <= 40; "name: 1-40 characters"),
+    need(.version; type == "string" and test("^[0-9]+\\.[0-9]+\\.[0-9]+([-+][0-9A-Za-z.-]+)?$"); "version: semver, e.g. \"0.1.0\""),
+    need(.ownwing; type == "string" and length > 0; "ownwing: the framework version it needs, e.g. \">=1.0\""),
+    need(.host; type == "string" and test("^[a-z0-9]([a-z0-9-]*[a-z0-9])?$"); "host: one DNS label, e.g. \"notes\""),
+    need(.service; type == "string" and test("^[a-z0-9][a-z0-9_.-]*:[0-9]{1,5}$"); "service: <container>:<port>, e.g. \"notes:3000\""),
+    need(.auth; type == "object"; "auth: missing"),
+    need(.auth.redirect; type == "string" and startswith("/"); "auth.redirect: a path, e.g. \"/auth/callback\""),
+    need(.auth.events // "/auth/events"; type == "string" and test("^(/[A-Za-z0-9._~-]+)*/auth/events$"); "auth.events: a path ending in /auth/events"),
+    need(.auth.roles; type == "object" and length > 0 and all(keys[]; test("^[a-z][a-z0-9_-]{0,31}$")); "auth.roles: at least one role, each a-z, 0-9, _ and -"),
+    need([.auth.adminOnly // [], (.auth.presets // {} | .[].roles), (.auth.defaultRoles // {} | .[])] | flatten;
+      all(.[]; IN($roles[])); "auth: adminOnly, presets and defaultRoles may only name roles in auth.roles"),
+    need(.launcher.color // "#000000"; test("^#[0-9A-Fa-f]{6}$"); "launcher.color: #RRGGBB"),
+    need(.storage.managed // false; type == "boolean"; "storage.managed: true or false"),
+    need(.mcp // {}; type == "object" and (keys - ["path"] | length == 0) and ((.path // "/mcp") | type == "string" and test("^/[A-Za-z0-9._~!$&'"'"'()*+,;=:@%/-]*$")); "mcp: an object with an optional path, e.g. {\"path\": \"/mcp\"}"),
+    need(.search // {}; type == "object" and (keys - ["path"] | length == 0) and ((.path // "/api/search") | type == "string" and test("^/[A-Za-z0-9._~!$&'"'"'()*+,;=:@%/-]*$")); "search: an object with an optional path, e.g. {\"path\": \"/api/search\"}"),
+    need(.ui // {"entry": "/"}; type == "object" and (keys - ["entry", "accessory", "live"] | length == 0) and all(.entry, (.accessory // "/"), (.live // "/"); type == "string" and test("^/[A-Za-z0-9._~!$&'"'"'()*+,;=:@%/-]*$")); "ui: an object with the path of its first screen and, optionally, of its accessory and its live document, e.g. {\"entry\": \"/api/ui/home\", \"accessory\": \"/api/ui/accessory\", \"live\": \"/api/live\"}"),
+    need(.backup // {}; type == "object" and ((has("service") | not) or (.service | type == "string" and test("^[a-z0-9][a-z0-9_.-]*$"))); "backup.service: one of its compose services"),
+    need(.backup // {"service": "x", "dump": "x", "restore": "x"}; (.service | type == "string") and (.dump | type == "string" and length > 0) and (.restore | type == "string" and length > 0); "backup: a service, a dump and a restore command"),
+    need(.backup.skip // []; type == "array" and all(.[]; type == "string" and test("^[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$") and (split("/") | index("..") | not)); "backup.skip: folders inside its data folder")
+  ' "$1" 2>/dev/null || echo "not valid JSON"
+}
+
+# what an extension's compose file asks of this machine, in plain words: every way it reaches the
+# host (bind mounts, named volumes that bind or mount a share, other volumes, configs and secrets
+# read from files, env files and build contexts outside its folder) and every way out of its box
+ext_asks() {
+  local dir raw
+  dir=$(cd "$(dirname "$1")" && pwd)
+  # env_file is read into the environment at `up` and gone from the normalized model: the raw one names it
+  raw=$(docker compose --env-file "$ENV_FILE" -f "$1" config --no-interpolate --format json 2>/dev/null) || raw=
+  printf '%s' "$raw" | jq -e 'type == "object"' >/dev/null 2>&1 || raw=null
+  # the stack's own names on the shared network: an extension answering to one would hear what the
+  # services send there (their internal keys, people's requests)
+  local own; own=$(printf '%s\n' caddy id files photos photos-ml notes mcp calendar contacts "$(env_get OWNWING_PROXY_HOST)" | jq -R . | jq -sc 'map(select(. != ""))')
+  docker compose --env-file "$ENV_FILE" -f "$1" config --format json 2>/dev/null | jq -r --arg dir "$dir" --arg root "$ROOT" --argjson raw "$raw" --argjson own "$own" '
+    def inside: . == $dir or startswith($dir + "/");
+    def sock: if test("docker\\.sock") then "   << the Docker socket: full control of this machine" else "" end;
+    def ro: if .read_only then " (read-only)" else "" end;
+    def whole: if ($root == . or ($root | startswith(. + "/")) or . == "/") then "   << the whole install: its secrets and .env included" else "" end;
+    def own: "   << not its own: it can be another app'\''s data";
+    . as $top | .services | to_entries[] | .key as $s | .value |
+    "  \($s): " + (if .build then "built from its own Dockerfile" else "image \(.image)" end)
+      + (if (.user // "") == "" then ", runs as its image'\''s user (root unless its Dockerfile names one)" else ", runs as \(.user)" end),
+    (.build // {} | ([.context // empty] + [.additional_contexts // {} | .[]]) | .[] | select(startswith("/") and (inside | not)) |
+      "    builds with \(.) (outside its folder)" + whole),
+    (.volumes // [] | .[] | select(.type == "bind") |
+      "    mounts \(.source) at \(.target)" + ro + (.source | sock)),
+    (.volumes // [] | .[] | select(.type == "volume" and (.source // "") != "") | . as $m | ($top.volumes[$m.source] // {}) as $v | ($v.driver_opts // {}) as $o |
+      if ($o.device // "") != "" and ($o.type // "") != "tmpfs" then
+        if (($o.o // "") | split(",") | any(. == "bind" or . == "rbind")) then
+          "    mounts \($o.device) at \($m.target) (through its volume \($m.source))" + ($m | ro) + ($o.device | sock)
+        else "    mounts the \($o.type // "") share \($o.device) (\($o.o // "")) at \($m.target) (through its volume \($m.source))" + ($m | ro) end
+      elif $v.external then "    mounts the existing volume \($v.name // $m.source) at \($m.target)" + ($m | ro) + own
+      elif ($v.driver // "local") != "local" then "    mounts its volume \($m.source) (driver \($v.driver)) at \($m.target)" + ($m | ro)
+      else empty end),
+    (.configs // [] | .[] | . as $c | ($top.configs[$c.source].file // empty) |
+      "    reads \(.) from this machine (a config, at \($c.target // ("/" + $c.source)))" + sock),
+    (.secrets // [] | .[] | . as $c | ($top.secrets[$c.source].file // empty) |
+      "    reads \(.) from this machine (a secret, at \($c.target // ("/run/secrets/" + $c.source)))" + sock),
+    ($raw.services[$s].env_file? // [] | .[] | (.path? // .) | select(type == "string" and (inside | not)) |
+      "    reads \(.) from this machine into its environment"),
+    (.volumes_from // [] | .[] | "    uses the volumes of \(.)" + own),
+    (if .privileged then "    << privileged: full control of this machine" else empty end),
+    (.cap_add // [] | if length > 0 then "    extra capabilities: \(join(", "))" else empty end),
+    (.devices // [] | .[] | "    device \(.source // .)"),
+    (.device_cgroup_rules // [] | if length > 0 then "    device rules: \(join(", "))" else empty end),
+    (.security_opt // [] | map(select(startswith("no-new-privileges") | not)) | if length > 0 then
+      "    security options: \(join(", "))" + (if any(test("unconfined")) then "   << its confinement off" else "" end) else empty end),
+    (if .network_mode then "    network: \(.network_mode)" + (if .network_mode == "host" then " (the host'\''s own network)" else "" end) else empty end),
+    (if .pid then "    pid: \(.pid)" + (if .pid == "host" then " (sees every process of this machine)" else "" end) else empty end),
+    (. as $svc | ["ipc", "uts", "userns_mode", "cgroup"][] as $k | ($svc[$k] // "") | select(. == "host" or startswith("container:") or startswith("service:")) |
+      "    \($k): \(.)" + (if . == "host" then " (the host'\''s own)" else "" end)),
+    (if .provider then "    << runs the Compose provider \(.provider.type // "?") on this machine itself" else empty end),
+    ([.container_name // empty] + [.networks // {} | to_entries[] | (.value // {}).aliases // [] | .[]] | .[] | select(IN($own[])) |
+      "    << answers to \(.) on the network, a name of the stack'\''s own: it would hear what OwnWing'\''s services send there"),
+    (.ports // [] | .[] | "    publishes port \(.published) on the host (an extension should not: Caddy is the way in)")'
+}
+
+# --- the OwnWing Store ----------------------------------------------------------------------------
+# Community apps (tools/agent/design/store.md): a static index of listings (repository + an exact
+# commit), searched here, cloned into extensions/<id> by `ext add <id>`, kept by `ext update`.
+
+STORE_DEFAULT_URL=https://store.ownwing.app/index.json
+STORE_REPO=ownwing-app/ownwing-store   # where `ext publish` opens its pull request
+STORE_MAX_AGE=60                       # minutes a downloaded index is used before the next fetch
+STORE_REFRESH=                         # --refresh: fetch the index now
+STORE_ID_RE='^[a-z][a-z0-9-]{1,31}$'
+STORE_PATH_RE='^(\.|[A-Za-z0-9_-][A-Za-z0-9_.-]*(/[A-Za-z0-9_-][A-Za-z0-9_.-]*)*)$'
+
+store_url() { local u=${OWNWING_STORE_URL:-}; [ -n "$u" ] || u=$(env_get OWNWING_STORE_URL); printf '%s\n' "${u:-$STORE_DEFAULT_URL}"; }
+store_dir() { printf '%s/store\n' "$(abs_path "$(env_get OWNWING_DATA)" "$ROOT/data")"; }
+
+# the path of the Store's index: the cached copy when it is under an hour old, else fetched (and
+# cached); offline, the cached copy whatever its age
+store_index() {
+  need_jq
+  local dir url cache tmp why=
+  dir=$(store_dir); url=$(store_url); cache=$dir/index.json
+  if [ -z "$STORE_REFRESH" ] && [ -f "$cache" ] && [ "$(cat "$dir/index.url" 2>/dev/null)" = "$url" ] \
+     && [ -n "$(find "$cache" -mmin "-$STORE_MAX_AGE" 2>/dev/null)" ]; then
+    printf '%s\n' "$cache"; return 0
+  fi
+  command -v curl >/dev/null 2>&1 || die "the Store needs curl (apt install curl)."
+  mkdir -p "$dir"
+  tmp=$(mktemp "$dir/index.XXXXXX")
+  if curl -fsSL --max-time 20 "$url" -o "$tmp" 2>"$tmp.err"; then
+    if jq -e '.version == 1 and (.apps | type == "array")' "$tmp" >/dev/null 2>&1; then
+      mv "$tmp" "$cache"; rm -f "$tmp.err"; printf '%s' "$url" > "$dir/index.url"
+      printf '%s\n' "$cache"; return 0
+    fi
+    why="it isn't a Store index (version 1)"
+  else
+    why=$(sed -n '1p' "$tmp.err" | sed 's/^curl: ([0-9]*) //')
+  fi
+  rm -f "$tmp" "$tmp.err"
+  if [ -f "$cache" ] && [ "$(cat "$dir/index.url" 2>/dev/null)" = "$url" ]; then
+    warn "couldn't read the Store at $url ($why): using the list saved $(date -r "$cache" '+%Y-%m-%d %H:%M' 2>/dev/null || echo earlier)."
+    printf '%s\n' "$cache"; return 0
+  fi
+  die "couldn't read the Store at $url ($why). Check the connection, or OWNWING_STORE_URL."
+}
+
+store_entry() { jq -c --arg id "$1" '[.apps[] | select(.id == $id)] | first // empty | .ref = (.ref // .commit)' "$2"; } # store_entry <id> <index>
+
+# a Store listing's fields are the network's word: only sane ones go on
+store_entry_ok() { # store_entry_ok <entry json>
+  local id repo ref path
+  id=$(jq -r '.id // ""' <<<"$1"); repo=$(jq -r '.repo // ""' <<<"$1"); ref=$(jq -r '.ref // ""' <<<"$1"); path=$(jq -r '.path // "."' <<<"$1")
+  printf '%s' "$id" | grep -Eq "$STORE_ID_RE" || die "the Store's listing has a bad id ($id)."
+  printf '%s' "$ref" | grep -Eq '^[0-9a-f]{40}$' || die "the Store's listing for $id has no exact commit (ref: $ref)."
+  printf '%s' "$path" | grep -Eq "$STORE_PATH_RE" || die "the Store's listing for $id has a bad path ($path)."
+  case $repo in ''|-*) die "the Store's listing for $id has no repository." ;; esac
+}
+
+store_git() { GIT_TERMINAL_PROMPT=0 git -c protocol.ext.allow=never "$@"; }
+
+# store_checkout <id> <repo> <ref>: the app's source at exactly <ref>, in the cache (<data>/store/src/<id>)
+store_checkout() {
+  command -v git >/dev/null 2>&1 || die "git is needed to add an app from the Store."
+  local d; d=$(store_dir)/src/$1
+  mkdir -p "$d"
+  [ -d "$d/.git" ] || store_git -C "$d" init -q
+  store_git -C "$d" remote remove origin >/dev/null 2>&1 || true
+  store_git -C "$d" remote add origin "$2"
+  if ! store_git -C "$d" cat-file -e "$3^{commit}" 2>/dev/null; then
+    store_git -C "$d" fetch -q --depth 1 origin "$3" 2>/dev/null || store_git -C "$d" fetch -q origin 2>/dev/null || true
+    store_git -C "$d" cat-file -e "$3^{commit}" 2>/dev/null || die "couldn't get commit ${3:0:12} of $2 (is the repository public, and the commit still there?)."
+  fi
+}
+
+# store_tree <id> <ref> <path> <into>: its files at <ref> (the extension's folder <path> of the repository), without .git
+store_tree() {
+  local d tree=$2; d=$(store_dir)/src/$1
+  [ "$3" = . ] || tree=$2:$3
+  mkdir -p "$4"
+  store_git -C "$d" archive "$tree" | tar -x -C "$4" || die "$3 isn't in that commit of the repository."
+}
+
+# store_record <dir> <id> <repo> <ref> <path>: where an installed app came from
+store_record() {
+  jq -n --arg id "$2" --arg repo "$3" --arg ref "$4" --arg path "$5" --arg at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+    '{id: $id, repo: $repo, ref: $ref, path: $path, installed_at: $at}' > "$1/.ownwing-store.json"
+}
+
+# store_fetch_app <id> <into>: the listing's commit, its extension folder, and its record, in <into>
+store_fetch_app() {
+  local idx entry repo ref path
+  idx=$(store_index)
+  entry=$(store_entry "$1" "$idx")
+  [ -n "$entry" ] || die "the Store has no app '$1' (./ownwing ext search)."
+  store_entry_ok "$entry"
+  repo=$(jq -r .repo <<<"$entry"); ref=$(jq -r .ref <<<"$entry"); path=$(jq -r '.path // "."' <<<"$entry")
+  say "from the OwnWing Store: $repo at ${ref:0:7}$([ "$path" = . ] || printf " (%s)" "$path")"
+  store_checkout "$1" "$repo" "$ref"
+  store_tree "$1" "$ref" "$path" "$2"
+  store_record "$2" "$1" "$repo" "$ref" "$path"
+}
+
+store_search() {
+  local q= idx n id name summary author needs inst
+  while [ $# -gt 0 ]; do
+    case $1 in --refresh) STORE_REFRESH=1 ;; -*) die "ext search [words] [--refresh]" ;; *) q="$q $1" ;; esac
+    shift
+  done
+  idx=$(store_index)
+  n=0
+  while IFS=$'\t' read -r id name summary author needs; do
+    n=$((n + 1))
+    inst=; [ ! -f "$ROOT/extensions/$id/.ownwing-store.json" ] || inst="  [added]"
+    printf '  %s%-16s%s %-22s %s%s\n' "$B" "$id" "$N" "$name" "$summary" "$inst"
+    printf '  %s%-16s by %s%s%s\n' "$D" "" "${author:-unknown}" "${needs:+, asks for: $needs}" "$N"
+  done < <(jq -r --arg q "$q" '
+    ($q | ascii_downcase | split(" ") | map(select(length > 0))) as $w
+    | .apps | map(select(
+        ([.id, .name, .summary, (.description // ""), (.author.name // ""), (.author.github // ""), ((.categories // []) | join(" "))] | join(" ") | ascii_downcase) as $hay
+        | all($w[]; . as $x | $hay | contains($x))))
+    | sort_by(.name | ascii_downcase) | .[]
+    | [.id, .name, .summary, (.author.name // ""), ((.needs // []) | join(", "))] | @tsv' "$idx")
+  if [ "$n" = 0 ]; then
+    if [ -n "${q// /}" ]; then die "no app in the Store matches:${q}"; else die "the Store lists no apps yet."; fi
+  fi
+  printf '\n  %s%d app%s. More: ./ownwing ext info <id>; add one: ./ownwing ext add <id>%s\n' "$D" "$n" "$([ "$n" = 1 ] || printf s)" "$N"
+}
+
+store_info() {
+  local id= idx entry L req
+  while [ $# -gt 0 ]; do
+    case $1 in --refresh) STORE_REFRESH=1 ;; -*) die "ext info <id> [--refresh]" ;; *) id=$1 ;; esac
+    shift
+  done
+  [ -n "$id" ] || die "ext info <id> (./ownwing ext search)"
+  idx=$(store_index)
+  entry=$(store_entry "$id" "$idx")
+  [ -n "$entry" ] || die "the Store has no app '$id' (./ownwing ext search)."
+  L='def L: if type == "array" then map(if type == "string" then . else (.id // .name // tojson) end) | join(", ") elif type == "object" then keys | join(", ") else tostring end;'
+  title "$(jq -r '"\(.name)  (\(.id))" + (if .version then "  \(.version)" else "" end)' <<<"$entry")"
+  jq -r '.summary, "", ((.description // "") | rtrimstr("\n") | split("\n") | map("  " + .) | join("\n"))' <<<"$entry"
+  printf '\n'
+  jq -r "$L"'
+    "  by:          \(.author.name // "unknown")" + (if .author.github then " (github.com/\(.author.github))" else "" end),
+    "  licence:     \(.license // "not stated")",
+    (if (.categories // []) | length > 0 then "  categories:  \(.categories | L)" else empty end),
+    "  source:      \(.repo)  at \(.ref[0:12])" + (if (.path // ".") != "." then "  in \(.path)" else "" end),
+    (if .platforms then "  screens on:  \(.platforms | L)" else empty end),
+    (if (.scopes // []) | length > 0 then "  scopes:      \(.scopes | L)" else empty end),
+    (if .roles then "  roles:       \(.roles | L)" else empty end),
+    (if (.needs // []) | length > 0 then "  asks for:    \(.needs | L)" + (if (.needs | index("docker-socket")) then "   << the Docker socket: full control of this machine" else "" end) else "  asks for:    nothing beyond its own container and data folder" end)' <<<"$entry"
+  req=$(jq -r '(.requests // empty) | (if type == "array" then .[] else . end) | if type == "string" then "    " + . else "    " + tojson end' <<<"$entry")
+  [ -z "$req" ] || printf '  what it asks of the machine:\n%s\n' "$req"
+  printf '\n  Add it: ./ownwing ext add %s   (shows what it asks of this machine, and asks first)\n' "$id"
+}
+
+# the app's own source or its folder: store, git (a cloned address) or local
+ext_source() {
+  if [ -f "$1/.ownwing-store.json" ]; then echo store
+  elif [ -d "$1/.git" ]; then echo git
+  else echo local; fi
+}
+
+# the Store's ref for an id, from the cached index only (nothing when there is none)
+store_cached_ref() {
+  local f; f=$(store_dir)/index.json
+  [ -f "$f" ] || return 0
+  jq -r --arg id "$1" '[.apps[] | select(.id == $id) | (.ref // .commit)] | first // empty' "$f" 2>/dev/null || true
+}
+
+# what changed between two copies of an extension: its roles, settings and what it asks of the machine
+ext_review() { # ext_review <old dir> <new dir>
+  local a b
+  a=$(ext_asks "$1/compose.yaml" || true); b=$(ext_asks "$2/compose.yaml" || true)
+  if [ "$a" = "$b" ]; then say "what it asks of this machine: unchanged"
+  else
+    title "What it asks of this machine changed (- before, + now)"
+    diff <(printf '%s\n' "$a") <(printf '%s\n' "$b") | sed -n 's/^< /  - /p;s/^> /  + /p'
+  fi
+  a=$(jq -c '[(.auth.roles // {} | keys), (.settings // [] | map(.env))]' "$1/ownwing-extension.json")
+  b=$(jq -c '[(.auth.roles // {} | keys), (.settings // [] | map(.env))]' "$2/ownwing-extension.json")
+  [ "$a" = "$b" ] || printf '  roles and settings (before): %s\n  roles and settings (now):    %s\n' "$a" "$b"
+}
+
+# the new code is in place: hand its manifest to OwnWing ID again and rebuild
+ext_refresh() { # ext_refresh <extensions/folder> <id>
+  ext_send_manifest "$2" "$ROOT/$1" || die "couldn't put $2's manifest in OwnWing ID's folder $ID_DATA."
+  write_ext_file $(ext_dirs); sync_env; write_ext_sites
+  if [ -n "$(dc ps -q caddy 2>/dev/null)" ]; then RELOAD_ID=1 cmd_up --build; else say "start it: ./ownwing up --build"; fi
+}
+
+ext_update() {
+  local ids=() force= yes= bad= a d
+  while [ $# -gt 0 ]; do
+    case $1 in
+      --force) force=1 ;; --yes|-y) yes=1 ;; --refresh) STORE_REFRESH=1 ;;
+      -*) die "ext update [<id>] [--force] [--yes] [--refresh]" ;;
+      *) ids+=("$1") ;;
+    esac
+    shift
+  done
+  need_jq; need_docker; load
+  [ -t 0 ] || [ -n "$yes" ] || die "ext update needs a terminal to ask before it changes anything (or --yes once you've read what changes)."
+  if [ ${#ids[@]} -eq 0 ]; then
+    for d in extensions/*/; do
+      d=${d%/}
+      { [ -f "$d/.ownwing-store.json" ] || [ -d "$d/.git" ]; } && ids+=("${d#extensions/}")
+    done
+  fi
+  [ ${#ids[@]} -gt 0 ] || { say "nothing to update: no app here came from the Store or a git address."; return 0; }
+  for a in "${ids[@]}"; do
+    ext_update_one "$a" "$force" "$yes" || bad=1
+  done
+  [ -z "$bad" ] || exit 1
+}
+
+# ext_update_one <id or folder> <force> <yes>: 0 updated or nothing to do, 1 refused
+ext_update_one() {
+  local arg=${1%/} force=$2 yes=$3 dir
+  arg=${arg#./}; arg=${arg#extensions/}
+  if [ -d "extensions/$arg" ]; then dir=extensions/$arg; else dir=$(ext_dir "$arg"); fi
+  [ -d "$dir" ] || { warn "$arg isn't here (./ownwing ext list)."; return 1; }
+  case $(ext_source "$dir") in
+    store) ext_update_store "$dir" "$force" "$yes" ;;
+    git) ext_update_git "$dir" "$force" "$yes" ;;
+    *) say "$arg: a folder of your own, nothing to update (it didn't come from the Store or a git address)." ;;
+  esac
+}
+
+# confirm unless --yes
+ext_confirm() { # ext_confirm <question> <yes>
+  [ -z "$2" ] || return 0
+  local p; read -r -p "  $1 (y/n) " p < /dev/tty
+  case $p in y|Y|yes) return 0 ;; *) return 1 ;; esac
+}
+
+ext_update_store() { # ext_update_store <dir> <force> <yes>
+  local dir=$1 force=$2 yes=$3 rec id repo ref path idx entry nrepo nref npath tmp changed oldv newv
+  rec=$dir/.ownwing-store.json
+  id=$(jq -r .id "$rec"); repo=$(jq -r .repo "$rec"); ref=$(jq -r .ref "$rec"); path=$(jq -r '.path // "."' "$rec")
+  idx=$(store_index)
+  entry=$(store_entry "$id" "$idx")
+  [ -n "$entry" ] || { warn "$id is no longer listed in the Store: it stays as it is."; return 0; }
+  store_entry_ok "$entry"
+  nrepo=$(jq -r .repo <<<"$entry"); nref=$(jq -r .ref <<<"$entry"); npath=$(jq -r '.path // "."' <<<"$entry")
+  if [ "$nref" = "$ref" ] && [ "$nrepo" = "$repo" ] && [ "$npath" = "$path" ]; then
+    good "$id is up to date (${ref:0:7})"; return 0
+  fi
+  tmp=$(mktemp -d "$ROOT/extensions/.incoming-XXXXXX"); CLEANUP=$tmp
+  # local changes: the folder against the commit it was installed from
+  store_checkout "$id" "$repo" "$ref"
+  store_tree "$id" "$ref" "$path" "$tmp/old"
+  changed=$(diff -rq -x .ownwing-store.json "$tmp/old" "$dir" || true)
+  if [ -n "$changed" ] && [ -z "$force" ]; then
+    printf '%s\n' "$changed" | sed 's/^/  /' >&2
+    warn "$id has local changes (above): updating would overwrite them. Keep them and stay on ${ref:0:7}, or run ./ownwing ext update $id --force."
+    rm -rf "$tmp"; CLEANUP=; return 1
+  fi
+  store_checkout "$id" "$nrepo" "$nref"
+  store_tree "$id" "$nref" "$npath" "$tmp/new"
+  [ -f "$tmp/new/ownwing-extension.json" ] || die "$id at ${nref:0:7} has no ownwing-extension.json in $npath."
+  ext_check "$tmp/new" >/dev/null
+  [ "$(jq -r .id "$tmp/new/ownwing-extension.json")" = "$id" ] || die "$id at ${nref:0:7} says it is another app (its manifest id)."
+  oldv=$(jq -r .version "$dir/ownwing-extension.json"); newv=$(jq -r .version "$tmp/new/ownwing-extension.json")
+  title "$id: $oldv (${ref:0:7}) -> $newv (${nref:0:7})"
+  # (the cache holds shallow commits: the history between the two is fetched to show it)
+  [ "$nrepo" != "$repo" ] || store_git -C "$(store_dir)/src/$id" fetch -q --unshallow origin >/dev/null 2>&1 || true
+  if [ "$nrepo" = "$repo" ] && store_git -C "$(store_dir)/src/$id" merge-base --is-ancestor "$ref" "$nref" 2>/dev/null; then
+    store_git -C "$(store_dir)/src/$id" log --oneline -n 30 "$ref..$nref" -- "$npath" | sed 's/^/  /'
+  else
+    say "its history can't be compared with the version you have (another repository, or rewritten)."
+  fi
+  [ -z "$changed" ] || warn "your local changes in $dir will be overwritten (--force)."
+  ext_review "$dir" "$tmp/new"
+  ext_confirm "Update $id?" "$yes" || { rm -rf "$tmp"; CLEANUP=; warn "$id: nothing changed."; return 1; }
+  rm -rf "$dir"; mv "$tmp/new" "$dir"; rm -rf "$tmp"; CLEANUP=
+  store_record "$dir" "$id" "$nrepo" "$nref" "$npath"
+  good "$id is now at ${nref:0:7} ($dir)"
+  if ext_ids | grep -qx "$id"; then ext_refresh "$dir" "$id"; fi
+}
+
+ext_update_git() { # ext_update_git <dir> <force> <yes>
+  local dir=$1 force=$2 yes=$3 id old up tmp dirty
+  id=$(basename "$dir")
+  dirty=$(git -C "$dir" status --porcelain)
+  if [ -n "$dirty" ] && [ -z "$force" ]; then
+    printf '%s\n' "$dirty" | sed 's/^/  /' >&2
+    warn "$id has local changes (above): pulling could overwrite them. Commit or stash them there, or run ./ownwing ext update $id --force."
+    return 1
+  fi
+  store_git -C "$dir" fetch -q || { warn "$id: couldn't fetch its git address."; return 1; }
+  old=$(git -C "$dir" rev-parse HEAD)
+  up=$(git -C "$dir" rev-parse -q --verify '@{u}' 2>/dev/null) || { warn "$id: its checkout follows no branch."; return 1; }
+  [ "$old" != "$up" ] || { good "$id is up to date (${old:0:7})"; return 0; }
+  tmp=$(mktemp -d "$ROOT/extensions/.incoming-XXXXXX"); CLEANUP=$tmp
+  mkdir -p "$tmp/new"
+  git -C "$dir" archive "$up" | tar -x -C "$tmp/new"
+  [ -f "$tmp/new/ownwing-extension.json" ] || die "$id's branch head has no ownwing-extension.json."
+  ext_check "$tmp/new" >/dev/null
+  title "$id: ${old:0:7} -> ${up:0:7}"
+  git -C "$dir" log --oneline -n 30 "$old..$up" | sed 's/^/  /'
+  [ -z "$dirty" ] || warn "your local changes in $dir will be overwritten (--force)."
+  ext_review "$dir" "$tmp/new"
+  ext_confirm "Update $id?" "$yes" || { rm -rf "$tmp"; CLEANUP=; warn "$id: nothing changed."; return 1; }
+  rm -rf "$tmp"; CLEANUP=
+  if [ -n "$force" ]; then git -C "$dir" reset -q --hard "$up"
+  else git -C "$dir" merge -q --ff-only "$up" || { warn "$id has commits of its own: merge by hand in $dir."; return 1; }; fi
+  good "$id is now at ${up:0:7} ($dir)"
+  if ext_ids | grep -qx "$(jq -r .id "$dir/ownwing-extension.json")"; then ext_refresh "$dir" "$(jq -r .id "$dir/ownwing-extension.json")"; fi
+}
+
+# an SPDX id read from a LICENSE file (the common ones; nothing when unsure)
+license_of() {
+  local t
+  t=$(tr -s '[:space:]' ' ' < "$1" | tr '[:upper:]' '[:lower:]' | head -c 8000)
+  case $t in
+    *"permission is hereby granted, free of charge"*) echo MIT ;;
+    *"apache license"*"version 2.0"*) echo Apache-2.0 ;;
+    *"mozilla public license"*"2.0"*) echo MPL-2.0 ;;
+    *"free and unencumbered software"*) echo Unlicense ;;
+    *"permission to use, copy, modify, and/or distribute this software"*) echo ISC ;;
+    *"redistribution and use in source and binary forms"*"neither the name"*) echo BSD-3-Clause ;;
+    *"redistribution and use in source and binary forms"*) echo BSD-2-Clause ;;
+  esac
+}
+
+# the Store's `needs` for a compose file: what its services ask beyond their own container and data
+store_needs() { # store_needs <compose file> <id>
+  local envf=$ENV_FILE users
+  [ -f "$envf" ] || envf=$EXAMPLE
+  users=$(env_get OWNWING_USERS "$envf")
+  docker compose --env-file "$envf" -f "$1" config --format json 2>/dev/null | jq -r --arg id "$2" --arg users "$users" '
+    [ .services[] | (
+        ((.volumes // [])[] | select(.type == "bind") | .source
+          | if test("docker\\.sock") then "docker-socket"
+            elif test("/extensions/" + $id + "(/|$)") or ($users != "" and startswith($users)) then empty
+            else "host-mounts" end),
+        ((.devices // [])[] | select((.source // .) | tostring | test("/dev/dri|nvidia")) | "gpu"),
+        (if .privileged then "docker-socket" else empty end)
+      ) ] | unique | .[]' 2>/dev/null || true
+}
+
+# yaml double-quoted string (a JSON string is one)
+yq_str() { jq -Rn --arg s "$1" '$s'; }
+
+ext_publish() {
+  local dir= print= yes= license= cats=() a top rel url repo ref name summary desc author gh_login= needs man start=${START_DIR:-$ROOT}
+  while [ $# -gt 0 ]; do
+    case $1 in
+      --print) print=1 ;; --yes|-y) yes=1 ;;
+      --license) license=${2:?--license <SPDX id>}; shift ;;
+      --category) cats+=("${2:?--category <name>}"); shift ;;
+      -*) die "ext publish [<folder>] [--category <name>]… [--license <SPDX>] [--print] [--yes]" ;;
+      *) dir=$1 ;;
+    esac
+    shift
+  done
+  need_jq
+  command -v git >/dev/null 2>&1 || die "ext publish needs git."
+  if [ -z "$dir" ]; then dir=$start
+  elif [ -d "$start/$dir" ]; then dir=$start/$dir
+  elif [ -d "$ROOT/extensions/$dir" ]; then dir=$ROOT/extensions/$dir
+  elif [ -d "$dir" ]; then dir=$(cd "$dir" && pwd); fi
+  [ -d "$dir" ] || die "$dir: no such folder."
+  dir=$(cd "$dir" && pwd -P)
+  [ -f "$dir/ownwing-extension.json" ] || die "$dir has no ownwing-extension.json: run this in your extension's folder, or name it (./ownwing ext publish <folder>)."
+  ext_check "$dir"
+  man=$dir/ownwing-extension.json
+
+  # where it lives: a public repository, at a commit that is pushed
+  top=$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null) || die "$dir isn't in a git repository: git init, commit, and push it to GitHub, GitLab or Codeberg first. The Store lists a public repository at an exact commit."
+  top=$(cd "$top" && pwd -P)
+  url=$(git -C "$top" remote get-url origin 2>/dev/null) || die "the repository has no remote called origin: push it to GitHub, GitLab or Codeberg first."
+  repo=$(printf '%s' "$url" | sed -E 's#^git@([^:]+):#https://\1/#; s#^ssh://git@([^/]+)/#https://\1/#; s#\.git$##; s#/$##')
+  printf '%s' "$repo" | grep -Eq '^https://(github\.com|gitlab\.com|codeberg\.org)/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$' \
+    || die "the remote $url isn't a public GitHub, GitLab or Codeberg repository."
+  ref=$(git -C "$top" rev-parse HEAD)
+  [ -z "$(git -C "$dir" status --porcelain -uno -- .)" ] || die "$dir has uncommitted changes: commit them first (the listing pins a commit)."
+  [ -n "$(git -C "$top" branch -r --contains "$ref" 2>/dev/null)" ] || die "commit ${ref:0:7} isn't pushed to origin yet: git push, then run this again (the Store's checks clone it)."
+  rel=${dir#"$top"}; rel=${rel#/}; rel=${rel:-.}
+
+  # the licence
+  if [ -z "$license" ]; then
+    for a in LICENSE LICENSE.md LICENSE.txt COPYING; do
+      for d in "$dir" "$top"; do [ -f "$d/$a" ] && [ -z "$license" ] && license=$(license_of "$d/$a"); done
+    done
+    [ -n "$license" ] || die "no open-source licence found (a LICENSE file with MIT, Apache-2.0, BSD, ISC, MPL-2.0 or Unlicense text). Add one, or name its SPDX id: --license GPL-3.0-or-later."
+  fi
+  case " MIT MIT-0 Apache-2.0 BSD-2-Clause BSD-3-Clause ISC 0BSD Zlib Unlicense MPL-2.0 EUPL-1.2 BSL-1.0 GPL-2.0-only GPL-2.0-or-later GPL-3.0-only GPL-3.0-or-later LGPL-2.1-only LGPL-2.1-or-later LGPL-3.0-only LGPL-3.0-or-later AGPL-3.0-only AGPL-3.0-or-later " in
+    *" $license "*) ;; *) die "$license isn't an OSI-approved licence the Store lists (SPDX ids: MIT, Apache-2.0, GPL-3.0-or-later, …)." ;;
+  esac
+
+  # the listing: from the manifest and git, nothing typed twice
+  [ ${#cats[@]} -gt 0 ] || cats=(other)
+  [ ${#cats[@]} -le 3 ] || die "at most 3 categories."
+  for a in "${cats[@]}"; do
+    case " home family finance food health media productivity education utilities developer other " in *" $a "*) ;; *) die "category $a: one of home, family, finance, food, health, media, productivity, education, utilities, developer, other." ;; esac
+  done
+  name=$(jq -r .name "$man")
+  summary=$(jq -r '(.description // "") | split("\n")[0] | .[0:80]' "$man"); [ -n "$summary" ] || summary=$name
+  desc=$(jq -r '(.description // "") | sub("^\\s+"; "") | .[0:2000]' "$man"); [ -n "$desc" ] || desc=$summary
+  if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then gh_login=$(gh api user -q .login 2>/dev/null || true); fi
+  author=$(git -C "$top" config user.name 2>/dev/null || true); author=${author:-${gh_login:-$(printf '%s' "$repo" | cut -d/ -f4)}}
+  [ -n "$gh_login" ] || case $repo in https://github.com/*) gh_login=$(printf '%s' "$repo" | cut -d/ -f4) ;; esac
+  needs=$(store_needs "$dir/compose.yaml" "$(jq -r .id "$man")" | paste -sd, - | sed 's/,/, /g')
+
+  local file id
+  id=$(jq -r .id "$man")
+  file=$(
+    printf 'id: %s\n' "$id"
+    printf 'name: %s\n' "$(yq_str "$name")"
+    printf 'summary: %s\n' "$(yq_str "$summary")"
+    printf 'description: |\n'; printf '%s\n' "$desc" | sed 's/^/  /'
+    printf 'repo: %s\n' "$repo"
+    printf 'ref: %s\n' "$ref"
+    printf 'path: %s\n' "$rel"
+    printf 'author: { name: %s%s }\n' "$(yq_str "$author")" "${gh_login:+, github: $gh_login}"
+    printf 'license: %s\n' "$license"
+    printf 'categories: [%s]\n' "$(printf '%s, ' "${cats[@]}" | sed 's/, $//')"
+    [ -z "$needs" ] || printf 'needs: [%s]\n' "$needs"
+  )
+  title "The listing for $name"
+  printf '%s\n' "$file" | sed 's/^/  /'
+  [ -n "$needs" ] || printf '  %s(it asks nothing beyond its own container and data: no "needs")%s\n' "$D" "$N"
+
+  if [ -z "$print" ] && command -v gh >/dev/null 2>&1 && [ -n "$gh_login" ] && gh auth status >/dev/null 2>&1; then
+    ext_confirm "Fork $STORE_REPO and open a pull request with this listing?" "$yes" || die "nothing sent."
+    local work branch existing kind idx
+    work=$(mktemp -d); CLEANUP=$work
+    gh repo fork "$STORE_REPO" --clone=false >/dev/null 2>&1 || true
+    gh repo sync "$gh_login/${STORE_REPO#*/}" -b main >/dev/null 2>&1 || true
+    gh repo clone "$gh_login/${STORE_REPO#*/}" "$work/store" -- -q --depth 1 || die "couldn't clone your fork $gh_login/${STORE_REPO#*/}."
+    idx=$(store_index 2>/dev/null) || idx=
+    existing=; [ -z "$idx" ] || existing=$(store_entry "$id" "$idx")
+    kind=Add; [ -z "$existing" ] || kind=Update
+    branch=$(printf '%s-%s' "$(printf '%s' "$kind" | tr '[:upper:]' '[:lower:]')" "$id")-${ref:0:7}
+    git -C "$work/store" checkout -q -b "$branch"
+    mkdir -p "$work/store/apps/$id"
+    printf '%s\n' "$file" > "$work/store/apps/$id/app.yml"
+    git -C "$work/store" add "apps/$id/app.yml"
+    if git -C "$work/store" config user.name >/dev/null 2>&1 && git -C "$work/store" config user.email >/dev/null 2>&1; then
+      git -C "$work/store" commit -q -m "$kind $name (${ref:0:7})"
+    else
+      git -C "$work/store" -c user.name="$gh_login" -c user.email="$gh_login@users.noreply.github.com" commit -q -m "$kind $name (${ref:0:7})"
+    fi
+    git -C "$work/store" push -q origin "$branch" || die "couldn't push to your fork."
+    gh pr create --repo "$STORE_REPO" --head "$gh_login:$branch" --base main --title "$kind $name (${ref:0:7})" \
+      --body "$(printf 'Lists **%s** (`%s`) from %s at `%s`%s.\n\nLicence: %s. Asks for: %s.\n\nOpened by `./ownwing ext publish`.' "$name" "$id" "$repo" "${ref:0:12}" "$([ "$rel" = . ] || printf ' (in `%s`)' "$rel")" "$license" "${needs:-nothing beyond its own container and data}")" \
+      || die "the branch $branch is pushed to your fork, but the pull request wasn't opened: open it on GitHub."
+    rm -rf "$work"; CLEANUP=
+    good "pull request opened: the Store's checks run on it, then a maintainer reviews it."
+  else
+    title "To list it (by hand)"
+    cat <<EOF
+  1. Fork https://github.com/$STORE_REPO (GitHub: Fork).
+  2. In your fork add apps/$id/app.yml with the listing above.
+  3. Open a pull request to $STORE_REPO. Its checks clone your repository at that commit,
+     validate the manifest, run ./ownwing ext check and read what the app asks for; a maintainer merges.
+  With the GitHub CLI (gh auth login) this command does all of it: ./ownwing ext publish
+EOF
+  fi
+}
+
+cmd_ext() {
+  local sub=${1:-list}; shift || true
+  case $sub in
+    add) ext_add "$@" ;;
+    search) store_search "$@" ;;
+    info) store_info "$@" ;;
+    update|upgrade) ext_update "$@" ;;
+    publish) ext_publish "$@" ;;
+    list|ls) ext_list ;;
+    remove|rm) ext_remove "$@" ;;
+    check) ext_check "$@" ;;
+    new) ext_new "$@" ;;
+    preview) ext_preview "$@" ;;
+    *) die "ext: search [words] | info <id> | add <id|folder|git url> | update [<id>] | publish [<folder>] | list | remove <id> | check <folder> | new <id> | preview <id|folder>" ;;
+  esac
+  case $sub in new|add|update|upgrade|remove|rm) ext_sync_agents ;; esac
+}
+
+# each extension's agent material (extensions/<folder>/.agents/: its skills, parity table, …) linked
+# into this checkout for coding agents, and the index tools/agent/extensions.md (all git-ignored); harmless
+# on an install, never fails the command
+ext_sync_agents() {
+  [ -x "$ROOT/tools/scripts/agent/sync-agents.sh" ] || return 0
+  "$ROOT/tools/scripts/agent/sync-agents.sh" --quiet || warn "tools/scripts/agent/sync-agents.sh: an extension's agent material wasn't all linked (above)."
+  return 0
+}
+
+# a new extension in extensions/<id>, generated from Pomodoro (tools/scripts/ext-new.py; --help for its options)
+ext_new() {
+  command -v python3 >/dev/null 2>&1 || die "ext new needs python3."
+  [ $# -gt 0 ] || set -- --help
+  python3 "$ROOT/tools/scripts/ext-new.py" "$@"
+  case " $* " in *" --help "*|*" -h "*) return 0 ;; esac
+  # the id is the first argument that isn't an option or an option's value
+  local id= prev=
+  for a in "$@"; do
+    case $prev in --name|--color|--description|--order) prev=; continue ;; esac
+    case $a in -*) prev=$a ;; *) id=$a; break ;; esac
+  done
+  [ -n "$id" ] && [ -f "$ROOT/extensions/$id/ownwing-extension.json" ] && ext_check "extensions/$id"
+  return 0
+}
+
+# an extension's adaptive screens (its manifest's `ui.entry`) drawn by the web renderer (packages/sdk/react)
+# against the extension's own dev server; it signs in for you (packages/sdk/react/preview/serve.mjs says how)
+ext_preview() {
+  local arg= target=http://127.0.0.1:3000 port=8788 dir man
+  while [ $# -gt 0 ]; do
+    case $1 in
+      --target) target=${2:?--target <url>}; shift ;;
+      --port) port=${2:?--port <number>}; shift ;;
+      -*) die "ext preview <id|folder> [--target URL] [--port N]" ;;
+      *) arg=$1 ;;
+    esac
+    shift
+  done
+  [ -n "$arg" ] || die "ext preview <id|folder> [--target http://127.0.0.1:3000] [--port 8788]"
+  need_jq
+  command -v node >/dev/null 2>&1 || die "ext preview needs Node 22 or later."
+  arg=${arg%/}
+  if [ -f "$arg/ownwing-extension.json" ]; then dir=$arg
+  elif [ -f "$ROOT/extensions/${arg#extensions/}/ownwing-extension.json" ]; then dir=$ROOT/extensions/${arg#extensions/}
+  else die "no extension '$arg' (a folder with an ownwing-extension.json, or an id under extensions/)."; fi
+  man=$dir/ownwing-extension.json
+  [ "$(jq -r '.ui.entry // empty' "$man")" ] || die "$man has no \"ui\": {\"entry\": \"/api/ui/home\"}: nothing to preview."
+  if [ ! -f "$ROOT/packages/sdk/react/dist/index.html" ]; then
+    say "Building the web renderer (once; packages/sdk/react)."
+    (cd "$ROOT/packages/sdk/react" && { [ -d node_modules ] || npm ci --silent --no-audit --no-fund; } && npm run build --silent) || die "the web renderer didn't build (packages/sdk/react)."
+  fi
+  node "$ROOT/packages/sdk/react/preview/serve.mjs" --manifest "$man" --target "$target" --port "$port"
+}
+
+ext_check() {
+  need_jq
+  local dir=${1:?ext check <folder>} p
+  [ -f "$dir/ownwing-extension.json" ] || die "$dir has no ownwing-extension.json."
+  p=$(manifest_problems "$dir/ownwing-extension.json")
+  [ -z "$p" ] || { printf '%s\n' "$p" | sed 's/^/  /' >&2; die "$dir/ownwing-extension.json isn't valid (above)."; }
+  # the launcher icon: a bad path skips the manifest; a missing file only gets the generic icon
+  p=$(jq -r '.launcher.icon // "icon.svg"' "$dir/ownwing-extension.json")
+  printf '%s' "$p" | grep -Eq '^[A-Za-z0-9_-][A-Za-z0-9_.-]*(/[A-Za-z0-9_-][A-Za-z0-9_.-]*)*\.svg$' || die "launcher.icon: an .svg path inside its folder, e.g. \"icon.svg\"."
+  [ -f "$dir/$p" ] || warn "$dir has no $p: its launcher tile gets OwnWing ID's generic icon."
+  [ -f "$dir/compose.yaml" ] || die "$dir has no compose.yaml (its services, joining the stack's network)."
+  good "$dir: $(jq -r '"\(.name) \(.version)"' "$dir/ownwing-extension.json")"
+}
+
+ext_add() {
+  local src= yes= tmp= dir id p svc reserved store=
+  while [ $# -gt 0 ]; do case $1 in --yes|-y) yes=1 ;; --refresh) STORE_REFRESH=1 ;; *) src=$1 ;; esac; shift; done
+  [ -n "$src" ] || die "ext add <store id | folder | git url>  (./ownwing ext search: the Store's apps)"
+  need_docker; need_jq; load
+  [ -t 0 ] || [ -n "$yes" ] || die "ext add needs a terminal to ask before adding (or --yes once you've read what it asks)."
+
+  # fetch: a git URL is cloned, a folder elsewhere is read where it is (copied once accepted)
+  case $src in
+    http://*|https://*|git@*|ssh://*|git://*|*.git)
+      command -v git >/dev/null 2>&1 || die "git is needed to add from a URL."
+      tmp=$(mktemp -d "$ROOT/extensions/.incoming-XXXXXX")
+      CLEANUP=$tmp
+      say "cloning $src"
+      git clone -q --depth 1 "$src" "$tmp" || die "couldn't clone $src."
+      dir=$tmp ;;
+    *)
+      # a name with no / that isn't a folder here is an app of the Store; one in extensions/ is used in place
+      if [ ! -d "$src" ] && [ "${src#*/}" = "$src" ]; then
+        if [ -d "$ROOT/extensions/$src" ]; then src=extensions/$src
+        else
+          store=$src
+          tmp=$(mktemp -d "$ROOT/extensions/.incoming-XXXXXX")
+          CLEANUP=$tmp
+          store_fetch_app "$store" "$tmp"
+          src=$tmp
+        fi
+      fi
+      [ -d "$src" ] || die "$src: no such folder."
+      dir=$(cd "$src" && pwd) ;;
+  esac
+  ext_check "$dir" >/dev/null
+  id=$(jq -r .id "$dir/ownwing-extension.json")
+  [ -z "$store" ] || [ "$id" = "$store" ] || die "the Store lists $store, but its manifest says the id is $id."
+  reserved=" id caddy photos photos-ml files notes calendar reminders contacts mcp www "
+  case $reserved in *" $id "*) die "the id $id belongs to OwnWing itself: choose another one in the manifest." ;; esac
+  case $reserved in *" $(jq -r .host "$dir/ownwing-extension.json") "*) die "the host $(jq -r .host "$dir/ownwing-extension.json") belongs to OwnWing itself." ;; esac
+  ext_ids | grep -qx "$id" && die "$id is already added (./ownwing ext remove $id first to add it again)."
+  # a folder already in extensions/ is used where it is, whatever its name (extensions/my-recipes may
+  # hold recipes); one from elsewhere, or a clone, becomes extensions/<id>
+  local rel=
+  case $dir in "$ROOT"/extensions/.incoming-*) ;; "$ROOT"/extensions/*)
+    rel=extensions/${dir#"$ROOT"/extensions/}
+    printf '%s' "$rel" | grep -Eq '^extensions/[A-Za-z0-9._-]+$' || rel= ;;
+  esac
+  if [ -z "$rel" ] && [ -e "$ROOT/extensions/$id" ]; then
+    die "extensions/$id already exists and isn't this one: remove it first, or add extensions/$id itself."
+  fi
+  svc=$(jq -r '.service | split(":")[0]' "$dir/ownwing-extension.json")
+  docker compose --env-file "$ENV_FILE" -f "$dir/compose.yaml" config --services >/dev/null 2>"$ROOT/.ext-error" || { cat "$ROOT/.ext-error" >&2; rm -f "$ROOT/.ext-error"; die "its compose.yaml doesn't load (above)."; }
+  rm -f "$ROOT/.ext-error"
+  docker compose --env-file "$ENV_FILE" -f "$dir/compose.yaml" config --services | grep -qx "$svc" || die "the manifest's service $svc isn't a service in its compose.yaml."
+
+  title "$(jq -r '"\(.name) \(.version)"' "$dir/ownwing-extension.json")  ($id)"
+  printf '  %s\n' "$(jq -r '.description // ""' "$dir/ownwing-extension.json")"
+  printf '  at %s, signing in with OwnWing ID; roles: %s\n' "$(url_of "$id" "$(jq -r .host "$dir/ownwing-extension.json")")" "$(jq -r '.auth.roles | keys | join(", ")' "$dir/ownwing-extension.json")"
+  title "What it asks of this machine"
+  ext_asks "$dir/compose.yaml"
+  p=$(jq -r '.settings // [] | .[] | "  \(.env)\(if .optional then "" else " (required)" end): \(.label)"' "$dir/ownwing-extension.json")
+  [ -z "$p" ] || { title "Its settings (in .env)"; printf '%s\n' "$p"; }
+  if [ -z "$yes" ]; then
+    printf '\n'; read -r -p "  Add $id to this install? (y/n) " p < /dev/tty
+    case $p in y|Y|yes) ;; *) die "nothing changed." ;; esac
+  fi
+
+  # in place: extensions/<folder>
+  if [ -z "$rel" ]; then
+    if [ -n "$tmp" ]; then mv "$tmp" "$ROOT/extensions/$id"; CLEANUP=
+    else cp -R "$dir" "$ROOT/extensions/$id"; fi
+    say "copied to extensions/$id"
+    rel=extensions/$id
+  fi
+  dir=$ROOT/$rel
+
+  # its own data folder and session secret (it gets none of OwnWing's); run as root, what this
+  # made is the apps' user's, as make_dirs does
+  local made=
+  [ -d "$DATA/extensions/$id" ] || made=1
+  ( umask 077; mkdir -p "$DATA/extensions/$id/secrets"
+    [ -s "$DATA/extensions/$id/secrets/session_secret" ] || random_secret 48 > "$DATA/extensions/$id/secrets/session_secret" )
+  if [ -n "$made" ] && [ "$(id -u)" = 0 ] && [ "$RUN_UID" != 0 ]; then chown -R "$RUN_UID:$RUN_GID" "$DATA/extensions/$id"; fi
+
+  local before
+  before=$(ext_dirs)
+  write_ext_file $before "$rel"
+  sync_env
+  ext_send_manifest "$id" "$dir" \
+    || { write_ext_file $before; sync_env; die "couldn't put $id's manifest in OwnWing ID's folder $ID_DATA."; }
+  write_ext_sites
+  good "added $id: compose.extensions.yaml, data/caddy/sites/ext-$id.caddy, data/id/extensions/$id/"
+  if [ -n "$(dc ps -q caddy 2>/dev/null)" ]; then RELOAD_ID=1 cmd_up; else say "start it: ./ownwing up"; fi
+}
+
+# OwnWing ID reads the manifest (and its icon) from data/id/extensions/<id>/: sent as a tar on
+# stdin (OwnWing ID's container may not be allowed to read the extension's folder)
+ext_send_manifest() { # ext_send_manifest <id> <absolute folder>
+  local id=$1 dir=$2 icon
+  icon=$(jq -r '.launcher.icon // empty' "$dir/ownwing-extension.json")
+  [ -n "$icon" ] && [ -f "$dir/$icon" ] || icon=
+  set -- ownwing-extension.json ${icon:+"$icon"}
+  [ -f "$dir/icon.svg" ] && [ "$icon" != icon.svg ] && set -- "$@" icon.svg
+  # shellcheck disable=SC2016 # $D and $ID are id_data_sh's
+  ( cd "$dir" && tar -cf - "$@" ) | ID=$id id_data_sh 'rm -rf "$D/extensions/$ID" && mkdir -p "$D/extensions/$ID" && tar -C "$D/extensions/$ID" -xf -'
+}
+
+# id_data_sh <sh>: runs <sh> with $D = OwnWing ID's folder, the variable ID passed on and stdin
+# passed through. Here when this user can write that folder; else inside OwnWing ID's own
+# container, as its user, so a folder that user owns needs no root
+id_data_sh() {
+  if ! sealed "$ID_DATA"; then
+    D=$ID_DATA sh -ec "$1"
+  else
+    dc --progress quiet run --rm --no-deps -T -e D=/data -e ID="${ID:-}" --entrypoint sh id -ec "$1"
+  fi
+}
+
+ext_remove() {
+  local id=${1:-} svcs dir
+  [ -n "$id" ] || die "ext remove <id> (./ownwing ext list)"
+  need_docker; need_jq; load
+  # its id, or its folder (`ext remove my-recipes` or `extensions/my-recipes` for recipes)
+  id=${id%/}; id=${id#./}; id=${id#extensions/}
+  if ! ext_ids | grep -qx "$id" && ext_dirs | grep -qx "extensions/$id"; then id=$(jq -r .id "extensions/$id/ownwing-extension.json"); fi
+  ext_ids | grep -qx "$id" || die "$id isn't added here (./ownwing ext list)."
+  dir=$(ext_dir "$id")
+  svcs=$(docker compose --env-file "$ENV_FILE" -f "$dir/compose.yaml" config --services 2>/dev/null || true)
+  [ -z "$svcs" ] || dc rm -sf $svcs
+  write_ext_file $(ext_dirs | grep -vx "$dir")
+  sync_env
+  rm -f "$DATA/caddy/sites/ext-$id.caddy"
+  # (a folder that belongs to OwnWing ID's user can't be looked into: only root takes the manifest out)
+  # shellcheck disable=SC2016
+  ID=$id id_data_sh 'rm -rf "$D/extensions/$ID"' < /dev/null || warn "$id's manifest stays in $ID_DATA/extensions/$id: remove it by hand."
+  good "removed $id from the stack"
+  # OwnWing ID forgets its address and manifest (a new start), Caddy its site
+  if [ -n "$(dc ps -q caddy 2>/dev/null)" ]; then RELOAD_ID=1 cmd_up; fi
+  printf '  %sIts code stays in %s and its data in %s; delete them yourself if you want them gone.%s\n' "$D" "$dir" "$DATA/extensions/$id" "$N"
+  printf '  %sOwnWing ID keeps its application until you remove it in OwnWing ID › Apps.%s\n' "$D" "$N"
+}
+
+ext_list() {
+  load
+  local e f d state src latest
+  [ -n "$(ext_dirs)" ] || { say "no extensions yet: ./ownwing ext search, then ./ownwing ext add <store id | folder | git url>"; return 0; }
+  need_jq
+  for e in $(ext_ids); do
+    d=$(ext_dir "$e"); f=$d/ownwing-extension.json
+    state=$(dc ps -a --format '{{.State}} {{.Health}}' "$(jq -r '.service | split(":")[0]' "$f")" 2>/dev/null | head -n 1 || true)
+    # where it came from; an update is known from the Store's list as last fetched (no network here)
+    src=$(ext_source "$d")
+    if [ "$src" = store ]; then
+      latest=$(store_cached_ref "$e")
+      [ -z "$latest" ] || [ "$latest" = "$(jq -r .ref "$d/.ownwing-store.json")" ] || src="store, update"
+    fi
+    printf '  %-12s %-24s %-8s %-14s %-40s %s\n' "$e" "$(jq -r .name "$f")" "$(jq -r .version "$f")" "$src" "$(url_of "$e" "$(ext_label "$e")")" "${state:-not running}"
+  done
+}
+
+# --- demo -----------------------------------------------------------------------------------------
+
+# made-up photos, files, events, reminders, contacts and notes in one person's folder
+# (tools/scripts/demo/demo.py); refuses an install whose folders already hold real files unless --force
+cmd_demo() {
+  local user="" args=() own=()
+  load
+  command -v python3 >/dev/null 2>&1 || die "./ownwing demo needs python3"
+  while [ $# -gt 0 ]; do
+    case $1 in
+      --user) user=${2:?--user <username>}; shift 2 ;;
+      --all|--force) args+=("$1"); shift ;;
+      -h|--help) echo "./ownwing demo [--user <username>] [--all] [--force]   made-up demo data (default: the owner, $OWNER)"; return 0 ;;
+      *) die "unknown option $1 (./ownwing demo --help)" ;;
+    esac
+  done
+  [ -d "$USERS" ] || die "the people's folder $USERS (OWNWING_USERS) doesn't exist. Is its drive mounted?"
+  # run as root with the apps' user set: what it writes is theirs, as in make_dirs
+  if [ "$(id -u)" = 0 ] && [ "$RUN_UID" != 0 ]; then own=(--uid "$RUN_UID" --gid "$RUN_GID"); fi
+  python3 "$ROOT/tools/scripts/demo/demo.py" --users "$USERS" --data "$DATA" --user "${user:-$OWNER}" --apps "$PROFILES" \
+    --root "$ROOT" --url "calendar=$(url_of calendar)" --url "contacts=$(url_of contacts)" --url "notes=$(url_of notes)" \
+    --url "photos=$(url_of photos)" --url "files=$(url_of files)" ${own[@]+"${own[@]}"} ${args[@]+"${args[@]}"}
+}
+
+# --- help -----------------------------------------------------------------------------------------
+
+help_init() {
+  cat <<'EOF'
+./ownwing init [options]     write .env and make every secret (rerun any time: secrets stay)
+
+  --domain <name>        every app is <name>.<domain> (default ownwing.localhost)
+  --data <folder>        the apps' own state (default ./data)
+  --users <folder>       people's files (default ./users)
+  --owner <username>     the account you'll create at first start (default: your login name)
+  --apps <list>          photos,notes,calendar,contacts (core always runs: OwnWing ID, Files, Caddy); none
+  --http-port <n>        default 80        --https-port <n>   default 443
+  --bind <address>       where Caddy listens (default 0.0.0.0; 127.0.0.1 for this machine only)
+  --acme-email <email>   real certificates from Let's Encrypt (a public domain)
+  --gpu                  Photos on this machine's Intel GPU (/dev/dri)
+  --yes                  no questions: the flags, then the environment, then .env, then defaults
+EOF
+}
+
+cmd_help() {
+  cat <<EOF
+${B}OwnWing${N}: your agentic private cloud, on your own machine.
+
+  ./ownwing init               ask the domain and folders, write .env, make every secret
+  ./ownwing up [--build]       build what's missing, start, wait until healthy, print the addresses
+  ./ownwing status             what runs, and where
+  ./ownwing logs [service]     follow the logs (services: caddy id files mcp notes calendar contacts photos photos-ml, an extension's …)
+  ./ownwing down               stop everything (data stays)
+  ./ownwing update             git pull, rebuild, up
+  ./ownwing backup [folder]    secrets, OwnWing ID, app databases, extensions, Caddy (default ./backups)
+  ./ownwing restore <folder>   put a backup back (what is there now is kept aside)
+  ./ownwing ca                 the local CA, and how to trust it on a Mac, an iPhone, Linux
+  ./ownwing setup-link         a new one-time link to create the owner's account
+  ./ownwing doctor             check Docker, Compose, ports, disk and names
+  ./ownwing demo [--user N]    made-up photos, files, events, contacts, notes (a new install only)
+  ./ownwing ext search [words]         the OwnWing Store's community apps (./ownwing ext info <id>: one app)
+  ./ownwing ext add <id|folder|url>    add an app: a Store id, a folder or a git address (shows what it asks for first)
+  ./ownwing ext update [<id>]          move Store and git-address apps to their newest version (shows what changes; --force over local edits)
+  ./ownwing ext publish [<folder>]     list your app in the Store: checks it, then opens a pull request (needs gh)
+  ./ownwing ext list | remove <id> | check <folder>
+  ./ownwing ext new <id> [--name N] [--color #RRGGBB] [--ios]   a new extension, from Pomodoro (to develop)
+  ./ownwing ext preview <id|folder> [--target URL] [--port N]   its adaptive screens, drawn on the web, against its dev server
+
+Settings live in .env (.env.example explains each one). ./ownwing init --help for its options.
+EOF
+}
+
+# --- main -----------------------------------------------------------------------------------------
+
+cmd=${1:-help}; shift || true
+# --help after a command that has none of its own shows the commands, instead of running it
+case $cmd in init|demo|ext|help|-h|--help) ;; *) case " $* " in *" --help "*|*" -h "*) cmd=help ;; esac ;; esac
+case $cmd in
+  init) cmd_init "$@" ;;
+  up|start) cmd_up "$@" ;;
+  down|stop) cmd_down ;;
+  status|ps) cmd_status ;;
+  logs) cmd_logs "$@" ;;
+  update) cmd_update "$@" ;;
+  backup) cmd_backup "$@" ;;
+  restore) cmd_restore "$@" ;;
+  ca) cmd_ca ;;
+  setup-link) cmd_setup_link ;;
+  doctor) cmd_doctor ;;
+  demo) cmd_demo "$@" ;;
+  ext) cmd_ext "$@" ;;
+  help|-h|--help) cmd_help ;;
+  *) die "unknown command $cmd (./ownwing help)" ;;
+esac

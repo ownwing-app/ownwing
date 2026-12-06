@@ -1,0 +1,48 @@
+[package]
+name = "notes"
+version = "0.1.1"
+license = "MIT"
+edition = "2024"
+description = "Notes: OwnWing's notes, rich text kept as Yjs documents, one database per person"
+publish = false
+
+[[bin]]
+name = "notes"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0.100"
+axum = { version = "0.8.9", features = ["macros", "ws"] }
+base64 = "0.22.1"
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+blake3 = "1.8.7"
+ed25519-dalek = "2"
+futures-util = "0.3"
+getrandom = "0.3"
+pulldown-cmark = { version = "0.13", default-features = false }
+quick-xml = "0.41"
+# the official Rust MCP SDK: Notes' own MCP server at /mcp, for the gateway (tools/agent/design/mcp.md)
+rmcp = { version = "3.12.1", features = ["server", "transport-streamable-http-server"] }
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.145"
+sha2 = "0.10"
+tokio = { version = "1.54.1", features = ["full"] }
+tokio-util = "0.7"
+tower-http = { version = "0.7.1", features = ["compression-gzip", "compression-br", "fs", "set-header"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+# the sign-in's code → ID token, server to server over the Docker network (plain HTTP: no TLS stack)
+ureq = { version = "3.5", default-features = false }
+# each note is a Yjs document (Yjs-compatible CRDT): live editing, offline phones and versions merge alike
+yrs = "0.28"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"
+rmcp = { version = "3.12.1", features = ["server", "client", "reqwest", "transport-streamable-http-server", "transport-streamable-http-client-reqwest"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 4

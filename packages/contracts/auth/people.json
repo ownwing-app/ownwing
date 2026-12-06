@@ -1,0 +1,105 @@
+{
+  "ok": true,
+  "data": {
+    "people": [
+      {
+        "sub": "owner",
+        "username": "alex",
+        "name": "Alex",
+        "kind": "admin",
+        "status": "active",
+        "apps": {
+          "photos": "photos.library",
+          "sample-notes": "sample-notes.admin"
+        },
+        "access": [
+          {
+            "id": "sample-notes",
+            "name": "Sample Notes",
+            "detail": "Sample Notes for the household",
+            "url": "https://sample-notes.example.com",
+            "scopes": [
+              "view",
+              "edit",
+              "share",
+              "archive",
+              "export",
+              "purge"
+            ]
+          },
+          {
+            "id": "photos",
+            "name": "Photos",
+            "detail": "Photos and videos",
+            "url": "https://photos.example.com",
+            "scopes": [
+              "library",
+              "purge",
+              "links",
+              "shared"
+            ]
+          }
+        ],
+        "createdAt": 1796041362204,
+        "updatedAt": 1796041362204,
+        "quotaBytes": null,
+        "hasPasscode": true,
+        "passkeys": 0,
+        "devices": 2,
+        "owner": true,
+        "mfa": true,
+        "groups": []
+      },
+      {
+        "sub": "u_lbymphbwja",
+        "username": "sam",
+        "name": "Sam Lee",
+        "kind": "member",
+        "status": "invited",
+        "apps": {
+          "photos": "photos.library"
+        },
+        "access": [],
+        "createdAt": 1796041484966,
+        "updatedAt": 1796041484966,
+        "quotaBytes": null,
+        "hasPasscode": false,
+        "passkeys": 0,
+        "devices": 0,
+        "owner": false,
+        "setup": {
+          "purpose": "invite",
+          "expiresAt": 1796300684966
+        },
+        "mfa": false,
+        "groups": [
+          "g_family01"
+        ]
+      },
+      {
+        "sub": "u_b3saqwhjkp",
+        "username": "robin",
+        "name": "Robin",
+        "kind": "child",
+        "status": "invited",
+        "apps": {
+          "photos": "photos.library"
+        },
+        "access": [],
+        "createdAt": 1796041484975,
+        "updatedAt": 1796041484975,
+        "quotaBytes": null,
+        "hasPasscode": false,
+        "passkeys": 0,
+        "devices": 0,
+        "owner": false,
+        "setup": {
+          "purpose": "invite",
+          "expiresAt": 1796300684975
+        },
+        "mfa": false,
+        "groups": []
+      }
+    ]
+  }
+}

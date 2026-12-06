@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "Finder에 표시된 폴더",
+  "desktop.menu.open": "Finder에서 열기",
+  "desktop.menu.pause": "동기화 일시 정지",
+  "desktop.menu.quit": "OwnWing 종료",
+  "desktop.menu.resume": "동기화 재개",
+  "desktop.menu.signout": "로그아웃",
+  "desktop.signin.address": "OwnWing ID 주소",
+  "desktop.signin.button": "로그인",
+  "desktop.signin.https": "주소는 https://로 시작합니다",
+  "desktop.status.offline": "OwnWing에 연결할 수 없어 다시 시도 중",
+  "desktop.status.paused": "일시 중지됨",
+  "desktop.status.signedout": "로그인하지 않음",
+  "desktop.status.signinfailed": "로그인을 완료하지 못했습니다: {error}",
+  "desktop.status.uptodate": "최신 상태"
+}

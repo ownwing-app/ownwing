@@ -1,0 +1,19 @@
+{
+  "gpu": true,
+  "indexed": 5,
+  "ml": true,
+  "on": true,
+  "running": false,
+  "sensitive": 1,
+  "total": 5,
+  "types": [
+    {
+      "count": 1,
+      "type": "invoice"
+    },
+    {
+      "count": 1,
+      "type": "contract"
+    }
+  ]
+}

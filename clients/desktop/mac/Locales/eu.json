@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "Finder-en erakutsitako karpetak",
+  "desktop.menu.open": "Ireki Finder-en",
+  "desktop.menu.pause": "Eten sinkronizazioa",
+  "desktop.menu.quit": "Irten OwnWing-etik",
+  "desktop.menu.resume": "Berrekin sinkronizazioa",
+  "desktop.menu.signout": "Amaitu saioa",
+  "desktop.signin.address": "OwnWing ID-ren helbidea",
+  "desktop.signin.button": "Hasi saioa",
+  "desktop.signin.https": "Helbidea https:// hasten da",
+  "desktop.status.offline": "Ezin da OwnWing-ra konektatu: berriro saiatzen",
+  "desktop.status.paused": "Etenda",
+  "desktop.status.signedout": "Ez zara saioa hasi",
+  "desktop.status.signinfailed": "Saioa hasteak ez du amaitu: {error}",
+  "desktop.status.uptodate": "Eguneratuta"
+}

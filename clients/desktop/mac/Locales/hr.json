@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "Mape prikazane u Finderu",
+  "desktop.menu.open": "Otvori u Finderu",
+  "desktop.menu.pause": "Pauziraj sinkronizaciju",
+  "desktop.menu.quit": "Zatvori OwnWing",
+  "desktop.menu.resume": "Nastavi sinkronizaciju",
+  "desktop.menu.signout": "Odjava",
+  "desktop.signin.address": "Adresa OwnWing ID-a",
+  "desktop.signin.button": "Prijava",
+  "desktop.signin.https": "Adresa počinje s https://",
+  "desktop.status.offline": "Nije moguće dohvatiti OwnWing: pokušavam ponovno",
+  "desktop.status.paused": "Pauziran",
+  "desktop.status.signedout": "Niste prijavljeni",
+  "desktop.status.signinfailed": "Prijava nije završila: {error}",
+  "desktop.status.uptodate": "Ažurno"
+}

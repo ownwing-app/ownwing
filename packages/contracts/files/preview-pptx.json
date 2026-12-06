@@ -1,0 +1,62 @@
+{
+  "node": {
+    "added": 1796286766155,
+    "folder": false,
+    "id": 4,
+    "kind": "slides",
+    "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    "mtime": 1796286766151,
+    "name": "Harvest.pptx",
+    "parent": 1,
+    "size": 1957,
+    "starred": false,
+    "thumb": false,
+    "ver": "621ff9f9b4d97"
+  },
+  "preview": {
+    "format": "pptx",
+    "kind": "slides",
+    "slides": [
+      {
+        "blocks": [],
+        "images": [],
+        "n": 1,
+        "title": "Harvest"
+      },
+      {
+        "blocks": [
+          {
+            "level": 0,
+            "ordered": false,
+            "runs": [
+              {
+                "bold": true,
+                "text": "Pumpkins"
+              }
+            ],
+            "type": "item"
+          },
+          {
+            "level": 1,
+            "ordered": false,
+            "runs": [
+              {
+                "text": "three of them"
+              }
+            ],
+            "type": "item"
+          }
+        ],
+        "images": [
+          {
+            "name": "ppt/media/image1.png",
+            "url": "/api/nodes/4/preview/media?name=ppt%2Fmedia%2Fimage1.png&v=621ff9f9b4d97"
+          }
+        ],
+        "n": 2,
+        "title": "What grew"
+      }
+    ],
+    "truncated": false
+  }
+}

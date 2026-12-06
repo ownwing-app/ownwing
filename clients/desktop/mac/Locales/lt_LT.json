@@ -1,0 +1,16 @@
+{
+  "desktop.menu.folders": "Finder'yje rodomi aplankai",
+  "desktop.menu.open": "Atidaryti Finder'yje",
+  "desktop.menu.pause": "Pristabdyti sinchronizavimą",
+  "desktop.menu.quit": "Išeiti iš OwnWing",
+  "desktop.menu.resume": "Tęsti sinchronizavimą",
+  "desktop.menu.signout": "Atsijungti",
+  "desktop.signin.address": "OwnWing ID adresas",
+  "desktop.signin.button": "Prisijungti",
+  "desktop.signin.https": "Adresas prasideda https://",
+  "desktop.status.offline": "Nepavyksta pasiekti OwnWing: bandoma dar kartą",
+  "desktop.status.paused": "Sustabdyta",
+  "desktop.status.signedout": "Neprisijungta",
+  "desktop.status.signinfailed": "Prisijungimas nebaigtas: {error}",
+  "desktop.status.uptodate": "Atnaujinta"
+}

@@ -1,0 +1,62 @@
+[package]
+name = "files"
+version = "0.1.1"
+license = "MIT"
+edition = "2024"
+description = "Files: OwnWing's drive, on each person's own folder of plain files"
+publish = false
+
+[[bin]]
+name = "files"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0.100"
+# links' passwords (as Photos')
+argon2 = "0.5"
+# the stack's trust: X-Real-IP only from the proxy, the key to OwnWing ID's internal routes (packages/crates/stack)
+ownwing-stack = { path = "../../../packages/crates/stack" }
+axum = { version = "0.8.9", features = ["macros"] }
+base64 = "0.22.1"
+blake3 = "1.8.7"
+crc32fast = "1.4"
+ed25519-dalek = "2"
+futures-util = "0.3"
+getrandom = "0.3"
+mime_guess = "2.0"
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+rustix = { version = "1.1.6", features = ["fs"] }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.145"
+sha2 = "0.10"
+tokio = { version = "1.54.1", features = ["full"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+tokio-util = { version = "0.7", features = ["io"] }
+tower-http = { version = "0.7.1", features = ["compression-gzip", "compression-br", "fs", "set-header"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+unicode-normalization = "0.1"
+# P3: the words inside documents and the light Office previews (docx/xlsx/pptx/odt/ods/odp are zip + XML)
+zip = { version = "9", default-features = false, features = ["deflate"] }
+quick-xml = "0.42"
+pdf-extract = "0.12"
+# P4: the sensitive-file guard's patterns (IBAN, card numbers, machine-readable zones), as Photos' private.rs
+regex = "1.13"
+# the official Rust MCP SDK: Files' own MCP server at /mcp (src/mcp/, tools/agent/design/mcp.md)
+rmcp = { version = "3.12.1", features = ["server", "transport-streamable-http-server"] }
+# WebDAV at /dav/ (P5): the DAV layer every OwnWing DAV server shares, by path (the dev image mounts
+# packages/crates/ at /crates, the Dockerfile copies it there)
+ownwing-dav = { path = "../../../packages/crates/dav" }
+# the sign-in's code → ID token, server to server over the Docker network (plain HTTP: no TLS stack)
+ureq = { version = "3.5", default-features = false }
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"
+# the tests drive the MCP server as a real client
+rmcp = { version = "3.12.1", features = ["server", "client", "reqwest", "transport-streamable-http-server", "transport-streamable-http-client-reqwest"] }
+reqwest = { version = "0.12", default-features = false, features = ["json"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 4

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "title": "Map and media",
+  "state": { "show": true },
+  "body": {
+    "type": "vstack",
+    "spacing": "md",
+    "padding": "md",
+    "children": [
+      { "type": "map", "height": 200,
+        "pins": [ { "n": "Cafe", "la": 45.50, "lo": -73.57, "c": "accent" }, { "n": "Park", "la": 45.52, "lo": -73.60, "c": "green" }, { "n": "Pier", "la": 45.49, "lo": -73.55, "c": "red" } ],
+        "lat": "=item.la", "lon": "=item.lo", "title": "=item.n", "color": "=item.c" },
+      { "type": "media", "kind": "video", "src": "https://example.com/clip.mp4", "title": "Clip" },
+      { "type": "media", "kind": "audio", "src": "https://example.com/song.mp3", "title": "Song" },
+      { "type": "media", "kind": "file", "src": "https://example.com/plan.pdf", "title": "Plan.pdf" }
+    ]
+  }
+}

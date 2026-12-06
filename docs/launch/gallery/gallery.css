@@ -1,0 +1,26 @@
+/* OwnWing's Product Hunt gallery: 1270 x 760 pages, OwnWing tokens (apps/files/web/src/styles/tokens.css, docs/brand/), Geist. */
+@font-face { font-family: "Geist"; src: url("fonts/geist-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Geist Mono"; src: url("fonts/geist-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+:root {
+  --canvas: #f2f2f4; --surface: #fff; --ink: #1d1d1f; --ink-2: #5b5c63; --line: #dcdce1;
+  --accent: #1060f0; --bezel: #1d1d1f; --base: #cfd1d6;
+  --font: "Geist", ui-sans-serif, system-ui, sans-serif; --mono: "Geist Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1270px; height: 760px; overflow: hidden; }
+body { background: var(--canvas); color: var(--ink); font-family: var(--font); position: relative; -webkit-font-smoothing: antialiased; }
+.brand { position: absolute; left: 64px; top: 56px; display: flex; align-items: center; gap: 12px; font-weight: 650; font-size: 22px; letter-spacing: -0.01em; }
+.brand img { width: 40px; height: 40px; }
+.copy { position: absolute; left: 64px; top: 190px; width: 440px; }
+.copy h1 { font-size: 52px; line-height: 1.04; font-weight: 650; letter-spacing: -0.03em; }
+.copy p { margin-top: 22px; font-size: 21px; line-height: 1.4; color: var(--ink-2); letter-spacing: -0.005em; }
+.laptop { position: absolute; }
+.laptop .screen { border: 7px solid var(--bezel); border-radius: 16px; overflow: hidden; background: #fff; aspect-ratio: 8 / 5; }
+.laptop .screen img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.laptop .base { height: 11px; margin: 0 -4.5%; background: var(--base); border-radius: 2px 2px 14px 14px; }
+.phone { position: absolute; border: 8px solid var(--bezel); border-radius: 40px; overflow: hidden; background: #fff;
+  box-shadow: 0 1px 0 rgba(0,0,0,.05), 0 22px 44px -20px rgba(0,0,0,.28); }
+.phone img { display: block; width: 100%; }
+.phone.android { border-width: 7px; border-radius: 30px; }
+.laptop .screen { box-shadow: 0 22px 44px -22px rgba(0,0,0,.3); }
+.cap { position: absolute; font-size: 15px; color: var(--ink-2); letter-spacing: 0; }

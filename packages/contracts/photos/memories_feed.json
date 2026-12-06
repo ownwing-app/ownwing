@@ -1,0 +1,167 @@
+{
+ "featured": {
+  "count": 78,
+  "covers": [
+   {
+    "color": 7831172,
+    "id": 58,
+    "key": "00ab12cd34ef5678"
+   },
+   {
+    "color": 3355183,
+    "id": 62,
+    "key": "00ab12cd34ef5679"
+   }
+  ],
+  "from": 1736640000,
+  "id": "season-2025-0",
+  "kind": "season",
+  "season": "Winter",
+  "title": "Winter 2024–25",
+  "to": 1740700800
+ },
+ "shelves": [
+  {
+   "id": "on_this_day",
+   "memories": [
+    {
+     "count": 18,
+     "covers": [
+      {
+       "color": 8421504,
+       "id": 4242,
+       "key": "00ab12cd34ef5678"
+      }
+     ],
+     "from": 1732838400,
+     "id": "day-2024",
+     "kind": "on_this_day",
+     "place": "Montréal",
+     "title": "A year ago today",
+     "to": 1732924800,
+     "years_ago": 1
+    }
+   ],
+   "title": "On this day"
+  },
+  {
+   "id": "trips",
+   "memories": [
+    {
+     "count": 120,
+     "country": "Canada",
+     "covers": [
+      {
+       "color": 0,
+       "id": 11,
+       "key": "00ab12cd34ef5679"
+      }
+     ],
+     "days": 4,
+     "from": 1690000000,
+     "id": "trip-19560",
+     "kind": "trip",
+     "title": "Québec",
+     "to": 1690400000
+    }
+   ],
+   "title": "Trips"
+  },
+  {
+   "id": "moments",
+   "memories": [
+    {
+     "count": 36,
+     "covers": [
+      {
+       "color": 7567229,
+       "id": 49,
+       "key": "1a2b3c4d5e6f7081"
+      },
+      {
+       "color": 9080469,
+       "id": 37,
+       "key": "0f0e0d0c0b0a0908"
+      }
+     ],
+     "id": "theme-snow",
+     "kind": "theme",
+     "query": "snow",
+     "title": "Snow days"
+    }
+   ],
+   "title": "Moments"
+  },
+  {
+   "id": "people",
+   "memories": [
+    {
+     "count": 28,
+     "face": 71,
+     "id": "person-1",
+     "kind": "person",
+     "person": 1,
+     "title": null
+    },
+    {
+     "count": 214,
+     "face": 9,
+     "id": "person-3",
+     "kind": "person",
+     "person": 3,
+     "title": "Sample Person"
+    }
+   ],
+   "title": "People"
+  },
+  {
+   "id": "seasons",
+   "memories": [
+    {
+     "count": 78,
+     "covers": [
+      {
+       "color": 7831172,
+       "id": 58,
+       "key": "00ab12cd34ef5678"
+      },
+      {
+       "color": 3355183,
+       "id": 62,
+       "key": "00ab12cd34ef5679"
+      }
+     ],
+     "from": 1736640000,
+     "id": "season-2025-0",
+     "kind": "season",
+     "season": "Winter",
+     "title": "Winter 2024–25",
+     "to": 1740700800
+    }
+   ],
+   "title": "Seasons"
+  },
+  {
+   "id": "years",
+   "memories": [
+    {
+     "count": 31,
+     "covers": [
+      {
+       "color": 8943709,
+       "id": 154,
+       "key": "0f0e0d0c0b0a0908"
+      }
+     ],
+     "from": 1767225600,
+     "id": "year-2026",
+     "kind": "year",
+     "places": 3,
+     "title": "2026",
+     "to": 1798761600
+    }
+   ],
+   "title": "Years"
+  }
+ ]
+}

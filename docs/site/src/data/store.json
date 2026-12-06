@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "generated": "2026-12-06T13:28:29Z",
+  "apps": [
+    {
+      "id": "links",
+      "name": "Links",
+      "summary": "Bookmarks for the household, and your own",
+      "description": "Shared bookmarks for everyone on your server, plus a private list for each person.\nSigns in with OwnWing ID, keeps its data on your machine, and draws its screens natively\non the web, iPhone and Android. This is the example extension that ships with OwnWing:\ncopy it to start your own app.\n",
+      "repo": "https://github.com/ownwing-app/ownwing",
+      "ref": "da575fde12b04532972a234f05931c328e60eab9",
+      "path": "extensions/example",
+      "author": {
+        "name": "OwnWing",
+        "github": "ownwing-app"
+      },
+      "license": "MIT",
+      "categories": [
+        "productivity"
+      ],
+      "screenshots": [],
+      "needs": [],
+      "commit": "da575fde12b04532972a234f05931c328e60eab9",
+      "updated": "2026-12-06T03:41:30-03:00",
+      "version": "0.1.0",
+      "color": "#2FBF71",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KICA8IS0tIExpbmtzOiB0d28gbGlua3Mgb2YgYSBjaGFpbiwgdGhlIGJhY2sgb25lIHBhbGUuIE93bldpbmcgaWNvbiBzdHlsZTogLmNsYXVkZS9za2lsbHMvb3dud2luZy1pY29ucyAtLT4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImdsaW5rcyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzVFREI5NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFGQTM1QyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iMjgiIGZpbGw9InVybCgjZ2xpbmtzKSIvPjxkZWZzPjxtYXNrIGlkPSJsayIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeD0iMCIgeT0iMCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTYiIHk9IjUwIiB3aWR0aD0iNDIiIGhlaWdodD0iMjAiIHJ4PSIxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjE1IiB0cmFuc2Zvcm09InJvdGF0ZSgtNDUgNjAgNjApIi8+PC9tYXNrPjwvZGVmcz48ZyB0cmFuc2Zvcm09InJvdGF0ZSgtNDUgNjAgNjApIj48cmVjdCB4PSIyMiIgeT0iNTAiIHdpZHRoPSI0MiIgaGVpZ2h0PSIyMCIgcng9IjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNEMkY1RTEiIHN0cm9rZS13aWR0aD0iMTAiIG1hc2s9InVybCgjbGspIi8+PHJlY3QgeD0iNTYiIHk9IjUwIiB3aWR0aD0iNDIiIGhlaWdodD0iMjAiIHJ4PSIxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEwIi8+PC9nPjwvc3ZnPgo=",
+      "roles": {
+        "view": "See the shared links and keep their own",
+        "edit": "Add and remove shared links"
+      },
+      "presets": {
+        "editor": "Editor",
+        "reader": "Reader"
+      },
+      "scopes": [
+        "edit",
+        "view"
+      ],
+      "platforms": [
+        "web",
+        "iphone",
+        "android"
+      ],
+      "settings": [
+        "LINKS_PUBLIC_URL"
+      ],
+      "requests": [
+        "`links`: built from its own Dockerfile",
+        "`links` mounts `${OWNWING_DATA:-./data}/extensions/links` (the install's own data folder)",
+        "`links` mounts `${OWNWING_USERS:-./users}` (the install's own data folder)"
+      ],
+      "mcp": true
+    }
+  ]
+}

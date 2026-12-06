@@ -1,0 +1,9 @@
+{
+ "voice": "narrator-m",
+ "speaker": "aiden",
+ "seed": 1,
+ "sr": 24000,
+ "dur": 14.88,
+ "text": "Meet OwnWing. Your own private cloud, running at home, on hardware you own. Photos backs up every picture and video from every phone, automatically, in full quality. And here's the best part: need an app that doesn't exist yet? Just describe it.",
+ "instruct": "Male voice. A deep, booming bass-baritone man in his forties, the classic movie-trailer and product-launch announcer. Very low pitch, rich chest resonance, powerful and commanding, energetic and exciting, fast punchy delivery that keeps driving forward, crisp consonants, strong emphasis on key words. Not female, not high-pitched, not soft, not slow, not monotone, not gravelly, not robotic."
+}

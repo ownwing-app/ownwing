@@ -1,0 +1,4149 @@
+{
+  "prompts": [
+    {
+      "arguments": [
+        {
+          "description": "The folder's name (default: Downloads)",
+          "name": "folder",
+          "required": false
+        }
+      ],
+      "description": "Look through the Downloads folder, propose how to sort it, and tidy it once the person agrees.",
+      "name": "tidy_my_downloads",
+      "title": "Tidy my Downloads"
+    },
+    {
+      "arguments": [
+        {
+          "description": "Only inside this folder's name (default: everywhere)",
+          "name": "folder",
+          "required": false
+        }
+      ],
+      "description": "Summarize the files that were added or changed in the last 7 days.",
+      "name": "what_changed_this_week",
+      "title": "What changed this week"
+    }
+  ],
+  "resourceTemplates": [
+    {
+      "description": "A folder's listing (JSON), a text file's text (up to 256 KB; add ?offset=<bytes>&length=<bytes> for the rest), an Office file's preview (JSON), or a binary's metadata with a short-lived download link. {id} is `root` for My Drive. Add ?shared=<key> (from list_shared) to read what another person shared.",
+      "mimeType": "text/plain",
+      "name": "node",
+      "title": "A file or folder",
+      "uriTemplate": "ownwing://files/node/{id}"
+    }
+  ],
+  "server": "files",
+  "tools": [
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Find files and folders in this person's drive by name, by words inside documents (text, Markdown, PDF, Word, Excel, PowerPoint, OpenDocument, and the text read in pictures and scans) or by tag, and by meaning (\"the lease for the flat\", \"photo of the boiler label\") when the server's models are there; each result says how it matched. Combine with filters. An empty query lists by the filters alone (newest first). Never returns the Vault or other people's items. Use `trashed` to find what restore can bring back.",
+      "inputSchema": {
+        "properties": {
+          "document_type": {
+            "description": "Only this kind of document",
+            "enum": [
+              "invoice",
+              "receipt",
+              "contract",
+              "id",
+              "payslip",
+              "tax",
+              "statement",
+              "letter",
+              "manual",
+              "screenshot",
+              "photo"
+            ],
+            "type": "string"
+          },
+          "folder": {
+            "description": "Only inside this folder (and its subfolders)",
+            "type": "integer"
+          },
+          "kind": {
+            "description": "Only this kind: folder, image, video, audio, pdf, doc, sheet, slides, text, code, archive or other",
+            "type": "string"
+          },
+          "limit": {
+            "description": "At most this many results (default 20, up to 100)",
+            "type": "integer"
+          },
+          "meaning": {
+            "description": "Also search by meaning (default true when the server's models are there); false for words only",
+            "type": "boolean"
+          },
+          "min_size": {
+            "description": "Only at least this many bytes",
+            "type": "integer"
+          },
+          "modified_after": {
+            "description": "Only changed at or after this moment: RFC 3339 (2026-12-01 or 2026-12-01T09:00:00Z)",
+            "type": "string"
+          },
+          "modified_before": {
+            "description": "Only changed before this moment, RFC 3339",
+            "type": "string"
+          },
+          "query": {
+            "description": "Words to look for in names and inside documents. Empty for no text filter.",
+            "type": "string"
+          },
+          "sensitive": {
+            "description": "Only files that look sensitive (an identity document, a card or bank account number)",
+            "type": "boolean"
+          },
+          "sort": {
+            "description": "Order: modified (default, newest first), name or size (largest first)",
+            "enum": [
+              "modified",
+              "name",
+              "size"
+            ],
+            "type": "string"
+          },
+          "starred": {
+            "description": "Only starred items",
+            "type": "boolean"
+          },
+          "tag": {
+            "description": "Only items carrying this tag",
+            "type": "string"
+          },
+          "trashed": {
+            "description": "Search the trash instead of the drive",
+            "type": "boolean"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "search",
+      "outputSchema": {
+        "properties": {
+          "items": {
+            "items": {
+              "properties": {
+                "copy": {
+                  "description": "find_similar only: an exact copy (the same content)",
+                  "type": "boolean"
+                },
+                "document_type": {
+                  "description": "What the document is, when recognised: invoice, receipt, contract, id, payslip, tax, statement, letter, manual, screenshot or photo",
+                  "type": "string"
+                },
+                "folder": {
+                  "description": "True for a folder",
+                  "type": "boolean"
+                },
+                "folder_name": {
+                  "description": "That folder's name",
+                  "type": "string"
+                },
+                "id": {
+                  "description": "The item's id: what every other tool takes",
+                  "type": "integer"
+                },
+                "kind": {
+                  "description": "folder, image, video, audio, pdf, doc, sheet, slides, text, code, archive or other",
+                  "type": "string"
+                },
+                "match": {
+                  "description": "Search only: found by its words, by its meaning, or both",
+                  "enum": [
+                    "words",
+                    "meaning",
+                    "both"
+                  ],
+                  "type": "string"
+                },
+                "mime": {
+                  "description": "Media type, for a file",
+                  "type": "string"
+                },
+                "modified": {
+                  "description": "When its content last changed, RFC 3339",
+                  "type": "string"
+                },
+                "name": {
+                  "description": "Its name",
+                  "type": "string"
+                },
+                "parent": {
+                  "description": "The folder it is in (absent for My Drive itself)",
+                  "type": "integer"
+                },
+                "readonly": {
+                  "description": "Kept by another OwnWing app: it can be read but not changed here",
+                  "type": "boolean"
+                },
+                "sensitive": {
+                  "items": {
+                    "description": "Why the file looks sensitive",
+                    "enum": [
+                      "id",
+                      "iban",
+                      "card"
+                    ],
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "similarity": {
+                  "description": "find_similar only: how alike, 0 to 1 (1 for an exact copy)",
+                  "type": "number"
+                },
+                "size": {
+                  "description": "Bytes (0 for a folder)",
+                  "type": "integer"
+                },
+                "snippet": {
+                  "description": "Search only: the passage where the words were found, matches between « and » (or, found by meaning, the passage that matched)",
+                  "type": "string"
+                },
+                "starred": {
+                  "description": "Starred",
+                  "type": "boolean"
+                },
+                "tags": {
+                  "items": {
+                    "description": "A tag",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "trashed": {
+                  "description": "In the trash (restore it to bring it back)",
+                  "type": "boolean"
+                },
+                "version": {
+                  "description": "Changes whenever the content does; give it to write_text as if_version",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "kind",
+                "folder"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "total": {
+            "description": "How many matched (before the limit)",
+            "type": "integer"
+          },
+          "truncated": {
+            "description": "There are more than `limit`",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items",
+          "total"
+        ],
+        "type": "object"
+      },
+      "title": "Search the drive"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "List what is in a folder: folders first, then files, one page at a time. Without an id it lists My Drive. Give `shared` to look inside something another person shared with this person. The Vault is never listed.",
+      "inputSchema": {
+        "properties": {
+          "cursor": {
+            "description": "The next_cursor of the previous page",
+            "type": "string"
+          },
+          "descending": {
+            "description": "Reverse the order",
+            "type": "boolean"
+          },
+          "id": {
+            "description": "The folder's id. Omit for My Drive (the top).",
+            "type": "integer"
+          },
+          "limit": {
+            "description": "Page size (default 100, up to 500)",
+            "type": "integer"
+          },
+          "shared": {
+            "description": "A key from list_shared (or \"family\"): read inside what another person shared with this person. Then ids are those of that shared folder.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "name (default), modified or size",
+            "enum": [
+              "name",
+              "modified",
+              "size"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "list_folder",
+      "outputSchema": {
+        "properties": {
+          "folder": {
+            "properties": {
+              "copy": {
+                "description": "find_similar only: an exact copy (the same content)",
+                "type": "boolean"
+              },
+              "document_type": {
+                "description": "What the document is, when recognised: invoice, receipt, contract, id, payslip, tax, statement, letter, manual, screenshot or photo",
+                "type": "string"
+              },
+              "folder": {
+                "description": "True for a folder",
+                "type": "boolean"
+              },
+              "folder_name": {
+                "description": "That folder's name",
+                "type": "string"
+              },
+              "id": {
+                "description": "The item's id: what every other tool takes",
+                "type": "integer"
+              },
+              "kind": {
+                "description": "folder, image, video, audio, pdf, doc, sheet, slides, text, code, archive or other",
+                "type": "string"
+              },
+              "match": {
+                "description": "Search only: found by its words, by its meaning, or both",
+                "enum": [
+                  "words",
+                  "meaning",
+                  "both"
+                ],
+                "type": "string"
+              },
+              "mime": {
+                "description": "Media type, for a file",
+                "type": "string"
+              },
+              "modified": {
+                "description": "When its content last changed, RFC 3339",
+                "type": "string"
+              },
+              "name": {
+                "description": "Its name",
+                "type": "string"
+              },
+              "parent": {
+                "description": "The folder it is in (absent for My Drive itself)",
+                "type": "integer"
+              },
+              "readonly": {
+                "description": "Kept by another OwnWing app: it can be read but not changed here",
+                "type": "boolean"
+              },
+              "sensitive": {
+                "items": {
+                  "description": "Why the file looks sensitive",
+                  "enum": [
+                    "id",
+                    "iban",
+                    "card"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "similarity": {
+                "description": "find_similar only: how alike, 0 to 1 (1 for an exact copy)",
+                "type": "number"
+              },
+              "size": {
+                "description": "Bytes (0 for a folder)",
+                "type": "integer"
+              },
+              "snippet": {
+                "description": "Search only: the passage where the words were found, matches between « and » (or, found by meaning, the passage that matched)",
+                "type": "string"
+              },
+              "starred": {
+                "description": "Starred",
+                "type": "boolean"
+              },
+              "tags": {
+                "items": {
+                  "description": "A tag",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "trashed": {
+                "description": "In the trash (restore it to bring it back)",
+                "type": "boolean"
+              },
+              "version": {
+                "description": "Changes whenever the content does; give it to write_text as if_version",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "kind",
+              "folder"
+            ],
+            "type": "object"
+          },
+          "items": {
+            "items": {
+              "properties": {
+                "copy": {
+                  "description": "find_similar only: an exact copy (the same content)",
+                  "type": "boolean"
+                },
+                "document_type": {
+                  "description": "What the document is, when recognised: invoice, receipt, contract, id, payslip, tax, statement, letter, manual, screenshot or photo",
+                  "type": "string"
+                },
+                "folder": {
+                  "description": "True for a folder",
+                  "type": "boolean"
+                },
+                "folder_name": {
+                  "description": "That folder's name",
+                  "type": "string"
+                },
+                "id": {
+                  "description": "The item's id: what every other tool takes",
+                  "type": "integer"
+                },
+                "kind": {
+                  "description": "folder, image, video, audio, pdf, doc, sheet, slides, text, code, archive or other",
+                  "type": "string"
+                },
+                "match": {
+                  "description": "Search only: found by its words, by its meaning, or both",
+                  "enum": [
+                    "words",
+                    "meaning",
+                    "both"
+                  ],
+                  "type": "string"
+                },
+                "mime": {
+                  "description": "Media type, for a file",
+                  "type": "string"
+                },
+                "modified": {
+                  "description": "When its content last changed, RFC 3339",
+                  "type": "string"
+                },
+                "name": {
+                  "description": "Its name",
+                  "type": "string"
+                },
+                "parent": {
+                  "description": "The folder it is in (absent for My Drive itself)",
+                  "type": "integer"
+                },
+                "readonly": {
+                  "description": "Kept by another OwnWing app: it can be read but not changed here",
+                  "type": "boolean"
+                },
+                "sensitive": {
+                  "items": {
+                    "description": "Why the file looks sensitive",
+                    "enum": [
+                      "id",
+                      "iban",
+                      "card"
+                    ],
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "similarity": {
+                  "description": "find_similar only: how alike, 0 to 1 (1 for an exact copy)",
+                  "type": "number"
+                },
+                "size": {
+                  "description": "Bytes (0 for a folder)",
+                  "type": "integer"
+                },
+                "snippet": {
+                  "description": "Search only: the passage where the words were found, matches between « and » (or, found by meaning, the passage that matched)",
+                  "type": "string"
+                },
+                "starred": {
+                  "description": "Starred",
+                  "type": "boolean"
+                },
+                "tags": {
+                  "items": {
+                    "description": "A tag",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "trashed": {
+                  "description": "In the trash (restore it to bring it back)",
+                  "type": "boolean"
+                },
+                "version": {
+                  "description": "Changes whenever the content does; give it to write_text as if_version",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "kind",
+                "folder"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "next_cursor": {
+            "description": "Pass it back as cursor for the next page; absent on the last",
+            "type": "string"
+          },
+          "path": {
+            "description": "Where the folder is, like /Documents/Taxes",
+            "type": "string"
+          },
+          "role": {
+            "description": "For a shared folder: viewer or editor",
+            "type": "string"
+          },
+          "total": {
+            "description": "Items in the folder",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "folder",
+          "path",
+          "total"
+        ],
+        "type": "object"
+      },
+      "title": "List a folder"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Everything about one file or folder: where it is, size, tags, what is inside (for a folder), earlier versions, comments, who it is shared with, the latest activity (with the agent that did it) and, for a file, a short-lived download link (about 5 minutes, only works on the home network) for binaries read_text cannot show.",
+      "inputSchema": {
+        "properties": {
+          "id": {
+            "description": "The item's id",
+            "type": "integer"
+          },
+          "shared": {
+            "description": "A key from list_shared (or \"family\"): read inside what another person shared with this person. Then ids are those of that shared folder.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "get_info",
+      "outputSchema": {
+        "properties": {
+          "activity": {
+            "items": {
+              "properties": {
+                "at": {
+                  "description": "RFC 3339",
+                  "type": "string"
+                },
+                "detail": {
+                  "description": "The new name, whom it was shared with…",
+                  "type": "string"
+                },
+                "what": {
+                  "description": "upload, folder, rename, move, trash, restore, version, share, unshare, link",
+                  "type": "string"
+                },
+                "who": {
+                  "description": "Alice, through Claude Code",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "at",
+                "who",
+                "what"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "comments": {
+            "items": {
+              "properties": {
+                "author": {
+                  "description": "Who, with the agent when one wrote it",
+                  "type": "string"
+                },
+                "body": {
+                  "description": "Text",
+                  "type": "string"
+                },
+                "created": {
+                  "description": "RFC 3339",
+                  "type": "string"
+                },
+                "id": {
+                  "description": "Id",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "id",
+                "body"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "contents": {
+            "properties": {
+              "bytes": {
+                "description": "Their total size",
+                "type": "integer"
+              },
+              "files": {
+                "description": "Files inside, all levels",
+                "type": "integer"
+              },
+              "folders": {
+                "description": "Folders inside",
+                "type": "integer"
+              }
+            },
+            "required": [],
+            "type": "object"
+          },
+          "download_url": {
+            "description": "A link that downloads the file, valid for about 5 minutes (files only)",
+            "type": "string"
+          },
+          "item": {
+            "properties": {
+              "copy": {
+                "description": "find_similar only: an exact copy (the same content)",
+                "type": "boolean"
+              },
+              "document_type": {
+                "description": "What the document is, when recognised: invoice, receipt, contract, id, payslip, tax, statement, letter, manual, screenshot or photo",
+                "type": "string"
+              },
+              "folder": {
+                "description": "True for a folder",
+                "type": "boolean"
+              },
+              "folder_name": {
+                "description": "That folder's name",
+                "type": "string"
+              },
+              "id": {
+                "description": "The item's id: what every other tool takes",
+                "type": "integer"
+              },
+              "kind": {
+                "description": "folder, image, video, audio, pdf, doc, sheet, slides, text, code, archive or other",
+                "type": "string"
+              },
+              "match": {
+                "description": "Search only: found by its words, by its meaning, or both",
+                "enum": [
+                  "words",
+                  "meaning",
+                  "both"
+                ],
+                "type": "string"
+              },
+              "mime": {
+                "description": "Media type, for a file",
+                "type": "string"
+              },
+              "modified": {
+                "description": "When its content last changed, RFC 3339",
+                "type": "string"
+              },
+              "name": {
+                "description": "Its name",
+                "type": "string"
+              },
+              "parent": {
+                "description": "The folder it is in (absent for My Drive itself)",
+                "type": "integer"
+              },
+              "readonly": {
+                "description": "Kept by another OwnWing app: it can be read but not changed here",
+                "type": "boolean"
+              },
+              "sensitive": {
+                "items": {
+                  "description": "Why the file looks sensitive",
+                  "enum": [
+                    "id",
+                    "iban",
+                    "card"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "similarity": {
+                "description": "find_similar only: how alike, 0 to 1 (1 for an exact copy)",
+                "type": "number"
+              },
+              "size": {
+                "description": "Bytes (0 for a folder)",
+                "type": "integer"
+              },
+              "snippet": {
+                "description": "Search only: the passage where the words were found, matches between « and » (or, found by meaning, the passage that matched)",
+                "type": "string"
+              },
+              "starred": {
+                "description": "Starred",
+                "type": "boolean"
+              },
+              "tags": {
+                "items": {
+                  "description": "A tag",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "trashed": {
+                "description": "In the trash (restore it to bring it back)",
+                "type": "boolean"
+              },
+              "version": {
+                "description": "Changes whenever the content does; give it to write_text as if_version",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "kind",
+              "folder"
+            ],
+            "type": "object"
+          },
+          "path": {
+            "description": "Its folder, like /Documents/Taxes",
+            "type": "string"
+          },
+          "role": {
+            "description": "For a shared item: viewer or editor",
+            "type": "string"
+          },
+          "shared_with": {
+            "items": {
+              "properties": {
+                "role": {
+                  "description": "viewer or editor",
+                  "type": "string"
+                },
+                "who": {
+                  "description": "A person or Family",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "who",
+                "role"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "versions": {
+            "description": "Earlier versions kept",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "item",
+          "path"
+        ],
+        "type": "object"
+      },
+      "title": "Describe an item"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Read the text of a text, Markdown or code file, or the words of a Word, Excel, PowerPoint or OpenDocument file. Returns up to 256 KB per call: for a longer file pass `offset` (bytes) from the previous next_offset. Other files (images, video, archives, PDFs) have no text here: use get_info's download_url.",
+      "inputSchema": {
+        "properties": {
+          "id": {
+            "description": "The file's id",
+            "type": "integer"
+          },
+          "length": {
+            "description": "Bytes to read (default and most: 262144)",
+            "type": "integer"
+          },
+          "offset": {
+            "description": "Byte to start at (default 0)",
+            "type": "integer"
+          },
+          "shared": {
+            "description": "A key from list_shared (or \"family\"): read inside what another person shared with this person. Then ids are those of that shared folder.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "read_text",
+      "outputSchema": {
+        "properties": {
+          "bytes": {
+            "description": "How many bytes this call returned",
+            "type": "integer"
+          },
+          "next_offset": {
+            "description": "Pass it as offset to continue; absent at the end",
+            "type": "integer"
+          },
+          "offset": {
+            "description": "Where this text starts, in bytes",
+            "type": "integer"
+          },
+          "size": {
+            "description": "The file's size in bytes",
+            "type": "integer"
+          },
+          "source": {
+            "description": "file for text files, document for an Office file's words",
+            "enum": [
+              "file",
+              "document"
+            ],
+            "type": "string"
+          },
+          "text": {
+            "description": "The text",
+            "type": "string"
+          },
+          "version": {
+            "description": "The file's version, for write_text's if_version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "offset",
+          "bytes",
+          "size",
+          "version"
+        ],
+        "type": "object"
+      },
+      "title": "Read a file's text"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Replace the text of an existing text, Markdown or code file (give its id; at most 5 MB, UTF-8), or create a text file (give parent and name). What the file had is kept as a version, so it can be undone with restore_version. Pass if_version (from read_text or get_info) to refuse when someone changed the file since you read it.",
+      "inputSchema": {
+        "properties": {
+          "id": {
+            "description": "An existing file to replace",
+            "type": "integer"
+          },
+          "if_version": {
+            "description": "Refuse with a conflict unless the file still has this version",
+            "type": "string"
+          },
+          "name": {
+            "description": "The new file's name, with its extension (used with parent)",
+            "type": "string"
+          },
+          "parent": {
+            "description": "Or the folder to create the file in (omit for My Drive)",
+            "type": "integer"
+          },
+          "text": {
+            "description": "The whole new text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "type": "object"
+      },
+      "name": "write_text",
+      "outputSchema": {
+        "properties": {
+          "created": {
+            "description": "A new file was made",
+            "type": "boolean"
+          },
+          "item": {
+            "properties": {
+              "copy": {
+                "description": "find_similar only: an exact copy (the same content)",
+                "type": "boolean"
+              },
+              "document_type": {
+                "description": "What the document is, when recognised: invoice, receipt, contract, id, payslip, tax, statement, letter, manual, screenshot or photo",
+                "type": "string"
+              },
+              "folder": {
+                "description": "True for a folder",
+                "type": "boolean"
+              },
+              "folder_name": {
+                "description": "That folder's name",
+                "type": "string"
+              },
+              "id": {
+                "description": "The item's id: what every other tool takes",
+                "type": "integer"
+              },
+              "kind": {
+                "description": "folder, image, video, audio, pdf, doc, sheet, slides, text, code, archive or other",
+                "type": "string"
+              },
+              "match": {
+                "description": "Search only: found by its words, by its meaning, or both",
+                "enum": [
+                  "words",
+                  "meaning",
+                  "both"
+                ],
+                "type": "string"
+              },
+              "mime": {
+                "description": "Media type, for a file",
+                "type": "string"
+              },
+              "modified": {
+                "description": "When its content last changed, RFC 3339",
+                "type": "string"
+              },
+              "name": {
+                "description": "Its name",
+                "type": "string"
+              },
+              "parent": {
+                "description": "The folder it is in (absent for My Drive itself)",
+                "type": "integer"
+              },
+              "readonly": {
+                "description": "Kept by another OwnWing app: it can be read but not changed here",
+                "type": "boolean"
+              },
+              "sensitive": {
+                "items": {
+                  "description": "Why the file looks sensitive",
+                  "enum": [
+                    "id",
+                    "iban",
+                    "card"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "similarity": {
+                "description": "find_similar only: how alike, 0 to 1 (1 for an exact copy)",
+                "type": "number"
+              },
+              "size": {
+                "description": "Bytes (0 for a folder)",
+                "type": "integer"
+              },
+              "snippet": {
+                "description": "Search only: the passage where the words were found, matches between « and » (or, found by meaning, the passage that matched)",
+                "type": "string"
+              },
+              "starred": {
+                "description": "Starred",
+                "type": "boolean"
+              },
+              "tags": {
+                "items": {
+                  "description": "A tag",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "trashed": {
+                "description": "In the trash (restore it to bring it back)",
+                "type": "boolean"
+              },
+              "version": {
+                "description": "Changes whenever the content does; give it to write_text as if_version",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "kind",
+              "folder"
+            ],
+            "type": "object"
+          },
+          "replaced_version": {
+            "description": "The kept version's id, when an old text was replaced",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "item",
+          "created"
+        ],
+        "type": "object"
+      },
+      "title": "Write a text file"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Put a new file in a folder from text or base64 (up to 25 MB). If the name is taken it becomes \"name (2)\", or with conflict=replace the old file is replaced and kept as a version. For a plain text file write_text is simpler.",
+      "inputSchema": {
+        "properties": {
+          "base64": {
+            "description": "The content, base64 encoded. Use this or text.",
+            "type": "string"
+          },
+          "conflict": {
+            "description": "keep (default: take another name) or replace",
+            "enum": [
+              "keep",
+              "replace"
+            ],
+            "type": "string"
+          },
+          "name": {
+            "description": "The file's name, with its extension",
+            "type": "string"
+          },
+          "parent": {
+            "description": "The folder's id. Omit for My Drive (the top).",
+            "type": "integer"
+          },
+          "text": {
+            "description": "The content as text (UTF-8). Use this or base64.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "name": "upload",
+      "outputSchema": {
+        "properties": {
+          "item": {
+            "properties": {
+              "copy": {
+                "description": "find_similar only: an exact copy (the same content)",
+                "type": "boolean"
+              },
+              "document_type": {
+                "description": "What the document is, when recognised: invoice, receipt, contract, id, payslip, tax, statement, letter, manual, screenshot or photo",
+                "type": "string"
+              },
+              "folder": {
+                "description": "True for a folder",
+                "type": "boolean"
+              },
+              "folder_name": {
+                "description": "That folder's name",
+                "type": "string"
+              },
+              "id": {
+                "description": "The item's id: what every other tool takes",
+                "type": "integer"
+              },
+              "kind": {
+                "description": "folder, image, video, audio, pdf, doc, sheet, slides, text, code, archive or other",
+                "type": "string"
+              },
+              "match": {
+                "description": "Search only: found by its words, by its meaning, or both",
+                "enum": [
+                  "words",
+                  "meaning",
+                  "both"
+                ],
+                "type": "string"
+              },
+              "mime": {
+                "description": "Media type, for a file",
+                "type": "string"
+              },
+              "modified": {
+                "description": "When its content last changed, RFC 3339",
+                "type": "string"
+              },
+              "name": {
+                "description": "Its name",
+                "type": "string"
+              },
+              "parent": {
+                "description": "The folder it is in (absent for My Drive itself)",
+                "type": "integer"
+              },
+              "readonly": {
+                "description": "Kept by another OwnWing app: it can be read but not changed here",
+                "type": "boolean"
+              },
+              "sensitive": {
+                "items": {
+                  "description": "Why the file looks sensitive",
+                  "enum": [
+                    "id",
+                    "iban",
+                    "card"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "similarity": {
+                "description": "find_similar only: how alike, 0 to 1 (1 for an exact copy)",
+                "type": "number"
+              },
+              "size": {
+                "description": "Bytes (0 for a folder)",
+                "type": "integer"
+              },
+              "snippet": {
+                "description": "Search only: the passage where the words were found, matches between « and » (or, found by meaning, the passage that matched)",
+                "type": "string"
+              },
+              "starred": {
+                "description": "Starred",
+                "type": "boolean"
+              },
+              "tags": {
+                "items": {
+                  "description": "A tag",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "trashed": {
+                "description": "In the trash (restore it to bring it back)",
+                "type": "boolean"
+              },
+              "version": {
+                "description": "Changes whenever the content does; give it to write_text as if_version",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "kind",
+              "folder"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "item"
+        ],
+        "type": "object"
+      },
+      "title": "Upload a file"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Make a folder inside another (or at the top of My Drive). With keep=true a taken name becomes \"name (2)\" instead of an error.",
+      "inputSchema": {
+        "properties": {
+          "keep": {
+            "description": "Take another name if this one is used",
+            "type": "boolean"
+          },
+          "name": {
+            "description": "The folder's name",
+            "type": "string"
+          },
+          "parent": {
+            "description": "The folder's id. Omit for My Drive (the top).",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "name": "create_folder",
+      "outputSchema": {
+        "properties": {
+          "item": {
+            "properties": {
+              "copy": {
+                "description": "find_similar only: an exact copy (the same content)",
+                "type": "boolean"
+              },
+              "document_type": {
+                "description": "What the document is, when recognised: invoice, receipt, contract, id, payslip, tax, statement, letter, manual, screenshot or photo",
+                "type": "string"
+              },
+              "folder": {
+                "description": "True for a folder",
+                "type": "boolean"
+              },
+              "folder_name": {
+                "description": "That folder's name",
+                "type": "string"
+              },
+              "id": {
+                "description": "The item's id: what every other tool takes",
+                "type": "integer"
+              },
+              "kind": {
+                "description": "folder, image, video, audio, pdf, doc, sheet, slides, text, code, archive or other",
+                "type": "string"
+              },
+              "match": {
+                "description": "Search only: found by its words, by its meaning, or both",
+                "enum": [
+                  "words",
+                  "meaning",
+                  "both"
+                ],
+                "type": "string"
+              },
+              "mime": {
+                "description": "Media type, for a file",
+                "type": "string"
+              },
+              "modified": {
+                "description": "When its content last changed, RFC 3339",
+                "type": "string"
+              },
+              "name": {
+                "description": "Its name",
+                "type": "string"
+              },
+              "parent": {
+                "description": "The folder it is in (absent for My Drive itself)",
+                "type": "integer"
+              },
+              "readonly": {
+                "description": "Kept by another OwnWing app: it can be read but not changed here",
+                "type": "boolean"
+              },
+              "sensitive": {
+                "items": {
+                  "description": "Why the file looks sensitive",
+                  "enum": [
+                    "id",
+                    "iban",
+                    "card"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "similarity": {
+                "description": "find_similar only: how alike, 0 to 1 (1 for an exact copy)",
+                "type": "number"
+              },
+              "size": {
+                "description": "Bytes (0 for a folder)",
+                "type": "integer"
+              },
+              "snippet": {
+                "description": "Search only: the passage where the words were found, matches between « and » (or, found by meaning, the passage that matched)",
+                "type": "string"
+              },
+              "starred": {
+                "description": "Starred",
+                "type": "boolean"
+              },
+              "tags": {
+                "items": {
+                  "description": "A tag",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "trashed": {
+                "description": "In the trash (restore it to bring it back)",
+                "type": "boolean"
+              },
+              "version": {
+                "description": "Changes whenever the content does; give it to write_text as if_version",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "kind",
+              "folder"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "item"
+        ],
+        "type": "object"
+      },
+      "title": "Create a folder"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Rename a file or folder (its id, place and content stay). Fails when the name is taken in that folder.",
+      "inputSchema": {
+        "properties": {
+          "id": {
+            "description": "The item's id",
+            "type": "integer"
+          },
+          "name": {
+            "description": "The new name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object"
+      },
+      "name": "rename",
+      "outputSchema": {
+        "properties": {
+          "item": {
+            "properties": {
+              "copy": {
+                "description": "find_similar only: an exact copy (the same content)",
+                "type": "boolean"
+              },
+              "document_type": {
+                "description": "What the document is, when recognised: invoice, receipt, contract, id, payslip, tax, statement, letter, manual, screenshot or photo",
+                "type": "string"
+              },
+              "folder": {
+                "description": "True for a folder",
+                "type": "boolean"
+              },
+              "folder_name": {
+                "description": "That folder's name",
+                "type": "string"
+              },
+              "id": {
+                "description": "The item's id: what every other tool takes",
+                "type": "integer"
+              },
+              "kind": {
+                "description": "folder, image, video, audio, pdf, doc, sheet, slides, text, code, archive or other",
+                "type": "string"
+              },
+              "match": {
+                "description": "Search only: found by its words, by its meaning, or both",
+                "enum": [
+                  "words",
+                  "meaning",
+                  "both"
+                ],
+                "type": "string"
+              },
+              "mime": {
+                "description": "Media type, for a file",
+                "type": "string"
+              },
+              "modified": {
+                "description": "When its content last changed, RFC 3339",
+                "type": "string"
+              },
+              "name": {
+                "description": "Its name",
+                "type": "string"
+              },
+              "parent": {
+                "description": "The folder it is in (absent for My Drive itself)",
+                "type": "integer"
+              },
+              "readonly": {
+                "description": "Kept by another OwnWing app: it can be read but not changed here",
+                "type": "boolean"
+              },
+              "sensitive": {
+                "items": {
+                  "description": "Why the file looks sensitive",
+                  "enum": [
+                    "id",
+                    "iban",
+                    "card"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "similarity": {
+                "description": "find_similar only: how alike, 0 to 1 (1 for an exact copy)",
+                "type": "number"
+              },
+              "size": {
+                "description": "Bytes (0 for a folder)",
+                "type": "integer"
+              },
+              "snippet": {
+                "description": "Search only: the passage where the words were found, matches between « and » (or, found by meaning, the passage that matched)",
+                "type": "string"
+              },
+              "starred": {
+                "description": "Starred",
+                "type": "boolean"
+              },
+              "tags": {
+                "items": {
+                  "description": "A tag",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "trashed": {
+                "description": "In the trash (restore it to bring it back)",
+                "type": "boolean"
+              },
+              "version": {
+                "description": "Changes whenever the content does; give it to write_text as if_version",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "kind",
+              "folder"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "item"
+        ],
+        "type": "object"
+      },
+      "title": "Rename an item"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Move files and folders into another folder (up to 500). A name already used there becomes \"name (2)\". Folders keep their contents.",
+      "inputSchema": {
+        "properties": {
+          "ids": {
+            "description": "The items to move",
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 500,
+            "minItems": 1,
+            "type": "array"
+          },
+          "to": {
+            "description": "The destination folder's id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ids",
+          "to"
+        ],
+        "type": "object"
+      },
+      "name": "move",
+      "outputSchema": {
+        "properties": {
+          "items": {
+            "items": {
+              "properties": {
+                "copy": {
+                  "description": "find_similar only: an exact copy (the same content)",
+                  "type": "boolean"
+                },
+                "document_type": {
+                  "description": "What the document is, when recognised: invoice, receipt, contract, id, payslip, tax, statement, letter, manual, screenshot or photo",
+                  "type": "string"
+                },
+                "folder": {
+                  "description": "True for a folder",
+                  "type": "boolean"
+                },
+                "folder_name": {
+                  "description": "That folder's name",
+                  "type": "string"
+                },
+                "id": {
+                  "description": "The item's id: what every other tool takes",
+                  "type": "integer"
+                },
+                "kind": {
+                  "description": "folder, image, video, audio, pdf, doc, sheet, slides, text, code, archive or other",
+                  "type": "string"
+                },
+                "match": {
+                  "description": "Search only: found by its words, by its meaning, or both",
+                  "enum": [
+                    "words",
+                    "meaning",
+                    "both"
+                  ],
+                  "type": "string"
+                },
+                "mime": {
+                  "description": "Media type, for a file",
+                  "type": "string"
+                },
+                "modified": {
+                  "description": "When its content last changed, RFC 3339",
+                  "type": "string"
+                },
+                "name": {
+                  "description": "Its name",
+                  "type": "string"
+                },
+                "parent": {
+                  "description": "The folder it is in (absent for My Drive itself)",
+                  "type": "integer"
+                },
+                "readonly": {
+                  "description": "Kept by another OwnWing app: it can be read but not changed here",
+                  "type": "boolean"
+                },
+                "sensitive": {
+                  "items": {
+                    "description": "Why the file looks sensitive",
+                    "enum": [
+                      "id",
+                      "iban",
+                      "card"
+                    ],
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "similarity": {
+                  "description": "find_similar only: how alike, 0 to 1 (1 for an exact copy)",
+                  "type": "number"
+                },
+                "size": {
+                  "description": "Bytes (0 for a folder)",
+                  "type": "integer"
+                },
+                "snippet": {
+                  "description": "Search only: the passage where the words were found, matches between « and » (or, found by meaning, the passage that matched)",
+                  "type": "string"
+                },
+                "starred": {
+                  "description": "Starred",
+                  "type": "boolean"
+                },
+                "tags": {
+                  "items": {
+                    "description": "A tag",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "trashed": {
+                  "description": "In the trash (restore it to bring it back)",
+                  "type": "boolean"
+                },
+                "version": {
+                  "description": "Changes whenever the content does; give it to write_text as if_version",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "kind",
+                "folder"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "title": "Move items"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Copy files and folders into another folder (up to 500); the copies get their own ids. Cheap on disk until they differ.",
+      "inputSchema": {
+        "properties": {
+          "ids": {
+            "description": "The items to copy",
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 500,
+            "minItems": 1,
+            "type": "array"
+          },
+          "to": {
+            "description": "The destination folder's id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ids",
+          "to"
+        ],
+        "type": "object"
+      },
+      "name": "copy",
+      "outputSchema": {
+        "properties": {
+          "items": {
+            "items": {
+              "properties": {
+                "copy": {
+                  "description": "find_similar only: an exact copy (the same content)",
+                  "type": "boolean"
+                },
+                "document_type": {
+                  "description": "What the document is, when recognised: invoice, receipt, contract, id, payslip, tax, statement, letter, manual, screenshot or photo",
+                  "type": "string"
+                },
+                "folder": {
+                  "description": "True for a folder",
+                  "type": "boolean"
+                },
+                "folder_name": {
+                  "description": "That folder's name",
+                  "type": "string"
+                },
+                "id": {
+                  "description": "The item's id: what every other tool takes",
+                  "type": "integer"
+                },
+                "kind": {
+                  "description": "folder, image, video, audio, pdf, doc, sheet, slides, text, code, archive or other",
+                  "type": "string"
+                },
+                "match": {
+                  "description": "Search only: found by its words, by its meaning, or both",
+                  "enum": [
+                    "words",
+                    "meaning",
+                    "both"
+                  ],
+                  "type": "string"
+                },
+                "mime": {
+                  "description": "Media type, for a file",
+                  "type": "string"
+                },
+                "modified": {
+                  "description": "When its content last changed, RFC 3339",
+                  "type": "string"
+                },
+                "name": {
+                  "description": "Its name",
+                  "type": "string"
+                },
+                "parent": {
+                  "description": "The folder it is in (absent for My Drive itself)",
+                  "type": "integer"
+                },
+                "readonly": {
+                  "description": "Kept by another OwnWing app: it can be read but not changed here",
+                  "type": "boolean"
+                },
+                "sensitive": {
+                  "items": {
+                    "description": "Why the file looks sensitive",
+                    "enum": [
+                      "id",
+                      "iban",
+                      "card"
+                    ],
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "similarity": {
+                  "description": "find_similar only: how alike, 0 to 1 (1 for an exact copy)",
+                  "type": "number"
+                },
+                "size": {
+                  "description": "Bytes (0 for a folder)",
+                  "type": "integer"
+                },
+                "snippet": {
+                  "description": "Search only: the passage where the words were found, matches between « and » (or, found by meaning, the passage that matched)",
+                  "type": "string"
+                },
+                "starred": {
+                  "description": "Starred",
+                  "type": "boolean"
+                },
+                "tags": {
+                  "items": {
+                    "description": "A tag",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "trashed": {
+                  "description": "In the trash (restore it to bring it back)",
+                  "type": "boolean"
+                },
+                "version": {
+                  "description": "Changes whenever the content does; give it to write_text as if_version",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "kind",
+                "folder"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "title": "Copy items"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Move files and folders to the trash (up to 500). Nothing is deleted for good: restore brings them back, and the trash empties itself after its retention period. Folders go with everything in them.",
+      "inputSchema": {
+        "properties": {
+          "ids": {
+            "description": "The items to trash",
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 500,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "ids"
+        ],
+        "type": "object"
+      },
+      "name": "trash",
+      "outputSchema": {
+        "properties": {
+          "trashed": {
+            "items": {
+              "description": "An id",
+              "type": "integer"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "trashed"
+        ],
+        "type": "object"
+      },
+      "title": "Move to the trash"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Put trashed items back where they were (or in My Drive when that folder is gone). Find them with search trashed=true.",
+      "inputSchema": {
+        "properties": {
+          "ids": {
+            "description": "The trashed items' ids",
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 500,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "ids"
+        ],
+        "type": "object"
+      },
+      "name": "restore",
+      "outputSchema": {
+        "properties": {
+          "items": {
+            "items": {
+              "properties": {
+                "copy": {
+                  "description": "find_similar only: an exact copy (the same content)",
+                  "type": "boolean"
+                },
+                "document_type": {
+                  "description": "What the document is, when recognised: invoice, receipt, contract, id, payslip, tax, statement, letter, manual, screenshot or photo",
+                  "type": "string"
+                },
+                "folder": {
+                  "description": "True for a folder",
+                  "type": "boolean"
+                },
+                "folder_name": {
+                  "description": "That folder's name",
+                  "type": "string"
+                },
+                "id": {
+                  "description": "The item's id: what every other tool takes",
+                  "type": "integer"
+                },
+                "kind": {
+                  "description": "folder, image, video, audio, pdf, doc, sheet, slides, text, code, archive or other",
+                  "type": "string"
+                },
+                "match": {
+                  "description": "Search only: found by its words, by its meaning, or both",
+                  "enum": [
+                    "words",
+                    "meaning",
+                    "both"
+                  ],
+                  "type": "string"
+                },
+                "mime": {
+                  "description": "Media type, for a file",
+                  "type": "string"
+                },
+                "modified": {
+                  "description": "When its content last changed, RFC 3339",
+                  "type": "string"
+                },
+                "name": {
+                  "description": "Its name",
+                  "type": "string"
+                },
+                "parent": {
+                  "description": "The folder it is in (absent for My Drive itself)",
+                  "type": "integer"
+                },
+                "readonly": {
+                  "description": "Kept by another OwnWing app: it can be read but not changed here",
+                  "type": "boolean"
+                },
+                "sensitive": {
+                  "items": {
+                    "description": "Why the file looks sensitive",
+                    "enum": [
+                      "id",
+                      "iban",
+                      "card"
+                    ],
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "similarity": {
+                  "description": "find_similar only: how alike, 0 to 1 (1 for an exact copy)",
+                  "type": "number"
+                },
+                "size": {
+                  "description": "Bytes (0 for a folder)",
+                  "type": "integer"
+                },
+                "snippet": {
+                  "description": "Search only: the passage where the words were found, matches between « and » (or, found by meaning, the passage that matched)",
+                  "type": "string"
+                },
+                "starred": {
+                  "description": "Starred",
+                  "type": "boolean"
+                },
+                "tags": {
+                  "items": {
+                    "description": "A tag",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "trashed": {
+                  "description": "In the trash (restore it to bring it back)",
+                  "type": "boolean"
+                },
+                "version": {
+                  "description": "Changes whenever the content does; give it to write_text as if_version",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "kind",
+                "folder"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "title": "Restore from the trash"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Star or unstar files and folders (up to 500).",
+      "inputSchema": {
+        "properties": {
+          "ids": {
+            "description": "The items",
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 500,
+            "minItems": 1,
+            "type": "array"
+          },
+          "starred": {
+            "description": "true to star (default), false to unstar",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ids"
+        ],
+        "type": "object"
+      },
+      "name": "star",
+      "outputSchema": {
+        "properties": {
+          "items": {
+            "items": {
+              "properties": {
+                "copy": {
+                  "description": "find_similar only: an exact copy (the same content)",
+                  "type": "boolean"
+                },
+                "document_type": {
+                  "description": "What the document is, when recognised: invoice, receipt, contract, id, payslip, tax, statement, letter, manual, screenshot or photo",
+                  "type": "string"
+                },
+                "folder": {
+                  "description": "True for a folder",
+                  "type": "boolean"
+                },
+                "folder_name": {
+                  "description": "That folder's name",
+                  "type": "string"
+                },
+                "id": {
+                  "description": "The item's id: what every other tool takes",
+                  "type": "integer"
+                },
+                "kind": {
+                  "description": "folder, image, video, audio, pdf, doc, sheet, slides, text, code, archive or other",
+                  "type": "string"
+                },
+                "match": {
+                  "description": "Search only: found by its words, by its meaning, or both",
+                  "enum": [
+                    "words",
+                    "meaning",
+                    "both"
+                  ],
+                  "type": "string"
+                },
+                "mime": {
+                  "description": "Media type, for a file",
+                  "type": "string"
+                },
+                "modified": {
+                  "description": "When its content last changed, RFC 3339",
+                  "type": "string"
+                },
+                "name": {
+                  "description": "Its name",
+                  "type": "string"
+                },
+                "parent": {
+                  "description": "The folder it is in (absent for My Drive itself)",
+                  "type": "integer"
+                },
+                "readonly": {
+                  "description": "Kept by another OwnWing app: it can be read but not changed here",
+                  "type": "boolean"
+                },
+                "sensitive": {
+                  "items": {
+                    "description": "Why the file looks sensitive",
+                    "enum": [
+                      "id",
+                      "iban",
+                      "card"
+                    ],
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "similarity": {
+                  "description": "find_similar only: how alike, 0 to 1 (1 for an exact copy)",
+                  "type": "number"
+                },
+                "size": {
+                  "description": "Bytes (0 for a folder)",
+                  "type": "integer"
+                },
+                "snippet": {
+                  "description": "Search only: the passage where the words were found, matches between « and » (or, found by meaning, the passage that matched)",
+                  "type": "string"
+                },
+                "starred": {
+                  "description": "Starred",
+                  "type": "boolean"
+                },
+                "tags": {
+                  "items": {
+                    "description": "A tag",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "trashed": {
+                  "description": "In the trash (restore it to bring it back)",
+                  "type": "boolean"
+                },
+                "version": {
+                  "description": "Changes whenever the content does; give it to write_text as if_version",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "kind",
+                "folder"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "title": "Star or unstar"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Change an item's tags (words like \"taxes\"; at most 20 per item, 40 characters each, case-insensitive). mode set (default) replaces them all, add keeps the others, remove takes these away.",
+      "inputSchema": {
+        "properties": {
+          "id": {
+            "description": "The item's id",
+            "type": "integer"
+          },
+          "mode": {
+            "description": "set, add or remove",
+            "enum": [
+              "set",
+              "add",
+              "remove"
+            ],
+            "type": "string"
+          },
+          "tags": {
+            "items": {
+              "description": "A tag",
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "tags"
+        ],
+        "type": "object"
+      },
+      "name": "tag",
+      "outputSchema": {
+        "properties": {
+          "item": {
+            "properties": {
+              "copy": {
+                "description": "find_similar only: an exact copy (the same content)",
+                "type": "boolean"
+              },
+              "document_type": {
+                "description": "What the document is, when recognised: invoice, receipt, contract, id, payslip, tax, statement, letter, manual, screenshot or photo",
+                "type": "string"
+              },
+              "folder": {
+                "description": "True for a folder",
+                "type": "boolean"
+              },
+              "folder_name": {
+                "description": "That folder's name",
+                "type": "string"
+              },
+              "id": {
+                "description": "The item's id: what every other tool takes",
+                "type": "integer"
+              },
+              "kind": {
+                "description": "folder, image, video, audio, pdf, doc, sheet, slides, text, code, archive or other",
+                "type": "string"
+              },
+              "match": {
+                "description": "Search only: found by its words, by its meaning, or both",
+                "enum": [
+                  "words",
+                  "meaning",
+                  "both"
+                ],
+                "type": "string"
+              },
+              "mime": {
+                "description": "Media type, for a file",
+                "type": "string"
+              },
+              "modified": {
+                "description": "When its content last changed, RFC 3339",
+                "type": "string"
+              },
+              "name": {
+                "description": "Its name",
+                "type": "string"
+              },
+              "parent": {
+                "description": "The folder it is in (absent for My Drive itself)",
+                "type": "integer"
+              },
+              "readonly": {
+                "description": "Kept by another OwnWing app: it can be read but not changed here",
+                "type": "boolean"
+              },
+              "sensitive": {
+                "items": {
+                  "description": "Why the file looks sensitive",
+                  "enum": [
+                    "id",
+                    "iban",
+                    "card"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "similarity": {
+                "description": "find_similar only: how alike, 0 to 1 (1 for an exact copy)",
+                "type": "number"
+              },
+              "size": {
+                "description": "Bytes (0 for a folder)",
+                "type": "integer"
+              },
+              "snippet": {
+                "description": "Search only: the passage where the words were found, matches between « and » (or, found by meaning, the passage that matched)",
+                "type": "string"
+              },
+              "starred": {
+                "description": "Starred",
+                "type": "boolean"
+              },
+              "tags": {
+                "items": {
+                  "description": "A tag",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "trashed": {
+                "description": "In the trash (restore it to bring it back)",
+                "type": "boolean"
+              },
+              "version": {
+                "description": "Changes whenever the content does; give it to write_text as if_version",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "kind",
+              "folder"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "item"
+        ],
+        "type": "object"
+      },
+      "title": "Tag an item"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "The earlier versions of a file (newest first), kept when its content was replaced or edited: when, how big, who replaced it, and through which agent. Kept 30 days unless marked forever.",
+      "inputSchema": {
+        "properties": {
+          "id": {
+            "description": "The file's id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "list_versions",
+      "outputSchema": {
+        "properties": {
+          "versions": {
+            "items": {
+              "properties": {
+                "by": {
+                  "description": "The person who replaced it",
+                  "type": "string"
+                },
+                "id": {
+                  "description": "Pass to restore_version",
+                  "type": "integer"
+                },
+                "keep": {
+                  "description": "Kept forever",
+                  "type": "boolean"
+                },
+                "modified": {
+                  "description": "When that content last changed, RFC 3339",
+                  "type": "string"
+                },
+                "replaced": {
+                  "description": "When it was replaced, RFC 3339",
+                  "type": "string"
+                },
+                "size": {
+                  "description": "Bytes",
+                  "type": "integer"
+                },
+                "via": {
+                  "description": "The coding agent they used",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "size",
+                "replaced"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "versions"
+        ],
+        "type": "object"
+      },
+      "title": "List earlier versions"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Put an earlier version back as the file's content. What the file has now is kept as a version first, so nothing is lost.",
+      "inputSchema": {
+        "properties": {
+          "id": {
+            "description": "The file's id",
+            "type": "integer"
+          },
+          "version": {
+            "description": "The version's id, from list_versions",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "version"
+        ],
+        "type": "object"
+      },
+      "name": "restore_version",
+      "outputSchema": {
+        "properties": {
+          "item": {
+            "properties": {
+              "copy": {
+                "description": "find_similar only: an exact copy (the same content)",
+                "type": "boolean"
+              },
+              "document_type": {
+                "description": "What the document is, when recognised: invoice, receipt, contract, id, payslip, tax, statement, letter, manual, screenshot or photo",
+                "type": "string"
+              },
+              "folder": {
+                "description": "True for a folder",
+                "type": "boolean"
+              },
+              "folder_name": {
+                "description": "That folder's name",
+                "type": "string"
+              },
+              "id": {
+                "description": "The item's id: what every other tool takes",
+                "type": "integer"
+              },
+              "kind": {
+                "description": "folder, image, video, audio, pdf, doc, sheet, slides, text, code, archive or other",
+                "type": "string"
+              },
+              "match": {
+                "description": "Search only: found by its words, by its meaning, or both",
+                "enum": [
+                  "words",
+                  "meaning",
+                  "both"
+                ],
+                "type": "string"
+              },
+              "mime": {
+                "description": "Media type, for a file",
+                "type": "string"
+              },
+              "modified": {
+                "description": "When its content last changed, RFC 3339",
+                "type": "string"
+              },
+              "name": {
+                "description": "Its name",
+                "type": "string"
+              },
+              "parent": {
+                "description": "The folder it is in (absent for My Drive itself)",
+                "type": "integer"
+              },
+              "readonly": {
+                "description": "Kept by another OwnWing app: it can be read but not changed here",
+                "type": "boolean"
+              },
+              "sensitive": {
+                "items": {
+                  "description": "Why the file looks sensitive",
+                  "enum": [
+                    "id",
+                    "iban",
+                    "card"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "similarity": {
+                "description": "find_similar only: how alike, 0 to 1 (1 for an exact copy)",
+                "type": "number"
+              },
+              "size": {
+                "description": "Bytes (0 for a folder)",
+                "type": "integer"
+              },
+              "snippet": {
+                "description": "Search only: the passage where the words were found, matches between « and » (or, found by meaning, the passage that matched)",
+                "type": "string"
+              },
+              "starred": {
+                "description": "Starred",
+                "type": "boolean"
+              },
+              "tags": {
+                "items": {
+                  "description": "A tag",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "trashed": {
+                "description": "In the trash (restore it to bring it back)",
+                "type": "boolean"
+              },
+              "version": {
+                "description": "Changes whenever the content does; give it to write_text as if_version",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "kind",
+              "folder"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "item"
+        ],
+        "type": "object"
+      },
+      "title": "Restore a version"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Add a comment (up to 4,000 characters) to a file or folder. It shows as written by the person, through this agent.",
+      "inputSchema": {
+        "properties": {
+          "id": {
+            "description": "The item's id",
+            "type": "integer"
+          },
+          "text": {
+            "description": "The comment",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ],
+        "type": "object"
+      },
+      "name": "comment",
+      "outputSchema": {
+        "properties": {
+          "comment": {
+            "properties": {
+              "author": {
+                "description": "Who",
+                "type": "string"
+              },
+              "body": {
+                "description": "Text",
+                "type": "string"
+              },
+              "created": {
+                "description": "RFC 3339",
+                "type": "string"
+              },
+              "id": {
+                "description": "Id",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "body"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "comment"
+        ],
+        "type": "object"
+      },
+      "title": "Comment on an item"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Share a file or folder with a person (their username or id) or with the family, as viewer or editor; role none takes the share away. Needs the person's role to include sharing. The Vault and My Drive itself can't be shared. See what exists with get_info (shared_with).",
+      "inputSchema": {
+        "properties": {
+          "id": {
+            "description": "The item's id",
+            "type": "integer"
+          },
+          "role": {
+            "description": "viewer, editor, or none to stop sharing",
+            "enum": [
+              "viewer",
+              "editor",
+              "none"
+            ],
+            "type": "string"
+          },
+          "with": {
+            "description": "A person's username or id, or \"family\"",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "with",
+          "role"
+        ],
+        "type": "object"
+      },
+      "name": "share",
+      "outputSchema": {
+        "properties": {
+          "shared_with": {
+            "items": {
+              "properties": {
+                "role": {
+                  "description": "viewer or editor",
+                  "type": "string"
+                },
+                "who": {
+                  "description": "A person or Family",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "who",
+                "role"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "shared_with"
+        ],
+        "type": "object"
+      },
+      "title": "Share with a person"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Make a link anyone on the home network or tailnet can open to view a file or folder (or, with kind=request, to drop files into a folder). The address is shown once, here. Optional expiry, password and downloads off. Needs the person's role to include links.",
+      "inputSchema": {
+        "properties": {
+          "downloads": {
+            "description": "false: previews only, no downloads",
+            "type": "boolean"
+          },
+          "expires": {
+            "description": "When it stops working, RFC 3339",
+            "type": "string"
+          },
+          "id": {
+            "description": "The item's id",
+            "type": "integer"
+          },
+          "kind": {
+            "description": "view (default) or request (a folder others upload into)",
+            "enum": [
+              "view",
+              "request"
+            ],
+            "type": "string"
+          },
+          "password": {
+            "description": "A password for it (4 or more characters)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "create_link",
+      "outputSchema": {
+        "properties": {
+          "expires": {
+            "description": "RFC 3339, when set",
+            "type": "string"
+          },
+          "id": {
+            "description": "The link's id",
+            "type": "string"
+          },
+          "kind": {
+            "description": "view or request",
+            "type": "string"
+          },
+          "password": {
+            "description": "A password is set",
+            "type": "boolean"
+          },
+          "url": {
+            "description": "The link's address, shown only now",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "id",
+          "kind"
+        ],
+        "type": "object"
+      },
+      "title": "Create a link"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "What other people shared with this person (each with its role, viewer or editor, and the owner), plus the family space when they are in the family. Use a key as `shared` in list_folder, get_info and read_text to look inside. Other people's own files are never listed.",
+      "inputSchema": {
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "list_shared",
+      "outputSchema": {
+        "properties": {
+          "family": {
+            "description": "The family space is available (key \"family\")",
+            "type": "boolean"
+          },
+          "shares": {
+            "items": {
+              "properties": {
+                "item": {
+                  "properties": {
+                    "copy": {
+                      "description": "find_similar only: an exact copy (the same content)",
+                      "type": "boolean"
+                    },
+                    "document_type": {
+                      "description": "What the document is, when recognised: invoice, receipt, contract, id, payslip, tax, statement, letter, manual, screenshot or photo",
+                      "type": "string"
+                    },
+                    "folder": {
+                      "description": "True for a folder",
+                      "type": "boolean"
+                    },
+                    "folder_name": {
+                      "description": "That folder's name",
+                      "type": "string"
+                    },
+                    "id": {
+                      "description": "The item's id: what every other tool takes",
+                      "type": "integer"
+                    },
+                    "kind": {
+                      "description": "folder, image, video, audio, pdf, doc, sheet, slides, text, code, archive or other",
+                      "type": "string"
+                    },
+                    "match": {
+                      "description": "Search only: found by its words, by its meaning, or both",
+                      "enum": [
+                        "words",
+                        "meaning",
+                        "both"
+                      ],
+                      "type": "string"
+                    },
+                    "mime": {
+                      "description": "Media type, for a file",
+                      "type": "string"
+                    },
+                    "modified": {
+                      "description": "When its content last changed, RFC 3339",
+                      "type": "string"
+                    },
+                    "name": {
+                      "description": "Its name",
+                      "type": "string"
+                    },
+                    "parent": {
+                      "description": "The folder it is in (absent for My Drive itself)",
+                      "type": "integer"
+                    },
+                    "readonly": {
+                      "description": "Kept by another OwnWing app: it can be read but not changed here",
+                      "type": "boolean"
+                    },
+                    "sensitive": {
+                      "items": {
+                        "description": "Why the file looks sensitive",
+                        "enum": [
+                          "id",
+                          "iban",
+                          "card"
+                        ],
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "similarity": {
+                      "description": "find_similar only: how alike, 0 to 1 (1 for an exact copy)",
+                      "type": "number"
+                    },
+                    "size": {
+                      "description": "Bytes (0 for a folder)",
+                      "type": "integer"
+                    },
+                    "snippet": {
+                      "description": "Search only: the passage where the words were found, matches between « and » (or, found by meaning, the passage that matched)",
+                      "type": "string"
+                    },
+                    "starred": {
+                      "description": "Starred",
+                      "type": "boolean"
+                    },
+                    "tags": {
+                      "items": {
+                        "description": "A tag",
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "trashed": {
+                      "description": "In the trash (restore it to bring it back)",
+                      "type": "boolean"
+                    },
+                    "version": {
+                      "description": "Changes whenever the content does; give it to write_text as if_version",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "kind",
+                    "folder"
+                  ],
+                  "type": "object"
+                },
+                "key": {
+                  "description": "Pass as `shared`",
+                  "type": "string"
+                },
+                "owner": {
+                  "description": "Whose it is",
+                  "type": "string"
+                },
+                "role": {
+                  "description": "viewer or editor",
+                  "type": "string"
+                },
+                "via_family": {
+                  "description": "Shared with the family",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "key",
+                "role",
+                "item"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "shares",
+          "family"
+        ],
+        "type": "object"
+      },
+      "title": "What others shared"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Sort the loose files of a folder into subfolders by kind (Images, Videos, Audio, Documents, Code, Archives, Other); folders already there are reused and nothing is deleted. Two steps: call it first to get the plan (nothing changes), show the plan to the person, then call again with apply=true and confirm=true to do it. `exclude` leaves some files where they are.",
+      "inputSchema": {
+        "properties": {
+          "apply": {
+            "description": "Do the plan (default false: only suggest)",
+            "type": "boolean"
+          },
+          "confirm": {
+            "description": "Must be true with apply: the person agreed to the plan",
+            "type": "boolean"
+          },
+          "exclude": {
+            "description": "Files to leave where they are",
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 500,
+            "minItems": 1,
+            "type": "array"
+          },
+          "id": {
+            "description": "The folder's id. Omit for My Drive (the top).",
+            "type": "integer"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "organize_folder",
+      "outputSchema": {
+        "properties": {
+          "applied": {
+            "description": "The files were moved",
+            "type": "boolean"
+          },
+          "folder": {
+            "properties": {
+              "copy": {
+                "description": "find_similar only: an exact copy (the same content)",
+                "type": "boolean"
+              },
+              "document_type": {
+                "description": "What the document is, when recognised: invoice, receipt, contract, id, payslip, tax, statement, letter, manual, screenshot or photo",
+                "type": "string"
+              },
+              "folder": {
+                "description": "True for a folder",
+                "type": "boolean"
+              },
+              "folder_name": {
+                "description": "That folder's name",
+                "type": "string"
+              },
+              "id": {
+                "description": "The item's id: what every other tool takes",
+                "type": "integer"
+              },
+              "kind": {
+                "description": "folder, image, video, audio, pdf, doc, sheet, slides, text, code, archive or other",
+                "type": "string"
+              },
+              "match": {
+                "description": "Search only: found by its words, by its meaning, or both",
+                "enum": [
+                  "words",
+                  "meaning",
+                  "both"
+                ],
+                "type": "string"
+              },
+              "mime": {
+                "description": "Media type, for a file",
+                "type": "string"
+              },
+              "modified": {
+                "description": "When its content last changed, RFC 3339",
+                "type": "string"
+              },
+              "name": {
+                "description": "Its name",
+                "type": "string"
+              },
+              "parent": {
+                "description": "The folder it is in (absent for My Drive itself)",
+                "type": "integer"
+              },
+              "readonly": {
+                "description": "Kept by another OwnWing app: it can be read but not changed here",
+                "type": "boolean"
+              },
+              "sensitive": {
+                "items": {
+                  "description": "Why the file looks sensitive",
+                  "enum": [
+                    "id",
+                    "iban",
+                    "card"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "similarity": {
+                "description": "find_similar only: how alike, 0 to 1 (1 for an exact copy)",
+                "type": "number"
+              },
+              "size": {
+                "description": "Bytes (0 for a folder)",
+                "type": "integer"
+              },
+              "snippet": {
+                "description": "Search only: the passage where the words were found, matches between « and » (or, found by meaning, the passage that matched)",
+                "type": "string"
+              },
+              "starred": {
+                "description": "Starred",
+                "type": "boolean"
+              },
+              "tags": {
+                "items": {
+                  "description": "A tag",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "trashed": {
+                "description": "In the trash (restore it to bring it back)",
+                "type": "boolean"
+              },
+              "version": {
+                "description": "Changes whenever the content does; give it to write_text as if_version",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "kind",
+              "folder"
+            ],
+            "type": "object"
+          },
+          "moved": {
+            "description": "How many files were moved (when applied)",
+            "type": "integer"
+          },
+          "plan": {
+            "items": {
+              "properties": {
+                "files": {
+                  "items": {
+                    "properties": {
+                      "id": {
+                        "description": "Id",
+                        "type": "integer"
+                      },
+                      "name": {
+                        "description": "Name",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "to": {
+                  "description": "The subfolder",
+                  "type": "string"
+                },
+                "will_create": {
+                  "description": "It doesn't exist yet",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "to",
+                "files"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "folder",
+          "applied",
+          "plan"
+        ],
+        "type": "object"
+      },
+      "title": "Tidy a folder"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Structured facts about a folder and everything in it, for you to summarize: counts and size by kind, the biggest and the most recently changed files, the top-level contents, tags in use and how much changed lately. Without an id it covers My Drive (the Vault left out).",
+      "inputSchema": {
+        "properties": {
+          "id": {
+            "description": "The folder's id. Omit for My Drive (the top).",
+            "type": "integer"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "summarize_folder",
+      "outputSchema": {
+        "properties": {
+          "by_kind": {
+            "items": {
+              "properties": {
+                "bytes": {
+                  "description": "Their size",
+                  "type": "integer"
+                },
+                "files": {
+                  "description": "How many",
+                  "type": "integer"
+                },
+                "kind": {
+                  "description": "Kind",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "files",
+                "bytes"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "changed_last_7_days": {
+            "description": "Files changed in the last 7 days",
+            "type": "integer"
+          },
+          "folder": {
+            "properties": {
+              "copy": {
+                "description": "find_similar only: an exact copy (the same content)",
+                "type": "boolean"
+              },
+              "document_type": {
+                "description": "What the document is, when recognised: invoice, receipt, contract, id, payslip, tax, statement, letter, manual, screenshot or photo",
+                "type": "string"
+              },
+              "folder": {
+                "description": "True for a folder",
+                "type": "boolean"
+              },
+              "folder_name": {
+                "description": "That folder's name",
+                "type": "string"
+              },
+              "id": {
+                "description": "The item's id: what every other tool takes",
+                "type": "integer"
+              },
+              "kind": {
+                "description": "folder, image, video, audio, pdf, doc, sheet, slides, text, code, archive or other",
+                "type": "string"
+              },
+              "match": {
+                "description": "Search only: found by its words, by its meaning, or both",
+                "enum": [
+                  "words",
+                  "meaning",
+                  "both"
+                ],
+                "type": "string"
+              },
+              "mime": {
+                "description": "Media type, for a file",
+                "type": "string"
+              },
+              "modified": {
+                "description": "When its content last changed, RFC 3339",
+                "type": "string"
+              },
+              "name": {
+                "description": "Its name",
+                "type": "string"
+              },
+              "parent": {
+                "description": "The folder it is in (absent for My Drive itself)",
+                "type": "integer"
+              },
+              "readonly": {
+                "description": "Kept by another OwnWing app: it can be read but not changed here",
+                "type": "boolean"
+              },
+              "sensitive": {
+                "items": {
+                  "description": "Why the file looks sensitive",
+                  "enum": [
+                    "id",
+                    "iban",
+                    "card"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "similarity": {
+                "description": "find_similar only: how alike, 0 to 1 (1 for an exact copy)",
+                "type": "number"
+              },
+              "size": {
+                "description": "Bytes (0 for a folder)",
+                "type": "integer"
+              },
+              "snippet": {
+                "description": "Search only: the passage where the words were found, matches between « and » (or, found by meaning, the passage that matched)",
+                "type": "string"
+              },
+              "starred": {
+                "description": "Starred",
+                "type": "boolean"
+              },
+              "tags": {
+                "items": {
+                  "description": "A tag",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "trashed": {
+                "description": "In the trash (restore it to bring it back)",
+                "type": "boolean"
+              },
+              "version": {
+                "description": "Changes whenever the content does; give it to write_text as if_version",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "kind",
+              "folder"
+            ],
+            "type": "object"
+          },
+          "largest": {
+            "items": {
+              "properties": {
+                "copy": {
+                  "description": "find_similar only: an exact copy (the same content)",
+                  "type": "boolean"
+                },
+                "document_type": {
+                  "description": "What the document is, when recognised: invoice, receipt, contract, id, payslip, tax, statement, letter, manual, screenshot or photo",
+                  "type": "string"
+                },
+                "folder": {
+                  "description": "True for a folder",
+                  "type": "boolean"
+                },
+                "folder_name": {
+                  "description": "That folder's name",
+                  "type": "string"
+                },
+                "id": {
+                  "description": "The item's id: what every other tool takes",
+                  "type": "integer"
+                },
+                "kind": {
+                  "description": "folder, image, video, audio, pdf, doc, sheet, slides, text, code, archive or other",
+                  "type": "string"
+                },
+                "match": {
+                  "description": "Search only: found by its words, by its meaning, or both",
+                  "enum": [
+                    "words",
+                    "meaning",
+                    "both"
+                  ],
+                  "type": "string"
+                },
+                "mime": {
+                  "description": "Media type, for a file",
+                  "type": "string"
+                },
+                "modified": {
+                  "description": "When its content last changed, RFC 3339",
+                  "type": "string"
+                },
+                "name": {
+                  "description": "Its name",
+                  "type": "string"
+                },
+                "parent": {
+                  "description": "The folder it is in (absent for My Drive itself)",
+                  "type": "integer"
+                },
+                "readonly": {
+                  "description": "Kept by another OwnWing app: it can be read but not changed here",
+                  "type": "boolean"
+                },
+                "sensitive": {
+                  "items": {
+                    "description": "Why the file looks sensitive",
+                    "enum": [
+                      "id",
+                      "iban",
+                      "card"
+                    ],
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "similarity": {
+                  "description": "find_similar only: how alike, 0 to 1 (1 for an exact copy)",
+                  "type": "number"
+                },
+                "size": {
+                  "description": "Bytes (0 for a folder)",
+                  "type": "integer"
+                },
+                "snippet": {
+                  "description": "Search only: the passage where the words were found, matches between « and » (or, found by meaning, the passage that matched)",
+                  "type": "string"
+                },
+                "starred": {
+                  "description": "Starred",
+                  "type": "boolean"
+                },
+                "tags": {
+                  "items": {
+                    "description": "A tag",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "trashed": {
+                  "description": "In the trash (restore it to bring it back)",
+                  "type": "boolean"
+                },
+                "version": {
+                  "description": "Changes whenever the content does; give it to write_text as if_version",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "kind",
+                "folder"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "oldest_change": {
+            "description": "The oldest file change in it, RFC 3339",
+            "type": "string"
+          },
+          "path": {
+            "description": "Where it is",
+            "type": "string"
+          },
+          "recently_changed": {
+            "items": {
+              "properties": {
+                "copy": {
+                  "description": "find_similar only: an exact copy (the same content)",
+                  "type": "boolean"
+                },
+                "document_type": {
+                  "description": "What the document is, when recognised: invoice, receipt, contract, id, payslip, tax, statement, letter, manual, screenshot or photo",
+                  "type": "string"
+                },
+                "folder": {
+                  "description": "True for a folder",
+                  "type": "boolean"
+                },
+                "folder_name": {
+                  "description": "That folder's name",
+                  "type": "string"
+                },
+                "id": {
+                  "description": "The item's id: what every other tool takes",
+                  "type": "integer"
+                },
+                "kind": {
+                  "description": "folder, image, video, audio, pdf, doc, sheet, slides, text, code, archive or other",
+                  "type": "string"
+                },
+                "match": {
+                  "description": "Search only: found by its words, by its meaning, or both",
+                  "enum": [
+                    "words",
+                    "meaning",
+                    "both"
+                  ],
+                  "type": "string"
+                },
+                "mime": {
+                  "description": "Media type, for a file",
+                  "type": "string"
+                },
+                "modified": {
+                  "description": "When its content last changed, RFC 3339",
+                  "type": "string"
+                },
+                "name": {
+                  "description": "Its name",
+                  "type": "string"
+                },
+                "parent": {
+                  "description": "The folder it is in (absent for My Drive itself)",
+                  "type": "integer"
+                },
+                "readonly": {
+                  "description": "Kept by another OwnWing app: it can be read but not changed here",
+                  "type": "boolean"
+                },
+                "sensitive": {
+                  "items": {
+                    "description": "Why the file looks sensitive",
+                    "enum": [
+                      "id",
+                      "iban",
+                      "card"
+                    ],
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "similarity": {
+                  "description": "find_similar only: how alike, 0 to 1 (1 for an exact copy)",
+                  "type": "number"
+                },
+                "size": {
+                  "description": "Bytes (0 for a folder)",
+                  "type": "integer"
+                },
+                "snippet": {
+                  "description": "Search only: the passage where the words were found, matches between « and » (or, found by meaning, the passage that matched)",
+                  "type": "string"
+                },
+                "starred": {
+                  "description": "Starred",
+                  "type": "boolean"
+                },
+                "tags": {
+                  "items": {
+                    "description": "A tag",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "trashed": {
+                  "description": "In the trash (restore it to bring it back)",
+                  "type": "boolean"
+                },
+                "version": {
+                  "description": "Changes whenever the content does; give it to write_text as if_version",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "kind",
+                "folder"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "tags": {
+            "items": {
+              "properties": {
+                "count": {
+                  "description": "Items",
+                  "type": "integer"
+                },
+                "tag": {
+                  "description": "Tag",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "tag",
+                "count"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "top_level": {
+            "items": {
+              "properties": {
+                "copy": {
+                  "description": "find_similar only: an exact copy (the same content)",
+                  "type": "boolean"
+                },
+                "document_type": {
+                  "description": "What the document is, when recognised: invoice, receipt, contract, id, payslip, tax, statement, letter, manual, screenshot or photo",
+                  "type": "string"
+                },
+                "folder": {
+                  "description": "True for a folder",
+                  "type": "boolean"
+                },
+                "folder_name": {
+                  "description": "That folder's name",
+                  "type": "string"
+                },
+                "id": {
+                  "description": "The item's id: what every other tool takes",
+                  "type": "integer"
+                },
+                "kind": {
+                  "description": "folder, image, video, audio, pdf, doc, sheet, slides, text, code, archive or other",
+                  "type": "string"
+                },
+                "match": {
+                  "description": "Search only: found by its words, by its meaning, or both",
+                  "enum": [
+                    "words",
+                    "meaning",
+                    "both"
+                  ],
+                  "type": "string"
+                },
+                "mime": {
+                  "description": "Media type, for a file",
+                  "type": "string"
+                },
+                "modified": {
+                  "description": "When its content last changed, RFC 3339",
+                  "type": "string"
+                },
+                "name": {
+                  "description": "Its name",
+                  "type": "string"
+                },
+                "parent": {
+                  "description": "The folder it is in (absent for My Drive itself)",
+                  "type": "integer"
+                },
+                "readonly": {
+                  "description": "Kept by another OwnWing app: it can be read but not changed here",
+                  "type": "boolean"
+                },
+                "sensitive": {
+                  "items": {
+                    "description": "Why the file looks sensitive",
+                    "enum": [
+                      "id",
+                      "iban",
+                      "card"
+                    ],
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "similarity": {
+                  "description": "find_similar only: how alike, 0 to 1 (1 for an exact copy)",
+                  "type": "number"
+                },
+                "size": {
+                  "description": "Bytes (0 for a folder)",
+                  "type": "integer"
+                },
+                "snippet": {
+                  "description": "Search only: the passage where the words were found, matches between « and » (or, found by meaning, the passage that matched)",
+                  "type": "string"
+                },
+                "starred": {
+                  "description": "Starred",
+                  "type": "boolean"
+                },
+                "tags": {
+                  "items": {
+                    "description": "A tag",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "trashed": {
+                  "description": "In the trash (restore it to bring it back)",
+                  "type": "boolean"
+                },
+                "version": {
+                  "description": "Changes whenever the content does; give it to write_text as if_version",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "kind",
+                "folder"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "totals": {
+            "properties": {
+              "bytes": {
+                "description": "Total size",
+                "type": "integer"
+              },
+              "files": {
+                "description": "Files",
+                "type": "integer"
+              },
+              "folders": {
+                "description": "Folders",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "files",
+              "folders",
+              "bytes"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "folder",
+          "totals",
+          "by_kind"
+        ],
+        "type": "object"
+      },
+      "title": "Facts about a folder"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "The largest files in a folder and below (My Drive by default, the Vault left out), biggest first, with the space they take: where to look when the drive is full.",
+      "inputSchema": {
+        "properties": {
+          "id": {
+            "description": "The folder's id. Omit for My Drive (the top).",
+            "type": "integer"
+          },
+          "limit": {
+            "description": "How many (default 20, up to 100)",
+            "type": "integer"
+          },
+          "min_size": {
+            "description": "Only files of at least this many bytes (default 10 MB)",
+            "type": "integer"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "find_large_files",
+      "outputSchema": {
+        "properties": {
+          "items": {
+            "items": {
+              "properties": {
+                "copy": {
+                  "description": "find_similar only: an exact copy (the same content)",
+                  "type": "boolean"
+                },
+                "document_type": {
+                  "description": "What the document is, when recognised: invoice, receipt, contract, id, payslip, tax, statement, letter, manual, screenshot or photo",
+                  "type": "string"
+                },
+                "folder": {
+                  "description": "True for a folder",
+                  "type": "boolean"
+                },
+                "folder_name": {
+                  "description": "That folder's name",
+                  "type": "string"
+                },
+                "id": {
+                  "description": "The item's id: what every other tool takes",
+                  "type": "integer"
+                },
+                "kind": {
+                  "description": "folder, image, video, audio, pdf, doc, sheet, slides, text, code, archive or other",
+                  "type": "string"
+                },
+                "match": {
+                  "description": "Search only: found by its words, by its meaning, or both",
+                  "enum": [
+                    "words",
+                    "meaning",
+                    "both"
+                  ],
+                  "type": "string"
+                },
+                "mime": {
+                  "description": "Media type, for a file",
+                  "type": "string"
+                },
+                "modified": {
+                  "description": "When its content last changed, RFC 3339",
+                  "type": "string"
+                },
+                "name": {
+                  "description": "Its name",
+                  "type": "string"
+                },
+                "parent": {
+                  "description": "The folder it is in (absent for My Drive itself)",
+                  "type": "integer"
+                },
+                "readonly": {
+                  "description": "Kept by another OwnWing app: it can be read but not changed here",
+                  "type": "boolean"
+                },
+                "sensitive": {
+                  "items": {
+                    "description": "Why the file looks sensitive",
+                    "enum": [
+                      "id",
+                      "iban",
+                      "card"
+                    ],
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "similarity": {
+                  "description": "find_similar only: how alike, 0 to 1 (1 for an exact copy)",
+                  "type": "number"
+                },
+                "size": {
+                  "description": "Bytes (0 for a folder)",
+                  "type": "integer"
+                },
+                "snippet": {
+                  "description": "Search only: the passage where the words were found, matches between « and » (or, found by meaning, the passage that matched)",
+                  "type": "string"
+                },
+                "starred": {
+                  "description": "Starred",
+                  "type": "boolean"
+                },
+                "tags": {
+                  "items": {
+                    "description": "A tag",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "trashed": {
+                  "description": "In the trash (restore it to bring it back)",
+                  "type": "boolean"
+                },
+                "version": {
+                  "description": "Changes whenever the content does; give it to write_text as if_version",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "kind",
+                "folder"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "total_bytes": {
+            "description": "The size of the files listed",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total_bytes"
+        ],
+        "type": "object"
+      },
+      "title": "Find the biggest files"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Files like this one: exact copies first (the same content anywhere in the drive), then pictures and documents nearest in meaning. Needs the server's models for anything but exact copies. The Vault is never searched.",
+      "inputSchema": {
+        "properties": {
+          "id": {
+            "description": "The file's id",
+            "type": "integer"
+          },
+          "limit": {
+            "description": "How many (default 10, up to 50)",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "find_similar",
+      "outputSchema": {
+        "properties": {
+          "items": {
+            "items": {
+              "properties": {
+                "copy": {
+                  "description": "find_similar only: an exact copy (the same content)",
+                  "type": "boolean"
+                },
+                "document_type": {
+                  "description": "What the document is, when recognised: invoice, receipt, contract, id, payslip, tax, statement, letter, manual, screenshot or photo",
+                  "type": "string"
+                },
+                "folder": {
+                  "description": "True for a folder",
+                  "type": "boolean"
+                },
+                "folder_name": {
+                  "description": "That folder's name",
+                  "type": "string"
+                },
+                "id": {
+                  "description": "The item's id: what every other tool takes",
+                  "type": "integer"
+                },
+                "kind": {
+                  "description": "folder, image, video, audio, pdf, doc, sheet, slides, text, code, archive or other",
+                  "type": "string"
+                },
+                "match": {
+                  "description": "Search only: found by its words, by its meaning, or both",
+                  "enum": [
+                    "words",
+                    "meaning",
+                    "both"
+                  ],
+                  "type": "string"
+                },
+                "mime": {
+                  "description": "Media type, for a file",
+                  "type": "string"
+                },
+                "modified": {
+                  "description": "When its content last changed, RFC 3339",
+                  "type": "string"
+                },
+                "name": {
+                  "description": "Its name",
+                  "type": "string"
+                },
+                "parent": {
+                  "description": "The folder it is in (absent for My Drive itself)",
+                  "type": "integer"
+                },
+                "readonly": {
+                  "description": "Kept by another OwnWing app: it can be read but not changed here",
+                  "type": "boolean"
+                },
+                "sensitive": {
+                  "items": {
+                    "description": "Why the file looks sensitive",
+                    "enum": [
+                      "id",
+                      "iban",
+                      "card"
+                    ],
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "similarity": {
+                  "description": "find_similar only: how alike, 0 to 1 (1 for an exact copy)",
+                  "type": "number"
+                },
+                "size": {
+                  "description": "Bytes (0 for a folder)",
+                  "type": "integer"
+                },
+                "snippet": {
+                  "description": "Search only: the passage where the words were found, matches between « and » (or, found by meaning, the passage that matched)",
+                  "type": "string"
+                },
+                "starred": {
+                  "description": "Starred",
+                  "type": "boolean"
+                },
+                "tags": {
+                  "items": {
+                    "description": "A tag",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "trashed": {
+                  "description": "In the trash (restore it to bring it back)",
+                  "type": "boolean"
+                },
+                "version": {
+                  "description": "Changes whenever the content does; give it to write_text as if_version",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "kind",
+                "folder"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "title": "Find similar files"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "What kinds of documents this person has (invoice, receipt, contract, id, payslip, tax, statement, letter, manual, screenshot, photo) and how many of each; with `type`, the files of that type, newest first. Types come from rules on the name and the words inside, on the server.",
+      "inputSchema": {
+        "properties": {
+          "limit": {
+            "description": "At most this many files (default 50, up to 200)",
+            "type": "integer"
+          },
+          "type": {
+            "description": "List the files of this type instead of the counts",
+            "enum": [
+              "invoice",
+              "receipt",
+              "contract",
+              "id",
+              "payslip",
+              "tax",
+              "statement",
+              "letter",
+              "manual",
+              "screenshot",
+              "photo"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "document_types",
+      "outputSchema": {
+        "properties": {
+          "items": {
+            "items": {
+              "properties": {
+                "copy": {
+                  "description": "find_similar only: an exact copy (the same content)",
+                  "type": "boolean"
+                },
+                "document_type": {
+                  "description": "What the document is, when recognised: invoice, receipt, contract, id, payslip, tax, statement, letter, manual, screenshot or photo",
+                  "type": "string"
+                },
+                "folder": {
+                  "description": "True for a folder",
+                  "type": "boolean"
+                },
+                "folder_name": {
+                  "description": "That folder's name",
+                  "type": "string"
+                },
+                "id": {
+                  "description": "The item's id: what every other tool takes",
+                  "type": "integer"
+                },
+                "kind": {
+                  "description": "folder, image, video, audio, pdf, doc, sheet, slides, text, code, archive or other",
+                  "type": "string"
+                },
+                "match": {
+                  "description": "Search only: found by its words, by its meaning, or both",
+                  "enum": [
+                    "words",
+                    "meaning",
+                    "both"
+                  ],
+                  "type": "string"
+                },
+                "mime": {
+                  "description": "Media type, for a file",
+                  "type": "string"
+                },
+                "modified": {
+                  "description": "When its content last changed, RFC 3339",
+                  "type": "string"
+                },
+                "name": {
+                  "description": "Its name",
+                  "type": "string"
+                },
+                "parent": {
+                  "description": "The folder it is in (absent for My Drive itself)",
+                  "type": "integer"
+                },
+                "readonly": {
+                  "description": "Kept by another OwnWing app: it can be read but not changed here",
+                  "type": "boolean"
+                },
+                "sensitive": {
+                  "items": {
+                    "description": "Why the file looks sensitive",
+                    "enum": [
+                      "id",
+                      "iban",
+                      "card"
+                    ],
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "similarity": {
+                  "description": "find_similar only: how alike, 0 to 1 (1 for an exact copy)",
+                  "type": "number"
+                },
+                "size": {
+                  "description": "Bytes (0 for a folder)",
+                  "type": "integer"
+                },
+                "snippet": {
+                  "description": "Search only: the passage where the words were found, matches between « and » (or, found by meaning, the passage that matched)",
+                  "type": "string"
+                },
+                "starred": {
+                  "description": "Starred",
+                  "type": "boolean"
+                },
+                "tags": {
+                  "items": {
+                    "description": "A tag",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "trashed": {
+                  "description": "In the trash (restore it to bring it back)",
+                  "type": "boolean"
+                },
+                "version": {
+                  "description": "Changes whenever the content does; give it to write_text as if_version",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "kind",
+                "folder"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "types": {
+            "items": {
+              "properties": {
+                "count": {
+                  "description": "Files of it",
+                  "type": "integer"
+                },
+                "type": {
+                  "description": "The type",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "count"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "items",
+          "types"
+        ],
+        "type": "object"
+      },
+      "title": "Documents by type"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Answer a question from this person's own files with the server's local language model (\"when does my lease end?\"), citing the files used as [n]. Only when the server has a GPU with its model: otherwise it is refused with \"needs a GPU\" (use search and read_text instead). Never reads the Vault or a file that looks sensitive, and nothing leaves the server.",
+      "inputSchema": {
+        "properties": {
+          "question": {
+            "description": "The question, 1 to 1,000 characters",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question"
+        ],
+        "type": "object"
+      },
+      "name": "ask",
+      "outputSchema": {
+        "properties": {
+          "answer": {
+            "description": "The answer, citing sources as [n]",
+            "type": "string"
+          },
+          "sources": {
+            "items": {
+              "properties": {
+                "folder_name": {
+                  "description": "Its folder",
+                  "type": "string"
+                },
+                "id": {
+                  "description": "The file's id",
+                  "type": "integer"
+                },
+                "n": {
+                  "description": "Its number in the answer",
+                  "type": "integer"
+                },
+                "name": {
+                  "description": "Its name",
+                  "type": "string"
+                },
+                "passage": {
+                  "description": "The start of the passage used",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "n",
+                "id",
+                "name"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "answer",
+          "sources"
+        ],
+        "type": "object"
+      },
+      "title": "Ask the files"
+    }
+  ]
+}

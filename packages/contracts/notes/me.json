@@ -1,0 +1,8 @@
+{
+  "person": { "sub": "u_abcdefgh23", "username": "alice", "name": "Alice Martin", "scopes": ["notes", "share", "shared"] },
+  "scopes": ["notes", "share", "shared"],
+  "theme": "system",
+  "locale": null,
+  "storage": { "used": 184320, "notes": 40960, "attachments": 131072, "versions": 12288 },
+  "trashDays": 30
+}

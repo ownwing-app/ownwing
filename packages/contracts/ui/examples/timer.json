@@ -1,0 +1,113 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "title": "Time tracking",
+  "largeTitle": true,
+  "data": {
+    "current": { "url": "/api/time/current", "on": ["time"] },
+    "paused": {
+      "value": { "id": "e41", "project": "Website redesign", "counted": 5400000 }
+    },
+    "focus": {
+      "value": { "id": "f9", "label": "Focus session", "endsAt": "2026-12-04T10:25:00Z", "remaining": 1500000, "running": true }
+    }
+  },
+  "events": { "url": "/api/ui/events" },
+  "body": {
+    "type": "scroll",
+    "onRefresh": { "do": "refresh" },
+    "children": [
+      {
+        "type": "vstack", "spacing": "lg", "padding": "lg", "maxWidth": "readable", "align": "stretch",
+        "children": [
+          {
+            "type": "vstack", "spacing": "xs", "align": "start", "padding": "lg", "background": "surface", "cornerRadius": "card",
+            "id": "running",
+            "children": [
+              { "type": "text", "text": "=data.current.project", "style": "headline" },
+              { "type": "text", "text": "Running since this morning", "style": "footnote", "color": "ink3" },
+              {
+                "type": "timer",
+                "since": "=data.current.startedAt",
+                "running": true,
+                "base": "=data.current.counted",
+                "format": "hms",
+                "style": "largeTitle",
+                "weight": "bold",
+                "a11y": { "label": "=data.current.project" },
+                "fallback": { "type": "text", "text": "=formatDuration(data.current.counted + durationSince(data.current.startedAt), 'hms')", "style": "largeTitle", "monospacedDigits": true }
+              },
+              {
+                "type": "hstack", "spacing": "sm",
+                "children": [
+                  { "type": "button", "label": "Pause", "icon": "pause", "style": "secondary", "action": { "do": "http", "path": "/api/time/current/pause", "refresh": ["current"] } },
+                  { "type": "button", "label": "Stop", "icon": "stop", "style": "destructive", "action": { "do": "confirm", "title": "Stop this timer?", "then": { "do": "http", "path": "/api/time/current/stop", "refresh": true } } }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "vstack", "spacing": "xs", "align": "start", "padding": "lg", "background": "surface", "cornerRadius": "card",
+            "children": [
+              { "type": "text", "text": "=data.paused.project", "style": "headline" },
+              { "type": "text", "text": "Paused", "style": "footnote", "color": "ink3" },
+              {
+                "type": "timer",
+                "since": "=data.current.startedAt",
+                "running": false,
+                "base": "=data.paused.counted",
+                "format": "hm",
+                "style": "title",
+                "color": "ink2",
+                "a11y": { "label": "=data.paused.project" }
+              },
+              { "type": "button", "label": "Resume", "icon": "play", "style": "primary", "action": { "do": "http", "path": "='/api/time/' + data.paused.id + '/resume'", "refresh": true } }
+            ]
+          },
+          {
+            "type": "vstack", "spacing": "xs", "align": "start", "padding": "lg", "background": "surface", "cornerRadius": "card",
+            "children": [
+              { "type": "text", "text": "=data.focus.label", "style": "headline" },
+              { "type": "text", "text": "=if(data.focus.running, 'Ends ' + formatDate(data.focus.endsAt, 'time'), 'Paused')", "style": "footnote", "color": "ink3" },
+              {
+                "type": "timer",
+                "until": "=data.focus.endsAt",
+                "running": "=data.focus.running",
+                "base": "=data.focus.remaining",
+                "format": "ms",
+                "style": "largeTitle",
+                "color": "=if(data.focus.running, 'accent', 'ink2')",
+                "a11y": { "label": "=data.focus.label" }
+              },
+              {
+                "type": "timer",
+                "until": "=data.focus.endsAt",
+                "running": "=data.focus.running",
+                "base": "=data.focus.remaining",
+                "format": "ms",
+                "weight": "semibold",
+                "size": 40,
+                "width": 180,
+                "ring": { "total": 1500000, "width": 10, "color": "accent", "track": "surface3", "show": "remaining" },
+                "a11y": { "label": "=data.focus.label" }
+              },
+              {
+                "type": "button", "label": "Alert me when it ends", "icon": "bell", "style": "secondary",
+                "if": "=env.notifications == 'default'",
+                "action": { "do": "allowNotifications",
+                  "then": { "do": "toast", "message": "=if(result.body.granted, 'Alerts are on.', 'Alerts stay off.')", "style": "info" } }
+              }
+            ]
+          },
+          {
+            "type": "hstack", "spacing": "sm", "align": "center",
+            "children": [
+              { "type": "text", "text": "Your last entry lasted", "style": "footnote", "color": "ink3" },
+              { "type": "text", "text": "=formatDuration(data.current.counted, 'compact')", "style": "footnote", "weight": "semibold" }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

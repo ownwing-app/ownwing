@@ -1,0 +1,21 @@
+{
+  "begin": {
+    "ok": true,
+    "data": {
+      "secret": "KIZ7ONI7M6MA4U23VZLXOLQIBSCQCIQ4",
+      "uri": "otpauth://totp/OwnWing:owner?secret=KIZ7ONI7M6MA4U23VZLXOLQIBSCQCIQ4&issuer=OwnWing&algorithm=SHA1&digits=6&period=30"
+    }
+  },
+  "confirm": {
+    "ok": true,
+    "data": {
+      "enabled": true
+    }
+  },
+  "status": {
+    "ok": true,
+    "data": {
+      "enabled": true
+    }
+  }
+}
