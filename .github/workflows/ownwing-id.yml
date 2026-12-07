@@ -1,0 +1,50 @@
+name: Sign-in (apps/auth)
+on:
+  push:
+    branches: [main]
+    paths: ["apps/auth/**", "packages/contracts/auth/**", "packages/crates/stack/**", ".github/workflows/ownwing-id.yml"]
+  pull_request:
+    paths: ["apps/auth/**", "packages/contracts/auth/**", "packages/crates/stack/**", ".github/workflows/ownwing-id.yml"]
+  workflow_dispatch:
+concurrency:
+  group: ownwing-id-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: apps/auth/web } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: apps/auth/web/package-lock.json }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+  server:
+    runs-on: ubuntu-latest
+    container: rust:1.100.0-trixie
+    defaults: { run: { working-directory: apps/auth/server } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            /usr/local/cargo/registry
+            apps/auth/server/target
+          key: ownwing-id-cargo-${{ hashFiles('apps/auth/server/Cargo.lock') }}
+      - run: cargo test --all-targets
+      - name: Test vectors are up to date
+        run: cargo run -q --bin vectors > /tmp/v.json && diff -u ../../../packages/contracts/auth/vectors.json /tmp/v.json
+  image:
+    runs-on: ubuntu-latest
+    needs: [web, server]
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --build-context crates=packages/crates -t ownwing-id:ci apps/auth
+      - name: Starts, serves sign-in, refuses unknown apps
+        run: |
+          mkdir -p s && docker run --rm --entrypoint ownwing-id ownwing-id:ci keygen > s/signing_key && head -c 40 /dev/urandom | base64 > s/session_secret && chmod 644 s/*
+          docker run -d --name hid-ci -p 3000:3000 -v $PWD/s:/run/secrets:ro -e OWNWING_ID_SIGNING_KEY_FILE=/run/secrets/signing_key -e OWNWING_ID_SECRET_FILE=/run/secrets/session_secret --tmpfs /data:uid=65534 ownwing-id:ci
+          for i in $(seq 1 30); do curl -sf localhost:3000/signin >/dev/null && break; sleep 1; done
+          curl -sf localhost:3000/signin | grep -q 'id="root"'
+          test "$(curl -s -o /dev/null -w '%{http_code}' 'localhost:3000/oauth/authorize?response_type=code&client_id=x&redirect_uri=https%3A%2F%2Fevil.example&scope=openid&state=abcdefgh&code_challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM&code_challenge_method=S256')" = 400

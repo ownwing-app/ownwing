@@ -1,0 +1,18 @@
+*.xcodeproj
+OwnWing/Info.plist
+DerivedData/
+build/
+.build/
+.swiftpm/
+*.xcresult
+xcuserdata/
+# your own bundle id and Apple team (copy Config.example.xcconfig)
+Config.xcconfig
+# this checkout's extensions' iPhone modules, written by scripts/extensions.sh before every xcodegen (its links: /clients/ExtensionPackages, ignored in the root .gitignore)
+/Extensions.yml
+/OwnWing/App/Extensions.swift
+FileProvider/Info.plist
+ShareExtension/Info.plist
+Live/Widget/Info.plist
+Mac/Info.plist
+Mac/FileProvider-Info.plist

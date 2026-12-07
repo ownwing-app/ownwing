@@ -1,0 +1,85 @@
+{
+  "about": "Settings' small semantic search, the same on the web (apps/auth/web/src/settingsWords.ts), the iPhone (SettingsSearch.swift) and Android (core/LanguageRules.kt SettingsSearchRules): every word of the query must start a word of the text, or (from 3 letters) be inside one, or, from 4 letters, be one typo (a letter added, dropped, changed, or two swapped) from a word or from its start. Case and accents never count. `text` is a row's title, the line under it and its words (`settings.words.*`).",
+  "cases": [
+    {
+      "query": "animation",
+      "text": "Appearance General theme, dark mode, light mode, colours, animation, motion, display, look",
+      "match": true
+    },
+    {
+      "query": "dark",
+      "text": "Appearance General theme, dark mode, light mode, colours, animation, motion, display, look",
+      "match": true
+    },
+    {
+      "query": "animaton",
+      "text": "Appearance General theme, dark mode, light mode, colours, animation, motion, display, look",
+      "match": true
+    },
+    {
+      "query": "anmiation",
+      "text": "Appearance General theme, dark mode, light mode, colours, animation, motion, display, look",
+      "match": true
+    },
+    {
+      "query": "2fa",
+      "text": "Two-step codes Sign-in & security 2FA, two-factor, authenticator, one-time code, OTP, verification",
+      "match": true
+    },
+    {
+      "query": "logout",
+      "text": "Devices Sign-in & security phones, computers, sessions, signed in, sign out, log out, logout",
+      "match": true
+    },
+    {
+      "query": "sign out",
+      "text": "Devices Sign-in & security phones, computers, sessions, signed in, sign out, log out, logout",
+      "match": true
+    },
+    {
+      "query": "Télé",
+      "text": "Language General translation, locale, region, English, French, Arabic, téléphone",
+      "match": true
+    },
+    {
+      "query": "claude",
+      "text": "Connected agents Sign-in & security AI, MCP, Claude, Codex, coding agent, assistant, LLM",
+      "match": true
+    },
+    {
+      "query": "animation",
+      "text": "Passkeys Sign-in & security Face ID, Touch ID, fingerprint, Windows Hello, biometrics, security key",
+      "match": false
+    },
+    {
+      "query": "cat",
+      "text": "Appearance General theme, dark mode, light mode, colours, animation, motion, display, look",
+      "match": false
+    },
+    {
+      "query": "dar",
+      "text": "Storage Your account space, quota, disk, usage, full, size",
+      "match": false
+    },
+    {
+      "query": "dsk",
+      "text": "Storage Your account space, quota, disk, usage, full, size",
+      "match": false
+    },
+    {
+      "query": "change code",
+      "text": "Change Passcode Sign-in & security",
+      "match": true
+    },
+    {
+      "query": "devices",
+      "text": "Change Passcode",
+      "match": false
+    },
+    {
+      "query": "",
+      "text": "Appearance",
+      "match": false
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "title": "Invoice INV-0042",
+  "state": { "page": 1 },
+  "data": {
+    "invoice": { "value": { "number": "INV-0042", "client": "Sample Client Ltd", "total": 1875, "currency": "EUR", "due": "2026-12-31", "pdf": "/api/invoices/INV-0042/pdf", "receipt": "/api/invoices/INV-0042/receipt.jpg" } }
+  },
+  "toolbar": [
+    { "id": "send", "label": "Send", "icon": "send", "placement": "primary", "action": { "do": "http", "path": "/api/invoices/INV-0042/send", "then": { "do": "toast", "message": "Invoice sent", "style": "success" } } }
+  ],
+  "body": {
+    "type": "scroll",
+    "children": [
+      {
+        "type": "vstack", "spacing": "lg", "padding": "lg", "maxWidth": "readable", "align": "stretch",
+        "children": [
+          {
+            "type": "vstack", "spacing": "xs", "align": "start",
+            "children": [
+              { "type": "text", "text": "=data.invoice.client", "style": "headline" },
+              { "type": "text", "text": "=formatNumber(data.invoice.total, {style: 'currency', currency: data.invoice.currency}) + ' · due ' + formatDate(data.invoice.due)", "style": "subheadline", "color": "ink3" }
+            ]
+          },
+          {
+            "type": "document",
+            "id": "pdf",
+            "src": "=data.invoice.pdf",
+            "kind": "pdf",
+            "title": "=data.invoice.number",
+            "height": "fit",
+            "page": "page",
+            "toolbar": { "zoom": true, "pages": true, "download": true, "share": true, "print": true },
+            "cornerRadius": "control",
+            "clip": true,
+            "fallback": { "type": "button", "label": "Open the invoice", "icon": "doc", "style": "secondary", "action": { "do": "navigate", "to": "/api/ui/invoices/INV-0042/files" } }
+          },
+          { "type": "text", "text": "='Page ' + state.page", "style": "footnote", "color": "ink3", "align": "center" },
+          { "type": "text", "text": "Receipt", "style": "headline" },
+          {
+            "type": "document",
+            "src": "=data.invoice.receipt",
+            "kind": "image",
+            "title": "Receipt for INV-0042",
+            "height": 280,
+            "toolbar": { "zoom": true, "download": true, "share": true, "print": false },
+            "cornerRadius": "control",
+            "clip": true
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "android.contacts.favorite": "Favourite",
+  "android.contacts.favorites": "Favourites",
+  "android.photos.favorite": "Favourite",
+  "android.photos.favorited": "Added to Favourites",
+  "android.photos.favorites": "Favourites",
+  "android.photos.freeup.favorites": "Favourites",
+  "android.photos.freeup.kept_favorite": "{n, plural, one {# is a favourite} other {# are favourites}}"
+}

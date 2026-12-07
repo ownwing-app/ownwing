@@ -1,0 +1,31 @@
+{
+  "label": "final",
+  "mem_before": {
+    "rss_mb": 1596,
+    "anon_mb": 2981,
+    "shmem_mb": 0,
+    "file_mb": 57
+  },
+  "text_cold_s": 0.052,
+  "text_warm_s": 0.038,
+  "embed_img_per_s": 16.4,
+  "embed_cpu_s_per_100": 4.0,
+  "faces_photo_per_s": 22.0,
+  "faces_cpu_s_per_100": 5.4,
+  "analyze_both_photo_per_s": 11.8,
+  "analyze_cpu_s_per_100": 7.0,
+  "mem_busy": {
+    "rss_mb": 1597,
+    "anon_mb": 3143,
+    "shmem_mb": 1291,
+    "file_mb": 1608
+  },
+  "mem_after_unload": {
+    "rss_mb": 1593,
+    "anon_mb": 3536,
+    "shmem_mb": 1291,
+    "file_mb": 1670
+  },
+  "search_p50_s": 0.004,
+  "search_p95_s": 0.045
+}

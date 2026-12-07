@@ -1,0 +1,85 @@
+{
+  "ok": true,
+  "data": {
+    "items": [
+      {
+        "id": "n_wYYhxRePLRC7IiOZ",
+        "app": "reminders",
+        "kind": "reminder.due",
+        "title": "Water the plants",
+        "time": 1796592192682,
+        "read": false,
+        "body": "Due now · Home",
+        "url": "https://reminders.example.com/r/9"
+      },
+      {
+        "id": "n_Z576nzu3ER5wVooH",
+        "app": "files",
+        "kind": "share",
+        "title": "Sam shared “Taxes” with you",
+        "time": 1796592192681,
+        "read": false,
+        "body": "A folder, can edit",
+        "url": "https://files.example.com/f/42"
+      },
+      {
+        "id": "n_Ay9nBBoNO05U2cnd",
+        "app": "photos",
+        "kind": "backup.failed",
+        "title": "Backup didn't finish",
+        "time": 1796592192680,
+        "read": false,
+        "body": "12 photos are waiting.",
+        "url": "https://photos.example.com/backup",
+        "actions": [
+          {
+            "id": "retry",
+            "title": "Try again",
+            "url": "https://photos.example.com/backup?retry=1"
+          }
+        ]
+      },
+      {
+        "id": "n_m3yaSSzY9IJPwIeI",
+        "app": "ownwing",
+        "kind": "device.new",
+        "title": "New sign-in on Alice's iPhone",
+        "time": 1796592192679,
+        "read": true,
+        "body": "If this wasn't you, sign it out in Sign-in & security.",
+        "url": "https://ownwing.example.com/security/devices/d_example"
+      }
+    ],
+    "unread": 3,
+    "apps": [
+      {
+        "app": "ownwing",
+        "name": "OwnWing",
+        "url": "https://ownwing.example.com",
+        "unread": 0
+      },
+      {
+        "app": "photos",
+        "name": "Photos",
+        "url": "https://photos.example.com",
+        "color": "#F4CE23",
+        "unread": 1
+      },
+      {
+        "app": "files",
+        "name": "Files",
+        "url": "https://files.example.com",
+        "color": "#5B6CFF",
+        "unread": 1
+      },
+      {
+        "app": "reminders",
+        "name": "Reminders",
+        "url": "https://reminders.example.com",
+        "color": "#008474",
+        "unread": 1
+      }
+    ],
+    "next": null
+  }
+}

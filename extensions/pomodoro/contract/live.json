@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "activity": {
+    "id": "rmiu6g7ag",
+    "title": "Focus",
+    "subtitle": "Write the report",
+    "icon": "timer",
+    "timer": { "until": 1765012345000, "running": true, "base": 300000, "total": 1500000 },
+    "actions": [
+      { "id": "pause", "label": "Pause", "icon": "pause", "path": "/api/timer/pause" },
+      { "id": "skip", "label": "Skip", "icon": "skip", "path": "/api/timer/skip" },
+      { "id": "extend", "label": "+5 min", "icon": "add", "path": "/api/timer/extend", "body": { "minutes": 5 } }
+    ],
+    "open": "/api/ui/home",
+    "sound": "brown",
+    "volume": 0.4
+  },
+  "alerts": [
+    { "id": "end-miu6zqc8", "at": 1765012345000, "title": "Focus done", "body": "Time for a short break.", "sound": true, "actions": true }
+  ],
+  "refreshAt": 1765012345000
+}

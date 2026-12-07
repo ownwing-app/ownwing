@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ownwing.org/schema/ownwing-extension.schema.json",
+  "title": "OwnWing extension manifest",
+  "description": "ownwing-extension.json: what an extension says about itself (tools/agent/design/extensions.md). OwnWing registers it as an application from this file on every start; a manifest that doesn't match is logged and skipped. Beyond this schema, OwnWing also checks that every role named in auth.adminOnly, auth.presets and auth.defaultRoles is one of auth.roles, and that the launcher icon is an SVG file inside the extension's folder.",
+  "type": "object",
+  "required": ["id", "name", "version", "ownwing", "host", "service", "auth"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string", "maxLength": 512 },
+    "id": {
+      "description": "Unique in the install: the OIDC client id, the token audience and the prefix of its roles in OwnWing (`<id>.<preset>`). Never one of the core apps' ids (photos, files) nor ownwing, ownwing-ios, ownwing-android or ownwing-id.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,23}$"
+    },
+    "name": { "description": "What people see: the launcher, the admin pages, sign-in.", "type": "string", "minLength": 1, "maxLength": 40 },
+    "description": { "description": "One line under its name.", "type": "string", "maxLength": 120 },
+    "version": { "description": "The extension's own version (semver).", "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([-+][0-9A-Za-z.-]+)?$" },
+    "ownwing": {
+      "description": "The OwnWing framework versions it works with: space-separated comparators (>=1.0, <2, ^1.0, ~1.2, =1.0.0 or a bare version).",
+      "type": "string",
+      "pattern": "^(>=|<=|>|<|=|\\^|~)?[0-9]+(\\.[0-9]+){0,2}( (>=|<=|>|<|=|\\^|~)?[0-9]+(\\.[0-9]+){0,2})*$"
+    },
+    "host": {
+      "description": "Its address: https://<host>.<OWNWING_DOMAIN>, unless the install sets OWNWING_HOST_<ID> (the id in capitals, hyphens as underscores).",
+      "type": "string",
+      "maxLength": 63,
+      "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$"
+    },
+    "service": {
+      "description": "The container and port the proxy and OwnWing reach on the stack's network.",
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[a-z0-9]([a-z0-9_.-]*[a-z0-9])?:[0-9]{1,5}$"
+    },
+    "auth": {
+      "description": "Sign-in with OwnWing: OpenID Connect, code + PKCE, a public client (packages/contracts/auth/README.md).",
+      "type": "object",
+      "required": ["redirect", "roles"],
+      "additionalProperties": false,
+      "properties": {
+        "redirect": { "description": "The callback path on its host.", "$ref": "#/$defs/path" },
+        "postLogout": { "description": "Where a sign-out returns, a path on its host (default: /).", "$ref": "#/$defs/path" },
+        "events": {
+          "description": "Where it takes OwnWing's signed events (revoke, prefs, logout), a path on `service` ending in /auth/events.",
+          "type": "string",
+          "maxLength": 200,
+          "pattern": "^(/[A-Za-z0-9._~-]+)*/auth/events$"
+        },
+        "roles": {
+          "description": "What people can be given in this app, with what each lets them do: the words of a token's `scope`.",
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 32,
+          "propertyNames": { "$ref": "#/$defs/role" },
+          "additionalProperties": { "type": "string", "minLength": 1, "maxLength": 120 }
+        },
+        "adminOnly": {
+          "description": "Roles only admin accounts may ever hold, whatever a preset says.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/role" }
+        },
+        "presets": {
+          "description": "Named sets of roles the admin pages offer (OwnWing's built-in roles `<id>.<preset>`). Without presets, one: `full`, every role.",
+          "type": "object",
+          "maxProperties": 16,
+          "propertyNames": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,23}$" },
+          "additionalProperties": {
+            "type": "object",
+            "required": ["name", "roles"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string", "minLength": 1, "maxLength": 40 },
+              "roles": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/role" } }
+            }
+          }
+        },
+        "defaultRoles": {
+          "description": "What a new account of each kind gets. A guest gets nothing in an extension, whatever this says.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "admin": { "$ref": "#/$defs/roles" },
+            "member": { "$ref": "#/$defs/roles" },
+            "child": { "$ref": "#/$defs/roles" },
+            "guest": { "$ref": "#/$defs/roles" }
+          }
+        }
+      }
+    },
+    "launcher": {
+      "description": "Its tile in the launcher (GET /api/apps) on the web and the iPhone.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "icon": {
+          "description": "A square SVG, relative to the extension's folder (default icon.svg). OwnWing serves it at /icons/ext/<id>.svg.",
+          "type": "string",
+          "maxLength": 200,
+          "pattern": "^[A-Za-z0-9_-][A-Za-z0-9_.-]*(/[A-Za-z0-9_-][A-Za-z0-9_.-]*)*\\.svg$"
+        },
+        "color": { "description": "Its colour, #RRGGBB.", "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "order": { "description": "Where it sits among the extensions (lower first).", "type": "integer", "minimum": -1000, "maximum": 1000 }
+      }
+    },
+    "storage": {
+      "description": "Where it keeps each person's files in their own drive.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "perPerson": { "description": "The folder each person gets: /users/<name>/<perPerson>. In Files it is an app folder: its name at the top of a person's drive is kept for the app (it can't be taken, renamed, moved or trashed).", "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._-]{0,63}$" },
+        "managed": { "description": "The app names the files in its perPerson folder itself (its database records them by path), so Files shows that folder read-only. Default false.", "type": "boolean" }
+      }
+    },
+    "mcp": {
+      "description": "Its MCP server, for coding agents (the OwnWing MCP gateway reaches it on the stack's network at http://<service><path>, with the token it trades OwnWing for). Its roles are what an agent may be granted on the consent screen: read and write.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": { "description": "Where its MCP server answers (Streamable HTTP). Default /mcp.", "type": "string", "minLength": 1, "maxLength": 200, "pattern": "^/[A-Za-z0-9._~!$&'()*+,;=:@%/-]*$" }
+      }
+    },
+    "search": {
+      "description": "It shows up in the Home search on the web, the iPhone and Android: OwnWing asks GET http://<service><path>?q=<text>&limit=<1..50> as each person who may use it, with that person's own session (the token from POST /api/auth/phone), 4 s at most, and expects {app, items:[{id, title, subtitle?, kind, url, date?, thumb?}]} (packages/contracts/workspace/README.md § Search). Answer only what that person may see. Without it, it is never searched.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": { "description": "Where it answers the search on its service. Default /api/search.", "type": "string", "minLength": 1, "maxLength": 200, "pattern": "^/[A-Za-z0-9._~!$&'()*+,;=:@%/-]*$" }
+      }
+    },
+    "notifications": {
+      "description": "It posts notifications to OwnWing's feed (the bell on Home, its own Notifications place on the web, the iPhone, the Mac and Android): its server sends POST http://id:3000/internal/notifications {sub, kind, title, body?, url?, actions?, key?} with no key, known by the address its `service` host has on the stack's network, and only the kinds declared here (packages/contracts/notifications/README.md; docs/extensions.md § Notifications). Without it, every post is refused.",
+      "type": "object",
+      "required": ["kinds"],
+      "additionalProperties": false,
+      "properties": {
+        "kinds": {
+          "description": "Each kind it posts, with when it is sent (shown to whoever runs OwnWing). A kind: lowercase letters and digits, then also . _ and -, up to 40.",
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 32,
+          "propertyNames": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,39}$" },
+          "additionalProperties": { "type": "string", "minLength": 1, "maxLength": 120 }
+        }
+      }
+    },
+    "backup": {
+      "description": "How `./ownwing backup` saves its database consistently: it runs `dump` in `service` (docker compose exec -T <service> sh -c \"<dump>\") and keeps what it prints as extensions/<id>.dump.gz, and leaves the `skip` folders out of the copy of its data folder; a restore starts `service` and pipes the dump into `restore`.",
+      "type": "object",
+      "required": ["service", "dump", "restore"],
+      "additionalProperties": false,
+      "properties": {
+        "service": { "description": "The compose service the commands run in (its compose.yaml).", "type": "string", "maxLength": 63, "pattern": "^[a-z0-9]([a-z0-9_.-]*[a-z0-9])?$" },
+        "dump": { "description": "A sh command that prints the dump on stdout.", "$ref": "#/$defs/command" },
+        "restore": { "description": "A sh command that reads the dump on stdin.", "$ref": "#/$defs/command" },
+        "skip": {
+          "description": "Folders under its data folder (<OWNWING_DATA>/extensions/<id>/) the backup leaves out, such as the database's own files the dump already holds: relative, no leading /, no . or .. parts.",
+          "type": "array",
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": { "type": "string", "maxLength": 200, "pattern": "^[A-Za-z0-9_-][A-Za-z0-9_.-]*(/[A-Za-z0-9_-][A-Za-z0-9_.-]*)*$" }
+        }
+      }
+    },
+    "settings": {
+      "description": "The environment the installer asks for (documented in its README).",
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "required": ["env", "label"],
+        "additionalProperties": false,
+        "properties": {
+          "env": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]{0,63}$" },
+          "label": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "optional": { "type": "boolean" }
+        }
+      }
+    },
+    "ui": {
+      "description": "Its adaptive screens: it describes them as data and the web, iPhone and Android apps draw them with their own native controls (packages/contracts/ui/README.md). OwnWing lists it in /api/apps so the phones know to draw it; a compiled iPhone module (ios) wins on the iPhone when present.",
+      "type": "object",
+      "required": ["entry"],
+      "additionalProperties": false,
+      "properties": {
+        "entry": { "description": "The path of its first screen on its address (GET with the person's token answers a screen document), e.g. /api/ui/home.", "$ref": "#/$defs/path" },
+        "accessory": { "description": "path of the accessory document, README § 2.1", "$ref": "#/$defs/path" },
+        "live": { "description": "path of the live document, packages/contracts/ui/README.md § 2.2", "$ref": "#/$defs/path" }
+      }
+    },
+    "ios": {
+      "description": "An optional native module: the OwnWingModule type and the library product of the extension's ios/Package.swift that holds it, whether the Mac app holds it too, and what it asks iOS for.",
+      "type": "object",
+      "required": ["module", "product"],
+      "additionalProperties": false,
+      "properties": {
+        "module": { "$ref": "#/$defs/swiftName" },
+        "product": { "$ref": "#/$defs/swiftName" },
+        "mac": {
+          "description": "The module builds for macOS too, and the Mac app holds it (decision 0018). Without it the Mac draws the extension's screens from data (`ui`), or opens it in the browser.",
+          "type": "boolean"
+        },
+        "usage": {
+          "description": "What the module asks iOS for, each with the sentence iOS shows when it asks the person (the app's Info.plist; clients/ios/scripts/extensions.sh writes it there).",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "microphone": { "$ref": "#/$defs/usageSentence" },
+            "camera": { "$ref": "#/$defs/usageSentence" },
+            "speech": { "$ref": "#/$defs/usageSentence" },
+            "location": { "$ref": "#/$defs/usageSentence" },
+            "contacts": { "$ref": "#/$defs/usageSentence" },
+            "bluetooth": { "$ref": "#/$defs/usageSentence" },
+            "motion": { "$ref": "#/$defs/usageSentence" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "command": { "type": "string", "minLength": 1, "maxLength": 1000, "pattern": "^[^\\s\\x00-\\x1F\\x7F-\\x9F]([^\\x00-\\x1F\\x7F-\\x9F]*[^\\s\\x00-\\x1F\\x7F-\\x9F])?$", "description": "A shell command on one line." },
+    "usageSentence": { "type": "string", "minLength": 2, "maxLength": 300, "pattern": "^\\S.*\\.$", "description": "One sentence ending in a full stop." },
+    "path": { "type": "string", "maxLength": 200, "pattern": "^/[A-Za-z0-9._~!$&'()*+,;=:@%/-]*$" },
+    "role": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{0,31}$" },
+    "roles": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/role" } },
+    "swiftName": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$" }
+  }
+}

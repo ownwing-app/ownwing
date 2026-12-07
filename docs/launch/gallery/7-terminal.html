@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>It sets itself up</title><link rel="stylesheet" href="gallery.css">
+<style>
+:root { --canvas: #111214; --ink: #f4f4f6; --ink-2: #a2a3ab; }
+body { background: #111214; color: #f4f4f6; }
+.brand { color: #f4f4f6; }
+.copy { width: 900px; top: 112px; }
+.copy h1 { font-size: 46px; }
+.copy p { font-size: 20px; margin-top: 14px; }
+.term { position: absolute; top: 218px; height: 506px; background: #1b1c1f; border: 1px solid #2c2d31; border-radius: 14px; overflow: hidden; }
+.term .bar { height: 38px; border-bottom: 1px solid #2c2d31; display: flex; align-items: center; padding: 0 16px; gap: 8px; font: 500 13px var(--font); color: #a2a3ab; }
+.term .bar i { width: 12px; height: 12px; border-radius: 50%; background: #3a3b40; display: block; }
+.term .bar span.t { margin-left: 10px; }
+.term pre { font: 400 13.5px/1.5 var(--mono); padding: 16px 20px; white-space: pre; color: #e7e7ea; }
+.d { color: #8d8e96; } .b { font-weight: 700; color: #fff; } .g { color: #5fd18a; } .bl { color: #6ea8ff; } .y { color: #f0c05a; } .r { color: #ff7a70; }
+</style></head>
+<body>
+<div class="brand"><img src="ownwing-mark.svg" alt="">OwnWing</div>
+<div class="copy"><h1>It sets itself up</h1><p>One command fetches OwnWing, then your coding agent asks a few questions and does the rest.</p></div>
+<div class="term" style="left:64px;width:640px"><div class="bar"><i></i><i></i><i></i><span class="t">Terminal</span></div><pre><span class="d">$</span> npx ownwing install
+<span class="b">OwnWing</span>  <span class="d">your agentic private cloud</span>
+
+<span class="b">This machine</span>
+<span class="d">·</span> linux on x64
+<span class="g">ok</span> git
+<span class="g">ok</span> docker compose 5.1.3
+
+<span class="b">OwnWing&#x27;s code</span>
+<span class="d">·</span> cloning https://github.com/ownwing-app/ownwing.git
+<span class="g">ok</span> ~/ownwing
+<span class="g">ok</span> the ownwing skills are ready for every coding agent
+  Start Claude Code now and begin the setup? (Y/n) n
+
+
+<span class="b">Next</span>
+  cd ~/ownwing &amp;&amp; claude
+  then type: <span class="b">/ownwing init</span>
+
+<span class="d">  It reads this machine, asks a few questions (the domain, which drive,
+  which apps), then builds and starts everything and gives you the link
+  to create your account.</span></pre></div>
+<div class="term" style="left:724px;width:482px"><div class="bar"><i></i><i></i><i></i><span class="t">Claude Code</span></div><pre><span class="d">$</span> cd ~/ownwing &amp;&amp; claude
+<span class="d">&gt;</span> /ownwing init
+
+<span class="b">Reads this machine, then asks one round,</span>
+<span class="b">at most four questions:</span>
+
+<span class="bl">1</span>  Who uses it, from where?
+   <span class="d">Just this computer · Devices at home
+   · From anywhere</span>
+<span class="bl">2</span>  Where do people's files live?
+   <span class="d">the big data drive first</span>
+<span class="bl">3</span>  Which apps?
+   <span class="d">Photos · Notes · Calendar and Reminders</span>
+<span class="bl">4</span>  Your username
+   <span class="d">the owner's account</span>
+
+<span class="d">Then it says the plan, waits for a yes,</span>
+<span class="d">builds and starts everything.</span></pre></div>
+</body></html>

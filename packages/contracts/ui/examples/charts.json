@@ -1,0 +1,158 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "title": "Charts",
+  "largeTitle": true,
+  "data": {
+    "time": {
+      "value": [
+        { "project": "Website redesign", "hours": 42 },
+        { "project": "Brand guide", "hours": 18 },
+        { "project": "Support", "hours": 9 },
+        { "project": "Hosting", "hours": 3 }
+      ]
+    },
+    "storage": { "value": { "used": 612, "total": 1000 } },
+    "rings": { "value": { "move": 0.82, "exercise": 0.55, "stand": 0.9 } },
+    "accounts": {
+      "value": [
+        { "id": "a1", "name": "Current account", "balance": 4210.35, "trend": [3900, 4020, 3980, 4105, 4060, 4180, 4210] },
+        { "id": "a2", "name": "Savings", "balance": 12800, "trend": [12000, 12150, 12300, 12300, 12450, 12600, 12800] },
+        { "id": "a3", "name": "Credit card", "balance": -640.2, "trend": [-120, -260, -310, -420, -380, -560, -640] }
+      ]
+    },
+    "months": {
+      "value": [
+        { "m": "Sep", "kind": "Billed", "v": 15 },
+        { "m": "Oct", "kind": "Billed", "v": 24 },
+        { "m": "Nov", "kind": "Billed", "v": 21 },
+        { "m": "Dec", "kind": "Billed", "v": 8 },
+        { "m": "Dec", "kind": "Forecast", "v": 14 },
+        { "m": "Jan", "kind": "Forecast", "v": 26 }
+      ]
+    },
+    "goal": { "value": { "label": "Hours this week", "done": 0.68, "hours": 27, "target": 40 } }
+  },
+  "body": {
+    "type": "scroll",
+    "children": [
+      {
+        "type": "vstack", "spacing": "lg", "padding": "lg", "align": "stretch", "maxWidth": "readable",
+        "children": [
+          {
+            "type": "grid", "columns": "adaptive", "minColumnWidth": 260, "spacing": "md",
+            "children": [
+              {
+                "type": "vstack", "spacing": "sm", "align": "stretch", "padding": "md", "background": "surface", "cornerRadius": "card",
+                "children": [
+                  { "type": "text", "text": "Where the time went", "style": "headline" },
+                  {
+                    "type": "chart", "kind": "donut", "data": "=data.time", "x": "=item.project", "y": "=item.hours",
+                    "innerRadius": 0.62, "centerText": "=formatNumber(sum(data.time, t => t.hours)) + ' h'",
+                    "legend": true, "height": 220,
+                    "a11y": { "label": "Hours per project this month: website redesign 42, brand guide 18, support 9, hosting 3" }
+                  }
+                ]
+              },
+              {
+                "type": "vstack", "spacing": "sm", "align": "stretch", "padding": "md", "background": "surface", "cornerRadius": "card",
+                "children": [
+                  { "type": "text", "text": "Storage", "style": "headline" },
+                  {
+                    "type": "chart", "kind": "gauge", "arc": 180,
+                    "value": "=data.storage.used", "min": 0, "max": "=data.storage.total",
+                    "color": "=if(data.storage.used / data.storage.total > 0.9, 'danger', 'accent')",
+                    "label": "=formatNumber(data.storage.used) + ' of ' + formatNumber(data.storage.total) + ' GB'",
+                    "centerText": "=formatNumber(data.storage.used / data.storage.total, {style: 'percent'})",
+                    "height": 180,
+                    "a11y": { "label": "='Storage: ' + formatNumber(data.storage.used / data.storage.total, {style: 'percent'}) + ' used'" }
+                  }
+                ]
+              },
+              {
+                "type": "vstack", "spacing": "sm", "align": "stretch", "padding": "md", "background": "surface", "cornerRadius": "card",
+                "children": [
+                  { "type": "text", "text": "Today's rings", "style": "headline" },
+                  {
+                    "type": "zstack", "align": "center",
+                    "children": [
+                      { "type": "chart", "kind": "gauge", "arc": 360, "value": "=data.rings.move", "color": "red", "lineWidth": 16, "centerText": "", "height": 168,
+                        "a11y": { "label": "='Move: ' + formatNumber(data.rings.move, {style: 'percent'})" } },
+                      { "type": "chart", "kind": "gauge", "arc": 360, "value": "=data.rings.exercise", "color": "green", "lineWidth": 16, "centerText": "", "height": 132,
+                        "a11y": { "label": "='Exercise: ' + formatNumber(data.rings.exercise, {style: 'percent'})" } },
+                      { "type": "chart", "kind": "gauge", "arc": 360, "value": "=data.rings.stand", "color": "teal", "lineWidth": 16, "centerText": "", "height": 96,
+                        "a11y": { "label": "='Stand: ' + formatNumber(data.rings.stand, {style: 'percent'})" } }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "style": "insetGrouped",
+            "children": [
+              {
+                "type": "section",
+                "header": "Accounts, last 7 days",
+                "children": [
+                  {
+                    "type": "repeat", "items": "=data.accounts", "as": "account", "key": "=account.id",
+                    "template": {
+                      "type": "row",
+                      "title": "=account.name",
+                      "subtitle": "=formatNumber(account.balance, {style: 'currency', currency: 'EUR'})",
+                      "trailing": {
+                        "type": "chart", "kind": "line", "compact": true, "data": "=account.trend", "y": "=item",
+                        "colors": ["=if(last(account.trend) >= first(account.trend), 'success', 'danger')"],
+                        "width": 88, "height": 32,
+                        "a11y": { "label": "='Balance over the last 7 days, from ' + formatNumber(first(account.trend)) + ' to ' + formatNumber(last(account.trend))" }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "vstack", "spacing": "sm", "align": "stretch", "padding": "md", "background": "surface", "cornerRadius": "card",
+            "children": [
+              { "type": "text", "text": "Hours billed, and the forecast", "style": "headline" },
+              {
+                "type": "chart", "kind": "bar", "data": "=data.months", "x": "=item.m", "y": "=item.v", "series": "=item.kind",
+                "stacked": true, "legend": true, "height": 200,
+                "colors": ["accent", { "pattern": { "kind": "stripes", "color": "accent", "background": "accentSoft", "angle": 45, "gap": 6, "width": 2 } }],
+                "a11y": { "label": "Hours billed per month, September to December, and the forecast for December and January, drawn hatched" }
+              }
+            ]
+          },
+          {
+            "type": "hstack", "spacing": "md", "align": "center", "padding": "md", "background": "surface", "cornerRadius": "card",
+            "children": [
+              {
+                "type": "zstack", "align": "center", "width": 96, "height": 96,
+                "a11y": { "label": "=data.goal.label + ': ' + formatNumber(data.goal.done, {style: 'percent'})" },
+                "children": [
+                  { "type": "path", "d": "M 50 8 A 42 42 0 1 1 50 92 A 42 42 0 1 1 50 8", "viewBox": [100, 100], "stroke": "surface2", "strokeWidth": 10 },
+                  {
+                    "type": "path", "viewBox": [100, 100], "stroke": "accent", "strokeWidth": 10,
+                    "d": "='M 50 8 A 42 42 0 ' + if(data.goal.done > 0.5, '1', '0') + ' 1 ' + fixed(50 + 42 * sin(2 * pi() * data.goal.done), 2) + ' ' + fixed(50 - 42 * cos(2 * pi() * data.goal.done), 2)"
+                  },
+                  { "type": "text", "text": "=formatNumber(data.goal.done, {style: 'percent'})", "style": "headline", "monospacedDigits": true }
+                ]
+              },
+              {
+                "type": "vstack", "spacing": "xs", "align": "start",
+                "children": [
+                  { "type": "text", "text": "=data.goal.label", "style": "headline" },
+                  { "type": "text", "text": "=formatNumber(data.goal.hours) + ' of ' + formatNumber(data.goal.target) + ' hours'", "style": "footnote", "color": "ink3" },
+                  { "type": "text", "text": "An arc drawn with path, its end found with sin and cos.", "style": "footnote", "color": "ink3" }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

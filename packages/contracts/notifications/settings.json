@@ -1,0 +1,62 @@
+{
+  "ok": true,
+  "data": {
+    "apps": [
+      {
+        "app": "ownwing",
+        "name": "OwnWing",
+        "url": "https://ownwing.example.com",
+        "on": true
+      },
+      {
+        "app": "photos",
+        "name": "Photos",
+        "url": "https://photos.example.com",
+        "color": "#F4CE23",
+        "on": true
+      },
+      {
+        "app": "files",
+        "name": "Files",
+        "url": "https://files.example.com",
+        "color": "#5B6CFF",
+        "on": true
+      },
+      {
+        "app": "notes",
+        "name": "Notes",
+        "url": "https://notes.example.com",
+        "color": "#BF4E0A",
+        "on": false
+      },
+      {
+        "app": "calendar",
+        "name": "Calendar",
+        "url": "https://calendar.example.com",
+        "color": "#C8282E",
+        "on": true
+      },
+      {
+        "app": "reminders",
+        "name": "Reminders",
+        "url": "https://reminders.example.com",
+        "color": "#008474",
+        "on": true
+      },
+      {
+        "app": "contacts",
+        "name": "Contacts",
+        "url": "https://contacts.example.com",
+        "color": "#5B6983",
+        "on": true
+      },
+      {
+        "app": "sample-notes",
+        "name": "Sample Notes",
+        "url": "https://sample-notes.example.com",
+        "color": "#FFD60A",
+        "on": true
+      }
+    ]
+  }
+}

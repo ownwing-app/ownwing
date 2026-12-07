@@ -1,0 +1,55 @@
+# A draft of OwnWing's entry in F-Droid's data repository (gitlab.com/fdroid/fdroiddata,
+# metadata/<applicationId>.yml), sent there as a merge request once the Android app has shipped
+# its first tagged release. The store text and screenshots come from this repo's
+# clients/android/app/fastlane/metadata/android/ (F-Droid reads them at each tag). docs/releasing.md § F-Droid has the
+# steps and the reproducible-build note. The applicationId is app.ownwing (this file's name): the
+# Android build's default, so neither F-Droid nor the release workflow sets anything. Before
+# sending: the signing certificate's fingerprint (AllowedAPKSigningKeys below).
+
+Categories:
+  - Cloud Storage & File Sync
+  - Calendar & Agenda
+  - Gallery
+  - Note
+License: MIT
+AuthorName: OwnWing contributors
+WebSite: https://ownwing.app
+SourceCode: https://github.com/ownwing-app/ownwing
+IssueTracker: https://github.com/ownwing-app/ownwing/issues
+Changelog: https://github.com/ownwing-app/ownwing/releases
+
+AutoName: OwnWing
+
+RepoType: git
+Repo: https://github.com/ownwing-app/ownwing.git
+# Reproducible builds: F-Droid builds the tag itself, compares its APK with ours from the GitHub
+# release, and when they match it ships ours, signed with our key (so the GitHub APK, F-Droid's and
+# the in-app updates are one app that updates in place).
+Binaries: https://github.com/ownwing-app/ownwing/releases/download/v%v/OwnWing-%v.apk
+
+Builds:
+  - versionName: 0.1.1
+    versionCode: 100100
+    commit: v0.1.1
+    # fdroidserver reads <subdir>/fastlane/metadata/android/<locale> (update.py, insert_localized_app_metadata:
+    # the fastlane folder must sit directly in the build's subdir), so the store text lives in
+    # clients/android/app/fastlane/, beside the module, and not at the repository root
+    subdir: clients/android/app
+    gradle:
+      - yes
+    # the release workflow builds with JDK 21 (docs/releasing.md); the same major keeps the APKs equal
+    sudo:
+      - apt-get update
+      - apt-get install -y openjdk-21-jdk-headless
+      - update-java-alternatives -a
+# no gradleprops: the tagged tree's build.gradle.kts names the tag's versionName and versionCode
+# itself (tools/agent/runbooks/release.md § Android), so checkupdates reads them and F-Droid builds the
+# same numbers the release workflow passed
+
+# the SHA-256 fingerprint of the release certificate (apksigner verify --print-certs, lower case, no colons)
+AllowedAPKSigningKeys: 0000000000000000000000000000000000000000000000000000000000000000
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags ^v[0-9]+\.[0-9]+\.[0-9]+$
+CurrentVersion: 0.1.1
+CurrentVersionCode: 100100

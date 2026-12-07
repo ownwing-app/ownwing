@@ -1,0 +1,100 @@
+{
+  "summary": "A focus timer with tasks, goals and stats, on every device",
+  "description": "Work in focused rounds with short and long breaks, follow your tasks and daily goal, and see your streaks and history. A timer started on the phone runs on the web too.\n\nThe Lock Screen, the Dynamic Island and Android's notification show it with pause, resume and skip, and an idle mode turns the phone or tablet into a desk clock.\n\nSigns in with OwnWing, keeps its data on your machine, and draws its screens natively on the web, iPhone and Android. This is the example extension that ships with OwnWing: copy it to start your own app.",
+  "whatsNew": "The first release: focus rounds with short and long breaks, tasks with estimates, a daily goal and streak, two weeks of history, an idle desk clock, and the timer on the Lock Screen, the Dynamic Island and Android's notification.",
+  "version": "0.1.0",
+  "categories": [
+    "productivity"
+  ],
+  "feature": {
+    "headline": "Focus in rounds, on every device"
+  },
+  "screenshots": [
+    {
+      "platform": "iphone",
+      "screen": "/api/ui/home",
+      "headline": "One round at a time",
+      "caption": "Focus for 25 minutes, then take a break"
+    },
+    {
+      "platform": "web",
+      "screen": "/api/ui/home?tab=tasks",
+      "headline": "Plan the work in rounds",
+      "caption": "Each task counts the pomodoros it takes"
+    },
+    {
+      "platform": "android",
+      "screen": "/api/ui/home?tab=stats",
+      "headline": "Watch your streak grow",
+      "caption": "Today, this week and two weeks of history"
+    },
+    {
+      "platform": "iphone",
+      "screen": "/api/ui/home?tab=tasks",
+      "headline": "Your tasks, in your pocket",
+      "caption": "Start a round on the one that matters"
+    },
+    {
+      "platform": "web",
+      "screen": "/api/ui/home?tab=stats",
+      "headline": "Your focus at a glance",
+      "caption": "Rounds, minutes and the days you kept going"
+    },
+    {
+      "platform": "android",
+      "screen": "/api/ui/idle",
+      "headline": "A desk clock when you step back",
+      "caption": "The round in full screen, dark by default"
+    }
+  ],
+  "sources": [
+    "src/screens.ts",
+    "src/live.ts",
+    "scripts/demo-data.mjs"
+  ],
+  "generated": {
+    "digest": "8bf3ef9105212e074a54eca1470723f8d82cbdd4957339e5b591b72b5d8afb4a",
+    "feature": {
+      "light": "store/feature-light.webp",
+      "dark": "store/feature-dark.webp"
+    },
+    "screenshots": [
+      {
+        "light": "store/shot-1-light.webp",
+        "dark": "store/shot-1-dark.webp",
+        "width": 1080,
+        "height": 1920
+      },
+      {
+        "light": "store/shot-2-light.webp",
+        "dark": "store/shot-2-dark.webp",
+        "width": 1920,
+        "height": 1200
+      },
+      {
+        "light": "store/shot-3-light.webp",
+        "dark": "store/shot-3-dark.webp",
+        "width": 1080,
+        "height": 1920
+      },
+      {
+        "light": "store/shot-4-light.webp",
+        "dark": "store/shot-4-dark.webp",
+        "width": 1080,
+        "height": 1920
+      },
+      {
+        "light": "store/shot-5-light.webp",
+        "dark": "store/shot-5-dark.webp",
+        "width": 1920,
+        "height": 1200
+      },
+      {
+        "light": "store/shot-6-light.webp",
+        "dark": "store/shot-6-dark.webp",
+        "width": 1080,
+        "height": 1920
+      }
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+# Linux-only (swift-crypto for the tests); Apple builds use CryptoKit and resolve nothing
+Package.resolved

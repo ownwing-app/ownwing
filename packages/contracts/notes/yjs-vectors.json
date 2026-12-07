@@ -1,0 +1,443 @@
+{
+  "about": "Yjs v1 documents and typing as the Rust server (yrs) writes them. `state`: base64 of a whole document; `blocks`: what Notes reads from it. `typing`: replay `op` (chosen so the phone, which finds an edit by comparing texts, finds the same one) on `state` as client `client` in block `block`: the update must be exactly `update`, and the blocks `blocksAfter`. Regenerate: delete this file, then tools/scripts/agent/cargo.sh apps/notes/server test yjs_vectors",
+  "documents": [
+    {
+      "blocks": [],
+      "name": "an empty note",
+      "state": "AAA="
+    },
+    {
+      "blocks": [
+        {
+          "level": 1,
+          "runs": [
+            {
+              "text": "Groceries"
+            }
+          ],
+          "type": "heading"
+        },
+        {
+          "runs": [
+            {
+              "text": "Milk and eggs"
+            }
+          ],
+          "type": "paragraph"
+        },
+        {
+          "runs": [],
+          "type": "paragraph"
+        },
+        {
+          "runs": [
+            {
+              "text": "Emoji 😀 and accents é"
+            }
+          ],
+          "type": "paragraph"
+        }
+      ],
+      "name": "paragraphs, a heading and an empty line",
+      "state": "AQzBhD0ABwEHZGVmYXVsdAMHaGVhZGluZwcAwYQ9AAYEAMGEPQEJR3JvY2VyaWVzKADBhD0ABWxldmVsAX0Bh8GEPQADCXBhcmFncmFwaAcAwYQ9DAYEAMGEPQ0NTWlsayBhbmQgZWdnc4fBhD0MAwlwYXJhZ3JhcGgHAMGEPRsGh8GEPRsDCXBhcmFncmFwaAcAwYQ9HQYEAMGEPR4ZRW1vamkg8J+YgCBhbmQgYWNjZW50cyDDqQA="
+    },
+    {
+      "blocks": [
+        {
+          "runs": [
+            {
+              "text": "plain "
+            },
+            {
+              "bold": true,
+              "text": "bold"
+            },
+            {
+              "text": " "
+            },
+            {
+              "italic": true,
+              "text": "slanted"
+            },
+            {
+              "text": " "
+            },
+            {
+              "color": "#E5484D",
+              "text": "red"
+            },
+            {
+              "text": " "
+            },
+            {
+              "link": "https://example.com/a",
+              "text": "a link"
+            }
+          ],
+          "type": "paragraph"
+        }
+      ],
+      "name": "marks, a colour and a link",
+      "state": "ARLBhD0ABwEHZGVmYXVsdAMJcGFyYWdyYXBoBwDBhD0ABgQAwYQ9AQZwbGFpbiCGwYQ9BwRib2xkAnt9hMGEPQgEYm9sZIbBhD0MBGJvbGQEbnVsbITBhD0NASCGwYQ9DgZpdGFsaWMCe32EwYQ9DwdzbGFudGVkhsGEPRYGaXRhbGljBG51bGyEwYQ9FwEghsGEPRgJdGV4dFN0eWxlE3siY29sb3IiOiIjRTU0ODREIn2EwYQ9GQNyZWSGwYQ9HAl0ZXh0U3R5bGUEbnVsbITBhD0dASCGwYQ9HgRsaW5rIHsiaHJlZiI6Imh0dHBzOi8vZXhhbXBsZS5jb20vYSJ9hMGEPR8GYSBsaW5rhsGEPSUEbGluawRudWxsAA=="
+    },
+    {
+      "blocks": [
+        {
+          "indent": 0,
+          "runs": [
+            {
+              "text": "one"
+            }
+          ],
+          "type": "bullet"
+        },
+        {
+          "indent": 1,
+          "runs": [
+            {
+              "text": "nested"
+            }
+          ],
+          "type": "bullet"
+        },
+        {
+          "indent": 0,
+          "runs": [
+            {
+              "text": "two"
+            }
+          ],
+          "type": "bullet"
+        },
+        {
+          "checked": true,
+          "indent": 0,
+          "runs": [
+            {
+              "text": "done"
+            }
+          ],
+          "type": "check"
+        },
+        {
+          "runs": [
+            {
+              "text": "wise words"
+            }
+          ],
+          "type": "quote"
+        }
+      ],
+      "name": "lists, a checklist and a quote",
+      "state": "ARjBhD0ABwEHZGVmYXVsdAMKYnVsbGV0TGlzdAcAwYQ9AAMIbGlzdEl0ZW0HAMGEPQEDCXBhcmFncmFwaAcAwYQ9AgYEAMGEPQMDb25lh8GEPQIDCmJ1bGxldExpc3QHAMGEPQcDCGxpc3RJdGVtBwDBhD0IAwlwYXJhZ3JhcGgHAMGEPQkGBADBhD0KBm5lc3RlZIfBhD0BAwhsaXN0SXRlbQcAwYQ9EQMJcGFyYWdyYXBoBwDBhD0SBgQAwYQ9EwN0d2+HwYQ9AAMIdGFza0xpc3QHAMGEPRcDCHRhc2tJdGVtKADBhD0YB2NoZWNrZWQBeAcAwYQ9GAMJcGFyYWdyYXBoBwDBhD0aBgQAwYQ9GwRkb25lh8GEPRcDCmJsb2NrcXVvdGUHAMGEPSADCXBhcmFncmFwaAcAwYQ9IQYEAMGEPSIKd2lzZSB3b3JkcwA="
+    },
+    {
+      "blocks": [
+        {
+          "language": "rust",
+          "text": "let a = 1;\nlet b = 2;",
+          "type": "code"
+        },
+        {
+          "type": "divider"
+        },
+        {
+          "rows": [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "1",
+              "2"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "attachment": "a_pic1",
+          "name": "Photo",
+          "type": "image"
+        },
+        {
+          "attachment": "a_doc1",
+          "mime": "application/pdf",
+          "name": "Notes.pdf",
+          "size": 1234,
+          "type": "file"
+        }
+      ],
+      "name": "code, a divider, a table, a picture and a file",
+      "state": "ASDBhD0ABwEHZGVmYXVsdAMJY29kZUJsb2NrKADBhD0ACGxhbmd1YWdlAXcEcnVzdAcAwYQ9AAYEAMGEPQIVbGV0IGEgPSAxOwpsZXQgYiA9IDI7h8GEPQADDmhvcml6b250YWxSdWxlh8GEPRgDBXRhYmxlBwDBhD0ZAwh0YWJsZVJvdwcAwYQ9GgMLdGFibGVIZWFkZXIHAMGEPRsDCXBhcmFncmFwaAcAwYQ9HAYEAMGEPR0BYYfBhD0bAwt0YWJsZUhlYWRlcgcAwYQ9HwMJcGFyYWdyYXBoBwDBhD0gBgQAwYQ9IQFih8GEPRoDCHRhYmxlUm93BwDBhD0jAwl0YWJsZUNlbGwHAMGEPSQDCXBhcmFncmFwaAcAwYQ9JQYEAMGEPSYBMYfBhD0kAwl0YWJsZUNlbGwHAMGEPSgDCXBhcmFncmFwaAcAwYQ9KQYEAMGEPSoBMofBhD0ZAwVpbWFnZSgAwYQ9LANzcmMBdxcvYXBpL2F0dGFjaG1lbnRzL2FfcGljMSgAwYQ9LANhbHQBdwVQaG90b4fBhD0sAw5maWxlQXR0YWNobWVudCgAwYQ9LwJpZAF3BmFfZG9jMSgAwYQ9LwRuYW1lAXcJTm90ZXMucGRmKADBhD0vBHNpemUBfZITKADBhD0vBG1pbWUBdw9hcHBsaWNhdGlvbi9wZGYA"
+    }
+  ],
+  "typing": [
+    {
+      "block": 0,
+      "blocksAfter": [
+        {
+          "runs": [
+            {
+              "text": "HelloXY world"
+            }
+          ],
+          "type": "paragraph"
+        }
+      ],
+      "blocksBefore": [
+        {
+          "runs": [
+            {
+              "text": "Hello world"
+            }
+          ],
+          "type": "paragraph"
+        }
+      ],
+      "client": 4242,
+      "name": "typing in the middle of plain text",
+      "op": {
+        "insert": {
+          "at": 5,
+          "text": "XY"
+        }
+      },
+      "state": "AQPBhD0ABwEHZGVmYXVsdAMJcGFyYWdyYXBoBwDBhD0ABgQAwYQ9AQtIZWxsbyB3b3JsZAA=",
+      "update": "AQGSIQDEwYQ9BsGEPQcCWFkA"
+    },
+    {
+      "block": 0,
+      "blocksAfter": [
+        {
+          "runs": [
+            {
+              "text": "Hello!"
+            }
+          ],
+          "type": "paragraph"
+        }
+      ],
+      "blocksBefore": [
+        {
+          "runs": [
+            {
+              "text": "Hello"
+            }
+          ],
+          "type": "paragraph"
+        }
+      ],
+      "client": 4242,
+      "name": "typing at the end",
+      "op": {
+        "insert": {
+          "at": 5,
+          "text": "!"
+        }
+      },
+      "state": "AQPBhD0ABwEHZGVmYXVsdAMJcGFyYWdyYXBoBwDBhD0ABgQAwYQ9AQVIZWxsbwA=",
+      "update": "AQGSIQCEwYQ9BgEhAA=="
+    },
+    {
+      "block": 0,
+      "blocksAfter": [
+        {
+          "runs": [
+            {
+              "text": "Hello world"
+            }
+          ],
+          "type": "paragraph"
+        }
+      ],
+      "blocksBefore": [
+        {
+          "runs": [
+            {
+              "text": "world"
+            }
+          ],
+          "type": "paragraph"
+        }
+      ],
+      "client": 4242,
+      "name": "typing at the start of plain text",
+      "op": {
+        "insert": {
+          "at": 0,
+          "text": "Hello "
+        }
+      },
+      "state": "AQPBhD0ABwEHZGVmYXVsdAMJcGFyYWdyYXBoBwDBhD0ABgQAwYQ9AQV3b3JsZAA=",
+      "update": "AQGSIQBEwYQ9AgZIZWxsbyAA"
+    },
+    {
+      "block": 0,
+      "blocksAfter": [
+        {
+          "runs": [
+            {
+              "text": "Hello ld"
+            }
+          ],
+          "type": "paragraph"
+        }
+      ],
+      "blocksBefore": [
+        {
+          "runs": [
+            {
+              "text": "Hello world"
+            }
+          ],
+          "type": "paragraph"
+        }
+      ],
+      "client": 4242,
+      "name": "deleting a word",
+      "op": {
+        "delete": {
+          "at": 6,
+          "len": 3
+        }
+      },
+      "state": "AQPBhD0ABwEHZGVmYXVsdAMJcGFyYWdyYXBoBwDBhD0ABgQAwYQ9AQtIZWxsbyB3b3JsZAA=",
+      "update": "AAHBhD0BCAM="
+    },
+    {
+      "block": 0,
+      "blocksAfter": [
+        {
+          "runs": [
+            {
+              "text": "plain "
+            },
+            {
+              "bold": true,
+              "text": "boXld"
+            },
+            {
+              "text": " tail"
+            }
+          ],
+          "type": "paragraph"
+        }
+      ],
+      "blocksBefore": [
+        {
+          "runs": [
+            {
+              "text": "plain "
+            },
+            {
+              "bold": true,
+              "text": "bold"
+            },
+            {
+              "text": " tail"
+            }
+          ],
+          "type": "paragraph"
+        }
+      ],
+      "client": 4242,
+      "name": "typing inside bold text",
+      "op": {
+        "insert": {
+          "at": 8,
+          "text": "X"
+        }
+      },
+      "state": "AQfBhD0ABwEHZGVmYXVsdAMJcGFyYWdyYXBoBwDBhD0ABgQAwYQ9AQZwbGFpbiCGwYQ9BwRib2xkAnt9hMGEPQgEYm9sZIbBhD0MBGJvbGQEbnVsbITBhD0NBSB0YWlsAA==",
+      "update": "AQGSIQDEwYQ9CsGEPQsBWAA="
+    },
+    {
+      "block": 0,
+      "blocksAfter": [
+        {
+          "level": 2,
+          "runs": [
+            {
+              "text": "Hi 😀!"
+            }
+          ],
+          "type": "heading"
+        }
+      ],
+      "blocksBefore": [
+        {
+          "level": 2,
+          "runs": [
+            {
+              "text": "Hi 😀"
+            }
+          ],
+          "type": "heading"
+        }
+      ],
+      "client": 4242,
+      "name": "typing in a heading after an emoji",
+      "op": {
+        "insert": {
+          "at": 5,
+          "text": "!"
+        }
+      },
+      "state": "AQTBhD0ABwEHZGVmYXVsdAMHaGVhZGluZwcAwYQ9AAYEAMGEPQEHSGkg8J+YgCgAwYQ9AAVsZXZlbAF9AgA=",
+      "update": "AQGSIQCEwYQ9BgEhAA=="
+    },
+    {
+      "block": 1,
+      "blocksAfter": [
+        {
+          "indent": 0,
+          "runs": [
+            {
+              "text": "one"
+            }
+          ],
+          "type": "bullet"
+        },
+        {
+          "indent": 0,
+          "runs": [
+            {
+              "text": "two!"
+            }
+          ],
+          "type": "bullet"
+        }
+      ],
+      "blocksBefore": [
+        {
+          "indent": 0,
+          "runs": [
+            {
+              "text": "one"
+            }
+          ],
+          "type": "bullet"
+        },
+        {
+          "indent": 0,
+          "runs": [
+            {
+              "text": "two"
+            }
+          ],
+          "type": "bullet"
+        }
+      ],
+      "client": 4242,
+      "name": "typing in a list item",
+      "op": {
+        "insert": {
+          "at": 3,
+          "text": "!"
+        }
+      },
+      "state": "AQnBhD0ABwEHZGVmYXVsdAMKYnVsbGV0TGlzdAcAwYQ9AAMIbGlzdEl0ZW0HAMGEPQEDCXBhcmFncmFwaAcAwYQ9AgYEAMGEPQMDb25lh8GEPQEDCGxpc3RJdGVtBwDBhD0HAwlwYXJhZ3JhcGgHAMGEPQgGBADBhD0JA3R3bwA=",
+      "update": "AQGSIQCEwYQ9DAEhAA=="
+    }
+  ]
+}

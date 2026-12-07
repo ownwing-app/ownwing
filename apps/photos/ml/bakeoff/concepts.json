@@ -1,0 +1,152 @@
+[
+ {
+  "id": 1,
+  "en": "snow",
+  "fr": "de la neige",
+  "ar": "ثلج"
+ },
+ {
+  "id": 2,
+  "en": "a beach and the sea",
+  "fr": "une plage et la mer",
+  "ar": "الشاطئ والبحر"
+ },
+ {
+  "id": 3,
+  "en": "a mosque",
+  "fr": "une mosquée",
+  "ar": "مسجد"
+ },
+ {
+  "id": 4,
+  "en": "a birthday cake",
+  "fr": "un gâteau d'anniversaire",
+  "ar": "كعكة عيد ميلاد"
+ },
+ {
+  "id": 5,
+  "en": "a cat",
+  "fr": "un chat",
+  "ar": "قطة"
+ },
+ {
+  "id": 6,
+  "en": "a sunset",
+  "fr": "un coucher de soleil",
+  "ar": "غروب الشمس"
+ },
+ {
+  "id": 7,
+  "en": "people at a conference",
+  "fr": "des gens à une conférence",
+  "ar": "أشخاص في مؤتمر"
+ },
+ {
+  "id": 8,
+  "en": "a plate of food at a restaurant",
+  "fr": "une assiette de nourriture au restaurant",
+  "ar": "طبق طعام في مطعم"
+ },
+ {
+  "id": 9,
+  "en": "a car",
+  "fr": "une voiture",
+  "ar": "سيارة"
+ },
+ {
+  "id": 10,
+  "en": "mountains",
+  "fr": "des montagnes",
+  "ar": "جبال"
+ },
+ {
+  "id": 11,
+  "en": "a group photo of friends",
+  "fr": "une photo de groupe entre amis",
+  "ar": "صورة جماعية مع الأصدقاء"
+ },
+ {
+  "id": 12,
+  "en": "a receipt",
+  "fr": "un reçu de caisse",
+  "ar": "إيصال شراء"
+ },
+ {
+  "id": 13,
+  "en": "a city at night",
+  "fr": "la ville la nuit",
+  "ar": "المدينة في الليل"
+ },
+ {
+  "id": 14,
+  "en": "a laptop on a desk",
+  "fr": "un ordinateur portable sur un bureau",
+  "ar": "حاسوب محمول على مكتب"
+ },
+ {
+  "id": 15,
+  "en": "trees with autumn leaves",
+  "fr": "des arbres aux feuilles d'automne",
+  "ar": "أشجار بأوراق الخريف"
+ },
+ {
+  "id": 16,
+  "en": "an airplane or an airport",
+  "fr": "un avion ou un aéroport",
+  "ar": "طائرة أو مطار"
+ },
+ {
+  "id": 17,
+  "en": "a child playing",
+  "fr": "un enfant qui joue",
+  "ar": "طفل يلعب"
+ },
+ {
+  "id": 18,
+  "en": "a graduation ceremony",
+  "fr": "une cérémonie de remise des diplômes",
+  "ar": "حفل تخرج"
+ },
+ {
+  "id": 19,
+  "en": "couscous or tajine",
+  "fr": "un couscous ou un tajine",
+  "ar": "كسكس أو طاجين"
+ },
+ {
+  "id": 20,
+  "en": "a whiteboard with writing",
+  "fr": "un tableau blanc avec de l'écriture",
+  "ar": "سبورة بيضاء عليها كتابة"
+ },
+ {
+  "id": 21,
+  "en": "flowers",
+  "fr": "des fleurs",
+  "ar": "زهور"
+ },
+ {
+  "id": 22,
+  "en": "a selfie",
+  "fr": "un selfie",
+  "ar": "صورة سيلفي"
+ },
+ {
+  "id": 23,
+  "en": "a soccer match",
+  "fr": "un match de football",
+  "ar": "مباراة كرة قدم"
+ },
+ {
+  "id": 24,
+  "en": "a lake",
+  "fr": "un lac",
+  "ar": "بحيرة"
+ },
+ {
+  "id": 25,
+  "en": "Arabic calligraphy",
+  "fr": "de la calligraphie arabe",
+  "ar": "خط عربي"
+ }
+]

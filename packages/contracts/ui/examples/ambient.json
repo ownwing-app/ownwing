@@ -1,0 +1,54 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "title": "Focus clock",
+  "ambient": { "keepAwake": true, "dim": 60, "shift": true },
+  "data": {
+    "round": {
+      "value": { "label": "Focus", "task": "Write the report", "endsAt": "2026-12-06T10:25:00Z", "total": 1500000, "running": true, "remaining": 1500000 }
+    }
+  },
+  "events": { "url": "/api/ui/events" },
+  "body": {
+    "type": "if",
+    "cond": "=env.orientation == 'landscape'",
+    "then": {
+      "type": "hstack", "spacing": "xxl", "align": "center", "padding": "xl",
+      "children": [
+        {
+          "type": "timer", "id": "clockLandscape",
+          "until": "=data.round.endsAt", "running": "=data.round.running", "base": "=data.round.remaining",
+          "format": "ms", "weight": "bold", "color": "ink",
+          "size": "=min(env.height * 0.28, 160)",
+          "height": "=min(env.height - 80, 420)",
+          "ring": { "total": "=data.round.total", "width": 14, "color": "accent", "track": "surface3", "show": "remaining" },
+          "a11y": { "label": "=data.round.label" }
+        },
+        {
+          "type": "vstack", "spacing": "xs", "align": "start", "grow": 1,
+          "children": [
+            { "type": "text", "text": "=data.round.label", "style": "largeTitle", "weight": "bold" },
+            { "type": "text", "text": "=data.round.task", "style": "title3", "color": "ink3" }
+          ]
+        }
+      ]
+    },
+    "else": {
+      "type": "vstack", "spacing": "xl", "align": "center", "padding": "xl",
+      "children": [
+        { "type": "spacer" },
+        {
+          "type": "timer", "id": "clockPortrait",
+          "until": "=data.round.endsAt", "running": "=data.round.running", "base": "=data.round.remaining",
+          "format": "ms", "weight": "bold", "color": "ink",
+          "size": "=min(env.width * 0.26, 120)",
+          "ring": { "total": "=data.round.total", "width": 14, "color": "accent", "track": "surface3", "show": "remaining" },
+          "a11y": { "label": "=data.round.label" }
+        },
+        { "type": "text", "text": "=data.round.label", "style": "title", "weight": "bold" },
+        { "type": "text", "text": "=data.round.task", "style": "body", "color": "ink3" },
+        { "type": "spacer" }
+      ]
+    }
+  }
+}

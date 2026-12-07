@@ -1,0 +1,18 @@
+[
+ {
+  "category": "camera",
+  "dest": "Camera/2025",
+  "folder": "Camera/2025",
+  "id": 4242,
+  "moves": false,
+  "reason": "camera: Apple iPhone 12 Pro"
+ },
+ {
+  "category": "screenshot",
+  "dest": "Screenshots",
+  "folder": "To review",
+  "id": 263,
+  "moves": true,
+  "reason": "screenshot size and PNG"
+ }
+]

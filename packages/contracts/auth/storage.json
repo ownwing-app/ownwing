@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "data": {
+    "sub": "u_lb64qfygbo",
+    "total": 1000,
+    "quotaBytes": 10737418240,
+    "over": false,
+    "apps": [
+      {
+        "app": "photos",
+        "name": "Photos",
+        "bytes": 1000,
+        "items": 3
+      }
+    ],
+    "unavailable": []
+  }
+}

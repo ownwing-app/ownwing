@@ -1,0 +1,57 @@
+/* revision 4 (packages/contracts/ui/README.md § 2.2, § 2.3, § 4.7): ambient screens, the timer's size and ring */
+
+/* an ambient screen: the whole viewport over the shell's frame (top bar, accessory), on the page's colour (`canvas` in
+   README § 2.3: the web draws a screen on --shell, and its --canvas is as dark as --surface-3, a ring's track), true black in dark */
+.ow-screen.is-ambient { position: relative; }
+.ow-ambient { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; background: var(--shell); color: var(--ink); overflow: hidden; }
+/* its own appearance, dark by default (ambient.tsx): the tokens of ui.css in light or dark, whatever the page's; the
+   accent stays the app's */
+.ow-ambient[data-scheme="light"] {
+  color-scheme: light;
+  --canvas: oklch(0.925 0.004 300); --shell: oklch(0.962 0.003 300); --surface: oklch(0.996 0.001 300); --surface-2: oklch(0.955 0.003 300);
+  --surface-3: oklch(0.925 0.004 300); --line: oklch(0.915 0.004 300); --line-strong: oklch(0.86 0.005 300);
+  --ink: oklch(0.2 0.006 285); --ink-2: oklch(0.44 0.008 285); --ink-3: oklch(0.54 0.008 285);
+  --primary: oklch(0.2 0.006 285); --primary-ink: oklch(0.99 0 0);
+  --danger: oklch(0.56 0.2 25); --danger-soft: oklch(0.95 0.035 25); --success: oklch(0.55 0.15 150); --warning: oklch(0.68 0.16 65);
+  --scrim: oklch(0.15 0.006 285 / 0.32);
+  --c-red: #ff3b30; --c-orange: #ff9500; --c-yellow: #ffcc00; --c-green: #34c759; --c-mint: #00c7be; --c-teal: #30b0c7; --c-cyan: #32ade6;
+  --c-blue: #007aff; --c-indigo: #5856d6; --c-purple: #af52de; --c-pink: #ff2d55; --c-brown: #a2845e; --c-gray: #8e8e93;
+  --accent-soft: color-mix(in oklab, var(--accent) 14%, var(--surface));
+}
+.ow-ambient[data-scheme="dark"] {
+  color-scheme: dark;
+  --canvas: oklch(0.13 0.004 285); --shell: #000; --surface: oklch(0.205 0.005 285); --surface-2: oklch(0.245 0.005 285);
+  --surface-3: oklch(0.29 0.006 285); --line: oklch(0.285 0.006 285); --line-strong: oklch(0.36 0.007 285);
+  --ink: oklch(0.965 0.002 285); --ink-2: oklch(0.8 0.005 285); --ink-3: oklch(0.68 0.006 285);
+  --primary: oklch(0.965 0.002 285); --primary-ink: oklch(0.18 0.005 285);
+  --danger: oklch(0.7 0.19 25); --danger-soft: oklch(0.3 0.06 25); --success: oklch(0.76 0.15 150); --warning: oklch(0.78 0.15 70);
+  --scrim: oklch(0 0 0 / 0.55);
+  --c-red: #ff453a; --c-orange: #ff9f0a; --c-yellow: #ffd60a; --c-green: #30d158; --c-mint: #63e6e2; --c-teal: #40c8e0; --c-cyan: #64d2ff;
+  --c-blue: #0a84ff; --c-indigo: #5e5ce6; --c-purple: #bf5af2; --c-pink: #ff375f; --c-brown: #ac8e68; --c-gray: #98989d;
+  --accent-soft: color-mix(in oklab, var(--accent) 14%, var(--surface));
+}
+.ow-ambient-body { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+.ow-ambient-body > * { flex: 1 1 auto; min-height: 0; }
+.ow-ambient-body.is-wrapped { overflow: auto; scrollbar-width: none; }
+.ow-ambient-body.is-wrapped > * { flex: 0 0 auto; margin-block: auto; }
+.ow-ambient[data-dimmed] { cursor: none; }
+/* light or dark, full screen and Close: the top trailing corner, shown for 3 s after a touch or a mouse move */
+.ow-ambient-bar { position: absolute; inset-block-start: max(14px, env(safe-area-inset-top)); inset-inline-end: max(14px, env(safe-area-inset-right)); display: flex; gap: 10px; opacity: 0; transition: opacity 240ms var(--ease-out); pointer-events: none; }
+.ow-ambient[data-chrome] .ow-ambient-bar { opacity: 1; pointer-events: auto; }
+.ow-ambient-btn { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: color-mix(in oklab, var(--surface) 86%, transparent); color: var(--ink); backdrop-filter: blur(16px) saturate(1.4); box-shadow: var(--shadow-md); transition: transform 120ms var(--ease-out), background 150ms var(--ease-out); }
+.ow-ambient-btn:hover { background: var(--surface-2); }
+.ow-ambient-btn:active { transform: scale(0.94); }
+.ow-ambient-btn[aria-pressed="true"] { color: var(--accent); }
+/* presented full screen: the dialog takes the ambient's canvas, so nothing of the page shows at the edges */
+.ow-fullscreen:has(.ow-ambient[data-scheme="dark"]) { background: #000; }
+.ow-fullscreen:has(.ow-ambient[data-scheme="light"]) { background: oklch(0.962 0.003 300); }
+@media (prefers-reduced-motion: reduce) {
+  .ow-ambient-bar { transition: none; }
+}
+
+/* the timer's size (it shrinks to fit) and ring */
+.ow-timer.has-size { max-width: 100%; min-width: 0; overflow: hidden; white-space: nowrap; }
+.ow-timer.has-ring { position: relative; display: grid !important; place-items: center; aspect-ratio: 1; max-width: 100%; }
+.ow-timer.has-ring.is-auto { width: min(280px, 100%); }
+.ow-timer-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.ow-timer-digits { position: relative; white-space: nowrap; line-height: 1; }

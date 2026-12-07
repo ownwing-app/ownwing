@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Pomodoro: a round timer with its crown, the time left a pale wedge. OwnWing icon style: .claude/skills/ownwing-icons -->
+  <defs><linearGradient id="gpomodoro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7AB4"/><stop offset="1" stop-color="#E23A7E"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#gpomodoro)"/><rect x="50" y="13" width="20" height="10" rx="5" fill="#FFFFFF"/><circle cx="60" cy="65" r="34" fill="none" stroke="#FFFFFF" stroke-width="10"/><path d="M60 65 L60 43 A22 22 0 0 1 79.05 76 Z" fill="#FFD6E8" stroke="#FFD6E8" stroke-width="4" stroke-linejoin="round"/></svg>

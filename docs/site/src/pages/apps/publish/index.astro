@@ -1,0 +1,105 @@
+---
+// How to list an app in the Store: build it, check it, open a pull request; and what the review is.
+import Base from "../../../layouts/Base.astro";
+import { STORE_REPO } from "../../../lib/store";
+
+const steps = [
+  { t: "Build your app", d: "Describe it to your coding agent: it writes an extension (its screens are data, so the web, iPhone and Android draw them with no app update). Run it on your own OwnWing until it does what you want." },
+  { t: "Put its source on GitHub", d: "A public repository with an OSI-approved licence file. The extension can be the whole repository or a folder inside it." },
+  { t: "Publish it", d: "Run ./ownwing ext publish in your install. It checks the extension, then opens a pull request to the Store with your listing (with the GitHub CLI; without it, it prints the steps)." },
+  { t: "A person reads it", d: "A bot checks the listing within minutes and comments what the app asks for. A maintainer reads the pull request and merges it. The Store rebuilds and your app appears here." },
+];
+const rules = [
+  { t: "Open source", d: "Public source under an OSI-approved licence, with a LICENSE file that matches the one you list." },
+  { t: "A valid extension", d: "Its ownwing-extension.json passes OwnWing's schema and ./ownwing ext check, and its images build." },
+  { t: "Pinned", d: "The listing names a repository and one exact commit. A new version is another pull request that moves the commit." },
+  { t: "Nothing opened up", d: "No published ports and no privileged containers. The Docker socket is allowed only when the listing says so, and then people see it in red." },
+  { t: "No tracking", d: "No analytics, no calls home, nothing that reports who installed or uses the app. The Store itself counts nobody." },
+];
+const looks = [
+  "What the compose file asks for: folders, ports, devices, the Docker socket.",
+  "Which scopes and roles it asks OwnWing for, and whether the app needs them.",
+  "Whether the summary and description say what the app really does.",
+  "That it reads and writes only its own folder and the people’s files it says it uses.",
+];
+---
+
+<Base title="Publish your app · The OwnWing Store" description="List your OwnWing app in the Store: build it with your agent, run one command, and a reviewed pull request adds it.">
+  <section class="head wrap">
+    <p class="crumb"><a href="/apps/">The Store</a><span aria-hidden="true">/</span>Publish</p>
+    <h1>Publish your app</h1>
+    <p class="lede">Built something your home uses? Anyone with an OwnWing can add it with one command. A listing is a pull request, checked by a bot and merged by a person.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/docs/extensions/">How to build an extension</a>
+      <a class="btn btn-quiet" href={STORE_REPO}>The Store repository</a>
+    </div>
+  </section>
+
+  <section class="steps wrap" aria-labelledby="steps-title">
+    <h2 id="steps-title">Four steps</h2>
+    <ol>
+      {steps.map((s) => (
+        <li><h3>{s.t}</h3><p set:html={s.d.replace(/(\.\/ownwing ext publish)/, "<code>$1</code>")} /></li>
+      ))}
+    </ol>
+    <div class="cmd" data-cmd>
+      <code><span class="prompt" aria-hidden="true">$</span>./ownwing ext publish</code>
+      <button type="button" data-copy="./ownwing ext publish" aria-label="Copy ./ownwing ext publish">Copy</button>
+    </div>
+  </section>
+
+  <section class="two wrap">
+    <div>
+      <h2>The rules</h2>
+      <ul class="rules">
+        {rules.map((r) => <li><h3>{r.t}</h3><p>{r.d}</p></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2>What reviewers look at</h2>
+      <ul class="looks">{looks.map((l) => <li>{l}</li>)}</ul>
+      <p class="after">The review is a person’s: the bot informs, a maintainer decides. You can ask for changes in the pull request like in any other.</p>
+      <p class="after">Not ready to share? Your app works on your own OwnWing without the Store. See <a href="/docs/extensions/">Build an extension</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("button[data-copy]").forEach((b) =>
+    b.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy ?? "");
+        b.textContent = "Copied";
+        b.setAttribute("data-done", "");
+        setTimeout(() => { b.textContent = "Copy"; b.removeAttribute("data-done"); }, 1600);
+      } catch {}
+    }),
+  );
+</script>
+
+<style>
+  .head { display: grid; justify-items: start; gap: 24px; padding-block: 32px clamp(40px, 5vw, 64px); }
+  .crumb { display: flex; gap: 8px; color: var(--ink-3); font-size: 15px; margin-bottom: clamp(0px, 3vw, 32px); }
+  .crumb a { color: var(--ink-2); text-decoration: none; }
+  .head h1 { font-size: clamp(44px, 6.6vw, 104px); letter-spacing: -0.045em; line-height: 0.98; font-weight: 650; }
+  .lede { font-size: clamp(19px, 1.8vw, 24px); color: var(--ink-2); max-width: 52ch; line-height: 1.4; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .steps { display: grid; gap: 24px; padding-block: 0 clamp(56px, 7vw, 96px); justify-items: start; }
+  .steps h2, .two h2 { font-size: clamp(28px, 3.2vw, 40px); }
+  .steps ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; counter-reset: s; width: 100%; }
+  .steps li { counter-increment: s; display: grid; align-content: start; gap: 8px; padding: 24px; border-radius: var(--r-panel); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+  .steps li::before { content: counter(s); display: grid; place-items: center; width: 32px; height: 32px; margin-bottom: 8px; border-radius: var(--r-pill); background: var(--accent-soft); color: var(--accent-text); font-weight: 600; font-size: 15px; }
+  .steps h3 { font-size: 20px; letter-spacing: -0.02em; }
+  .steps p, .rules p { color: var(--ink-2); font-size: 16px; }
+  .steps li :global(code), .after :global(code) { padding: 1px 6px; border-radius: 6px; background: var(--surface-2); color: var(--ink); }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 72px); padding-block: 0 clamp(72px, 9vw, 128px); align-items: start; }
+  .two > div { display: grid; gap: 20px; min-width: 0; }
+  .rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .rules li { display: grid; gap: 4px; padding-block: 16px; border-top: 1px solid var(--line); }
+  .rules h3 { font-size: 18px; letter-spacing: -0.01em; }
+  .looks { margin: 0; padding-inline-start: 22px; display: grid; gap: 12px; color: var(--ink-2); font-size: 17px; }
+  .after { color: var(--ink-2); font-size: 16px; }
+  @media (max-width: 1000px) { .steps ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 560px) { .steps ol { grid-template-columns: minmax(0, 1fr); } }
+</style>

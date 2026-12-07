@@ -1,0 +1,15 @@
+# OwnWing's Windows sync app: the engine and its shell (tools/agent/trees/desktop.md).
+#   engine/   the Rust sync engine (a library)
+#   windows/  the Windows app on the Cloud Files API (a Rust binary; a stub on other systems)
+[workspace]
+resolver = "3"
+members = ["engine", "windows"]
+
+[workspace.package]
+version = "0.1.1"
+edition = "2024"
+license = "MIT"
+
+[profile.release]
+lto = "thin"
+strip = true

@@ -1,0 +1,1 @@
+First public release: OwnWing for Android, the native twin of the iPhone app. Sign in with your OwnWing account, then Files, Photos, Notes, Calendar, Reminders and Contacts from your own server.

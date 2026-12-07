@@ -1,0 +1,97 @@
+{
+  "now": 1796580040890,
+  "settings": {
+    "focus": 25,
+    "short": 5,
+    "long": 15,
+    "longEvery": 4,
+    "autoStartBreaks": false,
+    "autoStartFocus": false,
+    "dailyGoal": 8,
+    "focusSound": null,
+    "soundVolume": 0.5,
+    "endSound": true
+  },
+  "timer": {
+    "phase": "focus",
+    "status": "running",
+    "startedAt": 1796579221397,
+    "endsAt": 1796580721397,
+    "remaining": 680507,
+    "total": 1500000,
+    "round": 2,
+    "taskId": "t-report",
+    "next": "short"
+  },
+  "currentTask": {
+    "id": "t-report",
+    "title": "Write the quarterly report",
+    "estimate": 6,
+    "done": 3,
+    "completed": false,
+    "notes": "Numbers first, then the summary",
+    "createdAt": 1796320579397,
+    "completedAt": null
+  },
+  "tasks": [
+    {
+      "id": "t-report",
+      "title": "Write the quarterly report",
+      "estimate": 6,
+      "done": 3,
+      "completed": false,
+      "notes": "Numbers first, then the summary",
+      "createdAt": 1796320579397,
+      "completedAt": null
+    },
+    {
+      "id": "t-review",
+      "title": "Review the design proposal",
+      "estimate": 2,
+      "done": 1,
+      "completed": false,
+      "notes": "",
+      "createdAt": 1796406979397,
+      "completedAt": null
+    },
+    {
+      "id": "t-offsite",
+      "title": "Plan the team offsite",
+      "estimate": 4,
+      "done": 0,
+      "completed": false,
+      "notes": "Venue, agenda, budget",
+      "createdAt": 1796493379397,
+      "completedAt": null
+    },
+    {
+      "id": "t-chapter",
+      "title": "Read chapter 7",
+      "estimate": 3,
+      "done": 3,
+      "completed": true,
+      "notes": "",
+      "createdAt": 1796061379397,
+      "completedAt": 1796406979397
+    },
+    {
+      "id": "t-inbox",
+      "title": "Inbox zero",
+      "estimate": 1,
+      "done": 1,
+      "completed": true,
+      "notes": "",
+      "createdAt": 1796234179397,
+      "completedAt": 1796320579397
+    }
+  ],
+  "today": {
+    "pomodoros": 5,
+    "focusMinutes": 125,
+    "goal": 8
+  },
+  "streak": {
+    "current": 5,
+    "best": 6
+  }
+}

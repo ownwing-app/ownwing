@@ -1,0 +1,4 @@
+{
+  "error": "Ask and summaries need a GPU on the server, with its language model. Everything else works without one.",
+  "needs": "gpu"
+}

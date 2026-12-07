@@ -1,0 +1,84 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "title": "Tasks",
+  "largeTitle": true,
+  "state": { "query": "", "showDone": false },
+  "data": {
+    "tasks": {
+      "url": "='/api/tasks?done=' + state.showDone + '&q=' + state.query",
+      "page": { "items": "items", "next": "next", "param": "cursor" },
+      "on": ["tasks"]
+    }
+  },
+  "events": { "url": "/api/ui/events" },
+  "search": { "bind": "query", "placeholder": "Search tasks" },
+  "toolbar": [
+    { "id": "add", "label": "New task", "icon": "add", "placement": "primary", "action": { "do": "navigate", "to": "/api/ui/tasks/new", "present": "sheet" } },
+    { "id": "more", "label": "More", "icon": "more", "menu": [
+      { "label": "=if(state.showDone, 'Hide completed', 'Show completed')", "icon": "checkCircle", "action": { "do": "set", "state": "showDone", "value": "=not state.showDone" } }
+    ] }
+  ],
+  "body": {
+    "type": "if",
+    "cond": "=status.tasks.loading and data.tasks == null",
+    "then": { "type": "progress", "style": "spinner", "label": "Loading" },
+    "else": {
+      "type": "if",
+      "cond": "=isEmpty(data.tasks)",
+      "then": {
+        "type": "empty", "icon": "checklist", "title": "No tasks",
+        "message": "=if(state.query == '', 'Add one with the + button.', 'Nothing matches ' + state.query + '.')",
+        "button": { "label": "New task", "action": { "do": "navigate", "to": "/api/ui/tasks/new", "present": "sheet" } }
+      },
+      "else": {
+        "type": "list",
+        "style": "insetGrouped",
+        "onRefresh": { "do": "refresh", "sources": ["tasks"] },
+        "onEnd": { "do": "more", "source": "tasks", "if": "=status.tasks.more" },
+        "children": [
+          {
+            "type": "repeat",
+            "items": "=groupBy(data.tasks, t => if(t.due == null, '', date(t.due)))",
+            "as": "group",
+            "key": "=group.key",
+            "template": {
+              "type": "section",
+              "header": "=if(group.key == '', 'Someday', formatDate(group.key, 'dateLong'))",
+              "children": [
+                {
+                  "type": "repeat",
+                  "items": "=group.items",
+                  "as": "task",
+                  "key": "=task.id",
+                  "template": {
+                    "type": "row",
+                    "title": "=task.title",
+                    "subtitle": "=task.notes",
+                    "value": "=if(task.due == null, '', formatDate(task.due, 'time'))",
+                    "icon": "=if(task.done, 'checkCircle', 'circle')",
+                    "iconColor": "=if(task.done, 'success', 'ink3')",
+                    "accessory": "chevron",
+                    "a11y": { "label": "=task.title + if(task.done, ', done', '')" },
+                    "onTap": { "do": "navigate", "to": "='/api/ui/tasks/' + task.id" },
+                    "leadingSwipe": [
+                      { "label": "=if(task.done, 'Not done', 'Done')", "icon": "check", "tint": "success",
+                        "action": [
+                          { "do": "http", "method": "PATCH", "path": "='/api/tasks/' + task.id", "body": { "done": "=not task.done" }, "refresh": ["tasks"] },
+                          { "do": "haptic", "style": "success" }
+                        ] }
+                    ],
+                    "swipe": [
+                      { "label": "Delete", "icon": "trash", "role": "destructive",
+                        "action": { "do": "http", "method": "DELETE", "path": "='/api/tasks/' + task.id", "refresh": ["tasks"] } }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

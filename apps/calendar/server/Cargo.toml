@@ -1,0 +1,48 @@
+[package]
+name = "calendar"
+version = "0.1.1"
+license = "MIT"
+edition = "2024"
+description = "Calendar and Reminders: OwnWing's calendars and to-dos on plain .ics files, with CalDAV"
+publish = false
+
+[[bin]]
+name = "calendar"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0.100"
+axum = { version = "0.8.9", features = ["macros"] }
+# the stack's trust: X-Real-IP only from the proxy, the keys to the internal routes: Contacts', OwnWing's, and the notifications posted to OwnWing (packages/crates/stack)
+ownwing-stack = { path = "../../../packages/crates/stack", features = ["notify"] }
+chrono = { version = "0.4.45", default-features = false, features = ["clock", "std"] }
+chrono-tz = "0.10"
+getrandom = "0.3"
+# the DAV layer every OwnWing DAV server shares (packages/crates/dav) and the SDK's sign-in and languages
+ownwing-dav = { path = "../../../packages/crates/dav" }
+ownwing-sdk = { path = "../../../packages/sdk/rust", features = ["mcp"] }
+rmcp = { version = "3.12.1", features = ["server", "transport-streamable-http-server"] }
+# a person's files reached by handles that never follow a link (src/nofollow.rs), as Files
+rustix = { version = "1.1.6", features = ["fs"] }
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.145"
+sha2 = "0.10"
+tokio = { version = "1.54.1", features = ["full"] }
+tower-http = { version = "0.7.1", features = ["compression-gzip", "fs"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+# subscriptions: any https:// calendar address
+ureq = { version = "3.5", features = ["rustls"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"
+base64 = "0.22.1"
+ed25519-dalek = "2"
+rmcp = { version = "3.12.1", features = ["server", "client", "reqwest", "transport-streamable-http-server", "transport-streamable-http-client-reqwest"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 4

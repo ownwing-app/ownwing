@@ -1,0 +1,13 @@
+{
+  "answer": "Lease.txt Rental agreement for the apartment on Maple street. The lease ends [1]",
+  "sources": [
+    {
+      "folderName": "Home",
+      "id": 3,
+      "kind": "text",
+      "n": 1,
+      "name": "Lease.txt",
+      "passage": "Rental agreement for the apartment on Maple street. The lease ends on 30 June 2027."
+    }
+  ]
+}

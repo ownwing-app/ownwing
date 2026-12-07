@@ -1,0 +1,33 @@
+name: Android
+# Builds and tests the OwnWing Android app (clients/android/) in the same Docker image as the local check
+# (tools/scripts/agent/android.sh, clients/android/dev/Dockerfile): the debug APK, the JVM tests (they decode
+# packages/contracts/ too) and lint. The APK is kept as an artifact. No signing in CI.
+on:
+  push:
+    branches: [main]
+    paths: ["clients/android/**", "packages/contracts/**", "tools/scripts/agent/android.sh", ".github/workflows/android.yml"]
+  pull_request:
+    paths: ["clients/android/**", "packages/contracts/**", "tools/scripts/agent/android.sh", ".github/workflows/android.yml"]
+  workflow_dispatch:
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ownwing-agent/gradle-home
+          key: gradle-${{ hashFiles('clients/android/gradle/libs.versions.toml', 'clients/android/gradle/wrapper/gradle-wrapper.properties', 'clients/android/dev/Dockerfile') }}
+      - run: tools/scripts/agent/android.sh assembleDebug testDebugUnitTest lintDebug
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android
+          path: |
+            clients/android/app/build/outputs/apk/debug/*.apk
+            clients/android/app/build/reports/

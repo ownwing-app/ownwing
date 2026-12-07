@@ -1,0 +1,28 @@
+{
+  "link": {
+    "downloads": true,
+    "expiresAt": null,
+    "kind": "request",
+    "password": false
+  },
+  "locked": false,
+  "node": {
+    "added": 1796287159365,
+    "folder": true,
+    "id": 4,
+    "kind": "folder",
+    "mime": "",
+    "mtime": 1796287159359,
+    "name": "Inbox",
+    "parent": null,
+    "readonly": true,
+    "size": 0,
+    "starred": false,
+    "thumb": false,
+    "ver": "621ffb3550994"
+  },
+  "owner": {
+    "name": "alex"
+  },
+  "title": "Inbox"
+}

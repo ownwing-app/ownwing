@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "data": {
+    "sub": "u_lb64qfygbo",
+    "username": "sam",
+    "state": "done",
+    "archive": "sam-2026-12-03",
+    "apps": [
+      {
+        "app": "photos",
+        "name": "Photos",
+        "exported": true,
+        "erased": true
+      },
+      {
+        "app": "files",
+        "name": "Files",
+        "exported": true,
+        "erased": true
+      }
+    ],
+    "startedAt": 1796299945288,
+    "finishedAt": 1796299945311
+  }
+}

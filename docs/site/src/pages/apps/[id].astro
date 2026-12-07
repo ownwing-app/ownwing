@@ -1,0 +1,194 @@
+---
+// One Store app: what it is, how to add it, what it asks for, where its source is.
+import Base from "../../layouts/Base.astro";
+import { apps, PLATFORMS, categoryLabel, needLabel, markdown, requestRows, roleRows, sourceUrl, issuesUrl, listingOf } from "../../lib/store";
+
+export function getStaticPaths() {
+  return apps.map((app) => ({ params: { id: app.id }, props: { app } }));
+}
+const { app } = Astro.props;
+const cmd = `./ownwing ext add ${app.id}`;
+const roles = roleRows(app);
+const rows = requestRows(app);
+const needs = app.needs ?? [];
+// its presentation, as the stores show an app: the captioned screenshots and what's new (the feature graphic is its card's)
+const listing = listingOf(app);
+const shots = listing?.screenshots ?? [];
+const nothing = !app.scopes?.length && !roles.length && !rows.length && !needs.length;
+---
+
+<Base title={`${app.name} · The OwnWing Store`} description={app.summary}>
+  <div class="wrap page">
+    <p class="crumb"><a href="/apps/">The Store</a><span aria-hidden="true">/</span>{app.name}</p>
+
+    <header class="hd">
+      <span class="tile" style={app.color ? `--tile:${app.color}` : undefined}>
+        {app.icon ? <img src={app.icon} alt="" width="96" height="96" /> : <b aria-hidden="true">{app.name.charAt(0)}</b>}
+      </span>
+      <div class="hd-text">
+        <h1>{app.name}</h1>
+        <p class="sum">{app.summary}</p>
+        <p class="by">
+          By {app.author.github ? <a href={`https://github.com/${app.author.github}`}>{app.author.name}</a> : app.author.name}
+          <span aria-hidden="true">·</span>{app.license}
+          {app.version && <><span aria-hidden="true">·</span>version {app.version}</>}
+        </p>
+        {(app.platforms?.length || app.categories?.length) && (
+          <ul class="badges">
+            {(app.platforms ?? []).map((p) => <li>{PLATFORMS[p] ?? p}</li>)}
+            {(app.categories ?? []).map((c) => <li class="cat">{categoryLabel(c)}</li>)}
+          </ul>
+        )}
+      </div>
+    </header>
+
+    {shots.length > 0 && (
+      <ul class="gallery" aria-label={`${app.name} on the web, iPhone and Android`}>
+        {shots.map((s, i) => (
+          <li class:list={["slide", s.platform === "web" ? "wide" : "tall"]}>
+            <picture>
+              <source srcset={s.dark} media="not all" data-dark />
+              <img src={s.light} alt={[s.headline, s.caption].filter(Boolean).join(". ")} width={s.platform === "web" ? 1920 : 1080} height={s.platform === "web" ? 1200 : 1920} loading={i < 3 ? "eager" : "lazy"} decoding="async" />
+            </picture>
+            <span class="on">{PLATFORMS[s.platform] ?? s.platform}</span>
+          </li>
+        ))}
+      </ul>
+    )}
+
+    <div class="cols">
+      <div class="main">
+        {app.description && <div class="prose" set:html={markdown(app.description)} />}
+
+        {listing?.whatsNew && (
+          <section class="new" aria-labelledby="new-title">
+            <h2 id="new-title">What’s new</h2>
+            {listing.version && <p class="ver">Version {listing.version}</p>}
+            <div class="prose" set:html={markdown(listing.whatsNew)} />
+          </section>
+        )}
+
+        <section class="ask" aria-labelledby="ask-title">
+          <h2 id="ask-title">What it asks for</h2>
+          {nothing && <p class="none">Nothing beyond signing people in with your OwnWing account.</p>}
+          {needs.length > 0 && (
+            <div class="warn" role="note">
+              <h3>Needs a lot of trust</h3>
+              <ul>{needs.map((n) => <li>{needLabel(n)}</li>)}</ul>
+              <p>Read its source before you add it: this lets it act on the machine itself.</p>
+            </div>
+          )}
+          {(app.scopes?.length ?? 0) > 0 && (
+            <div class="ask-g"><h3>From OwnWing</h3><ul>{app.scopes!.map((s) => <li><code>{s}</code></li>)}</ul></div>
+          )}
+          {roles.length > 0 && (
+            <div class="ask-g"><h3>Roles it defines</h3><ul>{roles.map((r) => <li><code>{r.id}</code>{r.description && <> {r.description}</>}</li>)}</ul></div>
+          )}
+          {rows.map((r) => (
+            <div class="ask-g"><h3>{r.title}</h3><ul>{r.items.map((i) => <li set:html={i} />)}</ul></div>
+          ))}
+          <p class="note"><code>./ownwing ext add</code> shows what it asks of your machine and asks before it adds anything.</p>
+        </section>
+      </div>
+
+      <aside class="side">
+        <div class="box">
+          <h2>Install</h2>
+          <p>On the machine that runs OwnWing:</p>
+          <div class="cmd" data-cmd>
+            <code><span class="prompt" aria-hidden="true">$</span>{cmd}</code>
+            <button type="button" data-copy={cmd} aria-label={`Copy ${cmd}`}>Copy</button>
+          </div>
+          <p>Or ask your agent: <em>“add {app.name} from the OwnWing Store”</em></p>
+        </div>
+        <ul class="links">
+          <li><a href={sourceUrl(app)}>Source{app.version ? `, version ${app.version}` : ""}<small>pinned to commit {app.ref.slice(0, 7)}</small></a></li>
+          <li><a href={issuesUrl(app)}>Report a problem<small>the app’s issues on GitHub</small></a></li>
+          <li><span>Licence<small>{app.license}</small></span></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("button[data-copy]").forEach((b) =>
+    b.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy ?? "");
+        b.textContent = "Copied";
+        b.setAttribute("data-done", "");
+        setTimeout(() => { b.textContent = "Copy"; b.removeAttribute("data-done"); }, 1600);
+      } catch {}
+    }),
+  );
+</script>
+
+<style>
+  .page { padding-block: 32px clamp(72px, 9vw, 128px); }
+  .crumb { display: flex; gap: 8px; color: var(--ink-3); font-size: 15px; margin-bottom: clamp(24px, 4vw, 48px); }
+  .crumb a { color: var(--ink-2); text-decoration: none; }
+  .crumb a:hover { color: var(--ink); }
+  .hd { display: flex; gap: clamp(20px, 3vw, 32px); align-items: center; margin-bottom: clamp(32px, 5vw, 64px); }
+  .tile { flex: none; display: grid; place-items: center; width: 96px; height: 96px; border-radius: 22.5%; background: var(--tile, var(--accent)); overflow: clip; color: var(--accent-ink); font-size: 40px; box-shadow: var(--shadow-lg); }
+  .tile img { width: 100%; height: 100%; }
+  .hd-text { display: grid; gap: 8px; min-width: 0; }
+  h1 { font-size: clamp(40px, 5.6vw, 72px); letter-spacing: -0.04em; line-height: 1; font-weight: 650; }
+  .sum { font-size: clamp(18px, 1.6vw, 22px); color: var(--ink-2); }
+  .by { display: flex; flex-wrap: wrap; gap: 4px 8px; color: var(--ink-3); font-size: 15px; }
+  .badges { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .badges li { padding: 2px 10px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+  .badges .cat { background: transparent; border: 1px solid var(--line-strong); }
+
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .main { display: grid; gap: clamp(32px, 4vw, 48px); min-width: 0; }
+  .prose { display: grid; gap: 16px; max-width: var(--measure); font-size: 18px; color: var(--ink-2); }
+  .prose :global(p), .prose :global(li) { color: var(--ink-2); }
+  .prose :global(ul), .prose :global(ol) { margin: 0; padding-inline-start: 24px; display: grid; gap: 8px; }
+  .prose :global(strong) { color: var(--ink); font-weight: 600; }
+  .prose :global(h3) { font-size: 20px; color: var(--ink); }
+  .prose :global(code), .ask code { padding: 1px 6px; border-radius: 6px; background: var(--surface-2); color: var(--ink); }
+  /* the gallery: one row of slides at one height, scrolled sideways, like the stores' */
+  .gallery { list-style: none; margin: 0 0 clamp(40px, 5vw, 64px); padding: 0 0 12px; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 0; overscroll-behavior-x: contain; }
+  .slide { flex: none; display: grid; gap: 8px; scroll-snap-align: start; }
+  .slide img { display: block; height: 480px; width: auto; max-width: none; border-radius: var(--r-card); border: 1px solid var(--line); }
+  .slide .on { color: var(--ink-3); font-size: 13px; padding-inline-start: 4px; }
+  .new { display: grid; gap: 8px; max-width: var(--measure); padding: 0; }
+  .new h2 { font-size: 28px; }
+  .new .ver { color: var(--ink-3); font-size: 15px; }
+
+  .ask { display: grid; gap: 16px; max-width: var(--measure); padding: 0; }
+  .ask h2 { font-size: 28px; }
+  .ask-g { display: grid; gap: 6px; padding: 16px 20px; border-radius: var(--r-card); background: var(--surface); border: 1px solid var(--line); }
+  .ask h3 { font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--ink-3); }
+  .ask ul { margin: 0; padding-inline-start: 20px; display: grid; gap: 4px; color: var(--ink); font-size: 16px; }
+  .ask .none, .ask .note { color: var(--ink-2); font-size: 15px; }
+  .warn { display: grid; gap: 8px; padding: 16px 20px; border-radius: var(--r-card); border: 1px solid oklch(0.6 0.19 25 / 0.5); background: oklch(0.6 0.19 25 / 0.08); }
+  .warn h3 { color: oklch(0.5 0.2 25); font-size: 16px; }
+  .warn p { color: var(--ink-2); font-size: 15px; }
+  :global(.dark) .warn h3 { color: oklch(0.78 0.14 25); }
+
+  .side { display: grid; gap: 16px; position: sticky; top: 88px; min-width: 0; }
+  .box { display: grid; gap: 12px; padding: 24px; border-radius: var(--r-panel); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm); min-width: 0; }
+  .box h2 { font-size: 24px; }
+  .box p { color: var(--ink-2); font-size: 16px; }
+  .box .cmd { display: flex; min-width: 0; font-size: 14px; padding-inline-start: 16px; }
+  .box .cmd button { margin-inline-start: 4px; }
+  .box .cmd code { flex: 1; min-width: 0; }
+  .links { list-style: none; margin: 0; padding: 0; border-radius: var(--r-card); background: var(--surface); border: 1px solid var(--line); overflow: clip; }
+  .links li + li { border-top: 1px solid var(--line); }
+  .links a, .links span { display: grid; gap: 2px; padding: 14px 20px; color: var(--ink); text-decoration: none; font-weight: 500; font-size: 16px; }
+  .links a:hover { background: var(--surface-2); }
+  .links a { color: var(--accent-text); }
+  .links small { color: var(--ink-3); font-size: 13px; font-weight: 400; overflow-wrap: anywhere; }
+
+  @media (max-width: 900px) {
+    .cols { grid-template-columns: minmax(0, 1fr); }
+    .side { position: static; order: -1; }
+  }
+  @media (max-width: 640px) {
+    .hd { align-items: start; flex-direction: column; }
+    .tile { width: 80px; height: 80px; }
+    .slide img { height: 400px; }
+  }
+</style>

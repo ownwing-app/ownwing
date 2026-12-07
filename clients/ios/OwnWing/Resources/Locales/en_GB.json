@@ -1,0 +1,11 @@
+{
+  "ios.photos.add_to_favorites": "Add to favourites",
+  "ios.photos.chip.kind_favorite": "Favourites",
+  "ios.photos.favorite": "Favourite",
+  "ios.photos.favorites": "Favourites",
+  "ios.photos.freeup.kept_favorite": "{n, plural, one {# is a favourite} other {# are favourites}}",
+  "ios.photos.keep_favorites": "Keep favourites",
+  "ios.photos.remove_from_favorites": "Remove from favourites",
+  "ios.photos.toast.fav_added": "Added to Favourites",
+  "ios.photos.toast.fav_removed": "Removed from Favourites"
+}

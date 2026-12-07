@@ -1,0 +1,21 @@
+name: Idea or feature request
+description: A feature for a core app, or a small app your home is missing.
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What you'd like, and who at home it's for.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind
+      options: [A change to a core app, A new app (could be an extension), Setup or the CLI, Phone or desktop apps, Something else]
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: What you do today instead, and what's painful about it.

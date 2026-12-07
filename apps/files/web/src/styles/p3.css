@@ -1,0 +1,106 @@
+/* Phase 3: Office previews, the text editor, the details pane's tags, versions and comments,
+   search snippets and tag chips, the Vault. Tokens from tokens.css; the viewer is the darkroom. */
+
+/* ---------- Office previews (drawn on the viewer's dark stage) ---------- */
+.office { align-self: stretch; width: 100%; max-width: 1100px; margin: 0 auto; overflow: auto; display: grid; align-content: start; justify-items: center; gap: 16px; padding: 4px 4px 32px; }
+.office-page { width: min(100%, 816px); background: white; color: oklch(0.22 0 0); border-radius: 6px; padding: 56px clamp(20px, 7vw, 72px); box-shadow: 0 10px 40px oklch(0 0 0 / .5); font-size: 15px; line-height: 1.6; }
+.office-page p { margin: 0 0 .8em; overflow-wrap: anywhere; white-space: pre-wrap; }
+.office-h { margin: 1.1em 0 .45em; line-height: 1.25; letter-spacing: -0.01em; font-weight: 680; }
+h2.office-h { font-size: 1.7em; margin-top: 0; }
+h3.office-h { font-size: 1.35em; }
+h4.office-h { font-size: 1.15em; }
+h5.office-h, h6.office-h, h7.office-h { font-size: 1em; }
+.office-list { margin: 0 0 .8em; padding-inline-start: 1.4em; }
+.office-list li { margin: .15em 0; }
+.office-table-wrap { overflow-x: auto; margin: 0 0 1em; }
+.office-table { border-collapse: collapse; font-size: .92em; }
+.office-table td { border: 1px solid oklch(0.85 0 0); padding: 6px 10px; vertical-align: top; white-space: pre-wrap; }
+.office-more, .office-empty { margin: 0; color: var(--dark-ink-2); font-size: 13px; text-align: center; }
+.office-sheet { justify-items: stretch; }
+.office-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.office-tab { height: 32px; padding: 0 14px; border-radius: var(--r-pill); background: var(--dark-2); color: var(--dark-ink-2); font-size: 13px; font-weight: 560; }
+.office-tab.on { background: var(--dark-ink); color: var(--dark); }
+.office-grid-wrap { overflow: auto; border-radius: 10px; background: white; max-height: 100%; width: fit-content; max-width: 100%; }
+.office-grid { border-collapse: collapse; font-size: 13px; color: oklch(0.22 0 0); font-variant-numeric: tabular-nums; }
+.office-grid th { position: sticky; top: 0; background: oklch(0.96 0 0); color: oklch(0.45 0 0); font-weight: 560; font-size: 12px; padding: 4px 10px; border: 1px solid oklch(0.88 0 0); }
+.office-grid tbody th { position: sticky; inset-inline-start: 0; text-align: end; }
+.office-grid td { border: 1px solid oklch(0.9 0 0); padding: 4px 10px; white-space: nowrap; max-width: 320px; overflow: hidden; text-overflow: ellipsis; }
+.office-grid td.num { text-align: end; }
+.office-slides { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.office-slide { flex: none; position: relative; width: min(100%, 880px); aspect-ratio: 16 / 9; background: white; color: oklch(0.22 0 0); border-radius: 8px; padding: 36px 48px; box-shadow: 0 10px 40px oklch(0 0 0 / .5); overflow: hidden; display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+.office-slide h2 { margin: 0; font-size: 26px; letter-spacing: -0.01em; }
+.office-slide p { margin: 0; }
+.office-slide-n { position: absolute; inset-inline-end: 14px; bottom: 10px; font-size: 12px; color: oklch(0.6 0 0); font-variant-numeric: tabular-nums; }
+.office-pics { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; min-height: 0; }
+.office-pics img { max-height: 220px; max-width: 45%; object-fit: contain; border-radius: 4px; }
+@media (max-width: 640px) {
+  .office-slide { aspect-ratio: auto; padding: 22px 20px 30px; }
+  .office-page { padding: 28px 20px; }
+}
+
+/* ---------- the text editor ---------- */
+.v-text { position: relative; }
+.v-edit-open { position: sticky; top: 12px; float: inline-end; margin: 12px; z-index: 1; height: 36px; font-size: 13.5px; }
+.v-edit { align-self: stretch; width: 100%; max-width: 1100px; margin: 0 auto; display: grid; grid-template-rows: auto 1fr; min-height: 0; background: var(--dark-2); border-radius: 18px; overflow: hidden; }
+.v-edit-bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid oklch(1 0 0 / .08); }
+.v-edit-state { flex: 1; color: var(--dark-ink-2); font-size: 13px; padding-inline-start: 6px; }
+.v-edit-bar .v-pill { height: 36px; font-size: 13.5px; }
+.v-edit-bar .v-pill:disabled { opacity: .45; }
+.v-pill.ghost { background: transparent; color: var(--dark-ink); box-shadow: inset 0 0 0 1px oklch(1 0 0 / .2); }
+.v-edit-host { min-height: 0; overflow: auto; }
+.v-edit-host .cm-editor { height: 100%; }
+
+/* ---------- details: tags, versions, comments ---------- */
+.extra { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.extra h3 { margin: 0 0 10px; font-size: 13px; font-weight: 640; color: var(--ink-3); text-transform: none; letter-spacing: 0; }
+.extra-note { margin: 0; color: var(--ink-3); font-size: 13px; }
+.extra-skel { height: 44px; border-radius: 12px; background: var(--surface-2); }
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.tag { display: inline-flex; align-items: center; gap: 4px; height: 28px; padding-inline: 10px 6px; border-radius: var(--r-pill); background: var(--accent-soft); color: var(--accent-text); font-size: 13px; font-weight: 560; }
+.tag-x { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; color: inherit; opacity: .7; }
+.tag-x:hover { opacity: 1; background: color-mix(in oklch, currentColor 14%, transparent); }
+.tag-input { flex: 1; min-width: 110px; height: 28px; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 13px; outline: none; }
+.version-list, .comment-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.version { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px; background: var(--surface-2); }
+.version-what { flex: 1; min-width: 0; display: grid; font-size: 13.5px; }
+.version-what span { color: var(--ink-3); font-size: 12.5px; }
+.version-tools { display: flex; gap: 2px; }
+.icon-btn.danger:hover { color: var(--danger); }
+.comment { padding: 10px 12px; border-radius: 12px; background: var(--surface-2); }
+.comment-head { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.comment-head span { color: var(--ink-3); flex: 1; }
+.comment p { margin: 4px 0 0; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.comment-new { display: grid; gap: 8px; margin-top: 8px; }
+.comment-new textarea { resize: vertical; min-height: 56px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; }
+.comment-new textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.comment-new .btn { justify-self: end; }
+
+/* ---------- lists: tags and the passage that matched ---------- */
+.row-tag { flex: none; display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: var(--r-pill); background: var(--accent-soft); color: var(--accent-text); font-size: 11.5px; font-weight: 560; max-width: 12ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row-snippet { min-width: 0; flex: 1 1 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-3); font-size: 12.5px; }
+.row-snippet mark { background: var(--accent-wash, var(--accent-soft)); color: var(--ink); border-radius: 3px; padding: 0 2px; font-weight: 600; }
+.tag-chip bdi { max-width: 18ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- the Vault ---------- */
+.vault-card { display: grid; justify-items: center; text-align: center; gap: 10px; padding: 44px 24px; border-radius: var(--r-card); max-width: 560px; margin: 8px auto 0; }
+.vault-card strong { font-size: 19px; font-weight: 660; letter-spacing: -0.01em; }
+.vault-card p { margin: 0; max-width: 46ch; color: var(--ink-2); }
+.vault-card .btn { margin-top: 8px; }
+.vault-card .vault-note { margin-top: 10px; font-size: 12.5px; color: var(--ink-3); }
+.vault-art { width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-text); }
+.vault-bar { display: flex; align-items: center; gap: 10px; padding: 8px 8px; padding-inline-start: 14px; margin-bottom: 12px; border-radius: var(--r-pill); background: var(--accent-soft); color: var(--accent-text); font-size: 13.5px; font-weight: 560; }
+.vault-bar span { flex: 1; }
+.btn.small { height: 32px; padding: 0 14px; font-size: 13px; }
+@media (max-width: 767px) {
+  .row-tag { display: none; }
+}
+
+/* ---------- details: earlier days (P5) ---------- */
+.day-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; }
+.day { all: unset; box-sizing: border-box; width: 100%; display: flex; justify-content: space-between; gap: 10px; align-items: baseline; padding: 9px 12px; border-radius: 12px; background: var(--surface-2); cursor: pointer; font-size: 13px; }
+.day:hover { background: var(--hover, var(--surface-2)); }
+.day:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.day span { color: var(--ink-3); }
+.day-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.day-pick { display: flex; align-items: center; gap: 10px; width: 100%; cursor: pointer; }
+.day-go { margin-top: 10px; }

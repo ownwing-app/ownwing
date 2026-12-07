@@ -1,0 +1,12 @@
+{
+ "items": [
+  {
+   "id": "work",
+   "name": "Work"
+  },
+  {
+   "id": "home",
+   "name": "Home"
+  }
+ ]
+}

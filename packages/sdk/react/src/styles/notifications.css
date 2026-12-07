@@ -1,0 +1,65 @@
+/* The Notifications place (ui/notifications.tsx; ownwing-design references/notifications.md): the sidebar's place
+   under the app's own, the top bar's bell, and the page (sections by day, rows, the alerts banner, the empty state). */
+.ow-side-places { display: contents; }
+.ow-side-extra { margin-top: 6px; padding-top: 6px; border-top: 1px solid color-mix(in oklch, var(--line) 70%, transparent); }
+.ow-side-extra button.is-on { background: var(--primary); color: var(--primary-ink); }
+.ow-unread, .ow-bell-badge { background: var(--accent); color: var(--accent-ink, #fff); font-size: 11px; font-weight: 650; line-height: 18px; min-width: 18px; text-align: center; border-radius: 999px; padding: 0 5px; font-variant-numeric: tabular-nums; }
+/* while it is open, the app's own places show none open */
+.ow-shell.is-notes .ow-side-places .ow-slide-ind { opacity: 0 !important; }
+.ow-shell.is-notes .ow-side-places button.is-on { color: var(--ink-2); background: none; }
+/* the bell: the avatar's round pill */
+.ow-bell { position: relative; display: grid; place-items: center; flex: none; width: var(--pill-h); height: var(--pill-h); padding: 0; border-radius: 50%; border: 1px solid color-mix(in oklch, var(--line) 60%, transparent); background: var(--surface); color: var(--ink-2); transition: border-color 160ms ease, transform 120ms var(--ease-out); }
+.ow-bell:hover, .ow-bell.is-on { border-color: var(--line-strong); color: var(--ink); }
+.ow-bell:active { transform: scale(0.94); }
+.ow-bell-badge { position: absolute; top: 2px; inset-inline-end: 0; box-shadow: 0 0 0 2px var(--shell); }
+@media (max-width: 767px) {
+  .ow-bell { width: 44px; height: 44px; }
+}
+
+/* the page: one centred column, as a list's */
+.ow-notes-page > .ow-nav { width: 100%; max-width: 760px; margin-inline: auto; flex-wrap: wrap; }
+.ow-notes { width: 100%; max-width: 760px; margin-inline: auto; padding: 0 var(--gutter) 32px; display: flex; flex-direction: column; gap: 18px; }
+.ow-notes-ask { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 10px 10px 16px; border-radius: 18px; background: var(--surface); border: 1px solid color-mix(in oklch, var(--line) 70%, transparent); color: var(--ink-2); font-size: 15px; }
+.ow-notes-ask > span { flex: 1; min-width: 12ch; color: var(--ink); font-weight: 520; }
+.ow-notes-ask .ow-btn { height: 36px; font-size: 14.5px; }
+.ow-notes-ask .ow-btn.is-primary { padding: 0 16px; }
+.ow-notes-day h2 { margin: 0 0 8px; padding-inline: 4px; font-size: 13px; font-weight: 600; letter-spacing: 0.01em; color: var(--ink-3); }
+.ow-notes-list { list-style: none; margin: 0; padding: 4px; background: var(--surface); border-radius: 20px; border: 1px solid color-mix(in oklch, var(--line) 60%, transparent); }
+.ow-note { position: relative; border-radius: 16px; }
+.ow-note + .ow-note::before { content: ""; position: absolute; top: 0; inset-inline: 62px 12px; border-top: 1px solid color-mix(in oklch, var(--line) 80%, transparent); }
+.ow-note:hover { background: var(--surface-2); }
+.ow-note:hover::before, .ow-note:hover + .ow-note::before { opacity: 0; }
+.ow-note-main { display: flex; align-items: flex-start; gap: 10px; width: 100%; padding: 12px 12px 12px 6px; border: 0; background: none; color: inherit; font: inherit; text-align: start; border-radius: 16px; cursor: pointer; }
+.ow-note-dot { flex: none; width: 8px; height: 8px; margin-top: 12px; border-radius: 50%; background: transparent; }
+.ow-note.is-unread .ow-note-dot { background: var(--accent); }
+.ow-note-mark { flex: none; width: 32px; height: 32px; border-radius: 8px; }
+.ow-note-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.ow-note-head { display: flex; align-items: baseline; gap: 10px; }
+.ow-note-title { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--ink-2); overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+.ow-note.is-unread .ow-note-title { color: var(--ink); }
+.ow-note-time { flex: none; font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.ow-note-body { font-size: 15px; line-height: 1.4; color: var(--ink-2); overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow-wrap: anywhere; }
+.ow-note-actions { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 12px 56px; margin-top: -4px; }
+.ow-note-action { height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font-size: 13.5px; font-weight: 550; }
+.ow-note-action:hover { background: var(--surface-3); }
+/* Clear: a button that shows on hover (and to the keyboard) */
+.ow-note-clear { position: absolute; top: 8px; inset-inline-end: 8px; height: 28px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-size: 13px; font-weight: 550; opacity: 0; pointer-events: none; transition: opacity 120ms ease; }
+.ow-note:hover .ow-note-clear, .ow-note-clear:focus-visible { opacity: 1; pointer-events: auto; }
+.ow-note:hover .ow-note-time { visibility: hidden; }
+@media (hover: none) { .ow-note-clear { display: none; } }
+.ow-notes-empty { padding-block: 64px; gap: 6px; color: var(--ink-3); }
+.ow-notes-empty h2 { margin: 8px 0 0; font-size: 20px; font-weight: 650; letter-spacing: -0.02em; color: var(--ink); }
+.ow-notes-empty p { margin: 0; max-width: 34ch; color: var(--ink-2); }
+.ow-notes-end { height: 1px; }
+/* the page ends above the accessory (r3-shell.css) and, on a phone, above where the tab bar floats */
+.ow-notes-page .ow-notes { padding-bottom: calc(32px + var(--ow-accessory-space, 0px)); }
+@media (max-width: 767px) {
+  .ow-notes { padding-inline: var(--gutter); }
+  .ow-main:has(.ow-tablist) .ow-notes-page .ow-notes { padding-bottom: calc(32px + 86px + var(--ow-accessory-space, 0px) + env(safe-area-inset-bottom)); }
+  .ow-notes-ask > span { flex-basis: calc(100% - 40px); }
+  .ow-notes-ask .ow-btn.is-plain { margin-inline-start: auto; }
+  /* the back button and the actions on one row, the large title under them */
+  .ow-notes-page > .ow-nav .ow-nav-title { order: 3; flex-basis: 100%; }
+  .ow-notes-page > .ow-nav .ow-toolbar { margin-inline-start: auto; }
+  .ow-notes-page > .ow-nav:not(:has(.ow-back)) .ow-toolbar { margin-inline-start: -12px; }
+}

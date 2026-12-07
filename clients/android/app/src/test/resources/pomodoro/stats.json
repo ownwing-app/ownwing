@@ -1,0 +1,178 @@
+{
+  "zone": "Europe/Paris",
+  "today": {
+    "pomodoros": 5,
+    "focusMinutes": 125,
+    "goal": 8
+  },
+  "streak": {
+    "current": 5,
+    "best": 6
+  },
+  "days": [
+    {
+      "day": "2026-11-23",
+      "pomodoros": 8,
+      "focusMinutes": 200
+    },
+    {
+      "day": "2026-11-24",
+      "pomodoros": 9,
+      "focusMinutes": 225
+    },
+    {
+      "day": "2026-11-25",
+      "pomodoros": 8,
+      "focusMinutes": 225
+    },
+    {
+      "day": "2026-11-26",
+      "pomodoros": 10,
+      "focusMinutes": 250
+    },
+    {
+      "day": "2026-11-27",
+      "pomodoros": 8,
+      "focusMinutes": 200
+    },
+    {
+      "day": "2026-11-28",
+      "pomodoros": 9,
+      "focusMinutes": 250
+    },
+    {
+      "day": "2026-11-29",
+      "pomodoros": 3,
+      "focusMinutes": 75
+    },
+    {
+      "day": "2026-11-30",
+      "pomodoros": 0,
+      "focusMinutes": 0
+    },
+    {
+      "day": "2026-12-01",
+      "pomodoros": 8,
+      "focusMinutes": 225
+    },
+    {
+      "day": "2026-12-02",
+      "pomodoros": 9,
+      "focusMinutes": 225
+    },
+    {
+      "day": "2026-12-03",
+      "pomodoros": 11,
+      "focusMinutes": 275
+    },
+    {
+      "day": "2026-12-04",
+      "pomodoros": 8,
+      "focusMinutes": 225
+    },
+    {
+      "day": "2026-12-05",
+      "pomodoros": 10,
+      "focusMinutes": 250
+    },
+    {
+      "day": "2026-12-06",
+      "pomodoros": 5,
+      "focusMinutes": 125
+    }
+  ],
+  "weeks": [
+    {
+      "week": "2026-09-14",
+      "pomodoros": 0,
+      "focusMinutes": 0
+    },
+    {
+      "week": "2026-09-21",
+      "pomodoros": 0,
+      "focusMinutes": 0
+    },
+    {
+      "week": "2026-09-28",
+      "pomodoros": 0,
+      "focusMinutes": 0
+    },
+    {
+      "week": "2026-10-05",
+      "pomodoros": 0,
+      "focusMinutes": 0
+    },
+    {
+      "week": "2026-10-12",
+      "pomodoros": 0,
+      "focusMinutes": 0
+    },
+    {
+      "week": "2026-10-19",
+      "pomodoros": 0,
+      "focusMinutes": 0
+    },
+    {
+      "week": "2026-10-26",
+      "pomodoros": 0,
+      "focusMinutes": 0
+    },
+    {
+      "week": "2026-11-02",
+      "pomodoros": 0,
+      "focusMinutes": 0
+    },
+    {
+      "week": "2026-11-09",
+      "pomodoros": 0,
+      "focusMinutes": 0
+    },
+    {
+      "week": "2026-11-16",
+      "pomodoros": 5,
+      "focusMinutes": 150
+    },
+    {
+      "week": "2026-11-23",
+      "pomodoros": 55,
+      "focusMinutes": 1425
+    },
+    {
+      "week": "2026-11-30",
+      "pomodoros": 51,
+      "focusMinutes": 1325
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t-review",
+      "title": "Review the design proposal",
+      "pomodoros": 29,
+      "focusMinutes": 725
+    },
+    {
+      "id": "t-report",
+      "title": "Write the quarterly report",
+      "pomodoros": 28,
+      "focusMinutes": 700
+    },
+    {
+      "id": "t-inbox",
+      "title": "Inbox zero",
+      "pomodoros": 27,
+      "focusMinutes": 675
+    },
+    {
+      "id": "t-chapter",
+      "title": "Read chapter 7",
+      "pomodoros": 27,
+      "focusMinutes": 675
+    }
+  ],
+  "totals": {
+    "pomodoros": 111,
+    "focusMinutes": 2900,
+    "days": 14,
+    "tasksCompleted": 2
+  }
+}

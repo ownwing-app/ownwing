@@ -1,0 +1,16 @@
+{
+ "results": [
+  {
+   "key": "A1B2C3D4-0001/L0/001",
+   "state": "have"
+  },
+  {
+   "key": "A1B2C3D4-0002/L0/001",
+   "state": "likely"
+  },
+  {
+   "key": "A1B2C3D4-0003/L0/001",
+   "state": "missing"
+  }
+ ]
+}

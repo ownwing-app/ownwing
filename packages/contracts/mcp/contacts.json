@@ -1,0 +1,2015 @@
+{
+  "app": "contacts",
+  "prompts": [
+    {
+      "arguments": [
+        {
+          "description": "The month (1 to 12); default this month",
+          "name": "month",
+          "required": false
+        }
+      ],
+      "description": "Who has a birthday this month: list them by day and suggest what to do.",
+      "name": "birthdays_this_month",
+      "title": "Who has a birthday this month"
+    }
+  ],
+  "resourceTemplates": [
+    {
+      "description": "One contact as JSON (id <owner>/<book>/<name>, percent-encoded).",
+      "mimeType": "application/json",
+      "name": "A contact",
+      "uriTemplate": "ownwing://contacts/contact/{id}"
+    },
+    {
+      "description": "A group and the contacts in it, as JSON (the group's name, percent-encoded).",
+      "mimeType": "application/json",
+      "name": "A group",
+      "uriTemplate": "ownwing://contacts/group/{name}"
+    }
+  ],
+  "tools": [
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Find contacts by the words in their name, company, e-mail, address or notes, or by the digits of a phone number (two letters at least), across every address book the person sees. Returns summaries: read one with get_contact.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "description": "At most this many (default 20)",
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "query": {
+            "description": "Words or digits to look for",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "name": "search",
+      "outputSchema": {
+        "properties": {
+          "app": {
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "subtitle": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "kind"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "title": "Search contacts"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "One contact with everything it holds: names, company, phones, e-mails, addresses, links, birthday and other dates, relations, notes, groups, whether it has a photo, the person's role in its book and who changed it last. Photos are not returned.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "The contact's id (<owner>/<book>/<name>), from search",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "get_contact",
+      "outputSchema": {
+        "properties": {
+          "contact": {
+            "properties": {
+              "addresses": {
+                "items": {
+                  "properties": {
+                    "city": {
+                      "type": "string"
+                    },
+                    "country": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "postalCode": {
+                      "type": "string"
+                    },
+                    "region": {
+                      "type": "string"
+                    },
+                    "street": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "birthday": {
+                "description": "YYYY-MM-DD, or --MM-DD without a year",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "book": {
+                "description": "The address book's id: <owner>/<book>",
+                "type": "string"
+              },
+              "company": {
+                "type": "string"
+              },
+              "dates": {
+                "items": {
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "department": {
+                "type": "string"
+              },
+              "displayName": {
+                "type": "string"
+              },
+              "emails": {
+                "items": {
+                  "properties": {
+                    "label": {
+                      "description": "mobile, home, work, other, or any text",
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "etag": {
+                "description": "Pass as `etag` to update_contact to refuse a change made meanwhile",
+                "type": "string"
+              },
+              "favorite": {
+                "type": "boolean"
+              },
+              "groups": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "hasPhoto": {
+                "type": "boolean"
+              },
+              "id": {
+                "description": "The contact's id: <owner>/<book>/<name>",
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "person",
+                  "company"
+                ],
+                "type": "string"
+              },
+              "name": {
+                "properties": {
+                  "family": {
+                    "type": "string"
+                  },
+                  "given": {
+                    "type": "string"
+                  },
+                  "middle": {
+                    "type": "string"
+                  },
+                  "nickname": {
+                    "type": "string"
+                  },
+                  "prefix": {
+                    "type": "string"
+                  },
+                  "suffix": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "notes": {
+                "type": "string"
+              },
+              "phones": {
+                "items": {
+                  "properties": {
+                    "label": {
+                      "description": "mobile, home, work, other, or any text",
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "readonly": {
+                "type": "boolean"
+              },
+              "relations": {
+                "items": {
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "role": {
+                "description": "What this person may do with the book",
+                "enum": [
+                  "owner",
+                  "editor",
+                  "viewer"
+                ],
+                "type": "string"
+              },
+              "social": {
+                "items": {
+                  "properties": {
+                    "label": {
+                      "description": "mobile, home, work, other, or any text",
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "title": {
+                "type": "string"
+              },
+              "uid": {
+                "type": "string"
+              },
+              "updated": {
+                "description": "Milliseconds since 1970",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "updatedBy": {
+                "description": "When the last change was an agent's: \"Alice, through Claude Code\"",
+                "type": "string"
+              },
+              "uri": {
+                "description": "The contact as a resource",
+                "type": "string"
+              },
+              "urls": {
+                "items": {
+                  "properties": {
+                    "label": {
+                      "description": "mobile, home, work, other, or any text",
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "id",
+              "displayName",
+              "book"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "contact"
+        ],
+        "type": "object"
+      },
+      "title": "Read a contact"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Add a contact to an address book (default: the person's own first book; `book` is an id <owner>/<book>, the family's too). Give at least a `name` or a `company`. Returns the new contact; it is not checked against existing ones, so search first when it might be there already.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "addresses": {
+            "description": "Replaces the addresses",
+            "items": {
+              "properties": {
+                "city": {
+                  "type": "string"
+                },
+                "country": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "postalCode": {
+                  "type": "string"
+                },
+                "region": {
+                  "type": "string"
+                },
+                "street": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "birthday": {
+            "description": "YYYY-MM-DD, or --MM-DD without a year; null clears it",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "book": {
+            "description": "The address book's id (<owner>/<book>); default the person's own Contacts book",
+            "type": "string"
+          },
+          "company": {
+            "description": "Company",
+            "type": "string"
+          },
+          "dates": {
+            "description": "Other dates (anniversary…): replaces them",
+            "items": {
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "department": {
+            "description": "Department",
+            "type": "string"
+          },
+          "emails": {
+            "description": "Replaces the e-mail addresses",
+            "items": {
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "favorite": {
+            "type": "boolean"
+          },
+          "groups": {
+            "description": "The groups it belongs to: replaces them",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "kind": {
+            "enum": [
+              "person",
+              "company"
+            ],
+            "type": "string"
+          },
+          "name": {
+            "description": "Only the parts you give change",
+            "properties": {
+              "family": {
+                "type": "string"
+              },
+              "given": {
+                "type": "string"
+              },
+              "middle": {
+                "type": "string"
+              },
+              "nickname": {
+                "type": "string"
+              },
+              "prefix": {
+                "type": "string"
+              },
+              "suffix": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "notes": {
+            "description": "Notes",
+            "type": "string"
+          },
+          "phones": {
+            "description": "Replaces the phone numbers",
+            "items": {
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "relations": {
+            "description": "Related people: replaces them",
+            "items": {
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "social": {
+            "description": "Replaces the social and messaging profiles",
+            "items": {
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "title": {
+            "description": "Job title",
+            "type": "string"
+          },
+          "urls": {
+            "description": "Replaces the links",
+            "items": {
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "name": "create_contact",
+      "outputSchema": {
+        "properties": {
+          "contact": {
+            "properties": {
+              "addresses": {
+                "items": {
+                  "properties": {
+                    "city": {
+                      "type": "string"
+                    },
+                    "country": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "postalCode": {
+                      "type": "string"
+                    },
+                    "region": {
+                      "type": "string"
+                    },
+                    "street": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "birthday": {
+                "description": "YYYY-MM-DD, or --MM-DD without a year",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "book": {
+                "description": "The address book's id: <owner>/<book>",
+                "type": "string"
+              },
+              "company": {
+                "type": "string"
+              },
+              "dates": {
+                "items": {
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "department": {
+                "type": "string"
+              },
+              "displayName": {
+                "type": "string"
+              },
+              "emails": {
+                "items": {
+                  "properties": {
+                    "label": {
+                      "description": "mobile, home, work, other, or any text",
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "etag": {
+                "description": "Pass as `etag` to update_contact to refuse a change made meanwhile",
+                "type": "string"
+              },
+              "favorite": {
+                "type": "boolean"
+              },
+              "groups": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "hasPhoto": {
+                "type": "boolean"
+              },
+              "id": {
+                "description": "The contact's id: <owner>/<book>/<name>",
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "person",
+                  "company"
+                ],
+                "type": "string"
+              },
+              "name": {
+                "properties": {
+                  "family": {
+                    "type": "string"
+                  },
+                  "given": {
+                    "type": "string"
+                  },
+                  "middle": {
+                    "type": "string"
+                  },
+                  "nickname": {
+                    "type": "string"
+                  },
+                  "prefix": {
+                    "type": "string"
+                  },
+                  "suffix": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "notes": {
+                "type": "string"
+              },
+              "phones": {
+                "items": {
+                  "properties": {
+                    "label": {
+                      "description": "mobile, home, work, other, or any text",
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "readonly": {
+                "type": "boolean"
+              },
+              "relations": {
+                "items": {
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "role": {
+                "description": "What this person may do with the book",
+                "enum": [
+                  "owner",
+                  "editor",
+                  "viewer"
+                ],
+                "type": "string"
+              },
+              "social": {
+                "items": {
+                  "properties": {
+                    "label": {
+                      "description": "mobile, home, work, other, or any text",
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "title": {
+                "type": "string"
+              },
+              "uid": {
+                "type": "string"
+              },
+              "updated": {
+                "description": "Milliseconds since 1970",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "updatedBy": {
+                "description": "When the last change was an agent's: \"Alice, through Claude Code\"",
+                "type": "string"
+              },
+              "uri": {
+                "description": "The contact as a resource",
+                "type": "string"
+              },
+              "urls": {
+                "items": {
+                  "properties": {
+                    "label": {
+                      "description": "mobile, home, work, other, or any text",
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "id",
+              "displayName",
+              "book"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "contact"
+        ],
+        "type": "object"
+      },
+      "title": "Create a contact"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Change fields of a contact; what you leave out stays, lists you give (phones, emails, groups…) replace the old ones, and `name` changes only the parts given. `book` moves it to another book the person may edit. Pass the `etag` you read to refuse the change if someone edited it meanwhile (conflict). Returns the contact.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "addresses": {
+            "description": "Replaces the addresses",
+            "items": {
+              "properties": {
+                "city": {
+                  "type": "string"
+                },
+                "country": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "postalCode": {
+                  "type": "string"
+                },
+                "region": {
+                  "type": "string"
+                },
+                "street": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "birthday": {
+            "description": "YYYY-MM-DD, or --MM-DD without a year; null clears it",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "book": {
+            "description": "Move it to this book (<owner>/<book>)",
+            "type": "string"
+          },
+          "company": {
+            "description": "Company",
+            "type": "string"
+          },
+          "dates": {
+            "description": "Other dates (anniversary…): replaces them",
+            "items": {
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "department": {
+            "description": "Department",
+            "type": "string"
+          },
+          "emails": {
+            "description": "Replaces the e-mail addresses",
+            "items": {
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "etag": {
+            "description": "The etag you read",
+            "type": "string"
+          },
+          "favorite": {
+            "type": "boolean"
+          },
+          "groups": {
+            "description": "The groups it belongs to: replaces them",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "id": {
+            "description": "The contact's id (<owner>/<book>/<name>)",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "person",
+              "company"
+            ],
+            "type": "string"
+          },
+          "name": {
+            "description": "Only the parts you give change",
+            "properties": {
+              "family": {
+                "type": "string"
+              },
+              "given": {
+                "type": "string"
+              },
+              "middle": {
+                "type": "string"
+              },
+              "nickname": {
+                "type": "string"
+              },
+              "prefix": {
+                "type": "string"
+              },
+              "suffix": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "notes": {
+            "description": "Notes",
+            "type": "string"
+          },
+          "phones": {
+            "description": "Replaces the phone numbers",
+            "items": {
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "relations": {
+            "description": "Related people: replaces them",
+            "items": {
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "social": {
+            "description": "Replaces the social and messaging profiles",
+            "items": {
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "title": {
+            "description": "Job title",
+            "type": "string"
+          },
+          "urls": {
+            "description": "Replaces the links",
+            "items": {
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "update_contact",
+      "outputSchema": {
+        "properties": {
+          "contact": {
+            "properties": {
+              "addresses": {
+                "items": {
+                  "properties": {
+                    "city": {
+                      "type": "string"
+                    },
+                    "country": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "postalCode": {
+                      "type": "string"
+                    },
+                    "region": {
+                      "type": "string"
+                    },
+                    "street": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "birthday": {
+                "description": "YYYY-MM-DD, or --MM-DD without a year",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "book": {
+                "description": "The address book's id: <owner>/<book>",
+                "type": "string"
+              },
+              "company": {
+                "type": "string"
+              },
+              "dates": {
+                "items": {
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "department": {
+                "type": "string"
+              },
+              "displayName": {
+                "type": "string"
+              },
+              "emails": {
+                "items": {
+                  "properties": {
+                    "label": {
+                      "description": "mobile, home, work, other, or any text",
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "etag": {
+                "description": "Pass as `etag` to update_contact to refuse a change made meanwhile",
+                "type": "string"
+              },
+              "favorite": {
+                "type": "boolean"
+              },
+              "groups": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "hasPhoto": {
+                "type": "boolean"
+              },
+              "id": {
+                "description": "The contact's id: <owner>/<book>/<name>",
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "person",
+                  "company"
+                ],
+                "type": "string"
+              },
+              "name": {
+                "properties": {
+                  "family": {
+                    "type": "string"
+                  },
+                  "given": {
+                    "type": "string"
+                  },
+                  "middle": {
+                    "type": "string"
+                  },
+                  "nickname": {
+                    "type": "string"
+                  },
+                  "prefix": {
+                    "type": "string"
+                  },
+                  "suffix": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "notes": {
+                "type": "string"
+              },
+              "phones": {
+                "items": {
+                  "properties": {
+                    "label": {
+                      "description": "mobile, home, work, other, or any text",
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "readonly": {
+                "type": "boolean"
+              },
+              "relations": {
+                "items": {
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "role": {
+                "description": "What this person may do with the book",
+                "enum": [
+                  "owner",
+                  "editor",
+                  "viewer"
+                ],
+                "type": "string"
+              },
+              "social": {
+                "items": {
+                  "properties": {
+                    "label": {
+                      "description": "mobile, home, work, other, or any text",
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "title": {
+                "type": "string"
+              },
+              "uid": {
+                "type": "string"
+              },
+              "updated": {
+                "description": "Milliseconds since 1970",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "updatedBy": {
+                "description": "When the last change was an agent's: \"Alice, through Claude Code\"",
+                "type": "string"
+              },
+              "uri": {
+                "description": "The contact as a resource",
+                "type": "string"
+              },
+              "urls": {
+                "items": {
+                  "properties": {
+                    "label": {
+                      "description": "mobile, home, work, other, or any text",
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "id",
+              "displayName",
+              "book"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "contact"
+        ],
+        "type": "object"
+      },
+      "title": "Change a contact"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Delete a contact for good (its .vcf file: there is no trash). Only in books the person may edit.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "The contact's id (<owner>/<book>/<name>)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "delete_contact",
+      "outputSchema": {
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "type": "object"
+      },
+      "title": "Delete a contact"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "The groups (labels such as Family or Work) the person's contacts carry, each with how many contacts are in it. A group is only a label on contacts: it exists while one has it.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "list_groups",
+      "outputSchema": {
+        "properties": {
+          "groups": {
+            "items": {
+              "properties": {
+                "count": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "uri": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "count"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "groups"
+        ],
+        "type": "object"
+      },
+      "title": "List groups"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Add contacts to a group (made by naming it), or with `remove` true take them out of it. Only contacts in books the person may edit change; the answer says how many did.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "group": {
+            "description": "The group's name",
+            "type": "string"
+          },
+          "ids": {
+            "description": "The contacts' ids (<owner>/<book>/<name>)",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "remove": {
+            "description": "true: take them out of the group instead",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "group",
+          "ids"
+        ],
+        "type": "object"
+      },
+      "name": "add_to_group",
+      "outputSchema": {
+        "properties": {
+          "changed": {
+            "type": "integer"
+          },
+          "group": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "group",
+          "changed"
+        ],
+        "type": "object"
+      },
+      "title": "Put contacts in a group"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Groups of contacts that look like one person: the same first and last name, an e-mail address or a phone number. It only reads: merge a group with merge_duplicates once the person agrees.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "find_duplicates",
+      "outputSchema": {
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "groups": {
+            "items": {
+              "properties": {
+                "contacts": {
+                  "items": {
+                    "properties": {
+                      "company": {
+                        "type": "string"
+                      },
+                      "displayName": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "phone": {
+                        "type": "string"
+                      },
+                      "uri": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "displayName"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "reason": {
+                  "enum": [
+                    "name",
+                    "email",
+                    "phone"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reason",
+                "contacts"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "groups",
+          "count"
+        ],
+        "type": "object"
+      },
+      "title": "Find duplicate contacts"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Merge two or more contacts into one: the kept one (`keep`, default the first) fills its empty fields from the others, joins their lists without repeats and keeps their notes and groups; the others are deleted for good. Needs write access to every one of them. Returns the merged contact.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "ids": {
+            "description": "The contacts to merge (<owner>/<book>/<name>), at least two",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "keep": {
+            "description": "Which of them stays (one of `ids`); default the first",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ids"
+        ],
+        "type": "object"
+      },
+      "name": "merge_duplicates",
+      "outputSchema": {
+        "properties": {
+          "contact": {
+            "properties": {
+              "addresses": {
+                "items": {
+                  "properties": {
+                    "city": {
+                      "type": "string"
+                    },
+                    "country": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "postalCode": {
+                      "type": "string"
+                    },
+                    "region": {
+                      "type": "string"
+                    },
+                    "street": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "birthday": {
+                "description": "YYYY-MM-DD, or --MM-DD without a year",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "book": {
+                "description": "The address book's id: <owner>/<book>",
+                "type": "string"
+              },
+              "company": {
+                "type": "string"
+              },
+              "dates": {
+                "items": {
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "department": {
+                "type": "string"
+              },
+              "displayName": {
+                "type": "string"
+              },
+              "emails": {
+                "items": {
+                  "properties": {
+                    "label": {
+                      "description": "mobile, home, work, other, or any text",
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "etag": {
+                "description": "Pass as `etag` to update_contact to refuse a change made meanwhile",
+                "type": "string"
+              },
+              "favorite": {
+                "type": "boolean"
+              },
+              "groups": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "hasPhoto": {
+                "type": "boolean"
+              },
+              "id": {
+                "description": "The contact's id: <owner>/<book>/<name>",
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "person",
+                  "company"
+                ],
+                "type": "string"
+              },
+              "name": {
+                "properties": {
+                  "family": {
+                    "type": "string"
+                  },
+                  "given": {
+                    "type": "string"
+                  },
+                  "middle": {
+                    "type": "string"
+                  },
+                  "nickname": {
+                    "type": "string"
+                  },
+                  "prefix": {
+                    "type": "string"
+                  },
+                  "suffix": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "notes": {
+                "type": "string"
+              },
+              "phones": {
+                "items": {
+                  "properties": {
+                    "label": {
+                      "description": "mobile, home, work, other, or any text",
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "readonly": {
+                "type": "boolean"
+              },
+              "relations": {
+                "items": {
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "role": {
+                "description": "What this person may do with the book",
+                "enum": [
+                  "owner",
+                  "editor",
+                  "viewer"
+                ],
+                "type": "string"
+              },
+              "social": {
+                "items": {
+                  "properties": {
+                    "label": {
+                      "description": "mobile, home, work, other, or any text",
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "title": {
+                "type": "string"
+              },
+              "uid": {
+                "type": "string"
+              },
+              "updated": {
+                "description": "Milliseconds since 1970",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "updatedBy": {
+                "description": "When the last change was an agent's: \"Alice, through Claude Code\"",
+                "type": "string"
+              },
+              "uri": {
+                "description": "The contact as a resource",
+                "type": "string"
+              },
+              "urls": {
+                "items": {
+                  "properties": {
+                    "label": {
+                      "description": "mobile, home, work, other, or any text",
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "id",
+              "displayName",
+              "book"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "contact"
+        ],
+        "type": "object"
+      },
+      "title": "Merge contacts"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Read vCard text (one or several cards, versions 2.1, 3.0 or 4.0) into an address book (default: the person's own first book). A card whose UID is in the book already replaces it. Returns how many were new, replaced or skipped.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "book": {
+            "description": "The address book's id (<owner>/<book>); default the person's own Contacts book",
+            "type": "string"
+          },
+          "vcard": {
+            "description": "The vCard text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "vcard"
+        ],
+        "type": "object"
+      },
+      "name": "import_vcard",
+      "outputSchema": {
+        "properties": {
+          "imported": {
+            "type": "integer"
+          },
+          "merged": {
+            "type": "integer"
+          },
+          "skipped": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "imported",
+          "merged",
+          "skipped"
+        ],
+        "type": "object"
+      },
+      "title": "Import vCards"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "The contacts as vCard 3.0 text, photos left out: the ones in `ids`, or all of one `book`, or with neither every contact the person sees. Answers `too_large` past 256 KB: ask for fewer.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "book": {
+            "description": "Only this book (<owner>/<book>)",
+            "type": "string"
+          },
+          "ids": {
+            "description": "Only these contacts (<owner>/<book>/<name>)",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "name": "export_vcard",
+      "outputSchema": {
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "vcard": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "count",
+          "vcard"
+        ],
+        "type": "object"
+      },
+      "title": "Export vCards"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "The birthdays of the person's contacts in the next `days` days (default 30), soonest first, with how many days away and the age they turn when the year is known. With `month` (1 to 12) instead: every birthday in that month, by day, whatever today is.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "days": {
+            "description": "Look this many days ahead (default 30)",
+            "maximum": 366,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "limit": {
+            "description": "At most this many (default 50)",
+            "maximum": 200,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "month": {
+            "description": "Every birthday in this month instead",
+            "maximum": 12,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "name": "birthdays_coming",
+      "outputSchema": {
+        "properties": {
+          "birthdays": {
+            "items": {
+              "properties": {
+                "contact": {
+                  "properties": {
+                    "company": {
+                      "type": "string"
+                    },
+                    "displayName": {
+                      "type": "string"
+                    },
+                    "email": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "phone": {
+                      "type": "string"
+                    },
+                    "uri": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "displayName"
+                  ],
+                  "type": "object"
+                },
+                "date": {
+                  "description": "YYYY-MM-DD, or --MM-DD without a year",
+                  "type": "string"
+                },
+                "daysUntil": {
+                  "type": "integer"
+                },
+                "next": {
+                  "description": "The next time it falls, YYYY-MM-DD",
+                  "type": "string"
+                },
+                "turns": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "contact",
+                "date",
+                "next",
+                "daysUntil"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "today": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "birthdays",
+          "count"
+        ],
+        "type": "object"
+      },
+      "title": "Birthdays coming up"
+    }
+  ]
+}

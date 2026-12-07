@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>OwnWing launch film</title>
+    <!-- product-motion: global scripts, in this order. shots*.js register E.shot(...) for compositions/stage.html -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="assets/js/film.config.js"></script>
+    <script src="assets/js/plan.js"></script>
+    <script src="assets/js/engine.js"></script>
+    <script src="assets/js/icons.js"></script>
+    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/shots-a.js"></script>
+    <script src="assets/js/shots-b.js"></script>
+    <script src="assets/js/shots-c.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #FFFFFF; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+      #ground { position: absolute; inset: 0; background: #FFFFFF; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="155.14" data-width="1920" data-height="1080">
+      <div id="ground"></div>
+      <!-- hosts:start (rewritten by scripts/audio/mix_master.py) -->
+      <div id="stage" data-composition-id="stage" data-composition-src="compositions/stage.html" data-start="0" data-duration="155.14" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="vo" class="clip" src="assets/audio/vo.wav" data-start="0" data-duration="155.14" data-track-index="3" data-volume="1"></audio>
+      <audio id="bed" class="clip" src="assets/audio/bed.wav" data-start="0" data-duration="155.14" data-track-index="4" data-volume="1"></audio>
+      <audio id="sfx" class="clip" src="assets/audio/sfx.wav" data-start="0" data-duration="155.14" data-track-index="5" data-volume="1"></audio>
+      <!-- hosts:end -->
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

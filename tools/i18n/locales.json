@@ -1,0 +1,1145 @@
+{
+  "about": "OwnWing's languages: Nextcloud server's 53 locales plus the source, en. `code` is Nextcloud's (catalog file names, tools/i18n/tm/<code>.tsv); `bcp47` goes on the wire (the OIDC `locale` claim, <html lang>, Intl, iOS). `fallback`: where a missing string comes from before English. `aliases`: browser tags that pick this locale. `derive`: filled from the fallback at zero tokens (tools/scripts/i18n/i18n derive). plural/pluralNeeds/ordinal come from CLDR (node tools/scripts/i18n/locales.mjs). The ownwing-i18n skill explains it all.",
+  "source": "en",
+  "locales": [
+    {
+      "code": "en",
+      "bcp47": "en",
+      "name": "English",
+      "english": "English",
+      "dir": "ltr",
+      "aliases": [
+        "en-us"
+      ],
+      "plural": [
+        "one",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "other"
+      ],
+      "ordinal": [
+        "one",
+        "two",
+        "few",
+        "other"
+      ]
+    },
+    {
+      "code": "ar",
+      "bcp47": "ar",
+      "name": "العربية",
+      "english": "Arabic",
+      "dir": "rtl",
+      "fallback": "en",
+      "plural": [
+        "zero",
+        "one",
+        "two",
+        "few",
+        "many",
+        "other"
+      ],
+      "pluralNeeds": [
+        "zero",
+        "one",
+        "two",
+        "few",
+        "many",
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "ast",
+      "bcp47": "ast",
+      "name": "Asturianu",
+      "english": "Asturian",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "be",
+      "bcp47": "be",
+      "name": "Беларуская",
+      "english": "Belarusian",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "few",
+        "many",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "few",
+        "many"
+      ],
+      "ordinal": [
+        "few",
+        "other"
+      ]
+    },
+    {
+      "code": "bg",
+      "bcp47": "bg",
+      "name": "Български",
+      "english": "Bulgarian",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "ca",
+      "bcp47": "ca",
+      "name": "Català",
+      "english": "Catalan",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "many",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "other"
+      ],
+      "ordinal": [
+        "one",
+        "two",
+        "few",
+        "other"
+      ]
+    },
+    {
+      "code": "cs",
+      "bcp47": "cs",
+      "name": "Čeština",
+      "english": "Czech",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "few",
+        "many",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "few",
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "da",
+      "bcp47": "da",
+      "name": "Dansk",
+      "english": "Danish",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "de",
+      "bcp47": "de",
+      "name": "Deutsch (Du)",
+      "english": "German (informal)",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "de_DE",
+      "bcp47": "de-DE",
+      "name": "Deutsch (Sie)",
+      "english": "German (formal)",
+      "dir": "ltr",
+      "fallback": "de",
+      "derive": "formal",
+      "plural": [
+        "one",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "el",
+      "bcp47": "el",
+      "name": "Ελληνικά",
+      "english": "Greek",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "en_GB",
+      "bcp47": "en-GB",
+      "name": "English (UK)",
+      "english": "English (UK)",
+      "dir": "ltr",
+      "fallback": "en",
+      "aliases": [
+        "en-au",
+        "en-nz",
+        "en-ie",
+        "en-za",
+        "en-in"
+      ],
+      "derive": "spelling",
+      "plural": [
+        "one",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "other"
+      ],
+      "ordinal": [
+        "one",
+        "two",
+        "few",
+        "other"
+      ]
+    },
+    {
+      "code": "es",
+      "bcp47": "es",
+      "name": "Español",
+      "english": "Spanish",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "many",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "es_MX",
+      "bcp47": "es-MX",
+      "name": "Español (México)",
+      "english": "Spanish (Mexico)",
+      "dir": "ltr",
+      "fallback": "es",
+      "aliases": [
+        "es-419",
+        "es-us",
+        "es-ar",
+        "es-co",
+        "es-cl",
+        "es-pe",
+        "es-ve"
+      ],
+      "derive": "latam",
+      "plural": [
+        "one",
+        "many",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "et_EE",
+      "bcp47": "et-EE",
+      "name": "Eesti",
+      "english": "Estonian",
+      "dir": "ltr",
+      "fallback": "en",
+      "aliases": [
+        "et"
+      ],
+      "plural": [
+        "one",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "eu",
+      "bcp47": "eu",
+      "name": "Euskara",
+      "english": "Basque",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "fa",
+      "bcp47": "fa",
+      "name": "فارسی",
+      "english": "Persian",
+      "dir": "rtl",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "fi",
+      "bcp47": "fi",
+      "name": "Suomi",
+      "english": "Finnish",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "fr",
+      "bcp47": "fr",
+      "name": "Français",
+      "english": "French",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "many",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "other"
+      ],
+      "ordinal": [
+        "one",
+        "other"
+      ]
+    },
+    {
+      "code": "ga",
+      "bcp47": "ga",
+      "name": "Gaeilge",
+      "english": "Irish",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "two",
+        "few",
+        "many",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "two",
+        "few",
+        "many",
+        "other"
+      ],
+      "ordinal": [
+        "one",
+        "other"
+      ]
+    },
+    {
+      "code": "gl",
+      "bcp47": "gl",
+      "name": "Galego",
+      "english": "Galician",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "hr",
+      "bcp47": "hr",
+      "name": "Hrvatski",
+      "english": "Croatian",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "few",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "few",
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "hu",
+      "bcp47": "hu",
+      "name": "Magyar",
+      "english": "Hungarian",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "other"
+      ],
+      "ordinal": [
+        "one",
+        "other"
+      ]
+    },
+    {
+      "code": "id",
+      "bcp47": "id",
+      "name": "Bahasa Indonesia",
+      "english": "Indonesian",
+      "dir": "ltr",
+      "fallback": "en",
+      "aliases": [
+        "in"
+      ],
+      "plural": [
+        "other"
+      ],
+      "pluralNeeds": [
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "is",
+      "bcp47": "is",
+      "name": "Íslenska",
+      "english": "Icelandic",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "it",
+      "bcp47": "it",
+      "name": "Italiano",
+      "english": "Italian",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "many",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "other"
+      ],
+      "ordinal": [
+        "many",
+        "other"
+      ]
+    },
+    {
+      "code": "ja",
+      "bcp47": "ja",
+      "name": "日本語",
+      "english": "Japanese",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "other"
+      ],
+      "pluralNeeds": [
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "ka",
+      "bcp47": "ka",
+      "name": "ქართული",
+      "english": "Georgian",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "other"
+      ],
+      "ordinal": [
+        "one",
+        "many",
+        "other"
+      ]
+    },
+    {
+      "code": "ko",
+      "bcp47": "ko",
+      "name": "한국어",
+      "english": "Korean",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "other"
+      ],
+      "pluralNeeds": [
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "lo",
+      "bcp47": "lo",
+      "name": "ລາວ",
+      "english": "Lao",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "other"
+      ],
+      "pluralNeeds": [
+        "other"
+      ],
+      "ordinal": [
+        "one",
+        "other"
+      ]
+    },
+    {
+      "code": "lt_LT",
+      "bcp47": "lt-LT",
+      "name": "Lietuvių",
+      "english": "Lithuanian",
+      "dir": "ltr",
+      "fallback": "en",
+      "aliases": [
+        "lt"
+      ],
+      "plural": [
+        "one",
+        "few",
+        "many",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "few",
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "mk",
+      "bcp47": "mk",
+      "name": "Македонски",
+      "english": "Macedonian",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "other"
+      ],
+      "ordinal": [
+        "one",
+        "two",
+        "many",
+        "other"
+      ]
+    },
+    {
+      "code": "mn",
+      "bcp47": "mn",
+      "name": "Монгол",
+      "english": "Mongolian",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "nb",
+      "bcp47": "nb",
+      "name": "Norsk bokmål",
+      "english": "Norwegian Bokmål",
+      "dir": "ltr",
+      "fallback": "en",
+      "aliases": [
+        "no",
+        "nn"
+      ],
+      "plural": [
+        "one",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "nl",
+      "bcp47": "nl",
+      "name": "Nederlands",
+      "english": "Dutch",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "pl",
+      "bcp47": "pl",
+      "name": "Polski",
+      "english": "Polish",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "few",
+        "many",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "few",
+        "many"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "pt_BR",
+      "bcp47": "pt-BR",
+      "name": "Português (Brasil)",
+      "english": "Portuguese (Brazil)",
+      "dir": "ltr",
+      "fallback": "en",
+      "aliases": [
+        "pt"
+      ],
+      "plural": [
+        "one",
+        "many",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "pt_PT",
+      "bcp47": "pt-PT",
+      "name": "Português (Portugal)",
+      "english": "Portuguese (Portugal)",
+      "dir": "ltr",
+      "fallback": "pt_BR",
+      "aliases": [
+        "pt-ao",
+        "pt-mz"
+      ],
+      "plural": [
+        "one",
+        "many",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "ro",
+      "bcp47": "ro",
+      "name": "Română",
+      "english": "Romanian",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "few",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "few",
+        "other"
+      ],
+      "ordinal": [
+        "one",
+        "other"
+      ]
+    },
+    {
+      "code": "ru",
+      "bcp47": "ru",
+      "name": "Русский",
+      "english": "Russian",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "few",
+        "many",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "few",
+        "many"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "sk",
+      "bcp47": "sk",
+      "name": "Slovenčina",
+      "english": "Slovak",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "few",
+        "many",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "few",
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "sl",
+      "bcp47": "sl",
+      "name": "Slovenščina",
+      "english": "Slovenian",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "two",
+        "few",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "two",
+        "few",
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "sr",
+      "bcp47": "sr",
+      "name": "Српски",
+      "english": "Serbian",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "few",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "few",
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "sv",
+      "bcp47": "sv",
+      "name": "Svenska",
+      "english": "Swedish",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "other"
+      ],
+      "ordinal": [
+        "one",
+        "other"
+      ]
+    },
+    {
+      "code": "sw",
+      "bcp47": "sw",
+      "name": "Kiswahili",
+      "english": "Swahili",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "th",
+      "bcp47": "th",
+      "name": "ไทย",
+      "english": "Thai",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "other"
+      ],
+      "pluralNeeds": [
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "tr",
+      "bcp47": "tr",
+      "name": "Türkçe",
+      "english": "Turkish",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "ug",
+      "bcp47": "ug",
+      "name": "ئۇيغۇرچە",
+      "english": "Uyghur",
+      "dir": "rtl",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "uk",
+      "bcp47": "uk",
+      "name": "Українська",
+      "english": "Ukrainian",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "few",
+        "many",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "few",
+        "many"
+      ],
+      "ordinal": [
+        "few",
+        "other"
+      ]
+    },
+    {
+      "code": "uz",
+      "bcp47": "uz",
+      "name": "Oʻzbekcha",
+      "english": "Uzbek",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "one",
+        "other"
+      ],
+      "pluralNeeds": [
+        "one",
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "vi",
+      "bcp47": "vi",
+      "name": "Tiếng Việt",
+      "english": "Vietnamese",
+      "dir": "ltr",
+      "fallback": "en",
+      "plural": [
+        "other"
+      ],
+      "pluralNeeds": [
+        "other"
+      ],
+      "ordinal": [
+        "one",
+        "other"
+      ]
+    },
+    {
+      "code": "zh_CN",
+      "bcp47": "zh-Hans-CN",
+      "name": "简体中文",
+      "english": "Chinese (Simplified)",
+      "dir": "ltr",
+      "fallback": "en",
+      "aliases": [
+        "zh-cn",
+        "zh-sg",
+        "zh-hans",
+        "zh"
+      ],
+      "plural": [
+        "other"
+      ],
+      "pluralNeeds": [
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "zh_HK",
+      "bcp47": "zh-Hant-HK",
+      "name": "繁體中文（香港）",
+      "english": "Chinese (Traditional, Hong Kong)",
+      "dir": "ltr",
+      "fallback": "zh_TW",
+      "aliases": [
+        "zh-hk",
+        "zh-mo"
+      ],
+      "plural": [
+        "other"
+      ],
+      "pluralNeeds": [
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    },
+    {
+      "code": "zh_TW",
+      "bcp47": "zh-Hant-TW",
+      "name": "繁體中文（台灣）",
+      "english": "Chinese (Traditional, Taiwan)",
+      "dir": "ltr",
+      "fallback": "en",
+      "aliases": [
+        "zh-tw",
+        "zh-hant"
+      ],
+      "plural": [
+        "other"
+      ],
+      "pluralNeeds": [
+        "other"
+      ],
+      "ordinal": [
+        "other"
+      ]
+    }
+  ]
+}

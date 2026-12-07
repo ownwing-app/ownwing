@@ -1,0 +1,355 @@
+# One release pipeline (tools/agent/design/workspace.md § 12): a version tag (v1.2.3, or v1.2.3-beta.1 for
+# a pre-release) tests and builds everything, signs and notarizes, sends the iPhone and the Mac App
+# Store builds to App Store Connect, and attaches the APK, the .dmg, the Windows installer,
+# SHA256SUMS and the update feeds (latest.json, appcast.xml) to the GitHub release.
+#
+# Each platform builds only when its folder and its secrets exist; otherwise `prepare` says why it
+# skips and the rest carries on. The secrets and variables: docs/releasing.md. What each platform's
+# folder must provide: tools/agent/runbooks/release.md.
+name: Release
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "An existing tag to build (v1.2.3)"
+        required: true
+      publish:
+        description: "Publish: the GitHub release and the App Store Connect uploads (off: build and test only)"
+        type: boolean
+        default: false
+concurrency:
+  group: release-${{ github.event.inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+env:
+  TAG: ${{ github.event.inputs.tag || github.ref_name }}
+  PUBLISH: ${{ github.event_name == 'push' || github.event.inputs.publish == 'true' }}
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      build_number: ${{ steps.version.outputs.build_number }}
+      prerelease: ${{ steps.version.outputs.prerelease }}
+      android: ${{ steps.targets.outputs.android }}
+      ios: ${{ steps.targets.outputs.ios }}
+      mac_github: ${{ steps.targets.outputs.mac_github }}
+      mac_appstore: ${{ steps.targets.outputs.mac_appstore }}
+      windows: ${{ steps.targets.outputs.windows }}
+      windows_signing: ${{ steps.targets.outputs.windows_signing }}
+      sparkle: ${{ steps.targets.outputs.sparkle }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ env.TAG }}" }
+      - name: Version from the tag
+        id: version
+        run: |
+          if ! [[ $TAG =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-(alpha|beta|rc)\.[0-9]+)?$ ]]; then
+            echo "::error::$TAG isn't a release tag (v1.2.3, or v1.2.3-beta.1)"; exit 1
+          fi
+          version=${TAG#v}
+          {
+            echo "version=$version"
+            echo "build_number=$(python3 tools/scripts/release/feeds.py --tag "$TAG" --repo "$GITHUB_REPOSITORY" --dir . --version-code)"
+            echo "prerelease=$([[ $version == *-* ]] && echo true || echo false)"
+          } >> "$GITHUB_OUTPUT"
+      - name: What builds, and why the rest skips
+        id: targets
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ASC_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          ASC_ISSUER: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          ASC_KEY: ${{ secrets.APP_STORE_CONNECT_API_KEY_BASE64 }}
+          DEVELOPER_ID: ${{ secrets.APPLE_DEVELOPER_ID_P12_BASE64 }}
+          SPARKLE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          TEAM: ${{ vars.APPLE_TEAM_ID }}
+          PREFIX: ${{ vars.OWNWING_BUNDLE_PREFIX }}
+          SIGNING_ACCOUNT: ${{ vars.TRUSTED_SIGNING_ACCOUNT }}
+        run: |
+          # decide <output> <name> <reason it skips, empty when it builds>
+          decide() {
+            if [ -z "$3" ]; then echo "$1=true" >> "$GITHUB_OUTPUT"; echo "- **$2**: builds" >> "$GITHUB_STEP_SUMMARY"
+            else echo "$1=false" >> "$GITHUB_OUTPUT"; echo "::notice title=$2 skipped::$3"; echo "- **$2**: skipped, $3" >> "$GITHUB_STEP_SUMMARY"; fi
+          }
+          apple=""
+          [ -n "$ASC_KEY_ID" ] && [ -n "$ASC_ISSUER" ] && [ -n "$ASC_KEY" ] || apple="no App Store Connect API key (APP_STORE_CONNECT_KEY_ID, APP_STORE_CONNECT_ISSUER_ID, APP_STORE_CONNECT_API_KEY_BASE64)"
+          [ -n "$apple" ] || { [ -n "$TEAM" ] && [ -n "$PREFIX" ]; } || apple="no APPLE_TEAM_ID or OWNWING_BUNDLE_PREFIX repository variable"
+          echo "## $TAG" >> "$GITHUB_STEP_SUMMARY"
+
+          r=""; [ -x clients/android/gradlew ] || r="no clients/android/gradlew yet"
+          [ -n "$r" ] || { [ -n "$ANDROID_KEYSTORE_BASE64" ] && [ -n "$ANDROID_KEYSTORE_PASSWORD" ] && [ -n "$ANDROID_KEY_ALIAS" ]; } || r="no signing keystore (ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS)"
+          decide android "Android APK" "$r"
+
+          r=""; [ -f clients/ios/project.yml ] || r="no clients/ios/project.yml"; [ -n "$r" ] || r=$apple
+          decide ios "iPhone (App Store Connect)" "$r"
+
+          mac=""; grep -q '^  OwnWingMac:' clients/ios/project.yml || mac="no OwnWingMac target in clients/ios/project.yml"; [ -n "$mac" ] || mac=$apple
+          r=$mac; [ -n "$r" ] || [ -n "$DEVELOPER_ID" ] || r="no Developer ID certificate (APPLE_DEVELOPER_ID_P12_BASE64)"
+          decide mac_github "Mac (notarized .dmg)" "$r"
+          decide mac_appstore "Mac App Store" "$mac"
+          r=""; [ -n "$SPARKLE_KEY" ] || r="no SPARKLE_PRIVATE_KEY: the .dmg ships without an appcast"
+          decide sparkle "Mac updates (Sparkle appcast)" "$r"
+
+          r=""; [ -f clients/desktop/windows/scripts/release.ps1 ] || r="no clients/desktop/windows/scripts/release.ps1 yet"
+          decide windows "Windows installer" "$r"
+          r=""; { [ -n "$AZURE_CLIENT_ID" ] && [ -n "$SIGNING_ACCOUNT" ]; } || r="unsigned (no Trusted Signing set up: AZURE_CLIENT_ID, TRUSTED_SIGNING_ACCOUNT)"
+          decide windows_signing "Windows signing" "$r"
+
+  test:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ env.TAG }}" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: The local checks (tools/scripts/agent/checks.sh)
+        env:
+          # the areas a stock runner can run; RELEASE_CHECK_AREAS (a repository variable) replaces them
+          AREAS: ${{ vars.RELEASE_CHECK_AREAS || 'auth swift sdk stack i18n website' }}
+          OWNWING_AGENT_CACHE: ${{ runner.temp }}/ownwing-agent
+        run: |
+          python -m pip install --quiet pyyaml
+          python3 tools/scripts/agent/docs-paths.py
+          # shellcheck disable=SC2086 # AREAS is a list
+          if ! tools/scripts/agent/checks.sh $AREAS; then
+            for f in "$OWNWING_AGENT_CACHE"/checks/*.log; do echo "::group::$(basename "$f")"; tail -n 80 "$f"; echo "::endgroup::"; done
+            exit 1
+          fi
+
+  images:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ env.TAG }}" }
+      - name: Every app's image builds (the stack, all profiles)
+        run: |
+          # the toolchain images the apps build from, as ./ownwing up makes them first
+          docker build -q -t photos-dev:1 apps/photos/dev
+          docker build -q -t files-dev:1 apps/files/dev
+          profiles=()
+          for p in $(docker compose --env-file .env.example config --profiles); do profiles+=(--profile "$p"); done
+          docker compose --env-file .env.example "${profiles[@]}" build
+
+  android:
+    needs: [prepare, test]
+    if: needs.prepare.outputs.android == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+      BUILD_NUMBER: ${{ needs.prepare.outputs.build_number }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ env.TAG }}" }
+      # the app's own build image (clients/android/dev/Dockerfile: its JDK and SDK), as CI builds it
+      - name: Build the release APK
+        run: |
+          tools/scripts/agent/android.sh -PownwingVersionName="$VERSION" -PownwingVersionCode="$BUILD_NUMBER" \
+            ${{ vars.ANDROID_RELEASE_TASK || ':app:assembleRelease' }}
+      - name: Sign it (apksigner, the release keystore)
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD || secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          apk=$(find clients/android -path '*/outputs/apk/*' -name '*release*.apk' | sort | head -1)
+          [ -n "$apk" ] || { echo "::error::no release APK under clients/android/**/outputs/apk/"; exit 1; }
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
+          mkdir -p dist
+          # the build image's build-tools: the runner has no Android SDK of its own here
+          image="ownwing-android-dev:$(sha256sum clients/android/dev/Dockerfile | cut -c1-12)"
+          docker run --rm -v "$PWD":/repo -v "$RUNNER_TEMP":/keys -w /repo -u "$(id -u):$(id -g)" \
+            -e ANDROID_KEYSTORE_PASSWORD -e ANDROID_KEY_ALIAS -e ANDROID_KEY_PASSWORD \
+            -e APK="$apk" -e OUT="dist/OwnWing-$VERSION.apk" "$image" bash -c '
+              set -e; bt=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+              "$bt/zipalign" -p -f 4 "$APK" /tmp/aligned.apk
+              "$bt/apksigner" sign --ks /keys/release.jks --ks-pass env:ANDROID_KEYSTORE_PASSWORD \
+                --ks-key-alias "$ANDROID_KEY_ALIAS" --key-pass env:ANDROID_KEY_PASSWORD --out "$OUT" /tmp/aligned.apk
+              "$bt/apksigner" verify --print-certs "$OUT"'
+          rm -f "$RUNNER_TEMP/release.jks"
+      - uses: actions/upload-artifact@v4
+        with: { name: release-android, path: dist/, if-no-files-found: error }
+
+  ios:
+    needs: [prepare, test]
+    if: needs.prepare.outputs.ios == 'true'
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+      BUILD_NUMBER: ${{ needs.prepare.outputs.build_number }}
+      APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+      OWNWING_BUNDLE_PREFIX: ${{ vars.OWNWING_BUNDLE_PREFIX }}
+      APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+      APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+      APP_STORE_CONNECT_API_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_API_KEY_BASE64 }}
+      APPLE_DISTRIBUTION_P12_BASE64: ${{ secrets.APPLE_DISTRIBUTION_P12_BASE64 }}
+      APPLE_DISTRIBUTION_P12_PASSWORD: ${{ secrets.APPLE_DISTRIBUTION_P12_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ env.TAG }}" }
+      - run: tools/scripts/release/apple.sh setup
+      - name: Archive and upload to App Store Connect (TestFlight)
+        run: tools/scripts/release/apple.sh build clients/ios OwnWing ios app-store-connect "$RUNNER_TEMP/ios"
+      - if: always()
+        run: tools/scripts/release/apple.sh cleanup
+
+  mac-appstore:
+    needs: [prepare, test]
+    if: needs.prepare.outputs.mac_appstore == 'true'
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+      BUILD_NUMBER: ${{ needs.prepare.outputs.build_number }}
+      APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+      OWNWING_BUNDLE_PREFIX: ${{ vars.OWNWING_BUNDLE_PREFIX }}
+      APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+      APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+      APP_STORE_CONNECT_API_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_API_KEY_BASE64 }}
+      APPLE_DISTRIBUTION_P12_BASE64: ${{ secrets.APPLE_DISTRIBUTION_P12_BASE64 }}
+      APPLE_DISTRIBUTION_P12_PASSWORD: ${{ secrets.APPLE_DISTRIBUTION_P12_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ env.TAG }}" }
+      - run: tools/scripts/release/apple.sh setup
+      - name: Archive the Mac app (OwnWingMac, decision 0018) and upload to App Store Connect
+        run: tools/scripts/release/apple.sh build clients/ios "${{ vars.MAC_SCHEME || 'OwnWingMac' }}" macos app-store-connect "$RUNNER_TEMP/mac-appstore"
+      - if: always()
+        run: tools/scripts/release/apple.sh cleanup
+
+  mac-github:
+    needs: [prepare, test]
+    if: needs.prepare.outputs.mac_github == 'true'
+    runs-on: macos-15
+    timeout-minutes: 75
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+      BUILD_NUMBER: ${{ needs.prepare.outputs.build_number }}
+      APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+      OWNWING_BUNDLE_PREFIX: ${{ vars.OWNWING_BUNDLE_PREFIX }}
+      OWNWING_UPDATE_FEED: https://github.com/${{ github.repository }}/releases/latest/download/appcast.xml
+      APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+      APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+      APP_STORE_CONNECT_API_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_API_KEY_BASE64 }}
+      APPLE_DEVELOPER_ID_P12_BASE64: ${{ secrets.APPLE_DEVELOPER_ID_P12_BASE64 }}
+      APPLE_DEVELOPER_ID_P12_PASSWORD: ${{ secrets.APPLE_DEVELOPER_ID_P12_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ env.TAG }}" }
+      - run: tools/scripts/release/apple.sh setup
+      - name: Archive the Mac app with the Developer ID
+        run: tools/scripts/release/apple.sh build clients/ios "${{ vars.MAC_SCHEME || 'OwnWingMac' }}" macos developer-id "$RUNNER_TEMP/mac-github"
+      - name: The .dmg, notarized and stapled
+        run: |
+          app=$(find "$RUNNER_TEMP/mac-github" -maxdepth 1 -name '*.app' | head -1)
+          [ -n "$app" ] || { echo "::error::the export left no .app"; exit 1; }
+          tools/scripts/release/apple.sh dmg "$app" "dist/OwnWing-$VERSION.dmg"
+      - name: Sparkle's signature for the appcast
+        if: needs.prepare.outputs.sparkle == 'true'
+        env:
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        run: tools/scripts/release/apple.sh sparkle "dist/OwnWing-$VERSION.dmg" dist/sparkle.txt
+      - if: always()
+        run: tools/scripts/release/apple.sh cleanup
+      - uses: actions/upload-artifact@v4
+        with: { name: release-mac, path: dist/, if-no-files-found: error }
+
+  windows:
+    needs: [prepare, test]
+    if: needs.prepare.outputs.windows == 'true'
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+      BUILD_NUMBER: ${{ needs.prepare.outputs.build_number }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ env.TAG }}" }
+      - name: Build the app and its installer (clients/desktop/windows/scripts/release.ps1)
+        shell: pwsh
+        run: ./clients/desktop/windows/scripts/release.ps1 -Version $env:VERSION -BuildNumber $env:BUILD_NUMBER -OutDir "$env:GITHUB_WORKSPACE/dist"
+      # Signing, later: Microsoft's Trusted Signing (docs/releasing.md § Windows signing). Until its
+      # secrets exist the installer ships unsigned and SmartScreen warns once.
+      - name: Sign with Trusted Signing
+        if: needs.prepare.outputs.windows_signing == 'true'
+        uses: azure/trusted-signing-action@v0.5.1
+        with:
+          azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          azure-client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          azure-client-secret: ${{ secrets.AZURE_CLIENT_SECRET }}
+          endpoint: ${{ vars.TRUSTED_SIGNING_ENDPOINT }}
+          trusted-signing-account-name: ${{ vars.TRUSTED_SIGNING_ACCOUNT }}
+          certificate-profile-name: ${{ vars.TRUSTED_SIGNING_PROFILE }}
+          files-folder: ${{ github.workspace }}\dist
+          files-folder-filter: exe,msi,msix
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+      - name: One installer
+        shell: bash
+        run: |
+          n=$(find dist -maxdepth 1 \( -name '*.exe' -o -name '*.msi' -o -name '*.msix' \) | wc -l)
+          [ "$n" -eq 1 ] || { echo "::error::release.ps1 must leave exactly one installer in dist/ (found $n)"; ls -la dist; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with: { name: release-windows, path: dist/, if-no-files-found: error }
+
+  release:
+    needs: [prepare, test, images, android, ios, mac-appstore, mac-github, windows]
+    # every job that ran passed; the ones that skipped are fine
+    if: >-
+      always() && needs.prepare.result == 'success' && needs.test.result == 'success' && needs.images.result == 'success'
+      && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ env.TAG }}" }
+      - uses: actions/download-artifact@v4
+        with: { pattern: release-*, path: dist, merge-multiple: true }
+      - name: SHA256SUMS, latest.json and the appcast
+        run: |
+          mkdir -p dist
+          sparkle=(); [ ! -f dist/sparkle.txt ] || sparkle=(--sparkle dist/sparkle.txt)
+          python3 tools/scripts/release/feeds.py --tag "$TAG" --repo "$GITHUB_REPOSITORY" --dir dist "${sparkle[@]}" \
+            --mac-min "${{ vars.MAC_MIN_SYSTEM || '26.0' }}"
+          rm -f dist/sparkle.txt
+          ls -la dist
+          cat dist/SHA256SUMS
+      - name: The GitHub release
+        if: env.PUBLISH == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRERELEASE: ${{ needs.prepare.outputs.prerelease }}
+        run: |
+          # the notes: docs/launch/release-notes/<tag>.md when the release has some, else GitHub's
+          notes=docs/launch/release-notes/$TAG.md
+          if [ -f "$notes" ]; then flags=(--verify-tag --title "OwnWing ${TAG#v}" --notes-file "$notes")
+          else flags=(--verify-tag --title "OwnWing ${TAG#v}" --generate-notes); fi
+          [ "$PRERELEASE" != true ] || flags+=(--prerelease)
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber
+          else
+            gh release create "$TAG" "${flags[@]}" dist/*
+          fi
+      - name: Not published
+        if: env.PUBLISH != 'true'
+        run: echo "::notice::built and tested $TAG without publishing (workflow_dispatch with publish off)"
+      - uses: actions/upload-artifact@v4
+        if: env.PUBLISH != 'true'
+        with: { name: release-dry-run, path: dist/ }

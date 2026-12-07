@@ -1,0 +1,2145 @@
+{
+  "app": "calendar",
+  "prompts": [
+    {
+      "arguments": [
+        {
+          "description": "The first day (YYYY-MM-DD); default today",
+          "name": "from",
+          "required": false
+        }
+      ],
+      "description": "Plan my week: what is on, what is free, what clashes, what to move.",
+      "name": "plan_my_week",
+      "title": "Plan my week"
+    },
+    {
+      "arguments": [
+        {
+          "description": "Who comes, by name; default the whole family",
+          "name": "people",
+          "required": false
+        },
+        {
+          "description": "How long, in minutes (default 120)",
+          "name": "minutes",
+          "required": false
+        },
+        {
+          "description": "How many days ahead to look (default 14)",
+          "name": "days",
+          "required": false
+        }
+      ],
+      "description": "Find a time for dinner with the family (or some people) and offer to put it in the calendar.",
+      "name": "find_time_for_dinner",
+      "title": "Find time for dinner with the family"
+    }
+  ],
+  "resourceTemplates": [
+    {
+      "description": "One event as JSON (id <owner>/<calendar>/<name>, percent-encoded).",
+      "mimeType": "application/json",
+      "name": "An event",
+      "uriTemplate": "ownwing://calendar/event/{id}"
+    },
+    {
+      "description": "A calendar and its events in the next 30 days, as JSON (id <owner>/<calendar>, percent-encoded).",
+      "mimeType": "application/json",
+      "name": "A calendar",
+      "uriTemplate": "ownwing://calendar/calendar/{id}"
+    }
+  ],
+  "tools": [
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "The calendars this person can see: their own, the family's, those shared with them and subscriptions, each with its id (<owner>/<calendar>), colour, the person's role (owner, editor, viewer) and whether it is read-only. Holidays and Birthdays show as read-only calendars.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "list_calendars",
+      "outputSchema": {
+        "properties": {
+          "calendars": {
+            "items": {
+              "properties": {
+                "color": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                },
+                "family": {
+                  "type": "boolean"
+                },
+                "hidden": {
+                  "type": "boolean"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "readonly": {
+                  "type": "boolean"
+                },
+                "role": {
+                  "enum": [
+                    "owner",
+                    "editor",
+                    "viewer"
+                  ],
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "role"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "calendars"
+        ],
+        "type": "object"
+      },
+      "title": "List calendars"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "The events between two times, repeats expanded into their occurrences, sorted by start. Covers the person's calendars (not the ones they hid), the family's, shared ones, invitations they haven't declined, holidays and birthdays. Without `from` it starts now; without `to` it ends a week later. Ranges are RFC 3339 times or dates, at most three years.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "calendars": {
+            "description": "Only these calendars (ids from list_calendars)",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "from": {
+            "description": "Start of the range (RFC 3339 or YYYY-MM-DD); default now",
+            "type": "string"
+          },
+          "to": {
+            "description": "End of the range; default a week after `from`",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "list_events",
+      "outputSchema": {
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "events": {
+            "items": {
+              "properties": {
+                "alerts": {
+                  "items": {
+                    "properties": {
+                      "before": {
+                        "description": "Seconds before the start",
+                        "type": "integer"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "allDay": {
+                  "type": "boolean"
+                },
+                "attendees": {
+                  "items": {
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "status": {
+                        "type": "string"
+                      },
+                      "sub": {
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "busy": {
+                  "type": "boolean"
+                },
+                "calendar": {
+                  "description": "The calendar's id: <owner>/<calendar>",
+                  "type": "string"
+                },
+                "end": {
+                  "description": "RFC 3339 UTC (exclusive date for all-day)",
+                  "type": "string"
+                },
+                "etag": {
+                  "description": "Pass as `etag` to update_event to refuse a change made meanwhile",
+                  "type": "string"
+                },
+                "id": {
+                  "description": "The event's id: <owner>/<calendar>/<name>",
+                  "type": "string"
+                },
+                "location": {
+                  "type": "string"
+                },
+                "myStatus": {
+                  "description": "This person's answer when invited: needs-action, accepted, tentative, declined",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "notes": {
+                  "type": "string"
+                },
+                "occurrence": {
+                  "description": "For one occurrence of a repeating event: when it starts",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "organizer": {
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "readonly": {
+                  "type": "boolean"
+                },
+                "rrule": {
+                  "description": "The repeat rule (RFC 5545 RRULE value)",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "start": {
+                  "description": "RFC 3339 UTC, or YYYY-MM-DD for an all-day event",
+                  "type": "string"
+                },
+                "timeZone": {
+                  "description": "IANA zone the event is kept in",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "title": {
+                  "type": "string"
+                },
+                "uid": {
+                  "type": "string"
+                },
+                "updated": {
+                  "type": [
+                    "string",
+                    "integer",
+                    "null"
+                  ]
+                },
+                "updatedBy": {
+                  "description": "When the last change was an agent's: \"Alice, through Claude Code\"",
+                  "type": "string"
+                },
+                "uri": {
+                  "description": "The event as a resource",
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "start",
+                "end"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "events"
+        ],
+        "type": "object"
+      },
+      "title": "List events in a range"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "One event with everything it holds: time zone, repeat rule, alerts, organizer, attendees and their answers, who changed it last. For a repeating event this is the series.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "The event's id (<owner>/<calendar>/<name>)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "get_event",
+      "outputSchema": {
+        "properties": {
+          "event": {
+            "properties": {
+              "alerts": {
+                "items": {
+                  "properties": {
+                    "before": {
+                      "description": "Seconds before the start",
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "allDay": {
+                "type": "boolean"
+              },
+              "attendees": {
+                "items": {
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "sub": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "busy": {
+                "type": "boolean"
+              },
+              "calendar": {
+                "description": "The calendar's id: <owner>/<calendar>",
+                "type": "string"
+              },
+              "end": {
+                "description": "RFC 3339 UTC (exclusive date for all-day)",
+                "type": "string"
+              },
+              "etag": {
+                "description": "Pass as `etag` to update_event to refuse a change made meanwhile",
+                "type": "string"
+              },
+              "id": {
+                "description": "The event's id: <owner>/<calendar>/<name>",
+                "type": "string"
+              },
+              "location": {
+                "type": "string"
+              },
+              "myStatus": {
+                "description": "This person's answer when invited: needs-action, accepted, tentative, declined",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "notes": {
+                "type": "string"
+              },
+              "occurrence": {
+                "description": "For one occurrence of a repeating event: when it starts",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "organizer": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "readonly": {
+                "type": "boolean"
+              },
+              "rrule": {
+                "description": "The repeat rule (RFC 5545 RRULE value)",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "start": {
+                "description": "RFC 3339 UTC, or YYYY-MM-DD for an all-day event",
+                "type": "string"
+              },
+              "timeZone": {
+                "description": "IANA zone the event is kept in",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "title": {
+                "type": "string"
+              },
+              "uid": {
+                "type": "string"
+              },
+              "updated": {
+                "type": [
+                  "string",
+                  "integer",
+                  "null"
+                ]
+              },
+              "updatedBy": {
+                "description": "When the last change was an agent's: \"Alice, through Claude Code\"",
+                "type": "string"
+              },
+              "uri": {
+                "description": "The event as a resource",
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "start",
+              "end"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "event"
+        ],
+        "type": "object"
+      },
+      "title": "Read an event"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Make an event in a calendar (default: the person's own). Needs `title`, `start` and `end` (an all-day event: dates, with allDay true, `end` the day after the last day). Inviting people (`attendees`, ids from list_people) writes the invitation for them to answer. Returns the new event.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "alerts": {
+            "description": "Replaces the alerts",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "before": {
+                  "description": "Seconds before the start",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "before"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "allDay": {
+            "description": "A whole day or days: start and end are dates",
+            "type": "boolean"
+          },
+          "attendees": {
+            "description": "People of the household to invite, by id (list_people); replaces the invitations",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "busy": {
+            "description": "Shows the person as busy (default true)",
+            "type": "boolean"
+          },
+          "calendar": {
+            "description": "The calendar's id (<owner>/<calendar>); default the person's own calendar",
+            "type": "string"
+          },
+          "end": {
+            "description": "RFC 3339 UTC; for an all-day event the day after the last day",
+            "type": "string"
+          },
+          "location": {
+            "description": "Where",
+            "type": "string"
+          },
+          "notes": {
+            "description": "Details",
+            "type": "string"
+          },
+          "rrule": {
+            "description": "Repeat rule, e.g. FREQ=WEEKLY;BYDAY=MO,WE; null stops repeating",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "start": {
+            "description": "RFC 3339 UTC (2026-12-04T15:00:00Z), or YYYY-MM-DD with allDay",
+            "type": "string"
+          },
+          "timeZone": {
+            "description": "IANA zone to keep it in and repeat it by (America/Toronto); null for floating UTC",
+            "type": "string"
+          },
+          "title": {
+            "description": "What it is called",
+            "type": "string"
+          },
+          "url": {
+            "description": "A link",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "start",
+          "end"
+        ],
+        "type": "object"
+      },
+      "name": "create_event",
+      "outputSchema": {
+        "properties": {
+          "event": {
+            "properties": {
+              "alerts": {
+                "items": {
+                  "properties": {
+                    "before": {
+                      "description": "Seconds before the start",
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "allDay": {
+                "type": "boolean"
+              },
+              "attendees": {
+                "items": {
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "sub": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "busy": {
+                "type": "boolean"
+              },
+              "calendar": {
+                "description": "The calendar's id: <owner>/<calendar>",
+                "type": "string"
+              },
+              "end": {
+                "description": "RFC 3339 UTC (exclusive date for all-day)",
+                "type": "string"
+              },
+              "etag": {
+                "description": "Pass as `etag` to update_event to refuse a change made meanwhile",
+                "type": "string"
+              },
+              "id": {
+                "description": "The event's id: <owner>/<calendar>/<name>",
+                "type": "string"
+              },
+              "location": {
+                "type": "string"
+              },
+              "myStatus": {
+                "description": "This person's answer when invited: needs-action, accepted, tentative, declined",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "notes": {
+                "type": "string"
+              },
+              "occurrence": {
+                "description": "For one occurrence of a repeating event: when it starts",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "organizer": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "readonly": {
+                "type": "boolean"
+              },
+              "rrule": {
+                "description": "The repeat rule (RFC 5545 RRULE value)",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "start": {
+                "description": "RFC 3339 UTC, or YYYY-MM-DD for an all-day event",
+                "type": "string"
+              },
+              "timeZone": {
+                "description": "IANA zone the event is kept in",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "title": {
+                "type": "string"
+              },
+              "uid": {
+                "type": "string"
+              },
+              "updated": {
+                "type": [
+                  "string",
+                  "integer",
+                  "null"
+                ]
+              },
+              "updatedBy": {
+                "description": "When the last change was an agent's: \"Alice, through Claude Code\"",
+                "type": "string"
+              },
+              "uri": {
+                "description": "The event as a resource",
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "start",
+              "end"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "event"
+        ],
+        "type": "object"
+      },
+      "title": "Create an event"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Change fields of an event; what you leave out stays. For one occurrence of a repeating event pass `scope` \"this\" and `occurrence` (the occurrence's start from list_events); otherwise the whole series changes. `calendar` moves it to another calendar. Pass the `etag` you read to refuse the change if someone edited it meanwhile (conflict). Returns the event.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "alerts": {
+            "description": "Replaces the alerts",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "before": {
+                  "description": "Seconds before the start",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "before"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "allDay": {
+            "description": "A whole day or days: start and end are dates",
+            "type": "boolean"
+          },
+          "attendees": {
+            "description": "People of the household to invite, by id (list_people); replaces the invitations",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "busy": {
+            "description": "Shows the person as busy (default true)",
+            "type": "boolean"
+          },
+          "calendar": {
+            "description": "Move it to this calendar (<owner>/<calendar>)",
+            "type": "string"
+          },
+          "end": {
+            "description": "RFC 3339 UTC; for an all-day event the day after the last day",
+            "type": "string"
+          },
+          "etag": {
+            "description": "The etag you read",
+            "type": "string"
+          },
+          "id": {
+            "description": "The event's id (<owner>/<calendar>/<name>)",
+            "type": "string"
+          },
+          "location": {
+            "description": "Where",
+            "type": "string"
+          },
+          "notes": {
+            "description": "Details",
+            "type": "string"
+          },
+          "occurrence": {
+            "description": "The occurrence's start, for scope this",
+            "type": "string"
+          },
+          "rrule": {
+            "description": "Repeat rule, e.g. FREQ=WEEKLY;BYDAY=MO,WE; null stops repeating",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scope": {
+            "description": "this: one occurrence (needs occurrence); all (default)",
+            "enum": [
+              "this",
+              "all"
+            ],
+            "type": "string"
+          },
+          "start": {
+            "description": "RFC 3339 UTC (2026-12-04T15:00:00Z), or YYYY-MM-DD with allDay",
+            "type": "string"
+          },
+          "timeZone": {
+            "description": "IANA zone to keep it in and repeat it by (America/Toronto); null for floating UTC",
+            "type": "string"
+          },
+          "title": {
+            "description": "What it is called",
+            "type": "string"
+          },
+          "url": {
+            "description": "A link",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "update_event",
+      "outputSchema": {
+        "properties": {
+          "event": {
+            "properties": {
+              "alerts": {
+                "items": {
+                  "properties": {
+                    "before": {
+                      "description": "Seconds before the start",
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "allDay": {
+                "type": "boolean"
+              },
+              "attendees": {
+                "items": {
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "sub": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "busy": {
+                "type": "boolean"
+              },
+              "calendar": {
+                "description": "The calendar's id: <owner>/<calendar>",
+                "type": "string"
+              },
+              "end": {
+                "description": "RFC 3339 UTC (exclusive date for all-day)",
+                "type": "string"
+              },
+              "etag": {
+                "description": "Pass as `etag` to update_event to refuse a change made meanwhile",
+                "type": "string"
+              },
+              "id": {
+                "description": "The event's id: <owner>/<calendar>/<name>",
+                "type": "string"
+              },
+              "location": {
+                "type": "string"
+              },
+              "myStatus": {
+                "description": "This person's answer when invited: needs-action, accepted, tentative, declined",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "notes": {
+                "type": "string"
+              },
+              "occurrence": {
+                "description": "For one occurrence of a repeating event: when it starts",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "organizer": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "readonly": {
+                "type": "boolean"
+              },
+              "rrule": {
+                "description": "The repeat rule (RFC 5545 RRULE value)",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "start": {
+                "description": "RFC 3339 UTC, or YYYY-MM-DD for an all-day event",
+                "type": "string"
+              },
+              "timeZone": {
+                "description": "IANA zone the event is kept in",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "title": {
+                "type": "string"
+              },
+              "uid": {
+                "type": "string"
+              },
+              "updated": {
+                "type": [
+                  "string",
+                  "integer",
+                  "null"
+                ]
+              },
+              "updatedBy": {
+                "description": "When the last change was an agent's: \"Alice, through Claude Code\"",
+                "type": "string"
+              },
+              "uri": {
+                "description": "The event as a resource",
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "start",
+              "end"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "event"
+        ],
+        "type": "object"
+      },
+      "title": "Change an event"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Delete an event for good (a calendar's event file: there is no trash), or with scope \"this\" and `occurrence` only that occurrence of a repeating event. Only in calendars the person may edit.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "The event's id (<owner>/<calendar>/<name>)",
+            "type": "string"
+          },
+          "occurrence": {
+            "description": "The occurrence's start, for scope this",
+            "type": "string"
+          },
+          "scope": {
+            "enum": [
+              "this",
+              "all"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "delete_event",
+      "outputSchema": {
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "type": "object"
+      },
+      "title": "Delete an event"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Events others in the household invited this person to and they haven't answered yet (needs-action), still ahead. Answer one with respond_invitation.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "list_invitations",
+      "outputSchema": {
+        "properties": {
+          "invitations": {
+            "items": {
+              "properties": {
+                "alerts": {
+                  "items": {
+                    "properties": {
+                      "before": {
+                        "description": "Seconds before the start",
+                        "type": "integer"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "allDay": {
+                  "type": "boolean"
+                },
+                "attendees": {
+                  "items": {
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "status": {
+                        "type": "string"
+                      },
+                      "sub": {
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "busy": {
+                  "type": "boolean"
+                },
+                "calendar": {
+                  "description": "The calendar's id: <owner>/<calendar>",
+                  "type": "string"
+                },
+                "end": {
+                  "description": "RFC 3339 UTC (exclusive date for all-day)",
+                  "type": "string"
+                },
+                "etag": {
+                  "description": "Pass as `etag` to update_event to refuse a change made meanwhile",
+                  "type": "string"
+                },
+                "id": {
+                  "description": "The event's id: <owner>/<calendar>/<name>",
+                  "type": "string"
+                },
+                "location": {
+                  "type": "string"
+                },
+                "myStatus": {
+                  "description": "This person's answer when invited: needs-action, accepted, tentative, declined",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "notes": {
+                  "type": "string"
+                },
+                "occurrence": {
+                  "description": "For one occurrence of a repeating event: when it starts",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "organizer": {
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "readonly": {
+                  "type": "boolean"
+                },
+                "rrule": {
+                  "description": "The repeat rule (RFC 5545 RRULE value)",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "start": {
+                  "description": "RFC 3339 UTC, or YYYY-MM-DD for an all-day event",
+                  "type": "string"
+                },
+                "timeZone": {
+                  "description": "IANA zone the event is kept in",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "title": {
+                  "type": "string"
+                },
+                "uid": {
+                  "type": "string"
+                },
+                "updated": {
+                  "type": [
+                    "string",
+                    "integer",
+                    "null"
+                  ]
+                },
+                "updatedBy": {
+                  "description": "When the last change was an agent's: \"Alice, through Claude Code\"",
+                  "type": "string"
+                },
+                "uri": {
+                  "description": "The event as a resource",
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "start",
+                "end"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "invitations"
+        ],
+        "type": "object"
+      },
+      "title": "List invitations"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Accept, decline or answer maybe (tentative) to an event this person was invited to; the answer is written into the organizer's event. Returns the event.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "The event's id, from list_invitations",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "accepted",
+              "declined",
+              "tentative"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status"
+        ],
+        "type": "object"
+      },
+      "name": "respond_invitation",
+      "outputSchema": {
+        "properties": {
+          "event": {
+            "properties": {
+              "alerts": {
+                "items": {
+                  "properties": {
+                    "before": {
+                      "description": "Seconds before the start",
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "allDay": {
+                "type": "boolean"
+              },
+              "attendees": {
+                "items": {
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "sub": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "busy": {
+                "type": "boolean"
+              },
+              "calendar": {
+                "description": "The calendar's id: <owner>/<calendar>",
+                "type": "string"
+              },
+              "end": {
+                "description": "RFC 3339 UTC (exclusive date for all-day)",
+                "type": "string"
+              },
+              "etag": {
+                "description": "Pass as `etag` to update_event to refuse a change made meanwhile",
+                "type": "string"
+              },
+              "id": {
+                "description": "The event's id: <owner>/<calendar>/<name>",
+                "type": "string"
+              },
+              "location": {
+                "type": "string"
+              },
+              "myStatus": {
+                "description": "This person's answer when invited: needs-action, accepted, tentative, declined",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "notes": {
+                "type": "string"
+              },
+              "occurrence": {
+                "description": "For one occurrence of a repeating event: when it starts",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "organizer": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "readonly": {
+                "type": "boolean"
+              },
+              "rrule": {
+                "description": "The repeat rule (RFC 5545 RRULE value)",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "start": {
+                "description": "RFC 3339 UTC, or YYYY-MM-DD for an all-day event",
+                "type": "string"
+              },
+              "timeZone": {
+                "description": "IANA zone the event is kept in",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "title": {
+                "type": "string"
+              },
+              "uid": {
+                "type": "string"
+              },
+              "updated": {
+                "type": [
+                  "string",
+                  "integer",
+                  "null"
+                ]
+              },
+              "updatedBy": {
+                "description": "When the last change was an agent's: \"Alice, through Claude Code\"",
+                "type": "string"
+              },
+              "uri": {
+                "description": "The event as a resource",
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "start",
+              "end"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "event"
+        ],
+        "type": "object"
+      },
+      "title": "Answer an invitation"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "When people of the household are busy in a range: their timed busy events and the family's they attend, without titles. All-day and \"free\" events don't count. People are ids or usernames from list_people; the person asking is always included.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "from": {
+            "description": "Start (RFC 3339); default now",
+            "type": "string"
+          },
+          "people": {
+            "description": "Usernames or ids (list_people)",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "to": {
+            "description": "End; default a week later",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "free_busy",
+      "outputSchema": {
+        "properties": {
+          "people": {
+            "items": {
+              "properties": {
+                "busy": {
+                  "items": {
+                    "properties": {
+                      "end": {
+                        "type": "string"
+                      },
+                      "start": {
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "sub": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "people"
+        ],
+        "type": "object"
+      },
+      "title": "When people are busy"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "The people of the household who use calendars, with the ids that invitations, sharing and free_busy take.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "list_people",
+      "outputSchema": {
+        "properties": {
+          "people": {
+            "items": {
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "sub": {
+                  "type": "string"
+                },
+                "username": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sub",
+                "username",
+                "name"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "people"
+        ],
+        "type": "object"
+      },
+      "title": "List the household"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Change who a calendar is shared with. Each grant names a person (username or id) or the whole household and a role: viewer, editor, or none to stop sharing; the others stay as they were. Only the owner may share, and not the family's calendar. Without grants it just returns the current ones.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "calendar": {
+            "description": "The calendar's id (<owner>/<calendar>)",
+            "type": "string"
+          },
+          "grants": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "family": {
+                  "description": "true for everyone in the household",
+                  "type": "boolean"
+                },
+                "person": {
+                  "description": "A username or person id (list_people)",
+                  "type": "string"
+                },
+                "role": {
+                  "description": "none stops sharing with them",
+                  "enum": [
+                    "viewer",
+                    "editor",
+                    "none"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "role"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "calendar"
+        ],
+        "type": "object"
+      },
+      "name": "share_calendar",
+      "outputSchema": {
+        "properties": {
+          "grants": {
+            "items": {
+              "properties": {
+                "grantee": {
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "person",
+                        "family"
+                      ],
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "sub": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "role": {
+                  "enum": [
+                    "viewer",
+                    "editor"
+                  ],
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "grants"
+        ],
+        "type": "object"
+      },
+      "title": "Share a calendar"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Add a calendar that follows an .ics address (https:// or webcal://): the server fetches it now and refreshes it every hour. It is read-only. Returns the new calendar.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "color": {
+            "description": "#RRGGBB",
+            "type": "string"
+          },
+          "name": {
+            "description": "A name; default the calendar's own",
+            "type": "string"
+          },
+          "url": {
+            "description": "The address (https://… or webcal://…)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "type": "object"
+      },
+      "name": "subscribe_ics",
+      "outputSchema": {
+        "properties": {
+          "calendar": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "calendar"
+        ],
+        "type": "object"
+      },
+      "title": "Subscribe to an .ics address"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Add the events in iCalendar text (up to 5 MB) to one of the person's calendars; an event whose UID is there already is replaced. Returns how many were imported and skipped.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "calendar": {
+            "description": "The calendar's id (<owner>/<calendar>), one the person may edit",
+            "type": "string"
+          },
+          "ics": {
+            "description": "The .ics file's text (BEGIN:VCALENDAR …)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "calendar",
+          "ics"
+        ],
+        "type": "object"
+      },
+      "name": "import_ics",
+      "outputSchema": {
+        "properties": {
+          "imported": {
+            "type": "integer"
+          },
+          "skipped": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "imported",
+          "skipped"
+        ],
+        "type": "object"
+      },
+      "title": "Import .ics text"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Find events by the words in their title, place or notes (two letters at least), across every calendar the person sees. Newest first. Returns summaries: read one with get_event.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "description": "At most this many (default 20)",
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "query": {
+            "description": "Words to look for",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "name": "search",
+      "outputSchema": {
+        "properties": {
+          "app": {
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "properties": {
+                "date": {
+                  "description": "ms since 1970",
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "id": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "subtitle": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "kind"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "title": "Search events"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Find slots of a given length when everyone is free: you and the `people` (or the whole household with `family`), from their timed busy events, inside daily hours (default 8:00 to 21:00 local). Returns up to `limit` slots, earliest first. It only looks: create the event with create_event once the person chose.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "earliest_hour": {
+            "description": "No slot starts before this local hour (default 8)",
+            "maximum": 23,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "family": {
+            "description": "Include everyone in the household",
+            "type": "boolean"
+          },
+          "from": {
+            "description": "Start of the search (RFC 3339 or date); default now",
+            "type": "string"
+          },
+          "latest_hour": {
+            "description": "No slot ends after this local hour (default 21)",
+            "maximum": 24,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "limit": {
+            "description": "At most this many slots (default 10)",
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "minutes": {
+            "description": "How long it must last",
+            "maximum": 1440,
+            "minimum": 5,
+            "type": "integer"
+          },
+          "people": {
+            "description": "Usernames or ids (list_people); you are always included",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "timezone": {
+            "description": "IANA zone for the daily hours; default the server's",
+            "type": "string"
+          },
+          "to": {
+            "description": "End of the search; default two weeks after `from`",
+            "type": "string"
+          },
+          "weekdays_only": {
+            "description": "Skip Saturdays and Sundays",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "minutes"
+        ],
+        "type": "object"
+      },
+      "name": "find_free_time",
+      "outputSchema": {
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "people": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "slots": {
+            "items": {
+              "properties": {
+                "end": {
+                  "type": "string"
+                },
+                "minutes": {
+                  "type": "integer"
+                },
+                "start": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "start",
+                "end",
+                "minutes"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "slots",
+          "count"
+        ],
+        "type": "object"
+      },
+      "title": "Find a time everyone is free"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Collect what planning a week needs: for each of seven days the events, the reminders due (overdue ones on the first day), the free blocks of 30 minutes or more inside the day's hours, and the conflicts (timed events that overlap). Starts on `from` (default today). You write the plan from it.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "earliest_hour": {
+            "maximum": 23,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "from": {
+            "description": "The first day (YYYY-MM-DD); default today",
+            "type": "string"
+          },
+          "latest_hour": {
+            "maximum": 24,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "timezone": {
+            "description": "IANA zone; default the server's",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "plan_week",
+      "outputSchema": {
+        "properties": {
+          "conflicts": {
+            "items": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "array"
+          },
+          "days": {
+            "items": {
+              "properties": {
+                "busyMinutes": {
+                  "type": "integer"
+                },
+                "date": {
+                  "type": "string"
+                },
+                "events": {
+                  "items": {
+                    "properties": {
+                      "alerts": {
+                        "items": {
+                          "properties": {
+                            "before": {
+                              "description": "Seconds before the start",
+                              "type": "integer"
+                            }
+                          },
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "allDay": {
+                        "type": "boolean"
+                      },
+                      "attendees": {
+                        "items": {
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "status": {
+                              "type": "string"
+                            },
+                            "sub": {
+                              "type": "string"
+                            }
+                          },
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "busy": {
+                        "type": "boolean"
+                      },
+                      "calendar": {
+                        "description": "The calendar's id: <owner>/<calendar>",
+                        "type": "string"
+                      },
+                      "end": {
+                        "description": "RFC 3339 UTC (exclusive date for all-day)",
+                        "type": "string"
+                      },
+                      "etag": {
+                        "description": "Pass as `etag` to update_event to refuse a change made meanwhile",
+                        "type": "string"
+                      },
+                      "id": {
+                        "description": "The event's id: <owner>/<calendar>/<name>",
+                        "type": "string"
+                      },
+                      "location": {
+                        "type": "string"
+                      },
+                      "myStatus": {
+                        "description": "This person's answer when invited: needs-action, accepted, tentative, declined",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "notes": {
+                        "type": "string"
+                      },
+                      "occurrence": {
+                        "description": "For one occurrence of a repeating event: when it starts",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "organizer": {
+                        "type": [
+                          "object",
+                          "null"
+                        ]
+                      },
+                      "readonly": {
+                        "type": "boolean"
+                      },
+                      "rrule": {
+                        "description": "The repeat rule (RFC 5545 RRULE value)",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "start": {
+                        "description": "RFC 3339 UTC, or YYYY-MM-DD for an all-day event",
+                        "type": "string"
+                      },
+                      "timeZone": {
+                        "description": "IANA zone the event is kept in",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "uid": {
+                        "type": "string"
+                      },
+                      "updated": {
+                        "type": [
+                          "string",
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "updatedBy": {
+                        "description": "When the last change was an agent's: \"Alice, through Claude Code\"",
+                        "type": "string"
+                      },
+                      "uri": {
+                        "description": "The event as a resource",
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "title",
+                      "start",
+                      "end"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "free": {
+                  "items": {
+                    "properties": {
+                      "end": {
+                        "type": "string"
+                      },
+                      "minutes": {
+                        "type": "integer"
+                      },
+                      "start": {
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "reminders": {
+                  "items": {
+                    "properties": {
+                      "allDay": {
+                        "type": "boolean"
+                      },
+                      "assignee": {
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "sub": {
+                            "type": "string"
+                          }
+                        },
+                        "type": [
+                          "object",
+                          "null"
+                        ]
+                      },
+                      "completed": {
+                        "type": "boolean"
+                      },
+                      "due": {
+                        "description": "RFC 3339 UTC, or YYYY-MM-DD when it has no time",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "etag": {
+                        "type": "string"
+                      },
+                      "flagged": {
+                        "type": "boolean"
+                      },
+                      "id": {
+                        "description": "The reminder's id: <owner>/<list>/<name>",
+                        "type": "string"
+                      },
+                      "list": {
+                        "description": "The list's id: <owner>/<list>",
+                        "type": "string"
+                      },
+                      "notes": {
+                        "type": "string"
+                      },
+                      "parent": {
+                        "description": "The UID of the reminder this is a subtask of",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "priority": {
+                        "description": "0 none, 1 high, 5 medium, 9 low",
+                        "type": "integer"
+                      },
+                      "rrule": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "uid": {
+                        "type": "string"
+                      },
+                      "updatedBy": {
+                        "description": "When the last change was an agent's: \"Alice, through Claude Code\"",
+                        "type": "string"
+                      },
+                      "uri": {
+                        "description": "The reminder as a resource",
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "title",
+                      "list",
+                      "completed"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "date",
+                "events",
+                "reminders",
+                "free"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "days"
+        ],
+        "type": "object"
+      },
+      "title": "Gather a week to plan"
+    }
+  ]
+}

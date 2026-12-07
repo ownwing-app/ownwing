@@ -1,0 +1,871 @@
+---
+// ownwing.app's home: five moments, each one a movement of the app tiles, and two still sections.
+//   0. gate      on a fresh visit, a dark door and the brand's keyhole: a light comes on behind it and
+//                pours through; the first scroll dives through it into the hero (for the launch; motion only)
+//   1. hero      the tiles float around the headline, follow the pointer, then fly into one launcher
+//   ·  intro     the introduction video, grown to full width as it comes up
+//   ·  story     pinned: three apps on their own piles of plumbing; the piles become one OwnWing
+//                slab, and six more apps land on it
+//   2. devices   pinned: the launcher on the web and the iPhone, then each app opens out of its tile
+//   3. make      type an app nobody sells: it's built and lands on both devices
+//   4. folders   pinned: Photos' grid rearranges itself into the plain files on the disk
+//   ·  everyday  the apps a home uses daily, each with what it replaces (still)
+//   ·  store     the OwnWing Store: community apps, three from its catalog (still)
+//   ·  download  one card per platform, with its own mark; the visitor's device is marked
+//   5. start     the dark finale: the install command types itself, the agents stream past
+// The motion is src/scripts/home.ts (GSAP); without it, or with reduced motion, every moment is a
+// still, readable layout.
+import Base from "../layouts/Base.astro";
+import InstallCommand from "../components/InstallCommand.astro";
+import PhoneList from "../components/PhoneList.astro";
+import AppCard from "../components/AppCard.astro";
+import { REPO, RELEASES, INTRO, DISCORD, INSTALL } from "../lib/site";
+import { ICONS } from "../lib/icons";
+import { apps as storeApps } from "../lib/store";
+
+const tiles = [
+  { id: "photos", mark: "/marks/photos.svg", x: 8, y: 18, s: 1.1, r: -12 },
+  { id: "files", mark: "/marks/files.svg", x: 86, y: 14, s: 0.9, r: 10 },
+  { id: "id", mark: "/favicon.svg", x: 3, y: 70, s: 0.85, r: 14 },
+  { id: "pomodoro", mark: "/marks/pomodoro.svg", x: 74, y: 86, s: 0.8, r: -16 },
+  { id: "recipes", mark: "/demo/recipes.svg", x: 20, y: 90, s: 0.95, r: 8 },
+  { id: "chores", mark: "/demo/chores.svg", x: 66, y: 4, s: 0.75, r: -6 },
+  { id: "notes", mark: "/marks/notes.svg", x: 40, y: 96, s: 0.7, r: 18 },
+];
+
+const screens = [
+  { id: "launcher", shot: "ownwing-id-signin", at: "50% 50%", addr: "ownwing.example.com" },
+  { id: "photos", shot: "photos-timeline", at: "50% 50%", name: "Photos", mark: "/marks/photos.svg",
+    text: "A timeline, albums, places and faces, on the plain files in your folder.", instead: "Instead of iCloud Photos or Google Photos", addr: "photos.example.com" },
+  { id: "files", shot: "files-drive", at: "50% 50%", name: "Files", mark: "/marks/files.svg",
+    text: "Your whole folder, with Recent, Starred and a trash with undo.", instead: "Instead of Dropbox or Google Drive", addr: "files.example.com" },
+];
+// the launcher, on both devices, in two groups: OwnWing's own apps, then more apps (the extensions)
+const ownApps = [
+  { id: "photos", name: "Photos", mark: "/marks/photos.svg", note: "121 photos" },
+  { id: "files", name: "Files", mark: "/marks/files.svg", note: "41.8 GB" },
+];
+const pomodoro = { id: "pomodoro", name: "Pomodoro", mark: "/marks/pomodoro.svg", note: "3 of 8 today" };
+const recipes = { id: "recipes", name: "Recipes", mark: "/demo/recipes.svg", note: "Sunday’s menu" };
+const groups = (extensions: typeof ownApps) => [
+  { title: "OwnWing", key: "own", apps: ownApps },
+  { title: "More apps", key: "ext", apps: extensions },
+];
+
+// the folder Photos shows: demo photos (public/photos, CC0), as the disk holds them
+const photos = [
+  ["p01", "IMG_0412.jpg", "3.1 MB"], ["p02", "IMG_0415.jpg", "2.8 MB"], ["p03", "IMG_0419.heic", "1.9 MB"], ["p04", "IMG_0420.jpg", "3.4 MB"],
+  ["p05", "IMG_0433.jpg", "2.2 MB"], ["p06", "IMG_0434.mov", "48 MB"], ["p07", "IMG_0441.jpg", "3.0 MB"], ["p08", "IMG_0452.heic", "2.1 MB"],
+  ["p09", "IMG_0458.jpg", "2.7 MB"], ["p10", "IMG_0460.jpg", "3.3 MB"], ["p11", "IMG_0467.heic", "1.8 MB"], ["p12", "IMG_0471.jpg", "2.9 MB"],
+];
+
+// Recipes is the app the section adds by itself (src/scripts/home.ts); the visitor's ideas start after it
+const ideas = ["Chores", "Garden log", "Band setlists", "Kids’ allowance", "Wine cellar"];
+const justAdded = { ...recipes, note: "Just added" };
+
+// the Store's first three apps (src/data/store.json); the rest of the row is open slots, never made-up apps
+const featured = storeApps.slice(0, 3);
+const openSlots = Array.from({ length: Math.max(0, 3 - featured.length) });
+
+// every app a home uses daily, each with its mark from docs/brand/ (scripts/brand.mjs copies it)
+const everyday = [
+  { id: "photos", name: "Photos", text: "Timeline, albums, places and faces, with the phones' backup.", instead: "iCloud Photos, Google Photos" },
+  { id: "files", name: "Files", text: "Your folder, shared by link, in Finder and Explorer.", instead: "iCloud Drive, Dropbox" },
+  { id: "calendar", name: "Calendar", text: "A family calendar, synced with the phones' own.", instead: "Google Calendar" },
+  { id: "reminders", name: "Reminders", text: "Shared lists, groceries and chores.", instead: "Google Tasks, iCloud Reminders" },
+  { id: "contacts", name: "Contacts", text: "The family address book, on every phone.", instead: "Google Contacts" },
+  { id: "notes", name: "Notes", text: "Rich notes, edited together, offline too.", instead: "Apple Notes, Google Keep" },
+].map((a) => ({ ...a, mark: `/marks/${a.id}.svg` }));
+
+// the story: the plumbing every app needed again (each app's own pile), then once (OwnWing's slab),
+// and the apps it carries: the three that had piles sit in the middle of the row
+const plumbing = [
+  { id: "signin", name: "Sign-in", icon: ICONS.key },
+  { id: "users", name: "Users", icon: ICONS.users },
+  { id: "backups", name: "Backups", icon: ICONS.archive },
+  { id: "https", name: "HTTPS", icon: ICONS.lock },
+  { id: "sync", name: "Sync", icon: ICONS.sync },
+  { id: "phone", name: "Phone app", icon: ICONS.phone },
+];
+const piled = ["photos", "files", "recipes"];
+const carried = [
+  { id: "calendar", name: "Calendar", mark: "/marks/calendar.svg" },
+  { id: "reminders", name: "Reminders", mark: "/marks/reminders.svg" },
+  { id: "notes", name: "Notes", mark: "/marks/notes.svg" },
+  { id: "photos", name: "Photos", mark: "/marks/photos.svg" },
+  { id: "files", name: "Files", mark: "/marks/files.svg" },
+  { id: "recipes", name: "Recipes", mark: "/demo/recipes.svg" },
+  { id: "contacts", name: "Contacts", mark: "/marks/contacts.svg" },
+  { id: "pomodoro", name: "Pomodoro", mark: "/marks/pomodoro.svg" },
+  { id: "chores", name: "Chores", mark: "/demo/chores.svg" },
+];
+// each pile leans a little, as if stacked by hand (fixed, so every visit draws the same)
+const lean = [[-1.5, -3], [1, 4], [-0.5, -2], [2, 3], [-1, -4], [1.5, 2]];
+
+// one card per platform, with its own mark (src/lib/icons.ts); "ready" ones download today
+const downloads = [
+  { id: "web", name: "Web", icon: ICONS.web, ready: true, status: "Any browser", note: "Every app at your server's address.", cta: "Set it up", href: "/docs/coding-agents/" },
+  { id: "iphone", name: "iPhone", icon: ICONS.apple, ready: false, status: "Build with Xcode", note: "App Store: coming soon.", cta: "Guide", href: "/docs/iphone/" },
+  { id: "android", name: "Android", icon: ICONS.android, ready: true, status: "APK available", note: "F-Droid: coming soon.", cta: "Download", href: RELEASES },
+  { id: "mac", name: "Mac", icon: ICONS.apple, ready: false, status: "Build with Xcode", note: "Files in Finder. Signed app: coming soon.", cta: "Guide", href: "/docs/mac/" },
+  { id: "windows", name: "Windows", icon: ICONS.windows, ready: false, status: "Build from source", note: "Files in Explorer. Installer: coming soon.", cta: "Guide", href: "/docs/windows/" },
+];
+
+// the coding agents the setup works with, each with its own mark (src/assets/agents, inlined so a
+// single-colour mark takes the finale's text colour)
+const marks = import.meta.glob<string>("../assets/agents/*.svg", { query: "?raw", import: "default", eager: true });
+const mark = (file: string) => marks[`../assets/agents/${file}.svg`];
+const agents = [
+  { name: "Claude Code", logo: mark("claude-code") },
+  { name: "Codex", logo: mark("codex") },
+  { name: "Cursor", logo: mark("cursor") },
+  { name: "Gemini CLI", logo: mark("gemini-cli") },
+  { name: "OpenCode", logo: mark("opencode") },
+  { name: "GitHub Copilot CLI", logo: mark("github-copilot") },
+];
+const asks = ["/ownwing init", "/ownwing add photos", "/ownwing invite", "/ownwing iphone", "/ownwing fix", "/ownwing update"];
+---
+
+<Base
+  title="OwnWing: your agentic private cloud"
+  description="Photos, files, calendar and notes on your own server, with native apps on every device and a coding agent that builds the apps your family is missing. Free and open source."
+>
+  <!-- 0 ─ the gate: shown only when this runs before the page paints (motion, a fresh visit at the
+       top, no #link); src/scripts/home.ts plays it and takes it away. Without it, the hero as ever -->
+  <script is:inline>
+    if (!location.hash && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      history.scrollRestoration = "manual";
+      scrollTo(0, 0);
+      document.documentElement.classList.add("gated");
+    }
+  </script>
+  <div class="gate" data-gate aria-hidden="true">
+    <canvas class="gate-canvas" data-gate-canvas></canvas>
+    <div class="grain"></div>
+    <p class="gate-line" data-gate-line>Your window to privacy and ownership.</p>
+    <div class="key-wrap" data-key-wrap></div>
+    <p class="gate-hint" data-gate-hint><span class="mouse"><i></i></span><span class="by-wheel">Scroll to open</span><span class="by-touch">Swipe up to open</span></p>
+  </div>
+
+  <!-- 1 ─ hero -->
+  <section class="hero" data-hero>
+    <div class="hero-stage" data-stage>
+      <div class="tiles" aria-hidden="true">
+        {tiles.map((t) => (
+          <div class="tile-s" data-tile={t.id} style={`--x:${t.x}%;--y:${t.y}%;--s:${t.s};--r:${t.r}deg`}>
+            <div class="tile-p"><img class="tile" src={t.mark} alt="" width="88" height="88" /></div>
+          </div>
+        ))}
+      </div>
+
+      <div class="hero-copy" data-hero-copy>
+        <a class="notice" href="/docs/install/" data-rise><Fragment set:html={ICONS.warning} /><strong>An ongoing project</strong><span>Don't expose it to the internet yet</span></a>
+        <h1 data-split>
+          <span class="ln"><span>Your agentic</span></span>
+          <span class="ln"><span>private cloud.</span></span>
+        </h1>
+        <p class="lede" data-rise>Photos, files, calendar and notes on your own server, with native apps on every device. Describe the app your family is missing, and your coding agent builds it.</p>
+        <div class="actions" data-rise>
+          <InstallCommand />
+          <div class="btn-pair">
+            <a class="btn btn-quiet" href={REPO}><Fragment set:html={ICONS.github} /><span><span class="long">Star on </span>GitHub</span> <span class="stars" data-stars></span></a>
+            <a class="btn btn-discord" href={DISCORD}><Fragment set:html={ICONS.discord} /><span>Join<span class="long"> us on</span> Discord</span></a>
+          </div>
+        </div>
+        <p class="hero-links" data-rise>
+          <a href="#intro"><Fragment set:html={ICONS.play} />Watch the introduction video <span>{INTRO.length}</span></a>
+          <a class="plat" href="#download" aria-label="Apps for the web, iPhone, Android, Mac and Windows"><Fragment set:html={ICONS.web} /><Fragment set:html={ICONS.apple} /><Fragment set:html={ICONS.android} /><Fragment set:html={ICONS.windows} /><span>Every device</span></a>
+        </p>
+      </div>
+
+      <div class="dock" data-dock aria-hidden="true">
+        <div class="dock-grid">{tiles.map((t) => <span class="slot" data-slot={t.id}></span>)}</div>
+        <p class="dock-label">One home for every app</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- the introduction video, played here from this site (no player from elsewhere), with captions -->
+  <section class="intro wrap" id="intro" aria-labelledby="intro-title">
+    <h2 id="intro-title" data-reveal>See it in two and a half minutes</h2>
+    <div class="intro-frame" data-intro>
+      <button type="button" class="intro-start" aria-label="Play the introduction video"><span class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z" /></svg></span>Play <span class="len">{INTRO.length}</span></button>
+      <video playsinline preload="none" poster={INTRO.poster} width="1920" height="1080">
+        <source src={INTRO.src} type="video/mp4" />
+        <track kind="captions" src={INTRO.captions} srclang="en" label="English" default />
+      </video>
+    </div>
+    <p class="intro-note"><a href={INTRO.youtube}>Watch it on YouTube</a></p>
+  </section>
+
+  <!-- why: every app on its own pile of plumbing, then one slab under all of them -->
+  <section class="story" data-story aria-labelledby="story-title">
+    <div class="wrap story-inner">
+      <h2 id="story-title" data-reveal><span>The idea took a weekend.</span> <span class="muted">The plumbing took a month.</span></h2>
+      <div class="stage" data-plumb>
+        <ul class="piles" aria-hidden="true">
+          {piled.map((id) => {
+            const a = carried.find((c) => c.id === id)!;
+            return (
+              <li>
+                <span class="pile-in" data-pile-in><img class="pile-app" data-pile-app={id} src={a.mark} alt="" width="72" height="72" /></span>
+                <ul class="blocks">
+                  {plumbing.map((p, k) => <li style={`--r:${lean[k][0] * (piled.indexOf(id) - 1 || 1)}deg;--x:${lean[k][1]}px`}><span class="blk" data-blk={p.id}><i set:html={p.icon} />{p.name}</span></li>)}
+                </ul>
+              </li>
+            );
+          })}
+        </ul>
+        <div class="after">
+          <ul class="carried" aria-label="Apps that share it">
+            {carried.map((a) => <li data-slot={a.id} class:list={{ piled: piled.includes(a.id) }}><img src={a.mark} alt="" width="64" height="64" /><span>{a.name}</span></li>)}
+          </ul>
+          <div class="slab" data-base>
+            <p class="slab-name"><img src="/favicon.svg" alt="" width="32" height="32" />OwnWing</p>
+            <ul aria-label="What OwnWing does once, for every app">{plumbing.map((p) => <li data-chip={p.id}><i set:html={p.icon} />{p.name}</li>)}</ul>
+          </div>
+        </div>
+      </div>
+      <p class="say" aria-live="off">
+        <span data-say="before">Every app I built needed all of this, again.</span>
+        <span data-say="after">Now it's built once, and every app gets it.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- 2 ─ every device -->
+  <section class="devices" data-devices>
+    <div class="dev-inner wrap">
+      <div class="dev-copy">
+        <div class="captions" data-captions>
+          <div class="cap" data-cap="launcher">
+            <h2>Signed in once, on every device</h2>
+            <p>One sign-in with Face ID, a fingerprint or a passkey, on the web and in native apps.</p>
+          </div>
+          {screens.slice(1).map((s) => (
+            <div class="cap" data-cap={s.id}>
+              <h2><img src={s.mark} alt="" width="44" height="44" />{s.name}</h2>
+              <p>{s.text}</p>
+              <p class="instead">{s.instead}</p>
+            </div>
+          ))}
+        </div>
+        <ol class="steps" aria-hidden="true">
+          {screens.map((s) => <li><i data-step={s.id}></i>{s.name ?? "Sign-in"}</li>)}
+        </ol>
+      </div>
+
+      <div class="rig">
+        <figure class="web" data-web>
+          <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span class="addr">{screens.map((s) => <span data-addr={s.id}>{s.addr}</span>)}</span></div>
+          <div class="web-screens">
+            {screens.map((s, i) => (
+              <picture class="screen" data-screen={s.id} style={`--at:${s.at}`}>
+                <source srcset={`/shots/${s.shot}-dark.webp`} media="not all" data-dark />
+                <img src={`/shots/${s.shot}-light.webp`} alt={i === 0 ? "Signing in to OwnWing in the browser" : `${s.name} in the browser`} width="1440" height="900" loading={i === 0 ? "eager" : "lazy"} decoding="async" />
+              </picture>
+            ))}
+          </div>
+        </figure>
+        <figure class="phone" data-phone aria-label="The same apps in the iPhone app">
+          <i class="island" aria-hidden="true"></i>
+          <div class="hub" data-pscreen="launcher"><PhoneList groups={groups([pomodoro, recipes])} /></div>
+          {["photos-home", "files-drive"].map((s) => (
+            <picture class="pscreen" data-pscreen={s.split("-")[0]}>
+              <source srcset={`/shots/iphone-${s}-dark.webp`} media="not all" data-dark />
+              <img src={`/shots/iphone-${s}-light.webp`} alt={`${s.startsWith("photos") ? "Photos" : "Files"} in the iPhone app`} width="585" height="1266" loading="lazy" decoding="async" />
+            </picture>
+          ))}
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 ─ make your own -->
+  <section class="make wrap" data-make>
+    <div class="make-copy">
+      <h2>Add the app nobody sells</h2>
+      <p>Describe it to your coding agent. It builds the app with sign-in and storage already there, on every device.</p>
+      <form class="idea" data-idea>
+        <label for="idea">What would you add?</label>
+        <div class="idea-row">
+          <input id="idea" name="idea" autocomplete="off" maxlength="22" placeholder={ideas[0]} data-ideas={JSON.stringify(ideas)} />
+          <button class="btn btn-primary" type="submit">Add it</button>
+        </div>
+      </form>
+      <div class="agent-log" data-made aria-live="polite">
+        <p class="log-cmd"><span aria-hidden="true">$</span> <code data-made-cmd>./ownwing ext new recipes</code></p>
+        <ul>
+          {["Sign-in and roles", "Storage and backups", "Screens on the web, iPhone and Android"].map((t) => <li><Fragment set:html={ICONS.check} />{t}</li>)}
+        </ul>
+      </div>
+    </div>
+    <div class="shelf" data-shelf>
+      <figure class="shelf-web" aria-label="The launcher on the web">
+        <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span class="addr"><span>ownwing.example.com</span></span></div>
+        <div class="shelf-body">
+          <p class="grp">OwnWing</p>
+          <ul class="shelf-grid">
+            {ownApps.map((a) => <li><img class="app-icon" src={a.mark} alt="" width="56" height="56" /><span>{a.name}</span></li>)}
+          </ul>
+          <p class="grp">More apps</p>
+          <ul class="shelf-grid ext" data-shelf-grid>
+            <li><img class="app-icon" src={pomodoro.mark} alt="" width="56" height="56" /><span>{pomodoro.name}</span></li>
+            <li data-demo><img class="app-icon" src={recipes.mark} alt="" width="56" height="56" /><span>{recipes.name}</span></li>
+          </ul>
+        </div>
+      </figure>
+      <figure class="shelf-phone" aria-label="The launcher in the iPhone app">
+        <i class="island" aria-hidden="true"></i>
+        <PhoneList groups={groups([pomodoro, justAdded])} />
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4 ─ still just folders -->
+  <section class="folders" data-folders>
+    <div class="wrap fold-inner">
+      <div class="fold-copy">
+        <h2>Still just folders</h2>
+        <p>Photos shows the files on your own disk. Any backup tool sees the same ones, and you can leave anytime.</p>
+        <div class="flip-switch" role="group" aria-label="Show the folder">
+          <button type="button" data-view="grid" aria-pressed="true">In Photos</button>
+          <button type="button" data-view="list" aria-pressed="false">On your disk</button>
+        </div>
+      </div>
+      <div class="fold-stage">
+        <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span class="addr"><span>/users/alice/Photos/2026/03 Lisbon/</span></span></div>
+        <div class="fold-layers">
+          <ul class="pics" data-pics>
+            {photos.map(([img]) => <li><img src={`/photos/${img}.webp`} alt="" width="160" height="160" loading="lazy" decoding="async" data-pic={img} /></li>)}
+          </ul>
+          <ul class="rows" data-rows aria-label="The same photos as files">
+            {photos.map(([img, name, size]) => (
+              <li><span class="thumb" data-thumb={img} style={`--img:url(/photos/${img}.webp)`}></span><span class="fname">{name}</span><span class="fsize">{size}</span></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- every day -->
+  <section class="everyday wrap" aria-labelledby="everyday-title">
+    <div class="section-head">
+      <h2 id="everyday-title" data-reveal>The apps a home uses every day</h2>
+      <p>Six apps for the whole family, on hardware you own. <a href="/docs/bring-your-data/">Bring your data</a> from Google, iCloud or Notion.</p>
+    </div>
+    <ul class="apps" data-cards>
+      {everyday.map((a) => (
+        <li>
+          <img class="app-icon" src={a.mark} alt="" width="64" height="64" loading="lazy" />
+          <h3>{a.name}</h3>
+          <p>{a.text}</p>
+          <p class="instead"><span>Instead of</span> {a.instead}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- the store -->
+  <section class="store wrap" aria-labelledby="store-title">
+    <div class="section-head">
+      <h2 id="store-title" data-reveal>The OwnWing Store</h2>
+      <p>Community apps for your OwnWing. Open source, added with one command.</p>
+    </div>
+    <ul class="store-apps" data-cards>
+      {featured.map((a) => <AppCard app={a} compact />)}
+      {openSlots.map(() => (
+        <li class="slot-card">
+          <a href="/apps/publish/">
+            <span class="plus" aria-hidden="true">+</span>
+            <span class="slot-name">Your app here</span>
+            <span class="slot-text">Publish it</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="actions store-actions">
+      <a class="btn btn-primary" href="/apps/">Browse the Store</a>
+      <a class="btn btn-quiet" href="/apps/publish/">Publish your app</a>
+    </div>
+  </section>
+
+  <!-- download -->
+  <section class="download wrap" id="download" aria-labelledby="download-title">
+    <div class="section-head">
+      <h2 id="download-title" data-reveal>On every device</h2>
+      <p>Native apps, no web views, talking only to your server.</p>
+    </div>
+    <ul class="platforms" data-cards data-platforms>
+      {downloads.map((d) => (
+        <li data-platform={d.id}>
+          <span class="mine">Your device</span>
+          <i class="plogo" set:html={d.icon} />
+          <h3>{d.name}</h3>
+          <p class:list={["status", { ready: d.ready }]}>{d.status}</p>
+          <p class="note">{d.note}</p>
+          <a class:list={["btn btn-sm", d.id === "android" ? "btn-primary" : "btn-quiet"]} href={d.href}>{d.cta}</a>
+        </li>
+      ))}
+    </ul>
+    <p class="dl-more">Also with any CalDAV, CardDAV or WebDAV app (<a href="/docs/sync-clients/">sync clients</a>), and <a href="/docs/tailnet/">away from home</a>. Every release lists its <a href={RELEASES}>checksums</a>.</p>
+  </section>
+
+  <!-- 5 ─ start -->
+  <section class="start" data-start>
+    <div class="start-panel" data-panel>
+      <div class="wrap start-inner">
+        <p class="start-kicker">Free and open source, MIT. Start with one command.</p>
+        <button type="button" class="typed" data-typed data-copy-cmd={INSTALL} aria-label={`Copy ${INSTALL}`}><span class="dollar" aria-hidden="true">$</span><span data-type aria-hidden="true">{INSTALL}</span><span class="caret" aria-hidden="true"></span><span class="copied" aria-hidden="true">Copied</span></button>
+        <p class="start-hint">Click to copy</p>
+        <div class="start-actions">
+          <a class="btn btn-light" href={REPO}><Fragment set:html={ICONS.github} />Star on GitHub <span class="stars" data-stars></span></a>
+          <a class="btn btn-discord" href={DISCORD}><Fragment set:html={ICONS.discord} />Join us on Discord</a>
+          <a class="start-link" href="/docs/coding-agents/">Read the setup guide</a>
+        </div>
+        <p class="start-sub">Your coding agent asks a few questions, then builds the rest. On Linux, a NAS or a Mac with Docker.</p>
+        <div class="start-note" role="note"><Fragment set:html={ICONS.warning} /><p><strong>OwnWing is an ongoing project.</strong> Keep it on your home network, reach it from away through a <a href="/docs/tailnet/">tailnet</a>, and don't expose its apps to the internet yet.</p></div>
+      </div>
+      <div class="streams" aria-hidden="true">
+        <div class="stream" data-stream="1"><div class="track">{[...agents, ...agents].map((a) => <span class="agent"><i class="logo" set:html={a.logo} />{a.name}</span>)}</div></div>
+        <div class="stream" data-stream="-1"><div class="track">{[...asks, ...asks].map((a) => <span class="mono">{a}<i></i></span>)}</div></div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import "../scripts/home";
+
+  // the introduction video: one big play button on the still; the player's controls once it plays
+  document.querySelectorAll<HTMLElement>("[data-intro]").forEach((frame) => {
+    const video = frame.querySelector("video");
+    const start = frame.querySelector<HTMLButtonElement>(".intro-start");
+    if (!video || !start) return;
+    start.addEventListener("click", () => { video.controls = true; void video.play(); });
+    video.addEventListener("play", () => frame.setAttribute("data-playing", ""));
+    video.addEventListener("ended", () => frame.removeAttribute("data-playing"));
+  });
+
+  // the finale's command copies itself when clicked
+  document.querySelectorAll<HTMLButtonElement>("[data-copy-cmd]").forEach((b) =>
+    b.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.copyCmd ?? "");
+        b.setAttribute("data-done", "");
+        setTimeout(() => b.removeAttribute("data-done"), 1600);
+      } catch {}
+    }),
+  );
+
+  // the downloads: the visitor's own device is marked
+  const ua = navigator.userAgent;
+  const mine = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "iphone"
+    : /Android/.test(ua) ? "android" : /Macintosh/.test(ua) ? "mac" : /Windows/.test(ua) ? "windows" : "";
+  if (mine) document.querySelector(`[data-platform="${mine}"]`)?.setAttribute("data-mine", "");
+</script>
+
+<style>
+  /* ── 0 the gate: one canvas draws the door, the keyhole cut in it and the light through it
+     (src/scripts/home.ts); the hero shows through the keyhole as it grows. .key-wrap only holds
+     the keyhole's place in the layout (its width is the head's diameter) */
+  :global(html) { scrollbar-gutter: stable; }
+  :global(html.gated) { overflow: hidden; }
+  .gate { display: none; }
+  :global(html.gated) .gate { display: grid; position: fixed; inset: 0; z-index: 100; grid-template-rows: 1fr auto 1fr; justify-items: center; overflow: hidden; background: #0b0b0e; cursor: pointer; }
+  .gate-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* film grain over the dark, so it reads as a surface, not a flat colour */
+  .grain { position: absolute; inset: -50%; opacity: 0.07; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); animation: grain 0.9s steps(1) infinite; }
+  @keyframes grain { 0% { translate: 0 0; } 25% { translate: -4% 3%; } 50% { translate: 3% -5%; } 75% { translate: -2% -3%; } }
+  .gate-line { position: relative; align-self: end; margin-bottom: clamp(40px, 9svh, 88px); padding-inline: var(--gutter); font-size: clamp(20px, 2.2vw, 30px); font-weight: 500; letter-spacing: -0.02em; color: oklch(0.9 0.004 285); text-align: center; text-shadow: 0 0 24px rgb(0 0 0 / 0.8); }
+  .key-wrap { width: clamp(44px, min(4vw, 7svh), 72px); aspect-ratio: 2 / 3.82; }
+  .gate-hint { position: relative; align-self: end; margin-bottom: clamp(24px, 5svh, 44px); display: grid; justify-items: center; gap: 10px; font-size: 13px; color: oklch(0.66 0.006 285); }
+  .mouse { display: block; width: 20px; height: 30px; border: 1.5px solid currentColor; border-radius: 10px; position: relative; }
+  .mouse i { position: absolute; left: 50%; top: 6px; width: 2px; height: 6px; margin-left: -1px; border-radius: 2px; background: currentColor; animation: wheel 1.6s var(--ease-out) infinite; }
+  .by-touch { display: none; }
+  @media (hover: none) { .by-wheel, .mouse { display: none; } .by-touch { display: inline; } }
+  @keyframes wheel { 0% { translate: 0 0; opacity: 1; } 70% { translate: 0 8px; opacity: 0; } 100% { opacity: 0; } }
+
+  /* ── 1 hero */
+  /* the pinned moments fill the screen themselves: no section padding */
+  .hero, .devices, .folders, .start { padding: 0; }
+  :global(html.motion) .story { padding: 0; }
+  .hero { position: relative; }
+  .hero-stage { position: relative; min-height: min(calc(100svh - 64px), 980px); display: grid; place-items: center; padding: clamp(80px, 11svh, 104px) var(--gutter) clamp(48px, 9svh, 104px); overflow: clip; }
+  /* layers: the launcher, then the tiles that land in it, then the headline above both */
+  .tiles { position: absolute; z-index: 1; inset: 64px var(--gutter) 48px; pointer-events: none; }
+  .tile-s { position: absolute; left: var(--x); top: var(--y); width: var(--tile); height: var(--tile); margin: calc(var(--tile) / -2) 0 0 calc(var(--tile) / -2); transform: scale(var(--s)) rotate(var(--r)); will-change: transform; }
+  .tile-p, .tile { width: 100%; height: 100%; }
+  .tile { filter: drop-shadow(0 18px 24px var(--tile-shadow)) drop-shadow(0 2px 4px var(--tile-shadow)); }
+  .hero-copy { position: relative; z-index: 2; display: grid; justify-items: center; text-align: center; gap: clamp(16px, 2.8svh, 28px); max-width: 920px; }
+  h1 { font-size: clamp(44px, min(7.6vw, 12.5svh), 120px); letter-spacing: -0.05em; line-height: 0.92; font-weight: 650; display: grid; }
+  h1 .ln { display: block; overflow: clip; padding-bottom: 0.06em; }
+  h1 .ln > span { display: inline-block; }
+  .lede { font-size: clamp(17px, min(1.5vw, 2.5svh), 22px); color: var(--ink-2); max-width: 44ch; line-height: 1.4; }
+  /* the ongoing-project notice: a caution pill above the title */
+  .notice { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 8px; padding: 7px 16px 7px 12px; border: 1px solid var(--caution-line); border-radius: 999px; background: var(--caution-soft); color: var(--ink); font-size: 15px; line-height: 1.3; text-decoration: none; }
+  .notice :global(svg) { width: 18px; height: 18px; color: var(--caution); }
+  .notice strong { color: var(--caution); font-weight: 600; }
+  .notice:hover span { text-decoration: underline; text-underline-offset: 3px; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  /* GitHub and Discord stay side by side; the command takes its own line when the row is short */
+  .btn-pair { display: flex; justify-content: center; gap: 12px; }
+  .actions :global(.cmd), .btn-pair .btn { height: 50px; }
+  .actions :global(.cmd) { padding-block: 0; }
+  /* a small phone: "GitHub" and "Join Discord", so the two still share a line */
+  @media (max-width: 440px) { .btn-pair .long { display: none; } .btn-pair .btn { padding: 0 16px; } }
+  .dock { position: absolute; z-index: 0; inset: 0; display: grid; place-content: center; justify-items: center; gap: 24px; opacity: 0; pointer-events: none; }
+  .dock-grid { display: grid; grid-template-columns: repeat(4, var(--slot)); gap: calc(var(--slot) * 0.3) calc(var(--slot) * 0.38); padding: calc(var(--slot) * 0.42) calc(var(--slot) * 0.5); border-radius: 40px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-lg); }
+  .slot { width: var(--slot); height: var(--slot); }
+  .hero { --slot: clamp(80px, min(5.6vw, 10svh), 128px); --tile: clamp(64px, min(4.6vw, 8.5svh), 112px); }
+  .dock-label { font-size: clamp(26px, min(3vw, 5svh), 52px); font-weight: 600; letter-spacing: -0.03em; }
+
+  /* ── why: the piles, the slab (pinned with motion: src/scripts/home.ts). Without motion only the
+     finished picture shows: every app on the slab */
+  .story-inner { display: grid; justify-items: center; text-align: center; gap: clamp(24px, 4.5svh, 48px); }
+  :global(html.motion) .story-inner { min-height: 100svh; align-content: center; padding-block: 80px 40px; }
+  .story h2 { font-size: clamp(36px, min(4.6vw, 7.5svh), 84px); letter-spacing: -0.045em; line-height: 1; max-width: 18ch; }
+  .story h2 span { display: block; }
+  .story h2 .muted { color: var(--ink-3); }
+  .stage { display: grid; width: min(100%, 1040px); }
+  .piles, .after { grid-area: 1 / 1; }
+  .piles { display: none; list-style: none; margin: 0; padding: 0; grid-template-columns: repeat(3, minmax(0, 200px)); justify-content: center; gap: clamp(16px, 3vw, 48px); align-items: end; }
+  :global(html.motion) .piles { display: grid; }
+  .piles > li { display: grid; justify-items: center; gap: 12px; }
+  .pile-app { width: clamp(52px, min(5vw, 8svh), 76px); height: auto; filter: drop-shadow(0 12px 18px var(--tile-shadow)); }
+  .blocks { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; width: 100%; }
+  /* each block is two pieces, so the two animations never touch the same one: the <li> leans and
+     drops into its pile as the section comes up, the .blk inside it falls into the slab */
+  .blocks li { display: grid; rotate: var(--r); translate: var(--x) 0; }
+  .pile-in { display: grid; justify-items: center; }
+  .blk { display: flex; align-items: center; gap: 8px; padding: 0 12px; height: clamp(28px, 4.2svh, 38px); border-radius: 11px; background: var(--surface); border: 1px solid var(--line-strong); box-shadow: var(--shadow-sm); font-size: 14px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+  .blocks i, .slab i { display: grid; flex: none; width: 18px; height: 18px; }
+  .blocks i :global(svg), .slab i :global(svg) { width: 100%; height: 100%; }
+  .blocks i { color: var(--ink-3); }
+  .after { display: grid; gap: 16px; align-self: end; }
+  .carried { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 8px; }
+  .carried li { display: grid; justify-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); min-width: 0; }
+  .carried img { width: clamp(40px, min(5vw, 8svh), 72px); height: auto; filter: drop-shadow(0 10px 14px var(--tile-shadow)); }
+  .carried span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .slab { display: flex; align-items: center; gap: 24px; padding: 18px 20px 18px 24px; border-radius: 26px; background: var(--accent-fill); color: #fff; box-shadow: 0 28px 56px -24px color-mix(in oklch, var(--accent-fill) 75%, transparent); text-align: start; }
+  .slab-name { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 650; letter-spacing: -0.02em; flex: none; }
+  .slab-name img { width: 32px; height: 32px; border-radius: 22.5%; box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.8); }
+  .slab ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; flex: 1; }
+  .slab li { display: flex; align-items: center; justify-content: center; gap: 7px; height: 40px; padding: 0 8px; border-radius: 12px; background: rgb(255 255 255 / 0.16); font-size: 14px; font-weight: 500; white-space: nowrap; }
+  .slab li i { width: 16px; height: 16px; }
+  .say { display: grid; font-size: clamp(18px, 1.5vw, 22px); color: var(--ink-2); }
+  .say span { grid-area: 1 / 1; }
+  .say [data-say="before"] { visibility: hidden; }
+  :global(html.motion) .say [data-say="before"] { visibility: visible; }
+
+  /* ── the introduction video: a native player, at most the width a screen can watch whole */
+  .intro { display: grid; gap: 20px; justify-items: center; padding-block: clamp(56px, 8vw, 112px) clamp(24px, 4vw, 56px); }
+  .intro h2 { font-size: clamp(28px, 3.6vw, 56px); letter-spacing: -0.035em; text-align: center; }
+  .intro-frame { width: min(100%, 1120px, calc((100svh - 220px) * 16 / 9)); min-width: min(100%, 560px); aspect-ratio: 16 / 9; border-radius: clamp(14px, 2vw, 24px); overflow: clip; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-lg); }
+  .intro-frame { position: relative; }
+  .intro-frame video { display: block; width: 100%; height: 100%; object-fit: cover; background: #fff; }
+  .intro-start { position: absolute; z-index: 1; left: 50%; bottom: clamp(16px, 5%, 40px); translate: -50% 0; display: inline-flex; align-items: center; gap: 12px; padding: 8px 22px 8px 8px; border: 0; border-radius: var(--r-pill); background: var(--accent-fill); color: #fff; font: 600 17px/1 var(--font); box-shadow: var(--shadow-lg); cursor: pointer; transition: scale 150ms var(--ease-out); }
+  .intro-start .disc { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgb(255 255 255 / 0.2); }
+  .intro-start svg { width: 20px; height: 20px; margin-left: 3px; }
+  .intro-start .len { font-weight: 450; opacity: 0.75; font-variant-numeric: tabular-nums; }
+  .intro-start:hover { scale: 1.06; }
+  .intro-start:active { scale: 0.97; }
+  .intro-frame[data-playing] .intro-start { display: none; }
+  .intro-note { color: var(--ink-2); font-size: 15px; text-align: center; }
+
+  /* the hero's two quiet links: the introduction video, the community */
+  .hero-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; font-size: 16px; }
+  .hero-links a { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-2); text-decoration: none; }
+  .hero-links a:hover { color: var(--ink); }
+  .hero-links :global(svg) { width: 18px; height: 18px; color: var(--accent); }
+  .hero-links span { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .hero-links .plat { gap: 10px; }
+  .hero-links .plat :global(svg) { width: 17px; height: 17px; color: var(--ink-3); transition: color 150ms var(--ease-out), translate 200ms var(--ease-out); }
+  .hero-links .plat span { color: inherit; }
+  .hero-links .plat:hover :global(svg) { color: var(--ink); translate: 0 -2px; }
+  .hero-links .plat:hover :global(svg:nth-child(2)) { transition-delay: 30ms; }
+  .hero-links .plat:hover :global(svg:nth-child(3)) { transition-delay: 60ms; }
+  .hero-links .plat:hover :global(svg:nth-child(4)) { transition-delay: 90ms; }
+
+  /* ── 2 devices */
+  .devices { position: relative; }
+  .dev-inner { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(32px, 4vw, 64px); align-items: center; padding-block: 96px; }
+  .captions { display: grid; gap: 48px; }
+  .cap { display: grid; gap: 16px; align-content: center; }
+  :global(html.motion) .captions { gap: 0; }
+  :global(html.motion) .cap { grid-area: 1 / 1; }
+  .cap h2 { font-size: clamp(34px, 3.4vw, 64px); letter-spacing: -0.035em; line-height: 1.05; text-wrap: balance; display: flex; align-items: center; gap: 16px; }
+  .cap h2 img { width: 44px; height: 44px; flex: none; }
+  .cap p { color: var(--ink-2); font-size: clamp(17px, 1.25vw, 22px); max-width: 38ch; }
+  .cap .instead { color: var(--ink); font-weight: 500; font-size: 17px; }
+  .dev-copy { display: grid; gap: 40px; }
+  .steps { display: none; list-style: none; margin: 0; padding: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 420px; }
+  :global(html.motion) .steps { display: grid; }
+  .steps li { display: grid; gap: 10px; font-size: 13px; color: var(--ink-3); }
+  .steps i { display: block; height: 3px; border-radius: 3px; background: var(--line-strong); overflow: hidden; position: relative; }
+  .steps i::after { content: ""; position: absolute; inset: 0; background: var(--ink); transform: scaleX(var(--p, 0)); transform-origin: 0 50%; }
+  .rig { position: relative; padding-bottom: 72px; }
+  .web { position: relative; margin: 0; display: grid; grid-template-rows: auto 1fr; border-radius: 20px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow-lg); border: 1px solid var(--line); }
+  .web-screens { position: relative; aspect-ratio: 1440 / 900; }
+  .screen { position: absolute; inset: 0; }
+  /* a window's top bar: three dots and the address (the web screens, the web launcher, the folder) */
+  .chrome { display: flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+  .chrome i { width: 11px; height: 11px; border-radius: 50%; background: var(--surface-3); flex: none; }
+  .chrome .addr { display: grid; flex: 1; justify-items: start; min-width: 0; margin-inline-start: 10px; }
+  .chrome .addr > span { grid-area: 1 / 1; padding: 4px 14px; border-radius: 8px; background: var(--surface); font: 450 12px/1.2 var(--mono); color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  :global(html.motion) .web .addr > span:not(:first-child) { opacity: 0; }
+  /* without the script the last screen (Files) is on top; with reduced motion the script shows Photos */
+  :global(html:not(.motion)) .web .addr > span:not(:last-child) { opacity: 0; }
+  .island { position: absolute; z-index: 3; top: 3.2%; left: 50%; translate: -50% 0; width: 30%; height: 3.6%; border-radius: 99px; background: #000; }
+  .screen img { width: 100%; height: 100%; object-fit: cover; }
+  .phone { position: absolute; z-index: 2; right: -16px; bottom: 0; width: clamp(190px, 17vw, 330px); aspect-ratio: 585 / 1266; margin: 0; border-radius: 40px; overflow: hidden; background: var(--canvas); border: 6px solid var(--bezel); box-shadow: var(--shadow-lg); }
+  .hub, .pscreen { position: absolute; inset: 0; }
+  .hub { background: var(--canvas); }
+  .pscreen img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ── 3 make */
+  /* top-aligned, and every list keeps its room: an added app never moves the page */
+  /* pinned on a wide screen: one screen tall, the grid centred in it */
+  :global(html.motion) .make { min-height: 100svh; padding-block: 88px 48px; align-content: center; }
+  .make { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 88px); align-items: start; padding-block: clamp(96px, 12vw, 160px); }
+  .make-copy { display: grid; gap: 20px; min-width: 0; }
+  .make h2 { font-size: clamp(40px, 4.6vw, 88px); letter-spacing: -0.04em; text-wrap: balance; }
+  .make-copy > p { color: var(--ink-2); font-size: clamp(19px, 1.1vw, 24px); max-width: 40ch; }
+  .idea { display: grid; gap: 8px; margin-top: 8px; }
+  .idea label { font-size: 15px; color: var(--ink-3); }
+  .idea-row { display: flex; gap: 8px; padding: 4px; border-radius: var(--r-pill); background: var(--surface); border: 1px solid var(--line-strong); box-shadow: var(--shadow-sm); max-width: 480px; transition: border-color 150ms var(--ease-out); }
+  .idea input { flex: 1; width: 0; min-width: 0; border: 0; background: transparent; padding: 0 16px; font: 500 20px/1 var(--font); color: var(--ink); outline: none; }
+  .idea input::placeholder { color: var(--ink-3); }
+  .idea-row:focus-within { border-color: var(--accent); }
+  .agent-log { display: grid; gap: 10px; max-width: 480px; padding: 16px 20px; border-radius: 18px; border: 1px solid var(--term-line); background: var(--term); color: var(--term-ink); font: 450 14px/1.4 var(--mono); }
+  .log-cmd { white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .log-cmd > span { color: var(--term-ink-3); }
+  .log-cmd code { font-size: inherit; }
+  .agent-log ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-family: var(--font); font-size: 14px; color: var(--term-ink-2); }
+  .agent-log li { display: flex; align-items: center; gap: 10px; }
+  .agent-log :global(svg) { width: 16px; height: 16px; color: var(--term-ok); flex: none; }
+  .shelf { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) clamp(232px, 15vw, 320px); gap: 20px; align-items: start; }
+  .shelf-web { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-lg); }
+  .shelf-body { padding: 4px 20px 24px; }
+  .grp { font-size: 13px; font-weight: 500; color: var(--ink-2); margin: 16px 0 12px; }
+  /* four columns that share the panel's width, however wide it is */
+  .shelf-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 4px; }
+  .shelf-grid.ext { grid-auto-rows: 84px; min-height: calc(84px * 2 + 16px); align-content: start; }
+  /* :global: the script adds cells too, and Astro's scoping doesn't reach them */
+  .shelf-grid :global(li) { display: grid; justify-items: center; align-content: start; gap: 8px; font-size: 12px; color: var(--ink-2); text-align: center; min-width: 0; }
+  .shelf-grid :global(li span) { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .shelf-grid :global(.app-icon) { width: 56px; height: 56px; font-size: 24px; }
+  .shelf-phone { position: relative; margin: 0; aspect-ratio: 585 / 1266; border-radius: 40px; overflow: hidden; background: var(--canvas); border: 6px solid var(--bezel); box-shadow: var(--shadow-lg); }
+
+  /* ── 4 folders */
+  .folders { background: var(--surface); border-block: 1px solid var(--line); }
+  .fold-inner { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 88px); align-items: center; padding-block: 96px; }
+  .fold-copy { display: grid; gap: 20px; }
+  .fold-copy h2 { font-size: clamp(40px, 4.6vw, 88px); letter-spacing: -0.04em; text-wrap: balance; }
+  .fold-copy p { color: var(--ink-2); font-size: clamp(19px, 1.1vw, 24px); max-width: 38ch; }
+  .flip-switch { display: inline-flex; justify-self: start; gap: 4px; padding: 4px; border-radius: var(--r-pill); background: var(--surface-2); }
+  .flip-switch button { height: 40px; padding: 0 20px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--ink-2); font: 500 15px/1 var(--font); cursor: pointer; transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out); }
+  .flip-switch button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
+  .fold-stage { border-radius: 20px; overflow: hidden; background: var(--canvas); border: 1px solid var(--line); box-shadow: var(--shadow-lg); }
+  .fold-layers { display: grid; position: relative; padding: 16px; }
+  .pics, .rows { grid-area: 1 / 1; list-style: none; margin: 0; padding: 0; }
+  .pics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; align-self: start; position: relative; z-index: 1; }
+  .pics img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; transform-origin: 0 0; will-change: transform; }
+  /* the list takes exactly the grid's height (rows share it), so neither view leaves a gap */
+  .rows { display: grid; grid-template-rows: repeat(12, minmax(0, 1fr)); border-top: 1px solid var(--line); opacity: 0; }
+  .rows li { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 3px 4px; border-bottom: 1px solid var(--line); }
+  .thumb { width: 32px; height: 32px; }
+  .fname { font: 400 14px/1.3 var(--mono); color: var(--ink); }
+  .fsize { font-size: 14px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  /* without the motion, the switch shows one or the other */
+  .fold-layers[data-view="list"] .pics { visibility: hidden; }
+  .fold-layers[data-view="list"] .rows { opacity: 1; }
+  .fold-layers[data-view="list"] .thumb { background: var(--surface-3) var(--img) center / cover; border-radius: 6px; }
+
+  /* ── every day */
+  .apps, .platforms { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .apps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .apps li { display: grid; grid-template-rows: auto auto 1fr auto; gap: 6px; padding: 28px; border-radius: var(--r-panel); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm); min-width: 0; transition: translate 250ms var(--ease-out), box-shadow 250ms var(--ease-out); }
+  .apps li:hover { translate: 0 -4px; box-shadow: var(--shadow-lg); }
+  .apps .app-icon { width: 64px; height: 64px; margin-bottom: 14px; filter: drop-shadow(0 10px 14px var(--tile-shadow)); transition: rotate 300ms var(--ease-out), scale 300ms var(--ease-out); }
+  .apps li:hover .app-icon { rotate: -6deg; scale: 1.06; }
+  .apps h3 { font-size: 24px; letter-spacing: -0.025em; }
+  .apps p { color: var(--ink-2); font-size: 16px; }
+  .apps .instead { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--ink); font-size: 14px; font-weight: 500; }
+  .apps .instead span { color: var(--ink-3); font-weight: 400; }
+
+  /* ── download: one card per platform, its mark first */
+  .download { padding-top: 0; }
+  .platforms { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .platforms li { position: relative; display: grid; grid-template-rows: auto auto auto 1fr auto; justify-items: start; gap: 4px; padding: 24px; border-radius: var(--r-panel); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm); min-width: 0; transition: translate 250ms var(--ease-out), box-shadow 250ms var(--ease-out), border-color 250ms var(--ease-out); }
+  .platforms li:hover { translate: 0 -4px; box-shadow: var(--shadow-lg); }
+  .platforms li[data-mine] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow-lg); }
+  .plogo { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 16px; border-radius: 16px; background: var(--surface-2); color: var(--ink); transition: scale 300ms var(--ease-out); }
+  .plogo :global(svg) { width: 28px; height: 28px; }
+  .platforms li:hover .plogo { scale: 1.08; }
+  .platforms h3 { font-size: 22px; letter-spacing: -0.02em; }
+  .status { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+  .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ink-3); }
+  .status.ready { color: var(--ink); }
+  .status.ready::before { background: var(--ok); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ok) 22%, transparent); }
+  .note { color: var(--ink-3); font-size: 14px; margin-top: 4px; }
+  .platforms .btn { margin-top: 20px; }
+  .mine { display: none; position: absolute; top: 20px; right: 20px; padding: 4px 10px; border-radius: var(--r-pill); background: var(--accent-soft); color: var(--accent-text); font-size: 12px; font-weight: 600; }
+  .platforms li[data-mine] .mine { display: block; }
+  .dl-more { margin-top: 24px; color: var(--ink-3); font-size: 15px; max-width: 72ch; }
+
+  /* ── the store: three cards from its catalog, open slots otherwise */
+  .store { padding-top: 0; }
+  .store-apps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .store-actions { justify-content: flex-start; margin-top: 32px; }
+  .slot-card a { display: grid; align-content: start; gap: 4px; height: 100%; min-height: 132px; padding: 24px; border-radius: var(--r-panel); border: 1px dashed var(--line-strong); color: var(--ink); text-decoration: none; transition: background-color 150ms var(--ease-out); }
+  .slot-card a:hover { background: var(--surface); }
+  .plus { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 12px; border-radius: 22.5%; background: var(--surface-2); color: var(--ink-3); font-size: 28px; line-height: 1; }
+  .slot-name { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+  .slot-text { color: var(--ink-2); font-size: 16px; }
+
+  /* the still sections' titles, on the moments' scale */
+  .section-head h2 { font-size: clamp(36px, 4.4vw, 80px); letter-spacing: -0.04em; }
+  .section-head p a { color: var(--ink); }
+
+  /* ── 5 start */
+  .start-panel { position: relative; background: var(--term); color: var(--term-ink); border-radius: 48px 48px 0 0; overflow: clip; padding-block: clamp(96px, 12vw, 160px) 72px; }
+  .start-inner { display: grid; justify-items: center; text-align: center; gap: 32px; }
+  .start-kicker { font-size: clamp(20px, 2vw, 26px); color: var(--term-ink-2); }
+  .typed { position: relative; font: 500 clamp(36px, 6.4vw, 128px)/1 var(--mono); letter-spacing: -0.04em; white-space: nowrap; display: flex; align-items: center; gap: 0.3em; max-width: 100%; min-width: 0; padding: 0.12em 0.2em; margin: -0.12em -0.2em; border: 0; border-radius: 0.2em; background: transparent; color: inherit; cursor: copy; transition: background-color 200ms var(--ease-out); }
+  .typed:hover { background: var(--term-2); }
+  .typed .copied { position: absolute; left: 50%; top: 100%; translate: -50% 8px; padding: 6px 14px; border-radius: var(--r-pill); background: var(--term-ok); color: var(--term); font: 600 15px/1 var(--font); letter-spacing: 0; opacity: 0; scale: 0.8; transition: opacity 200ms var(--ease-out), scale 300ms var(--ease-out); pointer-events: none; }
+  .typed[data-done] .copied { opacity: 1; scale: 1; }
+  .start-hint { margin-top: -20px; color: var(--term-ink-3); font-size: 13px; }
+  .start-inner > * { min-width: 0; max-width: 100%; }
+  .typed .dollar { color: var(--term-ink-3); }
+  .caret { width: 0.08em; height: 0.95em; background: var(--term-accent); animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .start-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 16px; }
+    .btn-light { background: var(--term-ink); color: var(--term); }
+  .btn-light:hover { background: color-mix(in oklch, var(--term-ink) 86%, var(--term)); }
+  .btn-light .stars { color: var(--term-ink-3); }
+  .start-link { color: var(--term-ink-2); font-size: 15px; }
+  .start-sub { color: var(--term-ink-2); max-width: 48ch; font-size: 17px; }
+  /* the ongoing-project callout, in the dark theme's caution colour (this panel is always dark) */
+  .start-note { --c: oklch(0.86 0.15 88); display: flex; gap: 12px; align-items: flex-start; text-align: start; max-width: 600px; margin: 16px auto 0; padding: 14px 18px; border: 1px solid oklch(0.86 0.15 88 / 0.35); border-radius: 14px; background: oklch(0.86 0.15 88 / 0.1); color: var(--term-ink); font-size: 15px; line-height: 1.45; }
+  .start-note :global(svg) { flex: none; width: 22px; height: 22px; margin-top: 1px; color: var(--c); }
+  .start-note strong { color: var(--c); font-weight: 600; }
+  .start-note a { color: var(--term-ink); text-decoration: underline; text-underline-offset: 3px; }
+  .streams { display: grid; gap: 16px; margin-top: clamp(64px, 8vw, 112px); }
+  .stream { overflow: clip; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .track { display: flex; width: max-content; gap: 48px; will-change: transform; }
+  .track span { display: inline-flex; align-items: center; gap: 48px; font-size: clamp(28px, 4vw, 56px); font-weight: 600; letter-spacing: -0.03em; white-space: nowrap; color: var(--term-ink); }
+  .track .agent { gap: 0.32em; }
+  .stream:first-child .track { gap: clamp(48px, 5vw, 88px); }
+  .logo { display: inline-flex; width: 0.9em; height: 0.9em; flex: none; }
+  .logo :global(svg) { width: 100%; height: 100%; }
+  .track .mono { font: 450 clamp(20px, 2.6vw, 36px)/1 var(--mono); color: var(--term-ink-3); }
+  .track .mono i { width: 8px; height: 8px; border-radius: 50%; background: var(--term-ink-3); opacity: 0.5; }
+
+  /* a phone: every pinned scene fits one screen (they scrub here too) */
+  @media (max-width: 900px) {
+    .hero { --tile: 60px; --slot: 56px; }
+    h1 { font-size: clamp(48px, min(10vw, 9svh), 88px); }
+    .dock-grid { border-radius: 28px; }
+    .dock-label { font-size: 26px; }
+    .typed { font-size: clamp(22px, 6.6vw, 48px); gap: 0.25em; }
+
+    /* devices: the caption above, the iPhone on the web screen's corner */
+    .dev-inner { grid-template-columns: minmax(0, 1fr); min-height: 100svh; align-content: center; gap: 28px; padding-block: 80px 32px; }
+    .cap h2 { font-size: clamp(28px, 5.2vw, 44px); gap: 12px; }
+    .cap h2 img { width: 36px; height: 36px; }
+    .cap p { font-size: clamp(16px, 2.3vw, 19px); }
+    .cap .instead { font-size: 15px; }
+    .rig { padding-bottom: 104px; margin-right: 8px; }
+    .phone { width: 36%; right: -8px; border-width: 4px; border-radius: 24px; }
+
+    /* make: the two launchers side by side, small */
+    .make { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    :global(html.motion) .make { padding-block: 64px 16px; }
+    .make h2 { font-size: clamp(28px, 5.4vw, 48px); }
+    .make-copy { gap: 10px; }
+    .make-copy > p { font-size: clamp(15px, 2.2vw, 18px); }
+    .idea { margin-top: 0; }
+    .idea input { font-size: 17px; }
+    .shelf { grid-template-columns: minmax(0, 1fr) 36%; gap: 10px; }
+    .shelf-web { padding: 14px 10px 16px; border-radius: 22px; }
+    .grp { margin: 10px 0 8px; font-size: 11px; }
+    .shelf-grid { gap: 10px 2px; }
+    .shelf-grid :global(li) { font-size: 10px; gap: 4px; }
+    .shelf-grid :global(.app-icon) { width: 38px; height: 38px; font-size: 17px; }
+    .shelf-grid.ext { grid-auto-rows: 58px; min-height: 58px; }
+    .shelf-phone { width: auto; justify-self: stretch; border-width: 4px; border-radius: 24px; }
+
+    /* folders: eight photos, tighter rows */
+    .fold-inner { grid-template-columns: minmax(0, 1fr); min-height: 100svh; align-content: center; gap: 20px; padding-block: 80px 32px; }
+    .fold-copy { gap: 12px; }
+    .fold-copy h2 { font-size: clamp(30px, 6vw, 52px); }
+    .fold-copy p { font-size: clamp(16px, 2.3vw, 19px); }
+    .pics li:nth-child(n + 9), .rows li:nth-child(n + 9) { display: none; }
+    .rows { grid-template-rows: repeat(8, minmax(0, 1fr)); }
+    .rows li { grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; padding: 3px 4px; }
+    .thumb { width: 28px; height: 28px; }
+    .fname, .fsize { font-size: 13px; }
+    .apps, .platforms, .store-apps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .story-inner { gap: 24px; }
+    :global(html.motion) .story-inner { padding-block: 72px 24px; }
+    .story h2 { font-size: clamp(30px, 7.4vw, 56px); }
+    .piles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .blocks { gap: 4px; }
+    .blk { height: 28px; padding: 0 7px; gap: 5px; border-radius: 8px; font-size: 11px; }
+    .blocks i, .slab i { width: 13px; height: 13px; }
+    .carried { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; }
+    .carried span { display: none; }
+    .slab { flex-direction: column; align-items: stretch; gap: 10px; padding: 14px; border-radius: 20px; }
+    .slab-name { font-size: 16px; }
+    .slab-name img { width: 24px; height: 24px; }
+    .slab ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+    .slab li { height: 30px; font-size: 11.5px; gap: 5px; padding: 0 4px; border-radius: 8px; }
+    .say { font-size: 15px; }
+    .platforms { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .steps { display: none !important; }
+    .dev-copy { gap: 0; }
+    .chrome { height: 26px; gap: 5px; padding: 0 9px; }
+    .chrome i { width: 7px; height: 7px; }
+    .chrome .addr { margin-inline-end: 0; }
+    .chrome .addr > span { font-size: 9.5px; padding: 2px 8px; border-radius: 5px; }
+    .shelf-body { padding: 0 10px 14px; }
+    .fold-layers { padding: 10px; }
+    .agent-log { padding: 12px 14px; gap: 6px; font-size: 12px; }
+    .agent-log ul { font-size: 12.5px; gap: 3px; }
+    .section-head h2 { font-size: clamp(32px, 6vw, 52px); }
+  }
+  @media (max-width: 560px) {
+    .apps, .platforms, .store-apps { grid-template-columns: minmax(0, 1fr); }
+    /* a phone: each platform is one row, its mark, its name and status, its button */
+    .platforms { gap: 10px; }
+    .platforms li { grid-template-columns: 48px minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 14px; row-gap: 2px; align-items: center; padding: 16px; border-radius: 22px; }
+    .plogo { grid-row: 1 / 3; width: 48px; height: 48px; margin: 0; border-radius: 14px; }
+    .plogo :global(svg) { width: 24px; height: 24px; }
+    .platforms h3 { font-size: 19px; }
+    .platforms .note { display: none; }
+    .platforms .btn { grid-column: 3; grid-row: 1 / 3; margin: 0; }
+    .platforms li[data-mine] .mine { display: none; }
+    .apps li { padding: 22px; }
+    .hero-links .plat span { display: none; }
+    /* the hero's icons keep to the top and bottom bands, clear of the headline */
+    .hero { --tile: 48px; }
+    .tile-s[data-tile="photos"] { --x: 10% !important; --y: 5% !important; }
+    .tile-s[data-tile="chores"] { --x: 50% !important; --y: 2% !important; }
+    .tile-s[data-tile="files"] { --x: 88% !important; --y: 6% !important; }
+    .tile-s[data-tile="id"] { --x: 8% !important; --y: 99% !important; }
+    .tile-s[data-tile="recipes"] { --x: 32% !important; --y: 102% !important; }
+    .tile-s[data-tile="notes"] { --x: 60% !important; --y: 100% !important; }
+    .tile-s[data-tile="pomodoro"] { --x: 88% !important; --y: 98% !important; }
+    .hero-stage { padding-block: 112px 112px; }
+    .hero-copy { gap: 22px; }
+    .lede { font-size: 17px; }
+    h1 { font-size: clamp(40px, 12.6vw, 56px); }
+    .intro-frame { min-width: 0; }
+    .intro-start { left: 10px; bottom: 10px; translate: none; gap: 8px; padding: 4px 14px 4px 4px; font-size: 14px; }
+    .intro-start .disc { width: 30px; height: 30px; }
+    .intro-start svg { width: 14px; height: 14px; margin-left: 2px; }
+  }
+</style>

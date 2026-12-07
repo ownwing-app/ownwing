@@ -1,0 +1,23 @@
+{
+  "$schema": "../../live.schema.json",
+  "version": 1,
+  "activity": {
+    "id": "round-3f9a",
+    "title": "Focus",
+    "subtitle": "Write the report",
+    "icon": "timer",
+    "color": "#E5533D",
+    "timer": { "until": 1765012345000, "running": true, "base": 0, "total": 1500000 },
+    "actions": [
+      { "id": "pause", "label": "Pause", "icon": "pause", "path": "/api/timer/pause" },
+      { "id": "skip", "label": "Skip", "icon": "skip", "path": "/api/timer/skip" }
+    ],
+    "open": "/api/ui/timer",
+    "sound": "brown",
+    "volume": 0.4
+  },
+  "alerts": [
+    { "id": "end-3f9a", "at": 1765012345000, "title": "Focus done", "body": "Time for a short break.", "sound": true, "actions": true }
+  ],
+  "refreshAt": 1765012345000
+}

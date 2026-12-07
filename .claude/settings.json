@@ -1,0 +1,44 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./ownwing init:*)",
+      "Bash(./ownwing up:*)",
+      "Bash(./ownwing status)",
+      "Bash(./ownwing doctor)",
+      "Bash(./ownwing logs:*)",
+      "Bash(./ownwing setup-link)",
+      "Bash(./ownwing ca)",
+      "Bash(./ownwing backup:*)",
+      "Bash(./ownwing ext list)",
+      "Bash(./ownwing ext check:*)",
+      "Bash(./ownwing help)",
+      "Bash(docker ps:*)",
+      "Bash(docker compose ps:*)",
+      "Bash(docker compose logs:*)",
+      "Bash(docker compose version:*)",
+      "Bash(lsblk:*)",
+      "Bash(df:*)",
+      "Bash(findmnt:*)",
+      "Bash(free:*)",
+      "Bash(uname:*)",
+      "Bash(hostname:*)",
+      "Bash(ss -ltn:*)",
+      "Bash(sw_vers)",
+      "Bash(diskutil list)",
+      "Bash(tailscale status)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/tools/scripts/agent/sync-agents.sh --quiet",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "title": "=coalesce(data.task.title, 'Task')",
+  "data": {
+    "task": { "url": "='/api/tasks/' + params.id", "on": ["tasks"] }
+  },
+  "toolbar": [
+    { "id": "edit", "label": "Edit", "icon": "edit", "placement": "primary",
+      "action": { "do": "navigate", "to": "='/api/ui/tasks/new?id=' + params.id", "present": "sheet" } },
+    { "id": "share", "label": "Share", "icon": "share", "placement": "secondary",
+      "action": { "do": "share", "title": "=data.task.title", "text": "=data.task.title + if(data.task.due == null, '', ' · ' + formatDate(data.task.due, 'datetime'))" } }
+  ],
+  "body": {
+    "type": "detail",
+    "title": "=data.task.title",
+    "subtitle": "=if(data.task.done, 'Done ' + formatRelative(data.task.doneAt), 'Open')",
+    "icon": "checklist",
+    "iconColor": "accent",
+    "fields": [
+      { "label": "Due", "value": "=if(data.task.due == null, 'Someday', formatDate(data.task.due, 'datetime'))" },
+      { "label": "List", "value": "=data.task.list" },
+      { "label": "Estimate", "value": "=formatNumber(data.task.estimate / 60, {maxDecimals: 1}) + ' h'", "if": "=data.task.estimate != null" },
+      { "label": "Link", "value": "=data.task.url", "copyable": true, "if": "=data.task.url != null", "onTap": { "do": "open", "url": "=data.task.url" } },
+      { "label": "Notes", "value": "=data.task.notes", "if": "=not isEmpty(data.task.notes)" }
+    ],
+    "children": [
+      {
+        "type": "section",
+        "children": [
+          { "type": "button", "label": "=if(data.task.done, 'Mark as not done', 'Mark as done')", "style": "primary",
+            "action": { "do": "http", "method": "PATCH", "path": "='/api/tasks/' + params.id", "body": { "done": "=not data.task.done" }, "refresh": true,
+                        "then": { "do": "haptic", "style": "success" } } }
+        ]
+      },
+      {
+        "type": "section",
+        "children": [
+          { "type": "button", "label": "Delete task", "style": "destructive",
+            "action": { "do": "confirm", "title": "Delete this task?", "message": "It can't be brought back.", "confirm": "Delete", "role": "destructive",
+                        "then": { "do": "http", "method": "DELETE", "path": "='/api/tasks/' + params.id",
+                                  "then": [ { "do": "toast", "message": "Task deleted", "style": "success" }, { "do": "back" } ] } } }
+        ]
+      }
+    ]
+  }
+}

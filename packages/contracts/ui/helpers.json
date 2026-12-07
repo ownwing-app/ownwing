@@ -1,0 +1,512 @@
+{
+ "about": "Generated from HELPERS in packages/sdk/typescript/src/ui/expr.ts (OWNWING_UPDATE=1 npm test -- ui-helpers): each helper's argument count (max null: any number) and the argument places a function (x => …) goes.",
+ "helpers": {
+  "abs": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "addDays": {
+   "min": 2,
+   "max": 2,
+   "fn": []
+  },
+  "addMinutes": {
+   "min": 2,
+   "max": 2,
+   "fn": []
+  },
+  "addMonths": {
+   "min": 2,
+   "max": 2,
+   "fn": []
+  },
+  "append": {
+   "min": 2,
+   "max": 2,
+   "fn": []
+  },
+  "at": {
+   "min": 2,
+   "max": 2,
+   "fn": []
+  },
+  "atan2": {
+   "min": 2,
+   "max": 2,
+   "fn": []
+  },
+  "avg": {
+   "min": 1,
+   "max": 2,
+   "fn": [
+    1
+   ]
+  },
+  "bool": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "ceil": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "clamp": {
+   "min": 3,
+   "max": 3,
+   "fn": []
+  },
+  "coalesce": {
+   "min": 1,
+   "max": null,
+   "fn": []
+  },
+  "compareDates": {
+   "min": 2,
+   "max": 2,
+   "fn": []
+  },
+  "contains": {
+   "min": 2,
+   "max": 2,
+   "fn": []
+  },
+  "cos": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "count": {
+   "min": 1,
+   "max": 2,
+   "fn": [
+    1
+   ]
+  },
+  "date": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "day": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "days": {
+   "min": 2,
+   "max": 2,
+   "fn": []
+  },
+  "daysInMonth": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "diffDays": {
+   "min": 2,
+   "max": 2,
+   "fn": []
+  },
+  "diffMinutes": {
+   "min": 2,
+   "max": 2,
+   "fn": []
+  },
+  "durationSince": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "endOfMonth": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "endsWith": {
+   "min": 2,
+   "max": 2,
+   "fn": []
+  },
+  "entries": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "every": {
+   "min": 2,
+   "max": 2,
+   "fn": [
+    1
+   ]
+  },
+  "filter": {
+   "min": 2,
+   "max": 2,
+   "fn": [
+    1
+   ]
+  },
+  "find": {
+   "min": 2,
+   "max": 2,
+   "fn": [
+    1
+   ]
+  },
+  "findIndex": {
+   "min": 2,
+   "max": 2,
+   "fn": [
+    1
+   ]
+  },
+  "first": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "fixed": {
+   "min": 2,
+   "max": 2,
+   "fn": []
+  },
+  "flatten": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "floor": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "formatDate": {
+   "min": 1,
+   "max": 2,
+   "fn": []
+  },
+  "formatDuration": {
+   "min": 1,
+   "max": 2,
+   "fn": []
+  },
+  "formatNumber": {
+   "min": 1,
+   "max": 2,
+   "fn": []
+  },
+  "formatRelative": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "get": {
+   "min": 2,
+   "max": 3,
+   "fn": []
+  },
+  "groupBy": {
+   "min": 2,
+   "max": 2,
+   "fn": [
+    1
+   ]
+  },
+  "hour": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "if": {
+   "min": 2,
+   "max": 3,
+   "fn": []
+  },
+  "indexOf": {
+   "min": 2,
+   "max": 2,
+   "fn": []
+  },
+  "instant": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "isEmpty": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "join": {
+   "min": 1,
+   "max": 2,
+   "fn": []
+  },
+  "keys": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "last": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "len": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "lower": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "map": {
+   "min": 2,
+   "max": 2,
+   "fn": [
+    1
+   ]
+  },
+  "max": {
+   "min": 1,
+   "max": null,
+   "fn": []
+  },
+  "merge": {
+   "min": 1,
+   "max": null,
+   "fn": []
+  },
+  "min": {
+   "min": 1,
+   "max": null,
+   "fn": []
+  },
+  "minute": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "minutes": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "month": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "monthGrid": {
+   "min": 1,
+   "max": 2,
+   "fn": []
+  },
+  "now": {
+   "min": 0,
+   "max": 0,
+   "fn": []
+  },
+  "num": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "padStart": {
+   "min": 2,
+   "max": 3,
+   "fn": []
+  },
+  "parseDuration": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "parseNumber": {
+   "min": 1,
+   "max": 2,
+   "fn": []
+  },
+  "pi": {
+   "min": 0,
+   "max": 0,
+   "fn": []
+  },
+  "pow": {
+   "min": 2,
+   "max": 2,
+   "fn": []
+  },
+  "range": {
+   "min": 1,
+   "max": 3,
+   "fn": []
+  },
+  "remove": {
+   "min": 2,
+   "max": 2,
+   "fn": []
+  },
+  "removeAt": {
+   "min": 2,
+   "max": 2,
+   "fn": []
+  },
+  "replace": {
+   "min": 3,
+   "max": 3,
+   "fn": []
+  },
+  "reverse": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "round": {
+   "min": 1,
+   "max": 2,
+   "fn": []
+  },
+  "sameDay": {
+   "min": 2,
+   "max": 2,
+   "fn": []
+  },
+  "set": {
+   "min": 3,
+   "max": 3,
+   "fn": []
+  },
+  "setAt": {
+   "min": 3,
+   "max": 3,
+   "fn": []
+  },
+  "sin": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "slice": {
+   "min": 2,
+   "max": 3,
+   "fn": []
+  },
+  "some": {
+   "min": 2,
+   "max": 2,
+   "fn": [
+    1
+   ]
+  },
+  "sort": {
+   "min": 1,
+   "max": 3,
+   "fn": [
+    1
+   ]
+  },
+  "split": {
+   "min": 2,
+   "max": 2,
+   "fn": []
+  },
+  "sqrt": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "startOfMonth": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "startOfWeek": {
+   "min": 1,
+   "max": 2,
+   "fn": []
+  },
+  "startsWith": {
+   "min": 2,
+   "max": 2,
+   "fn": []
+  },
+  "str": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "sum": {
+   "min": 1,
+   "max": 2,
+   "fn": [
+    1
+   ]
+  },
+  "toLocal": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "today": {
+   "min": 0,
+   "max": 0,
+   "fn": []
+  },
+  "trim": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "trunc": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "type": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "unique": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "upper": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "urlEncode": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "values": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "week": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "weekday": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  },
+  "year": {
+   "min": 1,
+   "max": 1,
+   "fn": []
+  }
+ }
+}

@@ -1,0 +1,15 @@
+# generated or downloaded; README § Re-render rebuilds them
+renders/
+.hyperframes/
+node_modules/
+audio/music/sources/
+audio/music/bed.wav
+assets/audio/*.wav
+vo/takes/
+vo/*.json.tmp
+vo/__pycache__/
+vo/voices/*-design-s*
+vo/mix-check.wav
+vo/plan-check.js
+vo/auditions/*.wav
+vo/auditions/work/

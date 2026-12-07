@@ -1,0 +1,32 @@
+{
+  "chunk": 16777216,
+  "drive": true,
+  "locale": null,
+  "location": "/users/alex",
+  "person": {
+    "name": "alex",
+    "scopes": [
+      "files",
+      "share",
+      "links",
+      "shared"
+    ],
+    "sub": "owner",
+    "username": "alex"
+  },
+  "scopes": [
+    "files",
+    "share",
+    "links",
+    "shared"
+  ],
+  "storage": {
+    "diskFree": 534187589632,
+    "diskTotal": 1007685730304,
+    "quota": null,
+    "trash": 8,
+    "used": 12635968
+  },
+  "theme": "system",
+  "trashDays": 30
+}

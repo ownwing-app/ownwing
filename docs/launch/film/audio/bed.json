@@ -1,0 +1,33 @@
+{
+ "out": "audio/music/bed.wav",
+ "sr": 48000,
+ "total": 155.14,
+ "grid": {
+  "bpm": 120,
+  "phase": 0.156
+ },
+ "cues": [
+  {
+   "label": "main",
+   "src": "audio/music/sources/Inspired.mp3",
+   "src_beat0": 0.012,
+   "from_bar": 0,
+   "to_bar": 71,
+   "at_beat": 0,
+   "pre": 0.0,
+   "shelf": {
+    "f0": 8000,
+    "db": -3
+   },
+   "fade": 0.01
+  },
+  {
+   "label": "final hit",
+   "src": "audio/music/sources/Inspired.mp3",
+   "src_from": 264.012,
+   "src_to": "end",
+   "at": 142.156,
+   "fade": 0.004
+  }
+ ]
+}

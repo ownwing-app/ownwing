@@ -1,0 +1,68 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "title": "Settings",
+  "largeTitle": true,
+  "data": {
+    "prefs": { "url": "/api/prefs" },
+    "me": { "url": "/api/me" }
+  },
+  "state": { "reminders": true, "digest": "weekly", "sound": true },
+  "onAppear": { "do": "set", "values": { "reminders": "=coalesce(data.prefs.reminders, true)", "digest": "=coalesce(data.prefs.digest, 'weekly')", "sound": "=coalesce(data.prefs.sound, true)" } },
+  "body": {
+    "type": "settings",
+    "onRefresh": { "do": "refresh" },
+    "children": [
+      {
+        "type": "section",
+        "children": [
+          { "type": "row", "title": "=data.me.name", "subtitle": "OwnWing account, devices and sign-in", "image": "=data.me.avatar", "accessory": "chevron",
+            "onTap": { "do": "open", "url": "=data.me.accountUrl" } }
+        ]
+      },
+      {
+        "type": "section",
+        "header": "Notifications",
+        "footer": "Reminders arrive on every device you're signed in on.",
+        "children": [
+          { "type": "field", "kind": "toggle", "bind": "reminders", "label": "Reminders",
+            "onChange": { "do": "http", "method": "PATCH", "path": "/api/prefs", "body": { "reminders": "=event.value" } } },
+          { "type": "field", "kind": "toggle", "bind": "sound", "label": "Sound", "if": "=state.reminders",
+            "onChange": { "do": "http", "method": "PATCH", "path": "/api/prefs", "body": { "sound": "=event.value" } } },
+          { "type": "field", "kind": "picker", "bind": "digest", "label": "Summary email", "pickerStyle": "menu",
+            "options": [ { "value": "never", "label": "Never" }, { "value": "daily", "label": "Every day" }, { "value": "weekly", "label": "Every week" } ],
+            "onChange": { "do": "http", "method": "PATCH", "path": "/api/prefs", "body": { "digest": "=event.value" } } }
+        ]
+      },
+      {
+        "type": "section",
+        "header": "Data",
+        "children": [
+          { "type": "row", "title": "Lists", "icon": "list", "iconColor": "blue", "value": "=str(len(data.prefs.lists))", "accessory": "chevron",
+            "onTap": { "do": "navigate", "to": "/api/ui/lists" } },
+          { "type": "row", "title": "Export everything", "icon": "download", "iconColor": "green", "accessory": "chevron",
+            "onTap": { "do": "http", "method": "POST", "path": "/api/export", "then": { "do": "open", "url": "=result.body.url" } } },
+          { "type": "row", "title": "Storage used", "icon": "archive", "iconColor": "gray", "value": "=formatNumber(data.prefs.bytes / 1000000, {maxDecimals: 1}) + ' MB'" }
+        ]
+      },
+      {
+        "type": "section",
+        "header": "About",
+        "children": [
+          { "type": "row", "title": "Version", "icon": "info", "iconColor": "gray", "value": "=data.prefs.version" },
+          { "type": "row", "title": "Server", "icon": "server", "iconColor": "indigo", "value": "=data.prefs.host" }
+        ]
+      },
+      {
+        "type": "section",
+        "footer": "Removes every task and list you own. Shared lists stay with the people they're shared with.",
+        "children": [
+          { "type": "row", "title": "Delete my data", "role": "destructive",
+            "onTap": { "do": "confirm", "title": "Delete all your data?", "message": "This can't be undone.", "confirm": "Delete", "role": "destructive",
+                       "stepUp": true, "reason": "Delete all your data",
+                       "then": { "do": "http", "method": "DELETE", "path": "/api/me/data", "stepUp": true, "then": { "do": "toast", "message": "Your data is deleted.", "style": "success" } } } }
+        ]
+      }
+    ]
+  }
+}

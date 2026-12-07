@@ -1,0 +1,183 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "title": "=formatDate(state.week, 'dayMonth') + ' – ' + formatDate(addDays(state.week, 6), 'dayMonth')",
+  "state": {
+    "week": "=startOfWeek(coalesce(params.start, today()))",
+    "scale": 0.8,
+    "gutter": 44,
+    "drag": null,
+    "adding": false,
+    "draft": null
+  },
+  "data": {
+    "events": {
+      "url": "='/api/events?from=' + instant(state.week) + '&to=' + instant(addDays(state.week, 7))",
+      "select": "items",
+      "on": ["events"]
+    }
+  },
+  "events": { "url": "/api/ui/events" },
+  "toolbar": [
+    { "id": "prev", "label": "Previous week", "icon": "chevronStart", "placement": "primary", "action": { "do": "set", "state": "week", "value": "=addDays(state.week, -7)" } },
+    { "id": "next", "label": "Next week", "icon": "chevronEnd", "placement": "primary", "action": { "do": "set", "state": "week", "value": "=addDays(state.week, 7)" } },
+    { "id": "add", "label": "New event", "icon": "add", "placement": "primary",
+      "action": { "do": "set", "values": { "draft": "={start: toLocal(at(today(), (floor(minutes(now()) / 60) + 1) * 60)), minutes: 60}", "adding": true } } }
+  ],
+  "body": {
+    "type": "vstack",
+    "spacing": "none",
+    "align": "stretch",
+    "children": [
+      {
+        "type": "hstack",
+        "spacing": "none",
+        "padding": { "start": "=state.gutter", "vertical": "xs" },
+        "children": [
+          { "type": "repeat", "items": "=days(state.week, 7)", "as": "d", "key": "=d",
+            "template": { "type": "vstack", "spacing": "none", "grow": 1, "a11y": { "label": "=formatDate(d, 'dateLong')", "role": "header" },
+                          "children": [
+                            { "type": "text", "text": "=formatDate(d, 'weekdayShort')", "style": "caption", "color": "=if(d == today(), 'accent', 'ink3')", "align": "center" },
+                            { "type": "text", "text": "=formatNumber(day(d))", "style": "title3", "weight": "=if(d == today(), 'bold', 'regular')", "color": "=if(d == today(), 'accent', 'ink')", "align": "center" }
+                          ] } }
+        ]
+      },
+      { "type": "divider" },
+      {
+        "type": "scroll",
+        "axis": "vertical",
+        "grow": 1,
+        "start": { "y": "=7 * 60 * state.scale - 10" },
+        "children": [
+          {
+            "type": "hstack",
+            "spacing": "none",
+            "align": "top",
+            "children": [
+              {
+                "type": "absolute",
+                "width": "=state.gutter",
+                "height": "=1440 * state.scale",
+                "a11y": { "hidden": true },
+                "children": [
+                  { "type": "repeat", "items": "=range(1, 24)", "as": "h", "key": "=h",
+                    "template": { "type": "text", "text": "=formatDate(at(state.week, h * 60), 'hour')", "style": "caption2", "color": "ink3", "align": "end",
+                                  "frame": { "x": 0, "y": "=h * 60 * state.scale - 7", "width": "=state.gutter - 6", "height": 14 } } }
+                ]
+              },
+              {
+                "type": "absolute",
+                "id": "week",
+                "width": "fill",
+                "height": "=1440 * state.scale",
+                "children": [
+                  {
+                    "type": "shape", "shape": "rect", "fill": "surface",
+                    "frame": { "x": 0, "y": 0, "width": "=box.width", "height": "=box.height" },
+                    "a11y": { "label": "Empty time", "hint": "Double-tap to add an event" },
+                    "onTap": { "do": "set", "values": {
+                      "draft": "={start: toLocal(at(addDays(state.week, clamp(floor(event.x / (box.width / 7)), 0, 6)), floor(event.y / state.scale / 30) * 30)), minutes: 60}",
+                      "adding": true } }
+                  },
+                  { "type": "repeat", "items": "=range(1, 24)", "as": "h", "key": "=h",
+                    "template": { "type": "divider", "frame": { "x": 0, "y": "=h * 60 * state.scale", "width": "=box.width", "height": 1 } } },
+                  { "type": "repeat", "items": "=range(1, 7)", "as": "c", "key": "=c",
+                    "template": { "type": "shape", "shape": "rect", "fill": "line", "a11y": { "hidden": true },
+                                  "frame": { "x": "=c * box.width / 7", "y": 0, "width": 1, "height": "=box.height" } } },
+                  {
+                    "type": "shape", "shape": "capsule", "fill": "danger", "if": "=diffDays(state.week, today()) >= 0 and diffDays(state.week, today()) < 7",
+                    "a11y": { "hidden": true },
+                    "frame": { "x": "=diffDays(state.week, today()) * box.width / 7", "y": "=minutes(now()) * state.scale - 1", "width": "=box.width / 7", "height": 2 }
+                  },
+                  {
+                    "type": "repeat",
+                    "items": "=filter(data.events, e => diffDays(state.week, e.start) >= 0 and diffDays(state.week, e.start) < 7)",
+                    "as": "e",
+                    "key": "=e.id",
+                    "template": {
+                      "type": "vstack",
+                      "align": "start",
+                      "spacing": "none",
+                      "padding": "xxs",
+                      "clip": true,
+                      "cornerRadius": "small",
+                      "background": "=coalesce(e.color, 'blue')",
+                      "opacity": "=if(state.drag.id == e.id, 0.85, 1)",
+                      "shadow": "=if(state.drag.id == e.id, 'lg', 'none')",
+                      "zIndex": "=if(state.drag.id == e.id, 10, 1)",
+                      "animate": { "type": "spring", "duration": 300, "bounce": 0.2 },
+                      "frame": {
+                        "x": "=diffDays(state.week, e.start) * box.width / 7 + 1 + if(state.drag.id == e.id, state.drag.dx, 0)",
+                        "y": "=minutes(e.start) * state.scale + if(state.drag.id == e.id, state.drag.dy, 0)",
+                        "width": "=box.width / 7 - 2",
+                        "height": "=max(18, diffMinutes(e.start, e.end) * state.scale - 1)"
+                      },
+                      "a11y": { "label": "=e.title + ', ' + formatDate(e.start, 'dateLong') + ', ' + formatDate(e.start, 'time') + ' to ' + formatDate(e.end, 'time')",
+                                "hint": "Double-tap to open. Touch and hold, then drag, to move it." },
+                      "onTap": { "do": "navigate", "to": "='/api/ui/planner/event?id=' + e.id", "present": "sheet" },
+                      "onDrag": {
+                        "activation": "longPress",
+                        "start": [ { "do": "set", "state": "drag", "value": "={id: e.id, dx: 0, dy: 0}" }, { "do": "haptic", "style": "medium" } ],
+                        "change": { "do": "set", "state": "drag", "value": "={id: e.id, dx: event.dx, dy: event.dy}" },
+                        "cancel": { "do": "set", "state": "drag", "value": null },
+                        "end": [
+                          { "do": "http", "method": "PATCH", "path": "='/api/events/' + e.id",
+                            "body": {
+                              "start": "=at(addDays(date(e.start), clamp(diffDays(state.week, e.start) + round(event.dx / (box.width / 7)), 0, 6) - diffDays(state.week, e.start)), clamp(round((minutes(e.start) + event.dy / state.scale) / 15) * 15, 0, 1440 - diffMinutes(e.start, e.end)))",
+                              "end": "=addMinutes(at(addDays(date(e.start), clamp(diffDays(state.week, e.start) + round(event.dx / (box.width / 7)), 0, 6) - diffDays(state.week, e.start)), clamp(round((minutes(e.start) + event.dy / state.scale) / 15) * 15, 0, 1440 - diffMinutes(e.start, e.end))), diffMinutes(e.start, e.end))"
+                            },
+                            "refresh": ["events"],
+                            "then": { "do": "haptic", "style": "success" },
+                            "catch": { "do": "toast", "message": "=coalesce(result.body.error, 'Not moved.')", "style": "error" } },
+                          { "do": "set", "state": "drag", "value": null, "animate": { "type": "spring", "duration": 300 } }
+                        ]
+                      },
+                      "children": [
+                        { "type": "text", "text": "=e.title", "style": "caption", "weight": "semibold", "color": "primaryInk", "lines": 2 },
+                        { "type": "text", "text": "=formatDate(e.start, 'time')", "style": "caption2", "color": "primaryInk", "opacity": 0.8, "lines": 1,
+                          "if": "=diffMinutes(e.start, e.end) >= 45" }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "sheet",
+        "presented": "=state.adding",
+        "title": "New event",
+        "detents": ["medium", "large"],
+        "onDismiss": { "do": "set", "state": "adding", "value": false },
+        "body": {
+          "type": "form",
+          "id": "newEvent",
+          "children": [
+            {
+              "type": "section",
+              "children": [
+                { "type": "field", "kind": "text", "name": "title", "label": "Title", "placeholder": "Event", "required": true, "maxLength": 200, "autofocus": true },
+                { "type": "field", "kind": "datetime", "name": "start", "label": "Starts", "value": "=state.draft.start", "required": true },
+                { "type": "field", "kind": "picker", "name": "minutes", "label": "Lasts", "pickerStyle": "menu", "value": "=coalesce(state.draft.minutes, 60)",
+                  "options": [ { "value": 15, "label": "15 min" }, { "value": 30, "label": "30 min" }, { "value": 60, "label": "1 hour" }, { "value": 90, "label": "1 h 30" }, { "value": 120, "label": "2 hours" } ] },
+                { "type": "field", "kind": "picker", "name": "color", "label": "Colour", "pickerStyle": "segmented", "value": "blue",
+                  "options": [ { "value": "blue", "label": "Blue" }, { "value": "green", "label": "Green" }, { "value": "orange", "label": "Orange" }, { "value": "purple", "label": "Purple" } ] }
+              ]
+            }
+          ],
+          "submit": {
+            "label": "Add",
+            "action": {
+              "do": "http", "method": "POST", "path": "/api/events",
+              "body": { "title": "=trim(form.title)", "start": "=instant(form.start)", "end": "=addMinutes(instant(form.start), form.minutes)", "color": "=form.color" },
+              "refresh": ["events"],
+              "then": [ { "do": "set", "state": "adding", "value": false }, { "do": "haptic", "style": "success" } ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}

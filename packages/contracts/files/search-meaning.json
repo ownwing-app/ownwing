@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "added": 1796303220403,
+      "doctype": "contract",
+      "folder": false,
+      "folderName": "Home",
+      "id": 3,
+      "kind": "text",
+      "match": "meaning",
+      "mime": "text/plain",
+      "mtime": 1796303220387,
+      "name": "Lease.txt",
+      "parent": 2,
+      "size": 83,
+      "snippet": "Rental agreement for the apartment on Maple street. The lease ends on 30 June 2027.",
+      "starred": false,
+      "thumb": false,
+      "ver": "622034e24b305"
+    }
+  ]
+}

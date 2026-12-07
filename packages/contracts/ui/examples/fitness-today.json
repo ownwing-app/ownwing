@@ -1,0 +1,687 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "title": "Today",
+  "subtitle": "=formatDate(today(), 'dateLong')",
+  "largeTitle": true,
+  "state": {
+    "done": {},
+    "adding": false,
+    "draft": null
+  },
+  "data": {
+    "day": {
+      "url": "/api/fitness/today",
+      "on": [
+        "fitness"
+      ],
+      "interval": 60
+    }
+  },
+  "events": {
+    "url": "/api/ui/events"
+  },
+  "toolbar": [
+    {
+      "id": "add",
+      "label": "Add food",
+      "icon": "add",
+      "placement": "primary",
+      "action": {
+        "do": "set",
+        "values": {
+          "draft": "={meal: 'breakfast'}",
+          "adding": true
+        }
+      }
+    }
+  ],
+  "body": {
+    "type": "scroll",
+    "onRefresh": {
+      "do": "refresh"
+    },
+    "children": [
+      {
+        "type": "vstack",
+        "spacing": "lg",
+        "padding": "lg",
+        "maxWidth": "readable",
+        "align": "stretch",
+        "children": [
+          {
+            "type": "if",
+            "cond": "=data.day == null",
+            "then": {
+              "type": "progress",
+              "style": "spinner",
+              "label": "Loading"
+            },
+            "else": {
+              "type": "vstack",
+              "spacing": "lg",
+              "align": "stretch",
+              "children": [
+                {
+                  "type": "vstack",
+                  "align": "stretch",
+                  "spacing": "sm",
+                  "padding": "md",
+                  "background": "surface",
+                  "cornerRadius": "card",
+                  "children": [
+                    {
+                      "type": "hstack",
+                      "spacing": "lg",
+                      "children": [
+                        {
+                          "type": "chart",
+                          "kind": "pie",
+                          "data": "=[{name: 'Eaten', kcal: sum(flatten(map(data.day.meals, m => m.items)), i => i.kcal)}, {name: 'Left', kcal: max(0, data.day.goal.kcal - sum(flatten(map(data.day.meals, m => m.items)), i => i.kcal))}]",
+                          "x": "=item.name",
+                          "y": "=item.kcal",
+                          "colors": [
+                            "accent",
+                            "surface3"
+                          ],
+                          "height": 150,
+                          "width": 150,
+                          "a11y": {
+                            "label": "='Calories: ' + formatNumber(sum(flatten(map(data.day.meals, m => m.items)), i => i.kcal)) + ' of ' + formatNumber(data.day.goal.kcal)"
+                          }
+                        },
+                        {
+                          "type": "vstack",
+                          "align": "start",
+                          "spacing": "xxs",
+                          "grow": 1,
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "Calories",
+                              "style": "footnote",
+                              "color": "ink3"
+                            },
+                            {
+                              "type": "text",
+                              "text": "=formatNumber(sum(flatten(map(data.day.meals, m => m.items)), i => i.kcal))",
+                              "style": "largeTitle",
+                              "weight": "bold",
+                              "monospacedDigits": true
+                            },
+                            {
+                              "type": "text",
+                              "text": "='of ' + formatNumber(data.day.goal.kcal) + ' kcal'",
+                              "style": "subheadline",
+                              "color": "ink3"
+                            },
+                            {
+                              "type": "text",
+                              "text": "=if(data.day.goal.kcal > sum(flatten(map(data.day.meals, m => m.items)), i => i.kcal), formatNumber(data.day.goal.kcal - sum(flatten(map(data.day.meals, m => m.items)), i => i.kcal)) + ' left', formatNumber(sum(flatten(map(data.day.meals, m => m.items)), i => i.kcal) - data.day.goal.kcal) + ' over')",
+                              "style": "subheadline",
+                              "weight": "semibold",
+                              "color": "=if(data.day.goal.kcal > sum(flatten(map(data.day.meals, m => m.items)), i => i.kcal), 'accent', 'danger')"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "absolute",
+                      "width": "fill",
+                      "height": 8,
+                      "a11y": {
+                        "hidden": true
+                      },
+                      "children": [
+                        {
+                          "type": "shape",
+                          "shape": "capsule",
+                          "fill": "surface3",
+                          "frame": {
+                            "x": 0,
+                            "y": 0,
+                            "width": "=box.width",
+                            "height": 8
+                          }
+                        },
+                        {
+                          "type": "shape",
+                          "shape": "capsule",
+                          "fill": "accent",
+                          "frame": {
+                            "x": 0,
+                            "y": 0,
+                            "width": "=max(8, min(1, (sum(flatten(map(data.day.meals, m => m.items)), i => i.kcal)) / (data.day.goal.kcal)) * box.width)",
+                            "height": 8
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "grid",
+                  "columns": 3,
+                  "spacing": "md",
+                  "children": [
+                    {
+                      "type": "vstack",
+                      "align": "stretch",
+                      "spacing": "xs",
+                      "padding": "md",
+                      "background": "surface",
+                      "cornerRadius": "card",
+                      "a11y": {
+                        "label": "=\"Protein: \" + formatNumber(sum(flatten(map(data.day.meals, m => m.items)), i => i.protein)) + ' of ' + data.day.goal.protein + ' grams'"
+                      },
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Protein",
+                          "style": "footnote",
+                          "color": "ink3"
+                        },
+                        {
+                          "type": "hstack",
+                          "spacing": "xxs",
+                          "align": "baseline",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "=formatNumber(sum(flatten(map(data.day.meals, m => m.items)), i => i.protein))",
+                              "style": "title3",
+                              "weight": "bold",
+                              "monospacedDigits": true
+                            },
+                            {
+                              "type": "text",
+                              "text": "='/ ' + data.day.goal.protein + ' g'",
+                              "style": "caption",
+                              "color": "ink3"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "absolute",
+                          "width": "fill",
+                          "height": 8,
+                          "a11y": {
+                            "hidden": true
+                          },
+                          "children": [
+                            {
+                              "type": "shape",
+                              "shape": "capsule",
+                              "fill": "surface3",
+                              "frame": {
+                                "x": 0,
+                                "y": 0,
+                                "width": "=box.width",
+                                "height": 8
+                              }
+                            },
+                            {
+                              "type": "shape",
+                              "shape": "capsule",
+                              "fill": "blue",
+                              "frame": {
+                                "x": 0,
+                                "y": 0,
+                                "width": "=max(8, min(1, (sum(flatten(map(data.day.meals, m => m.items)), i => i.protein)) / (data.day.goal.protein)) * box.width)",
+                                "height": 8
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "vstack",
+                      "align": "stretch",
+                      "spacing": "xs",
+                      "padding": "md",
+                      "background": "surface",
+                      "cornerRadius": "card",
+                      "a11y": {
+                        "label": "=\"Carbs: \" + formatNumber(sum(flatten(map(data.day.meals, m => m.items)), i => i.carbs)) + ' of ' + data.day.goal.carbs + ' grams'"
+                      },
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Carbs",
+                          "style": "footnote",
+                          "color": "ink3"
+                        },
+                        {
+                          "type": "hstack",
+                          "spacing": "xxs",
+                          "align": "baseline",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "=formatNumber(sum(flatten(map(data.day.meals, m => m.items)), i => i.carbs))",
+                              "style": "title3",
+                              "weight": "bold",
+                              "monospacedDigits": true
+                            },
+                            {
+                              "type": "text",
+                              "text": "='/ ' + data.day.goal.carbs + ' g'",
+                              "style": "caption",
+                              "color": "ink3"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "absolute",
+                          "width": "fill",
+                          "height": 8,
+                          "a11y": {
+                            "hidden": true
+                          },
+                          "children": [
+                            {
+                              "type": "shape",
+                              "shape": "capsule",
+                              "fill": "surface3",
+                              "frame": {
+                                "x": 0,
+                                "y": 0,
+                                "width": "=box.width",
+                                "height": 8
+                              }
+                            },
+                            {
+                              "type": "shape",
+                              "shape": "capsule",
+                              "fill": "orange",
+                              "frame": {
+                                "x": 0,
+                                "y": 0,
+                                "width": "=max(8, min(1, (sum(flatten(map(data.day.meals, m => m.items)), i => i.carbs)) / (data.day.goal.carbs)) * box.width)",
+                                "height": 8
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "vstack",
+                      "align": "stretch",
+                      "spacing": "xs",
+                      "padding": "md",
+                      "background": "surface",
+                      "cornerRadius": "card",
+                      "a11y": {
+                        "label": "=\"Fat: \" + formatNumber(sum(flatten(map(data.day.meals, m => m.items)), i => i.fat)) + ' of ' + data.day.goal.fat + ' grams'"
+                      },
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Fat",
+                          "style": "footnote",
+                          "color": "ink3"
+                        },
+                        {
+                          "type": "hstack",
+                          "spacing": "xxs",
+                          "align": "baseline",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "=formatNumber(sum(flatten(map(data.day.meals, m => m.items)), i => i.fat))",
+                              "style": "title3",
+                              "weight": "bold",
+                              "monospacedDigits": true
+                            },
+                            {
+                              "type": "text",
+                              "text": "='/ ' + data.day.goal.fat + ' g'",
+                              "style": "caption",
+                              "color": "ink3"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "absolute",
+                          "width": "fill",
+                          "height": 8,
+                          "a11y": {
+                            "hidden": true
+                          },
+                          "children": [
+                            {
+                              "type": "shape",
+                              "shape": "capsule",
+                              "fill": "surface3",
+                              "frame": {
+                                "x": 0,
+                                "y": 0,
+                                "width": "=box.width",
+                                "height": 8
+                              }
+                            },
+                            {
+                              "type": "shape",
+                              "shape": "capsule",
+                              "fill": "pink",
+                              "frame": {
+                                "x": 0,
+                                "y": 0,
+                                "width": "=max(8, min(1, (sum(flatten(map(data.day.meals, m => m.items)), i => i.fat)) / (data.day.goal.fat)) * box.width)",
+                                "height": 8
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "style": "insetGrouped",
+                  "children": [
+                    {
+                      "type": "repeat",
+                      "items": "=data.day.meals",
+                      "as": "m",
+                      "key": "=m.id",
+                      "template": {
+                        "type": "section",
+                        "header": "=m.name",
+                        "footer": "=if(isEmpty(m.items), 'Nothing yet', formatNumber(sum(m.items, i => i.kcal)) + ' kcal')",
+                        "children": [
+                          {
+                            "type": "repeat",
+                            "items": "=m.items",
+                            "as": "f",
+                            "key": "=f.id",
+                            "template": {
+                              "type": "row",
+                              "title": "=f.name",
+                              "subtitle": "='P ' + f.protein + ' g · C ' + f.carbs + ' g · F ' + f.fat + ' g'",
+                              "value": "=formatNumber(f.kcal) + ' kcal'",
+                              "icon": "=m.icon",
+                              "iconColor": "=m.color",
+                              "a11y": {
+                                "label": "=f.name + ', ' + f.kcal + ' calories, ' + f.protein + ' grams of protein'"
+                              },
+                              "swipe": [
+                                {
+                                  "label": "Delete",
+                                  "icon": "trash",
+                                  "role": "destructive",
+                                  "action": {
+                                    "do": "http",
+                                    "method": "DELETE",
+                                    "path": "='/api/fitness/foods/' + f.id",
+                                    "refresh": [
+                                      "day"
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "type": "row",
+                            "title": "Add food",
+                            "icon": "add",
+                            "iconColor": "accent",
+                            "a11y": {
+                              "label": "='Add food to ' + m.name"
+                            },
+                            "onTap": {
+                              "do": "set",
+                              "values": {
+                                "draft": "={meal: m.id}",
+                                "adding": true
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "vstack",
+                  "align": "stretch",
+                  "spacing": "xs",
+                  "children": [
+                    {
+                      "type": "hstack",
+                      "spacing": "sm",
+                      "padding": {
+                        "horizontal": "xs"
+                      },
+                      "children": [
+                        {
+                          "type": "icon",
+                          "name": "dumbbell",
+                          "color": "accent",
+                          "size": 20
+                        },
+                        {
+                          "type": "text",
+                          "text": "=data.day.workout.name",
+                          "style": "title3",
+                          "grow": 1
+                        },
+                        {
+                          "type": "text",
+                          "text": "=data.day.workout.minutes + ' min'",
+                          "style": "subheadline",
+                          "color": "ink3"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "style": "insetGrouped",
+                  "children": [
+                    {
+                      "type": "repeat",
+                      "items": "=data.day.workout.exercises",
+                      "as": "ex",
+                      "key": "=ex.id",
+                      "template": {
+                        "type": "section",
+                        "header": "=ex.name",
+                        "footer": "=len(filter(ex.sets, s => coalesce(state.done[s.id], s.done))) + ' of ' + len(ex.sets) + ' sets done'",
+                        "children": [
+                          {
+                            "type": "repeat",
+                            "items": "=ex.sets",
+                            "as": "s",
+                            "key": "=s.id",
+                            "indexAs": "n",
+                            "template": {
+                              "type": "row",
+                              "title": "='Set ' + (n + 1)",
+                              "subtitle": "=s.reps + ' reps × ' + s.weight + ' kg'",
+                              "value": "=formatNumber(s.reps * s.weight) + ' kg'",
+                              "icon": "=if(coalesce(state.done[s.id], s.done), 'checkCircle', 'circle')",
+                              "iconColor": "=if(coalesce(state.done[s.id], s.done), 'success', 'ink3')",
+                              "a11y": {
+                                "label": "=ex.name + ', set ' + (n + 1) + ', ' + s.reps + ' reps at ' + s.weight + ' kilos' + if(coalesce(state.done[s.id], s.done), ', done', ', not done')",
+                                "hint": "Double-tap to mark it done or not done"
+                              },
+                              "onTap": [
+                                {
+                                  "do": "set",
+                                  "state": "done",
+                                  "value": "=set(state.done, s.id, not coalesce(state.done[s.id], s.done))"
+                                },
+                                {
+                                  "do": "haptic",
+                                  "style": "light"
+                                },
+                                {
+                                  "do": "http",
+                                  "method": "PATCH",
+                                  "path": "='/api/fitness/sets/' + s.id",
+                                  "body": {
+                                    "done": "=state.done[s.id]"
+                                  },
+                                  "catch": [
+                                    {
+                                      "do": "set",
+                                      "state": "done",
+                                      "value": "=set(state.done, s.id, not state.done[s.id])"
+                                    },
+                                    {
+                                      "do": "toast",
+                                      "message": "Couldn't save the set.",
+                                      "style": "error"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "type": "sheet",
+            "presented": "=state.adding",
+            "title": "Add food",
+            "detents": [
+              "medium",
+              "large"
+            ],
+            "onDismiss": {
+              "do": "set",
+              "state": "adding",
+              "value": false
+            },
+            "body": {
+              "type": "form",
+              "id": "food",
+              "children": [
+                {
+                  "type": "section",
+                  "children": [
+                    {
+                      "type": "field",
+                      "kind": "text",
+                      "name": "title",
+                      "label": "Food",
+                      "placeholder": "Oatmeal",
+                      "required": true,
+                      "maxLength": 80,
+                      "autofocus": true
+                    },
+                    {
+                      "type": "field",
+                      "kind": "picker",
+                      "name": "meal",
+                      "label": "Meal",
+                      "pickerStyle": "segmented",
+                      "value": "=coalesce(state.draft.meal, 'breakfast')",
+                      "options": [
+                        {
+                          "value": "breakfast",
+                          "label": "Breakfast"
+                        },
+                        {
+                          "value": "lunch",
+                          "label": "Lunch"
+                        },
+                        {
+                          "value": "dinner",
+                          "label": "Dinner"
+                        },
+                        {
+                          "value": "snacks",
+                          "label": "Snacks"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "field",
+                      "kind": "number",
+                      "name": "kcal",
+                      "label": "Calories",
+                      "required": true,
+                      "min": 0,
+                      "max": 5000
+                    },
+                    {
+                      "type": "field",
+                      "kind": "number",
+                      "name": "protein",
+                      "label": "Protein (g)",
+                      "value": 0,
+                      "min": 0,
+                      "max": 500
+                    },
+                    {
+                      "type": "field",
+                      "kind": "number",
+                      "name": "carbs",
+                      "label": "Carbs (g)",
+                      "value": 0,
+                      "min": 0,
+                      "max": 800
+                    },
+                    {
+                      "type": "field",
+                      "kind": "number",
+                      "name": "fat",
+                      "label": "Fat (g)",
+                      "value": 0,
+                      "min": 0,
+                      "max": 400
+                    }
+                  ]
+                }
+              ],
+              "submit": {
+                "label": "Add",
+                "action": {
+                  "do": "http",
+                  "method": "POST",
+                  "path": "/api/fitness/foods",
+                  "body": {
+                    "meal": "=form.meal",
+                    "name": "=trim(form.title)",
+                    "kcal": "=form.kcal",
+                    "protein": "=coalesce(form.protein, 0)",
+                    "carbs": "=coalesce(form.carbs, 0)",
+                    "fat": "=coalesce(form.fat, 0)"
+                  },
+                  "refresh": [
+                    "day"
+                  ],
+                  "then": [
+                    {
+                      "do": "set",
+                      "state": "adding",
+                      "value": false
+                    },
+                    {
+                      "do": "haptic",
+                      "style": "success"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

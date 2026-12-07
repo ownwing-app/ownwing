@@ -1,0 +1,19 @@
+I've had a home server for some time and could never find the apps I wanted, so I kept building my own, and every one meant redoing sign-in, backups and a phone app. OwnWing does that plumbing once: it is your agentic private cloud, with photos, files, calendar, reminders, contacts and notes on a server, a NAS or a spare computer in your own home. Your coding agent installs it and can build the small apps your family needs as extensions that show up in this app, and your AI agents can use it through OwnWing's MCP gateway. This app is OwnWing on your Android phone. It talks only to your own server; nothing goes through anyone else's.
+
+<b>What it holds</b>
+<ul>
+<li><b>Photos</b>: your timeline, albums, places and people, with the phone's photos backed up to your server.</li>
+<li><b>Files</b>: your whole drive, in the app and in every app's file picker.</li>
+<li><b>Calendar and Reminders</b>: your own app, and Android's calendar and tasks kept in sync, with a family calendar and shared lists.</li>
+<li><b>Contacts</b>: the family address book, synced to Android's own contacts.</li>
+<li><b>Notes</b>: rich notes that work offline, shared and edited together.</li>
+<li><b>OwnWing</b>: one sign-in for every app, with your fingerprint or face for sensitive steps.</li>
+</ul>
+
+<b>Made for a home</b>
+Invite the people you live with, choose which apps each one gets, and share albums, calendars and folders between you. Your server is the only copy of your data's home: back it up to a disk of your own.
+
+<b>Free software</b>
+OwnWing is free and open source under the MIT License. The Android app is fully native (Kotlin and Jetpack Compose), with no web views, no Google services, no ads and no tracking.
+
+You need an OwnWing server to use this app. Setting one up: https://ownwing.app

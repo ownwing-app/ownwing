@@ -1,0 +1,14 @@
+{
+  "people": [
+    {
+      "name": "Alex",
+      "sub": "owner",
+      "username": "alex"
+    },
+    {
+      "name": "Sam",
+      "sub": "u_samsamsams",
+      "username": "sam"
+    }
+  ]
+}

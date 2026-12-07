@@ -1,0 +1,23 @@
+{
+  "items": [
+    {
+      "by": "owner",
+      "created": 1796286766175,
+      "id": 2,
+      "keep": false,
+      "mtime": 1796286766162,
+      "size": 29
+    },
+    {
+      "by": "owner",
+      "created": 1796286766168,
+      "id": 1,
+      "keep": true,
+      "mtime": 1796286766157,
+      "size": 20,
+      "via": "Claude Code"
+    }
+  ],
+  "keepDays": 30,
+  "max": 100
+}

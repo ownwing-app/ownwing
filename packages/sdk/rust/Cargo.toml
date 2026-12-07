@@ -1,0 +1,44 @@
+[package]
+name = "ownwing-sdk"
+version = "0.1.0"
+edition = "2024"
+description = "Sign people in with OwnWing and verify its Home tokens (Ed25519) and events."
+license = "MIT"
+publish = false
+
+[lib]
+name = "ownwing"
+
+[features]
+default = ["redeem"]
+# `SignIn::redeem`: trades the code at OwnWing's token endpoint (blocking, ureq). Leave it out
+# to use your own HTTP client with `SignIn::token_request` and `parse_token_answer`.
+redeem = ["dep:ureq"]
+# `ownwing::mcp`: tools, errors and subscriptions for an MCP server on the official `rmcp`. `ownwing::agent`
+# (verifying the gateway's token) needs no feature.
+mcp = ["dep:rmcp", "dep:http", "dep:tokio"]
+# `ownwing::notify`: posting into OwnWing's notifications and relaying your own Notifications place
+# (blocking, ureq; packages/contracts/notifications/README.md).
+notify = ["dep:ureq"]
+# `ownwing::ui`: the adaptive UI's screen documents (packages/contracts/ui): serde types, builders for every
+# block and action, and the validator (the twin of `@ownwing/sdk/ui`). Keeps JSON keys in order.
+ui = ["serde_json/preserve_order"]
+
+[dependencies]
+base64 = "0.22.1"
+ed25519-dalek = "2"
+getrandom = "0.3"
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.145"
+sha2 = "0.10"
+ureq = { version = "3.5", optional = true }
+rmcp = { version = "3.12.1", optional = true, default-features = false, features = ["server"] }
+http = { version = "1", optional = true }
+tokio = { version = "1", optional = true, default-features = false, features = ["sync"] }
+
+[dev-dependencies]
+axum = "0.8.9"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "time", "sync"] }
+reqwest = { version = "0.12", default-features = false }
+rmcp = { version = "3.12.1", default-features = false, features = ["server", "client", "reqwest", "transport-streamable-http-server", "transport-streamable-http-client-reqwest"] }
+

@@ -1,0 +1,7 @@
+/web/node_modules
+/web/dist
+/ml/.venv
+__pycache__/
+*.pyc
+/.impeccable/review/*.png
+.env

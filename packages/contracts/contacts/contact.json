@@ -1,0 +1,90 @@
+{
+  "addresses": [
+    {
+      "city": "Springfield",
+      "country": "USA",
+      "label": "home",
+      "postalCode": "62701",
+      "region": "IL",
+      "street": "12 Main Street"
+    }
+  ],
+  "birthday": "1990-05-17",
+  "book": "alex/contacts",
+  "company": "Example Co",
+  "dates": [
+    {
+      "label": "anniversary",
+      "value": "2015-06-20"
+    }
+  ],
+  "department": "Design",
+  "displayName": "Sam Rivera",
+  "emails": [
+    {
+      "label": "home",
+      "value": "sam@example.com"
+    },
+    {
+      "label": "work",
+      "value": "sam.rivera@example.org"
+    }
+  ],
+  "etag": "\"a1b2c3d4e5f60718293a\"",
+  "favorite": true,
+  "groups": [
+    "Family"
+  ],
+  "hasPhoto": true,
+  "id": "alex/contacts/6F1A2B3C-0000-4000-8000-000000000001",
+  "kind": "person",
+  "name": {
+    "family": "Rivera",
+    "given": "Sam",
+    "middle": "",
+    "nickname": "Sammy",
+    "phoneticFamily": "",
+    "phoneticGiven": "",
+    "prefix": "",
+    "suffix": ""
+  },
+  "notes": "Met at the fair.",
+  "phones": [
+    {
+      "label": "mobile",
+      "value": "+1 555 0100"
+    },
+    {
+      "label": "Cabin",
+      "value": "+1 555 0199"
+    }
+  ],
+  "photoTag": "9f8e7d6c",
+  "photosPerson": {
+    "id": 7,
+    "name": "Sam"
+  },
+  "readonly": false,
+  "relations": [
+    {
+      "label": "spouse",
+      "name": "Alex"
+    }
+  ],
+  "role": "owner",
+  "social": [
+    {
+      "label": "mastodon",
+      "value": "@sam@example.org"
+    }
+  ],
+  "title": "Designer",
+  "uid": "6F1A2B3C-0000-4000-8000-000000000001",
+  "updated": 1764770000000,
+  "urls": [
+    {
+      "label": "homepage",
+      "value": "https://example.com"
+    }
+  ]
+}

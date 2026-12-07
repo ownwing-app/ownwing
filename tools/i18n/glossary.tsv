@@ -1,0 +1,29 @@
+# term	locale	translation
+# "*" with no translation: never translated, kept as written in every language (names, brands).
+# A locale with a translation: the fixed word for that term in that language (only where it matters).
+# "@style": how to address the reader in that language (sent with every batch for it).
+OwnWing	*	
+Photos	*	
+Files	*	
+Face ID	*	
+Touch ID	*	
+Windows Hello	*	
+iPhone	*	
+passkey	fr	clé d’accès
+passkey	de	Passkey
+passkey	de_DE	Passkey
+passkey	es	llave de acceso
+passkey	ar	مفتاح مرور
+passkey	zh_CN	通行密钥
+passkey	zh_TW	密碼金鑰
+passkey	ja	パスキー
+passcode	fr	code
+passcode	ar	رمز الدخول
+passcode	zh_CN	密码
+@style	fr	vouvoiement (vous), ton sobre
+@style	de	du, kurz
+@style	de_DE	Sie, kurz
+@style	es	tú, sin vosotros
+@style	ar	فصحى بسيطة
+@style	zh_CN	简洁，称“你”
+@style	sr	ћирилица (никад латиница), ви

@@ -1,0 +1,560 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "title": "=formatDate(state.week, 'dayMonth') + ' – ' + formatDate(addDays(state.week, 6), 'dayMonth')",
+  "subtitle": "Plan",
+  "state": {
+    "week": "=startOfWeek(coalesce(params.start, today()))",
+    "sel": "=today()",
+    "drag": null,
+    "adding": false
+  },
+  "data": {
+    "plan": {
+      "url": "='/api/fitness/plan?from=' + state.week",
+      "on": [
+        "fitness"
+      ]
+    }
+  },
+  "events": {
+    "url": "/api/ui/events"
+  },
+  "toolbar": [
+    {
+      "id": "prev",
+      "label": "Previous week",
+      "icon": "chevronStart",
+      "placement": "primary",
+      "action": {
+        "do": "set",
+        "state": "week",
+        "value": "=addDays(state.week, -7)"
+      }
+    },
+    {
+      "id": "next",
+      "label": "Next week",
+      "icon": "chevronEnd",
+      "placement": "primary",
+      "action": {
+        "do": "set",
+        "state": "week",
+        "value": "=addDays(state.week, 7)"
+      }
+    },
+    {
+      "id": "add",
+      "label": "Add workout",
+      "icon": "add",
+      "placement": "primary",
+      "action": {
+        "do": "set",
+        "state": "adding",
+        "value": true
+      }
+    }
+  ],
+  "body": {
+    "type": "scroll",
+    "onRefresh": {
+      "do": "refresh"
+    },
+    "children": [
+      {
+        "type": "vstack",
+        "spacing": "lg",
+        "padding": "lg",
+        "align": "stretch",
+        "width": "fill",
+        "maxWidth": 1100,
+        "alignSelf": "center",
+        "children": [
+          {
+            "type": "if",
+            "cond": "=data.plan == null",
+            "then": {
+              "type": "progress",
+              "style": "spinner",
+              "label": "Loading"
+            },
+            "else": {
+              "type": "vstack",
+              "spacing": "lg",
+              "align": "stretch",
+              "children": [
+                {
+                  "type": "vstack",
+                  "align": "stretch",
+                  "spacing": "sm",
+                  "padding": "md",
+                  "background": "surface",
+                  "cornerRadius": "card",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Training week",
+                      "style": "headline"
+                    },
+                    {
+                      "type": "text",
+                      "text": "Touch and hold a workout, then drag it to another day.",
+                      "style": "footnote",
+                      "color": "ink3"
+                    },
+                    {
+                      "type": "scroll",
+                      "axis": "horizontal",
+                      "indicators": false,
+                      "children": [
+                        {
+                          "type": "absolute",
+                          "id": "board",
+                          "width": "=max(min(env.width, 1100) - 60, 784)",
+                          "height": 250,
+                          "children": [
+                            {
+                              "type": "repeat",
+                              "items": "=days(state.week, 7)",
+                              "as": "d",
+                              "indexAs": "i",
+                              "key": "=d",
+                              "template": {
+                                "type": "shape",
+                                "shape": "rounded",
+                                "radius": "control",
+                                "a11y": {
+                                  "label": "=formatDate(d, 'dateLong') + if(some(data.plan.workouts, w => w.date == d), ', workout planned', '')",
+                                  "role": "button"
+                                },
+                                "onTap": {
+                                  "do": "set",
+                                  "state": "sel",
+                                  "value": "=d"
+                                },
+                                "fill": "=if(state.drag != null and state.drag.target == i, 'accentSoft', if(d == state.sel, 'surface3', 'surface2'))",
+                                "frame": {
+                                  "x": "=i * box.width / 7 + 2",
+                                  "y": 0,
+                                  "width": "=box.width / 7 - 4",
+                                  "height": "=box.height"
+                                }
+                              }
+                            },
+                            {
+                              "type": "repeat",
+                              "items": "=days(state.week, 7)",
+                              "as": "d",
+                              "indexAs": "i",
+                              "key": "=d",
+                              "template": {
+                                "type": "text",
+                                "text": "=formatDate(d, 'weekdayShort')",
+                                "style": "caption",
+                                "align": "center",
+                                "lines": 1,
+                                "a11y": {
+                                  "hidden": true
+                                },
+                                "frame": {
+                                  "x": "=i * box.width / 7 + 2",
+                                  "y": 10,
+                                  "width": "=box.width / 7 - 4",
+                                  "height": 14
+                                },
+                                "color": "=if(d == today(), 'accent', 'ink3')"
+                              }
+                            },
+                            {
+                              "type": "repeat",
+                              "items": "=days(state.week, 7)",
+                              "as": "d",
+                              "indexAs": "i",
+                              "key": "=d",
+                              "template": {
+                                "type": "text",
+                                "text": "=formatNumber(day(d))",
+                                "style": "title3",
+                                "align": "center",
+                                "lines": 1,
+                                "a11y": {
+                                  "hidden": true
+                                },
+                                "frame": {
+                                  "x": "=i * box.width / 7 + 2",
+                                  "y": 26,
+                                  "width": "=box.width / 7 - 4",
+                                  "height": 26
+                                },
+                                "weight": "bold",
+                                "color": "=if(d == today(), 'accent', 'ink')"
+                              }
+                            },
+                            {
+                              "type": "repeat",
+                              "items": "=days(state.week, 7)",
+                              "as": "d",
+                              "indexAs": "i",
+                              "key": "=d",
+                              "template": {
+                                "type": "text",
+                                "text": "=formatNumber(coalesce(find(data.plan.days, x => x.date == d).kcal, 0)) + ' kcal'",
+                                "style": "caption2",
+                                "align": "center",
+                                "lines": 1,
+                                "a11y": {
+                                  "hidden": true
+                                },
+                                "frame": {
+                                  "x": "=i * box.width / 7 + 2",
+                                  "y": 58,
+                                  "width": "=box.width / 7 - 4",
+                                  "height": 14
+                                },
+                                "color": "ink3"
+                              }
+                            },
+                            {
+                              "type": "repeat",
+                              "items": "=days(state.week, 7)",
+                              "as": "d",
+                              "indexAs": "i",
+                              "key": "=d",
+                              "template": {
+                                "type": "text",
+                                "text": "=len(coalesce(find(data.plan.days, x => x.date == d).meals, [])) + ' meals'",
+                                "style": "caption2",
+                                "align": "center",
+                                "lines": 1,
+                                "a11y": {
+                                  "hidden": true
+                                },
+                                "frame": {
+                                  "x": "=i * box.width / 7 + 2",
+                                  "y": 74,
+                                  "width": "=box.width / 7 - 4",
+                                  "height": 14
+                                },
+                                "color": "ink3"
+                              }
+                            },
+                            {
+                              "type": "repeat",
+                              "items": "=data.plan.workouts",
+                              "as": "w",
+                              "key": "=w.id",
+                              "template": {
+                                "type": "vstack",
+                                "align": "start",
+                                "spacing": "xxs",
+                                "padding": "sm",
+                                "clip": true,
+                                "cornerRadius": "control",
+                                "background": "=w.color",
+                                "opacity": "=if(state.drag.id == w.id, 0.9, 1)",
+                                "shadow": "=if(state.drag.id == w.id, 'lg', 'none')",
+                                "zIndex": "=if(state.drag.id == w.id, 10, 1)",
+                                "animate": {
+                                  "type": "spring",
+                                  "duration": 300,
+                                  "bounce": 0.2
+                                },
+                                "frame": {
+                                  "x": "=diffDays(state.week, w.date) * (box.width / 7) + 6 + if(state.drag.id == w.id, state.drag.dx, 0)",
+                                  "y": "=100 + w.slot * 72 + if(state.drag.id == w.id, state.drag.dy, 0)",
+                                  "width": "=(box.width / 7) - 12",
+                                  "height": 64
+                                },
+                                "a11y": {
+                                  "label": "=w.name + ', ' + formatDate(w.date, 'dateLong') + ', ' + w.minutes + ' minutes'",
+                                  "hint": "Double-tap to open. Touch and hold, then drag, to move it to another day."
+                                },
+                                "onTap": {
+                                  "do": "navigate",
+                                  "to": "='/api/ui/fitness/workout?id=' + w.id",
+                                  "present": "sheet"
+                                },
+                                "onDrag": {
+                                  "activation": "longPress",
+                                  "start": [
+                                    {
+                                      "do": "set",
+                                      "state": "drag",
+                                      "value": "={id: w.id, dx: 0, dy: 0, target: diffDays(state.week, w.date)}"
+                                    },
+                                    {
+                                      "do": "haptic",
+                                      "style": "medium"
+                                    }
+                                  ],
+                                  "change": {
+                                    "do": "set",
+                                    "state": "drag",
+                                    "value": "={id: w.id, dx: event.dx, dy: event.dy, target: clamp(floor(event.x / (box.width / 7)), 0, 6)}"
+                                  },
+                                  "cancel": {
+                                    "do": "set",
+                                    "state": "drag",
+                                    "value": null
+                                  },
+                                  "end": [
+                                    {
+                                      "do": "http",
+                                      "method": "PATCH",
+                                      "path": "='/api/fitness/workouts/' + w.id",
+                                      "body": {
+                                        "date": "=addDays(state.week, clamp(floor(event.x / (box.width / 7)), 0, 6))"
+                                      },
+                                      "refresh": [
+                                        "plan"
+                                      ],
+                                      "then": {
+                                        "do": "haptic",
+                                        "style": "success"
+                                      },
+                                      "catch": {
+                                        "do": "toast",
+                                        "message": "=coalesce(result.body.error, 'Not moved.')",
+                                        "style": "error"
+                                      }
+                                    },
+                                    {
+                                      "do": "set",
+                                      "state": "drag",
+                                      "value": null,
+                                      "animate": {
+                                        "type": "spring",
+                                        "duration": 300
+                                      }
+                                    }
+                                  ]
+                                },
+                                "children": [
+                                  {
+                                    "type": "icon",
+                                    "name": "=w.icon",
+                                    "color": "primaryInk",
+                                    "size": 16,
+                                    "label": "Workout"
+                                  },
+                                  {
+                                    "type": "text",
+                                    "text": "=w.name",
+                                    "style": "caption",
+                                    "weight": "semibold",
+                                    "color": "primaryInk",
+                                    "lines": 2
+                                  },
+                                  {
+                                    "type": "text",
+                                    "text": "=w.minutes + ' min'",
+                                    "style": "caption2",
+                                    "color": "primaryInk",
+                                    "opacity": 0.8,
+                                    "lines": 1
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "style": "insetGrouped",
+                  "children": [
+                    {
+                      "type": "section",
+                      "header": "=formatDate(state.sel, 'dateLong')",
+                      "footer": "=formatNumber(coalesce(find(data.plan.days, x => x.date == state.sel).kcal, 0)) + ' of ' + formatNumber(coalesce(find(data.plan.days, x => x.date == state.sel).goal, 0)) + ' kcal planned'",
+                      "children": [
+                        {
+                          "type": "repeat",
+                          "items": "=coalesce(find(data.plan.days, x => x.date == state.sel).meals, [])",
+                          "as": "m",
+                          "key": "=m.id",
+                          "template": {
+                            "type": "row",
+                            "title": "=m.name",
+                            "subtitle": "=m.slot",
+                            "value": "=formatNumber(m.kcal) + ' kcal'",
+                            "icon": "=m.icon",
+                            "iconColor": "=m.color",
+                            "a11y": {
+                              "label": "=m.slot + ': ' + m.name + ', ' + m.kcal + ' calories'"
+                            }
+                          }
+                        },
+                        {
+                          "type": "repeat",
+                          "items": "=filter(data.plan.workouts, w => w.date == state.sel)",
+                          "as": "w",
+                          "key": "=w.id",
+                          "template": {
+                            "type": "row",
+                            "title": "=w.name",
+                            "subtitle": "Workout",
+                            "value": "=w.minutes + ' min'",
+                            "icon": "=w.icon",
+                            "iconColor": "=w.color",
+                            "accessory": "chevron",
+                            "a11y": {
+                              "label": "=w.name + ', workout, ' + w.minutes + ' minutes'"
+                            },
+                            "onTap": {
+                              "do": "navigate",
+                              "to": "='/api/ui/fitness/workout?id=' + w.id",
+                              "present": "sheet"
+                            }
+                          }
+                        },
+                        {
+                          "type": "if",
+                          "cond": "=isEmpty(coalesce(find(data.plan.days, x => x.date == state.sel).meals, [])) and not some(data.plan.workouts, w => w.date == state.sel)",
+                          "then": {
+                            "type": "row",
+                            "title": "A rest day",
+                            "subtitle": "Nothing planned",
+                            "icon": "leaf",
+                            "iconColor": "green"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "type": "sheet",
+            "presented": "=state.adding",
+            "title": "Add workout",
+            "detents": [
+              "medium",
+              "large"
+            ],
+            "onDismiss": {
+              "do": "set",
+              "state": "adding",
+              "value": false
+            },
+            "body": {
+              "type": "form",
+              "id": "newWorkout",
+              "children": [
+                {
+                  "type": "section",
+                  "children": [
+                    {
+                      "type": "field",
+                      "kind": "text",
+                      "name": "title",
+                      "label": "Workout",
+                      "placeholder": "Pull day",
+                      "required": true,
+                      "maxLength": 80,
+                      "autofocus": true
+                    },
+                    {
+                      "type": "field",
+                      "kind": "picker",
+                      "name": "day",
+                      "label": "Day",
+                      "pickerStyle": "menu",
+                      "value": "=state.sel",
+                      "options": "=map(days(state.week, 7), d => {value: d, label: formatDate(d, 'dateLong')})"
+                    },
+                    {
+                      "type": "field",
+                      "kind": "picker",
+                      "name": "minutes",
+                      "label": "Lasts",
+                      "pickerStyle": "menu",
+                      "value": 45,
+                      "options": [
+                        {
+                          "value": 30,
+                          "label": "30 min"
+                        },
+                        {
+                          "value": 45,
+                          "label": "45 min"
+                        },
+                        {
+                          "value": 60,
+                          "label": "1 hour"
+                        },
+                        {
+                          "value": 75,
+                          "label": "1 h 15"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "field",
+                      "kind": "picker",
+                      "name": "color",
+                      "label": "Colour",
+                      "pickerStyle": "segmented",
+                      "value": "blue",
+                      "options": [
+                        {
+                          "value": "blue",
+                          "label": "Blue"
+                        },
+                        {
+                          "value": "green",
+                          "label": "Green"
+                        },
+                        {
+                          "value": "orange",
+                          "label": "Orange"
+                        },
+                        {
+                          "value": "purple",
+                          "label": "Purple"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "submit": {
+                "label": "Add",
+                "action": {
+                  "do": "http",
+                  "method": "POST",
+                  "path": "/api/fitness/workouts",
+                  "body": {
+                    "name": "=trim(form.title)",
+                    "date": "=form.day",
+                    "minutes": "=form.minutes",
+                    "color": "=form.color"
+                  },
+                  "refresh": [
+                    "plan"
+                  ],
+                  "then": [
+                    {
+                      "do": "set",
+                      "state": "adding",
+                      "value": false
+                    },
+                    {
+                      "do": "haptic",
+                      "style": "success"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

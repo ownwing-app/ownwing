@@ -1,0 +1,27 @@
+{
+ "count": 0,
+ "folders": [
+  {
+   "count": 182,
+   "cover": "00ab12cd34ef5678",
+   "latest": 1764027716,
+   "name": "Camera",
+   "path": "Camera"
+  },
+  {
+   "count": 20,
+   "cover": "00ab12cd34ef5679",
+   "latest": 1761378234,
+   "name": "Screenshots",
+   "path": "Screenshots"
+  },
+  {
+   "count": 0,
+   "cover": null,
+   "latest": 0,
+   "name": "Photos without camera info",
+   "path": "Photos without camera info"
+  }
+ ],
+ "path": ""
+}

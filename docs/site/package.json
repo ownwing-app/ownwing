@@ -1,0 +1,21 @@
+{
+  "name": "ownwing-website",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/brand.mjs && node scripts/store.mjs",
+    "dev": "astro dev --port 4321",
+    "prebuild": "node scripts/brand.mjs && node scripts/store.mjs",
+    "build": "astro build",
+    "preview": "astro preview --port 4321"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "7.3.10",
+    "@fontsource-variable/geist": "5.3.0",
+    "@fontsource-variable/geist-mono": "5.3.0",
+    "astro": "7.4.14",
+    "gsap": "3.15.1",
+    "unist-util-visit": "5.2.0"
+  }
+}

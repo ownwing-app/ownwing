@@ -1,0 +1,22 @@
+[package]
+name = "ownwing-dav"
+version = "0.1.0"
+edition = "2024"
+description = "OwnWing's DAV layer: CalDAV and CardDAV (discovery, PROPFIND, REPORT, sync) over a storage trait, with OwnWing's app passwords"
+license = "MIT"
+publish = false
+
+[lib]
+name = "dav"
+
+[dependencies]
+base64 = "0.22.1"
+http = "1"
+roxmltree = "0.20"
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.145"
+sha2 = "0.10"
+# OwnWing's app-password check, server to server on the Docker network (plain HTTP)
+ureq = { version = "3.5", default-features = false, features = ["json"] }
+# the key to OwnWing's internal routes (packages/crates/stack)
+ownwing-stack = { path = "../stack", default-features = false }

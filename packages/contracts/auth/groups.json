@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "data": {
+    "groups": [
+      {
+        "id": "g_aypdembl",
+        "name": "Family",
+        "apps": {
+          "photos": "photos.library"
+        },
+        "createdAt": 1796101449703,
+        "members": [
+          "u_jt2vurguam"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "notes": [
+    { "id": "n_h3j6k9m2p5", "folder": "f_k2m9q4w7x1", "title": "Groceries", "snippet": "Milk, eggs, basil for the #dinner on Friday", "tags": ["dinner"], "pinned": true, "locked": false, "createdAt": 1764530000000, "updatedAt": 1764630000000, "role": "owner", "shared": false, "words": 9 },
+    { "id": "n_q7s2u5w8y3", "folder": "f_p8r3t6v2z5", "title": "Lemon tart", "snippet": "Preheat the oven to 180°C.", "tags": ["baking", "dessert"], "pinned": false, "locked": false, "createdAt": 1764540000000, "updatedAt": 1764640000000, "thumb": "a_m3n6p9r2t5", "role": "owner", "shared": false, "words": 142 },
+    { "id": "n_c5e8g1j4l7", "folder": null, "title": "Door codes", "snippet": "", "tags": [], "pinned": false, "locked": true, "createdAt": 1764550000000, "updatedAt": 1764650000000, "role": "owner", "shared": false, "words": 0 },
+    { "id": "n_x2z5b8d1f4", "folder": "f_b4c7d1e9g3", "title": "Places to eat", "snippet": "Time Out Market, then the pastéis in Belém", "tags": ["lisbon"], "pinned": false, "locked": false, "createdAt": 1764560000000, "updatedAt": 1764660000000, "role": "editor", "shared": true, "owner": { "sub": "u_zyxwvuts76", "name": "Sam Rivera" }, "words": 23 },
+    { "id": "n_t9v3x6z2b5", "folder": null, "title": "Old list", "snippet": "Paint for the shed", "tags": [], "pinned": false, "locked": false, "createdAt": 1764470000000, "updatedAt": 1764480000000, "trashedAt": 1764490000000, "role": "owner", "shared": false, "words": 4 }
+  ]
+}

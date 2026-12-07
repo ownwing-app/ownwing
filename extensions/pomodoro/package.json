@@ -1,0 +1,31 @@
+{
+  "name": "ownwing-pomodoro",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pomodoro: OwnWing's example extension (a focus timer with tasks, stats and a live activity), described as screens",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "preinstall": "cd ../../packages/sdk/typescript && npm ci --silent --no-audit --no-fund && npm run build --silent",
+    "test": "vitest run",
+    "build": "tsc --noEmit && esbuild src/server.ts --bundle --platform=node --target=node22 --format=esm --outfile=dist/server.js",
+    "start": "node dist/server.js",
+    "web": "cd ../../packages/sdk/react && npm ci --silent --no-audit --no-fund && npm run build --silent && rm -rf ../../../extensions/pomodoro/web && cp -r dist ../../../extensions/pomodoro/web"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@ownwing/sdk": "file:../../packages/sdk/typescript",
+    "hono": "^4.13.23",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

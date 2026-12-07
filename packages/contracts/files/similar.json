@@ -1,0 +1,21 @@
+{
+  "items": [
+    {
+      "added": 1796303220467,
+      "copy": true,
+      "folder": false,
+      "folderName": "My Drive",
+      "id": 7,
+      "kind": "image",
+      "mime": "image/png",
+      "mtime": 1796303220455,
+      "name": "copy of boiler.png",
+      "parent": 1,
+      "similarity": 1.0,
+      "size": 22,
+      "starred": false,
+      "thumb": true,
+      "ver": "622034e25aaee"
+    }
+  ]
+}

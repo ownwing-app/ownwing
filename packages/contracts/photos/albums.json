@@ -1,0 +1,22 @@
+[
+ {
+  "color": 8421504,
+  "count": 42,
+  "cover": "00ab12cd34ef5678",
+  "description": "Two weeks by the river",
+  "from": 1751328000,
+  "id": 2,
+  "name": "Summer",
+  "to": 1752537600
+ },
+ {
+  "color": null,
+  "count": 0,
+  "cover": null,
+  "description": null,
+  "from": null,
+  "id": 5,
+  "name": "Empty album",
+  "to": null
+ }
+]

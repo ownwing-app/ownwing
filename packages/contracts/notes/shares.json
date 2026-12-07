@@ -1,0 +1,10 @@
+{
+  "grants": [
+    { "grantee": { "kind": "person", "sub": "u_zyxwvuts76" }, "role": "editor" },
+    { "grantee": { "kind": "family", "sub": "family" }, "role": "viewer" }
+  ],
+  "people": [
+    { "sub": "u_zyxwvuts76", "username": "sam", "name": "Sam Rivera" },
+    { "sub": "u_mnopqrst45", "username": "kim", "name": "Kim Rivera" }
+  ]
+}

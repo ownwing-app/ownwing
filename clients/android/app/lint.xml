@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!-- Compose 1.13's new rule; the date picker block reads the locale once per composition. Fix there (LocalLocale.current.platformLocale), then drop this. -->
+    <issue id="NonObservableLocale">
+        <ignore path="**/adaptive/ui/Controls.kt" />
+    </issue>
+</lint>

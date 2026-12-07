@@ -1,0 +1,14 @@
+// What every build of the OwnWing iPhone app reads (project.yml › configFiles).
+// Your own values go in Config.xcconfig, next to this file: copy Config.example.xcconfig and fill
+// it in. It is git-ignored, and included last, so whatever it sets wins over the defaults here.
+// Values passed on the xcodebuild line win over both.
+
+// The bundle id is <prefix>.ownwing; a prefix you own (reverse DNS), e.g. com.yourname.
+OWNWING_BUNDLE_PREFIX = app.ownwing.example
+OWNWING_BUNDLE_ID = $(OWNWING_BUNDLE_PREFIX).ownwing
+
+// Your Apple team id (10 characters, in Xcode › Settings › Accounts, or developer.apple.com).
+// Empty: Xcode asks, or pass DEVELOPMENT_TEAM=… to xcodebuild (the scripts find it in the keychain).
+DEVELOPMENT_TEAM =
+
+#include? "Config.xcconfig"

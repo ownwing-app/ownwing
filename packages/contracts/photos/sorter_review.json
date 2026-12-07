@@ -1,0 +1,42 @@
+{
+ "items": [
+  {
+   "confident": true,
+   "duration_ms": null,
+   "h": 2796,
+   "id": 263,
+   "key": "1a2b3c4d5e6f7081",
+   "kind": "photo",
+   "make": null,
+   "name": "IMG_0001.PNG",
+   "scores": [
+    0.02,
+    0.03,
+    0.9,
+    0.05
+   ],
+   "size": 80426,
+   "suggest": "screenshot",
+   "taken_at": 1764179637,
+   "w": 1290,
+   "why": "no camera info"
+  },
+  {
+   "confident": false,
+   "duration_ms": 4000,
+   "h": 1920,
+   "id": 264,
+   "key": null,
+   "kind": "video",
+   "make": null,
+   "name": "VID_0002.MP4",
+   "scores": null,
+   "size": 900000,
+   "suggest": "received",
+   "taken_at": 1764179000,
+   "w": 1080,
+   "why": "no camera info; not analysed yet"
+  }
+ ],
+ "warming": false
+}

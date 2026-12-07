@@ -1,0 +1,7 @@
+{
+  "app": "notes",
+  "items": [
+    { "id": "n_q7s2u5w8y3", "title": "Lemon tart", "subtitle": "Preheat the oven to 180°C.", "kind": "note", "url": "https://notes.example.com/note/n_q7s2u5w8y3", "date": 1764640000000 },
+    { "id": "n_h3j6k9m2p5", "title": "Groceries", "subtitle": "Milk, eggs, basil for the #dinner on Friday", "kind": "note", "url": "https://notes.example.com/note/n_h3j6k9m2p5", "date": 1764630000000 }
+  ]
+}

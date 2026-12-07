@@ -1,0 +1,187 @@
+# OwnWing's front door: one site per host, HTTPS everywhere. Every {$NAME} comes from .env through
+# compose.yaml (the caddy service's environment), so this file stays the same on every install.
+#
+#   TLS          OWNWING_TLS is `internal` (Caddy's own CA: `./ownwing ca` shows how to trust it)
+#                or, with OWNWING_ACME_EMAIL set, that email: certificates from Let's Encrypt
+#   extensions   ./ownwing ext add writes each one's site to data/caddy/sites/ext-<id>.caddy
+#   your sites   any other *.caddy file in data/caddy/sites/ is read too; `import ownwing_protect`
+#                puts OwnWing in front of a site that has no sign-in of its own (below)
+
+{
+	# the CA lives in the container: never try to install it into the container's own trust store
+	skip_install_trust
+	# Caddy runs as the install's user, with no capability: unprivileged ports inside the
+	# container, published as OWNWING_HTTP_PORT / OWNWING_HTTPS_PORT (80 / 443)
+	http_port 8080
+	https_port 8443
+	# Caddy's own redirects would name 8443: the http:// site below names the published port
+	auto_https disable_redirects
+	servers {
+		# no HTTP/3: its Alt-Svc header would advertise the inside port
+		protocols h1 h2
+	}
+}
+
+# every plain-HTTP request goes to HTTPS (ACME's HTTP challenge is answered before this)
+http:// {
+	redir https://{host}:{$OWNWING_HTTPS_PORT}{uri} 308
+}
+
+# --- snippets -------------------------------------------------------------------------------------
+
+# every site: its certificate and no server banner (the apps compress their own answers)
+(site) {
+	tls {$OWNWING_TLS}
+	header -Server
+	# with Let's Encrypt, browsers keep to HTTPS for a year; never on the local CA, where it would
+	# stop anyone from going past the warning before they trust it (./ownwing ca)
+	@hsts expression `"{$OWNWING_TLS}" != "internal"`
+	header @hsts Strict-Transport-Security "max-age=31536000"
+	# every app's own MCP server answers on the stack's network only: agents come in through the
+	# gateway at mcp.<domain> (tools/agent/design/mcp.md)
+	handle /mcp* {
+		respond 404
+	}
+	# /internal/ is for the stack's own services on the service network, never from outside
+	@internal path /internal/*
+	respond @internal 404
+}
+
+# a friendly page when the app behind a host isn't running (a profile that is off, a restart)
+(down) {
+	handle_errors 502 503 504 {
+		header Content-Type "text/plain; charset=utf-8"
+		respond "{args[0]} isn't running on this server right now: ./ownwing status shows why." 503
+	}
+}
+
+# what every upstream gets: the client's address, replacing any the client sent (the apps believe
+# X-Real-IP from Caddy only: OWNWING_PROXY_HOST, stack::proxy)
+(upstream) {
+	header_up X-Real-IP {remote_host}
+}
+
+# OwnWing in front of a site with no sign-in of its own (apps/auth/README.md § Protecting a
+# site), the same as the nginx outpost snippet: every request asks /.ownwing-auth/check; who isn't
+# signed in goes to /.ownwing-auth/start<the page>, through OwnWing and back. Add the site in
+# OwnWing › Apps › Add a site (or OWNWING_PROTECTED_SITES) first. Usage, in a *.caddy file in
+# data/caddy/sites/:
+#
+#   status.{$OWNWING_DOMAIN} {
+#   	import site
+#   	import ownwing_protect uptime-kuma:3001
+#   }
+#
+# Its limit: it guards the address. A port the site's container publishes on the host still answers.
+(ownwing_protect) {
+	# the check is for Caddy alone, never for browsers
+	handle /.ownwing-auth/check {
+		respond 404
+	}
+	handle /.ownwing-auth/* {
+		reverse_proxy id:3000 {
+			import upstream
+		}
+	}
+	handle {
+		forward_auth id:3000 {
+			uri /.ownwing-auth/check
+			import upstream
+			header_up X-Original-URI {uri}
+			copy_headers X-OwnWingLab-User X-OwnWingLab-Sub X-OwnWingLab-Kind X-OwnWingLab-Name
+			@signin status 401
+			handle_response @signin {
+				header Cache-Control no-store
+				redir /.ownwing-auth/start{uri} 302
+			}
+		}
+		reverse_proxy {args[0]} {
+			import upstream
+		}
+	}
+}
+
+# --- OwnWing ------------------------------------------------------------------------------------
+
+# OwnWing: sign-in, setup, the account page, the launcher
+{$OWNWING_HOST_ID} {
+	import site
+	import down "OwnWing"
+	# its internal routes (the apps' app-password check) answer only on the stack's network: the
+	# site snippet refuses /internal/
+	reverse_proxy id:3000 {
+		import upstream
+	}
+}
+
+# Photos: no limit on uploads (videos), long-lived live updates and streams, nothing buffered
+{$OWNWING_HOST_PHOTOS} {
+	import site
+	import down Photos
+	reverse_proxy photos:8080 {
+		import upstream
+		flush_interval -1
+	}
+}
+
+# Files: the drive (uploads go in chunks; downloads and folders as zips stream)
+{$OWNWING_HOST_FILES} {
+	import site
+	import down Files
+	reverse_proxy files:8080 {
+		import upstream
+		flush_interval -1
+	}
+}
+
+# Notes: live editing over WebSockets, attachments and imports streamed
+{$OWNWING_HOST_NOTES} {
+	import site
+	import down Notes
+	reverse_proxy notes:8080 {
+		import upstream
+		flush_interval -1
+	}
+}
+
+# The MCP gateway: one MCP server for coding agents (OAuth through OwnWing); streams stay open
+{$OWNWING_HOST_MCP} {
+	tls {$OWNWING_TLS}
+	header -Server
+	# it serves /mcp (so no `import site`), but /internal/ stays on the stack's network here too
+	respond /internal/* 404
+	import down "The MCP gateway"
+	reverse_proxy mcp:8080 {
+		import upstream
+		flush_interval -1
+	}
+}
+
+# Calendar and Reminders: one server, two hosts (CalDAV at /dav and /.well-known/caldav on both)
+{$OWNWING_HOST_CALENDAR} {
+	import site
+	import down Calendar
+	reverse_proxy calendar:8080 {
+		import upstream
+	}
+}
+
+{$OWNWING_HOST_REMINDERS} {
+	import site
+	import down Reminders
+	reverse_proxy calendar:8080 {
+		import upstream
+	}
+}
+
+# Contacts: CardDAV at /dav and /.well-known/carddav
+{$OWNWING_HOST_CONTACTS} {
+	import site
+	import down Contacts
+	reverse_proxy contacts:8080 {
+		import upstream
+	}
+}
+
+# extensions (./ownwing ext add) and your own sites
+import /etc/caddy/sites/*.caddy
