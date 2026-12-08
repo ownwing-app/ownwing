@@ -37,11 +37,10 @@ struct TwoStepPage: View {
                 Section { Text(error).foregroundStyle(Palette.danger) }
             }
         }
-        .settingsTitle(t("ios.settings.two_step", "Two-Step Codes"))
+        .navigationTitle(t("ios.settings.two_step", "Two-Step Codes"))
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $setup) {
             TwoStepSetupSheet { Task { await data.load(app) } }
-                .macSheet(height: 520)
         }
         .confirmationDialog(t("ios.settings.two_step.off_title", "Turn off two-step codes?"), isPresented: $askOff, titleVisibility: .visible) {
             Button(t("ios.settings.two_step.turn_off", "Turn Off"), role: .destructive) { turnOff() }
@@ -102,7 +101,7 @@ struct TwoStepSetupSheet: View {
                             .accessibilityIdentifier("settings.two_step.passwords")
                         }
                         if let qr = QR.image(setup.uri) {
-                            Image(platformImage: qr).interpolation(.none).resizable().scaledToFit()
+                            Image(uiImage: qr).interpolation(.none).resizable().scaledToFit()
                                 .frame(width: 180, height: 180).padding(12)
                                 .background(.white, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                                 .frame(maxWidth: .infinity)
@@ -112,7 +111,7 @@ struct TwoStepSetupSheet: View {
                     } header: {
                         Text(t("ios.settings.two_step.add_header", "Add it to your authenticator"))
                     } footer: {
-                        Text((AppleDevice.isMac ? t("ios.settings.two_step.add_footer_mac", "Passwords keeps the codes and fills them in on this Mac. For an authenticator on another device, scan the QR code or type the key.") : t("ios.settings.two_step.add_footer", "Passwords keeps the codes and fills them in on this iPhone. For an authenticator on another device, scan the QR code or type the key.")))
+                        Text(t("ios.settings.two_step.add_footer", "Passwords keeps the codes and fills them in on this iPhone. For an authenticator on another device, scan the QR code or type the key."))
                     }
                     Section {
                         HStack {
@@ -120,7 +119,7 @@ struct TwoStepSetupSheet: View {
                                 .textSelection(.enabled).environment(\.layoutDirection, .leftToRight)
                             Spacer(minLength: 8)
                             Button {
-                                Pasteboard.copy(setup.secret)
+                                UIPasteboard.general.string = setup.secret
                                 Haptics.success()
                                 copied = true
                             } label: {

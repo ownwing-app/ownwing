@@ -85,7 +85,7 @@ struct HubSearchField: View {
 
     var body: some View {
         HStack(spacing: 8) {
-            Image(systemName: "magnifyingglass").font(.system(size: Metrics.type(16), weight: .medium)).foregroundStyle(Palette.label2)
+            Image(systemName: "magnifyingglass").font(.system(size: 16, weight: .medium)).foregroundStyle(Palette.label2)
             TextField(t("ios.app.hub.search.prompt", "Search your apps"), text: $search.text)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
@@ -100,7 +100,7 @@ struct HubSearchField: View {
                 .accessibilityLabel(t("ios.app.hub.search.clear", "Clear search"))
             }
         }
-        .font(.system(size: Metrics.type(17)))
+        .font(.system(size: 17))
         .padding(.horizontal, 18)
         .frame(height: 48)
         .background(Palette.card, in: Capsule())
@@ -147,8 +147,8 @@ struct HubSearchResults: View {
             ForEach(Array(groups.enumerated()), id: \.element.id) { gi, g in
                 VStack(alignment: .leading, spacing: 8) {
                     HStack(spacing: 8) {
-                        HomeMark(source: app.homeMark(g.app, name: g.name), size: HubLayout.mac ? 16 : 20)
-                        Text(verbatim: g.name).font(HubLayout.mac ? .subheadline.weight(.semibold) : .footnote.weight(.semibold)).foregroundStyle(Palette.label2)
+                        HomeMark(source: app.homeMark(g.app, name: g.name), size: 20)
+                        Text(verbatim: g.name).font(.footnote.weight(.semibold)).foregroundStyle(Palette.label2)
                     }
                     .padding(.horizontal, 4)
                     .arrive(30 * Double(starts[gi]), 300, rise: 10)
@@ -193,20 +193,18 @@ struct HubRows<Item: Identifiable, Row: View>: View {
     }
 }
 
-/// A hit: its thumbnail (36, radius 8) or its app's mark, the title, the subtitle. On the Mac a Mac list's two-line
-/// row: a 28 pt thumbnail, 13 pt title, 11 pt line, 40 high, 10 inside.
+/// A hit: its thumbnail (36, radius 8) or its app's mark, the title, the subtitle.
 struct HubHitRow: View {
     let hit: SearchHit
     let mark: HomeMark.Source
     let thumb: URL?
     let headers: [String: String]
 
-    static let mac = AppleDevice.isMac
-    static let thumbSize: CGFloat = mac ? 28 : 36
-    static let inside: CGFloat = mac ? 10 : 16
-    static let gap: CGFloat = mac ? 8 : 12
+    static let thumbSize: CGFloat = 36
+    static let inside: CGFloat = 16
+    static let gap: CGFloat = 12
     /// where the hairlines between rows start: at the text
-    static let textInset: CGFloat = mac ? inside + thumbSize + gap : 64
+    static let textInset: CGFloat = 64
 
     var body: some View {
         HStack(spacing: Self.gap) {
@@ -215,20 +213,20 @@ struct HubHitRow: View {
                 .overlay {
                     if let thumb {
                         RemoteImage(thumb, headers: headers, maxPixel: 108, placeholder: .clear)
-                            .clipShape(RoundedRectangle(cornerRadius: Self.mac ? 6 : 8, style: .continuous))
+                            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                     }
                 }
-            VStack(alignment: .leading, spacing: Self.mac ? 1 : 2) {
+            VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: hit.title).font(.body).foregroundStyle(Palette.label).lineLimit(1)
                 if let s = hit.subtitle, !s.isEmpty {
-                    Text(verbatim: s).font(Self.mac ? .subheadline : .footnote).foregroundStyle(Palette.label2).lineLimit(1)
+                    Text(verbatim: s).font(.footnote).foregroundStyle(Palette.label2).lineLimit(1)
                 }
             }
             Spacer(minLength: 0)
         }
         .padding(.horizontal, Self.inside)
-        .padding(.vertical, Self.mac ? 6 : 8)
-        .frame(minHeight: Self.mac ? 40 : 52)
+        .padding(.vertical, 8)
+        .frame(minHeight: 52)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
     }
@@ -306,12 +304,12 @@ struct HubTodayBento: View {
                 HStack(alignment: .top) {
                     Text(t("ios.app.hub.next", "Next")).font(.system(size: HubLayout.small, weight: .semibold)).foregroundStyle(.white.opacity(0.8))
                     Spacer(minLength: 8)
-                    HomeMark(source: app.homeMark(i.app, name: app.appName(i.app)), size: HubLayout.mac ? 16 : 20)
-                        .frame(width: HubLayout.mac ? 26 : 32, height: HubLayout.mac ? 26 : 32)
+                    HomeMark(source: app.homeMark(i.app, name: app.appName(i.app)), size: 20)
+                        .frame(width: 32, height: 32)
                         .background(.white.opacity(0.2), in: Circle())
                 }
                 Spacer(minLength: 8)
-                Text(label(i.when(now: now))).font(.system(size: Metrics.type(34), weight: .bold)).tracking(-0.6).monospacedDigit()
+                Text(label(i.when(now: now))).font(.system(size: 34, weight: .bold)).tracking(-0.6).monospacedDigit()
                     .lineLimit(1).minimumScaleFactor(0.6)
                 Text(verbatim: i.title).font(.system(size: HubLayout.cardTitle, weight: .semibold)).lineLimit(1)
                     .padding(.top, 2)
@@ -340,11 +338,11 @@ struct HubTodayBento: View {
                 HStack(alignment: .top) {
                     Text(verbatim: app.appName(id)).font(.system(size: HubLayout.small, weight: .semibold)).foregroundStyle(Palette.label2).lineLimit(1)
                     Spacer(minLength: 8)
-                    HomeMark(source: app.homeMark(id, name: app.appName(id)), size: HubLayout.mac ? 22 : 28)
+                    HomeMark(source: app.homeMark(id, name: app.appName(id)), size: 28)
                 }
                 Spacer(minLength: 0)
                 CountUp(value: n, delay: delay)
-                    .font(.system(size: Metrics.type(34), weight: .bold)).tracking(-0.6).monospacedDigit()
+                    .font(.system(size: 34, weight: .bold)).tracking(-0.6).monospacedDigit()
                     .foregroundStyle(Palette.label)
                     .lineLimit(1)
                 Text(id == "calendar" ? t("ios.app.hub.events_today", "{n, plural, one {event today} other {events today}}", ["n": n]) : t("ios.app.hub.reminders_due", "{n, plural, one {reminder due} other {reminders due}}", ["n": n]))

@@ -223,7 +223,7 @@ export function tone(seed: string): string {
 /** What a browser, an app or a passkey is on (the server's `KINDS`). */
 export type Kind = "iphone" | "ipad" | "mac" | "windows" | "android" | "linux" | "chromeos" | "other";
 export type Passkey = { id: string; name: string; synced: boolean; createdAt: number; lastUsedAt?: number; device: Kind; usedOn: { device: Kind; lastUsedAt: number }[] };
-/** The OwnWing app signed in on an iPhone, an iPad or a Mac. */
+/** The OwnWing app signed in on an iPhone, an iPad or an Android phone. */
 export type Device = { id: string; name: string; kind?: Kind; createdAt: number; expiresAt: number; lastUsedAt?: number | null; unlock?: string | null; faceSignIn?: boolean };
 /** A browser signed in to OwnWing. */
 export type Browser = { id: string; device: Kind; browser: string; amr: string; createdAt: number; expiresAt: number; lastUsedAt?: number | null };

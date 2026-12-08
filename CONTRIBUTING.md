@@ -2,7 +2,7 @@
 
 Thanks for wanting to help. OwnWing, your agentic private cloud, is one repository: OwnWing (the
 sign-in), Photos, Files, Notes, Calendar, Reminders and Contacts, the MCP gateway coding agents
-connect to, native iPhone and Android apps, the Mac and Windows sync apps, the installer, and
+connect to, native iPhone and Android apps, the installer, and
 extensions. It is free and open source (MIT). This page says how to work on it so that a change
 lands cleanly.
 

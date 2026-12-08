@@ -41,7 +41,7 @@ Contacts speaks CardDAV: the phones' own Contacts sign in with an app password (
 |---|---|
 | iPhone | The OwnWing app's Contacts module, and the iPhone's own Contacts through the one-tap profile ([iphone.md](iphone.md)) |
 | Android | The OwnWing app's Contacts module, and Android's own contacts through the account the app adds ([android.md](android.md)) |
-| Mac | The Mac's own Contacts, through the one-tap profile ([mac.md](mac.md)) |
+| Mac | The Mac's own Contacts, through the profile from App passwords › Set up this Mac on the web ([computers.md](computers.md)) |
 | Anything else | CardDAV with an app password: Thunderbird, GNOME, KDE, DAVx5 ([sync-clients.md](sync-clients.md)) |
 
 ## Where it lives

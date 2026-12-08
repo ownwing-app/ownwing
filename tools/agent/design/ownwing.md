@@ -1,7 +1,7 @@
 # OwnWing: the product
 
 Status: accepted (owner, 2026-12-01). This repo becomes **OwnWing**, your agentic private cloud (MIT, decision 0013) that
-anyone can run on their own laptop, server or NAS. An install's own machines (its server, Mac,
+anyone can run on their own laptop, server or NAS. An install's own machines (its server, the Mac that builds the iPhone app,
 proxy, addresses) live in a private repo checked out into the git-ignored `local/` folder.
 Every name, the product's and each app's, is the one in § Names; `names.md` maps the old ones.
 
@@ -22,6 +22,7 @@ Every name, the product's and each app's, is the one in § Names; `names.md` map
 | The one sign-in | **OwnWing** ("your OwnWing account"; no "ID", decision 0016) | the "OwnWing token", `X-OwnWing-Step-Up`, `/api/auth/phone`, the `ownwing-id` binary, `OWNWING_ID_*` variables, at `ownwing.<domain>` |
 | The apps | **Photos**, **Files**, **Notes**, **Calendar**, **Reminders**, **Contacts**, the **MCP gateway**; anything else is an extension (`design/extensions.md`) | one plain name per app, owner's decision 2026-12-01. In the UI: "Photos", or "OwnWing Photos" where it stands alone. Folders, modules, client ids, token audiences, cookies, variables and databases all use the same name (`photos`, `files`) |
 | The iPhone app | **OwnWing** | display name, Xcode target and scheme; the bundle id is `<prefix>.ownwing`, the prefix from configuration (below) |
+| The Android app | **OwnWing** | `clients/android/` (`tools/agent/trees/android.md`) |
 | UI copy about the machine | **OwnWing** (the suite) or "your server" (the machine) | the owner's machine is not the product |
 
 Every older name was replaced everywhere on 2026-12-02: `names.md` is the table.
@@ -123,9 +124,12 @@ required and the app says so at start.
 
 The product's criteria, for every feature (owner, 2026-12-06):
 
-- **The same everywhere.** The web, the iPhone, Android and, where it applies, the Mac and Windows
-  apps have the same interfaces, design, words, logic and principles, unless the owner says
-  otherwise. Each draws them in its own controls (the web's grouped list, SwiftUI, Material 3
+- **Three clients: the web, the iPhone and Android** (decision 0021). A laptop (Mac, Windows,
+  Linux) uses the web apps; its only native tie is Files mounted over WebDAV with the system's own
+  tools (Finder, a Windows network drive, GNOME Files or davfs2: `docs/computers.md`), and its
+  calendar and contacts apps over CalDAV and CardDAV (`docs/sync-clients.md`).
+- **The same everywhere.** The web, the iPhone and Android have the same interfaces, design, words,
+  logic and principles, unless the owner says otherwise. Each draws them in its own controls (the web's grouped list, SwiftUI, Material 3
   Expressive); none adds, drops or reorders a part on its own.
 - **One logic, once.** What every system needs is answered once, by the server, and the clients
   draw it: Home's search and Today come from OwnWing for all three (`packages/contracts/workspace/README.md`),
@@ -193,9 +197,10 @@ The main repo's `AGENTS.md` and `tools/agent/MAP.md` say: an install's own notes
 - [x] The repo renamed to `ownwing` (or the new public one created), its address in
   `docs/site/src/lib/site.ts`, `docs/site/src/lib/remark-doc-links.mjs`, `clients/installer/package.json` and
   `docs/launch/f-droid/app.ownwing.yml`; the fresh history pushed there by the owner.
-- [x] The first tag, `v0.1.1` (2026-12-04; cut again on each update until after Tuesday 2026-12-08).
-- [ ] The F-Droid merge request, after Tuesday (F-Droid builds from a fixed tag, and `v0.1.1` still
-  moves until then); the Product Hunt launch, Monday 2026-12-07.
+- [x] The first tag, `v0.1.1` (2026-12-04). From `v0.2.0` (2026-12-08) each release is a new commit
+  and tag on top of the public history, never moved (`tools/agent/runbooks/release.md`).
+- [ ] The F-Droid merge request, on a fixed tag (`v0.2.0` or later); the Product Hunt launch, Monday
+  2026-12-07.
 
 ## Order of work
 

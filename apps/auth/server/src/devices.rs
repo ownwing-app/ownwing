@@ -1,4 +1,4 @@
-//! The OwnWing app signed in on each iPhone, iPad or Mac: a device session (`d_<id>`) that its
+//! The OwnWing app signed in on each iPhone, iPad or Android phone: a device session (`d_<id>`) that its
 //! rotating refresh tokens (`grants.rs`) and access tokens name. Listed and revocable at
 //! ownwing.example.com; signing one out ends its tokens.
 use std::path::PathBuf;
@@ -29,8 +29,7 @@ pub struct Device {
     /// the phone keeps the OwnWing passcode behind its Face ID, so it signs in again with Face ID
     #[serde(skip_serializing_if = "std::ops::Not::not", default)]
     pub face_sign_in: bool,
-    /// "iphone", "ipad", "mac" (the app on a Mac, or the Mac sync app), "windows" (the Windows sync app)
-    /// or "android"; older records only have a name
+    /// "iphone", "ipad" or "android"; older records only have a name
     #[serde(skip_serializing_if = "Option::is_none", default)]
     pub kind: Option<String>,
     /// whose phone it is (`users.rs`)
@@ -49,7 +48,7 @@ fn owner() -> String {
 }
 
 /// The kinds a native app may report.
-pub const KINDS: [&str; 5] = ["iphone", "ipad", "mac", "windows", "android"];
+pub const KINDS: [&str; 3] = ["iphone", "ipad", "android"];
 
 impl Device {
     pub fn kind(&self) -> &str {

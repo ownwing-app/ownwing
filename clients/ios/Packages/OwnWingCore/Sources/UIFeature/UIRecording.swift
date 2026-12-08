@@ -4,7 +4,7 @@ import OwnWingCore
 import UICore
 
 /// An extension's answers recorded once on its demo data (the web preview's `--record`, run by
-/// tools/scripts/store-listing/) and replayed with no server, so the Store listing's iPhone pictures show
+/// tools/scripts/app-listing/) and replayed with no server, so the listing's iPhone pictures show
 /// exactly what the web's and Android's show. GETs answer from the recording (the exact address, else the
 /// first one on the same path); writes answer `{}`; the event stream stays quiet.
 public struct UIRecordedServer: AdaptiveTransport {

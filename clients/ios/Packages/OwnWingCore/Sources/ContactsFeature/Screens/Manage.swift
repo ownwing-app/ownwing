@@ -262,12 +262,10 @@ struct GroupsScreen: View {
                     Button(t("ios.contacts.members", "Members")) { model.sheet = .members(g.name) }.tint(.blue)
                 }
             }
-            if model.groups.isEmpty && !Platform.isMac {
+            if model.groups.isEmpty {
                 emptyGroups.listRowBackground(Color.clear)
             }
         }
-        // the Mac's empty state sits in the middle of the content (brand.md § 11)
-        .overlay { if model.groups.isEmpty && Platform.isMac { emptyGroups } }
         .navigationTitle(t("ios.contacts.groups", "Groups"))
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -364,7 +362,7 @@ struct DuplicatesScreen: View {
     var body: some View {
         List {
             let groups = model.duplicates.value ?? []
-            if noDuplicates && !Platform.isMac {
+            if noDuplicates {
                 emptyDuplicates.listRowBackground(Color.clear)
             }
             ForEach(groups) { g in
@@ -390,8 +388,6 @@ struct DuplicatesScreen: View {
             }
             if let e = model.duplicates.error { ErrorBanner(e) { Task { await model.loadDuplicates() } } }
         }
-        .measuresArrivingSections(empty: model.duplicates.value?.isEmpty ?? true)
-        .overlay { if noDuplicates && Platform.isMac { emptyDuplicates } }
         .navigationTitle(t("ios.contacts.duplicates", "Duplicates"))
         .refreshable { await model.loadDuplicates() }
         .task { await model.loadDuplicates() }

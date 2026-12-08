@@ -14,7 +14,7 @@ struct ContactEditor: View {
     @State private var baseline: ConDraft
     let original: ConContact?
     @State private var photo: PhotoChange = .keep
-    @State private var picked: PlatformImage?
+    @State private var picked: UIImage?
     @State private var pickerItem: PhotosPickerItem?
     @State private var saving = false
 
@@ -102,11 +102,11 @@ struct ContactEditor: View {
             VStack(spacing: 10) {
                 Group {
                     if let picked {
-                        Image(platformImage: picked).resizable().scaledToFill().frame(width: 96, height: 96).clipShape(Circle())
+                        Image(uiImage: picked).resizable().scaledToFill().frame(width: 96, height: 96).clipShape(Circle())
                     } else if let c = original, c.hasPhoto, !isRemoved {
                         ContactAvatar(contact: c, size: 96)
                     } else {
-                        Text(initials).font(.system(size: Metrics.type(36), weight: .semibold)).foregroundStyle(.white)
+                        Text(initials).font(.system(size: 36, weight: .semibold)).foregroundStyle(.white)
                             .frame(width: 96, height: 96).background(Color(hex: 0x8E8E93).gradient, in: Circle())
                     }
                 }
@@ -230,9 +230,6 @@ struct ContactEditor: View {
     }
 }
 
-#if os(macOS)
-typealias UIKeyboardType = MacKeyboardType
-#endif
 
 /// A list of rows (phones, emails, websites, profiles): a label menu and a value each.
 struct ItemSection: View {
@@ -355,19 +352,15 @@ struct GroupPicker: View {
 
 /// A picked picture, brought down to what a contact needs (1024 px on its long side, JPEG).
 enum ContactPhotoPrep {
-    @MainActor static func prepare(_ data: Data) -> (jpeg: Data, image: PlatformImage)? {
-        guard let img = PlatformImage(data: data) else { return nil }
+    @MainActor static func prepare(_ data: Data) -> (jpeg: Data, image: UIImage)? {
+        guard let img = UIImage(data: data) else { return nil }
         let longest = max(img.size.width, img.size.height)
         guard longest > 0 else { return nil }
         let scale = min(1, 1024 / longest)
         let size = CGSize(width: img.size.width * scale, height: img.size.height * scale)
-        #if os(iOS)
         let format = UIGraphicsImageRendererFormat()
         format.scale = 1
         let out = UIGraphicsImageRenderer(size: size, format: format).image { _ in img.draw(in: CGRect(origin: .zero, size: size)) }
-        #else
-        let out = NSImage(size: size, flipped: false) { rect in img.draw(in: rect); return true }
-        #endif
         guard let jpeg = out.jpegData(compressionQuality: 0.85) else { return nil }
         return (jpeg, out)
     }

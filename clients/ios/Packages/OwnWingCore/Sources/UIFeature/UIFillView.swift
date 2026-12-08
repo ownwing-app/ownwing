@@ -14,19 +14,9 @@ struct UIFillResolver {
     func rgba(_ token: String) -> UIFill.RGBA? {
         if let h = UIFill.parseHex(token) { return h }
         guard let c = UIStyle.color(token, accent: accent) else { return nil }
-        #if os(iOS)
         let u = UIColor(c).resolvedColor(with: UITraitCollection(userInterfaceStyle: scheme == .dark ? .dark : .light))
-        #else
-        var resolved: NSColor?
-        NSAppearance(named: scheme == .dark ? .darkAqua : .aqua)?.performAsCurrentDrawingAppearance { resolved = NSColor(c).usingColorSpace(.sRGB) }
-        guard let u = resolved else { return nil }
-        #endif
         var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
-        #if os(iOS)
         guard u.getRed(&r, green: &g, blue: &b, alpha: &a) else { return nil }
-        #else
-        u.getRed(&r, green: &g, blue: &b, alpha: &a)
-        #endif
         return UIFill.RGBA(Double(r) * 255, Double(g) * 255, Double(b) * 255, Double(a))
     }
 
@@ -210,12 +200,8 @@ enum UIPatternTile {
         .environment(\.colorScheme, scheme)
         let renderer = ImageRenderer(content: view)
         renderer.scale = 3
-        #if os(iOS)
         let rendered = renderer.uiImage
-        #else
-        let rendered = renderer.nsImage
-        #endif
-        let image = rendered.map { Image(platformImage: $0) } ?? Image(systemName: "circle")
+        let image = rendered.map { Image(uiImage: $0) } ?? Image(systemName: "circle")
         return ImagePaint(image: image, scale: 1.0 / 3)
     }
 }

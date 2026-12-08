@@ -1,15 +1,11 @@
 import SwiftUI
 import UserNotifications
-#if os(iOS)
 import UIKit
 import BackgroundTasks
-#else
-import AppKit
-#endif
 import OwnWingCore
 import OwnWingUI
 
-// The notifications on the iPhone and the Mac (tools/agent/decisions/0019-notifications.md,
+// The notifications on the iPhone (tools/agent/decisions/0019-notifications.md,
 // .claude/skills/ownwing-design/references/notifications.md): OwnWing's one feed, asked with this device's access
 // token. No push keys: the app asks every 60 s while open and in background app refresh, shows what is new as local
 // notifications (at most five a look, then one summary) and keeps the app icon's badge at the unread count.
@@ -38,7 +34,7 @@ final class NotificationsCenter {
     private(set) var permission: UNAuthorizationStatus = .notDetermined
     /// The inbox's banner was answered (`Turn on` or `Not now`): never again.
     private(set) var bannerAnswered: Bool
-    /// Bumped to show the inbox (Home pushes it on the iPhone; the Mac's window selects its sidebar item).
+    /// Bumped to show the inbox (Home pushes it).
     private(set) var inboxRequests = 0
     /// A module's Notifications in a sheet over it (its bell).
     var sheet: NotificationsSheet?
@@ -186,7 +182,7 @@ final class NotificationsCenter {
     }
 
     #if DEBUG
-    /// A dev build (dev-sim.sh, dev-mac.sh) reads the contract's samples and keeps changes in memory.
+    /// A dev build (dev-sim.sh) reads the contract's samples and keeps changes in memory.
     private func devStore(_ model: AppModel) -> DevNotifications? {
         guard model.devMode else { return nil }
         if dev == nil { dev = DevNotifications(now: HubClock.now()) }
@@ -206,16 +202,14 @@ final class NotificationsCenter {
     /// item, else in the browser. Nothing to open: nothing.
     func open(app appID: String, url: String?, title: String) {
         guard let model = app, let url, !url.isEmpty else { return }
-        let openURL = OpenURLAction { u in Platform.open(u); return .handled }
+        let openURL = OpenURLAction { u in UIApplication.shared.open(u); return .handled }
         model.openFound(app: appID, url: url, origin: apps[appID]?.url, title: title, subtitle: nil, kind: "", openURL: openURL)
     }
 
     /// Shows the inbox: Home's, from wherever the app is.
     func showInbox() {
         sheet = nil
-        #if os(iOS)
         app?.goHome()
-        #endif
         inboxRequests += 1
     }
 
@@ -246,20 +240,16 @@ final class NotificationsCenter {
     // MARK: polling and alerts
 
     /// While the app is open: now, then every 60 s, and each time it comes to the front; schedules the background
-    /// refresh when it goes. Runs as long as the view that starts it (Home's, the Mac window's).
+    /// refresh when it goes. Runs as long as the view that starts it (Home's).
     func watch() async {
-        // one watcher at a time (each Mac window starts one; the next takes over when it closes)
+        // one watcher at a time
         guard !watching else { return }
         watching = true
         defer { watching = false }
         await refreshPermission()
         await poll()
         let center = NotificationCenter.default
-        #if os(iOS)
         let active = UIApplication.didBecomeActiveNotification
-        #else
-        let active = NSApplication.didBecomeActiveNotification
-        #endif
         await withTaskGroup(of: Void.self) { group in
             group.addTask { @MainActor in
                 for await _ in center.notifications(named: active) {
@@ -267,12 +257,10 @@ final class NotificationsCenter {
                     await self.poll()
                 }
             }
-            #if os(iOS)
             // going to the background: the next look is background app refresh's
             group.addTask { @MainActor in
                 for await _ in center.notifications(named: UIApplication.didEnterBackgroundNotification) { self.scheduleBackground() }
             }
-            #endif
             group.addTask { @MainActor in
                 while !Task.isCancelled {
                     try? await Task.sleep(for: .seconds(Notifications.pollSeconds))
@@ -283,11 +271,7 @@ final class NotificationsCenter {
     }
 
     private var isActive: Bool {
-        #if os(iOS)
         UIApplication.shared.applicationState == .active
-        #else
-        true
-        #endif
     }
 
     /// One look: the counts, and what is new since the last look as local notifications (when alerts are on).
@@ -329,7 +313,6 @@ final class NotificationsCenter {
 
     // MARK: background (iPhone)
 
-    #if os(iOS)
     static let refreshID = AppIdentity.id("notifications.refresh")
 
     /// At launch, before the first screen (AppDelegate): background app refresh asks too.
@@ -354,7 +337,6 @@ final class NotificationsCenter {
         r.earliestBeginDate = Date().addingTimeInterval(15 * 60)
         try? BGTaskScheduler.shared.submit(r)
     }
-    #endif
 }
 
 #if DEBUG

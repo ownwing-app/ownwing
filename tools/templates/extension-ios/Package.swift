@@ -37,7 +37,7 @@ products += [
 
 let package = Package(
     name: "__Type__Extension",
-    platforms: [.iOS(.v26), .macOS(.v26)],
+    platforms: [.iOS(.v26)],
     products: products,
     dependencies: dependencies,
     targets: coreTargets + uiTargets,

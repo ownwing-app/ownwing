@@ -97,7 +97,7 @@ describe("ext preview", () => {
 });
 
 // --record keeps every JSON answer by address; --replay answers from that file with no extension running
-// (the Store listing's pictures on the web, the iPhone and Android: tools/scripts/store-listing/)
+// (the listing's pictures on the web, the iPhone and Android: tools/scripts/app-listing/)
 describe("ext preview --record and --replay", () => {
   const dir = mkdtempSync(join(tmpdir(), "ow-replay-"));
   const file = join(dir, "recording.json");

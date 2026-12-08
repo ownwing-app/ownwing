@@ -1,7 +1,5 @@
 import Foundation
-#if canImport(UIKit)
 import UIKit
-#endif
 import OwnWingCore
 import UICore
 
@@ -140,7 +138,6 @@ public struct UIFakeServer: AdaptiveTransport {
 
     /// A three-page invoice, drawn here (the dev routes carry no files).
     static func invoicePDF() -> Data {
-        #if os(iOS)
         let rect = CGRect(x: 0, y: 0, width: 595, height: 842)
         return UIGraphicsPDFRenderer(bounds: rect).pdfData { ctx in
             for page in 1...3 {
@@ -154,13 +151,9 @@ public struct UIFakeServer: AdaptiveTransport {
                 }
             }
         }
-        #else
-        return Data()
-        #endif
     }
 
     static func receiptImage() -> Data {
-        #if os(iOS)
         UIGraphicsImageRenderer(size: CGSize(width: 600, height: 800)).jpegData(withCompressionQuality: 0.85) { c in
             UIColor(white: 0.97, alpha: 1).setFill(); c.fill(CGRect(x: 0, y: 0, width: 600, height: 800))
             NSAttributedString(string: "RECEIPT", attributes: [.font: UIFont.monospacedSystemFont(ofSize: 40, weight: .bold)]).draw(at: CGPoint(x: 60, y: 60))
@@ -168,22 +161,15 @@ public struct UIFakeServer: AdaptiveTransport {
                 NSAttributedString(string: "Item \(i + 1)            \(10 + i * 3).00", attributes: [.font: UIFont.monospacedSystemFont(ofSize: 24, weight: .regular)]).draw(at: CGPoint(x: 60, y: 160 + CGFloat(i) * 52))
             }
         }
-        #else
-        Data()
-        #endif
     }
 
     static func signatureImage() -> Data {
-        #if os(iOS)
         UIGraphicsImageRenderer(size: CGSize(width: 320, height: 120)).pngData { c in
             UIColor.systemIndigo.setStroke()
             let p = UIBezierPath()
             p.move(to: CGPoint(x: 10, y: 80)); p.addCurve(to: CGPoint(x: 300, y: 70), controlPoint1: CGPoint(x: 80, y: -10), controlPoint2: CGPoint(x: 160, y: 140))
             p.lineWidth = 5; p.stroke()
         }
-        #else
-        Data()
-        #endif
     }
 
     static func iso(_ f: UIDate.Fields) -> String {

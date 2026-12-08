@@ -96,7 +96,7 @@ struct EditorScreen: View {
     @State private var failed = false
     @State private var holding = false
     @State private var busy = false
-    @State private var filterThumbs: [String: PlatformImage] = [:]
+    @State private var filterThumbs: [String: UIImage] = [:]
     @State private var aspect: Double?
     @State private var portrait = true
     @State private var confirmCancel = false
@@ -262,12 +262,12 @@ struct EditorScreen: View {
     var adjust: some View {
         VStack(spacing: 16) {
             if let p = tool.path {
-                Text(t("ios.photos.tool_value", "{tool}  {value}", ["tool": tool.label, "value": Int((edit[keyPath: p] * 100).rounded())])).font(.system(size: Metrics.type(13), weight: .semibold)).monospacedDigit()
+                Text(t("ios.photos.tool_value", "{tool}  {value}", ["tool": tool.label, "value": Int((edit[keyPath: p] * 100).rounded())])).font(.system(size: 13, weight: .semibold)).monospacedDigit()
                     .foregroundStyle(muted.contains(tool) ? PhotosTokens.Dark.ink2 : PhotosTokens.Dark.ink)
                 Ruler(value: Binding(get: { edit[keyPath: p] * 100 }, set: { v in muted.remove(tool); edit[keyPath: p] = v / 100 }), range: -100...100, onCommit: commit, label: t("ios.photos.adjust_strength", "Adjust strength"))
                     .frame(height: 44)
             } else {
-                Text(edit.auto ? t("ios.photos.auto_is_on", "Auto is on") : t("ios.photos.auto_balances", "Auto: Photos balances light and colour")).font(.system(size: Metrics.type(13), weight: .semibold)).frame(height: 70)
+                Text(edit.auto ? t("ios.photos.auto_is_on", "Auto is on") : t("ios.photos.auto_balances", "Auto: Photos balances light and colour")).font(.system(size: 13, weight: .semibold)).frame(height: 70)
             }
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 14) {
@@ -301,13 +301,13 @@ struct EditorScreen: View {
                         Button { if edit.filter != f.id { Haptics.selection() }; change { $0.filter = f.id; $0.filter_amount = 1 } } label: {
                             VStack(spacing: 5) {
                                 Group {
-                                    if let img = filterThumbs[f.id ?? "none"] { Image(platformImage: img).resizable().scaledToFill() }
+                                    if let img = filterThumbs[f.id ?? "none"] { Image(uiImage: img).resizable().scaledToFill() }
                                     else { PhotosTokens.Dark.bg3 }
                                 }
                                 .frame(width: 62, height: 62)
                                 .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                                 .overlay { RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(edit.filter == f.id ? style.accent.accent : .clear, lineWidth: 2.5) }
-                                Text(f.label).font(.system(size: Metrics.type(11), weight: .medium)).lineLimit(1)
+                                Text(f.label).font(.system(size: 11, weight: .medium)).lineLimit(1)
                             }
                             .frame(width: 70)
                         }
@@ -337,7 +337,7 @@ struct EditorScreen: View {
                 return out
             }.value
             guard !Task.isCancelled else { return }
-            filterThumbs = made.mapValues { PlatformImage(cgImage: $0) }
+            filterThumbs = made.mapValues { UIImage(cgImage: $0) }
         }
     }
 
@@ -352,13 +352,13 @@ struct EditorScreen: View {
 
     var crop: some View {
         VStack(spacing: 16) {
-            Text(t("ios.photos.straighten_value", "Straighten  {degrees}°", ["degrees": Int(edit.straighten.rounded())])).font(.system(size: Metrics.type(13), weight: .semibold)).monospacedDigit()
+            Text(t("ios.photos.straighten_value", "Straighten  {degrees}°", ["degrees": Int(edit.straighten.rounded())])).font(.system(size: 13, weight: .semibold)).monospacedDigit()
             Ruler(value: $edit.straighten, range: -45...45, onCommit: commit, label: t("ios.photos.straighten", "Straighten")).frame(height: 44)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
                     ForEach(Self.aspects, id: \.label) { a in
                         Button(a.label) { if aspect != a.r { Haptics.selection() }; aspect = a.r; if a.r != nil { edit.crop = nil; commit() } }
-                            .font(.system(size: Metrics.type(13), weight: .semibold))
+                            .font(.system(size: 13, weight: .semibold))
                             .padding(.horizontal, 12).frame(height: 32)
                             .background(aspect == a.r ? AnyShapeStyle(style.accent.accent) : AnyShapeStyle(PhotosTokens.Dark.bg3), in: Capsule())
                             .foregroundStyle(aspect == a.r ? style.accent.ink : PhotosTokens.Dark.ink)
@@ -367,7 +367,7 @@ struct EditorScreen: View {
                     Button { change { $0.flip.toggle() }; Haptics.impact(.medium) } label: { Image(systemName: "arrow.left.and.right.righttriangle.left.righttriangle.right") }.iconButton().accessibilityLabel(t("ios.photos.flip", "Flip"))
                     Button { change { $0.turns = ($0.turns + 3) % 4; $0.crop = nil }; Haptics.impact(.medium) } label: { Image(systemName: "rotate.left") }.iconButton().accessibilityLabel(t("ios.photos.rotate", "Rotate"))
                     Button { change { $0.crop = nil; $0.straighten = 0; $0.turns = 0; $0.flip = false }; aspect = nil; Haptics.thud() } label: { Label(t("ios.photos.reset", "Reset"), systemImage: "arrow.counterclockwise") }
-                        .font(.system(size: Metrics.type(13), weight: .semibold))
+                        .font(.system(size: 13, weight: .semibold))
                         .disabled(edit.crop == nil && edit.straighten == 0 && edit.turns == 0 && !edit.flip)
                 }
                 .padding(.horizontal, 20)
@@ -414,7 +414,7 @@ struct EditorScreen: View {
 
 private extension View {
     func iconButton() -> some View {
-        font(.system(size: Metrics.type(16), weight: .semibold)).frame(width: 38, height: 38).glassEffect(.regular.interactive(), in: Circle())
+        font(.system(size: 16, weight: .semibold)).frame(width: 38, height: 38).glassEffect(.regular.interactive(), in: Circle())
     }
 }
 
@@ -434,7 +434,7 @@ private struct ToolDial: View {
                     .rotationEffect(.degrees(-90))
                     .scaleEffect(x: value < 0 ? -1 : 1)
             }
-            Image(systemName: symbol).font(.system(size: Metrics.type(17), weight: .medium))
+            Image(systemName: symbol).font(.system(size: 17, weight: .medium))
                 .foregroundStyle(active ? PhotosTokens.Dark.ink : PhotosTokens.Dark.ink2)
         }
         .frame(width: 52, height: 52)

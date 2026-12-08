@@ -20,17 +20,6 @@ public struct SegmentedPicker<Value: Hashable>: View {
     }
 
     public var body: some View {
-        #if os(macOS)
-        // the Mac's own segmented control (22 pt, the system's look), with the same options and words
-        Picker(title, selection: $selection) {
-            ForEach(Array(options.enumerated()), id: \.offset) { _, option in
-                Text(option.label).tag(option.value)
-            }
-        }
-        .pickerStyle(.segmented)
-        .labelsHidden()
-        .accessibilityLabel(title)
-        #else
         HStack(spacing: 0) {
             ForEach(Array(options.enumerated()), id: \.offset) { _, option in
                 segment(option.value, option.label)
@@ -41,7 +30,6 @@ public struct SegmentedPicker<Value: Hashable>: View {
         .background(Self.track, in: Capsule())
         .accessibilityElement(children: .contain)
         .accessibilityLabel(title)
-        #endif
     }
 
     private func segment(_ value: Value, _ label: String) -> some View {

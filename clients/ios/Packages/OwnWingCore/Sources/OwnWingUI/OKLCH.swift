@@ -47,18 +47,10 @@ public extension Color {
 
     /// A colour with one value for light mode and one for dark (follows the trait it is drawn in).
     init(light: OKLCH, dark: OKLCH) {
-        #if canImport(UIKit)
         self.init(UIColor { traits in
             let (r, g, b) = (traits.userInterfaceStyle == .dark ? dark : light).srgb
             let a = traits.userInterfaceStyle == .dark ? dark.alpha : light.alpha
             return UIColor(red: r, green: g, blue: b, alpha: a)
         })
-        #else
-        self.init(nsColor: NSColor(name: nil) { appearance in
-            let isDark = appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
-            let (r, g, b) = (isDark ? dark : light).srgb
-            return NSColor(srgbRed: r, green: g, blue: b, alpha: isDark ? dark.alpha : light.alpha)
-        })
-        #endif
     }
 }

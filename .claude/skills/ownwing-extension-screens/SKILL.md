@@ -121,6 +121,6 @@ week planner built only from primitives, a diet and gym app: `fitness-*.json`, a
 - **Offline**: screens and their data are kept read-only per person and shown marked offline; writes need a connection and say so.
 - Limits: 512 KiB a document, 5,000 blocks, 48 deep, 32 sources, 10,000 steps per expression. Revision 3: 12 tabs, 100 tokens and 50 shortcuts a document, 64 KiB of persisted state per person and extension, a download of 200 MiB.
 
-A changed screen changes the app's Store pictures: make its listing again with `ownwing-store-listing` (they are drawn
+A changed screen changes the app's listing pictures: make its listing again with `ownwing-app-listing` (they are drawn
 from these documents; `checks.sh <id>` fails while they are stale). Finish with `ownwing-workflow`
 (`tools/scripts/agent/checks.sh <id>`; the web renderer's own checks are `ui-web`).

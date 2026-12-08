@@ -39,7 +39,7 @@ struct AppPasswordsPage: View {
             } header: {
                 Text(t("ios.apppw.head", "Passwords"))
             } footer: {
-                Text((AppleDevice.isMac ? t("ios.apppw.footer_mac", "For the calendar, contacts and files apps that ask for a password instead of signing in with OwnWing. One per device; each is shown once. This Mac's own Calendar, Reminders and Contacts are set up in Settings › This Mac.") : t("ios.apppw.footer", "For the calendar, contacts and files apps that ask for a password instead of signing in with OwnWing. One per device; each is shown once. This iPhone's own Calendar, Reminders and Contacts are set up in Settings › This iPhone.")))
+                Text(t("ios.apppw.footer", "For the calendar, contacts and files apps that ask for a password instead of signing in with OwnWing. One per device; each is shown once. This iPhone's own Calendar, Reminders and Contacts are set up in Settings › This iPhone."))
             }
             if let list, list.passwords.count > 1 {
                 Section {
@@ -49,13 +49,12 @@ struct AppPasswordsPage: View {
                 }
             }
         }
-        .settingsTitle(t("ios.apppw.title", "App Passwords"))
+        .navigationTitle(t("ios.apppw.title", "App Passwords"))
         .navigationBarTitleDisplayMode(.inline)
         .refreshable { await load() }
         .task { await load() }
         .sheet(isPresented: $adding) {
             AddAppPasswordSheet(apps: list?.apps ?? []) { Task { await load() } }
-                .macSheet(height: 400)
         }
         .confirmationDialog(t("ios.apppw.revoke_title", "Revoke “{name}”?", ["name": revoking?.name ?? ""]), isPresented: Binding(get: { revoking != nil }, set: { if !$0 { revoking = nil } }), titleVisibility: .visible) {
             Button(t("ios.apppw.revoke", "Revoke"), role: .destructive) { if let p = revoking { revoke(p) } }
@@ -191,7 +190,7 @@ struct AddAppPasswordSheet: View {
                             .padding(.vertical, 6)
                             .accessibilityIdentifier("settings.apppw.letters")
                         Button {
-                            Pasteboard.copy(made.password)
+                            UIPasteboard.general.string = made.password
                             copied = true
                             Haptics.success()
                         } label: {
@@ -286,7 +285,7 @@ struct DeviceSyncPage: View {
                     SettingLabel(AppPasswordApp.name(a)) { AppPasswordApp.chip(a) }
                 }
             } footer: {
-                Text((AppleDevice.isMac ? t("ios.sync.footer_mac", "Your events, reminders and contacts in this Mac's own apps, so alerts ring and Siri knows them. The OwnWing app's own modules don't need this.") : t("ios.sync.footer", "Your events, reminders and contacts in this iPhone's own apps, so calls show names, alerts ring and Siri knows them. The OwnWing app's own modules don't need this.")))
+                Text(t("ios.sync.footer", "Your events, reminders and contacts in this iPhone's own apps, so calls show names, alerts ring and Siri knows them. The OwnWing app's own modules don't need this."))
             }
             Section {
                 Button { setUp() } label: {
@@ -301,11 +300,11 @@ struct DeviceSyncPage: View {
             } footer: {
                 Text(error ?? (opened
                     ? t("ios.sync.then", "Then open Settings › Profile Downloaded › Install. Removing the profile, or revoking its app password, stops the sync.")
-                    : (AppleDevice.isMac ? t("ios.sync.how_mac", "Safari downloads a profile with a new app password for this Mac. Install it in System Settings › General › Device Management.") : t("ios.sync.how", "Safari downloads a profile with a new app password for this iPhone. Install it from Settings; it works the same way on a Mac."))))
+                    : t("ios.sync.how", "Safari downloads a profile with a new app password for this iPhone. Install it from Settings; it works the same way on a Mac.")))
                     .foregroundStyle(error == nil ? Palette.label2 : Palette.danger)
             }
         }
-        .settingsTitle(t("ios.sync.title", "Calendar, Reminders & Contacts"))
+        .navigationTitle(t("ios.sync.title", "Calendar, Reminders & Contacts"))
         .navigationBarTitleDisplayMode(.inline)
     }
 

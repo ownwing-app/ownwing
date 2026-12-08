@@ -159,11 +159,7 @@ struct UIDocumentBlock: View {
             // as tall as its pages, the screen scrolls: the page is the one under a line a third down the screen
             .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minY } action: { top in
                 guard isFit, let pdf = doc.pdf, let bind = pageBind, let h = contentHeight, h > 0 else { return }
-                #if os(iOS)
                 let line = UIScreen.main.bounds.height * 0.33
-                #else
-                let line = (NSScreen.main?.frame.height ?? 800) * 0.33
-                #endif
                 let page = Self.page(atFraction: (line - top) / h, in: pdf)
                 if Int(ctx.screen.box(bind).value.number ?? 0) != page { controller.page = page; ctx.screen.setState([(bind, .number(Double(page)))], animate: nil) }
             }
@@ -229,7 +225,7 @@ struct UIDocLoaded {
     let src: String
     let data: Data
     let pdf: PDFDocument?
-    let image: PlatformImage?
+    let image: UIImage?
     let type: UTType
     let fileName: String
 
@@ -242,7 +238,7 @@ struct UIDocLoaded {
             sanitize(pdf)
             return .success(UIDocLoaded(src: src, data: data, pdf: pdf, image: nil, type: .pdf, fileName: base.hasSuffix(".pdf") ? base : base + ".pdf"))
         }
-        guard let image = PlatformImage(data: data) else { return .failure(.corrupt) }
+        guard let image = UIImage(data: data) else { return .failure(.corrupt) }
         let ext = data.starts(with: [0x89, 0x50]) ? "png" : (data.starts(with: [0x47, 0x49]) ? "gif" : (data.starts(with: [0x52, 0x49]) ? "webp" : "jpg"))
         let type = UTType(filenameExtension: ext) ?? .image
         return .success(UIDocLoaded(src: src, data: data, pdf: nil, image: image, type: type, fileName: base.lowercased().hasSuffix("." + ext) ? base : base + "." + ext))
@@ -265,7 +261,6 @@ struct UIDocLoaded {
     }
 
     @MainActor func print(title: String) {
-        #if os(iOS)
         let c = UIPrintInteractionController.shared
         let info = UIPrintInfo(dictionary: nil)
         info.jobName = title
@@ -273,17 +268,6 @@ struct UIDocLoaded {
         c.printInfo = info
         c.printingItem = data
         c.present(animated: true)
-        #else
-        if let pdf {
-            pdf.printOperation(for: NSPrintInfo.shared, scalingMode: .pageScaleToFit, autoRotate: true)?.run()
-        } else if let image {
-            let v = NSImageView(frame: NSRect(origin: .zero, size: image.size))
-            v.image = image
-            let op = NSPrintOperation(view: v)
-            op.jobTitle = title
-            op.run()
-        }
-        #endif
     }
 }
 
@@ -326,7 +310,6 @@ struct UIDocPayload: FileDocument {
 
 // MARK: PDF
 
-#if os(iOS)
 /// PDFKit's `PDFView`, continuous and vertical, auto-scaled to the width. With `height: fit` it is as tall as its
 /// pages at the block's width and the screen scrolls (its own scrolling is off until it is zoomed in).
 struct UIPDFView: UIViewRepresentable {
@@ -462,137 +445,3 @@ struct UIZoomImageView: UIViewRepresentable {
         }
     }
 }
-#else
-/// PDFKit's `PDFView` on the Mac: continuous and vertical, auto-scaled to the width. With `height: fit` it is as tall as
-/// its pages and the screen scrolls (its own scrolling is off until it is zoomed in).
-struct UIPDFView: NSViewRepresentable {
-    let pdf: PDFDocument
-    let controller: UIDocController
-    let fit: Bool
-    let pageBind: String?
-    let ctx: UICtx
-    @Binding var height: CGFloat?
-
-    final class Canvas: PDFView {
-        var onLayout: ((CGFloat) -> Void)?
-        /// at the fit width the screen scrolls: the wheel goes on to it
-        var passesScroll = false
-        override func layout() {
-            super.layout()
-            if let h = documentView?.frame.height, h > 0 { onLayout?(h) }
-        }
-        override func scrollWheel(with event: NSEvent) {
-            if passesScroll { nextResponder?.scrollWheel(with: event) } else { super.scrollWheel(with: event) }
-        }
-    }
-
-    func makeCoordinator() -> Coordinator { Coordinator(self) }
-
-    func makeNSView(context: Context) -> Canvas {
-        let v = Canvas()
-        v.document = pdf
-        v.displayMode = .singlePageContinuous
-        v.displayDirection = .vertical
-        v.autoScales = true
-        v.pageBreakMargins = NSEdgeInsets(top: 6, left: 0, bottom: 6, right: 0)
-        v.backgroundColor = .clear
-        v.delegate = context.coordinator
-        let c = context.coordinator
-        c.view = v
-        v.onLayout = { h in
-            DispatchQueue.main.async {
-                let fitScale = v.scaleFactorForSizeToFit
-                if fitScale > 0 { v.minScaleFactor = fitScale * UIDocLimits.minZoom; v.maxScaleFactor = fitScale * UIDocLimits.maxZoom }
-                if c.parent.fit, v.scaleFactor <= fitScale * 1.01, c.parent.height != h { c.parent.height = h }
-            }
-        }
-        controller.zoomBy = { [weak v] f in guard let v else { return }; v.autoScales = false; v.scaleFactor = min(v.maxScaleFactor, max(v.minScaleFactor, v.scaleFactor * f)) }
-        controller.fitToWidth = { [weak v] in v?.autoScales = true }
-        NotificationCenter.default.addObserver(c, selector: #selector(Coordinator.pageChanged), name: .PDFViewPageChanged, object: v)
-        NotificationCenter.default.addObserver(c, selector: #selector(Coordinator.scaled), name: .PDFViewScaleChanged, object: v)
-        DispatchQueue.main.async { c.scaled() }
-        return v
-    }
-
-    func updateNSView(_ v: Canvas, context: Context) {
-        context.coordinator.parent = self
-        guard let bind = pageBind, let n = ctx.screen.box(bind).value.number else { return }
-        let target = min(max(1, Int(n)), pdf.pageCount)
-        let current = v.currentPage.map { pdf.index(for: $0) + 1 } ?? 1
-        if target != current, let p = pdf.page(at: target - 1) { context.coordinator.programmatic = true; v.go(to: p) }
-    }
-
-    @MainActor final class Coordinator: NSObject, PDFViewDelegate {
-        var parent: UIPDFView
-        weak var view: Canvas?
-        var programmatic = false
-        init(_ p: UIPDFView) { parent = p }
-
-        @objc func pageChanged() {
-            guard let v = view, let p = v.currentPage, !parent.fit || v.scaleFactor > v.scaleFactorForSizeToFit * 1.01 else { return }
-            let n = parent.pdf.index(for: p) + 1
-            parent.controller.page = n
-            if programmatic { programmatic = false; return }
-            if let bind = parent.pageBind, parent.ctx.screen.box(bind).value.number.map({ Int($0) }) != n {
-                parent.ctx.screen.setState([(bind, .number(Double(n)))], animate: nil)
-            }
-        }
-
-        /// zoomed in, the view pans by itself; at the fit width the screen scrolls
-        @objc func scaled() {
-            guard let v = view else { return }
-            v.passesScroll = parent.fit && v.scaleFactor <= v.scaleFactorForSizeToFit * 1.01
-        }
-
-        func pdfViewWillClick(onLink sender: PDFView, with url: URL) {
-            if UIRichDoc.safeLink(url.absoluteString) != nil { parent.ctx.screen.open(url: url) }
-        }
-    }
-}
-
-/// A zoomable image (0.5× to 5×, double click: fit ↔ 2×, pinch or ⌘-scroll) in an `NSScrollView`.
-struct UIZoomImageView: NSViewRepresentable {
-    let image: PlatformImage
-    let controller: UIDocController
-
-    func makeCoordinator() -> Coordinator { Coordinator() }
-
-    func makeNSView(context: Context) -> NSScrollView {
-        let s = NSScrollView()
-        let iv = NSImageView(image: image)
-        iv.imageScaling = .scaleProportionallyUpOrDown
-        iv.setAccessibilityElement(false)
-        s.documentView = iv
-        s.allowsMagnification = true
-        s.minMagnification = UIDocLimits.minZoom
-        s.maxMagnification = UIDocLimits.maxZoom
-        s.hasHorizontalScroller = false
-        s.hasVerticalScroller = false
-        s.drawsBackground = false
-        let c = context.coordinator
-        c.scroll = s; c.imageView = iv
-        let click = NSClickGestureRecognizer(target: c, action: #selector(Coordinator.doubleClick))
-        click.numberOfClicksRequired = 2
-        s.addGestureRecognizer(click)
-        controller.zoomBy = { [weak s] f in guard let s else { return }; s.animator().magnification = min(s.maxMagnification, max(s.minMagnification, s.magnification * f)) }
-        controller.fitToWidth = { [weak s] in s?.animator().magnification = 1 }
-        return s
-    }
-
-    func updateNSView(_ s: NSScrollView, context: Context) {
-        guard let iv = context.coordinator.imageView, s.bounds.width > 0, context.coordinator.size != s.bounds.size else { return }
-        context.coordinator.size = s.bounds.size
-        iv.frame = NSRect(origin: .zero, size: s.bounds.size)
-    }
-
-    @MainActor final class Coordinator: NSObject {
-        weak var scroll: NSScrollView?
-        weak var imageView: NSImageView?
-        var size: CGSize = .zero
-        @objc func doubleClick() {
-            guard let s = scroll else { return }
-            s.animator().magnification = abs(s.magnification - 1) < 0.05 ? 2 : 1
-        }
-    }
-}
-#endif

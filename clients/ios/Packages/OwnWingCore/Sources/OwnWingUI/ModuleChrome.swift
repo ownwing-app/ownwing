@@ -109,8 +109,7 @@ public struct OwnWingHubButton: View {
     var compact: Bool
     public init(tint: Color? = nil, compact: Bool = false) { self.tint = tint; self.compact = compact }
     public var body: some View {
-        // a Mac window has Home and every app in its sidebar (decision 0018): no button for it here
-        if let goHome, !Platform.isMac {
+        if let goHome {
             Menu {
                 if let apps {
                     Button(t("ios.ui.home", "Home"), systemImage: "house") { goHome() }
@@ -122,8 +121,8 @@ public struct OwnWingHubButton: View {
                 }
             } label: {
                 HStack(spacing: 3) {
-                    Image(systemName: "chevron.backward").font(.system(size: Metrics.type(15), weight: .semibold))
-                    if !compact { Text(t("ios.ui.home", "Home")).font(.system(size: Metrics.type(16), weight: .medium)) }
+                    Image(systemName: "chevron.backward").font(.system(size: 15, weight: .semibold))
+                    if !compact { Text(t("ios.ui.home", "Home")).font(.system(size: 16, weight: .medium)) }
                 }
                 .foregroundStyle(tint ?? Color.primary)
                 .padding(.horizontal, 4)
@@ -240,24 +239,15 @@ public struct ModuleAccountMenu: View {
             }
         } label: {
             Group {
-                #if os(macOS)
-                // a Mac toolbar item: a borderless symbol in the system's label colour, never the accent (macos.md § 4)
-                Image(systemName: "person.crop.circle").foregroundStyle(Color.primary)
-                #else
                 if let account {
                     OwnWingAvatar(name: account.name, seed: account.sub, size: 32)
                 } else {
-                    Image(systemName: "person.crop.circle").font(.system(size: Metrics.type(22), weight: .regular)).foregroundStyle(tint ?? Color.primary)
+                    Image(systemName: "person.crop.circle").font(.system(size: 22, weight: .regular)).foregroundStyle(tint ?? Color.primary)
                         .frame(width: 32, height: 32)
                 }
-                #endif
             }
             .accessibilityLabel(t("ios.ui.your_account_short", "Your account"))
         }
-        #if os(macOS)
-        .menuIndicator(.hidden)
-        .tint(Color.primary) // a module's accent tints a toolbar menu's symbol otherwise
-        #endif
         .ownwingSignOutConfirmation(isPresented: $confirmSignOut, account: account)
     }
 }

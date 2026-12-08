@@ -39,8 +39,6 @@ public struct RemindersApp: View {
                 case .share(let c): GrantsSheet(api: model.api, calendar: c, accent: RemTokens.accent) { _ in Task { await model.loadLists() } }
                 }
             }
-            // a Mac sheet: a grouped form, a reminder's details taller than the rest
-            .macSheet(width: 480, height: { if case .detail = s { 620 } else { 480 } }())
             .environment(model)
         }
         .overlay(alignment: .bottom) { RemindersToast(model: model) }
@@ -66,12 +64,12 @@ struct RemindersHome: View {
     @State private var deleting: CalCalendar?
 
     var body: some View {
-        RemindersHomeList {
+        GroupedList {
             Section {
-                LazyVGrid(columns: Self.tileColumns, spacing: AppleDevice.isMac ? 10 : 12) {
+                LazyVGrid(columns: Self.tileColumns, spacing: 12) {
                     ForEach(SmartList.allCases) { s in tile(s) }
                 }
-                .listRowInsets(AppleDevice.isMac ? EdgeInsets(top: 4, leading: 0, bottom: 12, trailing: 0) : EdgeInsets())
+                .listRowInsets(EdgeInsets())
                 .listRowBackground(Color.clear)
                 .listRowSeparator(.hidden)
             }
@@ -94,8 +92,7 @@ struct RemindersHome: View {
             }
             .sharedBackgroundVisibility(.hidden)
             ToolbarItem(placement: .bottomBar) {
-                Button { model.sheet = .newList } label: { Label(t("ios.reminders.add_list", "Add List"), systemImage: Platform.isMac ? "plus" : "plus.circle.fill") }
-                    .macPrimaryAction()
+                Button { model.sheet = .newList } label: { Label(t("ios.reminders.add_list", "Add List"), systemImage: "plus.circle.fill") }
             }
         }
         .refreshable { await model.refresh() }
@@ -116,36 +113,16 @@ struct RemindersHome: View {
         }
     }
 
-    /// Two tiles a row on the iPhone; on the Mac as many as fit, each at least 150 wide.
+    /// Two tiles a row.
     static var tileColumns: [GridItem] {
-        AppleDevice.isMac ? [GridItem(.adaptive(minimum: 150, maximum: 300), spacing: 10)]
-            : [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
+        [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
     }
 
     func tile(_ s: SmartList) -> some View {
         Button { model.path.append(.source(.smart(s))) } label: {
-            #if os(macOS)
-            // Reminders' tiles on the Mac: about 60 tall, a 22 pt glyph, a 13 pt title and a 20 pt count
-            VStack(alignment: .leading, spacing: 6) {
-                HStack {
-                    Image(systemName: s.symbol).font(.system(size: 11, weight: .bold)).foregroundStyle(.white)
-                        .frame(width: 22, height: 22).background(Circle().fill(Color(hex: s.color)))
-                    Spacer()
-                    if s != .completed {
-                        Text("\(model.counts.value.map(s.count(in:)) ?? 0)").font(.system(size: 20, weight: .bold, design: .rounded)).foregroundStyle(Palette.ink).monospacedDigit()
-                    }
-                }
-                Text(s.title).font(.headline).foregroundStyle(Palette.ink2)
-            }
-            .padding(.horizontal, 10).padding(.vertical, 8)
-            .frame(minHeight: 60)
-            .background(Palette.card, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Palette.line, lineWidth: 0.5))
-            .contentShape(Rectangle())
-            #else
             VStack(alignment: .leading, spacing: 10) {
                 HStack {
-                    Image(systemName: s.symbol).font(.system(size: Metrics.type(16), weight: .bold)).foregroundStyle(.white)
+                    Image(systemName: s.symbol).font(.system(size: 16, weight: .bold)).foregroundStyle(.white)
                         .frame(width: 32, height: 32).background(Circle().fill(Color(hex: s.color)))
                     Spacer()
                     if s != .completed {
@@ -156,17 +133,15 @@ struct RemindersHome: View {
             }
             .padding(12)
             .background(Palette.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-            #endif
         }
         .buttonStyle(.plain)
     }
 
     func row(_ c: CalCalendar) -> some View {
         Button { model.path.append(.source(.list(c.id))) } label: {
-            HStack(spacing: AppleDevice.isMac ? 8 : 12) {
-                // a source list's row on the Mac: a 20 pt glyph, 13 pt name, the count trailing (28 pt)
-                Image(systemName: RemTokens.symbol(c.icon)).font(.system(size: AppleDevice.isMac ? 10 : 15, weight: .semibold)).foregroundStyle(.white)
-                    .frame(width: AppleDevice.isMac ? 20 : 32, height: AppleDevice.isMac ? 20 : 32).background(Circle().fill(Color(css: c.color) ?? Palette.ink3))
+            HStack(spacing: 12) {
+                Image(systemName: RemTokens.symbol(c.icon)).font(.system(size: 15, weight: .semibold)).foregroundStyle(.white)
+                    .frame(width: 32, height: 32).background(Circle().fill(Color(css: c.color) ?? Palette.ink3))
                 VStack(alignment: .leading, spacing: 1) {
                     Text(c.name).foregroundStyle(Palette.ink)
                     if c.role != .owner || c.family {
@@ -176,10 +151,8 @@ struct RemindersHome: View {
                 Spacer()
                 Text("\(model.counts.value?.lists[c.id] ?? c.count)").foregroundStyle(Palette.ink3).monospacedDigit()
             }
-            .frame(minHeight: AppleDevice.isMac ? 24 : nil)
             .contentShape(Rectangle())
         }
-        .macPlainRow()
         .contextMenu {
             if c.role == .owner {
                 Button(t("ios.reminders.list_info", "Show List Info"), systemImage: "info.circle") { model.sheet = .editList(c) }
@@ -206,9 +179,7 @@ struct ReminderListScreen: View {
     @Environment(RemindersModel.self) private var model
     @State private var newTitle = ""
     @State private var showCompleted = false
-    #if os(iOS)
     @State private var editMode: EditMode = .inactive
-    #endif
     @FocusState private var adding: Bool
 
     var body: some View {
@@ -253,17 +224,10 @@ struct ReminderListScreen: View {
                 Text(t("ios.reminders.empty", "No reminders")).foregroundStyle(Palette.ink3)
             }
         }
-        #if os(macOS)
-        // the Mac's list: full width at the window's margin
-        .listStyle(.inset)
-        #else
         .listStyle(.plain)
-        #endif
-        #if os(iOS)
         .environment(\.editMode, $editMode)
         #if DEBUG
         .onAppear { if RemindersModel.devEditing { editMode = .active } }
-        #endif
         #endif
         .navigationTitle(model.title(source))
         .toolbar {
@@ -277,19 +241,13 @@ struct ReminderListScreen: View {
                         if c.shareable { Button(t("ios.reminders.share", "Share List"), systemImage: "person.2") { model.sheet = .share(c) } }
                     }
                 } label: { Image(systemName: "ellipsis.circle") }
-                #if os(macOS)
-                .tint(.primary) // a Mac toolbar's symbols take the label colour
-                #endif
             }
-            #if os(iOS)
             if canReorder && rows.count > 1 {
                 ToolbarItem(placement: .topBarTrailing) { EditButton() }
             }
-            #endif
             if canAdd {
                 ToolbarItem(placement: .bottomBar) {
-                    Button { adding = true } label: { Label(t("ios.reminders.new", "New Reminder"), systemImage: Platform.isMac ? "plus" : "plus.circle.fill") }
-                        .macPrimaryAction()
+                    Button { adding = true } label: { Label(t("ios.reminders.new", "New Reminder"), systemImage: "plus.circle.fill") }
                 }
             }
         }
@@ -414,30 +372,6 @@ struct RemindersToast: View {
             .padding(.horizontal, 16).padding(.bottom, 70)
             .transition(.move(edge: .bottom).combined(with: .opacity))
         }
-    }
-}
-
-/// The home's list: the iPhone's inset grouped list; on the Mac a full-width list (Reminders' lists as a source
-/// list's rows, section headers in small secondary type), never boxed groups.
-struct RemindersHomeList<Content: View>: View {
-    @ViewBuilder let content: Content
-    var body: some View {
-        #if os(macOS)
-        List { content }.listStyle(.inset)
-        #else
-        GroupedList { content }
-        #endif
-    }
-}
-
-extension View {
-    /// A row that is a button, drawn as the list's row on the Mac (no push-button look); the iPhone's stays.
-    @ViewBuilder func macPlainRow() -> some View {
-        #if os(macOS)
-        buttonStyle(.plain)
-        #else
-        self
-        #endif
     }
 }
 

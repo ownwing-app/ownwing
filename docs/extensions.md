@@ -40,7 +40,7 @@ You need Node 22 or newer, Python 3 and Docker. You don't need to know OpenID Co
 10. [Optional: a compiled iPhone module](#10-optional-a-compiled-iphone-module)
 11. [Your extension in coding agents (MCP)](#11-your-extension-in-coding-agents-mcp)
 
-Also: [Get apps from the Store](#get-apps-from-the-store) and [Publish your app](#publish-your-app).
+Also: [Get apps from Community apps](#get-apps-from-community-apps) and [Publish your app](#publish-your-app).
 
 The rules behind all this (what OwnWing promises an extension, and what it doesn't give it) are
 in [`tools/agent/design/extensions.md`](../tools/agent/design/extensions.md); the sign-in contract is
@@ -829,7 +829,7 @@ finds it, that an empty `q` answers no items, that `limit` is honoured and that 
 
 ## 13. Notifications: tell people something
 
-OwnWing keeps one feed of notifications per person: the bell on Home (web, iPhone, Android, the Mac), and each
+OwnWing keeps one feed of notifications per person: the bell on Home (web, iPhone, Android), and each
 app's own Notifications place, the same rows for that app alone (`packages/contracts/notifications/README.md`;
 why: `tools/agent/decisions/0019-notifications.md`). An extension posts into it from its server. Declare what
 you send in the manifest, each kind with when it is sent (the owner sees these):
@@ -872,7 +872,7 @@ POST /api/notifications/read   {"ids"?}         → {"unread"}
 POST /api/notifications/clear  {"ids"?}         → {"unread"}
 ```
 
-The phones and the Mac ask OwnWing directly; you add nothing for them. The SDKs do all of it:
+The phones ask OwnWing directly; you add nothing for them. The SDKs do all of it:
 
 ```ts
 import { notificationsRoutes, notifier } from "@ownwing/sdk/notify";
@@ -903,10 +903,10 @@ Notifications, `test/app.test.ts` § notifications); `./ownwing ext new` copies 
 OwnWing with a fake `fetch` that answers `/internal/notifications/person` and records the posts, as Pomodoro's
 tests do.
 
-## Get apps from the Store
+## Get apps from Community apps
 
-The OwnWing Store is a public list of community apps: open source, each pinned to an exact commit
-and reviewed by a person. Everything runs on your server and its data stays there; the Store only
+Community apps is a public list of apps people built for their homes: open source, each pinned to an exact commit
+and reviewed by a person. Everything runs on your server and its data stays there; Community apps only
 publishes a list.
 
 ```sh
@@ -916,26 +916,26 @@ publishes a list.
 ./ownwing ext update                 # later: newer versions of what you added
 ```
 
-`ext add <name>` treats a name with no `/` that isn't a folder here as a Store id. It downloads the
+`ext add <name>` treats a name with no `/` that isn't a folder here as a Community apps id. It downloads the
 app's source into `extensions/<id>/` (where you or your agent can read and change it), then shows
 what its compose file asks of the machine and of OwnWing, and asks before adding it, exactly as
 for a folder or a git address. A red "Docker socket" line means the app can control your machine:
 add it only if you trust its author. Its screens appear on the web, iPhone and Android as soon as it runs.
 
-`ext update` moves each app to the version the Store lists now. For every one it shows the commits
+`ext update` moves each app to the version Community apps lists now. For every one it shows the commits
 between your version and the new one and anything that changed in what it asks of the machine, then
 asks. It refuses an app whose folder you edited (the files are compared with the commit it came from)
 unless you say `--force`; apps added from a git address are updated to the branch head the same way,
-and a folder of your own is left alone. `ext list` marks the apps from the Store and the ones with an
+and a folder of your own is left alone. `ext list` marks the apps from Community apps and the ones with an
 update waiting (from the list as last downloaded; `ext search --refresh` fetches it again).
 
-The list is one file, cached for an hour in `<OWNWING_DATA>/store/` (the commands work offline from
-that copy), at `OWNWING_STORE_URL` ([configuration](configuration.md)).
+The list is one file, cached for an hour in `<OWNWING_DATA>/community-apps/` (the commands work offline from
+that copy), at `OWNWING_COMMUNITY_APPS_URL` ([configuration](configuration.md)).
 
 ## Keep an app private
 
-An app only you (or your family) use doesn't need the Store. Keep it in a repository of its own,
-private if you like, shaped like a Store app (its manifest, `compose.yaml` and code at the root),
+An app only you (or your family) use doesn't need Community apps. Keep it in a repository of its own,
+private if you like, shaped like a community app (its manifest, `compose.yaml` and code at the root),
 and add it by its address; any git address your machine can clone works, an SSH one for a private
 repository:
 
@@ -945,14 +945,14 @@ repository:
 ```
 
 `ext list` shows it as from `git`. Work on it in `extensions/<id>/` like any clone: commit and push
-there, then `ext update` on each install that runs it. It stays out of the Store until you run
+there, then `ext update` on each install that runs it. It stays out of Community apps until you run
 `ext publish` (which needs a public repository and an open-source licence).
 
 ## Publish your app
 
-Your app can be in the Store when it is a public git repository (GitHub, GitLab or Codeberg) with an
-open-source `LICENSE`, at a commit you have pushed, `./ownwing ext check` passes, and it has its **Store
-listing**: the way Google Play and the App Store present an app, in its own `store/` folder.
+Your app can be in Community apps when it is a public git repository (GitHub, GitLab or Codeberg) with an
+open-source `LICENSE`, at a commit you have pushed, `./ownwing ext check` passes, and it has its
+**listing**: the way Google Play and the App Store present an app, in its own `store/` folder.
 
 ```
 store/listing.json        the summary, the description, what's new, the categories, the screenshots' headlines
@@ -960,21 +960,21 @@ store/feature-*.webp      the feature graphic, light and dark
 store/shot-<n>-*.webp     4 to 8 captioned screenshots of its real screens on the web, iPhone and Android
 ```
 
-Your coding agent makes it with the app (the `ownwing-store-listing` skill): it writes the words, records
+Your coding agent makes it with the app (the `ownwing-app-listing` skill): it writes the words, records
 your app's screens on its demo data, draws them on all three platforms, frames them and checks them, and
 makes them again when the screens change (`tools/scripts/agent/checks.sh <id>` fails while the listing is
-missing or out of date). By hand: write `store/listing.json` (its fields: `tools/agent/design/store.md`
-§ The listing), then `tools/scripts/store-listing/make.sh extensions/<id>`. Then, from its folder:
+missing or out of date). By hand: write `store/listing.json` (its fields: `tools/agent/design/community-apps.md`
+§ The listing), then `tools/scripts/app-listing/make.sh extensions/<id>`. Then, from its folder:
 
 ```sh
 ./ownwing ext publish                          # or: ./ownwing ext publish extensions/recipes
 ```
 
-It checks the extension and its listing, then writes the Store entry (`apps/<id>/app.yml`) from your manifest,
+It checks the extension and its listing, then writes the Community apps entry (`apps/<id>/app.yml`) from your manifest,
 your listing's summary, description and categories, your git remote, the commit you are on and your
 `LICENSE`, and, with the GitHub CLI (`gh auth login`), forks
 `ownwing-app/ownwing-store` and opens a pull request. Without `gh` it prints the listing and the
-steps to do by hand; `--print` does that on purpose. The Store's checks clone your repository at that
+steps to do by hand; `--print` does that on purpose. The Community apps checks clone your repository at that
 commit, validate it, build it and report what it asks of the machine; a maintainer merges. To release
 a new version, push it and run `ext publish` again: it opens the pull request that moves the listing
 to the new commit; give it a new `whatsNew` for the new version. ownwing.app shows your app's page with
@@ -984,7 +984,7 @@ family, money, food, health, media, productivity, education, utilities, develope
 ## Checklist
 
 - [ ] Started from `./ownwing ext new` (or kept everything it writes).
-- [ ] Its Store listing in `store/`, current (`tools/scripts/agent/checks.sh <id>`).
+- [ ] Its listing in `store/`, current (`tools/scripts/agent/checks.sh <id>`).
 - [ ] `ui.entry` in the manifest and screens that validate (no errors, no warnings) in the extension's tests;
       no web UI code: the prebuilt renderer is served at its root.
 - [ ] `ownwing-extension.json` with a unique `id`, your roles and a launcher entry.

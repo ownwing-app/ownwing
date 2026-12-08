@@ -239,8 +239,8 @@ COMPOSE_PROJECT_NAME=ownwing-test ./ownwing init --http-port 8080 --https-port 8
 
 It fetches the newest OwnWing from where you cloned it, rebuilds what changed and restarts it,
 then waits until every app is healthy; it says which version it went from and to. Apps you added
-from the Store or a git address update on their own: `./ownwing ext update`
-([Get apps from the Store](extensions.md#get-apps-from-the-store)). Back up first
+from Community apps or a git address update on their own: `./ownwing ext update`
+([Get apps from Community apps](extensions.md#get-apps-from-community-apps)). Back up first
 (`./ownwing backup`, [Backup and restore](backup.md)): an app may move its data forward when it
 starts.
 

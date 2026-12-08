@@ -30,7 +30,7 @@ struct GroupsPage: View {
                 Text(t("ios.settings.groups.footer", "Someone in a group gets its apps on top of their own, still within what their kind of account allows (a child never gets public links)."))
             }
         }
-        .settingsTitle(t("ios.settings.groups", "Groups"))
+        .navigationTitle(t("ios.settings.groups", "Groups"))
         .navigationBarTitleDisplayMode(.inline)
         .task { await admin.load(app) }
         .refreshable { await admin.load(app) }
@@ -129,17 +129,16 @@ struct GroupPage: View {
                 }
             }
         }
-        .settingsTitle(existing?.name ?? t("ios.settings.groups.new_title", "New Group"))
+        .navigationTitle(existing?.name ?? t("ios.settings.groups.new_title", "New Group"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            if dirty && !Platform.isMac {
+            if dirty {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(action: save) { if busy { ProgressView() } else { Text(t("ios.settings.save", "Save")).bold() } }
                         .disabled(busy || name.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
             }
         }
-        .macSaveBar(dirty, busy: busy, disabled: busy || name.trimmingCharacters(in: .whitespaces).isEmpty, action: save)
         .task {
             if !admin.loaded { await admin.load(app) }
             start()

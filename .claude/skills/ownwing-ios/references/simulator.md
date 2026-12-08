@@ -1,4 +1,4 @@
-# Simulator routes, dev servers, the Mac, installing
+# Simulator routes, dev servers, the build Mac, installing
 
 Read when picking a `--route`, feeding a module data in the simulator, reaching the Mac, or
 installing on the phone. Reaching and building on the Mac: `tools/agent/runbooks/iphone.md`.
@@ -24,7 +24,7 @@ A module's data comes from a dev server through `OWNWING_DEV_*` variables (`clie
 lists them; `tools/agent/trees/ios.md` names each module's dev server). Never point the simulator at a
 real library or real prefs.
 
-## The Mac
+## The build Mac
 
 `mac.sh` reaches the Mac at `MAC_HOST=user@mac` or `local/scripts/mac-hosts`; if it doesn't answer,
 ask for it to be woken. No Mac: say the screens are unchecked.

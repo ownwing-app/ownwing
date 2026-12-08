@@ -175,7 +175,7 @@ fn cookieless(path: &str) -> bool {
 /// - **A browser** (it sends `Origin` or `Sec-Fetch-Site` with every such request): `Sec-Fetch-Site:
 ///   same-origin`, or, from a browser without it, an `Origin` that is exactly OwnWing's; and a body
 ///   is JSON (`Content-Type: application/json`, which no form or `no-cors` request can send).
-/// - **Anything else** (the phone, the desktop apps, the gateway, a script) holds its own
+/// - **Anything else** (the phone, the gateway, a script) holds its own
 ///   credentials: it passes, unless it carries OwnWing's cookies without a bearer token (only a
 ///   browser holds them, and a browser would have said where it came from).
 pub fn from_here(issuer: &str, h: &HeaderMap) -> Result<(), (StatusCode, &'static str)> {

@@ -110,11 +110,11 @@ for f in ".claude/skills/$ID-dev" tools/agent/extensions.md; do
   git check-ignore -q "$f" || { echo "$f isn't git-ignored (core files name no extension)"; exit 1; }
 done
 
-step "its Store listing: not Pomodoro's; missing until the app makes its own (ownwing-store-listing)"
-[ ! -e "extensions/$ID/store" ] || { echo "ext new copied Pomodoro's Store listing"; exit 1; }
-out=$(python3 tools/scripts/store-listing/listing.py check "extensions/$ID" 2>&1) && { echo "the listing check passed with no listing"; exit 1; }
-case $out in *"no Store listing"*) ;; *) echo "the listing check didn't report a missing listing: $out"; exit 1 ;; esac
-grep -q "ownwing-store-listing" "extensions/$ID/.agents/skills/$ID-dev/SKILL.md" || { echo "the starter skill doesn't make the listing part of finishing"; exit 1; }
+step "its listing: not Pomodoro's; missing until the app makes its own (ownwing-app-listing)"
+[ ! -e "extensions/$ID/store" ] || { echo "ext new copied Pomodoro's listing"; exit 1; }
+out=$(python3 tools/scripts/app-listing/listing.py check "extensions/$ID" 2>&1) && { echo "the listing check passed with no listing"; exit 1; }
+case $out in *"no listing"*) ;; *) echo "the listing check didn't report a missing listing: $out"; exit 1 ;; esac
+grep -q "ownwing-app-listing" "extensions/$ID/.agents/skills/$ID-dev/SKILL.md" || { echo "the starter skill doesn't make the listing part of finishing"; exit 1; }
 
 step "the manifest and its compose file"
 ./ownwing ext check "extensions/$ID"

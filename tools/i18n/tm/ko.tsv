@@ -25,7 +25,6 @@
 27htytfb	{what}을(를) 영구적으로 삭제했습니다
 2aizasbu	이날
 2atgkypq	모든 성인의 날
-2avbaon5	동기화 일시 정지
 2axu4ebl	항목 이동(Shift로 범위 확장)
 2b3gw6j5	표 편집
 2b66s4gq	OwnWing이 로그인하지 못했습니다
@@ -74,7 +73,6 @@
 2ji6a7xv	OwnWing 계정은 모든 OwnWing 앱과 휴대폰의 하나뿐인 로그인입니다. 서버에서 실행되며, 보관하는 내용은 서버 밖으로 나가지 않습니다.
 2jtuucej	다른 기기에서 로그아웃
 2jx4xb2h	허용하는 중
-2jxzrtoa	카메라 롤을 서버에 보관하세요
 2jyc73mx	{tool}을(를) 통해
 2k4rae46	잠긴 메모는 지문 또는 얼굴 인식을 요구합니다. 이는 잠금이지 암호화가 아닙니다. 서버가 메모를 읽을 수 있습니다.
 2kfhvcp7	이미지 모델이 보는 고양이와 개입니다.
@@ -131,7 +129,6 @@
 2wsjbyrh	OwnWing의 카메라 접근이 꺼져 있습니다. 대신 사진을 고르거나 설정에서 켜세요.
 2wwu7t4t	자주 여는 메모를 고정하면 모든 목록 맨 위에 남습니다.
 2x64dlyc	다운로드
-2xg2bv76	이 Mac이 OwnWing에서 로그아웃되었습니다. 다시 로그인하세요.
 2xikgc2r	캘린더
 2xpwa7jw	검토 대기 중인 항목이 없습니다. 정리기가 모든 것을 확신합니다.
 2xqb63wg	사진의 하트를 누르면 여기에 보관됩니다.
@@ -140,7 +137,6 @@
 2xz2ivx4	사진과 동영상 {total}개: 휴지통 {trash}개, 삭제됨 {rest}개
 2ycdccty	표시 중
 2yg3xidz	우선순위
-2ynxb6ki	OwnWing 주소: 로그인하는 주소, 예: https://ownwing.example.com.
 2ypwcc6f	로그인 토큰
 2yqrfh7w	{n, plural, other {#개의 사진 정리됨}}
 2z2gbofl	오프라인 · {time}에 업데이트됨
@@ -154,7 +150,6 @@
 323lfi5u	앨범에 추가
 325ktdmb	별표(S)
 32pqk6sh	항상
-33f7pd73	OwnWing은 기기를 증명할 수 있는 경우(App Attest)에만 OwnWing 앱의 빠른 로그인을 허용합니다.
 33qbb4tc	이 요일에
 344b5nf3	사람
 345s2o27	라바트 여행
@@ -209,7 +204,6 @@
 3gkdy7pd	{n}개의 순간이 여러 번 촬영되었습니다. Photos가 각각에서 가장 좋은 사진에 표시했습니다: 먼저 즐겨찾기, 다음으로 가장 선명한 사진. 다른 사진을 탭하면 대신 보관합니다.
 3heaozpa	Takeout ZIP(Keep만 있어도 충분) 또는 메모 하나의 .json.
 3hhj4jc3	본인이 아니라면 로그인 및 보안에서 로그아웃하세요.
-3hhx64l7	동기화 재개
 3hraxwpl	앨범 안의 모든 사람에게서 사라집니다. 사람들이 추가한 사진은 각자의 보관함에 남습니다.
 3hwjec7i	각 앱이 {name}의 데이터를 서버의 폴더로 내보냅니다.
 3iguoln2	{count, plural, other {#년 전 오늘}}
@@ -243,7 +237,6 @@
 3of7bbxq	그룹 · {n, plural, other {#명}}
 3oydjs3p	− 열
 3ozrx7yc	알림 {count}개 더
-3pfkghaw	Mac과 같음
 3pgv465x	라이트
 3pkd772n	새 링크를 만들고 2단계 인증 코드 끄기
 3pl5rsl2	아직 앱이 없습니다. OwnWing 관리자가 앱을 골라 줍니다.
@@ -281,7 +274,6 @@
 3ulhsbo6	버전
 3ulldhoc	휴지통에 {size}
 3va3kihx	링크는 집 네트워크와 tailnet에서만 작동합니다. 주소는 한 번만 표시됩니다.
-3vpekrr7	Mac 언어 설정
 3wh2gho5	이 링크는 서버에 접속할 수 있는 누구에게나 작동합니다.
 3wli755s	종류별
 3xaslqzp	{season, select, spring {봄 {year}} summer {여름 {year}} other {가을 {year}}}
@@ -316,7 +308,6 @@
 46e7bm6y	링크 삭제
 46redxv2	URL
 46sgp3cw	{total}개 중 {done}개
-46tuxjv5	이 Mac에서 알림을 받으시겠습니까?
 46wvelvd	애플리케이션
 476y3trv	일주일 후
 47a7sha2	분류됨
@@ -385,7 +376,6 @@
 4mizmdbx	이 이벤트를 삭제할까요?
 4mkk3qq2	휴지통에
 4mo6767h	{count, plural, other {이야기 #개}}
-4mwvzgjx	이 PDF는 여기서 열 수 없습니다. 다른 앱에서 열려면 공유하세요.
 4nl5hfuh	별표
 4o3elsji	링크 암호는 4자 이상 256자 이하여야 합니다.
 4o4j5hjt	사용자 이름
@@ -517,7 +507,6 @@
 5mh26vcb	깃발 해제
 5mlwqxzw	상세 정보 닫기
 5mnhby4s	취소
-5mnztobh	모양은 모든 앱의 공통 설정이며, 여기와 웹에 함께 적용됩니다. 시스템 설정에서 동작 줄이기가 켜져 있어 OwnWing은 움직임을 줄입니다.
 5mx32wuh	이 사람이 맞아요
 5nfvkydt	사진을 찾을 수 없습니다
 5ngn5pmc	인용
@@ -673,7 +662,6 @@
 6mwivbyb	{name}에 만들기
 6mzp55qz	날짜 없음
 6n3cbhkk	전체 {n}개
-6n7z3msj	이 Mac에는 아직 OwnWing 키가 없습니다. 패스코드로 한 번 로그인하세요.
 6o3hkuut	이 설정은 모든 기기에서 내 것입니다.
 6o7pzrvr	스프레드시트
 6oidcmqw	파일에 저장되었습니다. 원본은 보관되어 있으며, 되돌리기로 복원할 수 있습니다.
@@ -684,7 +672,6 @@
 6orc22yr	Alice의 iPhone
 6p6fmtgq	한 사람으로 병합됨
 6pevbyya	2단계 인증 코드를 끌까요?
-6prlgbxx	{unlock}로 OwnWing을 열고, {unlock}이 실패하면 Mac 암호로 엽니다. 5분 동안 자리를 비우면 OwnWing이 잠깁니다.
 6qi2d63c	없음
 6qr5e3vo	잠금은 본인 확인을 할 때까지 메모를 보이지 않게 합니다. 암호화가 아니므로 서버 관리자는 여전히 읽을 수 있습니다.
 6rcj3gg3	"{address}"은(는) 올바른 https 주소가 아닙니다(# 부분과 공백 없이).
@@ -705,7 +692,6 @@
 6uue4v7m	이름 없음
 6uzmhueq	목록에서 제거
 6v6q3o5a	아무도 가지고 있지 않아서, 로그아웃되는 사람도 없습니다.
-6vgyurre	이 Mac에 저장됨 · 서버 대기 중
 6vkevcns	메모 가져오기
 6vqwzyxo	빠른 보기
 6vstddis	보관 해제
@@ -897,7 +883,6 @@ abaxdfnr	작게
 abelashm	{generic, select, yes {기기에서 {date}에 만듦} other {{device}에서 {date}에 만듦}}{synced, select, yes { · 동기화됨} other {}}
 abkoob6v	백업
 abyaojws	서버가 지금 보관하고 있음을 확인한 항목만 이 휴대폰에서 삭제합니다. 나머지는 그대로 남습니다.
-ac54nan2	Mac은 시스템 설정에서 OwnWing에 지정한 언어를 따릅니다. 마찬가지로 내 OwnWing 계정도 계정에 선택한 언어를 사용하므로, 이 Mac과 웹이 일치합니다.
 acgbrczi	{username} 계정으로 로그인한 OwnWing의 캘린더, 미리 알림, 연락처입니다.
 acib2va5	브라우저에서 로그인하는 주소입니다. OwnWing을 운영하는 분에게 확인하세요.
 acirmias	지문으로 로그인
@@ -905,7 +890,6 @@ acl4kh7z	새 역할
 aclpjhw7	{days, plural, other {#일}}
 acrh7dsn	{count, plural, other {항목 #개}}의 별표를 해제함
 ad7ae4ts	 · 라벨 {n}개
-adhyrneb	OwnWing에서 로그아웃
 adqt5v5p	직장
 adxne6n4	댓글을 쓴 사람만 삭제할 수 있습니다.
 adzyyl6n	앱 암호가 아직 없습니다.
@@ -970,7 +954,6 @@ asekzrr5	계약서
 at7b2l7u	설정 · {app}
 atnii6zt	{title} · Files
 atrs2fta	{host}의 브라우저에서도 같은 계정: 사이트와 새 패스키.
-atx24p6h	사이드바 보기
 atyrqlut	OwnWing 관리자에게 {app}을(를) 허용해 달라고 요청하세요.
 au4llp6t	모든 연락처를 vCard로
 aucxjld7	본인 확인 · OwnWing
@@ -992,7 +975,6 @@ awfslfmt	시간: {n}
 awhaor5m	서버에 문제가 발생했습니다.
 awvviret	모바일 데이터의 동영상
 awy6ex6k	서버의 실제 파일입니다. 여기서, Files에서, 네트워크 공유에서 또는 터미널에서 한 변경은 모두 같은 파일에 반영됩니다. 새 파일과 변경된 파일은 자동으로 반영되며, 전체 스캔은 모든 항목을 다시 확인합니다. 축소판과 동영상 사본은 다시 만들 수 있고, 목록에는 즐겨찾기, 앨범, 인물, 기록이 보관됩니다.
-axer7v64	각 휴대폰, iPad, Mac이 하나의 세션이며, 그 사람의 계정 페이지에 나열됩니다.
 axesnhgp	백업하려면 사진 접근을 허용하세요.
 axeuxpqd	WhatsApp 이름
 axubrg7b	각 사진은 정리 도구가 분류하는 방식에 따라 연도 폴더(카메라는 월 폴더 포함)에 들어갑니다.
@@ -1067,8 +1049,6 @@ biozxsfb	{what}을(를) 영구적으로 삭제할까요?
 bjastwqw	이 사진
 bjmpdvn3	공간, 할당량, 디스크, 사용량, 가득 참, 크기
 bjndobpw	“{name}” 암호를 폐기할까요?
-bjr7fcnc	자동은 Mac을 따릅니다. 이 선택은 이 Mac과 웹에서 모든 OwnWing 앱에 공통 적용됩니다.
-bjtdrlqz	자신의 서버를 위한 네이티브 앱입니다. 모든 화면은 이 Mac에서 그려지며, 서버와만 통신합니다.
 bjy7gshm	이 브라우저의 알림
 bkf6rgss	단어
 bkmiunco	최소 {n}자
@@ -1152,7 +1132,6 @@ c3i4sbik	표
 c3sdt6fs	OwnWing이 보낸 에이전트를 알지 못하거나 한 달 동안 사용되지 않았습니다. 에이전트에서 다시 연결하세요.
 c3wcuj23	신분증
 c424ck2j	{n, plural, other {#개는 서버에서 확인되지 않았습니다}}
-c46yrv6i	이 Mac에서 사용 시작
 c4bsfizp	정보
 c4fhllm3	보관함을 이야기로: 다른 해의 같은 날, 여행, 사진이 공유하는 순간, 사람, 계절과 연도.
 c4k4ujdm	{size} 확보
@@ -1215,7 +1194,6 @@ cjnm24y4	{method}(으)로 로그인
 cjocukoq	편집 (E)
 cjpwqntg	이 페이지 어디에나 파일이나 폴더를 놓거나 다음을 누르세요:
 ck4aefd2	시도가 너무 많습니다. {seconds}초 후에 다시 시도하세요
-ckdgbm5j	OwnWing 로그인 대신 암호를 묻는 캘린더, 연락처, 파일 앱용입니다. 기기마다 하나씩이며 각각 한 번만 표시됩니다. 이 Mac의 캘린더, 미리 알림, 연락처는 설정 › 이 Mac에서 설정합니다.
 ckjh64vc	{place}, {when}
 ckmy3dvz	이 계정은 일시 중지되었습니다. OwnWing 관리자에게 문의하세요.
 ckmztkkk	하위 작업도 함께 삭제됩니다.
@@ -1265,7 +1243,6 @@ cvniolxe	이 추억에는 더 이상 사진이 없습니다.
 cvnrv4qf	검색 지우기
 cvswfxex	내 드라이브는 휴지통으로 보낼 수 없습니다.
 cw3bs5fs	위치
-cwisjymo	OwnWing이 응답하지 않습니다. 이 Mac이 서버에 연결할 수 있나요?
 cwljj5ik	휴대폰이나 컴퓨터의 캘린더 앱(CalDAV)에 이 주소, 사용자 이름, OwnWing 계정의 앱 비밀번호로 이 계정을 추가하세요.
 cwlso3nt	{what}이(가) 내 드라이브 밖을 가리킵니다.
 cwqbjuu4	{biometry}이(가) 필요하지만 이 iPhone에서 OwnWing 키를 만들 수 없었습니다. 패스코드로 로그인한 후 다시 시도하세요.
@@ -1292,6 +1269,7 @@ d2mly5gr	파일 이름의 날짜
 d34i7yi6	서버가 가득 찼습니다
 d37jutyp	{actor}님이 {subject}님을 다시 활성화했습니다
 d3ortynj	사용할 수 없음 · OwnWing
+d3xrousa	각 브라우저와, 당신으로 로그인된 OwnWing 앱이 있는 각 iPhone, iPad 또는 Android 휴대폰.
 d4fmxnhd	최선 항목은 보관하고, {n}개는 휴지통으로 이동
 d5hxqqj5	이름 성
 d5phamei	{name}님이 각 앱에서 할 수 있는 일입니다.{soon, select, yes { "출시 예정": 해당 앱은 아직 사람마다 항목을 나누지 않습니다. 접근 권한은 저장되며 출시되면 적용됩니다.} other {}}
@@ -1416,7 +1394,6 @@ e2ddortw	보관함과 그 안의 항목은 공유하거나 링크를 만들 수 
 e2yfe224	날짜 설정
 e34bkaix	이름과 사용자 이름은 OwnWing 관리자가 설정합니다. 사용자 이름은 새 기기에서 암호와 함께 입력하는 이름입니다.
 e47g7e32	카메라 업로드로 되돌리기
-e4t752y5	나머지 모든 브라우저와 OwnWing 앱에서 로그아웃합니다. 이 Mac은 로그인 상태가 유지됩니다.
 e4tyxv35	{n, plural, other {#개의 라벨이 나중을 위해 보관됨: 검토에서 적용하세요}}
 e4ywv46i	휴대폰이나 컴퓨터의 연락처 또는 계정 설정에서 이 주소와 사용자 이름으로 CardDAV 계정을 추가하세요. 비밀번호는 OwnWing(로그인 및 보안, 앱 비밀번호)에서 연락처용 앱 비밀번호를 만들어 쓰세요.
 e57un7mr	여기 앱 안에서 열림
@@ -1481,7 +1458,6 @@ ehfdsr5q	잠긴 노트는 열 때 OwnWing으로 다시 확인해야 합니다. �
 ehueskjy	시간
 ehwnjv6m	준비됨 · {left}
 ehyvsw3b	수정
-ehzx2yw3	이 Mac에서 해당 파일을 연 뒤 키체인 접근에서 신뢰하세요.
 ei6b4dna	이 색인을 다시 만들까요?
 eibdbyxa	본인 주소록
 eicnrnwc	역할 {name} 삭제
@@ -1597,7 +1573,6 @@ fcfp7vbc	{type}은(는) 여기에
 fck4vg45	라벨 지정됨
 fcldfvdc	카메라 정보 없음
 fco3ytrl	대기 중인 항목이 없습니다. 정리기가 모든 것을 확신합니다.
-fcxvtkap	이 Mac에서 {biometry} 설정이 바뀌어서 OwnWing이 패스코드를 한 번 더 요청합니다.
 fd2n2u6t	요약하는 중…
 fd7rnjsz	만든 그룹이 여기에 표시됩니다.
 fda6jmrb	미리보기는 앞부분만 보여 줍니다. 전체를 보려면 파일을 내려받으세요.
@@ -1651,7 +1626,6 @@ fna6dihj	{folder}에 넣고, 정리기가 분류하지 않는 동안 그대로 �
 fnpmi3sn	완료 항목 숨기기
 fnwu3vci	{app}(으)로 돌아갈 수 없습니다
 foopo63h	바쁨
-fosuplgp	금고는 본인 확인을 해야 잠금이 풀리며, 이 Mac에서 {minutes}분 동안 열린 상태로 유지됩니다. 금고의 파일은 최근 항목, 즐겨찾기, 검색에 나타나지 않습니다.
 fp6oejwn	이 버전을 복원할까요?
 fpbyfcpd	{count, plural, other {{what}을(를) 파일 #개에 기록함}}
 fpfwlsfc	OwnWing을 열고 Files에 로그인한 뒤 다시 공유하세요.
@@ -1759,7 +1733,6 @@ gil7opaa	목록에서 사람을 고르세요.
 git2vftg	둘러보기
 giutawnf	가족 목록은 가족 구성원 모두가 볼 수 있습니다.
 gj3hjt5f	자동 켜짐
-gj3pocpe	OwnWing은 세션을 이 Mac의 키체인에 보관합니다. 서버 주소는 설정에서 바꾸세요.
 gj4ue2xe	다운로드(D)
 gjcvmb3n	{device}의 {browser}
 gjfrgt2x	미리보기
@@ -1777,6 +1750,7 @@ gluavf2p	이 기기에서는 카메라를 사용할 수 없습니다. 대신 사
 gm3rd67o	공개 (PKCE)
 gm3yaj7s	회원님과, 계정이 관리자 계정인 다른 모든 사람입니다.
 gm4btufa	누가 나를 초대하면 여기에 표시됩니다.
+gm7cyea3	각 iPhone, iPad 또는 Android 휴대폰의 앱입니다. 잠금(Face ID, Touch ID 또는 지문)은 앱에서 설정합니다.
 gmals5xr	"{name}"은(는) 앱 전용 폴더를 위해 남겨 둡니다.
 gmbs66mt	{tool}  {value}
 gmop35hr	아직 나와 공유된 항목이 없습니다.
@@ -1834,6 +1808,7 @@ h2g4kopl	{count, plural, other {사진 #장을 휴지통으로 옮길까요?}}
 h2jo7n3g	구독 취소
 h2l7fb2v	처음 링크를 잃어버렸거나 만료되었다면 새 초대 링크를 만드세요.
 h2mznwho	사진, 인물, 장소 검색
+h2v4y4p5	각 휴대폰이나 iPad는 각자의 세션이며, 해당 사용자의 계정 페이지에 나열됩니다.
 h37nhxu5	파일 이름
 h3jtv6yk	로그인하려면 패스키나 암호를 다시 입력해야 합니다.
 h3ntlm5x	밈 또는 그래픽
@@ -1853,7 +1828,6 @@ haq5p45k	{folder}(으)로 이동
 hascp335	{count, plural, other {업로드 #건 완료}}
 hauny26l	이 iPhone의 {items}은(는) 서버에 안전하게 있습니다.
 hb3o4em2	사진과 동영상은 OwnWing이 꺼져 있어도 내 서버로 보내집니다. 여기서 사진을 삭제해도 서버의 사진은 지워지지 않습니다.
-hb7jakww	패스코드는 {biometry} 뒤에서 이 Mac에 보관됩니다.
 hbbj5u3o	사진은 라이브러리에 그대로 남습니다.
 hbodkw2l	허용 목록은 보호된 사이트에만 있습니다.
 hcnxzx3w	프록시가 제공하는 호스트입니다. OwnWing 자체의 호스트나 프록시의 관리 페이지는 안 됩니다. 관리자는 먼저 열 수 있습니다. 다음으로 다른 것을 고르고 스니펫을 프록시에 붙여넣으세요.
@@ -1873,7 +1847,6 @@ hexehepo	{amount}k
 hfnnkbyy	서버의 모든 사용자를 위한 로그인, 앱 열기 및 사람에 대한 모든 변경 기록입니다.
 hg53ogp2	그룹
 hgal2hxt	“{q}”과 맞는 연락처가 없습니다.
-hgbrdsgk	Safari가 이 Mac용 새 앱 암호가 포함된 프로필을 내려받습니다. 시스템 설정 › 일반 › 기기 관리에서 설치하세요.
 hguv5usw	ownwing.example.com 같은 주소를 입력하세요.
 hhbwonoe	Alice의 Mac
 hhq2qlyn	에이전트가 등록되지 않은 주소로 돌아가라고 요청하여 OwnWing이 여기서 멈췄습니다.
@@ -1961,7 +1934,6 @@ i5j6tonm	8자 이상. 짧은 문장이 기억하기 쉽습니다.
 i5mutcwc	만들기
 i5qswmlv	아이리스
 i6jhzmcc	백업에 문제가 생겼습니다
-i6vpyg56	이 창은 닫으셔도 됩니다. OwnWing이 파일을 설정하고 있습니다.
 i7e3t2ew	이 메모가 없거나 나와 공유되지 않았습니다.
 i7ne4vih	격자 보기
 iamv3r4h	이 iPhone에서 알림을 받으시겠습니까?
@@ -1986,6 +1958,7 @@ ievqop64	2단계 코드 켜기
 iexczago	{mm} mm
 ifcpqsyr	{name}의 새 로그인 링크
 ifji4gj5	{actor}님이 {app}을(를) 변경했습니다
+ifrs7nsm	각 휴대폰이나 iPad는 각자의 세션이며, 해당 사용자의 계정 페이지에 나열됩니다.
 ifyq3n4r	파일에서 찾을 수 없습니다.
 ig556cot	“{name}” 연결을 해제할까요?
 igimbr7m	파일 열기
@@ -2104,9 +2077,7 @@ jajwkozs	결제 카드 번호
 jaomdhom	모두 복원
 jaw32mg6	공유 설정이 저장됨
 jbilc5fx	필수
-jbs2kfya	모양은 모든 앱의 공통 설정이며, 여기와 웹에 함께 적용됩니다. 애니메이션은 이 Mac에만 적용됩니다.
 jbwdfpv6	본인 목록
-jbwyarbm	{unlock}로만 OwnWing을 열며, Mac 암호로는 열지 않습니다(여러 번 틀린 뒤에도 마찬가지). 5분 동안 자리를 비우면 OwnWing이 잠깁니다.
 jc5jhdxh	발음 성
 jck7omlx	설정 안 됨
 jckttumb	캘린더, 연락처, 미리 알림, CalDAV, CardDAV, 휴대폰 동기화
@@ -2118,7 +2089,6 @@ jdm6ndp3	Android 앱과 동기화
 jdynhu4x	로그아웃
 je24e4f4	해당 기기가 없습니다.
 je4vxfmu	서명 키
-jep4shgx	로그인하지 않음
 jf2f4k3r	2019년 7월
 jfba7b4f	부여한 앱
 jfbzvrzb	이 폴더 다운로드(ZIP)
@@ -2137,7 +2107,6 @@ jgyzsdwr	OwnWing 계정
 jhbgnovk	검색
 jhitvpkb	{name}과(와) 연결됨
 jhokmxzw	미국
-ji2gtaaz	찾을 수 없음: {host}. 주소를 확인하고, 이 Mac이 서버에 연결할 수 있는지 확인하세요.
 jicaallz	OwnWing이 사진에 추가할 수 없습니다. 설정 › OwnWing › Photos에서 허용하세요.
 jicf5dfo	즐겨찾기 해제
 jihoihlx	되돌리기
@@ -2151,7 +2120,6 @@ jjl3pkvs	이 사람도 혹시?
 jjlehhfr	사진 불러오는 중
 jjselhza	메모 메뉴에서 잠그면 {biometry} 뒤에 보관됩니다.
 jjtgukmb	이 iPhone의 모든 앱이 로그아웃됩니다. 다시 로그인해야 합니다.
-jjz7z3ym	Mac 암호 사용
 jk54nxjm	알 수 없는 앱 {app}입니다.
 jkpiz442	먼저 묻기
 jksqkv2p	가족 라이브러리로 이동됨
@@ -2161,7 +2129,6 @@ jl4fzfp2	암호
 jlbgrpbm	{name}님의 휴대폰 카메라로 스캔하거나 링크를 보내세요. 한 번만 사용할 수 있으며 {until}까지 유효합니다.
 jldqtksy	잠금 해제
 jlgw4mvg	이 단축키
-jloawobf	모든 OwnWing 앱에 공통인 하나의 언어입니다. 이 Mac과 웹에 함께 적용됩니다. 자동은 각 기기의 언어를 따릅니다.
 jlpnl6xr	클라이언트 비밀키
 jlxeeo3c	본인 파일에서 찾은 내용으로, 서버의 모델이 답합니다. 아무것도 서버 밖으로 나가지 않습니다.
 jm3ohiwz	그룹의 앱은 각자의 앱 위에 추가됩니다.
@@ -2270,7 +2237,6 @@ kd4zktga	이미지 모델이 사진 속에서 본 고양이와 개입니다.
 kdbboxud	영구 보관됨
 kdelqh5p	읽음으로 표시
 kdvkheeh	Photos에 저장
-kegr7hcs	로그아웃…
 kezjkbco	공화국의 날
 kf6furgt	보관: {folder}
 kfcmnprb	{quota} 중
@@ -2287,7 +2253,6 @@ kh6c2jg7	공유…
 kh6vtanq	요약할 텍스트가 이 파일에 없습니다.
 khcqjupq	끔: 아무도 로그인할 수 없고, 그 안의 모든 사람이 로그아웃됩니다. 모두를 위해 준비됨: 사람마다 항목을 분리해 둡니다. 끄면 소유자만 사용할 수 있습니다.
 khri7v34	저장 공간: {figures}
-khroi7h2	OwnWing 주소
 kijqg3tp	Evernote
 kiv3nvhb	캘린더, 미리 알림 또는 연락처 권한이 없습니다.
 kjeqau7x	{name}님의 계정을 일시 중지할까요?
@@ -2450,9 +2415,7 @@ lppzwvep	서버의 모델에 연결할 수 없습니다. 종류, 사본, 팁은 
 lpwo5pom	아직 없음
 lpykz2si	앱에 연결할 수 없습니다.
 lq643f5b	하루에 한 번 카탈로그를 백업하고, 다시 스캔하며, 오래된 휴지통을 비우고 오래된 백업을 정리합니다.
-lqdueoo6	이 Mac에는 Touch ID가 설정되어 있지 않습니다.
 lqi5jynn	{agent}(으)로 돌아가는 중…
-lqnfnsyb	파일을 준비하는 중…
 lqrb3ilh	OwnWing이 응답하지 않습니다. 이 기기에서 서버에 연결할 수 있나요?
 lquiuhkf	소셜 프로필 추가
 lrfvegpl	아직 여기에 표시할 항목이 없습니다
@@ -2528,7 +2491,6 @@ mctcpx2a	영수증
 mcwmkpyt	다크
 md2z433q	ZIP 하나에 담기에는 너무 많습니다. 폴더를 하나씩 내려받으세요.
 mdfq7jdz	{app}에 로그인 · OwnWing
-mdgkz7nh	이 PC의 폴더
 mdmopzkb	다운로드하려면 Photos를 여세요
 mdxf7iwo	파일 요청
 me3djlhm	설명서
@@ -2588,7 +2550,6 @@ mq6uyzsc	충전 대기 중 · {left}
 mqlncin3	보관 폴더
 mrhsayij	{kind, select, you {일시 중지된 상태에서 로그인을 시도했습니다} named {{subject}님이 일시 중지된 상태에서 로그인을 시도했습니다} other {일시 중지된 계정이 로그인을 시도했습니다}}
 mrmyfrjl	모두 재설정
-mruujus4	OwnWing이 확인한 뒤 이 Mac에 {unlock} 뒤에 보관됩니다. 다시 로그인할 때는 잠깐 보기만 하면 됩니다.
 mrwbyzyd	시스템 설정에서 알림이 꺼져 있습니다.
 msalwrr5	링크 공유
 msgjlb5v	이 시점 유지
@@ -2714,7 +2675,6 @@ no6kzk6f	시크릿 제거
 nopqje5z	주소 추가
 noql33gl	기기
 nov2hsvn	서버에서 ./ownwing ca를 실행하세요. 데이터 폴더에 ownwing-root-ca.crt가 기록됩니다.
-np7bmeum	이 Mac에 입력됨. 지우면 OwnWing이 제공하는 주소를 사용합니다.
 nppej4d6	{age}세가 됩니다
 npqjbas4	정렬
 nprwzje6	없음
@@ -2734,7 +2694,6 @@ ns4oc26w	OwnWing은 이 iPhone의 키체인에 세션을 보관합니다. 서버
 nsbhzxbs	보관된 사진은 폴더에 그대로 남지만 보관함 타임라인에서는 빠집니다.
 nslcuu3s	옮긴 날짜
 nsq2proh	{kind, select, on_this_day {이날 · 오늘을 위해 선정} trip {여행 · 오늘을 위해 선정} season {계절 · 오늘을 위해 선정} year {연도 · 오늘을 위해 선정} theme {순간 · 오늘을 위해 선정} other {사람 · 오늘을 위해 선정}}
-ntefdg4r	이동
 ntfffern	새 폴더…
 ntfkmqk3	본문
 nture5xs	캘린더 및 연락처 동기화
@@ -2769,7 +2728,6 @@ nzs6ogox	모든 날짜 이동
 o2ia6g75	뒤로
 o2rv2cul	요약
 o2y3vpin	이 주소 사용
-o32dglpl	선택한 연락처가 없습니다
 o3bv4pue	앱이 자체 주소가 아닌 주소로 돌아가라고 요청하여 OwnWing이 여기서 멈췄습니다. 관리자가 OwnWing › 단일 로그인에서 리디렉션 주소를 확인할 수 있습니다.
 o3c5vmld	이 문서를 표시할 수 없습니다
 o3fc7phi	서버 자체 네트워크에서: OwnWing이 사용자를 내보내라고 알리는 곳(POST …/auth/events).
@@ -2954,7 +2912,6 @@ pcf6vald	더 이상 여기에 없습니다.
 pcldsbpt	날짜
 pco33ozt	서버에 연결할 수 없습니다
 pdd4uvh7	독일 통일의 날
-pdowflwl	{biometry} 인증이 필요하지만 이 Mac이 OwnWing 키를 만들지 못했습니다. 패스코드로 로그인한 뒤 다시 시도하세요.
 pdtxog4l	주황색
 pdwcdcgz	저장 용량 제한
 pdzf3r77	한 계정을 로그아웃하면 그 OwnWing 로그인이 끝나므로 다시 로그인해야 합니다. 브라우저에서는 이미 열려 있는 앱이 만료될 때까지 자체 세션을 유지합니다.
@@ -2971,7 +2928,6 @@ pg5pk5b4	{name} 옵션
 pgix3ok3	먼저 OwnWing으로 본인 확인을 하세요.
 pgmjgcmc	{m}분
 pgootbpq	카메라: {make}.
-pgsk57bz	이 Mac
 pgtuuwwz	문서 스캔
 pgx6uxxv	폴더에서 학습함: 보지 않은 사진 {held}장에서 {accuracy}% 정확, 그중 {share}%는 확신함 (확신할 때 {precision}% 정확).
 pgy2vspe	꺼짐: 로그인한 사람도 들어올 수 없습니다.
@@ -2985,7 +2941,6 @@ pjd3wskc	{title} 열 크기 조절
 pjf2acpb	iPhone에서도 삭제: iOS가 확인을 요청하며, 이 iPhone의 최근 삭제된 항목에 30일 동안 남습니다.
 pjfncfde	최고 사진만 유지하고 {count}장 휴지통으로
 pjgf6qac	가구원 중에 아직 캘린더나 미리 알림을 연 사람이 없습니다.
-pjnqpcfy	이 Mac의 모든 앱에서 로그아웃됩니다. 패스코드나 {unlock}로 다시 로그인해야 합니다.
 pjp2hyni	이것을 {host}의 서버 블록에 추가하고 저장하세요(Nginx Proxy Manager: Hosts › Proxy Hosts › {host} › Edit › Advanced › "Custom Nginx Configuration"). 그전까지 사이트는 보호되지 않습니다.
 pk2ms6t6	아직 앨범이 없습니다. 보관함에서 사진을 선택하고 앨범에 추가를 누르세요.
 pkwsl6qi	{n, plural, other {사진 #장을 다시 시도합니다}}
@@ -3051,13 +3006,11 @@ py537osd	사진에서
 pynq2vsb	계정
 pypd576c	이 앨범은 비어 있습니다. 보관함에서 사진을 선택하고 앨범에 추가를 누르세요.
 pyslzyw2	선택한 사진
-pyvzi2va	이 Mac의 계정
 pyxwz6d6	내 서버에 있는 사진 보관함이며, 일반 파일 그대로 작동합니다. SigLIP2와 InsightFace는 서버에서 실행되며, 아무것도 서버 밖으로 나가지 않습니다.
 pyzkoknr	비밀키
 pze4ndnt	응답 없음
 pzwfsx7n	먼저 인물에서 사람에게 이름을 붙이세요.
 pzx677yp	숨김
-q22mn6mg	비밀번호는 코드를 저장하고 이 Mac에서 자동으로 입력합니다. 다른 기기의 인증 앱은 QR 코드를 스캔하거나 키를 입력하세요.
 q25427jp	여행
 q2f4634r	{n, plural, other {항목 #개를 Photos에서 읽을 수 없습니다.}}
 q2g2icj6	CSV로 내보내기
@@ -3132,7 +3085,6 @@ qk3zxtbb	처음이신가요? 받으신 초대 링크를 여세요.
 qkgkbzc7	매년
 ql2gfadv	암호로 보호된 문서는 표시할 수 없습니다
 ql6srioy	Safari가 이 iPhone용 새 앱 비밀번호가 든 프로필을 내려받습니다. 설정에서 설치하세요. Mac에서도 같은 방식으로 작동합니다.
-qlh54d6n	Mac 암호
 qlrtkqyq	회원님의 다른 모든 브라우저와 OwnWing 앱은 다시 로그인해야 합니다. 이 iPhone은 로그인 상태를 유지합니다.
 qlv42maa	드라마틱
 qm2hrqq7	전체 {n}개 항목
@@ -3185,7 +3137,6 @@ qyveitrh	메모는 서버의 데이터베이스에 저장되며, 사진과 파�
 qywcgjdi	취소 (Esc)
 qywtwjuw	내 계정 만들기
 qz7izn4n	이 암호를 쓰는 앱은 더 이상 로그인할 수 없습니다.
-qzejcts2	OwnWing 폴더 열기
 qzgikxr5	누군가
 qzh5k7eh	아직 이전 버전이 없습니다.
 qznnatsf	타이머가 끝나거나 확인이 필요할 때.
@@ -3230,7 +3181,6 @@ rclgdzox	현충일
 rcquulp5	메모, 모든 메모
 rcqyqhya	아버지
 rcxcq5s7	공휴일과 생일은 읽기 전용 캘린더로 표시됩니다. 이 설정은 모든 기기에서 내 것입니다.
-rcztujbq	이 Mac의 자체 앱에 있는 이벤트, 미리 알림, 연락처입니다. 알림이 울리고 Siri가 이를 알 수 있습니다. OwnWing 앱의 자체 모듈에는 필요하지 않습니다.
 rdbgjedy	회원님이 비공개로 표시함
 rdfvf36v	각 사람은 자신만의 비공개 사진과 파일을 갖습니다. 각 사람이 쓸 앱은 직접 고릅니다.
 rdkiyaq5	그룹 이름을 입력하세요.
@@ -3311,7 +3261,6 @@ rutbunzp	동기화
 rv5mbj5g	먼저 주소록을 추가하세요.
 rvdzsasd	내 서버에 있는 내 파일.
 rvi6twfy	이 휴대폰에 유지
-rvilaskp	OwnWing 종료
 rvjf4xyv	복사됨
 rvrqodiz	여기에 새 폴더
 rw2hkffx	{name}, OwnWing Photos 휴지통에 있음
@@ -3321,7 +3270,6 @@ rwub5az6	{name}이(가) 할 수 있는 작업 바꾸기
 rx2u5owl	태그를 입력하고 Enter
 rxft2p3p	일회용 링크로 {name}님이 새 암호를 고를 수 있습니다. 그전까지 기존 암호도 계속 작동합니다. 로그아웃시키지 않는 한 그렇습니다.
 rxlk4cez	동영상 준비 중…
-rxnanuad	로그인되었습니다
 rxnik5zr	허용한 것만 사용할 수 있으며, 로그인은 보호자가 관리합니다.
 ry2hpigx	앱 없음
 ry6gtv4e	검색 및 AI
@@ -3338,7 +3286,6 @@ s3n633fh	시작
 s3nuekuf	만료되지 않음
 s3oxtplp	백업할 자체 보관함이 없음
 s3r7bgs7	모두 복사
-s4e2hmxf	사이드바 숨기기
 s4wwgivk	{count, plural, other {여기 항목 #개}}
 s53feu3b	추가할 수 있는 주소록이 없습니다.
 s55amr6f	날짜는 YYYY-MM-DDTHH:MM:SS 형식이어야 합니다
@@ -3444,14 +3391,11 @@ suw2joio	{reason} (Live Photo {id})
 suwspqjd	Files가 열리지 않습니다
 sva2dlt5	해당 항목이 없습니다.
 sva55qv5	패스키 제거
-sviguk2z	{name} ({device})
 svkxjsey	{how}(으)로 로그인됨
 svqvjtsc	2단계 인증 코드가 켜져 있습니다. 이제 암호 로그인 시 코드를 요구합니다.
 svwmrc3x	다른 폴더로 복사, 잘라내기, 붙여넣기
 svzgqiuz	앨범과 함께 이 앨범을 위해 만든 공유 링크도 사라집니다. 사진은 보관함과 폴더에 그대로 남으며, 파일은 건드리지 않습니다.
-sw2vmwjj	macOS에서는 앱마다 언어를 따로 설정할 수 있습니다: 시스템 설정 › 일반 › 언어 및 지역 › 앱.
 swpqfbpz	사진에 접근할 수 없음
-swrosnuu	회원님으로 로그인된 각 브라우저와 OwnWing 앱이 있는 각 iPhone, iPad, Mac입니다.
 swt6ikus	이 앱의 주소가 아닙니다.
 swthann4	{actor}님이 역할을 삭제했습니다
 swtiqinq	올바른 날짜가 아닙니다
@@ -3474,7 +3418,6 @@ t3xcg6c3	이미 여기에 있음
 t42ctfmh	시도 횟수가 너무 많습니다. {minutes, plural, other {#분}} 기다리세요.
 t42v3xnz	별표 추가 또는 해제
 t43q6wpo	Solar, 480 Design 제작, Creative Commons Attribution 4.0 라이선스.
-t43xats3	OwnWing이 이 Mac의 로그인 방식을 새로 바꿨습니다. 한 번 더 로그인하세요. 앱은 자동으로 따라옵니다.
 t4ei3pv5	고급
 t4goqtnp	삭제한 메모는 {days, plural, other {#일}} 동안 여기에 남아 있습니다.
 t522yc35	주소록 삭제
@@ -3590,7 +3533,6 @@ u2ksbmqj	패스키
 u2oe33hb	저장 공간
 u2r2bnl7	이 항목은 iPhone에 있지만 더 이상 OwnWing Photos에 없습니다: OwnWing Photos 휴지통에 있거나 삭제되었습니다. 저장 공간 확보는 이들을 건드리지 않습니다.
 u2rs3pcw	링크
-u2sxepk2	로그인…
 u323bzms	계약서
 u36c5nbg	{name}이(가) 이제 앱을 사용할 수 있습니다
 u3prdzyg	버전 기록
@@ -3631,7 +3573,6 @@ ubtdbig3	{n, plural, other {#일 전}}
 ucjk224l	아직 메모가 없습니다
 ucsllfry	즐겨찾기에서 제거됨
 ucvb2vkv	소유자의 메모는 절대 삭제되지 않습니다.
-udjuz4gh	내 계정…
 udskssxd	검토 대기 중인 {n}개. 하나씩 모델이 보는 방식으로 확인하거나, 아래에서 여러 개를 선택하고 다른 이름으로 저장을 고르세요.
 udtd27dr	나중에
 udv3dii5	Photos의 사람
@@ -3657,7 +3598,6 @@ uk3ua756	메모 · OwnWing
 ukrfhwt3	라이브 포토: LIVE를 길게 누르면 재생됩니다. 움직임 파일도 함께 이동합니다.
 uktfwd3k	{name}, 현재 폴더
 ukxf7o3e	"{name}"은(는) 휴지통에 있습니다.
-ul27feph	{lock}과 패스코드가 이 Mac에서 OwnWing을 안전하게 지킵니다. 패스키, 2단계 인증 코드, 기기는 어디서나 OwnWing 계정에 있습니다.
 ul7afhbf	유지 또는 바꾸기
 ulcrgcwa	지도, {n, plural, other {장소 #곳}}
 uljilm2s	거절
@@ -3863,7 +3803,6 @@ w3aaojzk	@{username} · {kind}
 w3gibvdi	{apps} · 아직 사용 안 함
 w3mehw45	날짜
 w3vj5hvr	“{name}” 및 그 미리 알림을 삭제할까요?
-w3zttjik	로그인하면 계정, 앱, 이 Mac의 설정이 여기에 표시됩니다.
 w42frjl3	일시 중지됨: 업로드는 카메라 업로드에 그대로 있습니다.
 w4hkjrch	아직 분석되지 않음
 w4rkdzoe	{name}님이 {event}에 초대했습니다
@@ -3927,7 +3866,6 @@ wjxgkhvy	밈 및 그래픽
 wkc5y4rz	파일에 저장
 wkccsfo4	이 유형의 파일은 미리 볼 수 없습니다.
 wkuq6hdg	휴대폰에서 백업을 켜거나 보관함 폴더에 사진을 추가하면 여기에 표시됩니다.
-wkvslhnf	주소는 https://로 시작합니다
 wl6psalg	“{name}”을(를) {folder}에 만들었습니다
 wldycr7n	공유 중지
 wlhlzaxv	새 목록
@@ -3948,7 +3886,6 @@ woiyqtzt	에이전트가 등록됨: {name}
 wozqixxy	{count, plural, other {삭제한 사진은 #일 동안 보관됩니다}}
 wpg4mniy	준틴스
 wpqedyuh	새 암호
-wq24spq6	각 휴대폰, iPad, Mac은 각자의 세션이며, 해당 사람의 계정 페이지에 나열됩니다.
 wq3pwlmm	남은 용량은 {percent}%뿐입니다.
 wq3xppmh	먼저 계정을 다시 시작하세요.
 wqcdwc4c	GB
@@ -4029,7 +3966,6 @@ xbzle6gu	라이브
 xcgzmygp	새 앱 암호
 xci5qazy	링크는 가지고 있는 모든 사람에게 즉시 작동을 멈춥니다. 사진 자체는 건드리지 않습니다.
 xcx33vr7	이전 것은 즉시 작동을 멈춥니다: {app}은 .env에 새 값이 들어갈 때까지 아무도 로그인시킬 수 없습니다.
-xcyehlas	OwnWing에 연결할 수 없어 다시 시도 중
 xdbattpk	질문하기
 xddv3d6t	{folder}에
 xdonggn4	내림차순으로 정렬됨
@@ -4121,7 +4057,6 @@ xynazkxu	나({name})
 xz7c6ias	이미지
 xzk66p2m	캐나다
 xzmahwst	편집하지 않은, 촬영된 그대로의 사진입니다. Live Photos는 움직임을 유지합니다.
-xzwz3t66	이 창을 닫고 OwnWing 아이콘에서 다시 로그인을 선택하세요.
 xzybxriq	{subjectYou, select, yes {회원님의 계정} other {{subject}}}에 대한 잘못된 {method, select, totp {코드} other {암호}}
 y26blqhq	사진 바꾸기
 y2c2fsn2	노란색
@@ -4159,14 +4094,12 @@ yckqqxqd	그다음 각 앱이 지웁니다.
 ycksyt22	지금은 나만 있습니다.
 yckyhxpq	최근에 추가, 변경 또는 연 항목입니다.
 ydefyike	{count}개 이동
-ydfdqdca	각 iPhone, iPad 또는 Mac의 앱입니다. 잠금(Face ID, Touch ID 또는 지문)은 앱에서 설정합니다.
 ydfronrn	{item} 삭제
 ydk5sil4	읽기 전용은 보기만 가능하며 변경할 수 없습니다.
 ydu3nbm4	업로드 크기가 맞지 않습니다. 다시 시작하세요.
 ydxhtvyj	{when}에 변경됨
 ye45nu7o	이 {device}
 yegtckc5	그들의 Photos 열기
-yeifypgg	OwnWing for Windows는 Windows 10(1809) 이상에서 실행됩니다.
 yeijfpai	정사각형
 yety7drx	{name}님이 “{item}” 항목을 공유했습니다
 yf3uutcn	새 그룹…
@@ -4286,11 +4219,9 @@ zcvydl3o	백업이 사진에 접근할 수 없습니다
 zcz2a4xb	OwnWing 여는 중
 zdx5v2og	새 미리 알림
 zdzijw7j	백업이 서버에 연결되지 않습니다
-zehkc65i	나머지 모든 브라우저와 OwnWing 앱에서 다시 로그인해야 합니다. 이 Mac은 로그인 상태가 유지됩니다.
 zeini5g4	일반
 zejjajn5	정렬 기준
 zel6h7mh	아직 공유 앨범이 없습니다. 하나 만들고 집이나 가족 전체를 초대해 보세요.
-zesjyomy	OwnWing 패스코드를 입력하는 대신 씁니다. 패스코드는 {unlock} 뒤에서 이 Mac에 보관됩니다.
 zetmfrio	여는 중…
 zexmojur	iCloud 키체인 패스키
 zf3m56m5	{who}님이 {item}을(를) 변경했습니다
@@ -4334,7 +4265,6 @@ zmpxp7ek	{time}까지 열림
 zmr4abeq	사이트 이름을 입력하세요.
 zndt4axe	조각 복사
 znqgyndb	아직 Photos에서 나와 공유된 항목이 없습니다. 나만의 라이브러리가 필요하면 OwnWing 관리자에게 요청하세요.
-znvk7hll	이 Mac의 모든 앱에서 로그아웃됩니다. 다시 로그인해야 합니다.
 zo3pj2lm	모델을 깨우는 중입니다. 몇 초 안에 모델의 화면이 나타납니다.
 zo3pw4a5	이름을 입력하세요.
 zo5b4yea	즐겨찾기에 추가

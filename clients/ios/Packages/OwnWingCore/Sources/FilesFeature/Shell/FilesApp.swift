@@ -207,7 +207,6 @@ struct FilesToastHost: ViewModifier {
     }
 }
 
-#if os(iOS)
 /// UIKit's share sheet (Save to Files is in it): SwiftUI's ShareLink can't wait for a download.
 struct ShareSheet: UIViewControllerRepresentable {
     let items: [Any]
@@ -216,34 +215,6 @@ struct ShareSheet: UIViewControllerRepresentable {
     }
     func updateUIViewController(_ vc: UIActivityViewController, context: Context) {}
 }
-#else
-/// The Mac's share: the downloaded files, shared by the system's share menu or saved with Save as…
-struct ShareSheet: View {
-    let items: [Any]
-    @Environment(\.dismiss) private var dismiss
-    private var urls: [URL] { items.compactMap { $0 as? URL } }
-    var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            ForEach(urls, id: \.self) { url in
-                HStack(spacing: 10) {
-                    Image(systemName: "doc").foregroundStyle(.secondary)
-                    Text(url.lastPathComponent).lineLimit(1).truncationMode(.middle)
-                    Spacer(minLength: 12)
-                    ShareLink(item: url) { Image(systemName: "square.and.arrow.up") }
-                        .buttonStyle(.borderless)
-                        .accessibilityLabel(t("ios.files.viewer.share", "Share or save"))
-                }
-            }
-            HStack {
-                Spacer()
-                Button(t("ios.files.cancel", "Cancel")) { dismiss() }.keyboardShortcut(.cancelAction)
-            }
-        }
-        .padding(20)
-        .frame(minWidth: 360)
-    }
-}
-#endif
 
 #if DEBUG
 extension FilesModel {

@@ -1,4 +1,4 @@
-# OwnWing's names (the renames of 2026-12-02 and 2026-12-06)
+# OwnWing's names (the renames of 2026-12-02, 2026-12-06 and 2026-12-07)
 
 Every old product name goes: Luma → Photos, Arca → Files, Home ID / HomeLab ID →
 OwnWing ID → OwnWing (2026-12-06, decision 0016: the sign-in has no name of its own), the "Home" iPhone app → OwnWing, NeverRent → OwnWing (an
@@ -61,6 +61,21 @@ table is the spec every change follows; when a name isn't here, derive it the sa
 | the product name **OwnWing ID** ("Sign in with OwnWing ID", "your OwnWing ID") | **OwnWing** ("Sign in with OwnWing", "your OwnWing account", "your OwnWing address" for the server field) |
 | default host `id.<domain>` (`id.example.com` in examples and tests) | `ownwing.<domain>` (`ownwing.example.com`; `ownwing.ownwing.localhost` on a machine with no domain) |
 | the component's code names | unchanged, `id` is its role: service `id`, `OWNWING_HOST_ID`, `OWNWING_ID_*`, `<data>/id/`, `<data>/secrets/id/`, `ownwing-id` (crate, binary, client id, skill), `OwnWingID*` types |
+
+## Community apps (2026-12-07, decision 0015)
+
+| Old | New |
+|---|---|
+| the product name **the Store**, **the OwnWing Store** ("add it from the Store", "list your app in the Store") | **Community apps** ("add it from Community apps", "list your app in Community apps"); one app in it is "a community app" |
+| an app's **Store listing**, its Store presentation | its **listing** (the feature graphic, screenshots, descriptions and what's new) |
+| `OWNWING_STORE_URL` | `OWNWING_COMMUNITY_APPS_URL` |
+| the index cache `<data>/store/` | `<data>/community-apps/` (the old folder is a cache: delete it) |
+| the skill ownwing-store-listing, the scripts in tools/scripts/store-listing/, tools/scripts/agent/test-store.sh | `ownwing-app-listing`, `tools/scripts/app-listing/`, `tools/scripts/agent/test-community-apps.sh` |
+| the iPhone's dev route `store/<n>`; Android's `StoreShotsTest`, `build/store/` | `listing/<n>`; `ListingShotsTest`, `build/listing/` |
+| `./ownwing` functions `store_*`, `STORE_*`; `ext list`'s source `store` | `community_*`, `COMMUNITY_*`; `community` |
+| ownwing.app (docs/site/): scripts/store.mjs, src/data/store.json, src/lib/store.ts, public/store/; the nav's "Store" | `docs/site/scripts/community-apps.mjs`, `docs/site/src/data/community-apps.json`, `docs/site/src/lib/community-apps.ts`, docs/site/public/listings/ (made by the build); "Community apps" |
+| the design tools/agent/design/store.md | `tools/agent/design/community-apps.md` |
+| kept, outside this repository or on installs | `store.ownwing.app`, `ownwing-app/ownwing-store`, an extension's `store/` folder, `.ownwing-store.json` (`tools/agent/design/community-apps.md` says why) |
 
 ## Not renamed
 

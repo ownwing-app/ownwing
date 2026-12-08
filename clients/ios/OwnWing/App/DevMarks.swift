@@ -29,7 +29,7 @@ struct DevMarks: View {
                         AppMark(kind, size: 44)
                         AppMark(kind, size: 29)
                         AppMark(kind, size: 16)
-                        Text(title).font(.system(size: Metrics.type(13), weight: .medium)).foregroundStyle(.secondary).lineLimit(1)
+                        Text(title).font(.system(size: 13, weight: .medium)).foregroundStyle(.secondary).lineLimit(1)
                     }
                 }
             }

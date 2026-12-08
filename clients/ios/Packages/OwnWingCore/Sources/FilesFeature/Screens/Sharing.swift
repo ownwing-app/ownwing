@@ -290,7 +290,7 @@ struct LinkRow: View {
     var body: some View {
         HStack(spacing: 14) {
             Image(systemName: link.isRequest ? "tray.and.arrow.down" : "link")
-                .font(.system(size: Metrics.type(18), weight: .medium)).foregroundStyle(Iris.text)
+                .font(.system(size: 18, weight: .medium)).foregroundStyle(Iris.text)
                 .frame(width: 40, height: 40)
                 .background(Iris.soft, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
             VStack(alignment: .leading, spacing: 3) {
@@ -372,7 +372,6 @@ struct SharingSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(t("ios.files.done", "Done")) { dismiss() }.fontWeight(.semibold) } }
         }
-        .macSheet(width: 520, height: 600)
         .task { await load() }
     }
 
@@ -416,7 +415,7 @@ struct SharingSheet: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(url).font(.footnote.monospaced()).textSelection(.enabled)
                     HStack {
-                        Button(t("ios.files.link.copy", "Copy link"), systemImage: "doc.on.doc") { Pasteboard.copy(url); model.toaster.show(t("ios.files.toast.link_copied", "Link copied")) }
+                        Button(t("ios.files.link.copy", "Copy link"), systemImage: "doc.on.doc") { UIPasteboard.general.string = url; model.toaster.show(t("ios.files.toast.link_copied", "Link copied")) }
                         ShareLink(item: url) { Label(t("ios.files.link.send", "Send"), systemImage: "square.and.arrow.up") }
                     }
                     Text(t("ios.files.link.copy_now", "Copy it now: Files keeps only a fingerprint of it and can't show it again.")).font(.caption).foregroundStyle(FilesTokens.ink3)
@@ -493,7 +492,6 @@ struct ActivitySheet: View {
                 .toolbar { ToolbarItem(placement: .confirmationAction) { Button(t("ios.files.done", "Done")) { dismiss() } } }
         }
         .presentationDetents([.medium, .large])
-        .macSheet(width: 520, height: 480)
         .task {
             items.start()
             do { items.finish(try await model.api.activity(id, key: key)) } catch { items.fail(error) }

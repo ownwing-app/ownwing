@@ -1,8 +1,8 @@
 # Sync clients: CalDAV, CardDAV and WebDAV
 
-The OwnWing apps for iPhone, Android, Mac and Windows sign in with OwnWing and need nothing
-here. This page is for the other clients: the calendar, contacts and file apps built into phones
-and computers, Thunderbird, DAVx5, rclone. They speak the open standards (CalDAV for Calendar and
+The OwnWing apps for iPhone and Android sign in with OwnWing and need nothing here. This page is
+for the other clients: the calendar, contacts and file apps built into phones and computers,
+Thunderbird, DAVx5, rclone. On a computer, start with [computers.md](computers.md). They speak the open standards (CalDAV for Calendar and
 Reminders, CardDAV for Contacts, WebDAV for Files) and sign in with a username and an **app
 password**.
 
@@ -38,8 +38,9 @@ A client that asks for a "server" and nothing else wants the first column's name
 
 The OwnWing app's Settings › This iPhone › Calendar, Reminders & Contacts installs a profile that
 adds both accounts with a fresh app password (and your install's certificate root, when it makes its
-own). On a Mac: OwnWing › Sign-in & security › This Mac, then System Settings › General › Device
-Management. Removing the profile, or revoking its app password, stops the sync.
+own). On a Mac: OwnWing on the web › Sign-in & security › App passwords › **Set up this Mac**
+downloads the same profile; open it, then System Settings › General › Device Management installs it.
+Removing the profile, or revoking its app password, stops the sync.
 
 By hand instead: Settings › Calendar › Accounts › Add Account › Other › **Add CalDAV Account**
 (server `calendar.example.com`, your username, an app password); the same under Contacts ›
@@ -74,33 +75,25 @@ KDE: System Settings › Online Accounts, or Kontact's DAV groupware resource.
 ## Files over WebDAV
 
 Your whole drive, at `https://files.example.com/dav/` (with `:<port>` if HTTPS isn't on 443), as it
-is on the web: the Vault, the server's hidden folders and Finder's and Windows' `._` and
+is on the web: the Vault, the server's hidden folders and macOS's and Windows' `._` and
 `Thumbs.db` leftovers never show, and folders an app manages for you are read-only. Sign in with
 your username and an app password for **Files** (read-only passwords list and download, nothing
 else). A file you save over keeps what it had as an earlier version, and a delete goes to
 Files' trash, so a mistake over WebDAV is as undoable as one on the web. Activity says "through
 WebDAV (Alice's laptop)", with the app password's name.
 
-- **Mac Finder**: Go › Connect to Server › `https://files.example.com/dav/`, then your username and
-  the app password (Keychain can remember it). Finder locks a file while an app has it open; the
-  locks end when it closes it, and after an hour at most.
-- **Windows Explorer**: This PC › Map network drive › Folder `https://files.example.com/dav/`, "Connect
-  using different credentials". Windows only accepts it over HTTPS with a certificate it trusts
-  ([windows.md](windows.md) has your install's root), and its WebClient refuses files over 50 MB until you
-  raise `FileSizeLimitInBytes` under `HKLM\SYSTEM\CurrentControlSet\Services\WebClient\Parameters`
-  (to `4294967295`, then restart the WebClient service).
-- **Linux**: Files (Nautilus) › Other Locations › `davs://files.example.com/dav/`; KDE's Dolphin:
-  `webdavs://files.example.com/dav/`.
+- **Finder, File Explorer, GNOME Files, KDE, davfs2**: the drive on a computer, step by step for
+  each system and its certificate, is in [computers.md](computers.md).
 - **rclone**: `rclone config` › new remote › `webdav`, URL `https://files.example.com/dav/`, vendor
   `other`, your username and the app password. Then `rclone sync`, `rclone copy`, `rclone mount`.
 
-These see your files as they are, with locking while someone edits; they don't keep files on
-demand. The Mac and Windows apps do ([mac.md](mac.md), [windows.md](windows.md)).
+These see your files as they are, with locking while someone edits; they open files over the
+network and keep nothing offline. To keep a folder on the computer, use rclone bisync (below).
 
 ### Keep a folder in step with rclone bisync
 
 `rclone bisync` copies changes both ways between a folder on this computer and one in your drive,
-for a computer that has no OwnWing app. With a remote called `ownwing` (made above) and a drive
+so the folder works offline and catches up when it can. With a remote called `ownwing` (made above) and a drive
 folder `Documents`:
 
 ```sh

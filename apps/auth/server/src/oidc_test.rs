@@ -159,7 +159,7 @@ async fn access_policies_consent_and_the_registry() {
     assert!(!me["data"]["apps"].as_array().unwrap().iter().any(|a| a["id"] == "photos"));
     let (_, list) = t.get("/api/admin/apps", Some(&owner)).await;
     let ids: Vec<&str> = list["data"]["apps"].as_array().unwrap().iter().map(|a| a["id"].as_str().unwrap()).collect();
-    assert_eq!(ids, ["photos", "files", "notes", "calendar", "reminders", "contacts", "sample-notes", "ownwing-ios", "ownwing-android", "ownwing-desktop", "mcp", "status"]);
+    assert_eq!(ids, ["photos", "files", "notes", "calendar", "reminders", "contacts", "sample-notes", "ownwing-ios", "ownwing-android", "mcp", "status"]);
     let audit = t.st.audit.recent(None, None, 50);
     assert!(audit.iter().any(|e| e["event"] == "admin.app" && e["subject"] == "photos"));
     assert!(audit.iter().any(|e| e["event"] == "oauth.client.failed"));
@@ -925,45 +925,4 @@ async fn dump_fixtures() {
     let (_, given) = t.send(reqwest::Method::POST, "/api/admin/apps/photos/secret", Some(&owner), Some(json!({}))).await;
     let (_, removed) = t.send(reqwest::Method::POST, "/api/admin/apps/photos/secret", Some(&owner), Some(json!({ "remove": true }))).await;
     print("app-secret.json", &json!({ "given": given, "removed": removed }));
-}
-
-#[tokio::test]
-async fn the_desktop_app_signs_in_through_the_browser_and_gets_its_own_device() {
-    let t = T::new().await;
-    let owner = t.signin("owner", "owner-passcode-1").await;
-    let authorize = |redirect: &str| {
-        let url = format!("{}/oauth/authorize?response_type=code&client_id=ownwing-desktop&redirect_uri={}&scope=openid%20offline_access&state={STATE}&code_challenge={CHALLENGE}&code_challenge_method=S256", t.base, urlencoding::encode(redirect));
-        let r = t.http.get(url).header("cookie", &owner);
-        async move {
-            let r = r.send().await.unwrap();
-            (r.status(), r.headers().get("location").map(|l| l.to_str().unwrap().to_string()).unwrap_or_default())
-        }
-    };
-    // Windows: the loopback address on whatever port it listens on (RFC 8252); nothing else
-    for bad in ["http://127.0.0.1:53682/other", "http://127.0.0.1:/auth/callback", "http://127.0.0.1:123456/auth/callback", "http://localhost:53682/auth/callback", "ownwing://auth/callback"] {
-        assert_eq!(authorize(bad).await.0, StatusCode::BAD_REQUEST, "{bad}");
-    }
-    let redirect = "http://127.0.0.1:53682/auth/callback";
-    let (s, loc) = authorize(redirect).await;
-    assert_eq!(s, StatusCode::SEE_OTHER, "{loc}");
-    assert!(loc.starts_with(redirect));
-    let code = param(&loc, "code").unwrap();
-    let (s, v) = t.form("/oauth/token", &[("grant_type", "authorization_code"), ("client_id", "ownwing-desktop"), ("code", &code), ("redirect_uri", redirect), ("code_verifier", VERIFIER), ("device_name", "Alex's PC"), ("device_kind", "windows")]).await;
-    assert_eq!(s, 200, "{v}");
-    let (rt, access) = (v["refresh_token"].as_str().unwrap().to_string(), v["access_token"].as_str().unwrap().to_string());
-    // listed with the person's devices, under its own name
-    let devices = t.get("/api/devices", Some(&owner)).await.1["data"]["devices"].clone();
-    assert_eq!((devices[0]["name"].as_str(), devices[0]["kind"].as_str()), (Some("Alex's PC"), Some("windows")), "{devices}");
-    // an app's token by exchange (Files' in the app), like the phone's modules
-    let (s, x) = t.form("/oauth/token", &[("grant_type", "urn:ietf:params:oauth:grant-type:token-exchange"), ("client_id", "ownwing-desktop"), ("subject_token", &access), ("subject_token_type", "urn:ietf:params:oauth:token-type:access_token"), ("audience", "photos")]).await;
-    assert_eq!(s, 200, "{x}");
-    assert_eq!(t.check(x["access_token"].as_str().unwrap(), "photos", None).amr, vec!["device".to_string()]);
-    // signing the browser out leaves the computer signed in
-    t.http.get(format!("{}/oauth/logout?client_id=photos", t.base)).header("cookie", &owner).send().await.unwrap();
-    let (s, v) = t.form("/oauth/token", &[("grant_type", "refresh_token"), ("client_id", "ownwing-desktop"), ("refresh_token", &rt)]).await;
-    assert_eq!(s, 200, "{v}");
-    // and giving the refresh token back signs the computer out
-    let rt2 = v["refresh_token"].as_str().unwrap().to_string();
-    assert_eq!(t.form("/oauth/revoke", &[("client_id", "ownwing-desktop"), ("token", &rt2)]).await.0, 200);
-    assert_eq!(t.form("/oauth/token", &[("grant_type", "refresh_token"), ("client_id", "ownwing-desktop"), ("refresh_token", &rt2)]).await.0, 400);
 }

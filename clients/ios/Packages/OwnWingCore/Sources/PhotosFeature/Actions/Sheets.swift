@@ -65,7 +65,7 @@ struct MoveSheet: View {
                         }
                     }
                     .buttonStyle(.borderless)
-                    .font(.system(size: Metrics.type(14), weight: .medium))
+                    .font(.system(size: 14, weight: .medium))
                 }
                 ForEach((list?.folders ?? []).filter { !["Camera Uploads", "Duplicates"].contains($0.path) }) { f in
                     Button { path = f.path } label: {
@@ -417,7 +417,7 @@ struct ShareLinkSheet: View {
                 Section {
                     Text(link.absoluteString).font(.system(.footnote, design: .monospaced)).textSelection(.enabled)
                     ShareLink(item: link) { Label(t("ios.photos.share", "Share…"), systemImage: "square.and.arrow.up") }
-                    Button { Pasteboard.copy(url: link); model.toaster.show(t("ios.photos.link_copied", "Link copied")) } label: { Label(t("ios.photos.copy_the_link", "Copy the link"), systemImage: "doc.on.doc") }
+                    Button { UIPasteboard.general.url = link; model.toaster.show(t("ios.photos.link_copied", "Link copied")) } label: { Label(t("ios.photos.copy_the_link", "Copy the link"), systemImage: "doc.on.doc") }
                 }
             }
             .presentationDetents([.medium])

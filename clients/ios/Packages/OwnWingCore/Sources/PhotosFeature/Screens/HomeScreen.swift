@@ -58,7 +58,7 @@ struct PhotosHomeScreen: View {
                             VStack(alignment: .leading, spacing: 8) {
                                 CoverMosaic(covers: Array(d.covers.prefix(3)))
                                     .frame(width: 230, height: 170)
-                                Text(PhotosFormat.dateline(d.from)).font(.system(size: Metrics.type(15), weight: .semibold)).foregroundStyle(PhotosTokens.ink).lineLimit(1)
+                                Text(PhotosFormat.dateline(d.from)).font(.system(size: 15, weight: .semibold)).foregroundStyle(PhotosTokens.ink).lineLimit(1)
                                 Text([d.place, PhotosFormat.count(d.count, "photo")].compactMap { $0 }.joined(separator: " · ")).font(PhotosType.meta).foregroundStyle(PhotosTokens.ink3).lineLimit(1)
                             }
                             .frame(width: 230, alignment: .leading)
@@ -115,7 +115,7 @@ struct PhotosHomeScreen: View {
         tiles.append(BrowseTile(title: t("ios.photos.all_folders", "All folders"), note: PhotosFormat.count(folders?.folders.count ?? 0, "folder"), symbol: "folder.fill", covers: [], route: .folder(path: "", name: t("ios.photos.folders", "Folders"))))
         return VStack(alignment: .leading, spacing: 12) {
             SectionHead(t("ios.photos.browse", "Browse"))
-            LazyVGrid(columns: AppleDevice.isMac ? [GridItem(.adaptive(minimum: 200), spacing: Metrics.gap)] : [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: AppleDevice.isMac ? Metrics.gap : 10) {
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
                 ForEach(tiles) { t in BrowseTileView(tile: t) }
             }
             .padding(.horizontal, Metrics.gutter)
@@ -131,7 +131,7 @@ struct PhotosHomeScreen: View {
                         NavigationLink(value: PhotosRoute.person(Person(id: p.person ?? 0, name: p.title == "Add a name" ? nil : p.title, hidden: false, count: p.count, face: p.face))) {
                             VStack(spacing: 6) {
                                 FaceCircle(face: p.face, size: 76)
-                                Text(p.title == "Add a name" ? t("ios.photos.add_a_name", "Add a name") : p.title).font(.system(size: Metrics.type(13), weight: .medium)).foregroundStyle(PhotosTokens.ink).lineLimit(1).frame(width: 84)
+                                Text(p.title == "Add a name" ? t("ios.photos.add_a_name", "Add a name") : p.title).font(.system(size: 13, weight: .medium)).foregroundStyle(PhotosTokens.ink).lineLimit(1).frame(width: 84)
                             }
                         }
                         .buttonStyle(.plain)
@@ -153,7 +153,7 @@ struct PhotosHomeScreen: View {
                         } label: {
                             VStack(alignment: .leading, spacing: 6) {
                                 CoverMosaic(covers: Array(p.covers.prefix(1))).frame(width: 150, height: 150)
-                                Text(p.name).font(.system(size: Metrics.type(14), weight: .semibold)).foregroundStyle(PhotosTokens.ink).lineLimit(1)
+                                Text(p.name).font(.system(size: 14, weight: .semibold)).foregroundStyle(PhotosTokens.ink).lineLimit(1)
                                 Text(PhotosFormat.count(p.count, "photo")).font(PhotosType.meta).foregroundStyle(PhotosTokens.ink3)
                             }
                             .frame(width: 150, alignment: .leading)
@@ -190,14 +190,14 @@ struct HomeHero: View {
                 // a greeting that wraps ("Good / afternoon") centres each line, as the web's does
                 .multilineTextAlignment(.center)
             Text(t("ios.photos.today_line", "{date} · {photos} and videos", ["date": Date().formatted(.dateTime.weekday(.wide).month(.wide).day().locale(I18n.locale)), "photos": PhotosFormat.count((model.status?.photos ?? 0) + (model.status?.videos ?? 0), "photo")]))
-                .font(.system(size: Metrics.type(14), weight: .medium)).foregroundStyle(PhotosTokens.ink2)
+                .font(.system(size: 14, weight: .medium)).foregroundStyle(PhotosTokens.ink2)
                 .multilineTextAlignment(.center)
             searchField
             FlowChips(chips: Self.quick) { q in searching = q }
         }
         .padding(.horizontal, 18)
-        .padding(.vertical, AppleDevice.isMac ? 32 : 40)
-        .frame(maxWidth: .infinity, minHeight: AppleDevice.isMac ? 300 : 440)
+        .padding(.vertical, 40)
+        .frame(maxWidth: .infinity, minHeight: 440)
         .background {
             ZStack {
                 if marquee.count >= 6 {
@@ -217,9 +217,8 @@ struct HomeHero: View {
                 RadialGradient(colors: [PhotosTokens.shell.opacity(0.92), PhotosTokens.shell.opacity(0.55)], center: .center, startRadius: 40, endRadius: 360)
             }
         }
-        .clipShape(RoundedRectangle(cornerRadius: AppleDevice.isMac ? 16 : 30, style: .continuous))
-        .padding(.horizontal, AppleDevice.isMac ? Metrics.gutter : 10)
-        .padding(.top, AppleDevice.isMac ? 12 : 0)
+        .clipShape(RoundedRectangle(cornerRadius: 30, style: .continuous))
+        .padding(.horizontal, 10)
         .task(id: style.reducedMotion) {
             guard !style.reducedMotion else { return }
             while !Task.isCancelled {
@@ -247,19 +246,19 @@ struct HomeHero: View {
             Button {
                 if !query.isEmpty { searching = query }
             } label: {
-                Image(systemName: "arrow.forward").font(.system(size: Metrics.type(14), weight: .bold))
-                    .frame(width: AppleDevice.isMac ? 24 : 36, height: AppleDevice.isMac ? 24 : 36)
+                Image(systemName: "arrow.forward").font(.system(size: 14, weight: .bold))
+                    .frame(width: 36, height: 36)
                     .foregroundStyle(PhotosTokens.primaryInk)
                     .background(PhotosTokens.primary, in: Circle())
             }
             .opacity(query.isEmpty ? 0.35 : 1)
         }
-        .font(AppleDevice.isMac ? .body : .system(size: 16))
+        .font(.system(size: 16))
         .textFieldStyle(.plain)
-        .padding(.leading, AppleDevice.isMac ? 12 : 16).padding(.trailing, AppleDevice.isMac ? 5 : 6)
-        .frame(height: AppleDevice.isMac ? 34 : 52)
+        .padding(.leading, 16).padding(.trailing, 6)
+        .frame(height: 52)
         .glassEffect(.regular.interactive(), in: Capsule())
-        .frame(maxWidth: AppleDevice.isMac ? 560 : .infinity)
+        .frame(maxWidth: .infinity)
     }
 
     func rowCovers(_ row: Int) -> [MemoryCover] {
@@ -404,18 +403,18 @@ struct BrowseTileView: View {
                 .frame(height: 132)
                 LinearGradient(colors: [.clear, .black.opacity(0.55)], startPoint: .center, endPoint: .bottom)
                 VStack(alignment: .leading, spacing: 2) {
-                    Image(systemName: tile.symbol).font(.system(size: Metrics.type(13), weight: .semibold))
+                    Image(systemName: tile.symbol).font(.system(size: 13, weight: .semibold))
                         .frame(width: 28, height: 28).foregroundStyle(PhotosTokens.Dark.bg)  // dark on the white disc in both appearances
                         .background(.white, in: Circle())
                         .padding(.bottom, 6)
-                    Text(tile.title).font(.system(size: Metrics.type(15), weight: .semibold)).lineLimit(1)
-                    Text(tile.note).font(.system(size: Metrics.type(12))).opacity(0.85).lineLimit(1)
+                    Text(tile.title).font(.system(size: 15, weight: .semibold)).lineLimit(1)
+                    Text(tile.note).font(.system(size: 12)).opacity(0.85).lineLimit(1)
                 }
                 .foregroundStyle(.white)
                 .padding(12)
             }
             .frame(height: 132)
-            .clipShape(RoundedRectangle(cornerRadius: AppleDevice.isMac ? Metrics.cardRadius : 20, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
         }
         .buttonStyle(.plain)
     }

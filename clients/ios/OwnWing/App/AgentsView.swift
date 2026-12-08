@@ -21,7 +21,6 @@ struct AgentsPage: View {
                     ForEach(list.agents) { a in
                         NavigationLink {
                             AgentPage(agent: a, apps: list.apps, canAdmin: list.canAdmin) { Task { await load() } }
-                                .settingsPaneBack()
                         } label: {
                             SettingLabel(a.name, subtitle: "\(AgentText.summary(a, list.apps)) · \(AgentText.lastSeen(a, list.apps))") { IconChip("chevron.left.forwardslash.chevron.right", .blue) }
                         }
@@ -33,7 +32,7 @@ struct AgentsPage: View {
                 Text(t("ios.agents.footer", "Coding agents such as Claude Code that use your apps through OwnWing's MCP server. An agent asks to connect the first time you add OwnWing to it; each one acts as you, in the apps you gave it."))
             }
         }
-        .settingsTitle(t("ios.agents.title", "Connected Agents"))
+        .navigationTitle(t("ios.agents.title", "Connected Agents"))
         .navigationBarTitleDisplayMode(.inline)
         .refreshable { await load() }
         .task { await load() }
@@ -134,18 +133,15 @@ struct AgentPage: View {
                     .foregroundStyle(Palette.danger)
             }
         }
-        .settingsTitle(agent.name)
+        .navigationTitle(agent.name)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            if !Platform.isMac {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button { save() } label: { if busy { ProgressView() } else { Text(t("ios.agents.save", "Save")) } }
-                        .fontWeight(.semibold)
-                        .disabled(!dirty || busy)
-                }
+            ToolbarItem(placement: .confirmationAction) {
+                Button { save() } label: { if busy { ProgressView() } else { Text(t("ios.agents.save", "Save")) } }
+                    .fontWeight(.semibold)
+                    .disabled(!dirty || busy)
             }
         }
-        .macSaveBar(true, busy: busy, disabled: !dirty || busy) { save() }
         .onAppear { chosen = agent.apps; admin = agent.admin }
         .confirmationDialog(t("ios.agents.disconnect_title", "Disconnect “{name}”?", ["name": agent.name]), isPresented: $asking, titleVisibility: .visible) {
             Button(t("ios.agents.disconnect", "Disconnect"), role: .destructive) { disconnect() }

@@ -4,6 +4,6 @@ dist/
 # copied from docs/brand/ by scripts/brand.mjs
 public/favicon.svg
 public/marks/
-# made by scripts/store.mjs from each Store app's store/ folder
-public/store/
+# made by scripts/community-apps.mjs from each community app's store/ folder
+public/listings/
 src/data/listings.json

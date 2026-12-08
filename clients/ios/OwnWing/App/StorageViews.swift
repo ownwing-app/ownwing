@@ -230,7 +230,6 @@ struct PersonWorkspaceHost: ViewModifier {
             .task { await storage.load(app, sub: person.sub) }
             .sheet(isPresented: $flow.asking, onDismiss: { if flow.finished { done() } }) {
                 EraseSheet(person: person, finished: { flow.finished = true; flow.asking = false })
-                    .macSheet(height: 400)
             }
             #if DEBUG
             // settings/person-<sub>/erase (the confirmation) or …/erase-job (the sample job's progress)

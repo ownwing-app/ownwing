@@ -2,8 +2,7 @@
 
 OwnWing speaks English and 53 other languages, some of them regional variants (Brazilian and European
 Portuguese, Simplified and Traditional Chinese, and so on). The web apps, OwnWing, the iPhone and
-Android apps and the Mac and Windows apps all use the same set, and right-to-left languages such as
-Arabic lay out right to left.
+Android apps all use the same set, and right-to-left languages such as Arabic lay out right to left.
 
 Each person has their own language. **Automatic** (the default) follows each browser and phone;
 to choose one, open OwnWing › Settings › General › Language: the choice applies to every app.

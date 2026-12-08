@@ -57,14 +57,14 @@ public struct StatTile: View {
             VStack(alignment: .leading, spacing: 10) {
                 HStack(spacing: 8) {
                     Image(systemName: symbol)
-                        .font(.system(size: Metrics.type(13), weight: .semibold))
+                        .font(.system(size: 13, weight: .semibold))
                         .frame(width: 30, height: 30)
                         .background(Palette.shell, in: Circle())
                         .foregroundStyle(Palette.ink2)
                     Text(label).font(.subheadline.weight(.medium)).foregroundStyle(Palette.ink2)
                 }
                 Text(value)
-                    .font(.system(size: Metrics.type(28), weight: .semibold, design: .rounded))
+                    .font(.system(size: 28, weight: .semibold, design: .rounded))
                     .monospacedDigit()
                     .foregroundStyle(Palette.ink)
                     .lineLimit(1)
@@ -110,7 +110,7 @@ public struct SectionTitle: View {
 }
 
 /// The main action: filled with OwnWing's blue, full width, 50 pt, 14 radius (ownwing-design §
-/// Sign-in), a Mac's large control (28, radius 6) on the Mac. Never black.
+/// Sign-in). Never black.
 public struct PrimaryButtonStyle: ButtonStyle {
     @Environment(\.isEnabled) private var enabled
     public init() {}
@@ -144,35 +144,14 @@ public struct SecondaryButtonStyle: ButtonStyle {
     }
 }
 
-public extension View {
-    /// A screen's one main action: OwnWing's full-width 50 pt blue button on the iPhone (`PrimaryButtonStyle`); on the
-    /// Mac the default push button (`.borderedProminent`, large, Return), at its own width (brand.md § 11).
-    @ViewBuilder func primaryActionButton() -> some View {
-        #if os(macOS)
-        buttonStyle(.borderedProminent).controlSize(.large).keyboardShortcut(.defaultAction)
-        #else
-        buttonStyle(PrimaryButtonStyle())
-        #endif
-    }
-
-    /// The second choice beside it: `SecondaryButtonStyle` on the iPhone, a large bordered push button on the Mac.
-    @ViewBuilder func secondaryActionButton() -> some View {
-        #if os(macOS)
-        buttonStyle(.bordered).controlSize(.large)
-        #else
-        buttonStyle(SecondaryButtonStyle())
-        #endif
-    }
-}
-
 /// White capsule on the shell: secondary actions.
 public struct PillButtonStyle: ButtonStyle {
     public init() {}
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.subheadline.weight(.semibold))
-            .padding(.horizontal, AppleDevice.isMac ? Space.md : Space.lg)
-            .frame(minHeight: AppleDevice.isMac ? 24 : 36)
+            .padding(.horizontal, Space.lg)
+            .frame(minHeight: 36)
             .foregroundStyle(Palette.ink)
             .background(Palette.surface.opacity(configuration.isPressed ? 0.7 : 1), in: Capsule())
             .overlay(Capsule().stroke(Palette.line))
@@ -189,26 +168,14 @@ public struct MessageView: View {
         self.symbol = symbol; self.title = title; self.message = message; self.action = action
     }
     public var body: some View {
-        #if os(macOS)
-        // the Mac's own empty state (brand.md § 11): its symbol, a 13 pt title and line, a push button
-        ContentUnavailableView {
-            Label(title, systemImage: symbol)
-        } description: {
-            if let message { Text(message) }
-        } actions: {
-            if let action { Button(action.label, action: action.run).buttonStyle(.bordered) }
-        }
-        .frame(maxWidth: .infinity)
-        #else
         VStack(spacing: 12) {
-            Image(systemName: symbol).font(.system(size: Metrics.type(34), weight: .light)).foregroundStyle(Palette.ink3)
+            Image(systemName: symbol).font(.system(size: 34, weight: .light)).foregroundStyle(Palette.ink3)
             Text(title).font(.headline).foregroundStyle(Palette.ink)
             if let message { Text(message).font(.subheadline).foregroundStyle(Palette.ink2).multilineTextAlignment(.center) }
             if let action { Button(action.label, action: action.run).buttonStyle(PillButtonStyle()).padding(.top, 4) }
         }
         .padding(32)
         .frame(maxWidth: .infinity)
-        #endif
     }
 }
 

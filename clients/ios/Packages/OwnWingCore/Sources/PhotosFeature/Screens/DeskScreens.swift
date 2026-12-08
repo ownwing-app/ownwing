@@ -51,7 +51,7 @@ struct DeskScreen: View {
                     NavigationLink(value: PhotosRoute.similar) {
                         DeskCard(title: t("ios.photos.similar_photos", "Similar photos"), symbol: "square.on.square") {
                             Text(t("ios.photos.bursts_and_retakes_of_the", "Bursts and retakes of the same moment, with the best shot of each picked out. Keep the best, trash the rest, with undo.")).deskNote()
-                            Label(t("ios.photos.open", "Open"), systemImage: "arrow.forward").labelStyle(TrailingIcon()).font(.system(size: Metrics.type(14), weight: .semibold)).foregroundStyle(style.accent.text)
+                            Label(t("ios.photos.open", "Open"), systemImage: "arrow.forward").labelStyle(TrailingIcon()).font(.system(size: 14, weight: .semibold)).foregroundStyle(style.accent.text)
                         }
                     }
                     .buttonStyle(.plain)
@@ -106,10 +106,10 @@ struct DeskScreen: View {
                     Image(systemName: "brain").foregroundStyle(style.accent.text)
                     Text(LocalizedStringKey(t("ios.photos.learned_from_folders", "Learned from your folders: **{accuracy}%** right on {held} photos it had not seen, sure about {share}% of them ({precision}% right when sure).", ["accuracy": Int((acc * 100).rounded()), "held": l.held_out ?? 0, "share": Int(((l.trusted_share ?? 0) * 100).rounded()), "precision": Int(((l.trusted_precision ?? 0) * 100).rounded())])))
                 }
-                .font(.system(size: Metrics.type(13.5))).foregroundStyle(PhotosTokens.ink2)
+                .font(.system(size: 13.5)).foregroundStyle(PhotosTokens.ink2)
             }
             if let a = s.agreement, a.checked > 0 {
-                Text(LocalizedStringKey(t("ios.photos.agreement", "**{agree} of {checked}** uploads the old service filed went where this sorter would have put them.", ["agree": a.agree, "checked": a.checked]))).font(.system(size: Metrics.type(13.5))).foregroundStyle(PhotosTokens.ink2)
+                Text(LocalizedStringKey(t("ios.photos.agreement", "**{agree} of {checked}** uploads the old service filed went where this sorter would have put them.", ["agree": a.agree, "checked": a.checked]))).font(.system(size: 13.5)).foregroundStyle(PhotosTokens.ink2)
             }
         }
     }
@@ -133,7 +133,7 @@ struct DeskScreen: View {
                     VStack(spacing: 6) {
                         ForEach(byDest.prefix(8), id: \.0) { d, n in
                             HStack { Text(d).lineLimit(1); Spacer(); Text(PhotosFormat.number(n)).monospacedDigit().foregroundStyle(PhotosTokens.ink2) }
-                                .font(.system(size: Metrics.type(14)))
+                                .font(.system(size: 14))
                         }
                     }
                     Text(t("ios.photos.desk.moves_real", "Moves real files.")).deskNote()
@@ -215,7 +215,7 @@ private struct MoveRow: View {
                         .overlay(alignment: .bottomLeading) {
                             if r.kind == "video" {
                                 HStack(spacing: 2) { Image(systemName: "play.fill"); Text(r.duration_ms.map { PhotosFormat.duration($0 / 1000) } ?? "") }
-                                    .font(.system(size: Metrics.type(9), weight: .bold)).foregroundStyle(.white).padding(3)
+                                    .font(.system(size: 9, weight: .bold)).foregroundStyle(.white).padding(3)
                             }
                         }
                 } else {
@@ -226,26 +226,26 @@ private struct MoveRow: View {
             .frame(width: 48, height: 48)
             .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
             VStack(alignment: .leading, spacing: 3) {
-                Text(name).font(.system(size: Metrics.type(14.5), weight: .semibold)).lineLimit(1)
+                Text(name).font(.system(size: 14.5, weight: .semibold)).lineLimit(1)
                 HStack(spacing: 5) {
                     Text(SorterCategory.label(r.category))
-                        .font(.system(size: Metrics.type(11.5), weight: .semibold))
+                        .font(.system(size: 11.5, weight: .semibold))
                         .padding(.horizontal, 7).frame(height: 20)
                         .background(r.category == "unsure" ? style.accent.soft : PhotosTokens.surface2, in: Capsule())
-                    Image(systemName: "arrow.forward").font(.system(size: Metrics.type(10), weight: .bold)).foregroundStyle(PhotosTokens.ink3)
+                    Image(systemName: "arrow.forward").font(.system(size: 10, weight: .bold)).foregroundStyle(PhotosTokens.ink3)
                     if r.applied {
                         NavigationLink(value: PhotosRoute.folder(r.dest)) {
-                            Text(r.dest).font(.system(size: Metrics.type(13), weight: .medium)).lineLimit(1).truncationMode(.middle)
+                            Text(r.dest).font(.system(size: 13, weight: .medium)).lineLimit(1).truncationMode(.middle)
                                 .foregroundStyle(PhotosTokens.ink)
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel(t("ios.photos.go_to_folder", "Go to folder {name}", ["name": r.dest]))
                     } else {
-                        Text(r.dest).font(.system(size: Metrics.type(13))).lineLimit(1).foregroundStyle(PhotosTokens.ink2)
+                        Text(r.dest).font(.system(size: 13)).lineLimit(1).foregroundStyle(PhotosTokens.ink2)
                     }
                 }
                 Text(dupe ? t("ios.photos.same_as", "Same as {name}", ["name": r.now_path ?? r.reason.replacingOccurrences(of: "exact copy of ", with: "")]) : r.reason)
-                    .font(.system(size: Metrics.type(12.5))).foregroundStyle(PhotosTokens.ink3).lineLimit(2)
+                    .font(.system(size: 12.5)).foregroundStyle(PhotosTokens.ink3).lineLimit(2)
                 Text(r.applied ? SorterCategory.ago(r.at) : t("ios.photos.would_file", "would file, {when}", ["when": SorterCategory.ago(r.at)])).font(PhotosType.meta).foregroundStyle(PhotosTokens.ink3)
             }
             Spacer(minLength: 0)
@@ -265,7 +265,7 @@ struct DeskCard<Content: View>: View {
     @ViewBuilder var content: Content
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Label(title, systemImage: symbol).font(.system(size: Metrics.type(17), weight: .semibold))
+            Label(title, systemImage: symbol).font(.system(size: 17, weight: .semibold))
             content
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -280,7 +280,7 @@ struct TrailingIcon: LabelStyle {
 }
 
 extension Text {
-    func deskNote() -> some View { font(.system(size: Metrics.type(13.5))).foregroundStyle(PhotosTokens.ink2).fixedSize(horizontal: false, vertical: true) }
+    func deskNote() -> some View { font(.system(size: 13.5)).foregroundStyle(PhotosTokens.ink2).fixedSize(horizontal: false, vertical: true) }
 }
 
 // MARK: review deck
@@ -371,13 +371,13 @@ struct ReviewDeck: View {
                         Color.black
                         RemoteImage(it.key.flatMap { model.thumb($0, .preview) }, headers: model.headers, maxPixel: 1400, contentMode: .fit, placeholder: .black)
                         if it.kind == "video" {
-                            Image(systemName: "play.circle.fill").font(.system(size: Metrics.type(44))).foregroundStyle(.white.opacity(0.9))
+                            Image(systemName: "play.circle.fill").font(.system(size: 44)).foregroundStyle(.white.opacity(0.9))
                         }
                     }
                     .frame(height: 340)
                     .clipShape(RoundedRectangle(cornerRadius: PhotosTokens.rCard, style: .continuous))
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(it.name).font(.system(size: Metrics.type(15), weight: .semibold)).lineLimit(1)
+                        Text(it.name).font(.system(size: 15, weight: .semibold)).lineLimit(1)
                         Text([PhotosFormat.dateline(it.taken_at), it.make, it.size.map { PhotosFormat.bytes($0) }].compactMap { $0 }.joined(separator: " · "))
                             .font(PhotosType.meta).foregroundStyle(PhotosTokens.ink3)
                     }
@@ -410,7 +410,7 @@ struct ReviewDeck: View {
     @ViewBuilder func meters(_ it: SorterReview.Item) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text(t("ios.photos.what_the_model_sees", "What the model sees")).font(.system(size: Metrics.type(14), weight: .semibold))
+                Text(t("ios.photos.what_the_model_sees", "What the model sees")).font(.system(size: 14, weight: .semibold))
                 Spacer()
                 if review.value?.warming == true && it.scores == nil { ProgressView().controlSize(.small) }
             }
@@ -418,7 +418,7 @@ struct ReviewDeck: View {
             ForEach(0..<4, id: \.self) { i in
                 let v = it.scores.flatMap { $0.indices.contains(i) ? $0[i] : nil } ?? 0
                 HStack(spacing: 10) {
-                    Text(names[i]).font(.system(size: Metrics.type(13))).frame(width: 86, alignment: .leading)
+                    Text(names[i]).font(.system(size: 13)).frame(width: 86, alignment: .leading)
                     GeometryReader { g in
                         ZStack(alignment: .leading) {
                             Capsule().fill(PhotosTokens.surface2)
@@ -429,7 +429,7 @@ struct ReviewDeck: View {
                     Text("\(Int((v * 100).rounded()))%").font(PhotosType.meta).monospacedDigit().frame(width: 40, alignment: .trailing).foregroundStyle(PhotosTokens.ink2)
                 }
             }
-            Text(it.why).font(.system(size: Metrics.type(13))).foregroundStyle(PhotosTokens.ink3)
+            Text(it.why).font(.system(size: 13)).foregroundStyle(PhotosTokens.ink3)
         }
         .padding(16)
         .background(PhotosTokens.surface, in: RoundedRectangle(cornerRadius: PhotosTokens.rCard, style: .continuous))
@@ -446,7 +446,7 @@ struct ReviewDeck: View {
                         Spacer(minLength: 0)
                         if mine == c.key { Image(systemName: "checkmark").fontWeight(.bold) }
                     }
-                    .font(.system(size: Metrics.type(14), weight: .medium))
+                    .font(.system(size: 14, weight: .medium))
                     .padding(.horizontal, 12).frame(height: 46)
                     .foregroundStyle(mine == c.key ? PhotosTokens.primaryInk : PhotosTokens.ink)
                     .background(mine == c.key ? PhotosTokens.primary : PhotosTokens.surface, in: RoundedRectangle(cornerRadius: PhotosTokens.rControl, style: .continuous))
@@ -471,7 +471,7 @@ struct ReviewDeck: View {
                     RemoteImage(it?.key.flatMap { model.thumb($0, .small) }, headers: model.headers, maxPixel: 120, placeholder: PhotosTokens.tileEmpty)
                         .frame(width: 44, height: 44).clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(it?.name ?? t("ios.photos.photo_n", "Photo {id}", ["id": id])).font(.system(size: Metrics.type(14.5), weight: .medium)).lineLimit(1)
+                        Text(it?.name ?? t("ios.photos.photo_n", "Photo {id}", ["id": id])).font(.system(size: 14.5, weight: .medium)).lineLimit(1)
                         Text(cat == "trash" ? t("ios.photos.trash", "Trash") : SorterCategory.choices.first { $0.key == cat }?.folder ?? cat).font(PhotosType.meta).foregroundStyle(cat == "trash" ? PhotosTokens.danger : PhotosTokens.ink3)
                     }
                     Spacer()

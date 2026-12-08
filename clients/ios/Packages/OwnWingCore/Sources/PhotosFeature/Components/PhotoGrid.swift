@@ -1,7 +1,5 @@
 import SwiftUI
-#if canImport(UIKit)
 import UIKit
-#endif
 import OwnWingCore
 import OwnWingUI
 import PhotosCore
@@ -84,8 +82,7 @@ struct PhotoGrid: View {
 
     func relayout() {
         guard width > 0 else { return }
-        // the Mac: a window's layout (the web's desktop one) with Photos for Mac's 2 pt gutters
-        layout = AppleDevice.isMac ? GridLayout.make(items: items, width: width, view: view, phone: false, gutter: 2) : GridLayout.make(items: items, width: width, view: view, phone: true)
+        layout = GridLayout.make(items: items, width: width, view: view, phone: true)
         onLayout?(layout)
     }
 
@@ -123,12 +120,12 @@ struct Dateline: View {
         let when: String = layout.group == .month ? PhotosFormat.monthLine(takenAt) : section.packed && section.w < 300 ? PhotosFormat.datelineShort(takenAt) : PhotosFormat.dateline(takenAt)
         let title = section.key == -1 ? t("ios.photos.no_date", "No date") : place.map { t("ios.photos.place_and_date", "{place}, {when}", ["place": $0, "when": when]) } ?? when
         VStack(alignment: .leading, spacing: 1) {
-            Text(title).font(layout.group == .month ? .system(size: Metrics.type(15), weight: .semibold) : PhotosType.dateline).tracking(-0.2).foregroundStyle(PhotosTokens.ink).lineLimit(1)
+            Text(title).font(layout.group == .month ? .system(size: 15, weight: .semibold) : PhotosType.dateline).tracking(-0.2).foregroundStyle(PhotosTokens.ink).lineLimit(1)
             Text(section.key == -1 ? t("ios.photos.undated_section", "{photos} with no date in the file · set one from a photo's details", ["photos": PhotosFormat.count(section.count, "photo")]) : PhotosFormat.count(section.count, "item"))
                 .font(PhotosType.meta).foregroundStyle(PhotosTokens.ink3).lineLimit(1)
         }
-        .padding(.leading, layout.view == .list ? Metrics.gutter : (AppleDevice.isMac ? Metrics.gutter - 2 : 2))
-        .padding(.bottom, AppleDevice.isMac ? 6 : 8)
+        .padding(.leading, layout.view == .list ? Metrics.gutter : 2)
+        .padding(.bottom, 8)
     }
 }
 
@@ -164,7 +161,7 @@ struct Tile: View {
                 ZStack {
                     Circle().fill(selected ? style.accent.accent : Color.black.opacity(0.25)).frame(width: 22, height: 22)
                     Circle().strokeBorder(.white, lineWidth: selected ? 0 : 1.5).frame(width: 22, height: 22)
-                    if selected { Image(systemName: "checkmark").font(.system(size: Metrics.type(11), weight: .heavy)).foregroundStyle(style.accent.ink) }
+                    if selected { Image(systemName: "checkmark").font(.system(size: 11, weight: .heavy)).foregroundStyle(style.accent.ink) }
                 }
                 .padding(6)
                 .transition(.scale.combined(with: .opacity))
@@ -180,23 +177,23 @@ struct Tile: View {
         ZStack {
             if item.isVideo {
                 Text(PhotosFormat.duration(Int(item.duration)))
-                    .font(.system(size: Metrics.type(11), weight: .semibold)).monospacedDigit()
+                    .font(.system(size: 11, weight: .semibold)).monospacedDigit()
                     .foregroundStyle(.white).shadow(color: shadow, radius: 2)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing).padding(5)
             } else if item.isPrivate {
-                Image(systemName: "lock.fill").font(.system(size: Metrics.type(10), weight: .bold)).foregroundStyle(.white).shadow(color: shadow, radius: 2)
+                Image(systemName: "lock.fill").font(.system(size: 10, weight: .bold)).foregroundStyle(.white).shadow(color: shadow, radius: 2)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing).padding(5)
             }
             if item.isVideo || item.isLive {
-                Image(systemName: item.isVideo ? "play.fill" : "livephoto").font(.system(size: Metrics.type(10), weight: .bold)).foregroundStyle(.white).shadow(color: shadow, radius: 2)
+                Image(systemName: item.isVideo ? "play.fill" : "livephoto").font(.system(size: 10, weight: .bold)).foregroundStyle(.white).shadow(color: shadow, radius: 2)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading).padding(5)
             }
             if item.isFavorite {
-                Image(systemName: "heart.fill").font(.system(size: Metrics.type(10), weight: .bold)).foregroundStyle(.white).shadow(color: shadow, radius: 2)
+                Image(systemName: "heart.fill").font(.system(size: 10, weight: .bold)).foregroundStyle(.white).shadow(color: shadow, radius: 2)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading).padding(5)
             }
             if item.hasRaw {
-                Text(t("ios.photos.raw", "RAW")).font(.system(size: Metrics.type(9), weight: .heavy)).foregroundStyle(.white)
+                Text(t("ios.photos.raw", "RAW")).font(.system(size: 9, weight: .heavy)).foregroundStyle(.white)
                     .padding(.horizontal, 4).padding(.vertical, 1).background(.black.opacity(0.45), in: RoundedRectangle(cornerRadius: 3))
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing).padding(5)
             }
@@ -218,11 +215,11 @@ struct ListRow: View {
     var body: some View {
         HStack(spacing: 12) {
             RemoteImage(model.thumb(item.keyHex, .small), headers: model.headers, maxPixel: 150, placeholder: Color(hex: item.color))
-                .frame(width: AppleDevice.isMac ? 40 : 52, height: AppleDevice.isMac ? 40 : 52)
-                .clipShape(RoundedRectangle(cornerRadius: AppleDevice.isMac ? 5 : 8, style: .continuous))
-            VStack(alignment: .leading, spacing: AppleDevice.isMac ? 1 : 3) {
+                .frame(width: 52, height: 52)
+                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+            VStack(alignment: .leading, spacing: 3) {
                 Text(model.brief[item.id]?.name ?? (item.isUndated ? t("ios.photos.no_date", "No date") : PhotosFormat.datelineShort(item.taken)))
-                    .font(AppleDevice.isMac ? .body : .system(size: 15, weight: .medium)).foregroundStyle(PhotosTokens.ink).lineLimit(1)
+                    .font(.system(size: 15, weight: .medium)).foregroundStyle(PhotosTokens.ink).lineLimit(1)
                 Text(detail).font(PhotosType.meta).foregroundStyle(PhotosTokens.ink3).lineLimit(1)
             }
             Spacer(minLength: 0)

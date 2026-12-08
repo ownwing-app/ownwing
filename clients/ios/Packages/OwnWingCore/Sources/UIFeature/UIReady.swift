@@ -45,16 +45,7 @@ struct UIList: View {
         let settings = block.type == "settings"
         ScrollViewReader { proxy in
         Group {
-            #if os(macOS)
-            // the Mac: a grouped list is a grouped form, System Settings' boxed groups (brand.md § 11); a plain one the Mac's list
-            if style == "plain" && !settings {
-                List { rows(nodes, onEnd) }.modifier(ListStyle(style: style))
-            } else {
-                Form { rows(nodes, onEnd) }.formStyle(.grouped).scrollContentBackground(.visible)
-            }
-            #else
             List { rows(nodes, onEnd) }.modifier(ListStyle(style: style))
-            #endif
         }
         // (again as the rows arrive with the data)
         .task(id: UIDev.scrollEnd ? nodes.last?.id : nil) {
@@ -110,26 +101,25 @@ struct UIEmbeddedList: View {
         .environment(\.uiSettings, settings)
     }
 
-    /// The iPhone's measures, and on the Mac a grouped form's: 10 inside, 28 pt rows, an 11 pt semibold header, radius 12.
-    private static let inset: CGFloat = AppleDevice.isMac ? 10 : 16
-    private static let rowPadding: CGFloat = AppleDevice.isMac ? 6 : 11
+    private static let inset: CGFloat = 16
+    private static let rowPadding: CGFloat = 11
 
     private func section(_ b: UIBlock, _ c: UICtx) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            if let h = c.text(b, "header") { Text(verbatim: h).font(AppleDevice.isMac ? .subheadline.weight(.semibold) : .footnote).foregroundStyle(.secondary).padding(.horizontal, Self.inset).accessibilityAddTraits(.isHeader) }
+            if let h = c.text(b, "header") { Text(verbatim: h).font(.footnote).foregroundStyle(.secondary).padding(.horizontal, Self.inset).accessibilityAddTraits(.isHeader) }
             card(c.expand(b.children))
-            if let f = c.text(b, "footer") { Text(verbatim: f).font(AppleDevice.isMac ? .subheadline : .footnote).foregroundStyle(.secondary).padding(.horizontal, Self.inset) }
+            if let f = c.text(b, "footer") { Text(verbatim: f).font(.footnote).foregroundStyle(.secondary).padding(.horizontal, Self.inset) }
         }
     }
 
     private func card(_ nodes: [UINode]) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             ForEach(Array(nodes.enumerated()), id: \.element.id) { i, n in
-                UIListChild(node: n).padding(.horizontal, Self.inset).padding(.vertical, Self.rowPadding).frame(maxWidth: .infinity, minHeight: AppleDevice.isMac ? 28 : nil, alignment: .leading)
+                UIListChild(node: n).padding(.horizontal, Self.inset).padding(.vertical, Self.rowPadding).frame(maxWidth: .infinity, minHeight: nil, alignment: .leading)
                 if i < nodes.count - 1 { Divider().padding(.leading, Self.inset) }
             }
         }
-        .background(Palette.card, in: RoundedRectangle(cornerRadius: AppleDevice.isMac ? Metrics.cardRadius : 16, style: .continuous))
+        .background(Palette.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 }
 
@@ -187,8 +177,7 @@ struct UIRow: View {
                     .buttonStyle(.plain)
             }
         }
-        // the Mac's grouped form draws its own boxes
-        .uiIf(!AppleDevice.isMac) { $0.listRowBackground(Palette.card) }
+        .listRowBackground(Palette.card)
         .uiIf(!swipe.isEmpty) { $0.swipeActions(edge: .trailing, allowsFullSwipe: true) { UISwipeButtons(items: swipe, ctx: ctx) } }
         .uiIf(!lead.isEmpty) { $0.swipeActions(edge: .leading, allowsFullSwipe: true) { UISwipeButtons(items: lead, ctx: ctx) } }
     }
@@ -198,19 +187,17 @@ struct UIRow: View {
         let icon = ctx.text(block, "icon"), iconColor = ctx.color(block["iconColor"]) ?? ctx.accent
         let glyphColor = ctx.textColor(block["iconColor"]) ?? ctx.accentText
         let badge = ctx.text(block, "badge"), accessory = ctx.text(block, "accessory") ?? "none"
-        // the Mac's rows: a 28-32 pt image, a 20 pt glyph column, 8 apart (brand.md § 11)
-        let mac = AppleDevice.isMac
-        let image = mac ? 32.0 : 40.0
-        HStack(spacing: mac ? 8 : 12) {
+        let image = 40.0
+        HStack(spacing: 12) {
             if let leading = block.block("leading") {
                 // revision 3: a block where the icon or image would be, at most 40 × 40 points
                 UIBlockView(node: UINode(id: "leading", block: leading, ctx: ctx)).frame(maxWidth: image, maxHeight: image).clipped()
             } else if let src = ctx.text(block, "image"), !src.isEmpty {
                 UIImageBlock(block: UIBlock(type: "image", props: ["src": .string(src), "decorative": .bool(true)]), ctx: ctx)
-                    .frame(width: image, height: image).clipShape(RoundedRectangle(cornerRadius: mac ? 6 : 9, style: .continuous))
+                    .frame(width: image, height: image).clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
             } else if let icon {
                 if settings { IconChip(UIStyle.symbol(icon), color: iconColor) } else {
-                    Image(systemName: UIStyle.symbol(icon)).font(.system(size: Metrics.type(20))).foregroundStyle(glyphColor).frame(width: mac ? 20 : 28)
+                    Image(systemName: UIStyle.symbol(icon)).font(.system(size: 20)).foregroundStyle(glyphColor).frame(width: 28)
                 }
             }
             if let content = block.block("content") {
@@ -231,7 +218,7 @@ struct UIRow: View {
                 Text(verbatim: badge).font(.caption.weight(.semibold)).foregroundStyle(.white).padding(.horizontal, 7).padding(.vertical, 2).background(Color(.systemRed), in: Capsule())
             }
             switch accessory {
-            case "chevron": Image(systemName: "chevron.forward").font(.system(size: Metrics.type(13), weight: .semibold)).foregroundStyle(.tertiary).accessibilityHidden(true)
+            case "chevron": Image(systemName: "chevron.forward").font(.system(size: 13, weight: .semibold)).foregroundStyle(.tertiary).accessibilityHidden(true)
             case "check": Image(systemName: "checkmark").foregroundStyle(ctx.accentText).accessibilityHidden(true)
             case "info": Image(systemName: "info.circle").foregroundStyle(ctx.accentText).accessibilityHidden(true)
             default: EmptyView()
@@ -272,7 +259,7 @@ struct UIDetail: View {
                             UIImageBlock(block: UIBlock(type: "image", props: ["src": .string(image), "decorative": .bool(true)]), ctx: ctx)
                                 .frame(width: 84, height: 84).clipShape(Circle())
                         } else if let icon {
-                            Image(systemName: UIStyle.symbol(icon)).font(.system(size: Metrics.type(34))).foregroundStyle(.white)
+                            Image(systemName: UIStyle.symbol(icon)).font(.system(size: 34)).foregroundStyle(.white)
                                 .frame(width: 72, height: 72).background(ctx.color(block["iconColor"]) ?? ctx.accent, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
                         }
                         if let title { Text(verbatim: title).font(.title2.weight(.bold)).multilineTextAlignment(.center) }
@@ -332,7 +319,7 @@ struct UIButtonBlock: View {
                 // an icon-only button: one 20-point glyph in a 44 × 44 target, as on the web and Android
                 // (a bordered style draws its own padding around it)
                 if iconOnly {
-                    Image(systemName: UIStyle.symbol(icon)).font(.system(size: Metrics.type(20)))
+                    Image(systemName: UIStyle.symbol(icon)).font(.system(size: 20))
                         .uiIf(style == "plain" || style == "link") { $0.frame(minWidth: Self.target, minHeight: Self.target).contentShape(Rectangle()) }
                 } else { Label(label, systemImage: UIStyle.symbol(icon)) }
             } else { Text(verbatim: label) }
@@ -382,18 +369,16 @@ struct UIButtonBlock: View {
 }
 
 extension UIButtonBlock {
-    /// An icon-only button's target: 44 on a touch screen, a Mac toolbar button's 28.
-    static let target: CGFloat = AppleDevice.isMac ? 28 : 44
+    /// An icon-only button's target: 44 on a touch screen.
+    static let target: CGFloat = 44
 }
 
-/// A filled button's measures: the iPhone's 32 / 44 / 52, the Mac's push buttons 22 / 24 / 28 (brand.md § 11).
+/// A filled button's measures: 32 / 44 / 52.
 enum UIControlMetrics {
     static func height(_ size: ControlSize) -> CGFloat {
-        if AppleDevice.isMac { return size == .small || size == .mini ? 22 : (size == .large || size == .extraLarge ? 28 : 24) }
         return size == .small ? 32 : (size == .large ? 52 : 44)
     }
     static func padding(_ size: ControlSize) -> CGFloat {
-        if AppleDevice.isMac { return size == .small || size == .mini ? 10 : 14 }
         return size == .small ? 14 : 22
     }
 }
@@ -476,7 +461,6 @@ struct UISegmented: View {
             }
         }
         .pickerStyle(.segmented)
-        // no label: a Mac form would give the empty one a column of its own
         .labelsHidden()
     }
 }
@@ -540,9 +524,6 @@ struct UISheetBlock: View {
                 }
                 .environment(\.uiInSheet, true)
                 .environment(\.uiCtx, ctx)
-                #if os(macOS)
-                .frame(minWidth: 460, idealWidth: 520, minHeight: 360, idealHeight: 560)
-                #endif
                 .presentationDetents(Set(detents.isEmpty ? [.large] : detents.map { $0 == "medium" ? PresentationDetent.medium : .large }))
             }
     }
@@ -579,7 +560,7 @@ struct UIToolbarContent: ToolbarContent {
     }
 
     var body: some ToolbarContent {
-        ToolbarItem(placement: UISheetPlacement.close) {
+        ToolbarItem(placement: .topBarLeading) {
             if !close.isEmpty {
                 Button(t("ios.ui.close", "Close")) { ctx.fire(close) }
             }
@@ -591,20 +572,8 @@ struct UIToolbarContent: ToolbarContent {
                 Menu {
                     ForEach(Array(secondary.enumerated()), id: \.offset) { _, i in UIToolbarButton(item: i, ctx: ctx, inMenu: true) }
                 } label: { Image(systemName: "ellipsis").accessibilityLabel(t("ios.ui.more", "More")) }
-                .uiMacToolbarInk()
             }
         }
-    }
-}
-
-extension View {
-    /// A Mac toolbar item takes the system's label colour, never the screen's accent (macos.md § 4); the iPhone's bar keeps it.
-    @ViewBuilder func uiMacToolbarInk() -> some View {
-        #if os(macOS)
-        tint(Color.primary)
-        #else
-        self
-        #endif
     }
 }
 
@@ -620,7 +589,6 @@ struct UIToolbarButton: View {
         let spoken = badge?.spoken.map { "\(label), \($0)" } ?? label
         if let menu = item["menu"]?.list {
             Menu { UIMenuItems(items: menu, ctx: ctx) } label: { if let icon { Image(systemName: UIStyle.symbol(icon)).accessibilityLabel(label) } else { Text(verbatim: label) } }
-                .uiMacToolbarInk()
         } else {
             Button(role: ctx.text(item["role"]) == "destructive" ? .destructive : nil) { ctx.fire(UIScreenAction.list(item["action"]), owner: ctx.text(item["id"])) } label: {
                 if let icon {
@@ -632,7 +600,7 @@ struct UIToolbarButton: View {
             }
             .disabled(disabled)
             .modifier(UIShortcutModifier(keys: ctx.text(item["shortcut"])))
-            .uiIf(!inMenu) { $0.uiMacToolbarInk() }
+            .uiIf(!inMenu) { $0 }
         }
     }
 }
@@ -645,7 +613,7 @@ struct UIBadgeView: View {
         case .dot:
             Circle().fill(Color(.systemRed)).frame(width: 9, height: 9).accessibilityHidden(true)
         case .text(let s):
-            Text(verbatim: s).font(.system(size: Metrics.type(11), weight: .bold).monospacedDigit()).foregroundStyle(.white)
+            Text(verbatim: s).font(.system(size: 11, weight: .bold).monospacedDigit()).foregroundStyle(.white)
                 .padding(.horizontal, 5).frame(minWidth: 16, minHeight: 16)
                 .background(Color(.systemRed), in: Capsule())
                 .accessibilityHidden(true)
@@ -655,15 +623,9 @@ struct UIBadgeView: View {
 
 
 extension View {
-    /// A `primary` button: `UIProminentButtonStyle` on the iPhone; on the Mac the system's default push button
-    /// (`.borderedProminent` in the accent, its size from `.controlSize`, a rounded rectangle up to regular and a
-    /// capsule from large), its label in the ink the ink rule picks (macos.md § 6).
+    /// A `primary` button: `UIProminentButtonStyle`.
     @ViewBuilder func uiProminent(accent: Color, ink: Color) -> some View {
-        #if os(macOS)
-        buttonStyle(.borderedProminent).tint(accent).foregroundStyle(ink)
-        #else
         buttonStyle(UIProminentButtonStyle(accent: accent, ink: ink))
-        #endif
     }
 }
 

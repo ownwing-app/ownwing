@@ -109,9 +109,7 @@ struct PhotoListScreen<Head: View>: View {
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
-        #if os(iOS)
         .toolbar(selecting ? .hidden : .automatic, for: .tabBar)
-        #endif
         .task(id: model.generation) { await load() }
         .refreshable { await load(force: true) }
     }
@@ -168,43 +166,6 @@ struct ViewBar: View {
     @Environment(\.photos) private var style
 
     var body: some View {
-        #if os(macOS)
-        mac
-        #else
-        phone
-        #endif
-    }
-
-    #if os(macOS)
-    /// The Mac's: the system's segmented control for the four views and its − + for the size (Photos for Mac's zoom).
-    var mac: some View {
-        HStack(spacing: 8) {
-            Text(PhotosFormat.count(count, "item")).font(PhotosType.meta).foregroundStyle(PhotosTokens.ink2)
-            Spacer()
-            if view.family == .grid || view.family == .squares {
-                ControlGroup {
-                    Button { withAnimation(style.spring) { view = view.smaller } } label: { Image(systemName: "minus") }
-                        .disabled(view.smaller == view)
-                    Button { withAnimation(style.spring) { view = view.bigger } } label: { Image(systemName: "plus") }
-                        .disabled(view.bigger == view)
-                }
-                .fixedSize()
-            }
-            Picker(t("ios.photos.view.title", "View"), selection: Binding(get: { view.family }, set: { f in withAnimation(style.spring) { view = defaultView(f) } })) {
-                ForEach(GridView.Family.allCases) { f in
-                    Image(systemName: f.symbol).help(f.label).tag(f)
-                        .accessibilityLabel(t("ios.photos.view_label", "{label}: {note}", ["label": f.label, "note": f.note]))
-                }
-            }
-            .pickerStyle(.segmented)
-            .labelsHidden()
-            .fixedSize()
-        }
-        .padding(.horizontal, Metrics.gutter)
-    }
-    #endif
-
-    var phone: some View {
         HStack(spacing: 10) {
             Text(PhotosFormat.count(count, "item")).font(PhotosType.meta).foregroundStyle(PhotosTokens.ink2)
             Spacer()
@@ -215,7 +176,7 @@ struct ViewBar: View {
                     Button { withAnimation(style.spring) { view = view.bigger } } label: { Image(systemName: "plus").frame(width: 34, height: 34) }
                         .disabled(view.bigger == view)
                 }
-                .font(.system(size: Metrics.type(13), weight: .semibold))
+                .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(PhotosTokens.ink)
                 .background(PhotosTokens.surface, in: Capsule())
             }
@@ -225,7 +186,7 @@ struct ViewBar: View {
                         withAnimation(style.spring) { view = defaultView(f) }
                     } label: {
                         Image(systemName: f.symbol)
-                            .font(.system(size: Metrics.type(14), weight: .semibold))
+                            .font(.system(size: 14, weight: .semibold))
                             .frame(width: 40, height: 34)
                             .foregroundStyle(view.family == f ? PhotosTokens.primaryInk : PhotosTokens.ink2)
                             .background { if view.family == f { Capsule().fill(PhotosTokens.primary) } }

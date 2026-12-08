@@ -88,20 +88,7 @@ private struct ModalStack: View {
         .environment(\.uiInSheet, true)
         .modifier(UIModals(navigator: navigator, context: context))
         .tint(context.accent)
-        #if os(macOS)
-        // a Mac sheet: a form's width (420–560), its content's height up to a window's, resizable (macos.md § 7)
-        .frame(minWidth: 460, idealWidth: 520, minHeight: 360, idealHeight: 560)
-        #endif
     }
-}
-
-/// Where a sheet's Close goes: the iPhone's top bar, a Mac sheet's bottom trailing edge (Escape closes it).
-enum UISheetPlacement {
-    #if os(macOS)
-    static let close: ToolbarItemPlacement = .cancellationAction
-    #else
-    static let close: ToolbarItemPlacement = .topBarLeading
-    #endif
 }
 
 /// One screen of a navigator, made once.
@@ -188,7 +175,7 @@ struct UIScreenView: View {
             ToolbarItem(placement: .topBarLeading) { OwnWingHubButton(tint: ctx.accent, compact: (doc?.toolbar.count ?? 0) >= 2) }
         }
         if isRoot && inSheet {
-            ToolbarItem(placement: UISheetPlacement.close) { Button(t("ios.ui.close", "Close")) { model.back() } }
+            ToolbarItem(placement: .topBarLeading) { Button(t("ios.ui.close", "Close")) { model.back() } }
         }
         if let doc { UIToolbarContent(items: doc.toolbar.map { JSON.map($0.raw) }, ctx: ctx) }
         if isRoot && !inSheet && notifications != nil {
@@ -360,8 +347,7 @@ struct ToastView: View {
                     .padding(.leading, 6).contentShape(Rectangle())
             }
         }
-        // a Mac's small control size: 12 by 7 around an 11 pt line
-        .padding(.horizontal, AppleDevice.isMac ? 12 : 16).padding(.vertical, AppleDevice.isMac ? 7 : 10)
+        .padding(.horizontal, 16).padding(.vertical, 10)
         .background(.regularMaterial, in: Capsule())
         .shadow(color: .black.opacity(0.12), radius: 8, y: 2)
         .padding(.horizontal, 16)

@@ -29,15 +29,13 @@ recipe, the responsive rules) and ends with the checklist a web screen must pass
    - **iPhone**: `OwnWingUI`'s `Palette` (`Color(light:dark:)`); `List` / `Form` with
      `.insetGrouped`, `NavigationStack`, `.tint(Palette.accent)` on the shell, system materials for
      sheets.
-   **The Mac app**: [references/macos.md](references/macos.md), the rules from Apple's macOS HIG and WWDC25
-   (sidebar, toolbar, content, controls, sheets, menus, Settings), with `brand.md` § 11's levers.
 2. An app's frame (top bar, sidebar that opens and closes, search, avatar menu, phone header and
    tab bar): [references/app-shell.md](references/app-shell.md), the same parts and sizes in every
    app. Home (OwnWing's start page and the phones' hub, one screen) and the search across the
    apps: [references/home.md](references/home.md). The notifications (Home's inbox, each app's place, Settings › Notifications, the alerts): [references/notifications.md](references/notifications.md). A settings screen: the structure below, drawn as that reference says. A sign-in, waiting or
    error page: [references/brand-moments.md](references/brand-moments.md).
 3. Design it once for every system: the same parts, order, words and logic on the web, the
-   iPhone and Android (and the desktop apps where it applies), each in its own design language
+   iPhone and Android, each in its own design language
    (the web's grouped list, SwiftUI's, Material 3 Expressive's: on Android its icons, circle app
    marks, segmented lists and shape scale, never the iPhone's squircles or hairline cards), light and
    dark (owner, 2026-12-06: "everything should align with the Android design system").

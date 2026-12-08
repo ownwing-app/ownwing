@@ -67,9 +67,6 @@ public final class ContactsModel {
     var query = ""
     var path: [ContactsRoute] = []
     var sheet: ContactsSheet?
-    /// The Mac's card beside the list (macos.md § 1: fewer levels): the contact selected in the list. The iPhone
-    /// pushes the card instead.
-    var selected: String?
     var shareFile: ShareFile?
     /// the book a picked file goes into (the file picker is open when set)
     var importTarget: String?
@@ -137,14 +134,8 @@ public final class ContactsModel {
     /// goes back to Home (`homeReturn`).
     public func open(contact id: String) {
         sheet = nil
-        #if os(macOS)
-        // the Mac shows the card beside the list; the window's sidebar is the way back to Home
-        path = []
-        selected = id
-        #else
         path = [.contact(id)]
         homeReturn.open(depth: 1)
-        #endif
     }
 
     /// The item Home opened here, which goes back to Home when it closes (the stack's depth: `path`).
@@ -262,7 +253,6 @@ public final class ContactsModel {
             try await api.delete(c.id)
             say(t("ios.contacts.toast.deleted", "Deleted “{name}”", ["name": c.name]))
             if case .contact(let id) = path.last, id == c.id { path.removeLast() }
-            if selected == c.id { selected = nil }
             await refresh()
         } catch { fail(error) }
     }

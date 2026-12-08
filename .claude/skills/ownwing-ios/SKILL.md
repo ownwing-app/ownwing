@@ -1,6 +1,6 @@
 ---
 name: ownwing-ios
-description: "Changes the OwnWing iPhone app's core and its Mac twin (clients/ios/): fully native SwiftUI, the OwnWingCore package (OwnWingUI, Photos and Files modules), screens, tabs and sheets, sign-in and Face ID step-up, dev routes, Linux Core tests and Mac simulator screenshots or installs; the Mac app (OwnWingMac) built from the same screens. Use when a task touches clients/ios/ or a core module's Swift, or says iPhone, iOS, Mac app, macOS, SwiftUI, phone app, simulator, screenshot, Xcode. An extension's module (extensions/<id>/ios): ownwing-extension-ios; app icons: ownwing-icons."
+description: "Changes the OwnWing iPhone app's core (clients/ios/): fully native SwiftUI, the OwnWingCore package (OwnWingUI, Photos and Files modules), screens, tabs and sheets, sign-in and Face ID step-up, dev routes, Linux Core tests and simulator screenshots or installs from a Mac. Use when a task touches clients/ios/ or a core module's Swift, or says iPhone, iOS, SwiftUI, phone app, simulator, screenshot, Xcode. An extension's module (extensions/<id>/ios): ownwing-extension-ios; app icons: ownwing-icons."
 ---
 
 # The OwnWing iPhone app (core)
@@ -62,24 +62,6 @@ on the phone: [references/simulator.md](references/simulator.md).
   a view's `init` for a dev route (run it once from a `.task`).
 - New Swift files need no project edit (XcodeGen); don't commit `OwnWing.xcodeproj` or
   `clients/ios/Config.xcconfig`.
-
-## The Mac (every shared screen is also a Mac screen)
-
-The Mac app (target `OwnWingMac`, decision 0018) draws the same screens, so a change here is a Mac change too.
-It must read as a first-party Mac app, not the iPhone stretched: follow `ownwing-design` › `references/macos.md`
-(Apple's macOS rules: window, sidebar, toolbar, content, controls, sheets, menus, Settings) and `brand.md` § 11 (the
-shared levers). In practice:
-
-- **Sizes through the levers**, never a bare number: `.system(size: Metrics.type(15))` (the Mac's mapping),
-  text styles (`.body`, `.subheadline`) where they fit, `Metrics` for radii, padding, gutters and control
-  heights (Mac values built in), `SegmentedPicker` (the system's control on the Mac).
-- **A settings-like screen is `GroupedList { Section … }`** (a grouped `Form` on the Mac), never
-  `List {…}.listStyle(.insetGrouped)`. A list of things is a plain full-width list with Mac row heights
-  (28 single-line, 40–44 two-line).
-- **A Mac-only difference** goes behind `Platform.isMac` / `#if os(macOS)` or into `OwnWingUI/Platform.swift`;
-  the iPhone's drawing never changes. Words that name the device have a `_mac` twin (`AppleDevice.isMac`).
-- **Look at both**: `mac.sh sim` for the iPhone and `mac.sh mac-shot` (with `OWNWING_DEV_WINDOW=900x600` for a
-  small window, `--dark`) for the Mac, beside the matching Apple app.
 
 ## Read when
 

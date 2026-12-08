@@ -1,4 +1,3 @@
-#if os(iOS)
 import Foundation
 import OwnWingCore
 import CryptoKit
@@ -276,4 +275,3 @@ enum BackupFailure: LocalizedError {
         }
     }
 }
-#endif

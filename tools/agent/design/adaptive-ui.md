@@ -3,8 +3,9 @@
 Status: **accepted** (owner, 2026-12-03, choices in § 9); L1, the specification, is done
 (2026-12-03): `packages/contracts/ui/README.md` makes § 2–§ 7 exact. Workstream L of the launch
 (`tools/agent/design/workspace.md`). Builds on the extension contract (`tools/agent/design/extensions.md`).
-The next generation is `tools/agent/design/adaptive-ui-next.md` (accepted 2026-12-06, decision 0017). It covers
-compiled-code fidelity on SwiftUI, Compose, WinUI 3 and the web, one Rust UI core, and motion as data.
+The next generation's study is `tools/agent/design/adaptive-ui-next.md` (decision 0017), now the reading material of
+NativeServe, a separate framework (decision 0020). OwnWing's renderers are the web's, SwiftUI on the iPhone and Compose
+on Android (decision 0021).
 
 The owner's brief (2026-12-03): an extension ("More apps") must update without a new version of the
 iPhone or Android app: the extension's server describes its screens, and the apps draw them with

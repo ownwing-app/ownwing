@@ -1,7 +1,5 @@
 import SwiftUI
-#if canImport(UIKit)
 import UIKit
-#endif
 import OwnWingCore
 import OwnWingUI
 import PhotosCore
@@ -156,7 +154,7 @@ struct PersonCard: View {
                 .overlay { if picked { Circle().strokeBorder(style.accent.accent, lineWidth: 4) } }
                 .opacity(person.hidden == true ? 0.5 : 1)
             Text((person.name ?? "").isEmpty ? t("ios.photos.add_a_name", "Add a name") : person.name!)
-                .font(.system(size: Metrics.type(14), weight: .semibold))
+                .font(.system(size: 14, weight: .semibold))
                 .foregroundStyle((person.name ?? "").isEmpty ? PhotosTokens.ink3 : PhotosTokens.ink).lineLimit(1)
             Text(PhotosFormat.number(person.count ?? 0)).font(PhotosType.meta).foregroundStyle(PhotosTokens.ink3)
         }
@@ -181,7 +179,7 @@ struct PersonScreen: View {
             VStack(alignment: .leading, spacing: 14) {
                 FaceCircle(face: person.face, size: 120).shadow(color: .black.opacity(0.12), radius: 12, y: 6)
                 TextField(t("ios.photos.add_a_name", "Add a name"), text: $name)
-                    .font(.system(size: Metrics.type(34), weight: .bold)).tracking(-1)
+                    .font(.system(size: 34, weight: .bold)).tracking(-1)
                     .focused($editing)
                     .submitLabel(.done)
                     .onSubmit { Task { await saveName() } }

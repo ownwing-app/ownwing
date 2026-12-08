@@ -29,9 +29,9 @@ What its screens keep, on the web, the iPhone and Android alike:
   closed, and full screen dark and light (`./ownwing ext preview pomodoro`, Playwright screenshots); the iPhone with
   `tools/scripts/agent/mac.sh sim --route ext/pomodoro`; Android with `PomodoroShotsTest`. The pictures live in
   `docs/screenshots/pomodoro/`.
-- **Its Store listing follows its screens**: a change to `src/screens.ts`, `src/live.ts`, `scripts/demo-data.mjs`, the
-  icon or the manifest makes `store/` stale (`pomodoro-listing` fails); make it again with `ownwing-store-listing`
-  (`tools/scripts/store-listing/make.sh extensions/pomodoro`) before committing, unasked.
+- **Its listing follows its screens**: a change to `src/screens.ts`, `src/live.ts`, `scripts/demo-data.mjs`, the
+  icon or the manifest makes `store/` stale (`pomodoro-listing` fails); make it again with `ownwing-app-listing`
+  (`tools/scripts/app-listing/make.sh extensions/pomodoro`) before committing, unasked.
 
 Then, as the change needs: `ownwing-extension-screens` (blocks, expressions, actions), `ownwing-design` (the app
 shell, tokens, the spacing checklist), `ownwing-i18n` (its words), and finish with `ownwing-workflow`.

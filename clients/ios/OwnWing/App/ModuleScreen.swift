@@ -9,8 +9,7 @@ import RemindersFeature
 import ContactsFeature
 import UIFeature
 
-/// One module: its native screens once OwnWing has connected it. Full screen on the iPhone (RootView's
-/// cover), the detail of a Mac window beside its sidebar (Mac/MacWindow.swift).
+/// One module: its native screens once OwnWing has connected it, full screen (RootView's cover).
 struct ModuleScreen: View {
     let module: ModuleID
     @Environment(AppModel.self) private var app
@@ -50,12 +49,8 @@ struct ModuleScreen: View {
             }
         }
         .id("\(module.rawValue)-\(app.generation[module] ?? 0)")
-        #if os(iOS)
         // a swipe from the left edge of its first screen: Home, following the finger
         .modifier(ModuleEdgeSwipe(depth: depth) { app.goHome() })
-        #else
-        .environment(\.moduleDepth, depth)
-        #endif
         // "‹ Home" (its long press) and the avatar menu's All apps; this screen presents the launcher
         .environment(\.ownwingApps, launcherApps)
         // a pick in the launcher opens once it has gone, so nothing stays stacked under the app
@@ -94,8 +89,7 @@ struct ModuleScreen: View {
 
 extension View {
     /// What every module reads from the app around it: Home, where it was opened at, Contacts' "See their photos",
-    /// and the avatar menu's account (`openAccount`: OwnWing's Settings, a sheet on the iPhone, the Settings window on
-    /// the Mac).
+    /// and the avatar menu's account (`openAccount`: OwnWing's Settings, a sheet).
     func moduleContext(_ app: AppModel, openAccount: @escaping @MainActor () -> Void) -> some View {
         environment(\.goHome, GoHomeAction { app.goHome() })
             .environment(\.moduleEntry, app.openEntry)

@@ -12,11 +12,13 @@ The product's state. An install's own state (what's deployed where, its open ite
 - **Sign-in:** OwnWing's OpenID Connect is the only one, on the web (code + PKCE) and the phones
   (native flow, rotating refresh token, token exchange); sensitive actions take a step-up.
 - **Clients:** iPhone app (in App Store review; also built on a Mac with
-  `clients/ios/scripts/install-on-iphone.sh`), Android (Kotlin, Material 3 Expressive), the Mac app
-  (the iPhone's code in a native macOS target, decision 0018; `mac.sh install-mac`), the Windows sync app. Not built yet: signed Mac/Windows downloads, F-Droid, the in-app updaters.
+  `clients/ios/scripts/install-on-iphone.sh`), Android (Kotlin, Material 3 Expressive), and the web apps, which are
+  what a computer uses (decision 0021, 2026-12-08); Files mounts on a computer over WebDAV
+  (`docs/computers.md`). Not built yet: F-Droid, the in-app updaters.
 - **Launch prep:** Product Hunt on Monday 2026-12-07; Discord https://discord.gg/jek3qUzUzv. The
-  public repo is published from this private one as one clean commit by `local/release/publish.sh`
-  (the owner's process); private stays the dev home.
+  public repo is published from this private one; from 0.2.0 each release is a new commit and tag on top
+  of the public history (`local/release/publish.sh --append --tag vX.Y.Z`, the owner's process;
+  `runbooks/release.md`); private stays the dev home.
 - **Checks:** run locally first (`tools/scripts/agent/checks.sh`); GitHub Actions runs after each push.
   iPhone builds go through a Mac (`tools/scripts/agent/mac.sh`). Memory `local-checks`, `ios-builds`.
 - **Open source:** MIT (`LICENSE`, since 2026-12-04; AGPL-3.0 before), user docs in `docs/`, community files at the root. The
@@ -26,11 +28,11 @@ The product's state. An install's own state (what's deployed where, its open ite
 
 - **The launch** (`design/workspace.md`, accepted 2026-12-03, ADR 0011): Calendar, Reminders,
   Contacts and Notes as core apps, every Files phase, Photos' family features, app passwords, one
-  search, a native Android app, Mac and Windows sync apps, the App Stores and GitHub releases, then
+  search, a native Android app, the App Store and GitHub releases, then
   Product Hunt; MCP for coding agents (`design/mcp.md`). **Workstreams A–K built and merged
   2026-12-03**, every check area green, the iPhone app builds; marks, the launch film
   (`docs/launch/film/`) and every string in 50 languages done. Left: run the Android app, the new
-  iPhone screens and the Windows app on real devices; the owner's steps (GitHub signing secrets
+  iPhone screens on real devices; the owner's steps (GitHub signing secrets
   in `docs/releasing.md`, the Apple App Group and Keychain Sharing for the iPhone's extensions,
   F-Droid submission, the fresh public history, Product Hunt); TestFlight's public link and the
   App Store are set aside past the launch (owner, 2026-12-04): Apple's reviewer needs a reachable
@@ -57,6 +59,8 @@ The product's state. An install's own state (what's deployed where, its open ite
 
 Newest first; git log has the detail.
 
+- **2026-12-08** · 0.2.0: OwnWing's clients are the web apps, the iPhone app and the Android app (decision 0021); the
+  Mac app and the Windows sync app are gone, a computer uses the web and mounts Files over WebDAV (`docs/computers.md`).
 - **2026-12-06** · Pomodoro (`extensions/pomodoro`, a focus timer with tasks, stats, an idle screen, the
   accessory and a live activity) is the example extension and the template `./ownwing ext new` copies.
 - **2026-12-03** · The core is OwnWing, Photos and Files; every other app is an extension

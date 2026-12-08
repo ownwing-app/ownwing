@@ -25,7 +25,6 @@
 27htytfb	{what} kalıcı olarak silindi
 2aizasbu	Bu gün
 2atgkypq	Azizler Günü
-2avbaon5	Eşitlemeyi duraklat
 2axu4ebl	Öğeler arasında gezin (Shift ile genişlet)
 2b3gw6j5	Tabloyu düzenle
 2b66s4gq	OwnWing sizi oturum açtıramadı
@@ -74,7 +73,6 @@
 2ji6a7xv	OwnWing hesabınız, her OwnWing uygulaması ve telefonu için tek oturum açmadır. Sunucunuzda çalışır ve sakladığı hiçbir şey ondan dışarı çıkmaz.
 2jtuucej	Diğer Cihazlardan Çıkış Yap
 2jx4xb2h	İzin veriliyor
-2jxzrtoa	Kamera rulonuzu sunucunuzda tutun
 2jyc73mx	{tool} aracılığıyla
 2k4rae46	Kilitli notlar parmak izi veya yüz tanıma ister. Bu bir kilittir, şifreleme değil: sunucu notlarınızı okuyabilir.
 2kfhvcp7	Görüntü modelinin gördüğü şekliyle kediler ve köpekler.
@@ -131,7 +129,6 @@
 2wsjbyrh	OwnWing için kamera erişimi kapalı. Bunun yerine bir fotoğraf seçin ya da Ayarlar'dan açın.
 2wwu7t4t	Sık açtığınız notları sabitleyin: her listenin en üstünde kalırlar.
 2x64dlyc	İndirmeler
-2xg2bv76	Bu Mac'in OwnWing oturumu kapatıldı. Yeniden oturum açın.
 2xikgc2r	Takvim
 2xpwa7jw	İncelenecekler'de bekleyen yok. Sıralayıcı her şeyden emindi.
 2xqb63wg	Burada tutmak için bir fotoğrafta kalbe dokunun.
@@ -140,7 +137,6 @@
 2xz2ivx4	{total} fotoğraf ve video: {trash} tanesi çöp kutusunda, {rest} tanesi silindi
 2ycdccty	Gösteriliyor
 2yg3xidz	Öncelik
-2ynxb6ki	OwnWing adresiniz: oturum açtığınız adres, örneğin https://ownwing.example.com.
 2ypwcc6f	Oturum açma jetonu
 2yqrfh7w	{n, plural, one {# fotoğraf dosyalandı} other {# fotoğraf dosyalandı}}
 2z2gbofl	Çevrimdışı · {time} tarihinde güncellendi
@@ -154,7 +150,6 @@
 323lfi5u	Albüme ekle
 325ktdmb	Yıldızla (S)
 32pqk6sh	Her zaman
-33f7pd73	OwnWing, hızlı oturum açmayı yalnızca bunu kanıtlayabilen bir cihazdaki OwnWing uygulamasından kabul eder (App Attest).
 33qbb4tc	Bu günlerde
 344b5nf3	bir kişi
 345s2o27	Rabat'a gezi
@@ -209,7 +204,6 @@
 3gkdy7pd	Birden fazla çekilmiş {n} an. Photos her birinin en iyisini işaretledi: önce favori olan, sonra en keskin olan. Bunun yerine başka bir fotoğrafa dokunarak onu tutabilirsiniz.
 3heaozpa	Takeout ZIP'i (yalnızca Keep yeterli) veya bir notun .json dosyası.
 3hhj4jc3	Bu siz değilseniz, Oturum açma ve güvenlik bölümünden oturumu kapatın.
-3hhx64l7	Eşitlemeyi sürdür
 3hraxwpl	Albüm içindeki herkes için silinir. İnsanların eklediği fotoğraflar kendi kitaplıklarında kalır.
 3hwjec7i	Her uygulama {name} verilerini sunucunuzdaki bir klasöre dışa aktarır.
 3iguoln2	{count, plural, one {Bugün bir yıl önce} other {Bugünden # yıl önce}}
@@ -243,7 +237,6 @@
 3of7bbxq	Grup · {n, plural, one {# kişi} other {# kişi}}
 3oydjs3p	− Sütun
 3ozrx7yc	{count} bildirim daha
-3pfkghaw	Mac ile aynı
 3pgv465x	Açık
 3pkd772n	Yeni bağlantı ve iki adımlı kodları kapat
 3pl5rsl2	Henüz uygulama yok. OwnWing yöneticiniz hangi uygulamaları alacağınızı seçer.
@@ -281,7 +274,6 @@
 3ulhsbo6	Sürüm
 3ulldhoc	Çöpte {size} yer kaplıyor
 3va3kihx	Links yalnızca ev ağında ve tailnet'te çalışır. Adres bir kez gösterilir.
-3vpekrr7	Mac Dil Ayarları
 3wh2gho5	Bağlantı, sunucunuza erişebilen herkes için çalışır.
 3wli755s	Türüne göre
 3xaslqzp	{season, select, spring {İlkbahar {year}} summer {Yaz {year}} other {Sonbahar {year}}}
@@ -316,7 +308,6 @@
 46e7bm6y	Bağlantıyı kaldır
 46redxv2	URL
 46sgp3cw	{total} içinden {done}
-46tuxjv5	Bu Mac'te bildirim alınsın mı?
 46wvelvd	Uygulama
 476y3trv	bir hafta içinde
 47a7sha2	Sınıflandırıldı
@@ -385,7 +376,6 @@
 4mizmdbx	Bu etkinlik silinsin mi?
 4mkk3qq2	Çöp kutusunda
 4mo6767h	{count, plural, one {# hikâye} other {# hikâye}}
-4mwvzgjx	Bu PDF burada açılamıyor. Başka bir uygulamada açmak için paylaşın.
 4nl5hfuh	Yıldızla
 4o3elsji	Bir bağlantının parolası 4 ila 256 karakter olmalı.
 4o4j5hjt	Kullanıcı adı
@@ -517,7 +507,6 @@
 5mh26vcb	Bayrağı kaldır
 5mlwqxzw	Ayrıntıları kapat
 5mnhby4s	Vazgeç
-5mnztobh	Görünüm, burada ve web'de her uygulama için tek bir ayardır. Sistem Ayarları'nda Hareketi Azalt açık olduğu için OwnWing sabit kalır.
 5mx32wuh	Bu o kişi
 5nfvkydt	Fotoğraf bulunamadı
 5ngn5pmc	Alıntı
@@ -673,7 +662,6 @@
 6mwivbyb	{name} içinde oluştur
 6mzp55qz	Tarihsiz
 6n3cbhkk	Tüm {n} tanesi
-6n7z3msj	Bu Mac'in henüz bir OwnWing anahtarı yok. Bir kez şifrenizle oturum açın.
 6o3hkuut	Bu ayarlar her cihazda sizindir.
 6o7pzrvr	Elektronik tablo
 6oidcmqw	Dosyaya kaydedildi. Orijinal korunur; Geri dön onu geri getirir.
@@ -684,7 +672,6 @@
 6orc22yr	Alice'in iPhone'u
 6p6fmtgq	Tek kişide birleştirildi
 6pevbyya	İki adımlı kodlar kapatılsın mı?
-6prlgbxx	{unlock} OwnWing'i açar; {unlock} başarısız olursa Mac'in parolası kullanılır. OwnWing, beş dakika uzakta kalınca kilitlenir.
 6qi2d63c	Serbest
 6qr5e3vo	Kilit, siz kimliğinizi onaylayana kadar bir notu gözden uzak tutar. Bu şifreleme değildir: sunucunuzu yöneten kişi yine de okuyabilir.
 6rcj3gg3	"{address}" tam bir https adresi değil (# bölümü ve boşluk olmamalı).
@@ -705,7 +692,6 @@
 6uue4v7m	Ad yok
 6uzmhueq	Listeden kaldır
 6v6q3o5a	Kimsede yok, bu yüzden kimse oturumu kapatılmaz.
-6vgyurre	Bu Mac'e kaydedildi · sunucunuz bekleniyor
 6vkevcns	Notları içe aktar
 6vqwzyxo	Hızlı bakış
 6vstddis	Arşivden çıkar
@@ -897,7 +883,6 @@ abaxdfnr	Daha küçük
 abelashm	{generic, select, yes {{date} tarihinde bir cihazda oluşturuldu} other {{date} tarihinde {device} üzerinde oluşturuldu}}{synced, select, yes { · eşitleniyor} other {}}
 abkoob6v	Yedekle
 abyaojws	Bu telefondan yalnızca sunucunun şu anda sahip olduğunu doğruladığı şeyleri siler. Gerisi kalır.
-ac54nan2	Mac ile aynı: OwnWing için Sistem Ayarları'nda seçtiğiniz dili izler. OwnWing hesabım da hesabınız için seçtiğiniz dilde çalışır; böylece bu Mac ile web aynı dili kullanır.
 acgbrczi	Takvim, Hatırlatıcılar ve Kişiler'iniz OwnWing'den, {username} olarak oturum açmış.
 acib2va5	Tarayıcıda oturum açtığınız adres. OwnWing'i çalıştıran kişi size söyleyebilir.
 acirmias	Parmak izi ile giriş yap
@@ -905,7 +890,6 @@ acl4kh7z	Yeni Rol
 aclpjhw7	{days, plural, one {# gün} other {# gün}}
 acrh7dsn	{count, plural, one {# öğe} other {# öğe}} yıldızı kaldırıldı
 ad7ae4ts	 · {n} etiketli
-adhyrneb	OwnWing'den Çıkış Yap
 adqt5v5p	iş
 adxne6n4	Bir yorumu yalnızca yazan kişi silebilir.
 adzyyl6n	Henüz uygulama parolası yok.
@@ -970,7 +954,6 @@ asekzrr5	Sözleşmeler
 at7b2l7u	Ayarlar · {app}
 atnii6zt	{title} · Files
 atrs2fta	{host} adresindeki bir tarayıcıda aynı hesap: siteleriniz ve yeni geçiş anahtarları.
-atx24p6h	Kenar çubuğunu göster
 atyrqlut	{app} uygulamasına erişim için OwnWing yöneticinizden isteyin.
 au4llp6t	Tüm Kişiler vCard olarak
 aucxjld7	Sizin olduğunuzu doğrulayın · OwnWing
@@ -992,7 +975,6 @@ awfslfmt	Saat: {n}
 awhaor5m	Sunucuda bir sorun oluştu.
 awvviret	Videolar mobil veriyle
 awy6ex6k	Sunucunuzdaki gerçek dosyalar. Burada, Files'ta, ağ paylaşımında veya terminalde yapılan değişikliklerin hepsi aynı dosyalara yansır. Yeni ve değişen dosyalar kendiliğinden alınır; tam tarama her şeyi bir kez daha denetler. Küçük resimler ve video kopyaları yeniden oluşturulabilir; katalog favorileri, albümleri, kişileri ve geçmişi tutar.
-axer7v64	Her telefon, iPad veya Mac kendi oturumudur; kişinin hesap sayfasında listelenir.
 axesnhgp	Yedeklemek için fotoğraflarınıza erişime izin verin.
 axeuxpqd	WhatsApp adı
 axubrg7b	Her fotoğraf, sıralayıcının kaydedeceği gibi, yılının klasörüne (Kamera için ayının da) gider.
@@ -1067,8 +1049,6 @@ biozxsfb	{what} kalıcı olarak silinsin mi?
 bjastwqw	Bu fotoğraf
 bjmpdvn3	alan, kota, disk, kullanım, dolu, boyut
 bjndobpw	“{name}” iptal edilsin mi?
-bjr7fcnc	Otomatik, Mac'i izler. Seçim, bu Mac'te ve web'de her OwnWing uygulaması için geçerlidir.
-bjtdrlqz	Kendi sunucunuz için yerel bir uygulama: her ekran bu Mac'te çizilir ve yalnızca sunucunuzla iletişim kurar.
 bjy7gshm	Bu tarayıcıdaki uyarılar
 bkf6rgss	Kelimeler
 bkmiunco	En az {n} karakter
@@ -1152,7 +1132,6 @@ c3i4sbik	Tablo
 c3sdt6fs	OwnWing sizi gönderen temsilciyi tanımıyor ya da bir aydır kullanılmadı. Temsilciden yeniden bağlayın.
 c3wcuj23	Kimlikler
 c424ck2j	{n, plural, one {# sunucunuzda doğrulanmadı} other {# sunucunuzda doğrulanmadı}}
-c46yrv6i	Bu Mac'te şu tarihten beri
 c4bsfizp	Bilgi
 c4fhllm3	Kitaplığınız hikâye olarak anlatılır: yıllar önce bu tarih, uzak geziler, fotoğrafların paylaştığı anlar, kişiler, mevsimler ve yıllar.
 c4k4ujdm	{size} yer aç
@@ -1215,7 +1194,6 @@ cjnm24y4	{method} ile oturum açın
 cjocukoq	Düzenle (E)
 cjpwqntg	Dosya veya klasörleri bu sayfanın herhangi bir yerine bırakın ya da:
 ck4aefd2	çok fazla deneme; {seconds} sn sonra yeniden deneyin
-ckdgbm5j	OwnWing ile oturum açmak yerine parola isteyen takvim, kişiler ve dosya uygulamaları için. Cihaz başına bir tane; her biri bir kez gösterilir. Bu Mac'in kendi Takvim, Hatırlatıcılar ve Kişiler uygulamaları Ayarlar › Bu Mac bölümünde ayarlanır.
 ckjh64vc	{place}, {when}
 ckmy3dvz	Bu hesap duraklatıldı. OwnWing yöneticinize danışın.
 ckmztkkk	Alt görevleri de silinir.
@@ -1265,7 +1243,6 @@ cvniolxe	Bu anının artık fotoğrafı yok.
 cvnrv4qf	Aramayı temizle
 cvswfxex	Benim Sürücüm çöp kutusuna taşınamaz.
 cw3bs5fs	Konum
-cwisjymo	OwnWing yanıt vermiyor. Bu Mac sunucunuza ulaşabiliyor mu?
 cwljj5ik	Bu hesabı telefonunuzun veya bilgisayarınızın kendi takvim uygulamasına (CalDAV) bu adresle, kullanıcı adınızla ve OwnWing hesabınızdan bir uygulama parolasıyla ekleyin.
 cwlso3nt	{what} sürücünüzün dışına çıkıyor.
 cwqbjuu4	Bunun için {biometry} gerekiyor, ancak bu iPhone OwnWing anahtarını oluşturamadı. Şifrenizle oturum açtıktan sonra yeniden deneyin.
@@ -1292,6 +1269,7 @@ d2mly5gr	Dosya adından tarih
 d34i7yi6	Sunucu dolu
 d37jutyp	{actor}, {subject} hesabını yeniden etkinleştirdi
 d3ortynj	Kullanılamıyor · OwnWing
+d3xrousa	Her tarayıcı ve sizin adınıza oturum açmış OwnWing uygulaması bulunan her iPhone, iPad veya Android telefon.
 d4fmxnhd	En iyisini tut, {n} tanesini çöpe at
 d5hxqqj5	Ad Soyad
 d5phamei	{name} kişisinin her uygulamada neler yapabileceği.{soon, select, yes { "Yakında": bu uygulama henüz herkesin şeylerini ayrı tutmuyor. Erişimi kaydedilir ve o özellik gelince başlar.} other {}}
@@ -1416,7 +1394,6 @@ e2ddortw	Kasa ve içindekiler paylaşılamaz veya bağlanamaz.
 e2yfe224	Tarihi ayarla
 e34bkaix	Adınızı ve kullanıcı adınızı OwnWing yöneticiniz belirler. Kullanıcı adınız, yeni bir cihazda parolanızla birlikte yazdığınız addır.
 e47g7e32	Kamera Yüklemeleri'ne geri koy
-e4t752y5	Diğer tüm tarayıcılarınız ve OwnWing uygulamalarınız. Bu Mac'in oturumu açık kalır.
 e4tyxv35	{n, plural, one {# etiket sonraya saklandı: incelemeden uygulayın} other {# etiket sonraya saklandı: incelemeden uygulayın}}
 e4ywv46i	Telefonunuzun ya da bilgisayarınızın Kişiler veya Hesaplar ayarlarında bu adres ve kullanıcı adınızla bir CardDAV hesabı ekleyin. Parola için OwnWing'de (Oturum açma ve güvenlik, Uygulama parolaları) Kişiler için bir uygulama parolası oluşturun.
 e57un7mr	Burada, uygulamada açılır
@@ -1481,7 +1458,6 @@ ehfdsr5q	Kilitli notlar için OwnWing ile yeniden kontrol gerekir. Bu şifreleme
 ehueskjy	Saat
 ehwnjv6m	Hazır · {left}
 ehyvsw3b	Düzelt
-ehzx2yw3	Bu dosyayı bu Mac'te açın, sonra Keychain Access'te güvenin.
 ei6b4dna	Dizin yeniden oluşturulsun mu?
 eibdbyxa	Kendi adres defterleri
 eicnrnwc	{name} rolünü sil
@@ -1597,7 +1573,6 @@ fcfp7vbc	{type} buraya gider
 fck4vg45	Etiketlendi
 fcldfvdc	kamera bilgisi yok
 fco3ytrl	Bekleyen yok. Sıralayıcı her şeyden emindi.
-fcxvtkap	Bu Mac'de {biometry} değiştiği için OwnWing bir kez daha şifre istiyor.
 fd2n2u6t	Özetleniyor…
 fd7rnjsz	Oluşturduğunuz gruplar burada görünür.
 fda6jmrb	Önizleme başlangıcı gösterir. Tamamı için dosyayı indirin.
@@ -1651,7 +1626,6 @@ fna6dihj	{folder} klasörüne konur, sıralayıcı dosyalamadığı sürece orad
 fnpmi3sn	Tamamlananları gizle
 fnwu3vci	{app} uygulamasına geri dönülemiyor
 foopo63h	Meşgul
-fosuplgp	Kasa, siz olduğunuzu doğrulayana kadar kilitli kalır, sonra bu Mac'de {minutes} dakika açık kalır. Dosyaları hiçbir zaman Son Kullanılanlar, Yıldızlılar veya aramada görünmez.
 fp6oejwn	Bu sürüm geri yüklensin mi?
 fpbyfcpd	{count, plural, one {{what}, # dosyaya yazıldı} other {{what}, # dosyaya yazıldı}}
 fpfwlsfc	OwnWing'i açın, Files'a oturum açın, sonra yeniden paylaşın.
@@ -1759,7 +1733,6 @@ gil7opaa	Listeden birini seçin.
 git2vftg	Gözat
 giutawnf	Aile listesini evdeki herkes görür.
 gj3hjt5f	Otomatik açık
-gj3pocpe	OwnWing oturumu bu Mac'in anahtarlığında tutar. Sunucu adresini Ayarlar'da değiştirin.
 gj4ue2xe	İndir (D)
 gjcvmb3n	{device} üzerinde {browser}
 gjfrgt2x	Önizleme
@@ -1777,6 +1750,7 @@ gluavf2p	Burada kullanılabilir kamera yok. Bunun yerine fotoğraflarınızdan s
 gm3rd67o	herkese açık (PKCE)
 gm3yaj7s	Siz ve hesabı bir yöneticiye ait olan herkes.
 gm4btufa	Biri sizi davet ettiğinde burada görünür.
+gm7cyea3	Her iPhone, iPad veya Android telefondaki uygulama; kilidi (Face ID, Touch ID veya parmak izi) uygulamada ayarlanır.
 gmals5xr	"{name}" bir uygulamanın kendi klasörü için ayrılmıştır.
 gmbs66mt	{tool}  {value}
 gmop35hr	Henüz seninle hiçbir şey paylaşılmadı.
@@ -1834,6 +1808,7 @@ h2g4kopl	{count, plural, one {Bu fotoğraf çöp kutusuna taşınsın mı?} othe
 h2jo7n3g	Aboneliği iptal et
 h2l7fb2v	İlk bağlantı kaybolduysa ya da süresi dolduysa yeni bir davet bağlantısı oluşturun.
 h2mznwho	Fotoğrafları, kişileri, yerleri ara
+h2v4y4p5	Her telefon veya iPad kendi oturumudur ve kişinin hesap sayfasında listelenir.
 h37nhxu5	Dosya adı
 h3jtv6yk	Oturum açmak için geçiş anahtarı ya da parola yeniden gerekir.
 h3ntlm5x	Mem veya grafik
@@ -1853,7 +1828,6 @@ haq5p45k	{folder} klasörüne taşı
 hascp335	{count, plural, one {# yükleme tamamlandı} other {# yükleme tamamlandı}}
 hauny26l	Bu iPhone'daki {items} sunucunuzda güvende.
 hb3o4em2	Fotoğraflarınız ve videolarınız OwnWing kapalıyken bile kendi sunucunuza gider. Buradan bir fotoğrafı silmek, oradan silinmesi anlamına gelmez.
-hb7jakww	Şifre bu Mac'de, {biometry} arkasında saklanır.
 hbbj5u3o	Fotoğraflar kitaplığında kalır.
 hbodkw2l	Yalnızca korumalı sitelerin izin listesi vardır.
 hcnxzx3w	Proxy'nizin sunduğu bir ana makine; hiçbir zaman OwnWing''in kendi ana makinesi veya proxy''nin yönetim sayfası olmaz. Yöneticiler başlangıç için açabilir; diğerlerini sonra seçin, sonra parçacığını proxy'nize yapıştırın.
@@ -1873,7 +1847,6 @@ hexehepo	{amount}k
 hfnnkbyy	Sunucunuzdaki herkes için oturum açmalar, uygulama açılışları ve kişilerdeki her değişiklik.
 hg53ogp2	Gruplar
 hgal2hxt	“{q}” ile eşleşen kişi yok.
-hgbrdsgk	Safari, bu Mac için yeni bir uygulama parolası içeren bir profil indirir. Sistem Ayarları › Genel › Cihaz Yönetimi bölümünde yükleyin.
 hguv5usw	Bir adres girin, örneğin ownwing.example.com.
 hhbwonoe	Alice'in Mac'i
 hhq2qlyn	Temsilci sizi, kaydetmediği bir adrese yönlendirmek istedi; bu yüzden OwnWing burada durdu.
@@ -1961,7 +1934,6 @@ i5j6tonm	En az 8 karakter. Kısa bir cümle hatırlaması kolaydır.
 i5mutcwc	Oluştur
 i5qswmlv	iris
 i6jhzmcc	Yedeklemede bir sorun çıktı
-i6vpyg56	Bu pencereyi kapatabilirsiniz. OwnWing dosyalarınızı hazırlıyor.
 i7e3t2ew	Bu not burada değil veya sizinle paylaşılmamış.
 i7ne4vih	Izgara görünümü
 iamv3r4h	Bu iPhone'da bildirim alınsın mı?
@@ -1986,6 +1958,7 @@ ievqop64	İki adımlı kodları aç
 iexczago	{mm} mm
 ifcpqsyr	{name} için yeni oturum açma bağlantısı
 ifji4gj5	{actor}, {app} uygulamasını değiştirdi
+ifrs7nsm	Her telefon veya iPad kendi oturumudur ve kişinin hesap sayfasında listelenir.
 ifyq3n4r	Dosyalarınızda bunu bulamadım.
 ig556cot	“{name}” bağlantısı kesilsin mi?
 igimbr7m	Dosyayı aç
@@ -2104,9 +2077,7 @@ jajwkozs	bir ödeme kartı numarası
 jaomdhom	Tümünü geri getir
 jaw32mg6	Paylaşım kaydedildi
 jbilc5fx	Zorunlu
-jbs2kfya	Görünüm, burada ve web'de her uygulama için tek bir ayardır. Animasyonlar bu Mac içindir.
 jbwdfpv6	Kendi listeleri
-jbwyarbm	OwnWing yalnızca {unlock} ile açılır, asla Mac'in parolasıyla açılmaz (çok fazla yanlış denemeden sonra da yine çalışır). OwnWing, beş dakika uzakta kalınca kilitlenir.
 jc5jhdxh	Fonetik soyad
 jck7omlx	Ayarlanmadı
 jckttumb	takvim, kişiler, hatırlatıcılar, CalDAV, CardDAV, telefon eşitleme
@@ -2118,7 +2089,6 @@ jdm6ndp3	Android Uygulamalarıyla Eşitle
 jdynhu4x	Oturumu kapat
 je24e4f4	Böyle bir cihaz yok.
 je4vxfmu	İmzalama anahtarı
-jep4shgx	Oturum açılmadı
 jf2f4k3r	Temmuz 2019
 jfba7b4f	Verdiği uygulamalar
 jfbzvrzb	Bu klasörü indir (ZIP)
@@ -2137,7 +2107,6 @@ jgyzsdwr	OwnWing hesabı
 jhbgnovk	Ara
 jhitvpkb	{name} ile bağlı
 jhokmxzw	Amerika Birleşik Devletleri
-ji2gtaaz	{host} bulunamadı. Adresi ve bu Mac'in sunucunuza erişebildiğini kontrol edin.
 jicaallz	OwnWing fotoğraflarınıza ekleme yapamıyor. Ayarlar › OwnWing › Photos bölümünden izin verin.
 jicf5dfo	Favorilerden çıkar
 jihoihlx	Geri koy
@@ -2151,7 +2120,6 @@ jjl3pkvs	Belki bu kişi de
 jjlehhfr	Fotoğraflar yükleniyor
 jjselhza	Bir notu {biometry} arkasında tutmak için menüsünden kilitleyin.
 jjtgukmb	Bu iPhone'daki her uygulamadan çıkış yapılır. Yeniden oturum açmanız gerekir.
-jjz7z3ym	Mac parolasını kullan
 jk54nxjm	Bilinmeyen uygulama {app}.
 jkpiz442	Önce sor
 jksqkv2p	Aile kitaplığına taşındı
@@ -2161,7 +2129,6 @@ jl4fzfp2	parola
 jlbgrpbm	{name} kişisinin telefonunun kamerasıyla tarayın ya da bağlantıyı gönderin. Yalnızca bir kez, {until} tarihine kadar çalışır.
 jldqtksy	Kilidi aç
 jlgw4mvg	Bu kısayollar
-jloawobf	Her OwnWing uygulaması için tek dil, bu Mac'te ve web'de. Otomatik, her cihazın kendi dilini izler.
 jlpnl6xr	İstemci gizli anahtarı
 jlxeeo3c	Kendi dosyalarınızdan, sunucunuzdaki bir modelin yanıtladığı sorular. Hiçbir şey dışarı çıkmaz.
 jm3ohiwz	Bir grubun uygulamaları, kendi uygulamalarının üstünde gelir.
@@ -2270,7 +2237,6 @@ kd4zktga	Fotoğraflarınızda görüntü modelinin gördüğü kediler ve köpek
 kdbboxud	Sonsuza kadar saklanıyor
 kdelqh5p	Okundu olarak işaretle
 kdvkheeh	Photos'a kaydet
-kegr7hcs	Oturumu kapat…
 kezjkbco	Cumhuriyet Günü
 kf6furgt	Arşiv: {folder}
 kfcmnprb	{quota} içinden
@@ -2287,7 +2253,6 @@ kh6c2jg7	Paylaş…
 kh6vtanq	Bu dosyada özetlenecek kelime yok.
 khcqjupq	Kapalı: kimse ona oturum açamaz ve içindeki herkesin oturumu kapatılır. Herkes için hazır: her kişinin şeylerini ayrı tutar; kapalıyken yalnızca sahibi kullanabilir.
 khri7v34	Depolama: {figures}
-khroi7h2	OwnWing adresi
 kijqg3tp	Evernote
 kiv3nvhb	Takvim, Hatırlatıcılar veya Kişiler izniniz yok.
 kjeqau7x	{name} hesabı askıya alınsın mı?
@@ -2450,9 +2415,7 @@ lppzwvep	Sunucunun modellerine ulaşılamıyor: türler, kopyalar ve öneriler �
 lpwo5pom	Henüz bir şey yok
 lpykz2si	Uygulamaya ulaşılamadı.
 lq643f5b	Kataloğu yedekler, yeniden tarar, eski çöp kutusunu boşaltır ve yedekleri günde bir kez budar.
-lqdueoo6	Bu Mac'de Touch ID ayarlanmamış.
 lqi5jynn	{agent} uygulamasına dönülüyor…
-lqnfnsyb	Dosyalarınız hazırlanıyor…
 lqrb3ilh	OwnWing yanıt vermiyor. Bu cihaz sunucunuza ulaşabiliyor mu?
 lquiuhkf	sosyal profil ekle
 lrfvegpl	Sizin için henüz burada bir şey yok
@@ -2528,7 +2491,6 @@ mctcpx2a	Fişler
 mcwmkpyt	Koyu
 md2z433q	Tek bir ZIP için bu çok fazla. Klasörlerini birer birer indirin.
 mdfq7jdz	{app} uygulamasında oturum açın · OwnWing
-mdgkz7nh	Bu PC'deki klasörler
 mdmopzkb	İndirmek için Photos'u açın
 mdxf7iwo	Dosya isteği
 me3djlhm	Kılavuzlar
@@ -2588,7 +2550,6 @@ mq6uyzsc	Şarj olmayı bekliyor · {left}
 mqlncin3	Arşiv klasörü
 mrhsayij	{kind, select, you {Duraklatılmışken oturum açmayı denediniz} named {{subject} duraklatılmışken oturum açmayı denedi} other {Duraklatılmış bir hesap oturum açmayı denedi}}
 mrmyfrjl	Tümünü sıfırla
-mruujus4	OwnWing bunu denetler, sonra {unlock} arkasında bu Mac'te kalır. Yeniden oturum açmak bir bakışa indirgenir.
 mrwbyzyd	Bildirimler sistem ayarlarında kapalı.
 msalwrr5	Bağlantıyı Paylaş
 msgjlb5v	Bu anı sakla
@@ -2714,7 +2675,6 @@ no6kzk6f	Gizli Anahtarı Kaldır
 nopqje5z	adres ekle
 noql33gl	Cihaz
 nov2hsvn	Sunucuda ./ownwing ca komutunu çalıştırın. Veri klasörüne ownwing-root-ca.crt yazar.
-np7bmeum	Bu Mac'te yazıldı. OwnWing'in verdiği adresi kullanmak için temizleyin.
 nppej4d6	{age} yaşına giriyor
 npqjbas4	Sıra
 nprwzje6	Eksik
@@ -2734,7 +2694,6 @@ ns4oc26w	OwnWing oturumu bu iPhone'un anahtarlığında tutar. Sunucu adresini A
 nsbhzxbs	Arşivlenen fotoğraflar klasörlerinde kalır ama kitaplık zaman çizelgesinden çıkar.
 nslcuu3s	Kaydırılmış tarih
 nsq2proh	{kind, select, on_this_day {Bu gün · bugün için seçildi} trip {Gezi · bugün için seçildi} season {Mevsim · bugün için seçildi} year {Yıl · bugün için seçildi} theme {An · bugün için seçildi} other {Kişi · bugün için seçildi}}
-ntefdg4r	Git
 ntfffern	Yeni klasör…
 ntfkmqk3	Gövde
 nture5xs	Takvim ve Kişileri Eşitle
@@ -2769,7 +2728,6 @@ nzs6ogox	Her tarihi kaydır
 o2ia6g75	Geri
 o2rv2cul	Özetle
 o2y3vpin	Bu adresi kullan
-o32dglpl	Kişi seçilmedi
 o3bv4pue	Uygulama sizi kendisine ait olmayan bir adrese yönlendirmek istedi, bu yüzden OwnWing burada durdu. Bir yönetici yönlendirme adreslerini OwnWing › Tek oturum açma bölümünden kontrol edebilir.
 o3c5vmld	Bu belge gösterilemiyor
 o3fc7phi	Sunucunun kendi ağında: OwnWing birini düşürmesini söylediği yer (POST …/auth/events).
@@ -2954,7 +2912,6 @@ pcf6vald	Artık burada değil.
 pcldsbpt	Tarihler
 pco33ozt	Sunucunuza ulaşılamadı
 pdd4uvh7	Alman Birliği Günü
-pdowflwl	Bunun için {biometry} gerekiyor, ama bu Mac OwnWing anahtarını oluşturamadı. Şifrenizle oturum açtıktan sonra yeniden deneyin.
 pdtxog4l	Turuncu
 pdwcdcgz	Depolamayı sınırla
 pdzf3r77	Birinden çıkış yapmak onun OwnWing oturumunu sonlandırır, bu yüzden yeniden oturum açması gerekir. Bir tarayıcıda, zaten açık olan bir uygulama süresi dolana kadar kendi oturumunu korur.
@@ -2971,7 +2928,6 @@ pg5pk5b4	{name} için seçenekler
 pgix3ok3	Önce OwnWing ile kim olduğunuzu doğrulayın.
 pgmjgcmc	{m} dk
 pgootbpq	Kamera: {make}.
-pgsk57bz	Bu Mac
 pgtuuwwz	Belge tara
 pgx6uxxv	Klasörlerinizden öğrenildi: daha önce görmediği {held} fotoğrafta {accuracy}% doğru; bunların %{share} için emin (emin olduğunda {precision}% doğru).
 pgy2vspe	Kapalı: oturum açmış olsanız bile kimse giremez.
@@ -2985,7 +2941,6 @@ pjd3wskc	{title} sütununu yeniden boyutlandır
 pjf2acpb	iPhone'dan da sil: iOS onay ister; bunlar bu iPhone'da 30 gün boyunca Son Silinenler'de kalır.
 pjfncfde	En iyisini sakla, {count} tanesini çöpe at
 pjgf6qac	Hanenizde Takvim veya Hatırlatıcılar'ı henüz açan başka kimse yok.
-pjnqpcfy	Bu Mac'teki her uygulamanın oturumu kapanır. Yeniden şifrenize veya {unlock} yöntemine ihtiyacınız olacak.
 pjp2hyni	Bunu {host} için server bloğuna ekleyin (Nginx Proxy Manager'da: Hosts › Proxy Hosts › {host} › Edit › Advanced › "Custom Nginx Configuration") ve kaydedin. O zamana kadar site korunmaz.
 pk2ms6t6	Henüz albüm yok. Kitaplıkta fotoğraf seçip Albüme ekle komutunu kullanın.
 pkwsl6qi	{n, plural, one {# fotoğraf yeniden denenecek} other {# fotoğraf yeniden denenecek}}
@@ -3051,13 +3006,11 @@ py537osd	Fotoğraflardan
 pynq2vsb	Hesap
 pypd576c	Bu albüm boş. Kitaplıkta fotoğraf seçip Albüme ekle komutunu kullanın.
 pyslzyw2	Seçilen fotoğraflar
-pyvzi2va	Bu Mac'teki hesaplar
 pyxwz6d6	Kendi sunucunuzdaki fotoğraf kitaplığınız, düz dosyalar üzerinde çalışır. SigLIP2 ve InsightFace sunucunuzda çalışır; hiçbir şey sunucudan ayrılmaz.
 pyzkoknr	Gizli anahtar
 pze4ndnt	Yanıt yok
 pzwfsx7n	Önce İnsanlar'da kişilere ad verin.
 pzx677yp	Gizli
-q22mn6mg	Parolalar kodları saklar ve bu Mac'te doldurur. Başka bir cihazdaki kimlik doğrulayıcı için QR kodunu tarayın veya anahtarı yazın.
 q25427jp	Geziler
 q2f4634r	{n, plural, one {Photos'tan # öğe okunamadı.} other {Photos'tan # öğe okunamadı.}}
 q2g2icj6	CSV olarak dışa aktar
@@ -3132,7 +3085,6 @@ qk3zxtbb	Yeni misiniz? Gönderilen davet bağlantısını açın.
 qkgkbzc7	Her yıl
 ql2gfadv	Parola korumalı belgeler gösterilemez
 ql6srioy	Safari, bu iPhone için yeni bir uygulama parolasıyla bir profil indirir. Bunu Ayarlar'dan kurun; Mac'te de aynı şekilde çalışır.
-qlh54d6n	Mac'inizin parolası
 qlrtkqyq	Diğer tüm tarayıcılarınızın ve OwnWing uygulamalarınızın yeniden oturum açması gerekir. Bu iPhone oturum açık kalır.
 qlv42maa	Dramatik
 qm2hrqq7	Tüm {n} satır
@@ -3185,7 +3137,6 @@ qyveitrh	Notlarınız sunucunuzdaki bir veritabanında, resim ve dosyaları yan�
 qywcgjdi	İptal (Esc)
 qywtwjuw	Hesabımı oluştur
 qz7izn4n	Bu parolayı kullanan uygulamalar artık oturum açamaz.
-qzejcts2	OwnWing klasörünü aç
 qzgikxr5	Biri
 qzh5k7eh	Henüz daha eski sürüm yok.
 qznnatsf	Bir zamanlayıcı bittiğinde ya da bir şey dikkatini istediğinde.
@@ -3230,7 +3181,6 @@ rclgdzox	Anma Günü
 rcquulp5	Notlar, tüm notlar
 rcqyqhya	baba
 rcxcq5s7	Resmi tatiller ve doğum günleri salt okunur takvimler olarak gösterilir. Bu ayarlar her cihazda sizindir.
-rcztujbq	Etkinlikleriniz, hatırlatıcılarınız ve kişileriniz bu Mac'in kendi uygulamalarında; böylece uyarılar çalar ve Siri onları bilir. OwnWing uygulamasının kendi modülleri buna ihtiyaç duymaz.
 rdbgjedy	siz gizli olarak işaretlediniz
 rdfvf36v	Herkes kendi özel fotoğraf ve dosyalarına sahip olur. Her kişinin hangi uygulamalara sahip olacağını siz seçersiniz.
 rdkiyaq5	Gruba bir ad verin.
@@ -3311,7 +3261,6 @@ rutbunzp	Eşitle
 rv5mbj5g	Önce bir adres defteri ekleyin.
 rvdzsasd	Dosyalarınız, kendi sunucunuzda.
 rvi6twfy	Bu telefonda tut
-rvilaskp	OwnWing'den çık
 rvjf4xyv	Kopyalandı
 rvrqodiz	Buraya yeni klasör
 rw2hkffx	{name}, OwnWing Photos çöp kutusunda
@@ -3321,7 +3270,6 @@ rwub5az6	{name} neler yapabilir, değiştir
 rx2u5owl	Etiket ekleyin, sonra Enter
 rxft2p3p	Tek kullanımlık bir bağlantı {name} kişisinin yeni bir parola seçmesini sağlar. Siz oturumunu kapatmadıkça eski parolası bu zamana kadar çalışmaya devam eder.
 rxlk4cez	Video hazırlanıyor…
-rxnanuad	Oturum açıldı
 rxnik5zr	Yalnızca izin verdikleriniz; oturum açmalarını siz yönetirsiniz.
 ry2hpigx	Uygulama yok
 ry6gtv4e	Arama ve YZ
@@ -3338,7 +3286,6 @@ s3n633fh	Başlangıç
 s3nuekuf	Hiçbir zaman dolmasın
 s3oxtplp	Yedekleneceği kendi kitaplığı yok
 s3r7bgs7	Tümünü kopyala
-s4e2hmxf	Kenar çubuğunu gizle
 s4wwgivk	{count, plural, one {Burada # öğe} other {Burada # öğe}}
 s53feu3b	Ekleyebileceğiniz bir adres defteriniz yok.
 s55amr6f	tarih YYYY-MM-DDTHH:MM:SS biçiminde olmalı
@@ -3444,14 +3391,11 @@ suw2joio	{reason} (Live Photo {id})
 suwspqjd	Files açılamıyor
 sva2dlt5	Böyle bir öğe yok.
 sva55qv5	Geçiş anahtarını kaldır
-sviguk2z	{name} ({device})
 svkxjsey	{how} ile oturum açıldı
 svqvjtsc	İki adımlı kodlar açık. Parolayla oturum açma artık bir kod ister.
 svwmrc3x	Başka bir klasöre kopyala, kes ve yapıştır
 svzgqiuz	Albüm kaldırılır, ona oluşturulmuş paylaşım bağlantıları da silinir. Fotoğrafları kitaplığınızda ve klasörlerinde kalır; hiçbir dosyaya dokunulmaz.
-sw2vmwjj	macOS her uygulamanın kendi dilini olmasına izin verir: Sistem Ayarları › Genel › Dil ve Bölge › Uygulamalar.
 swpqfbpz	Fotoğraflarına erişim yok
-swrosnuu	Sizin olarak oturum açmış her tarayıcı ve OwnWing uygulamalı her iPhone, iPad veya Mac.
 swt6ikus	Bu adres bu uygulamaya ait değil.
 swthann4	{actor} bir rolü sildi
 swtiqinq	geçerli bir tarih değil
@@ -3474,7 +3418,6 @@ t3xcg6c3	Zaten burada
 t42ctfmh	Çok fazla deneme. {minutes, plural, one {bir dakika} other {# dakika}} bekleyin.
 t42v3xnz	Yıldızla veya yıldızı kaldır
 t43q6wpo	Solar: 480 Design, Creative Commons Attribution 4.0 lisansı altında.
-t43xats3	OwnWing bu Mac'de oturumu yeni bir biçimde açıyor. Bir kez daha oturum açın; uygulamalarınız da izler.
 t4ei3pv5	Gelişmiş
 t4goqtnp	Silinen notlar {days, plural, one {# gün} other {# gün}} boyunca burada kalır.
 t522yc35	Adres Defterini Sil
@@ -3590,7 +3533,6 @@ u2ksbmqj	bir geçiş anahtarı
 u2oe33hb	Depolama
 u2r2bnl7	Bunlar iPhone'unuzda ama artık OwnWing Photos'ta değil: OwnWing Photos çöp kutusunda ya da silinmiş. Yer aç bunlara dokunmaz.
 u2rs3pcw	Bağlantı
-u2sxepk2	Oturum aç…
 u323bzms	Sözleşme
 u36c5nbg	{name} artık uygulamalarınızı kullanabilir
 u3prdzyg	Sürüm geçmişi
@@ -3631,7 +3573,6 @@ ubtdbig3	{n, plural, one {# gün} other {# gün}} önce
 ucjk224l	Henüz not yok
 ucsllfry	Favorilerden kaldırıldı
 ucvb2vkv	Sahibinin notları hiçbir zaman silinmez.
-udjuz4gh	Hesabınız…
 udskssxd	İncelenecek'te {n} tane. Tek tek, her biri için modelin görünümüne bakarak inceleyin ya da aşağıdan birkaçını seçip Şu şekilde kaydet'i seçin.
 udtd27dr	Şimdi değil
 udv3dii5	Photos'taki kişi
@@ -3657,7 +3598,6 @@ uk3ua756	Notlar · OwnWing ile
 ukrfhwt3	Live Photo: oynatmak için LIVE'a basılı tutun. Hareket dosyası onunla birlikte taşınır.
 uktfwd3k	{name}, geçerli klasör
 ukxf7o3e	"{name}" çöp kutusunda.
-ul27feph	{lock} ve şifre, OwnWing'i bu Mac'te güvende tutar. Geçiş anahtarları, iki adımlı kodlar ve cihazlar her yerde OwnWing hesabınızdır.
 ul7afhbf	çakışma: koru ya da değiştir
 ulcrgcwa	Harita, {n, plural, one {# yer} other {# yer}}
 uljilm2s	Reddet
@@ -3863,7 +3803,6 @@ w3aaojzk	@{username} · {kind}
 w3gibvdi	{apps} · henüz kullanılmadı
 w3mehw45	Bir tarih
 w3vj5hvr	“{name}” ve hatırlatıcıları silinsin mi?
-w3zttjik	Oturum açtığınızda hesabınız, uygulamalarınız ve bu Mac'in ayarları burada görünür.
 w42frjl3	Duraklatıldı: yüklemeler Kamera Yüklemeleri'nde kalır.
 w4hkjrch	henüz analiz edilmedi
 w4rkdzoe	{name} sizi {event} etkinliğine davet etti
@@ -3927,7 +3866,6 @@ wjxgkhvy	Mizahi görseller ve grafikler
 wkc5y4rz	Dosyaya kaydet
 wkccsfo4	Bu tür dosya için önizleme yok.
 wkuq6hdg	Telefonunuzda Yedekleme'yi açın ya da kitaplık klasörünüze fotoğraf ekleyin; burada görünürler.
-wkvslhnf	Adres https:// ile başlar
 wl6psalg	{folder} içinde “{name}” oluşturuldu
 wldycr7n	Paylaşımı durdur
 wlhlzaxv	Yeni liste
@@ -3948,7 +3886,6 @@ woiyqtzt	Bir temsilci kaydedildi: {name}
 wozqixxy	{count, plural, one {Silinen fotoğraflar # gün tutulur} other {Silinen fotoğraflar # gün tutulur}}
 wpg4mniy	Juneteenth
 wpqedyuh	Yeni parola
-wq24spq6	Her telefon, iPad veya Mac kendi oturumudur ve kişinin hesap sayfasında listelenir.
 wq3pwlmm	Yalnızca {percent}% alan kaldı.
 wq3xppmh	Önce hesabı devam ettirin.
 wqcdwc4c	GB
@@ -4029,7 +3966,6 @@ xbzle6gu	Canlı
 xcgzmygp	Yeni uygulama parolası
 xci5qazy	Bağlantı, sahip olan herkes için hemen çalışmaz. Fotoğraflara dokunulmaz.
 xcx33vr7	Eskisi hemen çalışmayı bırakır: .env dosyasında yenisi olana kadar {app} kimseyi oturum açtıramaz.
-xcyehlas	OwnWing'e ulaşılamıyor: yeniden deneniyor
 xdbattpk	Sor
 xddv3d6t	{folder} klasörüne
 xdonggn4	azalan sıraya göre sıralı
@@ -4121,7 +4057,6 @@ xynazkxu	Ben ({name})
 xz7c6ias	Görseller
 xzk66p2m	Kanada
 xzmahwst	Çekildiği haliyle, düzenleme yapılmamış fotoğraf. Live Photos hareketlerini korur.
-xzwz3t66	Bu pencereyi kapatın ve OwnWing simgesinden yeniden oturum açmayı seçin.
 xzybxriq	{subjectYou, select, yes {Hesabınız} other {{subject}}} için yanlış bir {method, select, totp {kod} other {parola}}
 y26blqhq	Fotoğrafı Değiştir
 y2c2fsn2	sarı
@@ -4159,14 +4094,12 @@ yckqqxqd	Sonra her uygulama onu siler.
 ycksyt22	Şimdilik yalnızca siz.
 yckyhxpq	Son zamanlarda eklediğiniz, değiştirdiğiniz veya açtığınız şeyler.
 ydefyike	{count} taşı
-ydfdqdca	Her iPhone, iPad veya Mac'teki uygulama; kilidi (Face ID, Touch ID veya parmak izi) uygulamada ayarlanır.
 ydfronrn	{item} kaldır
 ydk5sil4	Yalnızca okuma, yalnızca görmesine izin verir, değiştirmesine asla.
 ydu3nbm4	Yüklemenin boyutu eşleşmiyor; yeniden başlatın.
 ydxhtvyj	{when} tarihinde değişti
 ye45nu7o	Bu {device}
 yegtckc5	Onların Photos'unu aç
-yeifypgg	Windows için OwnWing, Windows 10 (1809) veya sonrasında çalışır.
 yeijfpai	Kare
 yety7drx	{name} sizinle “{item}” öğesini paylaştı
 yf3uutcn	Yeni Grup…
@@ -4286,11 +4219,9 @@ zcvydl3o	Yedekleme fotoğraflarınızı göremiyor
 zcz2a4xb	OwnWing açılıyor
 zdx5v2og	Yeni hatırlatıcı
 zdzijw7j	Yedekleme sunucunuza ulaşamıyor
-zehkc65i	Diğer tüm tarayıcılarınız ve OwnWing uygulamalarınızda yeniden oturum açmanız gerekir. Bu Mac'in oturumu açık kalır.
 zeini5g4	Genel
 zejjajn5	Şuna göre sırala
 zel6h7mh	Henüz paylaşılan albüm yok. Bir tane oluşturun ve evinizden ya da tüm aileden kişileri davet edin.
-zesjyomy	OwnWing şifrenizi yazmak yerine. Bu Mac'te, {unlock} arkasında kalır.
 zetmfrio	Açılıyor…
 zexmojur	iCloud Anahtarlığı geçiş anahtarı
 zf3m56m5	{who}, {item} öğesini değiştirdi
@@ -4334,7 +4265,6 @@ zmpxp7ek	{time} saatine kadar açık
 zmr4abeq	Siteye bir ad verin.
 zndt4axe	Parçacığı kopyala
 znqgyndb	Photos'ta sizinle paylaşılan henüz bir şey yok. Kendi kitaplığınızın olması gerekiyorsa OwnWing'i yöneten kişiye sorun.
-znvk7hll	Bu Mac'teki her uygulamanın oturumu kapanır. Yeniden oturum açmanız gerekir.
 zo3pj2lm	Model uyanıyor; görünümü birkaç saniye içinde gelir.
 zo3pw4a5	Adınızı girin.
 zo5b4yea	Favorilere Ekle

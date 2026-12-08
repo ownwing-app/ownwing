@@ -42,8 +42,6 @@ public struct CalendarApp: View {
                 case .subscribe: SubscribeSheet()
                 }
             }
-            // a Mac sheet: a grouped form, the event's editor taller than the rest
-            .macSheet(width: 520, height: { if case .editor = s { 640 } else { 480 } }())
             .environment(model)
         }
         // the editor asks from its own sheet; everything else from here
@@ -75,11 +73,7 @@ struct CalendarHome: View {
             Group {
                 switch model.mode {
                 case .month:
-                    #if os(macOS)
-                    MacMonthView()
-                    #else
                     MonthView()
-                    #endif
                 case .week: CalTimeline(days: CalLayout.week(model.focus, calendar: model.cal))
                 case .day: CalTimeline(days: [model.cal.startOfDay(for: model.focus)])
                 case .list: AgendaView()
@@ -95,10 +89,8 @@ struct CalendarHome: View {
             ToolbarItemGroup(placement: .topBarTrailing) {
                 Button { model.path.append(.search) } label: { Image(systemName: "magnifyingglass") }
                     .accessibilityLabel(t("ios.calendar.search", "Search"))
-                #if os(iOS)
                 Button { model.newEvent() } label: { Image(systemName: "plus") }
                     .accessibilityLabel(t("ios.calendar.new_event", "New event"))
-                #endif
             }
             ToolbarSpacer(.fixed, placement: .topBarTrailing)
             ToolbarItem(placement: .topBarTrailing) {
@@ -108,33 +100,6 @@ struct CalendarHome: View {
                 ]) { model.path.append(.settings) }
             }
             .sharedBackgroundVisibility(.hidden)
-            #if os(macOS)
-            // New event: the one prominent action, at the trailing end (macos.md § 4)
-            ToolbarSpacer(.fixed, placement: .primaryAction)
-            ToolbarItem(placement: .primaryAction) {
-                Button { model.newEvent() } label: { Label(t("ios.calendar.new_event", "New event"), systemImage: "plus") }
-                    .macPrimaryAction()
-                    .help(t("ios.calendar.new_event", "New event"))
-            }
-            // Calendar on the Mac: the views as the toolbar's centre segmented control, ‹ Today › beside the actions
-            ToolbarItem(placement: .principal) {
-                SegmentedPicker(t("ios.calendar.view", "View"), selection: Binding(get: { model.mode }, set: { model.setMode($0) }),
-                                options: CalViewMode.allCases.map { ($0, $0.label) })
-                    .fixedSize()
-            }
-            ToolbarItem(placement: .navigation) {
-                ControlGroup {
-                    Button { model.step(-1) } label: { Label(t("ios.calendar.previous", "Previous"), systemImage: "chevron.left") }
-                        .help(t("ios.calendar.previous", "Previous"))
-                    Button(t("ios.calendar.today", "Today")) { model.goToday() }
-                    Button { model.step(1) } label: { Label(t("ios.calendar.next", "Next"), systemImage: "chevron.right") }
-                        .help(t("ios.calendar.next", "Next"))
-                }
-                .controlGroupStyle(.navigation)
-            }
-            #endif
-            #if os(iOS)
-            // on the Mac, Today is the toolbar's and Calendars and Invitations are in the account menu
             ToolbarItemGroup(placement: .bottomBar) {
                 Button(t("ios.calendar.today", "Today")) { model.goToday() }
                 Spacer()
@@ -145,29 +110,11 @@ struct CalendarHome: View {
                     Text(pending > 0 ? t("ios.calendar.inbox_n", "Inbox ({n})", ["n": pending]) : t("ios.calendar.inbox", "Inbox"))
                 }
             }
-            #endif
         }
         .refreshable { await model.refresh() }
     }
 
     var header: some View {
-        #if os(macOS)
-        // the Mac's header: the month or the day as Calendar titles it, at the window's margin; the switcher and
-        // ‹ Today › are the toolbar's
-        VStack(alignment: .leading, spacing: 8) {
-            Text(model.title).font(.title.weight(.bold)).foregroundStyle(Palette.ink).lineLimit(1)
-            if let e = model.events(in: model.visibleRange).error ?? model.calendars.error {
-                ErrorBanner(e) { Task { await model.refresh() } }
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, Metrics.gutter).padding(.top, 10).padding(.bottom, 6)
-        #else
-        phoneHeader
-        #endif
-    }
-
-    var phoneHeader: some View {
         VStack(spacing: 10) {
             SegmentedPicker(t("ios.calendar.view", "View"), selection: Binding(get: { model.mode }, set: { model.setMode($0) }),
                             options: CalViewMode.allCases.map { ($0, $0.label) })

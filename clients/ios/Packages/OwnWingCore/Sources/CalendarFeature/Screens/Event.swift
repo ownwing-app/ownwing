@@ -380,7 +380,7 @@ struct FreeBusyRows: View {
                 GeometryReader { g in
                     ForEach([CalFreeBusyRow.from, 12, 18, CalFreeBusyRow.to], id: \.self) { h in
                         let f = Double(h - CalFreeBusyRow.from) / Double(CalFreeBusyRow.to - CalFreeBusyRow.from)
-                        Text(String(format: "%02d:00", h)).font(.system(size: Metrics.type(9))).monospacedDigit().foregroundStyle(Palette.ink3)
+                        Text(String(format: "%02d:00", h)).font(.system(size: 9)).monospacedDigit().foregroundStyle(Palette.ink3)
                             .fixedSize()
                             .position(x: min(max(g.size.width * f, 14), g.size.width - 14), y: 6)
                     }

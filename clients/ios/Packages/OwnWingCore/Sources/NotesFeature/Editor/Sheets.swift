@@ -352,12 +352,11 @@ struct QuickNoteSheet: View {
     }
 }
 
-#if os(iOS)
 import VisionKit
 
 /// The camera's document scanner (VisionKit): each page straightened, handed back as a picture.
 struct DocumentScanner: UIViewControllerRepresentable {
-    let done: ([PlatformImage]) -> Void
+    let done: ([UIImage]) -> Void
 
     static var isSupported: Bool { VNDocumentCameraViewController.isSupported }
 
@@ -370,8 +369,8 @@ struct DocumentScanner: UIViewControllerRepresentable {
     func makeCoordinator() -> Coordinator { Coordinator(done: done) }
 
     final class Coordinator: NSObject, VNDocumentCameraViewControllerDelegate {
-        let done: ([PlatformImage]) -> Void
-        init(done: @escaping ([PlatformImage]) -> Void) { self.done = done }
+        let done: ([UIImage]) -> Void
+        init(done: @escaping ([UIImage]) -> Void) { self.done = done }
         func documentCameraViewController(_ controller: VNDocumentCameraViewController, didFinishWith scan: VNDocumentCameraScan) {
             done((0..<scan.pageCount).map { scan.imageOfPage(at: $0) })
         }
@@ -379,11 +378,3 @@ struct DocumentScanner: UIViewControllerRepresentable {
         func documentCameraViewController(_ controller: VNDocumentCameraViewController, didFailWithError error: Error) { done([]) }
     }
 }
-#else
-/// No document camera on the Mac: nothing offers Scan there.
-struct DocumentScanner: View {
-    let done: ([PlatformImage]) -> Void
-    static var isSupported: Bool { false }
-    var body: some View { EmptyView() }
-}
-#endif

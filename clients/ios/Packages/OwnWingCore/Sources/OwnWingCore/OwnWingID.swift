@@ -203,11 +203,11 @@ public actor OwnWingID {
         }
     }
 
-    /// The OwnWing app signed in on an iPhone, an iPad or a Mac.
+    /// The OwnWing app signed in on an iPhone, an iPad or an Android phone.
     public struct Device: Decodable, Sendable, Identifiable, Equatable {
         public let id: String
         public let name: String
-        /// iphone, ipad or mac
+        /// iphone, ipad or android
         public let kind: String?
         public let createdAt: Double
         public let expiresAt: Double
@@ -264,7 +264,7 @@ public actor OwnWingID {
     private func signedOut(_ message: String? = nil) -> APIError {
         store.save(nil, for: OwnWingID.credentialKey)
         access = nil
-        return APIError.unauthorized(message ?? (AppleDevice.isMac ? t("ios.core.signed_out_phone_mac", "This Mac was signed out of OwnWing. Sign in again.") : t("ios.core.signed_out_phone", "This iPhone was signed out of OwnWing. Sign in again.")))
+        return APIError.unauthorized(message ?? t("ios.core.signed_out_phone", "This iPhone was signed out of OwnWing. Sign in again."))
     }
 
     /// A bearer for OwnWing's API: a live access token, refreshed as needed.

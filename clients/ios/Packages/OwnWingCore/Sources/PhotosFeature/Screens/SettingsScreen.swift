@@ -29,12 +29,10 @@ struct PhotosSettingsScreen: View {
             library
             if model.inFamily { FamilyRulesSection() }
             // this iPhone's own: there even when the server doesn't answer
-            #if os(iOS)
             Section {
                 NavigationLink(value: PhotosRoute.backup) { BackupSettingsRow() }
                     .accessibilityIdentifier("settings.backup")
             } header: { Text(t("ios.photos.phone_backup", "Phone backup")) } footer: { Text(t("ios.photos.this_iphone_s_photos_and", "This iPhone's photos and videos, kept on your server by themselves.")) }
-            #endif
             if let st = sorter { sorterSection(st) }
             upkeep
             sharing
@@ -174,7 +172,7 @@ struct PhotosSettingsScreen: View {
                     }
                     .swipeActions { Button(t("ios.photos.stop_sharing", "Stop sharing"), systemImage: "trash", role: .destructive) { revoking = sh } }
                     .contextMenu {
-                        if let url = shareURL(sh) { Button(t("ios.photos.copy_link", "Copy link"), systemImage: "doc.on.doc") { Pasteboard.copy(url: url); model.toaster.show(t("ios.photos.link_copied", "Link copied")) } }
+                        if let url = shareURL(sh) { Button(t("ios.photos.copy_link", "Copy link"), systemImage: "doc.on.doc") { UIPasteboard.general.url = url; model.toaster.show(t("ios.photos.link_copied", "Link copied")) } }
                         Button(t("ios.photos.stop_sharing", "Stop sharing"), systemImage: "trash", role: .destructive) { revoking = sh }
                     }
                 }

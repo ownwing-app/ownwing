@@ -24,7 +24,7 @@ with the one or two commands that fit next (`invite`, `iphone`, `add`, `backup`)
   list` shows what's added; `ext remove <id>` takes one out (its data stays).
   Its per-person folder appears in Files as an app folder (read-only when the manifest says
   `storage.managed`), and `./ownwing backup` saves its database when the manifest names a `backup`.
-- **An app from the OwnWing Store** ("add recipes from the Store", "is there an app for ...?"): find it
+- **An app from Community apps** ("add recipes from Community apps", "is there an app for ...?"): find it
   with `./ownwing ext search <words>` and read it with `./ownwing ext info <id>` (description,
   licence, source, what it asks for; a Docker-socket app gets a plain warning). Once the person
   agrees, `./ownwing ext add <id> --yes` clones the listed commit into `extensions/<id>`, shows what
@@ -32,8 +32,8 @@ with the one or two commands that fit next (`invite`, `iphone`, `add`, `backup`)
   `.env`; then `./ownwing up`. "Update my apps": `./ownwing ext update --yes` after they've read what
   `ext update` (without `--yes`, in their terminal) would change; it stops on an app they edited
   (`--force` overwrites: ask first). Offline it uses the list it last fetched (`--refresh` to refetch).
-- **Publish my app** to the Store: the app is a public git repository with an open-source LICENSE and
-  its current Store listing in `store/` (make or refresh it first with `ownwing-store-listing`: the words,
+- **Publish my app** to Community apps: the app is a public git repository with an open-source LICENSE and
+  its current listing in `store/` (make or refresh it first with `ownwing-app-listing`: the words,
   the categories, the feature graphic and the screenshots), committed and pushed. `./ownwing ext publish
   <folder>` checks both and opens a pull request with its entry (needs `gh auth login`; without it, it
   prints the entry and the manual steps); tell the person a maintainer reviews it. A new version: a new

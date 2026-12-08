@@ -161,7 +161,6 @@ public struct PhotosApp: View {
             // opened from the hub at a page (a search hit, a memory)
             if let r = model.link { model.link = nil; tab = .more; morePath = [r] }
         }
-        #if os(iOS)
         .task {
             FreeUpSpace.shared.refreshEstimate()
             #if DEBUG
@@ -171,7 +170,6 @@ public struct PhotosApp: View {
             }
             #endif
         }
-        #endif
     }
 
     @ViewBuilder func stack<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
@@ -223,12 +221,8 @@ extension View {
             case .similar: SimilarScreen()
             case .moreLike(let id): PhotoListScreen(query: .similar(id), title: t("ios.photos.more_like_this", "More like this"), flat: true) { PageHead(t("ios.photos.more_like_this", "More like this"), note: t("ios.photos.photos_that_look_like", "Photos that look like this one, the closest first.")) }
             case .settings: PhotosSettingsScreen()
-            #if os(iOS)
             case .backup: BackupScreen()
             case .backupIssues: BackupIssuesScreen(backup: .shared)
-            #else
-            case .backup, .backupIssues: EmptyView()
-            #endif
             case .search(let q): SearchScreen(initial: q)
             }
         }
@@ -244,11 +238,7 @@ struct PhotosChrome: ViewModifier {
 
     /// Photos' Backup in the account menu: the iPhone's own.
     static func accountExtras(_ push: ((PhotosRoute) -> Void)?) -> [(title: String, symbol: String, action: () -> Void)] {
-        #if os(iOS)
         [(title: t("ios.photos.backup", "Backup"), symbol: "arrow.up.circle", action: { push?(.backup) })]
-        #else
-        []
-        #endif
     }
 
     func body(content: Content) -> some View {

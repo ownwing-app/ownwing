@@ -25,7 +25,6 @@
 27htytfb	{what} supprimé définitivement
 2aizasbu	Ce jour-là
 2atgkypq	Toussaint
-2avbaon5	Suspendre la synchronisation
 2axu4ebl	Parcourir les éléments (Maj étend la sélection)
 2b3gw6j5	Modifier le tableau
 2b66s4gq	OwnWing ne vous a pas connecté
@@ -74,7 +73,6 @@
 2ji6a7xv	Votre compte OwnWing est l’unique connexion pour toutes les applications et le téléphone OwnWing. Il fonctionne sur votre serveur, et rien de ce qu’il conserve n’en sort.
 2jtuucej	Se déconnecter des autres appareils
 2jx4xb2h	Autorisation en cours
-2jxzrtoa	Garder la pellicule de votre appareil sur votre serveur
 2jyc73mx	Via {tool}
 2k4rae46	Les notes verrouillées demandent votre empreinte ou votre visage. C'est un verrou, pas un chiffrement : le serveur peut lire vos notes.
 2kfhvcp7	Chats et chiens, tels que le modèle d’image les voit.
@@ -131,7 +129,6 @@
 2wsjbyrh	L'accès à l'appareil photo est désactivé pour OwnWing. Choisissez plutôt une photo, ou activez-le dans Paramètres.
 2wwu7t4t	Épinglez les notes que vous ouvrez souvent : elles restent en haut de chaque liste.
 2x64dlyc	Téléchargements
-2xg2bv76	Ce Mac a été déconnecté d'OwnWing. Connectez-vous à nouveau.
 2xikgc2r	Agenda
 2xpwa7jw	Rien en attente dans À vérifier. Le trieur est sûr de tout.
 2xqb63wg	Touchez le cœur d’une photo pour la conserver ici.
@@ -140,7 +137,6 @@
 2xz2ivx4	{total} photos et vidéos : {trash} dans la corbeille, {rest} supprimées
 2ycdccty	Affichage de
 2yg3xidz	Priorité
-2ynxb6ki	Votre adresse OwnWing : celle à laquelle vous vous connectez, par exemple https://ownwing.example.com.
 2ypwcc6f	Jeton de connexion
 2yqrfh7w	{n, plural, one {# photo classée} other {# photos classées}}
 2z2gbofl	Hors connexion · mis à jour {time}
@@ -154,7 +150,6 @@
 323lfi5u	Ajouter à l'album
 325ktdmb	Favori (S)
 32pqk6sh	Toujours
-33f7pd73	OwnWing n'accepte une connexion rapide que depuis une app OwnWing sur un appareil capable de le prouver (App Attest).
 33qbb4tc	Ces jours-là
 344b5nf3	une personne
 345s2o27	Voyage à Rabat
@@ -209,7 +204,6 @@
 3gkdy7pd	{n} moments photographiés plus d’une fois. Photos a entouré la meilleure de chacun : un favori d’abord, puis la plus nette. Touchez une autre photo pour la garder à la place.
 3heaozpa	Le ZIP Takeout (Keep seul suffit), ou le .json d'une note.
 3hhj4jc3	Si ce n'était pas vous, déconnectez-la dans Connexion et sécurité.
-3hhx64l7	Reprendre la synchronisation
 3hraxwpl	Il disparaît pour toutes les personnes qui en font partie. Les photos ajoutées restent dans leurs propres bibliothèques.
 3hwjec7i	Chaque application exporte les données de {name} dans un dossier de votre serveur.
 3iguoln2	{count, plural, one {Il y a un an, jour pour jour} other {Il y a # ans, jour pour jour}}
@@ -243,7 +237,6 @@
 3of7bbxq	Groupe · {n, plural, one {# personne} other {# personnes}}
 3oydjs3p	− Colonne
 3ozrx7yc	{count} notifications de plus
-3pfkghaw	Comme le Mac
 3pgv465x	Clair
 3pkd772n	Nouveau lien et désactiver les codes en deux étapes
 3pl5rsl2	Aucune application pour l’instant. Votre administrateur OwnWing choisit les applications auxquelles vous avez accès.
@@ -281,7 +274,6 @@
 3ulhsbo6	Version
 3ulldhoc	{size} dans la corbeille
 3va3kihx	Links ne fonctionnent que sur votre réseau domestique et votre tailnet. L'adresse n'est affichée qu'une fois.
-3vpekrr7	Réglages de langue du Mac
 3wh2gho5	Le lien fonctionne pour toute personne pouvant joindre votre serveur.
 3wli755s	Par type
 3xaslqzp	{season, select, spring {Printemps {year}} summer {Été {year}} other {Automne {year}}}
@@ -316,7 +308,6 @@
 46e7bm6y	Supprimer le lien
 46redxv2	URL
 46sgp3cw	{done} sur {total}
-46tuxjv5	Recevoir les alertes sur ce Mac ?
 46wvelvd	Application
 476y3trv	dans une semaine
 47a7sha2	Classé
@@ -385,7 +376,6 @@
 4mizmdbx	Supprimer cet événement ?
 4mkk3qq2	Dans la corbeille
 4mo6767h	{count, plural, one {# histoire} other {# histoires}}
-4mwvzgjx	Ce PDF ne peut pas être ouvert ici. Partagez-le pour l'ouvrir dans une autre app.
 4nl5hfuh	Favori
 4o3elsji	Le mot de passe d'un lien compte de 4 à 256 caractères.
 4o4j5hjt	Nom d’utilisateur
@@ -517,7 +507,6 @@
 5mh26vcb	Retirer l'indicateur
 5mlwqxzw	Fermer les détails
 5mnhby4s	Abandonner
-5mnztobh	L'apparence est un réglage commun à toutes les apps, ici et sur le web. La réduction des animations est activée dans Réglages Système, donc OwnWing reste immobile.
 5mx32wuh	Ce sont eux
 5nfvkydt	Aucune photo trouvée
 5ngn5pmc	Citation
@@ -673,7 +662,6 @@
 6mwivbyb	Créer dans {name}
 6mzp55qz	Sans date
 6n3cbhkk	Toutes les {n} sont
-6n7z3msj	Ce Mac n'a pas encore de clé OwnWing. Connectez-vous une fois avec votre code.
 6o3hkuut	Ces réglages vous appartiennent, sur tous vos appareils.
 6o7pzrvr	Tableur
 6oidcmqw	Enregistré dans le fichier. L’original est conservé ; Rétablir le restaure.
@@ -684,7 +672,6 @@
 6orc22yr	L'iPhone d'Alice
 6p6fmtgq	Fusionnées en une seule personne
 6pevbyya	Désactiver les codes en deux étapes ?
-6prlgbxx	{unlock} ouvre OwnWing, ou le mot de passe du Mac quand {unlock} échoue. OwnWing se verrouille après cinq minutes d'absence.
 6qi2d63c	Libre
 6qr5e3vo	Un verrou garde une note cachée jusqu'à ce que vous confirmiez que c'est vous. Ce n'est pas un chiffrement : la personne qui gère votre serveur peut toujours la lire.
 6rcj3gg3	"{address}" n’est pas une adresse https complète (pas de partie #, pas d’espaces).
@@ -705,7 +692,6 @@
 6uue4v7m	Sans nom
 6uzmhueq	Retirer de la liste
 6v6q3o5a	Personne ne l’a, donc personne n’est déconnecté.
-6vgyurre	Enregistré sur ce Mac · en attente de votre serveur
 6vkevcns	Importer des notes
 6vqwzyxo	Aperçu rapide
 6vstddis	Désarchiver
@@ -897,7 +883,6 @@ abaxdfnr	Plus petit
 abelashm	{generic, select, yes {Créée sur un appareil le {date}} other {Créée sur {device} le {date}}}{synced, select, yes { · synchronisée} other {}}
 abkoob6v	Sauvegarder
 abyaojws	Ne supprime de ce téléphone que ce que votre serveur confirme détenir, à l'instant. Tout le reste reste en place.
-ac54nan2	Comme Mac, suit la langue que vous avez définie pour OwnWing dans Réglages Système. Comme votre compte OwnWing, adopte la langue que vous avez choisie pour lui, afin que ce Mac et le web soient d'accord.
 acgbrczi	Votre Agenda, vos Rappels et vos Contacts depuis OwnWing, connecté en tant que {username}.
 acib2va5	L’adresse où vous vous connectez dans un navigateur. L’administrateur de votre OwnWing peut vous la donner.
 acirmias	Se connecter avec l’empreinte digitale
@@ -905,7 +890,6 @@ acl4kh7z	Nouveau rôle
 aclpjhw7	{days, plural, one {# jour} other {# jours}}
 acrh7dsn	{count, plural, one {# élément retiré des favoris} other {# éléments retirés des favoris}}
 ad7ae4ts	 · {n} étiqueté(e)s
-adhyrneb	Se déconnecter d'OwnWing
 adqt5v5p	travail
 adxne6n4	Seule la personne qui a écrit un commentaire peut le supprimer.
 adzyyl6n	Aucun mot de passe d'application pour l'instant.
@@ -970,7 +954,6 @@ asekzrr5	Contrats
 at7b2l7u	Réglages · {app}
 atnii6zt	{title} · Files
 atrs2fta	Le même compte dans un navigateur sur {host} : vos sites et les nouvelles clés d’accès.
-atx24p6h	Afficher la barre latérale
 atyrqlut	Demandez à votre administrateur OwnWing de vous donner accès à {app}.
 au4llp6t	Tous les contacts en vCard
 aucxjld7	Confirmez que c'est bien vous · OwnWing
@@ -992,7 +975,6 @@ awfslfmt	Heures : {n}
 awhaor5m	Une erreur s'est produite sur le serveur.
 awvviret	Vidéos sur données mobiles
 awy6ex6k	Les vrais fichiers sur votre serveur. Les modifications faites ici, dans Files, sur un partage réseau ou dans le terminal aboutissent toutes dans les mêmes fichiers. Les fichiers nouveaux et modifiés sont pris en compte automatiquement ; une analyse complète vérifie tout. Les miniatures et les copies vidéo peuvent être reconstruites ; le catalogue conserve les favoris, albums, personnes et l'historique.
-axer7v64	Chaque téléphone, iPad ou Mac est sa propre session, listée sur la page de compte de la personne.
 axesnhgp	Autorisez l'accès à vos photos pour les sauvegarder.
 axeuxpqd	nom WhatsApp
 axubrg7b	Chaque photo va dans le dossier de son année (et de son mois pour Appareil photo), comme le trieur l’aurait classée.
@@ -1067,8 +1049,6 @@ biozxsfb	Supprimer {what} définitivement ?
 bjastwqw	Cette photo
 bjmpdvn3	espace, quota, disque, utilisation, plein, taille
 bjndobpw	Révoquer « {name} » ?
-bjr7fcnc	Automatique suit le Mac. Le choix vaut pour toutes les apps OwnWing, sur ce Mac et sur le web.
-bjtdrlqz	Une app native pour votre propre serveur : chaque écran est dessiné sur ce Mac, et elle ne communique qu'avec votre serveur.
 bjy7gshm	Alertes dans ce navigateur
 bkf6rgss	Mots
 bkmiunco	Au minimum {n} caractères
@@ -1152,7 +1132,6 @@ c3i4sbik	Tableau
 c3sdt6fs	OwnWing ne connaît pas l'agent qui vous a envoyé, ou il n'a pas été utilisé depuis un mois. Reconnectez-le depuis l'agent.
 c3wcuj23	Pièces d'identité
 c424ck2j	{n, plural, one {# n’est pas confirmée sur votre serveur} other {# ne sont pas confirmées sur votre serveur}}
-c46yrv6i	Sur ce Mac depuis le
 c4bsfizp	Infos
 c4fhllm3	Votre bibliothèque racontée en histoires : cette date les années précédentes, les voyages, les moments partagés par les photos, les personnes, les saisons et les années.
 c4k4ujdm	Libérer {size}
@@ -1215,7 +1194,6 @@ cjnm24y4	Se connecter avec {method}
 cjocukoq	Modifier (E)
 cjpwqntg	Déposez des fichiers ou des dossiers n’importe où sur cette page, ou :
 ck4aefd2	trop de tentatives ; réessayez dans {seconds} s
-ckdgbm5j	Pour les apps Agenda, Contacts et Fichiers qui demandent un mot de passe au lieu de la connexion OwnWing. Un par appareil ; chacun est affiché une seule fois. L'Agenda, les Rappels et les Contacts de ce Mac se configurent dans Réglages › Ce Mac.
 ckjh64vc	{place}, {when}
 ckmy3dvz	Ce compte est suspendu. Demandez à votre administrateur OwnWing.
 ckmztkkk	Ses sous-tâches sont supprimées aussi.
@@ -1265,7 +1243,6 @@ cvniolxe	Ce souvenir ne contient plus de photos.
 cvnrv4qf	Effacer la recherche
 cvswfxex	Mon Drive ne peut pas être mis à la corbeille.
 cw3bs5fs	Lieu
-cwisjymo	OwnWing ne répond pas. Ce Mac peut-il joindre votre serveur ?
 cwljj5ik	Ajoutez ce compte à l'application Agenda de votre téléphone ou de votre ordinateur (CalDAV) avec cette adresse, votre nom d'utilisateur et un mot de passe d'application de votre compte OwnWing.
 cwlso3nt	{what} mène hors de votre drive.
 cwqbjuu4	Cela nécessite {biometry}, et cet iPhone n’a pas pu créer sa clé OwnWing. Réessayez après vous être connecté avec votre code.
@@ -1292,6 +1269,7 @@ d2mly5gr	Date du nom de fichier
 d34i7yi6	Le serveur est plein
 d37jutyp	{actor} a réactivé {subject}
 d3ortynj	Non disponible · OwnWing
+d3xrousa	Chaque navigateur et chaque iPhone, iPad ou téléphone Android doté de l'application OwnWing et connecté avec votre compte.
 d4fmxnhd	Garder la meilleure, mettre {n} à la corbeille
 d5hxqqj5	Prénom Nom
 d5phamei	Ce que {name} peut faire dans chaque application.{soon, select, yes { "Bientôt disponible" : cette application ne sépare pas encore les affaires de chacun. Son accès est enregistré et démarre lorsqu’elle le fera.} other {}}
@@ -1416,7 +1394,6 @@ e2ddortw	Le Coffre et son contenu ne peuvent être ni partagés ni liés.
 e2yfe224	Définir la date
 e34bkaix	Votre nom et votre identifiant sont définis par votre administrateur OwnWing. Votre identifiant est ce que vous saisissez avec votre code sur un nouvel appareil.
 e47g7e32	Remettre dans Envois de l’appareil photo
-e4t752y5	Tous vos autres navigateurs et apps OwnWing. Ce Mac reste connecté.
 e4tyxv35	{n, plural, one {# étiquette est conservée pour plus tard : appliquez-la depuis la revue} other {# étiquettes sont conservées pour plus tard : appliquez-les depuis la revue}}
 e4ywv46i	Ajoutez un compte CardDAV dans les réglages Contacts ou Comptes de votre téléphone ou de votre ordinateur, avec cette adresse et votre nom d’utilisateur. Pour le mot de passe, créez un mot de passe d’application dans OwnWing (Connexion et sécurité, Mots de passe d’application) pour Contacts.
 e57un7mr	S'ouvre ici, dans l'application
@@ -1481,7 +1458,6 @@ ehfdsr5q	Les notes verrouillées demandent une nouvelle vérification avec OwnWi
 ehueskjy	Heures
 ehwnjv6m	Prêt · {left}
 ehyvsw3b	Corriger
-ehzx2yw3	Ouvrez ce fichier sur ce Mac, puis faites-lui confiance dans Trousseau d'accès.
 ei6b4dna	Reconstruire l'index ?
 eibdbyxa	Leurs propres carnets d'adresses
 eicnrnwc	Supprimer le rôle {name}
@@ -1597,7 +1573,6 @@ fcfp7vbc	{type} vont ici
 fck4vg45	Étiquetée
 fcldfvdc	aucune information d'appareil photo
 fco3ytrl	Rien en attente. Le trieur est sûr de tout.
-fcxvtkap	{biometry} a changé sur ce Mac, donc OwnWing demande le code une fois de plus.
 fd2n2u6t	Résumé en cours…
 fd7rnjsz	Les groupes que vous créez apparaissent ici.
 fda6jmrb	L'aperçu montre le début. Téléchargez le fichier pour tout voir.
@@ -1651,7 +1626,6 @@ fna6dihj	Dans {folder}, puis laissé là pendant que le trieur ne classe pas.
 fnpmi3sn	Masquer les terminés
 fnwu3vci	Retour à {app} impossible
 foopo63h	Occupé
-fosuplgp	Le coffre reste verrouillé jusqu'à ce que vous confirmiez que c'est vous, puis reste ouvert pendant {minutes} minutes sur ce Mac. Ses fichiers n'apparaissent jamais dans Récents, Favoris ou la recherche.
 fp6oejwn	Rétablir cette version ?
 fpbyfcpd	{count, plural, one {{what} écrit dans # fichier} other {{what} écrit dans # fichiers}}
 fpfwlsfc	Ouvrez OwnWing et connectez-vous à Files, puis partagez à nouveau.
@@ -1759,7 +1733,6 @@ gil7opaa	Choisissez une personne dans la liste.
 git2vftg	Parcourir
 giutawnf	Une liste familiale est visible par tous les membres du foyer.
 gj3hjt5f	Auto est activé
-gj3pocpe	OwnWing garde la session dans le trousseau de ce Mac. Modifiez l'adresse du serveur dans Réglages.
 gj4ue2xe	Télécharger (D)
 gjcvmb3n	{browser} sur {device}
 gjfrgt2x	Aperçu
@@ -1777,6 +1750,7 @@ gluavf2p	Aucun appareil photo n'est disponible ici. Vous pouvez plutôt choisir 
 gm3rd67o	public (PKCE)
 gm3yaj7s	Vous et toute autre personne dont le compte est celui d’un administrateur.
 gm4btufa	Quand quelqu'un vous invite, cela apparaît ici.
+gm7cyea3	L'application installée sur chaque iPhone, iPad ou téléphone Android ; son verrouillage (Face ID, Touch ID ou empreinte digitale) se configure dans l'application.
 gmals5xr	« {name} » est réservé au dossier d'une app.
 gmbs66mt	{tool}  {value}
 gmop35hr	Rien n'a encore été partagé avec vous.
@@ -1834,6 +1808,7 @@ h2g4kopl	{count, plural, one {Placer cette photo dans la corbeille ?} other {Pla
 h2jo7n3g	Se désabonner
 h2l7fb2v	Créez un nouveau lien d’invitation si le premier a été perdu ou a expiré.
 h2mznwho	Rechercher des photos, personnes, lieux
+h2v4y4p5	Chaque téléphone ou iPad constitue sa propre session, affichée sur la page de compte de la personne concernée.
 h37nhxu5	Nom du fichier
 h3jtv6yk	Une clé d’accès ou le code est à nouveau nécessaire pour se connecter.
 h3ntlm5x	Mème ou visuel
@@ -1853,7 +1828,6 @@ haq5p45k	Déplacer dans {folder}
 hascp335	{count, plural, one {# envoi terminé} other {# envois terminés}}
 hauny26l	{items} sur cet iPhone sont en sécurité sur votre serveur.
 hb3o4em2	Vos photos et vidéos vont sur votre propre serveur, même lorsque OwnWing est fermé. Supprimer une photo ici ne la supprime jamais là-bas.
-hb7jakww	Le code reste sur ce Mac, derrière {biometry}.
 hbbj5u3o	Les photos restent dans votre bibliothèque.
 hbodkw2l	Seul un site protégé a une liste d’autorisation.
 hcnxzx3w	Un hôte servi par votre proxy ; jamais l’hôte d’OwnWing ni la page d’administration du proxy. Les administrateurs peuvent l’ouvrir pour commencer ; choisissez les autres ensuite, puis collez son extrait dans votre proxy.
@@ -1873,7 +1847,6 @@ hexehepo	{amount} k
 hfnnkbyy	Connexions, ouvertures d’apps et chaque modification des personnes, pour tous ceux de votre serveur.
 hg53ogp2	Groupes
 hgal2hxt	Aucun contact ne correspond à “{q}”.
-hgbrdsgk	Safari télécharge un profil avec un nouveau mot de passe d'app pour ce Mac. Installez-le dans Réglages Système › Général › Gestion des appareils.
 hguv5usw	Saisissez une adresse, par exemple ownwing.example.com.
 hhbwonoe	Mac d'Alice
 hhq2qlyn	L'agent a demandé de vous renvoyer vers une adresse qu'il n'a pas enregistrée ; OwnWing s'est arrêté ici.
@@ -1961,7 +1934,6 @@ i5j6tonm	8 caractères minimum. Une courte phrase est facile à retenir.
 i5mutcwc	Créer
 i5qswmlv	iris
 i6jhzmcc	La sauvegarde a rencontré un problème
-i6vpyg56	Vous pouvez fermer cette fenêtre. OwnWing prépare vos fichiers.
 i7e3t2ew	Cette note n'est pas là, ou elle n'est pas partagée avec vous.
 i7ne4vih	Affichage en grille
 iamv3r4h	Recevoir les alertes sur cet iPhone ?
@@ -1986,6 +1958,7 @@ ievqop64	Activer les codes en deux étapes
 iexczago	{mm} mm
 ifcpqsyr	Un nouveau lien de connexion pour {name}
 ifji4gj5	{actor} a modifié {app}
+ifrs7nsm	Chaque téléphone ou iPad constitue sa propre session, affichée sur la page de compte de la personne concernée.
 ifyq3n4r	Je n'ai pas trouvé cela dans vos fichiers.
 ig556cot	Déconnecter « {name} » ?
 igimbr7m	Ouvrir le fichier
@@ -2104,9 +2077,7 @@ jajwkozs	un numéro de carte de paiement
 jaomdhom	Tout restaurer
 jaw32mg6	Partage enregistré
 jbilc5fx	Obligatoire
-jbs2kfya	L'apparence est un réglage commun à toutes les apps, ici et sur le web. Les animations concernent ce Mac.
 jbwdfpv6	Ses propres listes
-jbwyarbm	Seul {unlock} ouvre OwnWing, jamais le mot de passe du Mac (il fonctionne encore après trop d'échecs). OwnWing se verrouille après cinq minutes d'absence.
 jc5jhdxh	Nom de famille phonétique
 jck7omlx	Non définie
 jckttumb	agenda, contacts, rappels, CalDAV, CardDAV, synchronisation du téléphone
@@ -2118,7 +2089,6 @@ jdm6ndp3	Synchroniser avec les apps Android
 jdynhu4x	Se déconnecter
 je24e4f4	Appareil introuvable.
 je4vxfmu	Clé de signature
-jep4shgx	Non connecté
 jf2f4k3r	Juillet 2019
 jfba7b4f	Applications accordées
 jfbzvrzb	Télécharger ce dossier (ZIP)
@@ -2137,7 +2107,6 @@ jgyzsdwr	compte OwnWing
 jhbgnovk	Rechercher
 jhitvpkb	Lié à {name}
 jhokmxzw	États-Unis
-ji2gtaaz	Impossible de trouver {host}. Vérifiez l'adresse et que ce Mac peut joindre votre serveur.
 jicaallz	OwnWing ne peut pas ajouter à vos photos. Autorisez-le dans Réglages › OwnWing › Photos.
 jicf5dfo	Retirer des favoris
 jihoihlx	Remettre
@@ -2151,7 +2120,6 @@ jjl3pkvs	Peut-être aussi cette personne
 jjlehhfr	Chargement des photos
 jjselhza	Verrouillez une note depuis son menu pour la protéger par {biometry}.
 jjtgukmb	Toutes les apps de cet iPhone se déconnectent. Vous devrez vous reconnecter.
-jjz7z3ym	Utiliser le mot de passe du Mac
 jk54nxjm	Application {app} inconnue.
 jkpiz442	Demander d’abord
 jksqkv2p	Déplacé vers la bibliothèque familiale
@@ -2161,7 +2129,6 @@ jl4fzfp2	le code
 jlbgrpbm	Scannez-le avec l’appareil photo du téléphone de {name}, ou envoyez le lien. Il ne fonctionne qu’une fois, jusqu’au {until}.
 jldqtksy	Déverrouiller
 jlgw4mvg	Ces raccourcis
-jloawobf	Une langue pour toutes les apps OwnWing, sur ce Mac et sur le web. Automatique suit la langue de chaque appareil.
 jlpnl6xr	Secret client
 jlxeeo3c	Questions répondues à partir de vos propres fichiers, par un modèle sur votre serveur. Rien n'en sort.
 jm3ohiwz	Les applications d’un groupe s’ajoutent à celles de chaque membre.
@@ -2270,7 +2237,6 @@ kd4zktga	Chats et chiens, tels que le modèle d’images les voit dans vos photo
 kdbboxud	Conservée indéfiniment
 kdelqh5p	Marquer comme lu
 kdvkheeh	Enregistrer dans Photos
-kegr7hcs	Se déconnecter…
 kezjkbco	Fête de la République
 kf6furgt	Archive : {folder}
 kfcmnprb	sur {quota}
@@ -2287,7 +2253,6 @@ kh6c2jg7	Partager…
 kh6vtanq	Ce fichier ne contient aucun mot à résumer.
 khcqjupq	Désactivé : personne ne peut s’y connecter, et tous ceux qui s’y trouvent sont déconnectés. Prêt pour tous : chaque personne garde ses éléments séparés ; désactivé, seul le propriétaire peut l’utiliser.
 khri7v34	Stockage : {figures}
-khroi7h2	Adresse OwnWing
 kijqg3tp	Evernote
 kiv3nvhb	Vous n'avez pas Agenda, Rappels ni Contacts.
 kjeqau7x	Suspendre le compte de {name} ?
@@ -2450,9 +2415,7 @@ lppzwvep	Les modèles du serveur sont injoignables : les types, copies et consei
 lpwo5pom	Rien pour l’instant
 lpykz2si	Impossible de joindre l'application.
 lq643f5b	Sauvegarde le catalogue, relance l’analyse, vide les anciennes corbeilles et élague les sauvegardes une fois par jour.
-lqdueoo6	Touch ID n'est pas configuré sur ce Mac.
 lqi5jynn	Retour vers {agent}…
-lqnfnsyb	Préparation de vos fichiers…
 lqrb3ilh	OwnWing ne répond pas. Cet appareil peut-il joindre votre serveur ?
 lquiuhkf	ajouter un profil social
 lrfvegpl	Rien ici pour vous pour le moment
@@ -2528,7 +2491,6 @@ mctcpx2a	Reçus
 mcwmkpyt	Sombre
 md2z433q	C'est trop pour un seul ZIP. Téléchargez ses dossiers un par un.
 mdfq7jdz	Se connecter à {app} · OwnWing
-mdgkz7nh	Dossiers sur ce PC
 mdmopzkb	Ouvrez Photos pour la télécharger
 mdxf7iwo	Demande de fichiers
 me3djlhm	Manuels
@@ -2588,7 +2550,6 @@ mq6uyzsc	En attente de charge · {left}
 mqlncin3	Dossier d'archive
 mrhsayij	{kind, select, you {Vous avez tenté de vous connecter pendant une suspension} named {{subject} a tenté de se connecter pendant une suspension} other {Un compte suspendu a tenté de se connecter pendant une suspension}}
 mrmyfrjl	Tout réinitialiser
-mruujus4	OwnWing la vérifie, puis elle reste sur ce Mac derrière {unlock}. Se reconnecter devient un coup d'œil.
 mrwbyzyd	Les alertes sont désactivées dans les réglages du système.
 msalwrr5	Partager le lien
 msgjlb5v	Conserver ce moment
@@ -2714,7 +2675,6 @@ no6kzk6f	Supprimer le secret
 nopqje5z	ajouter une adresse
 noql33gl	Appareil
 nov2hsvn	Sur le serveur, lancez ./ownwing ca. Il écrit ownwing-root-ca.crt dans le dossier de données.
-np7bmeum	Saisi sur ce Mac. Effacez-le pour utiliser l'adresse fournie par OwnWing.
 nppej4d6	fête ses {age} ans
 npqjbas4	Ordre
 nprwzje6	Manquant
@@ -2734,7 +2694,6 @@ ns4oc26w	OwnWing conserve la session dans le trousseau de cet iPhone. Modifiez l
 nsbhzxbs	Les photos archivées restent dans leurs dossiers, mais quittent la chronologie de la bibliothèque.
 nslcuu3s	Date décalée
 nsq2proh	{kind, select, on_this_day {Ce jour-là · choisi pour aujourd’hui} trip {Voyage · choisi pour aujourd’hui} season {Saison · choisie pour aujourd’hui} year {Année · choisie pour aujourd’hui} theme {Moment · choisi pour aujourd’hui} other {Personne · choisie pour aujourd’hui}}
-ntefdg4r	Aller
 ntfffern	Nouveau dossier…
 ntfkmqk3	Corps
 nture5xs	Synchroniser agenda et contacts
@@ -2769,7 +2728,6 @@ nzs6ogox	Décaler toutes les dates
 o2ia6g75	Retour
 o2rv2cul	Résumer
 o2y3vpin	Utiliser cette adresse
-o32dglpl	Aucun contact sélectionné
 o3bv4pue	L’application a demandé de vous renvoyer vers une adresse qui ne lui appartient pas ; OwnWing s’est donc arrêté ici. Un administrateur peut vérifier ses adresses de redirection dans OwnWing › Authentification unique.
 o3c5vmld	Impossible d'afficher ce document
 o3fc7phi	Sur le réseau propre du serveur : là où OwnWing lui demande d’expulser quelqu’un (POST …/auth/events).
@@ -2954,7 +2912,6 @@ pcf6vald	Ceci n'est plus là.
 pcldsbpt	Dates
 pco33ozt	Impossible de joindre votre serveur
 pdd4uvh7	Fête de l'unité allemande
-pdowflwl	Cela nécessite {biometry}, et ce Mac n'a pas pu créer sa clé OwnWing. Réessayez après vous être connecté avec votre code.
 pdtxog4l	Orange
 pdwcdcgz	Limiter le stockage
 pdzf3r77	La déconnexion d’un compte met fin à sa connexion OwnWing, il devra donc se reconnecter. Dans un navigateur, une app déjà ouverte garde sa propre session jusqu’à expiration.
@@ -2971,7 +2928,6 @@ pg5pk5b4	Options pour {name}
 pgix3ok3	Confirmez d’abord votre identité avec OwnWing.
 pgmjgcmc	{m} min
 pgootbpq	Appareil : {make}.
-pgsk57bz	Ce Mac
 pgtuuwwz	Numériser un document
 pgx6uxxv	Appris de vos dossiers : {accuracy} % de bonnes réponses sur {held} photos non vues, certain pour {share} % d’entre elles ({precision} % de bonnes réponses quand il est certain).
 pgy2vspe	Désactivé : personne n’entre, même connecté.
@@ -2985,7 +2941,6 @@ pjd3wskc	Redimensionner la colonne {title}
 pjf2acpb	Supprimer aussi de l’iPhone : iOS demande une confirmation, et ils restent dans Supprimés récemment sur cet iPhone pendant 30 jours.
 pjfncfde	Garder la meilleure, mettre {count} à la corbeille
 pjgf6qac	Personne d'autre dans votre foyer n'a encore ouvert Agenda ou Rappels.
-pjnqpcfy	Toutes les apps de ce Mac se déconnectent. Vous aurez besoin de votre code ou de {unlock} à nouveau.
 pjp2hyni	Ajoutez ceci au bloc serveur de {host} (dans Nginx Proxy Manager : Hosts › Proxy Hosts › {host} › Edit › Advanced › "Custom Nginx Configuration") puis enregistrez. D’ici là, le site n’est pas protégé.
 pk2ms6t6	Aucun album pour l’instant. Sélectionnez des photos dans la bibliothèque et choisissez Ajouter à un album.
 pkwsl6qi	{n, plural, one {# photo sera réessayée} other {# photos seront réessayées}}
@@ -3051,13 +3006,11 @@ py537osd	Depuis les photos
 pynq2vsb	Compte
 pypd576c	Cet album est vide. Sélectionnez des photos dans la bibliothèque et choisissez Ajouter à un album.
 pyslzyw2	Photos sélectionnées
-pyvzi2va	Comptes sur ce Mac
 pyxwz6d6	Votre bibliothèque de photos sur votre propre serveur, qui travaille sur les fichiers d'origine. SigLIP2 et InsightFace tournent sur votre serveur ; rien n'en sort.
 pyzkoknr	Secret
 pze4ndnt	Pas de réponse
 pzwfsx7n	Nommez d'abord les personnes dans Personnes.
 pzx677yp	Masquée
-q22mn6mg	Mots de passe garde les codes et les remplit sur ce Mac. Pour une app d'authentification sur un autre appareil, scannez le code QR ou saisissez la clé.
 q25427jp	Voyages
 q2f4634r	{n, plural, one {# élément n’a pas pu être lu depuis Photos.} other {# éléments n’ont pas pu être lus depuis Photos.}}
 q2g2icj6	Exporter en CSV
@@ -3132,7 +3085,6 @@ qk3zxtbb	Vous êtes nouveau ici ? Ouvrez le lien d’invitation que vous avez re
 qkgkbzc7	Chaque année
 ql2gfadv	Impossible d'afficher les documents protégés par mot de passe
 ql6srioy	Safari télécharge un profil avec un nouveau mot de passe d'application pour cet iPhone. Installez-le depuis Réglages ; cela fonctionne de la même façon sur un Mac.
-qlh54d6n	votre mot de passe Mac
 qlrtkqyq	Tous vos autres navigateurs et apps OwnWing devront se reconnecter. Cet iPhone reste connecté.
 qlv42maa	Dramatique
 qm2hrqq7	Toutes les {n} lignes
@@ -3185,7 +3137,6 @@ qyveitrh	Vos notes sont stockées dans une base de données sur votre serveur, a
 qywcgjdi	Annuler (Échap)
 qywtwjuw	Créer mon compte
 qz7izn4n	Les applications qui utilisent ce mot de passe ne pourront plus se connecter.
-qzejcts2	Ouvrir le dossier OwnWing
 qzgikxr5	Quelqu’un
 qzh5k7eh	Aucune version antérieure pour l'instant.
 qznnatsf	Quand un minuteur se termine ou que quelque chose a besoin de vous.
@@ -3230,7 +3181,6 @@ rclgdzox	Memorial Day
 rcquulp5	Notes, toutes les notes
 rcqyqhya	père
 rcxcq5s7	Les jours fériés et les anniversaires s'affichent comme des agendas en lecture seule. Ces réglages vous appartiennent, sur tous vos appareils.
-rcztujbq	Vos événements, rappels et contacts dans les apps propres à ce Mac, pour que les alertes sonnent et que Siri les connaisse. Les modules de l'app OwnWing n'en ont pas besoin.
 rdbgjedy	marqué privé par vous
 rdfvf36v	Chacun a ses propres photos et fichiers privés. Vous choisissez les applications de chaque personne.
 rdkiyaq5	Donnez un nom au groupe.
@@ -3311,7 +3261,6 @@ rutbunzp	Synchronisation
 rv5mbj5g	Ajoutez d'abord un carnet d'adresses.
 rvdzsasd	Vos fichiers, sur votre propre serveur.
 rvi6twfy	Garder sur ce téléphone
-rvilaskp	Quitter OwnWing
 rvjf4xyv	Copié
 rvrqodiz	Nouveau dossier ici
 rw2hkffx	{name}, dans la corbeille d’OwnWing Photos
@@ -3321,7 +3270,6 @@ rwub5az6	Modifier ce que {name} peut faire
 rx2u5owl	Ajoutez une étiquette, puis Entrée
 rxft2p3p	Un lien à usage unique permet à {name} de choisir un nouveau code. L’ancien reste valide jusque-là, sauf si vous le déconnectez.
 rxlk4cez	Préparation de la vidéo…
-rxnanuad	Vous êtes connecté
 rxnik5zr	Seulement ce que vous autorisez ; vous gérez leur connexion.
 ry2hpigx	Aucune application
 ry6gtv4e	Recherche et IA
@@ -3338,7 +3286,6 @@ s3n633fh	Commence
 s3nuekuf	Ne jamais faire expirer
 s3oxtplp	Aucune bibliothèque à lui pour la sauvegarde
 s3r7bgs7	Tout copier
-s4e2hmxf	Masquer la barre latérale
 s4wwgivk	{count, plural, one {# élément ici} other {# éléments ici}}
 s53feu3b	Vous n'avez aucun carnet d'adresses auquel ajouter.
 s55amr6f	la date doit être au format AAAA-MM-JJTHH:MM:SS
@@ -3444,14 +3391,11 @@ suw2joio	{reason} (Live Photo {id})
 suwspqjd	Impossible d'ouvrir Files
 sva2dlt5	Élément introuvable.
 sva55qv5	Supprimer la clé d’accès
-sviguk2z	{name} ({device})
 svkxjsey	Connexion avec {how}
 svqvjtsc	Les codes en deux étapes sont activés. Une connexion par code en demande désormais un.
 svwmrc3x	Copiez, coupez et collez dans un autre dossier
 svzgqiuz	L’album disparaît, ainsi que les liens de partage créés pour lui. Ses photos restent dans votre bibliothèque et leurs dossiers ; aucun fichier n’est touché.
-sw2vmwjj	macOS permet à chaque app d'avoir sa propre langue : Réglages Système › Général › Langue et région › Apps.
 swpqfbpz	Pas d’accès à ses photos
-swrosnuu	Chaque navigateur et chaque iPhone, iPad ou Mac avec l’application OwnWing connectée sous votre nom.
 swt6ikus	Cette adresse n’appartient pas à cette application.
 swthann4	{actor} a supprimé un rôle
 swtiqinq	date non valide
@@ -3474,7 +3418,6 @@ t3xcg6c3	Déjà ici
 t42ctfmh	Trop de tentatives. Attendez {minutes, plural, one {une minute} other {# minutes}}.
 t42v3xnz	Ajouter ou retirer des favoris
 t43q6wpo	Solar par 480 Design, sous licence Creative Commons Attribution 4.0.
-t43xats3	OwnWing connecte ce Mac d'une nouvelle façon. Connectez-vous une fois de plus ; vos apps suivront.
 t4ei3pv5	Avancé
 t4goqtnp	Les notes supprimées restent ici pendant {days, plural, one {# jour} other {# jours}}.
 t522yc35	Supprimer le carnet d'adresses
@@ -3590,7 +3533,6 @@ u2ksbmqj	une clé d’accès
 u2oe33hb	Stockage
 u2r2bnl7	Ces éléments sont sur votre iPhone mais plus dans OwnWing Photos : dans la corbeille d’OwnWing Photos, ou supprimés. Libérer de l’espace ne les touche pas.
 u2rs3pcw	Lien
-u2sxepk2	Se connecter…
 u323bzms	Contrat
 u36c5nbg	{name} peut désormais utiliser vos applications
 u3prdzyg	Historique des versions
@@ -3631,7 +3573,6 @@ ubtdbig3	{n, plural, one {# jour} other {# jours}} avant
 ucjk224l	Aucune note pour l'instant
 ucsllfry	Retiré des favoris
 ucvb2vkv	Les notes du propriétaire ne sont jamais effacées.
-udjuz4gh	Votre compte…
 udskssxd	{n} dans À vérifier. Passez-les en revue une à une avec la vue du modèle pour chacune, ou sélectionnez-en plusieurs ci-dessous et choisissez Classer comme.
 udtd27dr	Pas maintenant
 udv3dii5	Personne dans Photos
@@ -3657,7 +3598,6 @@ uk3ua756	Notes · avec OwnWing
 ukrfhwt3	Photo Live : maintenez LIVE pour la lire. Son fichier de mouvement la suit.
 uktfwd3k	{name}, dossier actuel
 ukxf7o3e	« {name} » est dans la corbeille.
-ul27feph	{lock} et le code protègent OwnWing sur ce Mac. Les clés d'accès, les codes en deux étapes et les appareils sont votre compte OwnWing partout.
 ul7afhbf	le conflit est garder ou remplacer
 ulcrgcwa	Carte, {n, plural, one {# lieu} other {# lieux}}
 uljilm2s	Refuser
@@ -3863,7 +3803,6 @@ w3aaojzk	@{username} · {kind}
 w3gibvdi	{apps} · pas encore utilisé
 w3mehw45	Une date
 w3vj5hvr	Supprimer “{name}” et ses rappels ?
-w3zttjik	Votre compte, vos apps et les réglages de ce Mac s'affichent une fois connecté.
 w42frjl3	En pause : les envois restent dans Envois de l’appareil photo.
 w4hkjrch	pas encore analysé
 w4rkdzoe	{name} vous a invité à {event}
@@ -3927,7 +3866,6 @@ wjxgkhvy	Mèmes et visuels
 wkc5y4rz	Enregistrer dans le fichier
 wkccsfo4	Aucun aperçu pour ce type de fichier.
 wkuq6hdg	Activez la sauvegarde sur votre téléphone, ou ajoutez des photos au dossier de votre bibliothèque, et elles apparaîtront ici.
-wkvslhnf	L'adresse commence par https://
 wl6psalg	« {name} » créé dans {folder}
 wldycr7n	Arrêter le partage
 wlhlzaxv	Nouvelle liste
@@ -3948,7 +3886,6 @@ woiyqtzt	Un agent a été enregistré : {name}
 wozqixxy	{count, plural, one {Les photos supprimées sont conservées # jour} other {Les photos supprimées sont conservées # jours}}
 wpg4mniy	Juneteenth
 wpqedyuh	Nouveau code
-wq24spq6	Chaque téléphone, iPad ou Mac constitue une session distincte, listée sur la page de compte de la personne.
 wq3pwlmm	Il ne reste que {percent} % de l'espace.
 wq3xppmh	Réactivez d’abord le compte.
 wqcdwc4c	Go
@@ -4029,7 +3966,6 @@ xbzle6gu	Live
 xcgzmygp	Nouveau mot de passe d'application
 xci5qazy	Le lien cesse de fonctionner immédiatement pour toutes les personnes qui le possèdent. Les photos elles-mêmes ne sont pas touchées.
 xcx33vr7	L’ancien cesse immédiatement de fonctionner : {app} ne peut connecter personne tant que son .env ne contient pas le nouveau.
-xcyehlas	Impossible de joindre OwnWing : nouvelle tentative
 xdbattpk	Demander
 xddv3d6t	Dans {folder}
 xdonggn4	trié par ordre décroissant
@@ -4121,7 +4057,6 @@ xynazkxu	Moi ({name})
 xz7c6ias	Images
 xzk66p2m	Canada
 xzmahwst	La photo telle qu’elle a été prise, sans vos modifications. Les Live Photos conservent leur mouvement.
-xzwz3t66	Fermez cette fenêtre et choisissez à nouveau Se connecter depuis l'icône d'OwnWing.
 xzybxriq	Un mauvais {method, select, totp {code} other {code}} pour {subjectYou, select, yes {votre compte} other {{subject}}}
 y26blqhq	Changer la photo
 y2c2fsn2	Jaune
@@ -4159,14 +4094,12 @@ yckqqxqd	Chaque application l'efface ensuite.
 ycksyt22	Vous seul pour l’instant.
 yckyhxpq	Ce que vous avez ajouté, modifié ou ouvert récemment.
 ydefyike	Déplacer {count}
-ydfdqdca	L’app sur chaque iPhone, iPad ou Mac ; son verrouillage (Face ID, Touch ID ou empreinte) se règle dans l’app.
 ydfronrn	Supprimer {item}
 ydk5sil4	La lecture seule lui permet de voir, jamais de modifier.
 ydu3nbm4	La taille de l'envoi ne correspond pas ; recommencez.
 ydxhtvyj	modifiée {when}
 ye45nu7o	Cet {device}
 yegtckc5	Ouvrir leurs Photos
-yeifypgg	OwnWing pour Windows fonctionne sous Windows 10 (1809) ou une version ultérieure.
 yeijfpai	Carré
 yety7drx	{name} a partagé « {item} » avec vous
 yf3uutcn	Nouveau groupe…
@@ -4286,11 +4219,9 @@ zcvydl3o	La sauvegarde ne peut pas voir vos photos
 zcz2a4xb	Ouverture d’OwnWing
 zdx5v2og	Nouveau rappel
 zdzijw7j	La sauvegarde ne peut pas joindre votre serveur
-zehkc65i	Tous vos autres navigateurs et apps OwnWing devront se reconnecter. Ce Mac reste connecté.
 zeini5g4	Général
 zejjajn5	Trier par
 zel6h7mh	Aucun album partagé pour l'instant. Créez-en un et invitez des personnes de votre foyer, ou toute la famille.
-zesjyomy	Au lieu de saisir votre code OwnWing. Il reste sur ce Mac, derrière {unlock}.
 zetmfrio	Ouverture…
 zexmojur	Clé d’accès du Trousseau iCloud
 zf3m56m5	{who} a modifié {item}
@@ -4334,7 +4265,6 @@ zmpxp7ek	Ouvert jusqu'à {time}
 zmr4abeq	Donnez un nom au site.
 zndt4axe	Copier l’extrait
 znqgyndb	Rien dans Photos n’est encore partagé avec vous. Demandez à l’administrateur d’OwnWing si vous devez disposer de votre propre bibliothèque.
-znvk7hll	Toutes les apps de ce Mac se déconnectent. Vous devrez vous reconnecter.
 zo3pj2lm	Le modèle se réveille ; sa vue apparaît dans quelques secondes.
 zo3pw4a5	Indiquez votre nom.
 zo5b4yea	Ajouter aux favoris

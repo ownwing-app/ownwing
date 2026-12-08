@@ -25,7 +25,6 @@
 27htytfb	Trajno izbrisano: {what}
 2aizasbu	Na današnji dan
 2atgkypq	Dan svih svetih
-2avbaon5	Pauziraj sinkronizaciju
 2axu4ebl	Kretanje kroz stavke (Shift proširuje)
 2b3gw6j5	Uredi tablicu
 2b66s4gq	OwnWing vas nije prijavio
@@ -74,7 +73,6 @@
 2ji6a7xv	Tvoj OwnWing račun jedina je prijava za sve OwnWing aplikacije i telefone. Radi na tvom poslužitelju i ništa što čuva ne napušta ga.
 2jtuucej	Odjavi ostale uređaje
 2jx4xb2h	Dopuštanje
-2jxzrtoa	Zadržite svoj album kamere na poslužitelju
 2jyc73mx	Putem {tool}
 2k4rae46	Zaključane bilješke traže otisak prsta ili otključavanje licem. To je zaključavanje, a ne šifriranje: poslužitelj može čitati vaše bilješke.
 2kfhvcp7	Mačke i psi, onako kako ih model slike vidi.
@@ -131,7 +129,6 @@
 2wsjbyrh	Pristup kameri za OwnWing je isključen. Umjesto toga odaberite fotografiju ili ga uključite u Postavkama.
 2wwu7t4t	Prikvačite bilješke koje često otvarate: ostaju na vrhu svakog popisa.
 2x64dlyc	Preuzimanja
-2xg2bv76	Ovaj Mac je odjavljen iz OwnWinga. Prijavite se ponovno.
 2xikgc2r	Kalendar
 2xpwa7jw	Ništa ne čeka u Za pregled. Razvrstavač je bio siguran u sve.
 2xqb63wg	Dodirni srce na fotografiji da je zadržiš ovdje.
@@ -140,7 +137,6 @@
 2xz2ivx4	{total} fotografija i videa: {trash} u smeću, {rest} izbrisano
 2ycdccty	Prikazuje se
 2yg3xidz	Prioritet
-2ynxb6ki	Tvoja OwnWing adresa: ona na kojoj se prijavljuješ, na primjer https://ownwing.example.com.
 2ypwcc6f	Token za prijavu
 2yqrfh7w	{n, plural, one {# fotografija razvrstana} few {# fotografije razvrstane} other {# fotografija razvrstano}}
 2z2gbofl	Nema veze · ažurirano {time}
@@ -154,7 +150,6 @@
 323lfi5u	Dodaj u album
 325ktdmb	Označi (S)
 32pqk6sh	Uvijek
-33f7pd73	OwnWing prihvaća brzu prijavu samo iz OwnWing aplikacije na uređaju koji to može dokazati (App Attest).
 33qbb4tc	Na ove dane
 344b5nf3	osoba
 345s2o27	Putovanje u Rabat
@@ -209,7 +204,6 @@
 3gkdy7pd	{n} trenutaka snimljeno više puta. Photos je označio najbolju fotografiju iz svakog: prvo omiljenu, zatim najoštriju. Dodirnite drugu fotografiju da biste umjesto nje zadržali tu.
 3heaozpa	ZIP iz Takeouta (dovoljan je samo Keep), ili .json jedne bilješke.
 3hhj4jc3	Ako to nisi ti, odjavi je u Prijava i sigurnost.
-3hhx64l7	Nastavi sinkronizaciju
 3hraxwpl	Nestaje kod svih u njemu. Fotografije koje su dodali ostaju u njihovim knjižnicama.
 3hwjec7i	Svaka aplikacija izvozi podatke osobe {name} u mapu na tvom poslužitelju.
 3iguoln2	{count, plural, one {Prije godinu dana danas} few {Prije # godine danas} other {Prije # godina danas}}
@@ -243,7 +237,6 @@
 3of7bbxq	Grupa · {n, plural, one {# osoba} few {# osobe} other {# osoba}}
 3oydjs3p	− Stupac
 3ozrx7yc	{count} obavijesti više
-3pfkghaw	Isto kao Mac
 3pgv465x	Svijetlo
 3pkd772n	Nova poveznica i isključi dvostupanjske kodove
 3pl5rsl2	Još nema aplikacija. Vaš OwnWing administrator odabire koje aplikacije dobivate.
@@ -281,7 +274,6 @@
 3ulhsbo6	Verzija
 3ulldhoc	{size} od toga je u smeću
 3va3kihx	Poveznice rade samo na tvojoj kućnoj mreži i tailnetu. Adresa se prikazuje jednom.
-3vpekrr7	Postavke jezika za Mac
 3wh2gho5	Poveznica radi za svakoga tko može doći do tvog poslužitelja.
 3wli755s	Po vrsti
 3xaslqzp	{season, select, spring {Proljeće {year}} summer {Ljeto {year}} other {Jesen {year}}}
@@ -316,7 +308,6 @@
 46e7bm6y	Ukloni poveznicu
 46redxv2	URL
 46sgp3cw	{done} od {total}
-46tuxjv5	Želiš li obavijesti na ovom Macu?
 46wvelvd	Aplikacija
 476y3trv	za tjedan dana
 47a7sha2	Razvrstano
@@ -385,7 +376,6 @@
 4mizmdbx	Izbrisati ovaj događaj?
 4mkk3qq2	U smeću
 4mo6767h	{count, plural, one {# priča} few {# priče} other {# priča}}
-4mwvzgjx	Ovaj PDF se ovdje ne može otvoriti. Podijelite ga da biste ga otvorili u drugoj aplikaciji.
 4nl5hfuh	Označi
 4o3elsji	Lozinka poveznice ima od 4 do 256 znakova.
 4o4j5hjt	Korisničko ime
@@ -517,7 +507,6 @@
 5mh26vcb	Ukloni oznaku
 5mlwqxzw	Zatvori pojedinosti
 5mnhby4s	Odbaci
-5mnztobh	Izgled je jedna postavka za sve aplikacije, ovdje i na webu. Smanjeno kretanje uključeno je u Postavkama sustava, pa OwnWing miruje.
 5mx32wuh	Ovo su oni
 5nfvkydt	Nisu pronađene fotografije
 5ngn5pmc	Citat
@@ -673,7 +662,6 @@
 6mwivbyb	Stvori u {name}
 6mzp55qz	Bez datuma
 6n3cbhkk	Svih {n} su
-6n7z3msj	Ovaj Mac još nema OwnWing ključ. Prijavite se jednom svojim pristupnim kodom.
 6o3hkuut	Ove postavke su tvoje, na svim uređajima.
 6o7pzrvr	Proračunska tablica
 6oidcmqw	Spremljeno u datoteku. Izvornik se čuva; Vrati izvorno ga vraća.
@@ -684,7 +672,6 @@
 6orc22yr	Aliceov iPhone
 6p6fmtgq	Spojeno u jednu osobu
 6pevbyya	Isključiti dvostupanjske kodove?
-6prlgbxx	{unlock} otvara OwnWing, ili lozinka za Mac kada {unlock} ne uspije. OwnWing se zaključava nakon pet minuta odsutnosti.
 6qi2d63c	Slobodno
 6qr5e3vo	Zaključavanje skriva bilješku dok ne potvrdiš da si ti. To nije šifriranje: tko vodi tvoj poslužitelj i dalje je može pročitati.
 6rcj3gg3	„{address}“ nije potpuna https adresa (bez dijela #, bez razmaka).
@@ -705,7 +692,6 @@
 6uue4v7m	Bez naziva
 6uzmhueq	Ukloni s popisa
 6v6q3o5a	Nitko je nema, pa se nitko ne odjavljuje.
-6vgyurre	Spremljeno na ovom Macu · čeka vaš poslužitelj
 6vkevcns	Uvezi bilješke
 6vqwzyxo	Brzi pregled
 6vstddis	Vrati iz arhive
@@ -897,7 +883,6 @@ abaxdfnr	Manje
 abelashm	{generic, select, yes {Napravljen na uređaju {date}} other {Napravljen na {device} {date}}}{synced, select, yes { · sinkronizira se} other {}}
 abkoob6v	Sigurnosno kopiraj
 abyaojws	S ovog telefona briše se samo ono što tvoj poslužitelj potvrđuje da ima, upravo sada. Sve ostalo ostaje.
-ac54nan2	Kao i Mac slijedi jezik koji ste postavili za OwnWing u Postavkama sustava. Kao što vaš OwnWing račun koristi jezik koji ste odabrali za svoj račun, tako se ovaj Mac i web usklađuju.
 acgbrczi	Vaši Kalendar, Podsjetnici i Kontakti iz OwnWinga, prijavljeni kao {username}.
 acib2va5	Adresa na kojoj se prijavljujete u pregledniku. Onaj tko upravlja vašim OwnWingom može vam reći.
 acirmias	Prijava otiskom prsta
@@ -905,7 +890,6 @@ acl4kh7z	Nova uloga
 aclpjhw7	{days, plural, one {# dan} few {# dana} other {# dana}}
 acrh7dsn	Uklonjena zvjezdica: {count, plural, one {# stavka} few {# stavke} other {# stavki}}
 ad7ae4ts	 · {n} označeno
-adhyrneb	Odjavi se iz OwnWinga
 adqt5v5p	posao
 adxne6n4	Samo osoba koja je napisala komentar može ga izbrisati.
 adzyyl6n	Još nema lozinki aplikacija.
@@ -970,7 +954,6 @@ asekzrr5	Ugovori
 at7b2l7u	Postavke · {app}
 atnii6zt	{title} · Files
 atrs2fta	Isti račun u pregledniku na {host}: vaša mjesta i novi pristupni ključevi.
-atx24p6h	Prikaži bočnu traku
 atyrqlut	Zamolite svog OwnWing administratora da vam dodijeli {app}.
 au4llp6t	Svi kontakti kao vCard
 aucxjld7	Potvrdite da ste to vi · OwnWing
@@ -992,7 +975,6 @@ awfslfmt	Sati: {n}
 awhaor5m	Na poslužitelju je došlo do pogreške.
 awvviret	Videozapisi na mobilnim podacima
 awy6ex6k	Stvarne datoteke na tvom poslužitelju. Promjene napravljene ovdje, u Filesu, na mrežnoj dijeljenoj mapi ili u terminalu, završe u istim datotekama. Nove i promijenjene datoteke pokupe se same; potpuno skeniranje sve provjerava ponovno. Minijature i kopije videa mogu se obnoviti; katalog čuva favorite, albume, osobe i povijest.
-axer7v64	Svaki telefon, iPad ili Mac vlastita je sesija, navedena na stranici računa njegove osobe.
 axesnhgp	Dopustite pristup svojim fotografijama kako biste ih sigurnosno kopirali.
 axeuxpqd	naziv WhatsAppa
 axubrg7b	Svaka fotografija ide u mapu za svoju godinu (i mjesec za Fotoaparat), kako bi ju razvrstavač složio.
@@ -1067,8 +1049,6 @@ biozxsfb	Trajno izbrisati {what}?
 bjastwqw	Ova fotografija
 bjmpdvn3	prostor, kvota, disk, upotreba, puno, veličina
 bjndobpw	Opozvati “{name}”?
-bjr7fcnc	Automatski prati Mac. Izbor vrijedi za sve OwnWing aplikacije, na ovom Macu i na webu.
-bjtdrlqz	Izvorna aplikacija za vaš vlastiti poslužitelj: svaki se zaslon crta na ovom Macu, a komunicira samo s vašim poslužiteljem.
 bjy7gshm	Upozorenja u ovom pregledniku
 bkf6rgss	Riječi
 bkmiunco	Najmanje {n} znakova
@@ -1152,7 +1132,6 @@ c3i4sbik	Tablica
 c3sdt6fs	OwnWing ne poznaje agenta koji vas je poslao ili se nije koristio mjesec dana. Ponovno ga povežite iz agenta.
 c3wcuj23	Osobne isprave
 c424ck2j	{n, plural, one {# nije potvrđen na vašem poslužitelju} few {# nisu potvrđeni na vašem poslužitelju} other {# nije potvrđeno na vašem poslužitelju}}
-c46yrv6i	Na ovom Macu od
 c4bsfizp	Podaci
 c4fhllm3	Tvoja biblioteka ispričana kao priče: ovaj datum u prijašnjim godinama, putovanja, trenuci koje fotografije dijele, ljudi, godišnja doba i godine.
 c4k4ujdm	Oslobodi {size}
@@ -1215,7 +1194,6 @@ cjnm24y4	Prijava s {method}
 cjocukoq	Uredi (E)
 cjpwqntg	Ispustite datoteke ili mape bilo gdje na ovoj stranici ili:
 ck4aefd2	previše pokušaja; pokušaj ponovo za {seconds} s
-ckdgbm5j	Za aplikacije kalendar, kontakti i datoteke koje traže lozinku umjesto prijave putem OwnWinga. Jedna po uređaju; svaka se prikazuje jednom. Kalendar, Podsjetnici i Kontakti ovog Maca postavljaju se u Postavke › Ovaj Mac.
 ckjh64vc	{place}, {when}
 ckmy3dvz	Ovaj je račun pauziran. Pitajte svog OwnWing administratora.
 ckmztkkk	Njegovi podzadaci također se brišu.
@@ -1265,7 +1243,6 @@ cvniolxe	Ova uspomena više nema fotografija.
 cvnrv4qf	Obriši pretragu
 cvswfxex	My Drive se ne može premjestiti u koš za otpad.
 cw3bs5fs	Lokacija
-cwisjymo	OwnWing ne odgovara. Može li ovaj Mac doseći vaš poslužitelj?
 cwljj5ik	Dodaj ovaj račun u kalendarsku aplikaciju svog telefona ili računala (CalDAV) s ovom adresom, svojim korisničkim imenom i lozinkom aplikacije iz svog OwnWing računa.
 cwlso3nt	{what} vodi izvan tvog pogona.
 cwqbjuu4	Ovo zahtijeva {biometry}, a ovaj iPhone nije mogao izraditi svoj OwnWing ključ. Pokušajte ponovno nakon prijave pristupnim kodom.
@@ -1292,6 +1269,7 @@ d2mly5gr	Datum iz naziva datoteke
 d34i7yi6	Poslužitelj je pun
 d37jutyp	{actor} je ponovno aktivirao {subject}
 d3ortynj	Nije dostupno · OwnWing
+d3xrousa	Svaki preglednik i svaki iPhone, iPad ili Android telefon s aplikacijom OwnWing, prijavljen kao vi.
 d4fmxnhd	Zadrži najbolje, obriši {n}
 d5hxqqj5	Ime Prezime
 d5phamei	Što {name} smije raditi u svakoj aplikaciji.{soon, select, yes { "Uskoro": ta aplikacija još ne razdvaja stvari svakog korisnika. Njihov se pristup sprema i počinje kad ona to podrži.} other {}}
@@ -1416,7 +1394,6 @@ e2ddortw	Trezor i ono što je u njemu ne mogu se dijeliti ni povezivati.
 e2yfe224	Postavi datum
 e34bkaix	Vaše ime i korisničko ime postavlja vaš OwnWing administrator. Korisničko ime upisujete sa šifrom na novom uređaju.
 e47g7e32	Vrati u Camera Uploads
-e4t752y5	Svi ostali vaši preglednici i OwnWing aplikacije. Ovaj Mac ostaje prijavljen.
 e4tyxv35	{n, plural, one {# oznaka je sačuvana za kasnije: primijenite je iz pregleda} few {# oznake su sačuvane za kasnije: primijenite ih iz pregleda} other {# oznaka je sačuvano za kasnije: primijenite ih iz pregleda}}
 e4ywv46i	Dodaj CardDAV račun u postavkama Kontakata ili Računa na telefonu ili računalu, s ovom adresom i svojim korisničkim imenom. Za lozinku u OwnWingu napravi lozinku aplikacije (Prijava i sigurnost, Lozinke aplikacija) za Contacts.
 e57un7mr	Otvara se ovdje, u aplikaciji
@@ -1481,7 +1458,6 @@ ehfdsr5q	Zaključane bilješke traže novu provjeru s OwnWingom. Ovo nije šifri
 ehueskjy	Sati
 ehwnjv6m	Spremno · {left}
 ehyvsw3b	Popravi
-ehzx2yw3	Otvorite tu datoteku na ovom Macu, zatim joj vjerujte u aplikaciji Pristup privjescima.
 ei6b4dna	Ponovno izgraditi indeks?
 eibdbyxa	Njihovi vlastiti adresari
 eicnrnwc	Izbriši ulogu {name}
@@ -1597,7 +1573,6 @@ fcfp7vbc	{type} idu ovdje
 fck4vg45	Označeno
 fcldfvdc	nema podataka o kameri
 fco3ytrl	Ništa ne čeka. Razvrstavač je bio siguran u sve.
-fcxvtkap	{biometry} se promijenio na ovom Macu, pa OwnWing još jednom traži pristupni kod.
 fd2n2u6t	Sažimanje…
 fd7rnjsz	Grupe koje napraviš prikazuju se ovdje.
 fda6jmrb	Pregled prikazuje samo početak. Preuzmite datoteku za sve.
@@ -1651,7 +1626,6 @@ fna6dihj	U {folder}, zatim ostavljeno tamo dok razvrstavač ne razvrstava.
 fnpmi3sn	Sakrij dovršene
 fnwu3vci	Ne može se vratiti u {app}
 foopo63h	Zauzeto
-fosuplgp	Trezor ostaje zaključan dok ne potvrdite da ste vi, a zatim ostaje otvoren {minutes} minuta na ovom Macu. Njegove se datoteke nikad ne prikazuju u Nedavnim, Označenim niti u pretraživanju.
 fp6oejwn	Vratiti ovu verziju?
 fpbyfcpd	{count, plural, one {{what} upisano u # datoteku} few {{what} upisano u # datoteke} other {{what} upisano u # datoteka}}
 fpfwlsfc	Otvori OwnWing i prijavi se u Files, zatim ponovno dijeli.
@@ -1759,7 +1733,6 @@ gil7opaa	Odaberi nekoga s popisa.
 git2vftg	Pregledaj
 giutawnf	Obiteljski popis vide svi članovi kućanstva.
 gj3hjt5f	Automatski je uključeno
-gj3pocpe	OwnWing čuva sesiju u privjesku ključeva ovog Maca. Promijenite adresu poslužitelja u Postavkama.
 gj4ue2xe	Preuzmi (D)
 gjcvmb3n	{browser} na {device}
 gjfrgt2x	Pregled
@@ -1777,6 +1750,7 @@ gluavf2p	Ovdje kamera nije dostupna. Umjesto toga možete odabrati iz svojih fot
 gm3rd67o	javni (PKCE)
 gm3yaj7s	Vi i svaki drugi čiji je račun administratorski.
 gm4btufa	Kad te netko pozove, ovdje se prikazuje.
+gm7cyea3	Aplikacija na svakom iPhoneu, iPadu ili Android telefonu; njezino zaključavanje (Face ID, Touch ID ili otisak prsta) postavlja se u aplikaciji.
 gmals5xr	"{name}" je rezervirano za mapu aplikacije.
 gmbs66mt	{tool}  {value}
 gmop35hr	Još ništa nije podijeljeno s tobom.
@@ -1834,6 +1808,7 @@ h2g4kopl	{count, plural, one {Premjestiti ovu fotografiju u smeće?} few {Premje
 h2jo7n3g	Odjavi pretplatu
 h2l7fb2v	Napravite novu poveznicu za poziv ako je prva izgubljena ili istekla.
 h2mznwho	Pretraži fotografije, osobe, mjesta
+h2v4y4p5	Svaki telefon ili iPad zasebna je sesija, navedena na stranici računa te osobe.
 h37nhxu5	Naziv datoteke
 h3jtv6yk	Za prijavu je potreban pristupni ključ ili ponovno unesena šifra.
 h3ntlm5x	Meme ili grafika
@@ -1853,7 +1828,6 @@ haq5p45k	Premjesti u {folder}
 hascp335	{count, plural, one {# prijenos dovršen} few {# prijenosa dovršena} other {# prijenosa dovršeno}}
 hauny26l	{items} na ovom iPhoneu sigurno su na vašem poslužitelju.
 hb3o4em2	Vaše fotografije i videozapisi idu na vaš vlastiti poslužitelj, čak i kad je OwnWing zatvoren. Brisanje fotografije ovdje nikad je ne briše tamo.
-hb7jakww	Pristupni kod ostaje na ovom Macu, iza {biometry}.
 hbbj5u3o	Fotografije ostaju u tvojoj biblioteci.
 hbodkw2l	Samo zaštićeno mjesto ima popis dopuštenih.
 hcnxzx3w	Domaćin koji servira tvoj proxy; nikada OwnWingov vlastiti host ni administratorska stranica proxyja. Administratori ga mogu najprije otvoriti; ostale odaberi poslije, pa zalijepi njegov isječak u proxy.
@@ -1873,7 +1847,6 @@ hexehepo	{amount} k
 hfnnkbyy	Prijave, otvaranja aplikacija i svaka promjena osoba, za sve na vašem poslužitelju.
 hg53ogp2	Grupe
 hgal2hxt	Nijedan kontakt ne odgovara “{q}”.
-hgbrdsgk	Safari preuzima profil s novom lozinkom aplikacije za ovaj Mac. Instalirajte ga u Postavkama sustava › Općenito › Upravljanje uređajem.
 hguv5usw	Upiši adresu, na primjer ownwing.example.com.
 hhbwonoe	Aliceov Mac
 hhq2qlyn	Agent je zatražio da vas vrati na adresu koju nije registrirao, pa je OwnWing stao ovdje.
@@ -1961,7 +1934,6 @@ i5j6tonm	Najmanje 8 znakova. Kratka rečenica se lako pamti.
 i5mutcwc	Stvori
 i5qswmlv	iris
 i6jhzmcc	Sigurnosna kopija naišla je na problem
-i6vpyg56	Ovaj prozor možete zatvoriti. OwnWing priprema vaše datoteke.
 i7e3t2ew	Ova bilješka nije ovdje ili nije podijeljena s vama.
 i7ne4vih	Prikaz mreže
 iamv3r4h	Želiš li obavijesti na ovom iPhoneu?
@@ -1986,6 +1958,7 @@ ievqop64	Uključi dvostupanjske kodove
 iexczago	{mm} mm
 ifcpqsyr	Nova poveznica za prijavu za {name}
 ifji4gj5	{actor} je promijenio {app}
+ifrs7nsm	Svaki telefon ili iPad zasebna je sesija, navedena na stranici računa te osobe.
 ifyq3n4r	To nisam mogao pronaći u vašim datotekama.
 ig556cot	Odspojiti “{name}”?
 igimbr7m	Otvori datoteku
@@ -2104,9 +2077,7 @@ jajwkozs	broj platne kartice
 jaomdhom	Vrati sve
 jaw32mg6	Dijeljenje spremljeno
 jbilc5fx	Obavezno
-jbs2kfya	Izgled je jedna postavka za sve aplikacije, ovdje i na webu. Animacije su za ovaj Mac.
 jbwdfpv6	Vlastiti popisi
-jbwyarbm	Samo {unlock} otvara OwnWing, nikad lozinka za Mac (i dalje radi nakon previše neuspjeha). OwnWing se zaključava nakon pet minuta odsutnosti.
 jc5jhdxh	Fonetsko prezime
 jck7omlx	Nije postavljeno
 jckttumb	kalendar, kontakti, podsjetnici, CalDAV, CardDAV, sinkronizacija telefona
@@ -2118,7 +2089,6 @@ jdm6ndp3	Sinkroniziraj s Android aplikacijama
 jdynhu4x	Odjava
 je24e4f4	Nema takvog uređaja.
 je4vxfmu	Ključ za potpisivanje
-jep4shgx	Niste prijavljeni
 jf2f4k3r	Srpanj 2019.
 jfba7b4f	Aplikacije koje daje
 jfbzvrzb	Preuzmi ovu mapu (ZIP)
@@ -2137,7 +2107,6 @@ jgyzsdwr	OwnWing račun
 jhbgnovk	Pretraži
 jhitvpkb	Povezano s {name}
 jhokmxzw	Sjedinjene Američke Države
-ji2gtaaz	Ne mogu pronaći {host}. Provjerite adresu i može li ovaj Mac doseći vaš poslužitelj.
 jicaallz	OwnWing ne može dodavati u vaše fotografije. Dopustite to u Postavke › OwnWing › Photos.
 jicf5dfo	Ukloni iz favorita
 jihoihlx	Vrati
@@ -2151,7 +2120,6 @@ jjl3pkvs	Možda i ova osoba
 jjlehhfr	Učitavanje fotografija
 jjselhza	Zaključajte bilješku iz njezina izbornika da bi bila iza {biometry}.
 jjtgukmb	Sve aplikacije na ovom iPhoneu odjavit će se. Morat ćete se ponovno prijaviti.
-jjz7z3ym	Upotrijebi lozinku za Mac
 jk54nxjm	Nepoznata aplikacija {app}.
 jkpiz442	Najprije pitaj
 jksqkv2p	Premješteno u obiteljsku biblioteku
@@ -2161,7 +2129,6 @@ jl4fzfp2	pristupni kod
 jlbgrpbm	Skenirajte kamerom telefona korisnika {name} ili pošaljite poveznicu. Radi jednom, do {until}.
 jldqtksy	Otključaj
 jlgw4mvg	Ove prečace
-jloawobf	Jedan jezik za sve OwnWing aplikacije, na ovom Macu i na webu. Automatski slijedi jezik svakog uređaja.
 jlpnl6xr	Klijentska tajna
 jlxeeo3c	Odgovori na pitanja iz vaših datoteka, koje obrađuje model na vašem poslužitelju. Ništa ne napušta poslužitelj.
 jm3ohiwz	Aplikacije grupe dolaze uz njihove vlastite.
@@ -2270,7 +2237,6 @@ kd4zktga	Mačke i psi, kako ih model slike vidi u tvojim fotografijama.
 kdbboxud	Zadržano zauvijek
 kdelqh5p	Označi kao pročitano
 kdvkheeh	Spremi u Photos
-kegr7hcs	Odjava…
 kezjkbco	Dan Republike
 kf6furgt	Arhiva: {folder}
 kfcmnprb	od {quota}
@@ -2287,7 +2253,6 @@ kh6c2jg7	Dijeli…
 kh6vtanq	U ovoj datoteci nema riječi za sažimanje.
 khcqjupq	Isključeno: nitko se ne može prijaviti i svi u njemu se odjavljuju. Spremno za sve: odvaja stvari svakog člana; isključeno, samo vlasnik ga smije koristiti.
 khri7v34	Pohrana: {figures}
-khroi7h2	OwnWing adresa
 kijqg3tp	Evernote
 kiv3nvhb	Nemate Kalendar, Podsjetnike ni Kontakte.
 kjeqau7x	Pauzirati račun korisnika {name}?
@@ -2450,9 +2415,7 @@ lppzwvep	Modeli poslužitelja nisu dostupni: vrste, kopije i savjeti i dalje rad
 lpwo5pom	Još ništa
 lpykz2si	Nije moguće doći do aplikacije.
 lq643f5b	Jednom dnevno sigurnosno kopira katalog, ponovno skenira, prazni staro smeće i čisti sigurnosne kopije.
-lqdueoo6	Touch ID nije postavljen na ovom Macu.
 lqi5jynn	Vraćanje na {agent}…
-lqnfnsyb	Pripremamo vaše datoteke…
 lqrb3ilh	OwnWing ne odgovara. Može li ovaj uređaj doći do vašeg poslužitelja?
 lquiuhkf	dodaj društveni profil
 lrfvegpl	Za vas još ništa nema
@@ -2528,7 +2491,6 @@ mctcpx2a	Računi
 mcwmkpyt	Tamno
 md2z433q	To je previše za jedan ZIP. Preuzmite mape jednu po jednu.
 mdfq7jdz	Prijava u {app} · OwnWing
-mdgkz7nh	Mape na ovom računalu
 mdmopzkb	Otvorite Photos za preuzimanje
 mdxf7iwo	Zahtjev za datoteke
 me3djlhm	Priručnici
@@ -2588,7 +2550,6 @@ mq6uyzsc	Čeka punjenje · {left}
 mqlncin3	Mapa arhive
 mrhsayij	{kind, select, you {Pokušali ste se prijaviti dok je račun pauziran} named {{subject} se pokušao prijaviti dok je pauziran} other {Pauzirani račun pokušao se prijaviti dok je pauziran}}
 mrmyfrjl	Vrati sve na početak
-mruujus4	OwnWing to provjerava, a zatim ostaje na ovom Macu iza {unlock}. Ponovna prijava bit će pogled.
 mrwbyzyd	Obavijesti su isključene u postavkama sustava.
 msalwrr5	Podijeli poveznicu
 msgjlb5v	Zadrži ovaj trenutak
@@ -2714,7 +2675,6 @@ no6kzk6f	Ukloni tajnu
 nopqje5z	dodaj adresu
 noql33gl	Uređaj
 nov2hsvn	Na poslužitelju pokrenite ./ownwing ca. Zapisuje ownwing-root-ca.crt u mapu s podacima.
-np7bmeum	Upisano na ovom Macu. Obrišite da biste upotrijebili adresu koju daje OwnWing.
 nppej4d6	puni {age}
 npqjbas4	Redoslijed
 nprwzje6	Nedostaje
@@ -2734,7 +2694,6 @@ ns4oc26w	OwnWing čuva sesiju u privjesku ovog iPhonea. Promijenite adresu poslu
 nsbhzxbs	Arhivirane fotografije ostaju u svojim mapama, ali napuštaju vremensku crtu biblioteke.
 nslcuu3s	Pomaknuti datum
 nsq2proh	{kind, select, on_this_day {Na današnji dan · odabrano za danas} trip {Putovanje · odabrano za danas} season {Godišnje doba · odabrano za danas} year {Godina · odabrano za danas} theme {Trenutak · odabrano za danas} other {Osoba · odabrano za danas}}
-ntefdg4r	Idi
 ntfffern	Nova mapa…
 ntfkmqk3	Tijelo
 nture5xs	Sinkroniziraj kalendar i kontakte
@@ -2769,7 +2728,6 @@ nzs6ogox	Pomakni svaki datum
 o2ia6g75	Natrag
 o2rv2cul	Sažmi
 o2y3vpin	Koristi ovu adresu
-o32dglpl	Nije odabran nijedan kontakt
 o3bv4pue	Aplikacija je tražila da vas vrati na adresu koja nije njezina, pa je OwnWing ovdje stao. Administrator može provjeriti njezine adrese za preusmjeravanje u OwnWing › Jedinstvena prijava.
 o3c5vmld	Ovaj dokument nije moguće prikazati
 o3fc7phi	Na mreži samog poslužitelja: gdje OwnWing kaže da nekoga odjavi (POST …/auth/events).
@@ -2954,7 +2912,6 @@ pcf6vald	To više nije ovdje.
 pcldsbpt	Datumi
 pco33ozt	Nije bilo moguće doći do vašeg poslužitelja
 pdd4uvh7	Dan njemačkog jedinstva
-pdowflwl	Ovo zahtijeva {biometry}, a ovaj Mac nije uspio stvoriti svoj OwnWing ključ. Pokušajte ponovo nakon prijave pristupnim kodom.
 pdtxog4l	Narančasta
 pdwcdcgz	Ograniči pohranu
 pdzf3r77	Odjava iz jednog računa prekida njegovu prijavu u OwnWing, pa se mora ponovno prijaviti. U pregledniku aplikacija koja je već otvorena zadržava svoju sesiju dok ona ne istekne.
@@ -2971,7 +2928,6 @@ pg5pk5b4	Mogućnosti za {name}
 pgix3ok3	Najprije potvrdi s OwnWingom da si ti.
 pgmjgcmc	{m} min
 pgootbpq	Kamera: {make}.
-pgsk57bz	Ovaj Mac
 pgtuuwwz	Skeniraj dokument
 pgx6uxxv	Naučeno iz vaših mapa: {accuracy}% točno na {held} fotografija koje nije vidjelo, sigurno za {share}% njih ({precision}% točno kad je sigurno).
 pgy2vspe	Isključeno: nitko ne ulazi, ni prijavljen.
@@ -2985,7 +2941,6 @@ pjd3wskc	Promijeni veličinu stupca {title}
 pjf2acpb	Obriši i s iPhonea: iOS traži potvrdu, a stavke ostaju u Nedavno obrisano na ovom iPhoneu 30 dana.
 pjfncfde	Zadrži najbolju, premjesti {count} u smeće
 pjgf6qac	Nitko drugi u tvom kućanstvu još nije otvorio Kalendar ili Podsjetnike.
-pjnqpcfy	Sve aplikacije na ovom Macu odjavljuju se. Trebat će vam pristupni kod ili {unlock} ponovno.
 pjp2hyni	Dodajte ovo u blok servera za {host} (u Nginx Proxy Manageru: Hosts › Proxy Hosts › {host} › Edit › Advanced › "Custom Nginx Configuration") i spremite. Dok to ne učinite, web-mjesto nije zaštićeno.
 pk2ms6t6	Još nema albuma. Odaberi fotografije u biblioteci i odaberi Dodaj u album.
 pkwsl6qi	{n, plural, one {Ponovno će se pokušati # fotografija} few {Ponovno će se pokušati # fotografije} other {Ponovno će se pokušati # fotografija}}
@@ -3051,13 +3006,11 @@ py537osd	Iz fotografija
 pynq2vsb	Račun
 pypd576c	Ovaj album je prazan. Odaberi fotografije u biblioteci i odaberi Dodaj u album.
 pyslzyw2	Odabrane fotografije
-pyvzi2va	Računi na ovom Macu
 pyxwz6d6	Tvoja knjižnica fotografija na tvom vlastitom poslužitelju, radi s običnim datotekama. SigLIP2 i InsightFace rade na tvom poslužitelju; ništa ga ne napušta.
 pyzkoknr	Tajna
 pze4ndnt	Nema odgovora
 pzwfsx7n	Najprije imenuj osobe u odjeljku Osobe.
 pzx677yp	Skriveno
-q22mn6mg	Lozinke čuvaju kodove i popunjavaju ih na ovom Macu. Za autentifikator na drugom uređaju skenirajte QR kod ili upišite ključ.
 q25427jp	Putovanja
 q2f4634r	{n, plural, one {Nije bilo moguće pročitati # stavku iz Photos.} few {Nije bilo moguće pročitati # stavke iz Photos.} other {Nije bilo moguće pročitati # stavki iz Photos.}}
 q2g2icj6	Izvezi kao CSV
@@ -3132,7 +3085,6 @@ qk3zxtbb	Prvi put ovdje? Otvorite poziv koji ste dobili.
 qkgkbzc7	Svake godine
 ql2gfadv	Dokumenti zaštićeni lozinkom ne mogu se prikazati
 ql6srioy	Safari preuzima profil s novom lozinkom aplikacije za ovaj iPhone. Instaliraj ga iz Postavki; na Macu radi isto.
-qlh54d6n	vašu lozinku za Mac
 qlrtkqyq	Svi ostali vaši preglednici i aplikacije OwnWing morat će se ponovno prijaviti. Ovaj iPhone ostaje prijavljen.
 qlv42maa	Dramatično
 qm2hrqq7	Svih {n} redaka
@@ -3185,7 +3137,6 @@ qyveitrh	Vaše bilješke žive u bazi podataka na vašem poslužitelju, sa svoji
 qywcgjdi	Odustani (Esc)
 qywtwjuw	Stvori moj račun
 qz7izn4n	Aplikacije koje koriste ovu lozinku više se ne mogu prijaviti.
-qzejcts2	Otvori mapu OwnWing
 qzgikxr5	Netko
 qzh5k7eh	Još nema ranijih verzija.
 qznnatsf	Kad timer završi ili kad nešto zatraži tvoju pažnju.
@@ -3230,7 +3181,6 @@ rclgdzox	Dan sjećanja
 rcquulp5	Bilješke, sve bilješke
 rcqyqhya	otac
 rcxcq5s7	Praznici i rođendani prikazuju se kao kalendari samo za čitanje. Ove postavke su tvoje, na svim uređajima.
-rcztujbq	Vaši događaji, podsjetnici i kontakti u vlastitim aplikacijama ovog Maca, pa se upozorenja oglašavaju i Siri ih poznaje. Modulima OwnWing aplikacije to nije potrebno.
 rdbgjedy	ti si ga označio kao privatan
 rdfvf36v	Svatko dobiva svoje privatne fotografije i datoteke. Ti biraš koje aplikacije svatko ima.
 rdkiyaq5	Dajte grupi naziv.
@@ -3311,7 +3261,6 @@ rutbunzp	Sinkronizacija
 rv5mbj5g	Prvo dodaj adresar.
 rvdzsasd	Vaše datoteke na vašem vlastitom poslužitelju.
 rvi6twfy	Zadrži na ovom telefonu
-rvilaskp	Zatvori OwnWing
 rvjf4xyv	Kopirano
 rvrqodiz	Nova mapa ovdje
 rw2hkffx	{name}, u smeću aplikacije OwnWing Photos
@@ -3321,7 +3270,6 @@ rwub5az6	Promijeni što {name} smije raditi
 rx2u5owl	Dodaj oznaku, zatim Enter
 rxft2p3p	Jednokratna poveznica omogućuje korisniku {name} da odabere novu šifru. Stara i dalje radi do tada, osim ako ih ne odjavite.
 rxlk4cez	Priprema videozapisa…
-rxnanuad	Prijavljeni ste
 rxnik5zr	Samo ono što dopustite; vi brinete o njihovoj prijavi.
 ry2hpigx	Nema aplikacija
 ry6gtv4e	Pretraga i AI
@@ -3338,7 +3286,6 @@ s3n633fh	Počinje
 s3nuekuf	Nikad ne istječe
 s3oxtplp	Nemaju vlastitu biblioteku za sigurnosnu kopiju
 s3r7bgs7	Kopiraj sve
-s4e2hmxf	Sakrij bočnu traku
 s4wwgivk	{count, plural, one {# stavka ovdje} few {# stavke ovdje} other {# stavki ovdje}}
 s53feu3b	Nemaš adresar u koji možeš dodavati.
 s55amr6f	datum mora biti u obliku YYYY-MM-DDTHH:MM:SS
@@ -3444,14 +3391,11 @@ suw2joio	{reason} (Live Photo {id})
 suwspqjd	Files se ne može otvoriti
 sva2dlt5	Nema takve stavke.
 sva55qv5	Ukloni pristupni ključ
-sviguk2z	{name} ({device})
 svkxjsey	Prijava s {how}
 svqvjtsc	Dvostupanjski kodovi su uključeni. Prijava šifrom sada traži jedan.
 svwmrc3x	Kopiranje, izrezivanje i lijepljenje u drugu mapu
 svzgqiuz	Album nestaje, zajedno sa svim poveznicama za dijeljenje napravljenim za njega. Njegove fotografije ostaju u biblioteci i u svojim mapama; nijedna datoteka se ne dira.
-sw2vmwjj	macOS dopušta da svaka aplikacija ima svoj jezik: Postavke sustava › Općenito › Jezik i regija › Aplikacije.
 swpqfbpz	Nema pristupa njegovim fotografijama
-swrosnuu	Svaki preglednik i svaki iPhone, iPad ili Mac s aplikacijom OwnWing prijavljen kao vi.
 swt6ikus	Ta adresa nije jedna od adresa ove aplikacije.
 swthann4	{actor} je izbrisao ulogu
 swtiqinq	nije valjan datum
@@ -3474,7 +3418,6 @@ t3xcg6c3	Već je ovdje
 t42ctfmh	Previše pokušaja. Pričekajte {minutes, plural, one {jednu minutu} few {# minute} other {# minuta}}.
 t42v3xnz	Označi ili poništi označavanje
 t43q6wpo	Solar, 480 Design, pod licencom Creative Commons Imenovanje 4.0.
-t43xats3	OwnWing na ovom Macu prijavljuje na novi način. Prijavite se još jednom; vaše aplikacije slijede.
 t4ei3pv5	Napredno
 t4goqtnp	Obrisane bilješke ostaju ovdje {days, plural, one {# dan} few {# dana} other {# dana}}.
 t522yc35	Obriši adresar
@@ -3590,7 +3533,6 @@ u2ksbmqj	pristupni ključ
 u2oe33hb	Pohrana
 u2r2bnl7	Ovo je na vašem iPhoneu, ali više nije u aplikaciji OwnWing Photos: u smeću aplikacije OwnWing Photos ili izbrisano. Oslobađanje prostora ih ne dira.
 u2rs3pcw	Poveznica
-u2sxepk2	Prijava…
 u323bzms	Ugovor
 u36c5nbg	{name} sada može koristiti tvoje aplikacije
 u3prdzyg	Povijest verzija
@@ -3631,7 +3573,6 @@ ubtdbig3	{n, plural, one {# dan prije} few {# dana prije} other {# dana prije}}
 ucjk224l	Još nema bilješki
 ucsllfry	Uklonjeno iz Favorita
 ucvb2vkv	Bilješke vlasnika se nikad ne brišu.
-udjuz4gh	Vaš račun…
 udskssxd	{n} u Za pregled. Prođite ih jednu po jednu s prikazom modela za svaku ili odaberite nekoliko ispod i izaberite Spremi kao.
 udtd27dr	Ne sada
 udv3dii5	Osoba u Photos
@@ -3657,7 +3598,6 @@ uk3ua756	Bilješke · s OwnWingom
 ukrfhwt3	Live Photo: drži LIVE za reprodukciju. Njegova datoteka pokreta ide uz njega.
 uktfwd3k	{name}, trenutna mapa
 ukxf7o3e	"{name}" je u košu za otpad.
-ul27feph	{lock} i pristupni kod čuvaju OwnWing na ovom Macu. Pristupni ključevi, dvostupanjski kodovi i uređaji su vaš OwnWing račun svuda.
 ul7afhbf	zadrži ili zamijeni
 ulcrgcwa	Karta, {n, plural, one {# mjesto} few {# mjesta} other {# mjesta}}
 uljilm2s	Odbij
@@ -3863,7 +3803,6 @@ w3aaojzk	@{username} · {kind}
 w3gibvdi	{apps} · još nije korišteno
 w3mehw45	Datum
 w3vj5hvr	Izbrisati “{name}” i njegove podsjetnike?
-w3zttjik	Vaš račun, vaše aplikacije i postavke ovog Maca prikazuju se nakon prijave.
 w42frjl3	Pauzirano: slanja ostaju u Camera Uploads.
 w4hkjrch	još nije analizirano
 w4rkdzoe	{name} te poziva na {event}
@@ -3927,7 +3866,6 @@ wjxgkhvy	Memi i grafika
 wkc5y4rz	Spremi u datoteku
 wkccsfo4	Za ovu vrstu datoteke nema pregleda.
 wkuq6hdg	Uključite sigurnosnu kopiju na telefonu ili dodajte neke u mapu vaše knjižnice i pojavit će se ovdje.
-wkvslhnf	Adresa počinje s https://
 wl6psalg	Napravljeno „{name}“ u {folder}
 wldycr7n	Prestani dijeliti
 wlhlzaxv	Novi popis
@@ -3948,7 +3886,6 @@ woiyqtzt	Registriran je agent: {name}
 wozqixxy	{count, plural, one {Obrisane fotografije čuvaju se # dan} few {Obrisane fotografije čuvaju se # dana} other {Obrisane fotografije čuvaju se # dana}}
 wpg4mniy	Juneteenth
 wpqedyuh	Nova šifra
-wq24spq6	Svaki telefon, iPad ili Mac zasebna je sesija, navedena na stranici računa njezine osobe.
 wq3pwlmm	Preostalo je samo {percent}% prostora.
 wq3xppmh	Najprije nastavite račun.
 wqcdwc4c	GB
@@ -4029,7 +3966,6 @@ xbzle6gu	Uživo
 xcgzmygp	Nova lozinka aplikacije
 xci5qazy	Poveznica odmah prestaje raditi za sve koji je imaju. Same fotografije se ne diraju.
 xcx33vr7	Stara tajna odmah prestaje raditi: {app} ne može prijaviti nikoga dok njezin .env ne sadrži novu.
-xcyehlas	Nije moguće dohvatiti OwnWing: pokušavam ponovno
 xdbattpk	Pitaj
 xddv3d6t	U {folder}
 xdonggn4	sortirano silazno
@@ -4121,7 +4057,6 @@ xynazkxu	Ja ({name})
 xz7c6ias	Slike
 xzk66p2m	Kanada
 xzmahwst	Fotografija kako je snimljena, bez vaših uređivanja. Live Photos zadržavaju pokret.
-xzwz3t66	Zatvorite ovaj prozor i ponovno odaberite Prijavi se s OwnWing ikone.
 xzybxriq	Pogrešan {method, select, totp {kod} other {šifra}} za {subjectYou, select, yes {vaš račun} other {{subject}}}
 y26blqhq	Promijeni fotografiju
 y2c2fsn2	žuta
@@ -4159,14 +4094,12 @@ yckqqxqd	Zatim ih svaka aplikacija briše.
 ycksyt22	Za sada samo vi.
 yckyhxpq	Ono što ste nedavno dodali, promijenili ili otvorili.
 ydefyike	Premjesti {count}
-ydfdqdca	Aplikacija na svakom iPhoneu, iPadu ili Macu; njezino zaključavanje (Face ID, Touch ID ili otisak prsta) postavlja se u aplikaciji.
 ydfronrn	Ukloni {item}
 ydk5sil4	Samo čitanje omogućuje samo pregled, nikad izmjene.
 ydu3nbm4	Veličina učitavanja se ne podudara; pokreni ga ponovo.
 ydxhtvyj	promijenjeno {when}
 ye45nu7o	Ovaj {device}
 yegtckc5	Otvori njihove Photos
-yeifypgg	OwnWing za Windows radi na sustavu Windows 10 (1809) ili novijem.
 yeijfpai	Kvadrat
 yety7drx	{name} dijeli s tobom “{item}”
 yf3uutcn	Nova grupa…
@@ -4286,11 +4219,9 @@ zcvydl3o	Sigurnosna kopija ne vidi vaše fotografije
 zcz2a4xb	Otvaranje OwnWinga
 zdx5v2og	Novi podsjetnik
 zdzijw7j	Sigurnosna kopija ne može doći do vašeg poslužitelja
-zehkc65i	Svi ostali vaši preglednici i OwnWing aplikacije moraju se ponovno prijaviti. Ovaj Mac ostaje prijavljen.
 zeini5g4	Općenito
 zejjajn5	Razvrstaj po
 zel6h7mh	Još nema dijeljenih albuma. Napravi jedan i pozovi osobe iz svog doma ili cijelu obitelj.
-zesjyomy	Umjesto upisivanja vašeg OwnWing pristupnog koda. Ostaje na ovom Macu, iza {unlock}.
 zetmfrio	Otvaranje…
 zexmojur	Pristupni ključ iCloud privjeska za ključeve
 zf3m56m5	{who} je promijenio {item}
@@ -4334,7 +4265,6 @@ zmpxp7ek	Otvoreno do {time}
 zmr4abeq	Dajte mjestu naziv.
 zndt4axe	Kopiraj isječak
 znqgyndb	Ništa u Photos još nije podijeljeno s vama. Pitajte onoga tko vodi OwnWing trebate li imati vlastitu knjižnicu.
-znvk7hll	Sve aplikacije na ovom Macu odjavljuju se. Morat ćete se ponovno prijaviti.
 zo3pj2lm	Model se budi; njegov pogled se pojavljuje za nekoliko sekundi.
 zo3pw4a5	Upišite svoje ime.
 zo5b4yea	Dodaj u favorite

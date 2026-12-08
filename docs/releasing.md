@@ -1,40 +1,53 @@
 # Releasing OwnWing
 
-For maintainers. One workflow, `.github/workflows/release.yml`, turns a version tag into a release:
-it runs the checks, builds every app, signs and notarizes them, sends the iPhone and Mac App Store
-builds to App Store Connect, and attaches the downloads to the GitHub release:
+For maintainers. OwnWing is released like any project: each release is a new version with its notes,
+one new commit on top of the public history, and its tag. Nothing already published is rewritten: the
+history only grows, and a tag is never moved or reused.
+
+One workflow, `.github/workflows/release.yml`, turns a version tag into a release: it runs the checks,
+builds every app, signs them, sends the iPhone build to App Store Connect, and attaches the downloads
+to the GitHub release:
 
 | Platform | Built on | Goes to |
 |---|---|---|
 | The server (every app's image) | Linux | built and tested; installs build their own images (`./ownwing up`), so none is published |
 | Android | Linux, Gradle, signed with `apksigner` | `OwnWing-<version>.apk` on the GitHub release; F-Droid builds the same tag (below) |
 | iPhone | macOS, Xcode | App Store Connect: TestFlight, then the App Store |
-| Mac, App Store build | macOS, Xcode | App Store Connect: the Mac App Store |
-| Mac, GitHub build | macOS, Xcode, Developer ID, notarized and stapled (the Apple app's `OwnWingMac` target, `docs/mac.md`) | `OwnWing-<version>.dmg` and `appcast.xml` (a Sparkle feed, for an updater not built yet) on the GitHub release |
-| Windows | Windows | the installer on the GitHub release; unsigned until Trusted Signing is set up (below) |
+
+The web apps ship inside the server's images; on a computer people use them, and Files as a drive
+over WebDAV ([computers.md](computers.md)), so there is no desktop download.
 
 Every release also carries `SHA256SUMS` and `latest.json`. A platform whose folder or secrets don't
 exist yet is skipped, and the run's summary says why; the rest still ships.
 
 ## Cut a release
 
-```bash
-git tag -a v1.2.0 -m "OwnWing 1.2.0"
-git push origin v1.2.0
-```
+Work happens in the maintainers' development repository; the public repository receives one commit
+per release ([The public repository](#the-public-repository) below).
+
+1. **Pick the version**: the next one after the newest tag, `vMAJOR.MINOR.PATCH` (a new feature or
+   a change people notice: minor; fixes only: patch). Every release has a version no tag had before.
+2. **Set it in the tree** in the development repository: Android's `versionName` and `versionCode`
+   literals (`clients/android/app/build.gradle.kts`, which F-Droid reads), Apple's `MARKETING_VERSION`
+   (`clients/ios/project.yml`), the installer's `clients/installer/package.json`, the apps'
+   `Cargo.toml` and `package.json` versions, and F-Droid's draft (`docs/launch/f-droid/app.ownwing.yml`).
+3. **Write the notes**: `docs/launch/release-notes/<tag>.md` (below), and commit both.
+4. **Publish**: the maintainers' publish step makes the scanned tree, adds it as one new commit on
+   top of the public `main` and pushes the tag on it. The tag starts the release workflow. Installs
+   reach the release with `./ownwing update` (a fast-forward).
 
 - **Versions come from the tag**: `v1.2.0`, or `v1.2.0-beta.1` (also `-alpha.N`, `-rc.N`) for a
   pre-release, which GitHub marks as one and the update feeds skip (below).
-- **One build number everywhere** (Android's `versionCode`, Apple's `CFBundleVersion`, Sparkle's
-  version): major × 100,000,000 + minor × 100,000 + patch × 100, minus 100 plus N for a
-  pre-release N. `python3 tools/scripts/release/feeds.py --tag v1.2.0 --repo x/y --dir . --version-code`
+- **One build number everywhere** (Android's `versionCode`, Apple's `CFBundleVersion`):
+  major × 100,000,000 + minor × 100,000 + patch × 100, minus 100 plus N for a pre-release N. `python3 tools/scripts/release/feeds.py --tag v1.2.0 --repo x/y --dir . --version-code`
   prints it. Majors up to 20 fit Android's limit.
-- **Release notes**: `docs/launch/release-notes/<tag>.md` (for example `v0.1.1.md`) becomes the
-  release's text when it exists; without one, GitHub writes notes from the commits.
+- **Release notes**: `docs/launch/release-notes/<tag>.md` (for example `v0.2.0.md`) becomes the
+  release's text; every release has one, written for the people who run an install: what's new, what
+  changed, and any step they take after updating. Without one, GitHub writes notes from the commits.
 - **A dry run**: Actions › Release › Run workflow, an existing tag, *publish* off. It builds and
   tests everything and keeps the files as the run's artifact, without a GitHub release or uploads.
-- A failed platform fails the release job, so nothing is published half-way; fix it and push a new
-  tag (tags are never moved).
+- A failed platform fails the release job, so nothing is published half-way; fix it and release the
+  next patch version (tags are never moved or reused).
 
 ## Secrets and variables
 
@@ -49,28 +62,21 @@ or committed; everything signing-related lives only there (and in your own offli
 | `ANDROID_KEYSTORE_PASSWORD` | Android | its password |
 | `ANDROID_KEY_ALIAS` | Android | the key's alias in it |
 | `ANDROID_KEY_PASSWORD` | Android | the key's password, when it differs from the keystore's (optional) |
-| `APP_STORE_CONNECT_KEY_ID` | iPhone, Mac | the App Store Connect API key's id |
-| `APP_STORE_CONNECT_ISSUER_ID` | iPhone, Mac | its issuer id |
-| `APP_STORE_CONNECT_API_KEY_BASE64` | iPhone, Mac | the key's `.p8` file, base64 |
-| `APPLE_DEVELOPER_ID_P12_BASE64` | Mac, GitHub build | the *Developer ID Application* certificate and its private key, as a `.p12`, base64 |
-| `APPLE_DEVELOPER_ID_P12_PASSWORD` | Mac, GitHub build | the `.p12`'s password |
-| `APPLE_DISTRIBUTION_P12_BASE64` | iPhone, Mac App Store (optional) | *Apple Distribution* (and *Mac Installer Distribution*) as one `.p12`, base64; without it, Xcode's cloud signing signs through the API key |
+| `APP_STORE_CONNECT_KEY_ID` | iPhone | the App Store Connect API key's id |
+| `APP_STORE_CONNECT_ISSUER_ID` | iPhone | its issuer id |
+| `APP_STORE_CONNECT_API_KEY_BASE64` | iPhone | the key's `.p8` file, base64 |
+| `APPLE_DISTRIBUTION_P12_BASE64` | iPhone (optional) | *Apple Distribution* as a `.p12`, base64; without it, Xcode's cloud signing signs through the API key |
 | `APPLE_DISTRIBUTION_P12_PASSWORD` | the same | its password |
-| `SPARKLE_PRIVATE_KEY` | Mac, GitHub build | Sparkle's EdDSA private key; without it the `.dmg` ships with no appcast |
-| `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET` | Windows signing (later) | the app registration that may sign with Trusted Signing |
 
 ### Variables
 
 | Variable | For | What |
 |---|---|---|
-| `APPLE_TEAM_ID` | iPhone, Mac | the Apple Developer team id (10 characters) |
-| `OWNWING_BUNDLE_PREFIX` | iPhone, Mac | the bundle-id prefix the published apps use (`<prefix>.ownwing`, as in `clients/ios/Config.example.xcconfig`) |
-| `MAC_SCHEME` | Mac | the Mac app's Xcode scheme, when it isn't `OwnWingMac` |
-| `MAC_MIN_SYSTEM` | Mac | the oldest macOS the appcast offers updates to (default 26.0, the app's own minimum) |
+| `APPLE_TEAM_ID` | iPhone | the Apple Developer team id (10 characters) |
+| `OWNWING_BUNDLE_PREFIX` | iPhone | the bundle-id prefix the published app uses (`<prefix>.ownwing`, as in `clients/ios/Config.example.xcconfig`) |
 | `ANDROID_RELEASE_TASK` | Android | the Gradle task, when it isn't `:app:assembleRelease` |
 | `ANDROID_JDK` | Android | the JDK version (default 21, what the Android build image uses; F-Droid's entry installs the same) |
 | `RELEASE_CHECK_AREAS` | tests | the `tools/scripts/agent/checks.sh` areas the release runs (default `auth swift sdk stack i18n website`) |
-| `TRUSTED_SIGNING_ENDPOINT`, `TRUSTED_SIGNING_ACCOUNT`, `TRUSTED_SIGNING_PROFILE` | Windows signing (later) | the Trusted Signing account's region endpoint, its name and the certificate profile |
 
 ## Making each secret
 
@@ -88,49 +94,24 @@ Connect API › Team Keys › +. Role *Admin* lets Xcode's cloud signing make ce
 on its own (with *App Manager*, add the `.p12` secrets). Download the `.p8` (only once), note its
 key id and the issuer id above the list, then `base64 -i AuthKey_XXXX.p8`.
 
-**Developer ID certificate**: Xcode › Settings › Accounts › Manage Certificates › + › Developer ID
-Application (the Account Holder can make it). In Keychain Access, export it with its private key as
-a `.p12` with a password; `base64 -i developer-id.p12`.
-
-**Sparkle key**: from the Sparkle release the workflow uses (`SPARKLE_VERSION` in
-`tools/scripts/release/apple.sh`), run `bin/generate_keys` once (it keeps the key in your login keychain
-and prints the public key for the Mac app's `SUPublicEDKey`), then `bin/generate_keys -x sparkle.key`
-and paste the file's one line as `SPARKLE_PRIVATE_KEY`.
-
-**App Store Connect records**: create one app with both platforms, iOS and macOS (the iPhone and
-Mac apps share the bundle id `<prefix>.ownwing`: one purchase, one record), before the first upload. Uploaded builds appear in
+**App Store Connect record**: create the iOS app with the bundle id `<prefix>.ownwing` before the
+first upload. Uploaded builds appear in
 TestFlight after Apple's processing; add them to the public TestFlight group (it asks for a beta
 review once), then submit for the App Store from App Store Connect.
 
 ## Update feeds
 
-Each release carries the feeds the apps will read. No app updates itself yet (people install a newer
-release by hand, [privacy.md](privacy.md)), so today the feeds only wait for the in-app updaters. Each sits at a stable address that always
-points to the newest release that isn't a pre-release:
+Each release carries the feed the Android app will read. No app updates itself yet (people install a
+newer release by hand, [privacy.md](privacy.md)), so today the feed only waits for the in-app updater.
+It sits at a stable address that always points to the newest release that isn't a pre-release:
 
 | File | Read by | Address |
 |---|---|---|
-| `latest.json` | the Android and Windows apps, once they check for updates (not built yet) | `https://github.com/<owner>/<repo>/releases/latest/download/latest.json` |
-| `appcast.xml` | the Mac's GitHub build, once it checks for updates with Sparkle (not built yet) | `https://github.com/<owner>/<repo>/releases/latest/download/appcast.xml` |
+| `latest.json` | the Android app, once it checks for updates (not built yet) | `https://github.com/<owner>/<repo>/releases/latest/download/latest.json` |
 
 `latest.json` holds the version, the tag, the build number, the release notes' address and, per
-platform, the file, its address, size and SHA-256 (the apps check the hash before installing).
-`tools/scripts/release/feeds.py` writes both, with `SHA256SUMS`.
-
-## Windows signing
-
-Until it is set up the installer is unsigned: SmartScreen warns once ([windows.md](windows.md)).
-To sign with Microsoft's Trusted Signing:
-
-1. In Azure, create a Trusted Signing account and pass its identity validation (an organization, or
-   an individual where it's offered), then a *Public Trust* certificate profile.
-2. Register an app in Microsoft Entra ID with a client secret, and give it the *Trusted Signing
-   Certificate Profile Signer* role on the account.
-3. Add the three `AZURE_*` secrets and the three `TRUSTED_SIGNING_*` variables. The next release
-   signs the installer (the *Sign with Trusted Signing* step); check that step's action version
-   against Microsoft's current one when you turn it on.
-4. Then publish it to `winget`: `wingetcreate new <the installer's release address>` opens the pull
-   request to `microsoft/winget-pkgs` once; later releases can run `wingetcreate update`.
+platform, the file, its address, size and SHA-256 (the app checks the hash before installing).
+`tools/scripts/release/feeds.py` writes it, with `SHA256SUMS`.
 
 ## F-Droid
 
@@ -160,9 +141,12 @@ F-Droid builds OwnWing from this repository itself, from each `v*` tag.
 
 ## The public repository
 
-The public repository starts from a fresh history: one clean commit of the tree, made by
-`tools/scripts/release/fresh-history.sh` after its secret and personal-data scans pass. Run it from a
-clone of its own (never the shared working tree); it needs your own patterns in
-`local/release/personal-patterns.txt` (one regular expression per line, whole words like
-`\bJane\b`: your names, emails, domains, hostnames, addresses). It makes the new repository and
-prints the push command; publishing is your step.
+The public repository's history is the releases: each one a commit on top of the last, made from the
+development repository's tree, and its tag. `tools/scripts/release/fresh-history.sh` makes that tree
+as one clean commit, after its secret and personal-data scans pass. Run it from a clone of its own
+(never the shared working tree); it needs your own patterns in `local/release/personal-patterns.txt`
+(one regular expression per line, whole words like `\bJane\b`: your names, emails, domains,
+hostnames, addresses). The maintainers' publish step (in their git-ignored `local/release/`) takes
+that tree, commits it on top of the public `main` with the previous release as its parent, pushes
+it and the tag, and refuses a tag that already exists. A commit between releases (docs, a fix that
+waits for the next version) is published the same way without a tag.

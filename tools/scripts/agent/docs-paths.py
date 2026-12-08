@@ -214,13 +214,17 @@ if area_bad or skill_bad:
 # 5. retired product names, anywhere in a doc but history (tools/agent/design/names.md maps them)
 STRICT_NAMES = True
 OLD = re.compile(r"\b(Luma|Arca|HomeLab|Homelab|NeverRent|Home ID|OwnWing ID|luma|homelab|neverrent)\b")
+# the Store is Community apps since 2026-12-07: in this repository's own docs (an extension added from elsewhere,
+# git-ignored here, keeps its own words in its own repository)
+STORE = re.compile(r"\b(OwnWing Store|[Tt]he Store|(?<!App )(?<!Play )Store (?:listings?|apps?))\b")
+ours = set(subprocess.run(["git", "-C", REPO, "ls-files", "-co", "--exclude-standard"], capture_output=True, text=True).stdout.split())
 titled = 0
 for doc in sorted(docs):
     r = rel(doc)
     if "/decisions/" in r or r.startswith("tools/agent/decisions/") or r.endswith("design/names.md"):
         continue
     for n, line in enumerate(open(doc, encoding="utf-8"), 1):
-        hit = OLD.search(line)
+        hit = OLD.search(line) or (STORE.search(line) if r in ours else None)
         if hit:
             print(f"{'' if STRICT_NAMES else 'warning: '}{r}:{n}: the retired name {hit.group(1)} "
                   f"(tools/agent/design/names.md has its new one): {line.strip()[:100]}")

@@ -34,7 +34,7 @@ struct ProfilePage: View {
                     LabeledContent(t("ios.settings.profile.username", "Username"), value: "@\(p.username)")
                     LabeledContent(t("ios.settings.profile.account", "Account"), value: AccountKind.label(p.kind, owner: p.isOwner))
                     if let since = data.account?.this?.createdAt {
-                        LabeledContent((AppleDevice.isMac ? t("ios.settings.profile.since_mac", "On this Mac since") : t("ios.settings.profile.since", "On this iPhone since")), value: dayText(since))
+                        LabeledContent(t("ios.settings.profile.since", "On this iPhone since"), value: dayText(since))
                     }
                 } footer: {
                     Text(p.isOwner ? t("ios.settings.profile.owner_about", "You run this server: you have every app, and you manage people.") : AccountKind(rawValue: p.kind)?.about ?? "")
@@ -58,7 +58,7 @@ struct ProfilePage: View {
                 Text(t("ios.settings.profile.safari_footer", "The same account in a browser at {host}: your sites, and new passkeys.", ["host": app.ownwingIDHost.isEmpty ? t("ios.settings.your_server", "your server") : app.ownwingIDHost]))
             }
         }
-        .settingsTitle(t("ios.settings.ownwing_id", "OwnWing"))
+        .navigationTitle(t("ios.settings.ownwing_id", "OwnWing"))
         .navigationBarTitleDisplayMode(.inline)
         .task { await storage.load(app) }
     }
@@ -120,11 +120,11 @@ struct AppSettingsPage: View {
                 Text(t("ios.settings.server", "Server"))
             } footer: {
                 Text(ServerSettings.override(for: module) != nil
-                     ? (AppleDevice.isMac ? t("ios.settings.app.server_typed_mac", "Typed on this Mac. Clear it to use the address OwnWing gives.") : t("ios.settings.app.server_typed", "Typed on this iPhone. Clear it to use the address OwnWing gives."))
+                     ? t("ios.settings.app.server_typed", "Typed on this iPhone. Clear it to use the address OwnWing gives.")
                      : t("ios.settings.app.server_given", "From OwnWing. Type another address to use that one instead."))
             }
         }
-        .settingsTitle(module.title)
+        .navigationTitle(module.title)
         .navigationBarTitleDisplayMode(.inline)
     }
 
@@ -175,7 +175,7 @@ struct SecurityPage: View {
                         if on { askPasscode = true } else { FaceSignIn.clear(); faceSignIn = false; Haptics.selection(); report() }
                     }))
                 } footer: {
-                    Text((AppleDevice.isMac ? t("ios.settings.security.sign_in_footer_mac", "Instead of typing your OwnWing passcode. It stays on this Mac, behind {unlock}.", ["unlock": Biometry.current.name]) : t("ios.settings.security.sign_in_footer", "Instead of typing your OwnWing passcode. It stays on this iPhone, behind {unlock}.", ["unlock": Biometry.current.name])))
+                    Text(t("ios.settings.security.sign_in_footer", "Instead of typing your OwnWing passcode. It stays on this iPhone, behind {unlock}.", ["unlock": Biometry.current.name]))
                 }
                 Section {
                     Toggle(t("ios.settings.security.require", "Require {unlock}", ["unlock": Biometry.current.name]), isOn: Binding(get: { faceOnly }, set: { faceOnly = $0; Haptics.selection(); report() }))
@@ -183,8 +183,8 @@ struct SecurityPage: View {
                     Text(t("ios.settings.security.opening", "Opening OwnWing"))
                 } footer: {
                     Text(faceOnly
-                         ? (AppleDevice.isMac ? t("ios.settings.security.only_footer_mac", "Only {unlock} opens OwnWing, never the Mac's password (it still works after too many misses). OwnWing locks after five minutes away.", ["unlock": Biometry.current.name]) : t("ios.settings.security.only_footer", "Only {unlock} opens OwnWing, never the iPhone passcode (it still works after too many misses). OwnWing locks after five minutes away.", ["unlock": Biometry.current.name]))
-                         : (AppleDevice.isMac ? t("ios.settings.security.either_footer_mac", "{unlock} opens OwnWing, or the Mac's password when {unlock} fails. OwnWing locks after five minutes away.", ["unlock": Biometry.current.name]) : t("ios.settings.security.either_footer", "{unlock} opens OwnWing, or the iPhone passcode when {unlock} fails. OwnWing locks after five minutes away.", ["unlock": Biometry.current.name])))
+                         ? t("ios.settings.security.only_footer", "Only {unlock} opens OwnWing, never the iPhone passcode (it still works after too many misses). OwnWing locks after five minutes away.", ["unlock": Biometry.current.name])
+                         : t("ios.settings.security.either_footer", "{unlock} opens OwnWing, or the iPhone passcode when {unlock} fails. OwnWing locks after five minutes away.", ["unlock": Biometry.current.name]))
                 }
             }
             Section {
@@ -199,14 +199,13 @@ struct SecurityPage: View {
                      : t("ios.settings.security.passcode_footer", "Your OwnWing passcode signs you in on a new device and adds a passkey. A short sentence is easy to remember."))
             }
         }
-        .settingsTitle(Self.title)
+        .navigationTitle(Self.title)
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $askPasscode) {
             KeepPasscodeSheet { faceSignIn = FaceSignIn.isOn; report() }
                 .presentationDetents([.medium])
-                .macSheet(height: 220)
         }
-        .sheet(isPresented: $changing) { ChangePasscodeSheet().presentationDetents([.medium, .large]).macSheet(height: 320) }
+        .sheet(isPresented: $changing) { ChangePasscodeSheet().presentationDetents([.medium, .large]) }
     }
 
     /// OwnWing lists how this iPhone opens and signs in (Devices).
@@ -243,7 +242,7 @@ struct PasskeysPage: View {
                 }
             }
         }
-        .settingsTitle(t("ios.settings.passkeys", "Passkeys"))
+        .navigationTitle(t("ios.settings.passkeys", "Passkeys"))
         .navigationBarTitleDisplayMode(.inline)
     }
 }
@@ -266,7 +265,7 @@ struct DevicesPage: View {
                 let this = rows.filter(\.this)
                 let others = rows.filter { !$0.this }
                 if !this.isEmpty {
-                    Section((AppleDevice.isMac ? t("ios.settings.devices.this_mac", "This Mac") : t("ios.settings.devices.this", "This iPhone"))) {
+                    Section(t("ios.settings.devices.this", "This iPhone")) {
                         ForEach(this) { d in row(d) }
                     }
                 }
@@ -285,12 +284,12 @@ struct DevicesPage: View {
                         Button(t("ios.settings.devices.sign_out_others", "Sign Out of Other Devices"), role: .destructive) { othersAsk = true }
                             .foregroundStyle(Palette.danger)
                     } footer: {
-                        Text((AppleDevice.isMac ? t("ios.settings.devices.others_footer_mac", "Every other browser and OwnWing app of yours. This Mac stays signed in.") : t("ios.settings.devices.others_footer", "Every other browser and OwnWing app of yours. This iPhone stays signed in.")))
+                        Text(t("ios.settings.devices.others_footer", "Every other browser and OwnWing app of yours. This iPhone stays signed in."))
                     }
                 }
             } else {
                 Section {
-                    Text(data.loading ? t("ios.settings.asking", "Asking OwnWing…") : (data.error ?? (AppleDevice.isMac ? t("ios.settings.devices.not_answering_mac", "OwnWing isn't answering. Can this Mac reach your server?") : t("ios.settings.devices.not_answering", "OwnWing isn't answering. Can this iPhone reach your server?"))))
+                    Text(data.loading ? t("ios.settings.asking", "Asking OwnWing…") : (data.error ?? t("ios.settings.devices.not_answering", "OwnWing isn't answering. Can this iPhone reach your server?")))
                         .foregroundStyle(Palette.label2)
                 }
             }
@@ -298,7 +297,7 @@ struct DevicesPage: View {
                 Section { Text(error).foregroundStyle(Palette.danger) }
             }
         }
-        .settingsTitle(t("ios.settings.devices", "Devices"))
+        .navigationTitle(t("ios.settings.devices", "Devices"))
         .navigationBarTitleDisplayMode(.inline)
         .refreshable { await data.load(app) }
         .confirmationDialog(signingOut.map { t("ios.settings.devices.sign_out_title", "Sign {device} out of OwnWing?", ["device": $0.title]) } ?? "", isPresented: Binding(get: { signingOut != nil }, set: { if !$0 { signingOut = nil } }), titleVisibility: .visible) {
@@ -306,7 +305,7 @@ struct DevicesPage: View {
         } message: { Text(t("ios.settings.devices.sign_out_message", "It will need to sign in again.")) }
         .confirmationDialog(t("ios.settings.devices.others_title", "Sign out of other devices?"), isPresented: $othersAsk, titleVisibility: .visible) {
             Button(t("ios.settings.devices.sign_out_others", "Sign Out of Other Devices"), role: .destructive) { signOutOthers() }
-        } message: { Text((AppleDevice.isMac ? t("ios.settings.devices.others_message_mac", "Every other browser and OwnWing app of yours needs to sign in again. This Mac stays signed in.") : t("ios.settings.devices.others_message", "Every other browser and OwnWing app of yours needs to sign in again. This iPhone stays signed in."))) }
+        } message: { Text(t("ios.settings.devices.others_message", "Every other browser and OwnWing app of yours needs to sign in again. This iPhone stays signed in.")) }
     }
 
     /// A device; a tap asks to sign it out (a child may sign out only this iPhone).
@@ -375,10 +374,10 @@ struct AppearancePage: View {
                     .accessibilityAddTraits(appearance == a.rawValue ? .isSelected : [])
                 }
             } footer: {
-                Text((AppleDevice.isMac ? t("ios.settings.appearance.footer_mac", "Automatic follows the Mac. The choice is one for every OwnWing app, on this Mac and on the web.") : t("ios.settings.appearance.footer", "Automatic follows the iPhone. The choice is one for every OwnWing app, on this iPhone and on the web.")))
+                Text(t("ios.settings.appearance.footer", "Automatic follows the iPhone. The choice is one for every OwnWing app, on this iPhone and on the web."))
             }
         }
-        .settingsTitle(t("ios.settings.appearance", "Appearance"))
+        .navigationTitle(t("ios.settings.appearance", "Appearance"))
         .navigationBarTitleDisplayMode(.inline)
     }
 }
@@ -397,10 +396,10 @@ struct LanguagePage: View {
     var body: some View {
         GroupedList {
             Section {
-                choice(.phone, (AppleDevice.isMac ? t("ios.settings.language.same_iphone_mac", "Same as Mac") : t("ios.settings.language.same_iphone", "Same as iPhone")))
+                choice(.phone, t("ios.settings.language.same_iphone", "Same as iPhone"))
                 choice(.account, t("ios.settings.language.same_account", "Same as my OwnWing account"))
             } footer: {
-                Text((AppleDevice.isMac ? t("ios.settings.language.footer_mac", "Same as Mac follows the language you set for OwnWing in System Settings. Same as my OwnWing account speaks the language you picked for your account, so this Mac and the web agree.") : t("ios.settings.language.footer", "Same as iPhone follows the language you set for OwnWing in iOS Settings. Same as my OwnWing account speaks the language you picked for your account, so this iPhone and the web agree.")))
+                Text(t("ios.settings.language.footer", "Same as iPhone follows the language you set for OwnWing in iOS Settings. Same as my OwnWing account speaks the language you picked for your account, so this iPhone and the web agree."))
             }
             if app.signedIn {
                 Section {
@@ -414,21 +413,21 @@ struct LanguagePage: View {
                 } header: {
                     Text(t("ios.settings.language.account_header", "My OwnWing account"))
                 } footer: {
-                    Text(failed ?? (AppleDevice.isMac ? t("ios.settings.language.account_footer_mac", "One language for every OwnWing app, on this Mac and on the web. Automatic follows each device's own language.") : t("ios.settings.language.account_footer", "One language for every OwnWing app, on this iPhone and on the web. Automatic follows each device's own language.")))
+                    Text(failed ?? t("ios.settings.language.account_footer", "One language for every OwnWing app, on this iPhone and on the web. Automatic follows each device's own language."))
                 }
             }
             Section {
                 Button {
-                    Platform.openLanguageSettings()
+                    UIApplication.shared.open(URL(string: UIApplication.openSettingsURLString)!)
                 } label: {
-                    SettingLabel((AppleDevice.isMac ? t("ios.settings.language.open_settings_mac", "Mac Language Settings") : t("ios.settings.language.open_settings", "iPhone Language Settings")), external: true) { IconChip("gearshape.fill", .gray) }
+                    SettingLabel(t("ios.settings.language.open_settings", "iPhone Language Settings"), external: true) { IconChip("gearshape.fill", .gray) }
                 }
                 .foregroundStyle(Palette.label)
             } footer: {
-                Text((AppleDevice.isMac ? t("ios.settings.language.open_footer_mac", "macOS lets each app have its own language: System Settings › General › Language & Region › Applications.") : t("ios.settings.language.open_footer", "iOS lets each app have its own language: Settings › OwnWing › Language.")))
+                Text(t("ios.settings.language.open_footer", "iOS lets each app have its own language: Settings › OwnWing › Language."))
             }
         }
-        .settingsTitle(t("ios.settings.language", "Language"))
+        .navigationTitle(t("ios.settings.language", "Language"))
         .navigationBarTitleDisplayMode(.inline)
         // the page's own strings follow a change at once
         .id(language.revision)
@@ -490,7 +489,7 @@ struct OwnWingIDPage: View {
                 LabeledContent(t("ios.settings.server.connected", "Apps connected"), value: t("ios.settings.server.connected_value", "{n} of {total}", ["n": app.connected.count, "total": app.modules.count]))
             }
         }
-        .settingsTitle(t("ios.settings.ownwing_id", "OwnWing"))
+        .navigationTitle(t("ios.settings.ownwing_id", "OwnWing"))
         .navigationBarTitleDisplayMode(.inline)
     }
 }
@@ -501,7 +500,7 @@ struct CertificatePage: View {
         GroupedList {
             Section {
                 step(1, t("ios.settings.cert.step1", "On the server, run ./ownwing ca. It writes ownwing-root-ca.crt to the data folder."))
-                step(2, (AppleDevice.isMac ? t("ios.settings.cert.step2_mac", "Open that file on this Mac, then trust it in Keychain Access.") : t("ios.settings.cert.step2", "AirDrop or mail that file to this iPhone and open it.")))
+                step(2, t("ios.settings.cert.step2", "AirDrop or mail that file to this iPhone and open it."))
                 step(3, t("ios.settings.cert.step3", "Settings › Profile Downloaded › Install."))
                 step(4, t("ios.settings.cert.step4", "Settings › General › About › Certificate Trust Settings: turn the OwnWing root on."))
             } header: {
@@ -510,7 +509,7 @@ struct CertificatePage: View {
                 Text(t("ios.settings.cert.footer", "Step 4 is easy to miss: an installed profile alone isn''t trusted by apps. Skip all this if your server''s certificates come from Let''s Encrypt."))
             }
         }
-        .settingsTitle(t("ios.settings.certificate", "Certificate"))
+        .navigationTitle(t("ios.settings.certificate", "Certificate"))
         .navigationBarTitleDisplayMode(.inline)
     }
 
@@ -549,10 +548,10 @@ struct AboutPage: View {
                 LabeledContent(t("ios.settings.ownwing_id", "OwnWing"), value: app.ownwingIDHost.isEmpty ? "–" : app.ownwingIDHost)
                 LabeledContent(t("ios.settings.apps", "Apps"), value: app.modules.map(\.title).joined(separator: ", "))
             } footer: {
-                Text((AppleDevice.isMac ? t("ios.settings.about.footer_mac", "A native app for your own server: every screen is drawn on this Mac, and it talks to nothing but your server.") : t("ios.settings.about.footer", "A native app for your own server: every screen is drawn on this iPhone, and it talks to nothing but your server.")))
+                Text(t("ios.settings.about.footer", "A native app for your own server: every screen is drawn on this iPhone, and it talks to nothing but your server."))
             }
         }
-        .settingsTitle(t("ios.settings.about", "About"))
+        .navigationTitle(t("ios.settings.about", "About"))
         .navigationBarTitleDisplayMode(.inline)
     }
 }

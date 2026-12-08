@@ -20,13 +20,12 @@ neither a pass nor a failure.
 
 ## Every system
 
-A feature is the same on the web, the iPhone, Android and, where it applies, the Mac and Windows
-apps (`AGENTS.md` § Rules: one product on every system), unless the owner said otherwise. Before
-you call it done, go through each: where the feature lives there, that it draws the same parts,
-words and order in that system's controls, that it follows the same logic (one server answer for
-all when it can be), and that you looked at it there (screenshots: web at 375/768/1280 light and
-dark, `tools/scripts/agent/mac.sh sim`, the Android Paparazzi shots or emulator). One you couldn't
-build or see gets a dated "⏳ <system> later" cell and a line in your report, never silence.
+A feature is the same on the web, the iPhone and Android (`AGENTS.md` § Rules: one product on
+every system), unless the owner said otherwise. Before you call it done, go through each: where
+the feature lives there, that it draws the same parts, words and order in that system's controls,
+that it follows the same logic (one server answer for all when it can be), and that you looked at
+it there (screenshots: web at 375/768/1280 light and dark, `tools/scripts/agent/mac.sh sim`, the
+Android Paparazzi shots or emulator). One you couldn't build or see gets a dated "⏳ <system> later" cell and a line in your report, never silence.
 
 ## Check
 
@@ -56,12 +55,12 @@ failing one right after your run: every checkout shares them). What each runs:
 | `clients/android/` | `android` (APK, JVM tests, lint); its screens: Paparazzi (`tools/scripts/agent/android.sh recordPaparazziDebug --tests '<test>'`) |
 
 Say in your report which checks ran and their result; never claim one you didn't run. One-off
-commands, the Mac and the cache: [references/checks-detail.md](references/checks-detail.md).
+commands, the build Mac and the cache: [references/checks-detail.md](references/checks-detail.md).
 
 ## Commit
 
 1. `tools/agent/parity.md` changes in the same commit as any feature change, on any system: ✅ in
-   each column (web, iOS, Android; the desktop apps in the Notes when they apply), or a dated
+   each column (web, iOS, Android), or a dated
    "⏳ iOS later (YYYY-MM-DD)" / "⏳ Android later (…)" / "⏳ web later (…)"; "Shared logic" rows change
    on every side together. A response shape changed → `ownwing-contracts` first.
 2. Stage files by name (`git add <paths>`), never `git add -A`: a shared tree holds others' work.

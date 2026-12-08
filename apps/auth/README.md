@@ -3,7 +3,7 @@
 The one sign-in for every OwnWing app, at **https://id.&lt;your domain&gt;**: Face ID, Touch ID, Windows Hello or a fingerprint
 (passkeys bound to that host) or a username and passcode, with a two-step code for those who turned
 one on. It is an OpenID Connect provider: every web app (Photos, Files, Notes, Calendar, Reminders, Contacts), the MCP gateway (which signs coding agents in) and
-the extensions sign people in with the authorization code flow and PKCE; the OwnWing iPhone, Android, Mac and Windows
+the extensions sign people in with the authorization code flow and PKCE; the OwnWing iPhone and Android
 apps sign in with the native flow and keep a rotating refresh token; and it can stand in front of other sites
 on your server through an nginx proxy (the outpost). Spec and test vectors:
 [`packages/contracts/auth/`](../../packages/contracts/auth/README.md); design: [`tools/agent/design/sso.md`](../../tools/agent/design/sso.md).

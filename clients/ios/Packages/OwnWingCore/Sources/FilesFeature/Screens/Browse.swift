@@ -99,27 +99,20 @@ struct FolderScreen: View {
                 ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if view == "grid" {
                 ScrollView {
-                    if !mac {
-                        header(listing!, items: items)
-                            .padding(.horizontal, 16)
-                    }
-                    // the Mac's icon view: Finder-sized tiles, 20 from the window's edges
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: mac ? 112 : 150), spacing: mac ? 8 : 12)], spacing: mac ? 8 : 12) {
+                    header(listing!, items: items)
+                        .padding(.horizontal, 16)
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)], spacing: 12) {
                         ForEach(items) { n in
                             SelectableCard(node: n, list: items, selection: $selection) { model.open(n, in: items) { push?($0) } }
                         }
                     }
-                    .padding(.horizontal, mac ? Metrics.gutter - 6 : 16)
-                    .padding(.vertical, mac ? 14 : 0)
+                    .padding(.horizontal, 16)
                     if items.isEmpty { empty(readonly: readonly) }
                 }
                 .refreshable { await model.load(id) }
             } else {
-                FilesList(selection: $selection, items: items, mac: .table(sortable: true, showWhere: false), open: { n in model.open(n, in: items) { push?($0) } }, delete: { ns in
-                    let free = ns.filter { !FilesRules.fixed($0) }
-                    if !free.isEmpty { Task { await model.moveToTrash(free) } }
-                }) {
-                    PhoneHeaderSection {
+                GroupedList {
+                    Section {
                         ForEach(items) { n in
                             SelectableRow(node: n, list: items, selection: $selection) {
                                 model.open(n, in: items) { push?($0) }
@@ -133,33 +126,18 @@ struct FolderScreen: View {
                             }
                         }
                     } header: {
-                        // on the Mac the path and the count are the bottom bar's (Finder's)
-                        if !mac { header(listing!, items: items).textCase(nil).padding(.horizontal, -20) }
+                        header(listing!, items: items).textCase(nil).padding(.horizontal, -20)
                     }
-                    if items.isEmpty, !mac {
+                    if items.isEmpty {
                         empty(readonly: readonly).listRowBackground(Color.clear).listRowInsets(EdgeInsets())
                     }
                 }
-                .macListBackground()
-                .overlay { if mac, items.isEmpty { empty(readonly: readonly) } }
+                .scrollContentBackground(.hidden)
                 .refreshable { await model.load(id) }
             }
         }
         .background(FilesTokens.shell.ignoresSafeArea())
-        #if os(macOS)
-        .safeAreaInset(edge: .top, spacing: 0) {
-            if let app = listing?.folder.app {
-                AppNote(app: app, readonly: readonly).padding(.horizontal, Metrics.gutter).padding(.vertical, 10)
-            }
-        }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            if let l = listing { FilesPathBar(path: l.path, summary: summary(items)) }
-        }
-        #endif
         .navigationTitle(selection.title(else: title))
-        #if os(macOS)
-        .navigationSubtitle(listing.map { _ in summary(items) } ?? "")
-        #endif
         .navigationBarTitleDisplayMode(id == 1 ? .large : .inline)
         .filesChrome(root: root && !selection.on) {
             if !selection.on { tools(listing, title: title, readonly: readonly, empty: items.isEmpty) }
@@ -202,8 +180,6 @@ struct FolderScreen: View {
         NewMenu(folder: id, name: title, readonly: readonly)
     }
 
-    private var mac: Bool { AppleDevice.isMac }
-
     /// "3 folders · 3 files · 117 bytes"
     func summary(_ items: [FilesNode]) -> String {
         let files = items.filter { !$0.folder }
@@ -225,7 +201,7 @@ struct FolderScreen: View {
 
     func empty(readonly: Bool) -> some View {
         VStack(spacing: 10) {
-            Image(systemName: "arrow.up.doc").font(.system(size: Metrics.type(30), weight: .medium)).foregroundStyle(Iris.text)
+            Image(systemName: "arrow.up.doc").font(.system(size: 30, weight: .medium)).foregroundStyle(Iris.text)
                 .frame(width: 64, height: 64).background(Iris.soft, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
             Text(id == 1 ? t("ios.files.empty.drive", "Your drive is empty") : t("ios.files.empty.folder", "This folder is empty")).font(.headline).foregroundStyle(FilesTokens.ink)
             Text(readonly ? t("ios.files.empty.app", "Its app puts files here.") : t("ios.files.empty.hint", "Add pictures from Photos, files from Files, or a folder."))
@@ -266,12 +242,6 @@ struct NewMenu: View {
                 }
             }
         } label: { Image(systemName: "plus") }
-        #if os(macOS)
-        // the place's one primary action, prominent at the toolbar's trailing end (macos.md § 4)
-        .menuStyle(.button)
-        .buttonStyle(.borderedProminent)
-        .menuIndicator(.hidden)
-        #endif
         .accessibilityLabel(t("ios.files.new", "New" /* verb: add something */))
     }
 }
@@ -302,15 +272,8 @@ struct NodeListScreen: View {
             } else if state.value == nil {
                 ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                FilesList(selection: $selection, items: items, showInFolder: true, mac: .table(sortable: kind == .starred, showWhere: true, trash: kind == .trash), open: { n in
-                    if kind == .trash { if !n.folder { model.open(n, in: items) { _ in } } } else { model.open(n, in: items) { push?($0) } }
-                }, delete: { ns in
-                    if kind == .trash { model.askPurge(ns) } else {
-                        let free = ns.filter { !FilesRules.fixed($0) }
-                        if !free.isEmpty { Task { await model.moveToTrash(free) } }
-                    }
-                }) {
-                    PhoneHeaderSection {
+                GroupedList {
+                    Section {
                         ForEach(items) { n in
                             SelectableRow(node: n, list: items, selection: $selection, showWhere: true) {
                                 if kind == .trash { if !n.folder { model.open(n, in: items) { _ in } } } else { model.open(n, in: items) { push?($0) } }
@@ -324,36 +287,19 @@ struct NodeListScreen: View {
                             }
                         }
                     } header: {
-                        // on the Mac the note sits above the list, the count in the bottom bar
-                        if let note, !AppleDevice.isMac { Text(note).textCase(nil).font(.subheadline).foregroundStyle(FilesTokens.ink3).padding(.horizontal, -20).padding(.bottom, 4) }
+                        if let note { Text(note).textCase(nil).font(.subheadline).foregroundStyle(FilesTokens.ink3).padding(.horizontal, -20).padding(.bottom, 4) }
                     }
-                    if items.isEmpty, !AppleDevice.isMac {
+                    if items.isEmpty {
                         Text(emptyText).font(.subheadline).foregroundStyle(FilesTokens.ink3)
                             .frame(maxWidth: .infinity).padding(.vertical, 40).listRowBackground(Color.clear)
                     }
                 }
-                .macListBackground()
-                .overlay { if AppleDevice.isMac, items.isEmpty { Text(emptyText).foregroundStyle(FilesTokens.ink3) } }
+                .scrollContentBackground(.hidden)
                 .refreshable { await load() }
             }
         }
         .background(FilesTokens.shell.ignoresSafeArea())
-        #if os(macOS)
-        .safeAreaInset(edge: .top, spacing: 0) {
-            if let note {
-                Text(note).font(.subheadline).foregroundStyle(FilesTokens.ink3)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, Metrics.gutter).padding(.vertical, 8)
-            }
-        }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            if let list = state.value { FilesPathBar(summary: FilesFormat.items(list.count)) }
-        }
-        #endif
         .navigationTitle(selection.title(else: title))
-        #if os(macOS)
-        .navigationSubtitle(state.value.map { FilesFormat.items($0.count) } ?? "")
-        #endif
         .filesChrome(root: root && !selection.on) {
             if !selection.on {
                 if kind == .starred {
@@ -423,21 +369,12 @@ struct SearchScreen: View {
     var body: some View {
         let items = results.value ?? []
         Group {
-            #if os(macOS)
-            // the Mac: the filters above Finder's list of what was found
-            FilesList(selection: $selection, items: items, showInFolder: true, open: { n in model.open(n, in: items) { push?($0) } }) { found }
-                .safeAreaInset(edge: .top, spacing: 0) {
-                    VStack(alignment: .leading, spacing: 6) { chips }
-                        .padding(.horizontal, Metrics.gutter).padding(.vertical, 10)
-                }
-            #else
             GroupedList {
                 Section { chips }
                     .listRowSeparator(.hidden)
                 found
             }
             .scrollContentBackground(.hidden)
-            #endif
         }
         .background(FilesTokens.shell.ignoresSafeArea())
         .navigationTitle(selection.title(else: t("ios.files.search.title", "Search")))
@@ -445,12 +382,7 @@ struct SearchScreen: View {
             if !selection.on, !items.isEmpty { FilesSelectButton(selection: $selection) }
         }
         .filesSelectMode($selection, items: items)
-        // the Mac: the toolbar's own search field (§ 11), not a drawer under it
-        #if os(macOS)
-        .searchable(text: $query, placement: .toolbar, prompt: t("ios.files.search.prompt_words", "Names and words in your drive"))
-        #else
         .searchable(text: $query, prompt: t("ios.files.search.prompt_words", "Names and words in your drive"))
-        #endif
         .task { tags = (try? await model.api.tags()) ?? [] }
         .task(id: "\(query)|\(kind?.rawValue ?? "")|\(when?.rawValue ?? "")|\(starred)|\(tag ?? "")|\(doctype?.rawValue ?? "")|\(sensitive)") {
             let q = query.trimmingCharacters(in: .whitespaces)
@@ -562,7 +494,7 @@ struct SearchScreen: View {
                 Text(text)
             }
             .font(.subheadline.weight(.medium))
-            .padding(.horizontal, AppleDevice.isMac ? 10 : 14).frame(height: AppleDevice.isMac ? 22 : 34)
+            .padding(.horizontal, 14).frame(height: 34)
             .foregroundStyle(on ? FilesTokens.primaryInk : FilesTokens.ink2)
             .background(on ? FilesTokens.primary : FilesTokens.surface, in: Capsule())
         }

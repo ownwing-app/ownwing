@@ -117,7 +117,6 @@ struct NewNoteButton: View {
         } label: {
             Label(t("ios.notes.new_note", "New note"), systemImage: "square.and.pencil")
         }
-        .macPrimaryAction()
         .accessibilityLabel(t("ios.notes.new_note", "New note"))
     }
 }
@@ -128,8 +127,6 @@ struct NoteListScreen: View {
     let place: NotesPlace
     let root: Bool
     @State private var confirmEmpty = false
-    /// the Mac's note open beside the list (macos.md § 1: fewer levels); the iPhone pushes it
-    @State private var selected: String?
     @Environment(\.notesPush) private var outerPush
 
     var folderID: String? { if case .folder(let id, _) = place { id } else { nil } }
@@ -141,7 +138,7 @@ struct NoteListScreen: View {
         let pinned = place == .view(.all) || folderID != nil ? notes.filter(\.pinned) : []
         let rest = notes.filter { !pinned.contains($0) }
         let sub = folderID.map { model.subfolders(of: $0) } ?? (place == .view(.shared) ? (model.folders.value ?? []).filter { $0.owner != nil && $0.parent == nil } : [])
-        let list = listBody {
+        List {
             if !sub.isEmpty {
                 Section(t("ios.notes.folders", "Folders")) { ForEach(sub) { FolderRow(folder: $0) } }
             }
@@ -170,7 +167,6 @@ struct NoteListScreen: View {
             }
         }
         .notesShell()
-        split(list, first: (pinned + rest).first?.id, ids: notes.map(\.id))
         .navigationTitle(place.title)
         .refreshable { await model.load(place); await model.loadFolders() }
         .task(id: place) { await model.load(place) }
@@ -188,51 +184,6 @@ struct NoteListScreen: View {
         } message: {
             Text(t("ios.notes.trash.empty_message", "Every note in the trash is deleted for good. This can't be undone."))
         }
-        #if os(macOS)
-        // a new note, and a note trashed from its editor, change what's open beside the list
-        .environment(\.notesPush) { r in
-            if case .note(let id) = r, !isTrash { selected = id } else { outerPush?(r) }
-        }
-        .environment(\.notesCloseNote, isTrash ? nil : {
-            let others = (model.list(place).value ?? []).filter { $0.id != selected }
-            selected = (others.filter(\.pinned) + others.filter { !$0.pinned }).first?.id
-        })
-        #endif
-    }
-
-    /// The notes' list: on the Mac a list that selects (the note opens beside it), the iPhone's list of links.
-    @ViewBuilder func listBody<C: View>(@ViewBuilder _ content: () -> C) -> some View {
-        #if os(macOS)
-        if isTrash { List { content() } } else { List(selection: $selected) { content() } }
-        #else
-        List { content() }
-        #endif
-    }
-
-    /// The Mac's Notes: the list and, beside it, the selected note (the first one at the start, as Notes opens);
-    /// the trash keeps its list alone. The iPhone shows the list.
-    @ViewBuilder func split<L: View>(_ list: L, first: String?, ids: [String]) -> some View {
-        #if os(macOS)
-        if isTrash {
-            list
-        } else {
-            HStack(spacing: 0) {
-                list.frame(width: 300)
-                Divider()
-                Group {
-                    if let id = selected {
-                        NoteEditorScreen(noteID: id).id(id)
-                    } else {
-                        NotesTokens.card
-                    }
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-            }
-            .onChange(of: ids, initial: true) { _, _ in if selected == nil { selected = first } }
-        }
-        #else
-        list
-        #endif
     }
 
     var empty: (title: String, symbol: String, text: String) {
@@ -255,11 +206,11 @@ struct NoteRow: View {
 
     var body: some View {
         let content = HStack(alignment: .center, spacing: 14) {
-            VStack(alignment: .leading, spacing: AppleDevice.isMac ? 1 : 3) {
+            VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 6) {
                     if note.locked { Image(systemName: "lock.fill").font(.caption2).foregroundStyle(NotesTokens.ink3) }
                     if note.shared { Image(systemName: "person.2.fill").font(.caption2).foregroundStyle(NotesTokens.ink3) }
-                    Text(note.title.isEmpty ? t("ios.notes.untitled", "New note") : note.title).font(.body.weight(AppleDevice.isMac ? .semibold : .medium)).foregroundStyle(NotesTokens.ink).lineLimit(1)
+                    Text(note.title.isEmpty ? t("ios.notes.untitled", "New note") : note.title).font(.body.weight(.medium)).foregroundStyle(NotesTokens.ink).lineLimit(1)
                 }
                 // the date and the first words, both ink-3 like Files' second line and the web's row
                 HStack(spacing: 6) {
@@ -273,24 +224,16 @@ struct NoteRow: View {
             }
             Spacer(minLength: 0)
             if let thumb = note.thumb {
-                // a Mac list's thumbnail fits its two-line row
                 RemoteImage(model.attachmentURL(thumb), headers: model.headers, maxPixel: 160)
-                    .frame(width: AppleDevice.isMac ? 34 : 52, height: AppleDevice.isMac ? 34 : 52)
-                    .clipShape(RoundedRectangle(cornerRadius: AppleDevice.isMac ? 6 : 12, style: .continuous))
+                    .frame(width: 52, height: 52)
+                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             }
         }
-        // two lines in 40–44 pt on the Mac (Notes' list), the iPhone's roomier row
-        let pad: CGFloat = AppleDevice.isMac ? 1 : 4
         Group {
             if trash {
-                content.padding(.vertical, pad)
+                content.padding(.vertical, 4)
             } else {
-                #if os(macOS)
-                // the Mac's list selects: the note opens beside it
-                content.padding(.vertical, pad).tag(note.id)
-                #else
-                NavigationLink(value: NotesRoute.note(note.id)) { content.padding(.vertical, pad) }
-                #endif
+                NavigationLink(value: NotesRoute.note(note.id)) { content.padding(.vertical, 4) }
             }
         }
         .swipeActions(edge: .leading) {
@@ -414,7 +357,6 @@ struct NotesSettingsScreen: View {
             }
             ModuleSettingsSignOut()
         }
-        .macGroupedForm()
         .notesShell()
         .navigationTitle(t("ios.notes.settings", "Settings"))
         .navigationBarTitleDisplayMode(.large)

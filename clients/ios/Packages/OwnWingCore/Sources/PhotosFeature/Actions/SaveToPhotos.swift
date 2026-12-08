@@ -1,8 +1,6 @@
 import SwiftUI
 import Photos
-#if canImport(UIKit)
 import UIKit
-#endif
 import OwnWingCore
 import PhotosCore
 
@@ -67,7 +65,6 @@ enum PhotoLibrarySaver {
     }
 }
 
-#if os(iOS)
 /// "Save to Photos" as the first action in the share sheet.
 final class SaveToPhotosActivity: UIActivity {
     let run: () -> Void
@@ -82,4 +79,3 @@ final class SaveToPhotosActivity: UIActivity {
         activityDidFinish(true)
     }
 }
-#endif

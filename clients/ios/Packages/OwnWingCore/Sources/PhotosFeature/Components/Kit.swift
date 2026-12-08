@@ -4,23 +4,19 @@ import OwnWingCore
 
 /// Photos' type scale (the web's sizes, weights and tracking; SF instead of Geist).
 enum PhotosType {
-    private static let mac = AppleDevice.isMac
-    /// page title: 30/650, −0.03em (the Mac's page title, 22)
-    static let title = Font.system(size: mac ? 22 : 30, weight: .bold)
-    static let titleTracking: CGFloat = mac ? -0.4 : -0.9
+    /// page title: 30/650, −0.03em
+    static let title = Font.system(size: 30, weight: .bold)
+    static let titleTracking: CGFloat = -0.9
     /// Home greeting
-    static let greeting = Font.system(size: Metrics.type(52), weight: .heavy)
-    /// section: 21/640 (the Mac's section, 17)
-    static let section = Font.system(size: mac ? 17 : 21, weight: .semibold)
+    static let greeting = Font.system(size: 52, weight: .heavy)
+    /// section: 21/640
+    static let section = Font.system(size: 21, weight: .semibold)
     /// dateline: 17/620
-    static let dateline = Font.system(size: Metrics.type(17), weight: .semibold)
-    /// body: the Mac's 13
-    static let body = Font.system(size: mac ? 13 : 15)
-    /// secondary: the Mac's 11
-    static let meta = Font.system(size: mac ? 11 : 13).monospacedDigit()
-    static let label = Font.system(size: mac ? 11 : 12.5, weight: .semibold)
-    /// a control's words: the Mac's push button, 13
-    static let control = Font.system(size: mac ? 13 : 14.5, weight: .medium)
+    static let dateline = Font.system(size: 17, weight: .semibold)
+    static let body = Font.system(size: 15)
+    static let meta = Font.system(size: 13).monospacedDigit()
+    static let label = Font.system(size: 12.5, weight: .semibold)
+    static let control = Font.system(size: 14.5, weight: .medium)
 }
 
 /// The web's PageHead: a big title, a note under it, actions on the right.
@@ -47,8 +43,7 @@ struct PageHead<Actions: View>: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, Metrics.gutter)
-        // the Mac: clear of the toolbar, as a window's content starts
-        .padding(.top, AppleDevice.isMac ? 14 : 4)
+        .padding(.top, 4)
     }
 }
 
@@ -61,7 +56,7 @@ struct SectionHead<Trailing: View>: View {
     }
     var body: some View {
         HStack(alignment: .firstTextBaseline) {
-            Text(title).font(PhotosType.section).tracking(AppleDevice.isMac ? -0.2 : -0.4).foregroundStyle(PhotosTokens.ink)
+            Text(title).font(PhotosType.section).tracking(-0.4).foregroundStyle(PhotosTokens.ink)
             Spacer()
             trailing.font(.subheadline.weight(.medium)).foregroundStyle(PhotosTokens.ink2)
         }
@@ -82,8 +77,8 @@ struct PhotosButtonStyle: ButtonStyle {
         configuration.label
             .font(PhotosType.control)
             .lineLimit(1)
-            .padding(.horizontal, AppleDevice.isMac ? (compact ? 10 : 14) : (compact ? 12 : 16))
-            .frame(minHeight: AppleDevice.isMac ? (compact ? 22 : 28) : (compact ? 34 : 44))
+            .padding(.horizontal, (compact ? 12 : 16))
+            .frame(minHeight: (compact ? 34 : 44))
             .foregroundStyle(fg)
             .background(bg, in: Capsule())
             .overlay { if kind == .secondary { Capsule().strokeBorder(PhotosTokens.line) } }
@@ -124,15 +119,15 @@ extension ButtonStyle where Self == PhotosButtonStyle {
     static func photos(_ kind: PhotosButtonStyle.Kind, compact: Bool = false) -> PhotosButtonStyle { PhotosButtonStyle(kind: kind, compact: compact) }
 }
 
-/// A rounded white card on the shell (the Mac's card: radius 12).
+/// A rounded white card on the shell.
 struct PhotosCard<Content: View>: View {
-    var padding: CGFloat = AppleDevice.isMac ? Metrics.cardPadding : 16
+    var padding: CGFloat = 16
     @ViewBuilder var content: Content
     var body: some View {
         content
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(padding)
-            .background(PhotosTokens.surface, in: RoundedRectangle(cornerRadius: AppleDevice.isMac ? Metrics.cardRadius : PhotosTokens.rCard, style: .continuous))
+            .background(PhotosTokens.surface, in: RoundedRectangle(cornerRadius: PhotosTokens.rCard, style: .continuous))
     }
 }
 
@@ -144,9 +139,9 @@ struct PhotosChip: View {
     var body: some View {
         Button(action: action) {
             Text(text)
-                .font(.system(size: Metrics.type(14), weight: .medium))
-                .padding(.horizontal, AppleDevice.isMac ? 10 : 14)
-                .frame(minHeight: AppleDevice.isMac ? 24 : 36)
+                .font(.system(size: 14, weight: .medium))
+                .padding(.horizontal, 14)
+                .frame(minHeight: 36)
                 .foregroundStyle(selected ? PhotosTokens.primaryInk : PhotosTokens.ink)
                 .background(selected ? AnyShapeStyle(PhotosTokens.primary) : AnyShapeStyle(.regularMaterial), in: Capsule())
         }
@@ -160,7 +155,7 @@ struct PhotosEmpty: View {
     var symbol = "photo.on.rectangle"
     var body: some View {
         VStack(spacing: 12) {
-            Image(systemName: symbol).font(.system(size: Metrics.type(30), weight: .light)).foregroundStyle(PhotosTokens.ink3)
+            Image(systemName: symbol).font(.system(size: 30, weight: .light)).foregroundStyle(PhotosTokens.ink3)
             Text(text).font(PhotosType.body).foregroundStyle(PhotosTokens.ink2).multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)

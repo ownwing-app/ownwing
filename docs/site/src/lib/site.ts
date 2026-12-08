@@ -1,17 +1,19 @@
 // One place for the site's facts: where the code lives, and the docs in reading order.
 export const REPO = "https://github.com/ownwing-app/ownwing";
 export const NPM = "https://www.npmjs.com/package/ownwing";
-// the Store: ownwing.app/apps, fed by the Store repository
-export const STORE = "https://github.com/ownwing-app/ownwing-store";
+// Community apps: ownwing.app/apps, fed by the Community apps repository
+export const COMMUNITY_REPO = "https://github.com/ownwing-app/ownwing-store";
 export const INSTALL = "npx ownwing install";
 // the introduction video: served from this site (public/intro, under Pages' 25 MiB a file), and on YouTube
 export const INTRO = { src: "/intro/ownwing-intro.mp4", captions: "/intro/ownwing-intro.en.vtt", poster: "/intro-poster.jpg", youtube: "https://youtu.be/M4RVYS5DN8o", length: "2:35" };
 // the community
 export const DISCORD = "https://discord.gg/jek3qUzUzv";
-// the newest release's page: the APK, the .dmg, the Windows installer, SHA256SUMS
+// where people show the apps their agents built
+export const DISCORD_APPS_CHANNEL = "#🪄・agent-built-apps";
+// the newest release's page: the APK, SHA256SUMS
 export const RELEASES = `${REPO}/releases/latest`;
 // the stores' listings, once they exist (empty: the platform's guide instead)
-export const STORES = { appStore: "", macAppStore: "", fdroid: "" };
+export const STORES = { appStore: "", fdroid: "" };
 
 // docs/<slug>.md, grouped and in the order a new owner reads them; a new doc gets a row here.
 // The docs open on the first one (/docs/ redirects there: public/_redirects).
@@ -33,8 +35,7 @@ export const DOC_GROUPS: { title: string; docs: Doc[] }[] = [
   { title: "Your devices", docs: [
     { slug: "iphone", label: "The iPhone app", blurb: "Build your own copy today; the App Store build is coming soon. Your server's certificates." },
     { slug: "android", label: "The Android app", blurb: "The native app from GitHub releases today; F-Droid is coming soon." },
-    { slug: "mac", label: "The Mac app", blurb: "Your files in Finder, downloaded when you open them." },
-    { slug: "windows", label: "The Windows app", blurb: "Your files in File Explorer, downloaded when you open them." },
+    { slug: "computers", label: "On a computer", blurb: "The web apps, and Files as a drive in Finder, File Explorer or Linux over WebDAV." },
     { slug: "sync-clients", label: "Sync clients", blurb: "Calendars, contacts and files in any CalDAV, CardDAV or WebDAV app, with app passwords." },
   ] },
   { title: "The apps", docs: [

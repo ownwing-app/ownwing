@@ -80,7 +80,7 @@ struct SimilarScreen: View {
                                 }
                                 .overlay(alignment: .topTrailing) {
                                     if kept {
-                                        Image(systemName: "checkmark").font(.system(size: Metrics.type(11), weight: .heavy))
+                                        Image(systemName: "checkmark").font(.system(size: 11, weight: .heavy))
                                             .foregroundStyle(style.accent.ink).frame(width: 24, height: 24)
                                             .background(style.accent.accent, in: Circle()).padding(6)
                                     }
@@ -98,7 +98,7 @@ struct SimilarScreen: View {
             }
             .padding(.horizontal, -16)
             NavigationLink(value: PhotosRoute.moreLike(g.id)) {
-                Label(t("ios.photos.see_them_larger", "See them larger"), systemImage: "arrow.up.left.and.arrow.down.right").font(.system(size: Metrics.type(13.5), weight: .semibold)).foregroundStyle(style.accent.text)
+                Label(t("ios.photos.see_them_larger", "See them larger"), systemImage: "arrow.up.left.and.arrow.down.right").font(.system(size: 13.5, weight: .semibold)).foregroundStyle(style.accent.text)
             }
         }
         .padding(16)

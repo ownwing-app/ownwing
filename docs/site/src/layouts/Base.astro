@@ -11,7 +11,7 @@ interface Props {
 const { title, description, path = Astro.url.pathname } = Astro.props;
 const canonical = new URL(path, Astro.site);
 const docs = path.startsWith("/docs/");
-const store = path.startsWith("/apps/");
+const community = path.startsWith("/apps/");
 ---
 
 <!doctype html>
@@ -62,7 +62,7 @@ const store = path.startsWith("/apps/");
       <div class="wrap">
         <a class="brand" href="/" aria-label="OwnWing"><img src="/favicon.svg" alt="" width="28" height="28" /><span>OwnWing</span></a>
         <nav aria-label="Main">
-          <a href="/apps/" aria-current={store ? "page" : undefined}><Fragment set:html={ICONS.store} /><span class="lbl">Store</span></a>
+          <a href="/apps/" aria-current={community ? "page" : undefined}><Fragment set:html={ICONS.users} /><span class="lbl">Community apps</span></a>
           <a href={DOCS_HOME} aria-current={docs ? "page" : undefined}><Fragment set:html={ICONS.docs} /><span class="lbl">Docs</span></a>
           <a class="hide-sm" href={NPM}><Fragment set:html={ICONS.npm} /><span class="lbl">npm</span></a>
           <a href={DISCORD}><Fragment set:html={ICONS.discord} /><span class="lbl">Discord</span></a>
@@ -93,10 +93,9 @@ const store = path.startsWith("/apps/");
           <a href="/#download">Download</a>
           <a href="/docs/iphone/">iPhone</a>
           <a href="/docs/android/">Android</a>
-          <a href="/docs/mac/">Mac</a>
-          <a href="/docs/windows/">Windows</a>
+          <a href="/docs/computers/">On a computer</a>
           <a href="/docs/extensions/">Extensions</a>
-          <a href="/apps/">Store</a>
+          <a href="/apps/">Community apps</a>
           <a href={REPO}>GitHub</a>
           <a href={NPM}>npm</a>
           <a href={DISCORD}>Discord</a>

@@ -30,5 +30,5 @@ with people, the family and public links (`share.rs`, `links.rs`), versions with
 (`versions.rs`), the Vault, an AI layer on your own hardware (`ai/`: search by meaning, ask, tidy),
 Rewind from the filesystem's own snapshots (`snapshots.rs`), WebDAV with app passwords (`webdav.rs`, for Finder, Explorer and rclone),
 and an MCP server for coding agents (`mcp/`, behind the gateway). The iPhone and Android apps are
-native (`FilesCore`, the Android `files` module), and the Mac app keeps Files in Finder and the Windows app
-and Explorer (`clients/desktop`). The design, with each phase's status: `../../tools/agent/design/drive.md`.
+native (`FilesCore`, the Android `files` module); on a laptop the web app is the client, and Finder or
+Explorer mounts the drive over WebDAV. The design, with each phase's status: `../../tools/agent/design/drive.md`.

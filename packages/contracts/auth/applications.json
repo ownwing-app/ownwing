@@ -22,7 +22,7 @@
         "eventsUrl": "http://photos:8080",
         "sessionLogout": true,
         "enabled": true,
-        "updatedAt": 1796300088267,
+        "updatedAt": 1796769646032,
         "hasSecret": false,
         "builtin": true,
         "people": 2,
@@ -65,7 +65,7 @@
         "eventsUrl": "http://files:8080",
         "sessionLogout": true,
         "enabled": false,
-        "updatedAt": 1796300088271,
+        "updatedAt": 1796769646036,
         "hasSecret": false,
         "builtin": true,
         "people": 2,
@@ -89,6 +89,150 @@
         ]
       },
       {
+        "id": "notes",
+        "name": "Notes",
+        "kind": "web",
+        "redirectUris": [
+          "https://notes.example.com/auth/callback"
+        ],
+        "postLogoutUris": [
+          "https://notes.example.com"
+        ],
+        "clientAuth": "none",
+        "idTokenSeconds": 60,
+        "accessTokenSeconds": 600,
+        "refreshIdleDays": 0,
+        "refreshMaxDays": 0,
+        "consent": "implicit",
+        "multiUser": true,
+        "eventsUrl": "http://notes:8080",
+        "sessionLogout": false,
+        "enabled": true,
+        "updatedAt": 1796769646032,
+        "hasSecret": false,
+        "builtin": true,
+        "people": 2,
+        "scopes": [
+          {
+            "id": "notes",
+            "label": "Their own notes"
+          },
+          {
+            "id": "share",
+            "label": "Share notes with family members"
+          },
+          {
+            "id": "shared",
+            "label": "See notes shared with them"
+          }
+        ]
+      },
+      {
+        "id": "calendar",
+        "name": "Calendar",
+        "kind": "web",
+        "redirectUris": [
+          "https://calendar.example.com/auth/callback"
+        ],
+        "postLogoutUris": [
+          "https://calendar.example.com"
+        ],
+        "clientAuth": "none",
+        "idTokenSeconds": 60,
+        "accessTokenSeconds": 600,
+        "refreshIdleDays": 0,
+        "refreshMaxDays": 0,
+        "consent": "implicit",
+        "multiUser": true,
+        "eventsUrl": "http://calendar:8080",
+        "sessionLogout": false,
+        "enabled": true,
+        "updatedAt": 1796769646032,
+        "hasSecret": false,
+        "builtin": true,
+        "people": 2,
+        "scopes": [
+          {
+            "id": "calendar",
+            "label": "Their own calendars"
+          },
+          {
+            "id": "shared",
+            "label": "See calendars shared with them"
+          }
+        ]
+      },
+      {
+        "id": "reminders",
+        "name": "Reminders",
+        "kind": "web",
+        "redirectUris": [
+          "https://reminders.example.com/auth/callback"
+        ],
+        "postLogoutUris": [
+          "https://reminders.example.com"
+        ],
+        "clientAuth": "none",
+        "idTokenSeconds": 60,
+        "accessTokenSeconds": 600,
+        "refreshIdleDays": 0,
+        "refreshMaxDays": 0,
+        "consent": "implicit",
+        "multiUser": true,
+        "eventsUrl": "http://calendar:8080",
+        "sessionLogout": false,
+        "enabled": true,
+        "updatedAt": 1796769646032,
+        "hasSecret": false,
+        "builtin": true,
+        "people": 2,
+        "scopes": [
+          {
+            "id": "reminders",
+            "label": "Their own lists"
+          },
+          {
+            "id": "shared",
+            "label": "See lists shared with them"
+          }
+        ]
+      },
+      {
+        "id": "contacts",
+        "name": "Contacts",
+        "kind": "web",
+        "redirectUris": [
+          "https://contacts.example.com/auth/callback"
+        ],
+        "postLogoutUris": [
+          "https://contacts.example.com"
+        ],
+        "clientAuth": "none",
+        "idTokenSeconds": 60,
+        "accessTokenSeconds": 600,
+        "refreshIdleDays": 0,
+        "refreshMaxDays": 0,
+        "consent": "implicit",
+        "multiUser": true,
+        "eventsUrl": "http://contacts:8080",
+        "sessionLogout": false,
+        "enabled": true,
+        "updatedAt": 1796769646032,
+        "hasSecret": false,
+        "builtin": true,
+        "people": 2,
+        "scopes": [
+          {
+            "id": "contacts",
+            "label": "Their own address books"
+          },
+          {
+            "id": "shared",
+            "label": "See address books shared with them"
+          }
+        ]
+      },
+      {
         "id": "sample-notes",
         "name": "Sample Notes",
         "kind": "web",
@@ -108,7 +252,7 @@
         "eventsUrl": "http://sample-notes:3000",
         "sessionLogout": false,
         "enabled": true,
-        "updatedAt": 1796300088272,
+        "updatedAt": 1796769646037,
         "hasSecret": false,
         "builtin": true,
         "people": 1,
@@ -156,18 +300,18 @@
         "multiUser": true,
         "sessionLogout": false,
         "enabled": true,
-        "updatedAt": 1796300088267,
+        "updatedAt": 1796769646032,
         "hasSecret": false,
         "builtin": true,
         "people": 0,
         "scopes": []
       },
       {
-        "id": "ownwing-desktop",
-        "name": "OwnWing for Windows",
+        "id": "ownwing-android",
+        "name": "OwnWing for Android",
         "kind": "native",
         "redirectUris": [
-          "http://127.0.0.1/auth/callback"
+          "ownwing://auth/callback"
         ],
         "postLogoutUris": [],
         "clientAuth": "none",
@@ -179,7 +323,7 @@
         "multiUser": true,
         "sessionLogout": false,
         "enabled": true,
-        "updatedAt": 1796300088267,
+        "updatedAt": 1796769646032,
         "hasSecret": false,
         "builtin": true,
         "people": 0,
@@ -194,7 +338,7 @@
         ],
         "postLogoutUris": [],
         "clientAuth": "secret",
-        "updatedAt": 1796300088267,
+        "updatedAt": 1796769646032,
         "idTokenSeconds": 60,
         "accessTokenSeconds": 600,
         "refreshIdleDays": 0,
@@ -227,7 +371,7 @@
         "multiUser": true,
         "sessionLogout": false,
         "enabled": true,
-        "updatedAt": 1796300088267,
+        "updatedAt": 1796769646032,
         "host": "status.example.com",
         "allow": {
           "admins": true,

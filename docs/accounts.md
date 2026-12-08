@@ -1,6 +1,6 @@
 # Accounts: OwnWing
 
-OwnWing is the one sign-in for every OwnWing app, the phone and desktop apps and your extensions.
+OwnWing is the one sign-in for every OwnWing app, the phone apps and your extensions.
 Nothing else keeps a password. It lives at `ownwing.<your domain>`; on the phones the same screens are in
 the app's Settings.
 

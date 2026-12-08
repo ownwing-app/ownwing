@@ -77,7 +77,7 @@ OwnWing id and leaves nothing behind when it fails. `./ownwing ext new --help` l
    `AppMark.Kind`); keep `launcher.color` its tile colour.
 4. **The words**: write `t("<id_with_underscores>.<what>", "English")`, run
    `tools/scripts/i18n/i18n extract` (it reads `.agents/i18n.json`), translate with `ownwing-i18n`.
-5. **Its Store listing**, unasked, once its screens are real: `ownwing-store-listing` writes `store/listing.json`
+5. **Its listing**, unasked, once its screens are real: `ownwing-app-listing` writes `store/listing.json`
    (the descriptions, what's new, the category, 4–8 captioned shots on the web, iPhone and Android) and makes the
    feature graphic and screenshots, light and dark, from its demo data (`extensions/<id>/scripts/demo-data.mjs`: give it data that
    fills every screen shown). It is part of finishing the app, and of finishing every later change to its screens,
@@ -96,7 +96,7 @@ module (step-up, dev routes, the simulator): `ownwing-extension-ios`. Tutorial: 
 ## Check it, run it
 
 ```sh
-tools/scripts/agent/checks.sh <id> i18n [swift]        # npm ci + test + build, its Store listing; catalogs; Swift Core on Linux
+tools/scripts/agent/checks.sh <id> i18n [swift]        # npm ci + test + build, its listing; catalogs; Swift Core on Linux
 ./ownwing ext check extensions/<id>
 docker compose --env-file .env.example -f extensions/<id>/compose.yaml config --quiet
 ```

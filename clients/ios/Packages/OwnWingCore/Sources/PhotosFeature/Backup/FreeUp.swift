@@ -1,4 +1,3 @@
-#if os(iOS)
 import Foundation
 import Observation
 import Photos
@@ -355,4 +354,3 @@ extension FreeUpRules {
         return p
     }
 }
-#endif

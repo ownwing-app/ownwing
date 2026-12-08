@@ -4,11 +4,10 @@ import OwnWingCore
 // The rows of every settings screen, OwnWing's and each module's (ownwing-design § A settings
 // screen): an icon chip, a label, a value in `label-2`; the person's card first, Sign out last.
 
-/// A 29 pt icon chip: a white glyph on a coloured rounded square, as Apple's Settings draws them (20 pt on the Mac, as
-/// System Settings draws its own).
+/// A 29 pt icon chip: a white glyph on a coloured rounded square, as Apple's Settings draws them.
 public struct IconChip: View {
     /// The chip's side, for a mark or an avatar standing in a chip's place in a row.
-    public static let size: CGFloat = AppleDevice.isMac ? 20 : 29
+    public static let size: CGFloat = 29
     let symbol: String
     let color: Color
     var glyph: Color = .white
@@ -35,10 +34,10 @@ public struct IconChip: View {
 
     public var body: some View {
         Image(systemName: symbol)
-            .font(.system(size: Metrics.type(15), weight: .semibold))
+            .font(.system(size: 15, weight: .semibold))
             .foregroundStyle(glyph)
             .frame(width: Self.size, height: Self.size)
-            .background(color.gradient, in: RoundedRectangle(cornerRadius: AppleDevice.isMac ? 5 : 7, style: .continuous))
+            .background(color.gradient, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
             .accessibilityHidden(true)
     }
 }
@@ -63,7 +62,7 @@ public struct SettingLabel<Icon: View>: View {
             Label {
                 VStack(alignment: .leading, spacing: 1) {
                     Text(title).foregroundStyle(Palette.label).lineLimit(1)
-                    if let subtitle { Text(subtitle).font(AppleDevice.isMac ? .subheadline : .footnote).foregroundStyle(Palette.label2).lineLimit(2) }
+                    if let subtitle { Text(subtitle).font(.footnote).foregroundStyle(Palette.label2).lineLimit(2) }
                 }
             } icon: {
                 icon
@@ -80,11 +79,11 @@ public struct SettingLabel<Icon: View>: View {
     }
 }
 
-/// A chip and a label, 14 pt apart (8 on the Mac), centred on the row (Settings' rhythm).
+/// A chip and a label, 14 pt apart, centred on the row (Settings' rhythm).
 public struct SettingLabelStyle: LabelStyle {
     public init() {}
     public func makeBody(configuration: Configuration) -> some View {
-        HStack(spacing: AppleDevice.isMac ? 8 : 14) {
+        HStack(spacing: 14) {
             configuration.icon
             configuration.title
         }
@@ -98,11 +97,10 @@ public struct OwnWingPersonCard: View {
     let seed: String
     public init(name: String, seed: String) { self.name = name; self.seed = seed }
     public var body: some View {
-        // the Mac: System Settings' account row, a 40 pt avatar beside a 13 pt bold name
-        HStack(spacing: AppleDevice.isMac ? 10 : 14) {
-            OwnWingAvatar(name: name, seed: seed, size: AppleDevice.isMac ? 40 : 60)
+        HStack(spacing: 14) {
+            OwnWingAvatar(name: name, seed: seed, size: 60)
             VStack(alignment: .leading, spacing: 2) {
-                Text(name).font(AppleDevice.isMac ? .headline : .title2.weight(.semibold)).foregroundStyle(Palette.label).lineLimit(1)
+                Text(name).font(.title2.weight(.semibold)).foregroundStyle(Palette.label).lineLimit(1)
                 Text(t("ios.settings.profile_subtitle", "OwnWing account, devices and sign-in")).font(.subheadline).foregroundStyle(Palette.label2).lineLimit(1)
             }
         }
@@ -177,7 +175,7 @@ public extension View {
         confirmationDialog(t("ios.ui.sign_out_title", "Sign out of OwnWing?"), isPresented: isPresented, titleVisibility: .visible) {
             Button(t("ios.ui.sign_out", "Sign out"), role: .destructive) { account?.signOut() }
         } message: {
-            Text((AppleDevice.isMac ? t("ios.ui.sign_out_message_mac", "Every app on this Mac signs out. You'll need to sign in again.") : t("ios.ui.sign_out_message", "Every app on this iPhone signs out. You'll need to sign in again.")))
+            Text(t("ios.ui.sign_out_message", "Every app on this iPhone signs out. You'll need to sign in again."))
         }
     }
 }

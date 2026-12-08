@@ -179,7 +179,6 @@ extension View {
     func photosActions() -> some View { modifier(ActionsHost()) }
 }
 
-#if os(iOS)
 /// UIKit's share sheet, for files (SwiftUI's ShareLink can't wait for a download).
 struct ActivitySheet: UIViewControllerRepresentable {
     let items: [Any]
@@ -193,24 +192,3 @@ struct ActivitySheet: UIViewControllerRepresentable {
     }
     func updateUIViewController(_ vc: UIActivityViewController, context: Context) {}
 }
-#else
-/// The Mac's share sheet for the downloaded files: the system's Share menu (AirDrop, Mail,
-/// Messages…) and Save to Photos, in a small sheet.
-struct ActivitySheet: View {
-    let items: [Any]
-    var saveToPhotos: (() -> Void)? = nil
-    @Environment(\.dismiss) private var dismiss
-    var body: some View {
-        let urls = items.compactMap { $0 as? URL }
-        VStack(spacing: 14) {
-            ShareLink(items: urls) { Label(t("ios.photos.share_2", "Share"), systemImage: "square.and.arrow.up") }
-            if let saveToPhotos {
-                Button(action: saveToPhotos) { Label(t("ios.photos.save_to_photos", "Save to Photos"), systemImage: "photo.badge.plus") }
-            }
-            Button(t("ios.photos.done", "Done")) { dismiss() }.keyboardShortcut(.cancelAction)
-        }
-        .padding(24)
-        .frame(minWidth: 260)
-    }
-}
-#endif

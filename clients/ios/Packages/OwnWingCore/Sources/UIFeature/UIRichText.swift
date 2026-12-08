@@ -129,7 +129,7 @@ struct UIRichParagraph: View {
             .contextMenu {
                 ForEach(Array(links.enumerated()), id: \.offset) { _, u in
                     Button { ctx.screen.open(url: u) } label: { Label(u.absoluteString, systemImage: "link") }
-                    Button { Pasteboard.copy(u.absoluteString) } label: { Label(t("ios.ui.copy_address", "Copy address"), systemImage: "doc.on.doc") }
+                    Button { UIPasteboard.general.string = u.absoluteString } label: { Label(t("ios.ui.copy_address", "Copy address"), systemImage: "doc.on.doc") }
                 }
             }
     }
@@ -185,13 +185,13 @@ enum UIRichAttributed {
 struct UIRichImageView: View {
     let image: UIRichDoc.Image
     let ctx: UICtx
-    @State private var loaded: PlatformImage?
+    @State private var loaded: UIImage?
     @State private var failed = false
 
     var body: some View {
         Group {
             if let loaded {
-                Image(platformImage: loaded).resizable().scaledToFit()
+                Image(uiImage: loaded).resizable().scaledToFit()
                     .frame(maxWidth: image.width.map { CGFloat($0) } ?? loaded.size.width)
                     .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
             } else {
@@ -211,12 +211,12 @@ struct UIRichImageView: View {
         guard loaded == nil else { return }
         switch image.src {
         case .data(let d):
-            if let u = PlatformImage(data: d) { loaded = u } else { failed = true }
+            if let u = UIImage(data: d) { loaded = u } else { failed = true }
         case .path(let p):
             // checked again here: only a path on the extension is ever fetched, with the module's session
             guard UIPath.isValid(p) else { failed = true; return }
             let r = await ctx.screen.context.transport.send(AdaptiveRequest(method: "GET", path: p, headers: ["Accept": "image/*"]))
-            guard (200..<300).contains(r.status), UIDocLimits.typeMatches(kind: "image", contentType: r.headers["content-type"]), r.data.count <= UIDocLimits.imageBytes, let u = PlatformImage(data: r.data) else { failed = true; return }
+            guard (200..<300).contains(r.status), UIDocLimits.typeMatches(kind: "image", contentType: r.headers["content-type"]), r.data.count <= UIDocLimits.imageBytes, let u = UIImage(data: r.data) else { failed = true; return }
             loaded = u
         }
     }

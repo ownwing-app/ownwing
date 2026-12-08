@@ -1,4 +1,3 @@
-#if os(iOS)
 import SwiftUI
 import OwnWingCore
 import OwnWingUI
@@ -18,7 +17,7 @@ struct FreeUpButton: View {
             if freeUp.showsButton {
                 Button { freeUp.open() } label: {
                     Label(FreeUpText.button(freeUp.estimate.bytes), systemImage: FreeUpSpace.symbol)
-                        .font(.system(size: Metrics.type(15.5), weight: .semibold))
+                        .font(.system(size: 15.5, weight: .semibold))
                         .monospacedDigit()
                         .foregroundStyle(PhotosTokens.primaryInk)
                         .padding(.horizontal, 22)
@@ -50,7 +49,7 @@ struct FreeUpRow: View {
         Button { freeUp.open() } label: {
             HStack(spacing: 12) {
                 Image(systemName: FreeUpSpace.symbol)
-                    .font(.system(size: Metrics.type(14), weight: .semibold))
+                    .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(PhotosTokens.primaryInk)
                     .frame(width: 30, height: 30)
                     .background(PhotosTokens.primary, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
@@ -60,7 +59,7 @@ struct FreeUpRow: View {
                         .font(.footnote).monospacedDigit().foregroundStyle(PhotosTokens.ink3)
                 }
                 Spacer(minLength: 6)
-                Image(systemName: "chevron.forward").font(.system(size: Metrics.type(13), weight: .semibold)).foregroundStyle(PhotosTokens.ink3.opacity(0.7))
+                Image(systemName: "chevron.forward").font(.system(size: 13, weight: .semibold)).foregroundStyle(PhotosTokens.ink3.opacity(0.7))
             }
             .contentShape(Rectangle())
         }
@@ -146,7 +145,7 @@ struct FreeUpSheet: View {
         }()
         return VStack(alignment: .leading, spacing: 10) {
             Image(systemName: icon)
-                .font(.system(size: Metrics.type(26), weight: .semibold))
+                .font(.system(size: 26, weight: .semibold))
                 .foregroundStyle(style.accent.ink)
                 .frame(width: 56, height: 56)
                 .background(style.accent.accent, in: Circle())
@@ -176,7 +175,7 @@ struct FreeUpSheet: View {
         return PhotosCard(padding: 18) {
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
-                    Text(t("ios.photos.checking_with_your_server", "Checking with your server")).font(.system(size: Metrics.type(16), weight: .semibold)).foregroundStyle(PhotosTokens.ink)
+                    Text(t("ios.photos.checking_with_your_server", "Checking with your server")).font(.system(size: 16, weight: .semibold)).foregroundStyle(PhotosTokens.ink)
                     Spacer()
                     Text(t("ios.photos.n_of_m", "{n} of {total}", ["n": done, "total": total])).font(PhotosType.meta).foregroundStyle(PhotosTokens.ink3)
                 }
@@ -196,7 +195,7 @@ struct FreeUpSheet: View {
                 ForEach(keys, id: \.self) { FreeUpThumb(key: $0) }
                 if more > 0 {
                     Text("+\(BackupText.count(more))")
-                        .font(.system(size: Metrics.type(14), weight: .semibold)).monospacedDigit()
+                        .font(.system(size: 14, weight: .semibold)).monospacedDigit()
                         .foregroundStyle(PhotosTokens.ink2)
                         .padding(.horizontal, 14)
                         .frame(height: 76)
@@ -230,7 +229,7 @@ struct FreeUpSheet: View {
                     .padding(.horizontal, 16).frame(minHeight: 52)
                     .accessibilityIdentifier("freeup.keepFavorites")
             }
-            .font(.system(size: Metrics.type(16)))
+            .font(.system(size: 16))
         }
     }
 
@@ -244,7 +243,7 @@ struct FreeUpSheet: View {
                         ForEach(rows, id: \.0) { r, n in
                             HStack(spacing: 12) {
                                 Image(systemName: symbol(r)).frame(width: 22).foregroundStyle(PhotosTokens.ink3)
-                                Text(FreeUpText.reason(r, n)).font(.system(size: Metrics.type(15))).foregroundStyle(PhotosTokens.ink2).monospacedDigit()
+                                Text(FreeUpText.reason(r, n)).font(.system(size: 15)).foregroundStyle(PhotosTokens.ink2).monospacedDigit()
                             }
                         }
                     }
@@ -359,4 +358,3 @@ struct FreeUpThumb: View {
             .task { image = await PhotosBackup.shared.thumbnail(key, side: 76) }
     }
 }
-#endif

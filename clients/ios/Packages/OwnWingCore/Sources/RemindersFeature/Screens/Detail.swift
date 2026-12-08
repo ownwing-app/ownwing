@@ -190,7 +190,7 @@ struct ListEditor: View {
             Form {
                 Section {
                     VStack(spacing: 14) {
-                        Image(systemName: icon).font(.system(size: Metrics.type(34), weight: .semibold)).foregroundStyle(.white)
+                        Image(systemName: icon).font(.system(size: 34, weight: .semibold)).foregroundStyle(.white)
                             .frame(width: 76, height: 76).background(Circle().fill(Color(css: color) ?? RemTokens.accent))
                         TextField(t("ios.reminders.list.name", "List Name"), text: $name)
                             .multilineTextAlignment(.center).font(.title3.weight(.semibold))

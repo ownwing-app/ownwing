@@ -248,11 +248,11 @@ struct SlideCard: View {
 struct SlidePicture: View {
     let path: String
     @Environment(FilesModel.self) private var model
-    @State private var image: PlatformImage?
+    @State private var image: UIImage?
 
     var body: some View {
         Group {
-            if let image { Image(platformImage: image).resizable().scaledToFit() } else { Color.black.opacity(0.05) }
+            if let image { Image(uiImage: image).resizable().scaledToFit() } else { Color.black.opacity(0.05) }
         }
         .frame(height: 120)
         .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
@@ -278,7 +278,7 @@ struct TextEditSheet: View {
     var body: some View {
         NavigationStack {
             TextEditor(text: $draft)
-                .font(.system(size: Metrics.type(14), design: .monospaced))
+                .font(.system(size: 14, design: .monospaced))
                 .autocorrectionDisabled()
                 .textInputAutocapitalization(.never)
                 .scrollContentBackground(.hidden)
@@ -306,7 +306,6 @@ struct TextEditSheet: View {
         }
         .interactiveDismissDisabled(draft != text)
         .onAppear { draft = text }
-        .macSheet(width: 640, height: 560)
     }
 
     func save() {
@@ -578,7 +577,6 @@ struct SnapshotDaySheet: View {
                 do { items = try await model.api.snapshotDay(node.id, day.snapshot).items } catch { model.toaster.error(error); dismiss() }
             }
         }
-        .macSheet(width: 520, height: 520)
     }
 
     private func restore() {
@@ -617,12 +615,12 @@ struct VaultScreen: View {
                 } else {
                     ScrollView {
                         VStack(spacing: 14) {
-                            Image(systemName: "lock.fill").font(.system(size: Metrics.type(30), weight: .semibold)).foregroundStyle(Iris.text)
+                            Image(systemName: "lock.fill").font(.system(size: 30, weight: .semibold)).foregroundStyle(Iris.text)
                                 .frame(width: 72, height: 72).background(Iris.soft, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
                             Text(v.node == nil ? t("ios.files.vault.make_title", "Keep private files behind {biometry}", ["biometry": Biometry.name]) : t("ios.files.vault.locked", "The Vault is locked"))
                                 .font(.title3.weight(.semibold)).multilineTextAlignment(.center)
                             Text(v.node == nil
-                                 ? (AppleDevice.isMac ? t("ios.files.vault.make_text_mac", "The Vault stays locked until you confirm it's you, then stays open for {minutes} minutes on this Mac. Its files never show in Recent, Starred or search.", ["minutes": v.openMinutes]) : t("ios.files.vault.make_text", "The Vault stays locked until you confirm it's you, then stays open for {minutes} minutes on this iPhone. Its files never show in Recent, Starred or search.", ["minutes": v.openMinutes]))
+                                 ? t("ios.files.vault.make_text", "The Vault stays locked until you confirm it's you, then stays open for {minutes} minutes on this iPhone. Its files never show in Recent, Starred or search.", ["minutes": v.openMinutes])
                                  : t("ios.files.vault.locked_text", "Confirm it's you to open it for {minutes} minutes.", ["minutes": v.openMinutes]))
                                 .font(.subheadline).foregroundStyle(FilesTokens.ink2).multilineTextAlignment(.center)
                             Button { Task { if v.node == nil { await make() } else { await unlock() } } } label: {

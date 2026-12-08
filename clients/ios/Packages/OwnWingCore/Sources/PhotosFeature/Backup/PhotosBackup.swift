@@ -1,4 +1,3 @@
-#if os(iOS)
 import Foundation
 import Network
 import Observation
@@ -1005,4 +1004,3 @@ final class DemoPhotoSource: PhotoSourcing, @unchecked Sendable {
         Dictionary(uniqueKeysWithValues: keys.enumerated().map { i, k in (k, i < 4 ? .uploading : i == 7 ? .failed : .done) })
     }
 }
-#endif

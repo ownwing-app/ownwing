@@ -47,7 +47,7 @@ struct SelectCheck: View {
     let on: Bool
     var body: some View {
         Image(systemName: on ? "checkmark.circle.fill" : "circle")
-            .font(.system(size: Metrics.type(22), weight: .regular))
+            .font(.system(size: 22, weight: .regular))
             .symbolRenderingMode(.palette)
             .foregroundStyle(on ? Iris.ink : FilesTokens.ink3, on ? Iris.accent : FilesTokens.ink3)
             .contentTransition(.symbolEffect(.replace))
@@ -78,19 +78,6 @@ struct SelectableRow<Trailing: View, Leading: View>: View {
     }
 
     var body: some View {
-        #if os(macOS)
-        // the Mac's list row: picked by the list's own selection, opened and acted on through `FilesList`
-        NodeRow(node: node, showWhere: showWhere)
-            .tag(node.id)
-            .swipeActions(edge: .trailing) { trailing }
-            .swipeActions(edge: .leading) { leading }
-            .listRowSeparator(.visible)
-        #else
-        phone
-        #endif
-    }
-
-    var phone: some View {
         let on = selection.has(node)
         return Button {
             if selection.on { Haptics.selection(); selection.toggle(node) } else { open() }
@@ -115,21 +102,16 @@ struct SelectableCard: View {
     let list: [FilesNode]
     @Binding var selection: FilesSelection
     let open: () -> Void
-    /// the Mac's pointer over the card: Finder's quiet highlight
-    @State private var hovering = false
 
     var body: some View {
         let on = selection.has(node)
-        let r: CGFloat = AppleDevice.isMac ? 10 : 20
+        let r: CGFloat = 20
         Button {
             if selection.on { Haptics.selection(); selection.toggle(node) } else { open() }
         } label: {
             NodeCard(node: node)
-                .background {
-                    if AppleDevice.isMac, hovering || on { RoundedRectangle(cornerRadius: r, style: .continuous).fill(on ? Iris.soft : FilesTokens.surface2) }
-                }
                 .overlay {
-                    if on { RoundedRectangle(cornerRadius: r, style: .continuous).strokeBorder(Iris.accent, lineWidth: AppleDevice.isMac ? 2 : 3) }
+                    if on { RoundedRectangle(cornerRadius: r, style: .continuous).strokeBorder(Iris.accent, lineWidth: 3) }
                 }
                 .overlay(alignment: .topLeading) {
                     if selection.on {
@@ -141,7 +123,6 @@ struct SelectableCard: View {
                 }
         }
         .buttonStyle(.plain)
-        .onHover { hovering = $0 }
         .accessibilityAddTraits(selection.on && on ? .isSelected : [])
         .modifier(ItemMenu(enabled: !selection.on) { NodeMenu(nodes: [node], list: list) })
     }
@@ -189,9 +170,7 @@ struct FilesSelectMode: ViewModifier {
                     if trash { trashBar(chosen) } else { bar(chosen) }
                 }
             }
-            #if os(iOS)
             .toolbar(selection.on ? .hidden : .visible, for: .tabBar)
-            #endif
             .navigationBarBackButtonHidden(selection.on)
             .onChange(of: items.map(\.id)) { _, ids in
                 let kept = selection.ids.intersection(ids)

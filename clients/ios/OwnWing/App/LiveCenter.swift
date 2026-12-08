@@ -1,10 +1,6 @@
 import SwiftUI
-#if os(iOS)
 import UIKit
 import ActivityKit
-#else
-import AppKit
-#endif
 import UserNotifications
 import os
 import OwnWingCore
@@ -25,7 +21,6 @@ private let liveLog = Logger(subsystem: "app.ownwing", category: "live")
 /// The controls (a Live Activity's buttons, a notification's actions) run here, in the app's process, with the
 /// extension's session (its `AdaptiveModule` transport: the § 1 headers, `X-OwnWing-UI: 1`), never opening the app.
 /// It is also the notification center's delegate: alerts show in the foreground too (banner and sound).
-/// On the Mac (decision 0018) there is no Live Activity: what it would show is `shown`, the menu bar's live item.
 @MainActor @Observable
 final class LiveCenter: NSObject, UNUserNotificationCenterDelegate {
     static let shared = LiveCenter()
@@ -44,21 +39,6 @@ final class LiveCenter: NSObject, UNUserNotificationCenterDelegate {
     @ObservationIgnored private var entries: [String: Entry] = [:]
     /// Opens an extension at a screen (a tap on its Live Activity or on one of its alerts): the app sets it.
     @ObservationIgnored var open: (@MainActor (_ ext: String, _ path: String?) -> Void)?
-    /// What each extension's live document shows now, in the order they started: the Mac's menu bar item draws it.
-    private(set) var shown: [LiveShown] = [] {
-        didSet { if inMenuBar != !shown.isEmpty { inMenuBar = !shown.isEmpty } }
-    }
-    /// The Mac's menu bar item is in the menu bar: true while something is shown (a stored value the menu bar may
-    /// also write, as `MenuBarExtra(isInserted:)` wants).
-    var inMenuBar = false
-
-    struct LiveShown: Identifiable, Equatable {
-        let ext: String
-        let name: String
-        let state: OwnWingLiveAttributes.ContentState
-        var id: String { ext }
-    }
-
     static let extKey = "ownwing.live.ext"
     static let controlsKey = "ownwing.live.controls"
     static let openKey = "ownwing.live.open"
@@ -67,11 +47,7 @@ final class LiveCenter: NSObject, UNUserNotificationCenterDelegate {
     override private init() {
         super.init()
         OwnWingLiveControls.handler = { [weak self] c in await self?.run(c) }
-        #if os(iOS)
         let foreground = UIApplication.willEnterForegroundNotification
-        #else
-        let foreground = NSApplication.didBecomeActiveNotification
-        #endif
         NotificationCenter.default.addObserver(forName: foreground, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.refreshAll() }
         }
@@ -105,21 +81,14 @@ final class LiveCenter: NSObject, UNUserNotificationCenterDelegate {
         if Self.inFront { for id in added { refresh(id) } }
     }
 
-    /// The app is in front (the iPhone's foreground; a Mac app runs while any window or the menu bar item is there).
+    /// The app is in front.
     private static var inFront: Bool {
-        #if os(iOS)
         UIApplication.shared.applicationState != .background
-        #else
-        true
-        #endif
     }
 
     /// Ends what an extension that went shows.
     private func forget(_ ext: String) async {
-        shown.removeAll { $0.ext == ext }
-        #if os(iOS)
         for a in Activity<OwnWingLiveAttributes>.activities where a.attributes.ext == ext { await a.end(nil, dismissalPolicy: .immediate) }
-        #endif
         let center = UNUserNotificationCenter.current()
         let pending = await center.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix(UILiveAlertPlan.prefix(ext)) }
         center.removePendingNotificationRequests(withIdentifiers: pending)
@@ -185,16 +154,10 @@ final class LiveCenter: NSObject, UNUserNotificationCenterDelegate {
 
     private func show(_ a: UILiveActivity?, ext: String, name: String, tint: String) async {
         guard let a else {
-            shown.removeAll { $0.ext == ext }
-            #if os(iOS)
             for x in Activity<OwnWingLiveAttributes>.activities where x.attributes.ext == ext { await x.end(nil, dismissalPolicy: .immediate) }
-            #endif
             return
         }
         let state = OwnWingLiveAttributes.ContentState(activity: a, tint: a.color ?? tint, locale: I18n.current.bcp47, paused: t("ios.ui.timer_paused", "Paused"))
-        let item = LiveShown(ext: ext, name: name, state: state)
-        if let i = shown.firstIndex(where: { $0.ext == ext }) { if shown[i] != item { shown[i] = item } } else { shown.append(item) }
-        #if os(iOS)
         let current = Activity<OwnWingLiveAttributes>.activities.filter { $0.attributes.ext == ext }
         let content = ActivityContent(state: state, staleDate: a.timer?.end.map { Date(timeIntervalSince1970: $0 / 1000) })
         var kept = false
@@ -213,7 +176,6 @@ final class LiveCenter: NSObject, UNUserNotificationCenterDelegate {
         } catch {
             liveLog.notice("\(ext, privacy: .public): no Live Activity (\(error.localizedDescription, privacy: .public))")
         }
-        #endif
     }
 
     // MARK: alerts

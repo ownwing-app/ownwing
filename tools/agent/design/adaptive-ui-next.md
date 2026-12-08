@@ -6,7 +6,9 @@ Windows on WinUI 3; the record is
 `tools/agent/decisions/0017-adaptive-ui-next.md`. Builds on `tools/agent/design/adaptive-ui.md` (the accepted
 design) and `packages/contracts/ui/README.md` (the specification, version 1 revision 3). Nothing here is built yet:
 it is the design and the feasibility study for the next generation of the adaptive UI. The renderers and the spec
-change only when a phase of § 9 starts.
+change only when a phase of § 9 starts. Decision 0021 (2026-12-08) supersedes its Mac and Windows parts for OwnWing:
+OwnWing's clients are the web, the iPhone and Android, so WinUI 3 and the Mac below are NativeServe's material, not
+OwnWing's plan.
 
 ## 0. On one page
 
@@ -316,7 +318,7 @@ How it reaches each app, and the web:
   hundred kilobytes.
 
 The repository already runs this pattern:
-- the desktop sync engine is one Rust library with a native shell on the Mac (`clients/desktop/engine`) and on
+- the desktop sync engine is one Rust library with a native shell on the Mac (clients/desktop/engine) and on
   Windows;
 - the Rust SDK already parses expressions (`packages/sdk/rust/src/ui/`), and the core grows from it.
 
@@ -744,8 +746,8 @@ gesture, a game turn.
   - `if` guards are expressions.
 - **What it isn't:** no parallel or nested states, no history, no eventless loops beyond 32 transitions per event.
   That is the subset of SCXML and XState that is a table, not a program.
-- **App Review:** these are declarative tables like the state machines in dotLottie and Rive files, which ship in App
-  Store apps (Duolingo's Rive characters).
+- **App Review:** these are declarative tables like the state machines in dotLottie and Rive files, which ship in
+  App Store apps (Duolingo's Rive characters).
 
 **The line.** The language stays closed. What it never gets:
 - user-defined functions;
@@ -923,11 +925,11 @@ same laptop.
 
 ### 3.17 The Windows renderer: WinUI 3
 
-Today the Windows app is a Rust tray icon on the Cloud Files API (`clients/desktop/windows`), cross-compiled in Docker.
+Today the Windows app is a Rust tray icon on the Cloud Files API (clients/desktop/windows), cross-compiled in Docker.
 This plan makes it **one OwnWing app for Windows**:
 - a WinUI 3 window with the hub, the core modules (Files first, then the rest as the iPhone has them) and the adaptive
   renderer;
-- the tray and the sync engine (`clients/desktop/engine`) inside the same app.
+- the tray and the sync engine (clients/desktop/engine) inside the same app.
 
 The tray-only binary goes when the window ships (no legacy).
 
@@ -1064,7 +1066,7 @@ How an island is wired:
 The rest of the screen stays data: the toolbar, the sheets, the list of sessions, the settings. A terminal becomes one
 island inside an adaptive screen instead of a whole compiled module.
 
-**Criteria for an island or a module** (the reviewer checks them when the extension is listed in the Store):
+**Criteria for an island or a module** (the reviewer checks them when the extension is listed in Community apps):
 1. The need is in § 4.1's table. If it could be built from blocks, primitives, drives and machines, it must be.
 2. It is open source and compiled from the person's own checkout (as compiled modules are today: Apple allows no
    loading at run time, and nothing is downloaded).
@@ -1341,7 +1343,7 @@ Sources:
 2. the app's purpose doesn't change: extensions are features of a personal cloud the person runs;
 3. a document reaches only capabilities compiled into the app, through a closed, typed vocabulary, so nothing is
    *exposed* to it in 4.7.2's sense;
-4. there is no storefront in the iPhone app. The OwnWing Store (decision 0015) is a website and a CLI that install
+4. there is no storefront in the iPhone app. Community apps (decision 0015) is a website and a CLI that install
    onto the person's own server; installing from inside the apps would need this question asked again.
 
 **Where documents sit in that range.**

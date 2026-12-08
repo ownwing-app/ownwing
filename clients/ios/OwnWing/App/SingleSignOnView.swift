@@ -59,11 +59,11 @@ struct SingleSignOnPage: View {
                 Text(t("ios.settings.sso.sites_footer", "Sites with no sign-in of their own (a status page, an admin panel…): your proxy asks OwnWing about every request, so only the people you choose get in. Each needs a snippet in its proxy configuration, shown in the site."))
             }
         }
-        .settingsTitle(t("ios.settings.sso_apps", "Applications & Sites"))
+        .navigationTitle(t("ios.settings.sso_apps", "Applications & Sites"))
         .navigationBarTitleDisplayMode(.inline)
         .task { await admin.load(app) }
         .refreshable { await admin.load(app) }
-        .sheet(isPresented: $adding) { AddSiteSheet().macSheet(height: 420) }
+        .sheet(isPresented: $adding) { AddSiteSheet() }
     }
 
     /// "2 people · asks first · owner only", or "Phone app · 3 signed-in devices", as the web says it.
@@ -153,16 +153,15 @@ struct SSOAppPage: View {
                 }
             }
         }
-        .settingsTitle(application?.name ?? t("ios.settings.sso.app", "Application"))
+        .navigationTitle(application?.name ?? t("ios.settings.sso.app", "Application"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            if dirty && !Platform.isMac {
+            if dirty {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(action: save) { if busy { ProgressView() } else { Text(t("ios.settings.save", "Save")).bold() } }.disabled(busy)
                 }
             }
         }
-        .macSaveBar(dirty, busy: busy, disabled: busy, action: save)
         .task {
             if !admin.loaded { await admin.load(app) }
             if draft == nil, let a = application { draft = AppDraft(a) }
@@ -292,7 +291,7 @@ struct SSOAppPage: View {
         } header: {
             Text(t("ios.settings.sso.sessions", "Sessions"))
         } footer: {
-            Text(web ? t("ios.settings.sso.sessions_footer_web", "It understands the logout event, so signing one device out leaves the others signed in.") : t("ios.settings.sso.sessions_footer", "Each phone, iPad or Mac is its own session, listed on its person''s account page."))
+            Text(web ? t("ios.settings.sso.sessions_footer_web", "It understands the logout event, so signing one device out leaves the others signed in.") : t("ios.settings.sso.sessions_footer", "Each phone or iPad is its own session, listed on its person''s account page."))
         }
 
         if web {
@@ -302,7 +301,7 @@ struct SSOAppPage: View {
                     HStack {
                         Text(secret).font(.callout.monospaced()).textSelection(.enabled).environment(\.layoutDirection, .leftToRight)
                         Spacer(minLength: 8)
-                        Button(t("ios.settings.sso.copy", "Copy")) { Pasteboard.copy(secret); Haptics.success() }.buttonStyle(.borderless)
+                        Button(t("ios.settings.sso.copy", "Copy")) { UIPasteboard.general.string = secret; Haptics.success() }.buttonStyle(.borderless)
                     }
                 }
                 Button(a.hasSecret ? t("ios.settings.sso.secret_new", "New Secret") : t("ios.settings.sso.secret_give", "Give It a Secret")) {
@@ -440,16 +439,15 @@ struct SSOSitePage: View {
                 }
             }
         }
-        .settingsTitle(site?.name ?? t("ios.settings.sso.kind_proxy", "Protected site"))
+        .navigationTitle(site?.name ?? t("ios.settings.sso.kind_proxy", "Protected site"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            if dirty && !Platform.isMac {
+            if dirty {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(action: save) { if busy { ProgressView() } else { Text(t("ios.settings.save", "Save")).bold() } }.disabled(busy)
                 }
             }
         }
-        .macSaveBar(dirty, busy: busy, disabled: busy, action: save)
         .task {
             if !admin.loaded { await admin.load(app) }
             start()
@@ -534,7 +532,7 @@ struct SSOSitePage: View {
             }
             .padding(.vertical, 4)
             Button {
-                Pasteboard.copy(s.npmSnippet ?? "")
+                UIPasteboard.general.string = s.npmSnippet ?? ""
                 Haptics.success()
                 copied = true
                 Task { try? await Task.sleep(for: .seconds(2)); copied = false }
@@ -744,17 +742,16 @@ struct SSORolePage: View {
                 Section { Text(t("ios.settings.asking", "Asking OwnWing…")).foregroundStyle(Palette.label2) }
             }
         }
-        .settingsTitle(existing.map { OwnWingID.coreText($0.name) } ?? t("ios.settings.sso.role_new_title", "New Role"))
+        .navigationTitle(existing.map { OwnWingID.coreText($0.name) } ?? t("ios.settings.sso.role_new_title", "New Role"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            if !locked && dirty && !Platform.isMac {
+            if !locked && dirty {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(action: save) { if busy { ProgressView() } else { Text(t("ios.settings.save", "Save")).bold() } }
                         .disabled(busy || name.trimmingCharacters(in: .whitespaces).isEmpty || scopes.isEmpty || entry == nil)
                 }
             }
         }
-        .macSaveBar(!locked && dirty, busy: busy, disabled: busy || name.trimmingCharacters(in: .whitespaces).isEmpty || scopes.isEmpty || entry == nil, action: save)
         .task {
             if !admin.loaded { await admin.load(model) }
             start()

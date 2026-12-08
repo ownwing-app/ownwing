@@ -59,17 +59,6 @@ struct UIAccessoryContent: View {
             }
             .environment(\.uiCtx, ctx)
             .tint(ctx.accent)
-            #if os(macOS)
-            // the Mac: a bar along the window's bottom edge, 8 inside, the system's bar material and a hairline on top
-            // (brand.md § 11: no floating bars over content), in a tab view and out of one alike
-            .padding(.horizontal, 8)
-            .frame(maxWidth: .infinity, maxHeight: UIAccessoryHost.maxHeight)
-            .clipped()
-            .padding(.vertical, 8)
-            .background(.bar)
-            .overlay(alignment: .top) { Divider() }
-            .accessibilityElement(children: .contain)
-            #else
             // the pill's own inset (`sm`, 8), the same on the web and Android; the document spaces its parts
             .padding(.horizontal, 8)
             .frame(maxWidth: .infinity, minHeight: capsule ? 44 : nil, maxHeight: UIAccessoryHost.maxHeight)
@@ -82,7 +71,6 @@ struct UIAccessoryContent: View {
                     .padding(.bottom, 8)
             }
             .accessibilityElement(children: .contain)
-            #endif
         }
     }
 }
@@ -115,16 +103,11 @@ struct UITabAccessory: ViewModifier {
         if let host {
             let visible = !host.nodes().isEmpty && host.ambientScreens == 0
             Group {
-                #if os(macOS)
-                // the Mac's tab view has no bottom accessory: the same bar along the window's bottom edge
-                content.safeAreaInset(edge: .bottom, spacing: 0) { if visible { UIAccessoryContent(host: host) } }
-                #else
                 if #available(iOS 26.1, *) {
                     content.tabViewBottomAccessory(isEnabled: visible) { UIAccessoryContent(host: host) }
                 } else {
                     content.tabViewBottomAccessory { UIAccessoryContent(host: host) }
                 }
-                #endif
             }
             .onAppear { host.tabViews += 1 }
             .onDisappear { host.tabViews -= 1 }

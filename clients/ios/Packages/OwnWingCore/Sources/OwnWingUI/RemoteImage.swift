@@ -5,8 +5,8 @@ import ImageIO
 /// thread, downsamples to the display size and keeps a memory cache.
 public actor ImageLoader {
     public static let shared = ImageLoader()
-    nonisolated(unsafe) private let cache = NSCache<NSURL, PlatformImage>()
-    private var inFlight: [URL: Task<PlatformImage?, Never>] = [:]
+    nonisolated(unsafe) private let cache = NSCache<NSURL, UIImage>()
+    private var inFlight: [URL: Task<UIImage?, Never>] = [:]
     private let session: URLSession
 
     init() {
@@ -19,7 +19,7 @@ public actor ImageLoader {
         session = URLSession(configuration: c)
     }
 
-    public nonisolated func cached(_ url: URL) -> PlatformImage? { cache.object(forKey: url as NSURL) }
+    public nonisolated func cached(_ url: URL) -> UIImage? { cache.object(forKey: url as NSURL) }
 
     /// Forgets every image, in memory and on disk: on sign-out, so the next person on this phone
     /// never sees the last one's photos (ADR 0006).
@@ -28,11 +28,11 @@ public actor ImageLoader {
         session.configuration.urlCache?.removeAllCachedResponses()
     }
 
-    public func image(_ url: URL, headers: [String: String], maxPixel: CGFloat) async -> PlatformImage? {
+    public func image(_ url: URL, headers: [String: String], maxPixel: CGFloat) async -> UIImage? {
         if let img = cache.object(forKey: url as NSURL) { return img }
         if let t = inFlight[url] { return await t.value }
         let session = self.session
-        let task = Task<PlatformImage?, Never> {
+        let task = Task<UIImage?, Never> {
             var req = URLRequest(url: url)
             for (k, v) in headers { req.setValue(v, forHTTPHeaderField: k) }
             guard let (data, resp) = try? await session.data(for: req), (resp as? HTTPURLResponse)?.statusCode == 200 else { return nil }
@@ -45,17 +45,17 @@ public actor ImageLoader {
         return img
     }
 
-    static func downsample(_ data: Data, maxPixel: CGFloat) -> PlatformImage? {
+    static func downsample(_ data: Data, maxPixel: CGFloat) -> UIImage? {
         let opts: [CFString: Any] = [kCGImageSourceShouldCache: false]
-        guard let src = CGImageSourceCreateWithData(data as CFData, opts as CFDictionary) else { return PlatformImage(data: data) }
+        guard let src = CGImageSourceCreateWithData(data as CFData, opts as CFDictionary) else { return UIImage(data: data) }
         let thumbOpts: [CFString: Any] = [
             kCGImageSourceCreateThumbnailFromImageAlways: true,
             kCGImageSourceCreateThumbnailWithTransform: true,
             kCGImageSourceShouldCacheImmediately: true,
             kCGImageSourceThumbnailMaxPixelSize: max(64, maxPixel),
         ]
-        guard let cg = CGImageSourceCreateThumbnailAtIndex(src, 0, thumbOpts as CFDictionary) else { return PlatformImage(data: data) }
-        return PlatformImage(cgImage: cg)
+        guard let cg = CGImageSourceCreateThumbnailAtIndex(src, 0, thumbOpts as CFDictionary) else { return UIImage(data: data) }
+        return UIImage(cgImage: cg)
     }
 }
 
@@ -67,7 +67,7 @@ public struct RemoteImage: View {
     let maxPixel: CGFloat
     let contentMode: ContentMode
     let placeholder: Color
-    @State private var image: PlatformImage?
+    @State private var image: UIImage?
 
     public init(_ url: URL?, headers: [String: String], maxPixel: CGFloat = 600, contentMode: ContentMode = .fill, placeholder: Color = .gray.opacity(0.15)) {
         self.url = url; self.headers = headers; self.maxPixel = maxPixel; self.contentMode = contentMode; self.placeholder = placeholder
@@ -79,7 +79,7 @@ public struct RemoteImage: View {
         placeholder
             .overlay {
                 if let image {
-                    Image(platformImage: image).resizable().aspectRatio(contentMode: contentMode).transition(.opacity)
+                    Image(uiImage: image).resizable().aspectRatio(contentMode: contentMode).transition(.opacity)
                 }
             }
             .clipped()

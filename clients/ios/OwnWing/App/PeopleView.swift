@@ -46,16 +46,16 @@ struct PeoplePage: View {
                 Text(t("ios.settings.people.footer", "Everyone gets their own private photos and files. You choose which apps each person has."))
             }
         }
-        .settingsTitle(t("ios.settings.people", "People"))
+        .navigationTitle(t("ios.settings.people", "People"))
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
         .task { await loadTotals() }
         .refreshable { await load(); await loadTotals() }
         .sheet(isPresented: $adding) {
-            if let catalog { AddPersonSheet(catalog: catalog, added: { _ in Task { await load() } }).macSheet(height: 560) }
+            if let catalog { AddPersonSheet(catalog: catalog, added: { _ in Task { await load() } }) }
         }
         .sheet(item: $open) { p in
-            if let catalog { PersonSheet(person: p, catalog: catalog, groups: groups, isMe: p.sub == me?.sub, changed: { Task { await load() } }).macSheet(height: 640) }
+            if let catalog { PersonSheet(person: p, catalog: catalog, groups: groups, isMe: p.sub == me?.sub, changed: { Task { await load() } }) }
         }
     }
 
@@ -109,7 +109,7 @@ struct PersonListRow: View {
     var total: Int64? = nil
     var body: some View {
         HStack(spacing: 14) {
-            Avatar(name: person.name, seed: person.sub, size: AppleDevice.isMac ? 32 : 42)
+            Avatar(name: person.name, seed: person.sub, size: 42)
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 6) {
                     Text(person.name).font(.body.weight(.semibold)).foregroundStyle(Palette.label)
@@ -262,7 +262,7 @@ struct SetupLinkCard: View {
             Text(t("ios.settings.people.link_about", "They open it on their phone, choose a passcode, and they''re in. It works once, until {date}.", ["date": Date(timeIntervalSince1970: link.expiresAt / 1000).formatted(.dateTime.day().month(.abbreviated).year().hour().minute().locale(I18n.locale))]))
                 .font(.subheadline).foregroundStyle(Palette.label2).multilineTextAlignment(.center)
             if let qr = QR.image(link.setupLink) {
-                Image(platformImage: qr).interpolation(.none).resizable().scaledToFit()
+                Image(uiImage: qr).interpolation(.none).resizable().scaledToFit()
                     .frame(width: 220, height: 220).padding(14)
                     .background(.white, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
                     .accessibilityLabel(t("ios.settings.people.qr", "QR code of the link"))
@@ -273,7 +273,7 @@ struct SetupLinkCard: View {
                 }
                 .buttonStyle(PrimaryButtonStyle())
             }
-            Button { Pasteboard.copy(link.setupLink); Haptics.success() } label: { Label(t("ios.settings.people.copy", "Copy the link"), systemImage: "doc.on.doc") }
+            Button { UIPasteboard.general.string = link.setupLink; Haptics.success() } label: { Label(t("ios.settings.people.copy", "Copy the link"), systemImage: "doc.on.doc") }
                 .buttonStyle(SecondaryButtonStyle())
         }
         .frame(maxWidth: .infinity)
@@ -283,13 +283,13 @@ struct SetupLinkCard: View {
 }
 
 enum QR {
-    static func image(_ text: String) -> PlatformImage? {
+    static func image(_ text: String) -> UIImage? {
         let f = CIFilter.qrCodeGenerator()
         f.message = Data(text.utf8)
         f.correctionLevel = "M"
         guard let out = f.outputImage?.transformed(by: CGAffineTransform(scaleX: 8, y: 8)),
               let cg = CIContext().createCGImage(out, from: out.extent) else { return nil }
-        return PlatformImage(cgImage: cg)
+        return UIImage(cgImage: cg)
     }
 }
 
@@ -485,7 +485,7 @@ struct AdminActivityPage: View {
                 Text(t("ios.settings.people.activity_footer", "Sign-ins, app openings and every change to people, for everyone on your server."))
             }
         }
-        .settingsTitle(t("ios.settings.activity", "Activity"))
+        .navigationTitle(t("ios.settings.activity", "Activity"))
         .navigationBarTitleDisplayMode(.inline)
         .task { await load(before: nil) }
         .refreshable { await load(before: nil) }

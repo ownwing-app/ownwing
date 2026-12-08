@@ -31,7 +31,7 @@ extension OwnWingID {
 
     /// OwnWing refuses a key without App Attest, and this phone can't attest it.
     public struct AttestationRequired: Error, LocalizedError, Equatable, Sendable {
-        public var errorDescription: String? { (AppleDevice.isMac ? t("ios.core.attest_required_mac", "OwnWing only accepts a quick sign-in from an OwnWing app on a device that can prove it (App Attest).") : t("ios.core.attest_required", "OwnWing only accepts a quick sign-in from the OwnWing app on an iPhone that can prove it (App Attest).")) }
+        public var errorDescription: String? { t("ios.core.attest_required", "OwnWing only accepts a quick sign-in from the OwnWing app on an iPhone that can prove it (App Attest).") }
     }
 
     /// Registers this phone's step-up key (`POST /api/account/device-key`), attested when OwnWing

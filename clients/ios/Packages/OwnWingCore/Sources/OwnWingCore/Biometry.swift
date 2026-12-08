@@ -15,7 +15,7 @@ public enum Biometry {
         case .faceID: return ("Face ID", "faceid")
         case .touchID: return ("Touch ID", "touchid")
         case .opticID: return ("Optic ID", "opticid")
-        default: return ((AppleDevice.isMac ? t("ios.app.lock.iphone_passcode_mac", "your Mac's password") : t("ios.app.lock.iphone_passcode", "your iPhone passcode")), "lock.fill")
+        default: return (t("ios.app.lock.iphone_passcode", "your iPhone passcode"), "lock.fill")
         }
         #else
         return (t("ios.core.biometry.generic", "quick sign-in"), "lock.fill")

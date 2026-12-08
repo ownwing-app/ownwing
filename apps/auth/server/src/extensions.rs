@@ -33,7 +33,7 @@ pub const MANIFEST: &str = "ownwing-extension.json";
 pub const FRAMEWORK: [u64; 3] = [1, 0, 0];
 /// Client ids no extension may take: the native apps' (`applications::NATIVE`), OwnWing's own (a step-up
 /// audience; `ownwing`, its default host's name too) and the MCP gateway's.
-pub const RESERVED: &[&str] = &[NATIVE[0], NATIVE[1], NATIVE[2], "ownwing-id", "ownwing", "mcp"];
+pub const RESERVED: &[&str] = &[NATIVE[0], NATIVE[1], "ownwing-id", "ownwing", "mcp"];
 /// The largest launcher icon OwnWing serves.
 const ICON_MAX: usize = 64 * 1024;
 
@@ -858,7 +858,6 @@ pub mod tests {
             (json!({ "id": "files" }), "belongs to OwnWing"),
             (json!({ "id": "ownwing-ios" }), "belongs to OwnWing"),
             (json!({ "id": "ownwing-android" }), "belongs to OwnWing"),
-            (json!({ "id": "ownwing-desktop" }), "belongs to OwnWing"),
             (json!({ "ownwing": ">=2.0" }), "needs OwnWing"),
             (json!({ "host": "Sample Notes" }), "host"),
             (json!({ "service": "sample-notes" }), "service"),

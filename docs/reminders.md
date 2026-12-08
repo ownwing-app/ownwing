@@ -23,7 +23,7 @@ sync. It runs on the same server as [Calendar](calendar.md), so one account on a
 |---|---|
 | iPhone | The OwnWing app's Reminders module, and the iPhone's own Reminders through the same one-tap profile as Calendar ([iphone.md](iphone.md)) |
 | Android | The OwnWing app's Reminders module, and OpenTasks (free, on F-Droid) and the apps that read its task provider, through the account the app adds ([android.md](android.md)) |
-| Mac | The Mac's own Reminders, through the one-tap profile ([mac.md](mac.md)) |
+| Mac | The Mac's own Reminders, through the profile from App passwords › Set up this Mac on the web ([computers.md](computers.md)) |
 | Anything else | CalDAV with an app password: Thunderbird, DAVx5 with a tasks app ([sync-clients.md](sync-clients.md)) |
 
 ## Where it lives

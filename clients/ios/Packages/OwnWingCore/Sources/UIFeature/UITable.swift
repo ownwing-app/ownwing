@@ -192,7 +192,7 @@ struct UITableBlock: View {
                         if n < rows.count - 1 { Divider().padding(.leading, 16) }
                     }
                 }
-                .background(Palette.card, in: RoundedRectangle(cornerRadius: AppleDevice.isMac ? Metrics.cardRadius : 16, style: .continuous))
+                .background(Palette.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             }
             if let f = footer(cols, rows) {
                 VStack(spacing: 0) {
@@ -207,7 +207,7 @@ struct UITableBlock: View {
                         if n < entries.count - 1 { Divider().padding(.leading, 16) }
                     }
                 }
-                .background(Palette.card, in: RoundedRectangle(cornerRadius: AppleDevice.isMac ? Metrics.cardRadius : 16, style: .continuous))
+                .background(Palette.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             }
         }
     }
@@ -230,10 +230,9 @@ struct UITableBlock: View {
 
     // MARK: wide: columns
 
-    /// a row's height and type: the iPhone's 44 / 32 touch rows, a Mac table's 28 / 24 (13 / 11 pt), macos.md § 5
+    /// a row's height and type: 44 / 32 touch rows
     private var density: (height: CGFloat, font: Font) {
         let compact = ctx.text(block, "density") == "compact"
-        if AppleDevice.isMac { return compact ? (24, .subheadline) : (28, .body) }
         return compact ? (32, .footnote) : (44, .subheadline)
     }
 
@@ -277,7 +276,7 @@ struct UITableBlock: View {
             let resizable = ctx.bool(owner.block, "resizable", true)
             let items = owner.block["rowActions"]?.list ?? []
             let leading: Double = selectable ? 44 : 0
-            let trailing: Double = items.isEmpty ? 0 : (AppleDevice.isMac ? 32 : 44)
+            let trailing: Double = items.isEmpty ? 0 : 44
             let avail = Double(owner.width ?? CGFloat(ctx.screen.env.width))
             let ws = owner.widths(cols, available: avail, extra: leading + trailing).enumerated().map { live[cols[$0.offset].id] ?? $0.element }
             let total = ws.reduce(0, +) + leading + trailing
@@ -399,10 +398,6 @@ struct UITableBlock: View {
                 }
                 if trailing > 0 {
                     Menu { UIMenuItems(items: items, ctx: c) } label: { Image(systemName: "ellipsis").foregroundStyle(.secondary).frame(width: trailing, height: height).contentShape(Rectangle()) }
-                        #if os(macOS)
-                        // a row's menu on the Mac: the ellipsis alone, no pop-up button's bezel and arrow
-                        .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
-                        #endif
                         .accessibilityLabel(t("ios.ui.table_row_actions", "Row actions"))
                 }
             }

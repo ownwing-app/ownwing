@@ -1,7 +1,6 @@
 # One release pipeline (tools/agent/design/workspace.md § 12): a version tag (v1.2.3, or v1.2.3-beta.1 for
-# a pre-release) tests and builds everything, signs and notarizes, sends the iPhone and the Mac App
-# Store builds to App Store Connect, and attaches the APK, the .dmg, the Windows installer,
-# SHA256SUMS and the update feeds (latest.json, appcast.xml) to the GitHub release.
+# a pre-release) tests and builds everything, signs, sends the iPhone build to App Store Connect, and
+# attaches the APK, SHA256SUMS and the update feed (latest.json) to the GitHub release.
 #
 # Each platform builds only when its folder and its secrets exist; otherwise `prepare` says why it
 # skips and the rest carries on. The secrets and variables: docs/releasing.md. What each platform's
@@ -37,11 +36,6 @@ jobs:
       prerelease: ${{ steps.version.outputs.prerelease }}
       android: ${{ steps.targets.outputs.android }}
       ios: ${{ steps.targets.outputs.ios }}
-      mac_github: ${{ steps.targets.outputs.mac_github }}
-      mac_appstore: ${{ steps.targets.outputs.mac_appstore }}
-      windows: ${{ steps.targets.outputs.windows }}
-      windows_signing: ${{ steps.targets.outputs.windows_signing }}
-      sparkle: ${{ steps.targets.outputs.sparkle }}
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ env.TAG }}" }
@@ -66,12 +60,8 @@ jobs:
           ASC_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
           ASC_ISSUER: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
           ASC_KEY: ${{ secrets.APP_STORE_CONNECT_API_KEY_BASE64 }}
-          DEVELOPER_ID: ${{ secrets.APPLE_DEVELOPER_ID_P12_BASE64 }}
-          SPARKLE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
-          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
           TEAM: ${{ vars.APPLE_TEAM_ID }}
           PREFIX: ${{ vars.OWNWING_BUNDLE_PREFIX }}
-          SIGNING_ACCOUNT: ${{ vars.TRUSTED_SIGNING_ACCOUNT }}
         run: |
           # decide <output> <name> <reason it skips, empty when it builds>
           decide() {
@@ -89,18 +79,6 @@ jobs:
 
           r=""; [ -f clients/ios/project.yml ] || r="no clients/ios/project.yml"; [ -n "$r" ] || r=$apple
           decide ios "iPhone (App Store Connect)" "$r"
-
-          mac=""; grep -q '^  OwnWingMac:' clients/ios/project.yml || mac="no OwnWingMac target in clients/ios/project.yml"; [ -n "$mac" ] || mac=$apple
-          r=$mac; [ -n "$r" ] || [ -n "$DEVELOPER_ID" ] || r="no Developer ID certificate (APPLE_DEVELOPER_ID_P12_BASE64)"
-          decide mac_github "Mac (notarized .dmg)" "$r"
-          decide mac_appstore "Mac App Store" "$mac"
-          r=""; [ -n "$SPARKLE_KEY" ] || r="no SPARKLE_PRIVATE_KEY: the .dmg ships without an appcast"
-          decide sparkle "Mac updates (Sparkle appcast)" "$r"
-
-          r=""; [ -f clients/desktop/windows/scripts/release.ps1 ] || r="no clients/desktop/windows/scripts/release.ps1 yet"
-          decide windows "Windows installer" "$r"
-          r=""; { [ -n "$AZURE_CLIENT_ID" ] && [ -n "$SIGNING_ACCOUNT" ]; } || r="unsigned (no Trusted Signing set up: AZURE_CLIENT_ID, TRUSTED_SIGNING_ACCOUNT)"
-          decide windows_signing "Windows signing" "$r"
 
   test:
     needs: prepare
@@ -204,112 +182,12 @@ jobs:
         with: { ref: "${{ env.TAG }}" }
       - run: tools/scripts/release/apple.sh setup
       - name: Archive and upload to App Store Connect (TestFlight)
-        run: tools/scripts/release/apple.sh build clients/ios OwnWing ios app-store-connect "$RUNNER_TEMP/ios"
+        run: tools/scripts/release/apple.sh build clients/ios OwnWing "$RUNNER_TEMP/ios"
       - if: always()
         run: tools/scripts/release/apple.sh cleanup
-
-  mac-appstore:
-    needs: [prepare, test]
-    if: needs.prepare.outputs.mac_appstore == 'true'
-    runs-on: macos-15
-    timeout-minutes: 60
-    env:
-      VERSION: ${{ needs.prepare.outputs.version }}
-      BUILD_NUMBER: ${{ needs.prepare.outputs.build_number }}
-      APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
-      OWNWING_BUNDLE_PREFIX: ${{ vars.OWNWING_BUNDLE_PREFIX }}
-      APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
-      APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
-      APP_STORE_CONNECT_API_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_API_KEY_BASE64 }}
-      APPLE_DISTRIBUTION_P12_BASE64: ${{ secrets.APPLE_DISTRIBUTION_P12_BASE64 }}
-      APPLE_DISTRIBUTION_P12_PASSWORD: ${{ secrets.APPLE_DISTRIBUTION_P12_PASSWORD }}
-    steps:
-      - uses: actions/checkout@v4
-        with: { ref: "${{ env.TAG }}" }
-      - run: tools/scripts/release/apple.sh setup
-      - name: Archive the Mac app (OwnWingMac, decision 0018) and upload to App Store Connect
-        run: tools/scripts/release/apple.sh build clients/ios "${{ vars.MAC_SCHEME || 'OwnWingMac' }}" macos app-store-connect "$RUNNER_TEMP/mac-appstore"
-      - if: always()
-        run: tools/scripts/release/apple.sh cleanup
-
-  mac-github:
-    needs: [prepare, test]
-    if: needs.prepare.outputs.mac_github == 'true'
-    runs-on: macos-15
-    timeout-minutes: 75
-    env:
-      VERSION: ${{ needs.prepare.outputs.version }}
-      BUILD_NUMBER: ${{ needs.prepare.outputs.build_number }}
-      APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
-      OWNWING_BUNDLE_PREFIX: ${{ vars.OWNWING_BUNDLE_PREFIX }}
-      OWNWING_UPDATE_FEED: https://github.com/${{ github.repository }}/releases/latest/download/appcast.xml
-      APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
-      APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
-      APP_STORE_CONNECT_API_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_API_KEY_BASE64 }}
-      APPLE_DEVELOPER_ID_P12_BASE64: ${{ secrets.APPLE_DEVELOPER_ID_P12_BASE64 }}
-      APPLE_DEVELOPER_ID_P12_PASSWORD: ${{ secrets.APPLE_DEVELOPER_ID_P12_PASSWORD }}
-    steps:
-      - uses: actions/checkout@v4
-        with: { ref: "${{ env.TAG }}" }
-      - run: tools/scripts/release/apple.sh setup
-      - name: Archive the Mac app with the Developer ID
-        run: tools/scripts/release/apple.sh build clients/ios "${{ vars.MAC_SCHEME || 'OwnWingMac' }}" macos developer-id "$RUNNER_TEMP/mac-github"
-      - name: The .dmg, notarized and stapled
-        run: |
-          app=$(find "$RUNNER_TEMP/mac-github" -maxdepth 1 -name '*.app' | head -1)
-          [ -n "$app" ] || { echo "::error::the export left no .app"; exit 1; }
-          tools/scripts/release/apple.sh dmg "$app" "dist/OwnWing-$VERSION.dmg"
-      - name: Sparkle's signature for the appcast
-        if: needs.prepare.outputs.sparkle == 'true'
-        env:
-          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
-        run: tools/scripts/release/apple.sh sparkle "dist/OwnWing-$VERSION.dmg" dist/sparkle.txt
-      - if: always()
-        run: tools/scripts/release/apple.sh cleanup
-      - uses: actions/upload-artifact@v4
-        with: { name: release-mac, path: dist/, if-no-files-found: error }
-
-  windows:
-    needs: [prepare, test]
-    if: needs.prepare.outputs.windows == 'true'
-    runs-on: windows-latest
-    timeout-minutes: 60
-    env:
-      VERSION: ${{ needs.prepare.outputs.version }}
-      BUILD_NUMBER: ${{ needs.prepare.outputs.build_number }}
-    steps:
-      - uses: actions/checkout@v4
-        with: { ref: "${{ env.TAG }}" }
-      - name: Build the app and its installer (clients/desktop/windows/scripts/release.ps1)
-        shell: pwsh
-        run: ./clients/desktop/windows/scripts/release.ps1 -Version $env:VERSION -BuildNumber $env:BUILD_NUMBER -OutDir "$env:GITHUB_WORKSPACE/dist"
-      # Signing, later: Microsoft's Trusted Signing (docs/releasing.md § Windows signing). Until its
-      # secrets exist the installer ships unsigned and SmartScreen warns once.
-      - name: Sign with Trusted Signing
-        if: needs.prepare.outputs.windows_signing == 'true'
-        uses: azure/trusted-signing-action@v0.5.1
-        with:
-          azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
-          azure-client-id: ${{ secrets.AZURE_CLIENT_ID }}
-          azure-client-secret: ${{ secrets.AZURE_CLIENT_SECRET }}
-          endpoint: ${{ vars.TRUSTED_SIGNING_ENDPOINT }}
-          trusted-signing-account-name: ${{ vars.TRUSTED_SIGNING_ACCOUNT }}
-          certificate-profile-name: ${{ vars.TRUSTED_SIGNING_PROFILE }}
-          files-folder: ${{ github.workspace }}\dist
-          files-folder-filter: exe,msi,msix
-          file-digest: SHA256
-          timestamp-rfc3161: http://timestamp.acs.microsoft.com
-          timestamp-digest: SHA256
-      - name: One installer
-        shell: bash
-        run: |
-          n=$(find dist -maxdepth 1 \( -name '*.exe' -o -name '*.msi' -o -name '*.msix' \) | wc -l)
-          [ "$n" -eq 1 ] || { echo "::error::release.ps1 must leave exactly one installer in dist/ (found $n)"; ls -la dist; exit 1; }
-      - uses: actions/upload-artifact@v4
-        with: { name: release-windows, path: dist/, if-no-files-found: error }
 
   release:
-    needs: [prepare, test, images, android, ios, mac-appstore, mac-github, windows]
+    needs: [prepare, test, images, android, ios]
     # every job that ran passed; the ones that skipped are fine
     if: >-
       always() && needs.prepare.result == 'success' && needs.test.result == 'success' && needs.images.result == 'success'
@@ -322,13 +200,10 @@ jobs:
         with: { ref: "${{ env.TAG }}" }
       - uses: actions/download-artifact@v4
         with: { pattern: release-*, path: dist, merge-multiple: true }
-      - name: SHA256SUMS, latest.json and the appcast
+      - name: SHA256SUMS and latest.json
         run: |
           mkdir -p dist
-          sparkle=(); [ ! -f dist/sparkle.txt ] || sparkle=(--sparkle dist/sparkle.txt)
-          python3 tools/scripts/release/feeds.py --tag "$TAG" --repo "$GITHUB_REPOSITORY" --dir dist "${sparkle[@]}" \
-            --mac-min "${{ vars.MAC_MIN_SYSTEM || '26.0' }}"
-          rm -f dist/sparkle.txt
+          python3 tools/scripts/release/feeds.py --tag "$TAG" --repo "$GITHUB_REPOSITORY" --dir dist
           ls -la dist
           cat dist/SHA256SUMS
       - name: The GitHub release

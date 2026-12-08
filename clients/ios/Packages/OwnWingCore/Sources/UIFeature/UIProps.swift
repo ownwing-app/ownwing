@@ -155,10 +155,7 @@ extension EnvironmentValues {
 /// The tokens of § 3 in OwnWing's palette (iPhone column).
 enum UIStyle {
     static let spaces: [String: CGFloat] = ["none": 0, "xxs": 2, "xs": 4, "sm": 8, "md": 12, "lg": 16, "xl": 24, "xxl": 32]
-    /// The iPhone's radii; the Mac's are its own measures (`Metrics`: a control's 6, a card's 12), brand.md § 11.
-    static let radii: [String: CGFloat] = AppleDevice.isMac
-        ? ["none": 0, "small": 6, "control": Metrics.controlRadius, "card": Metrics.cardRadius, "sheet": 16]
-        : ["none": 0, "small": 8, "control": 14, "card": 24, "sheet": 28]
+    static let radii: [String: CGFloat] = ["none": 0, "small": 8, "control": 14, "card": 24, "sheet": 28]
 
     static func color(_ s: String, accent: Color) -> Color? {
         if s.hasPrefix("#") { return Color(uiHex: s) }
@@ -179,11 +176,7 @@ enum UIStyle {
         // web's --primary-ink and Android's inverseOnSurface; fixed values, not systemBackground, which
         // an elevated or grouped context turns into a grey
         case "primaryInk":
-            #if os(iOS)
             return Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(white: 0.07, alpha: 1) : .white })
-            #else
-            return Color(NSColor(name: nil) { $0.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? NSColor(white: 0.07, alpha: 1) : .white })
-            #endif
         case "danger", "red": return Color(.systemRed)
         case "success", "green": return Color(.systemGreen)
         case "warning", "orange": return Color(.systemOrange)

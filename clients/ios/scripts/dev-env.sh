@@ -1,5 +1,5 @@
-# Sourced by dev-sim.sh (the iPhone simulator) and dev-mac.sh (the Mac app): the variables a Debug build reads at
-# launch for one route, so both systems draw the same screens on the same data. `dev_env <route>` fills DEV_ENV with
+# Sourced by dev-sim.sh (the iPhone simulator): the variables a Debug build reads at launch for one route, so
+# every screenshot draws the same screens on the same data. `dev_env <route>` fills DEV_ENV with
 # NAME=value pairs: OwnWing's sample answers (packages/contracts/auth), the adaptive UI's examples, the route and the
 # module it opens, every OWNWING_DEV_* set in the caller's environment, and for the hub routes the shared Home data
 # (Alice Martin, Monday 2026-12-07 09:00 UTC, every app ready, OwnWing's six then Pomodoro with its mark;
@@ -30,7 +30,7 @@ dev_env() {
   DEV_ENV=()
   # every OWNWING_DEV_* set here reaches the app (a module's dev server, an extension's own variables)
   for v in $(compgen -v | grep '^OWNWING_DEV_' || true); do DEV_ENV+=("$v=${!v}"); done
-  # the store/<n> routes: an extension's recorded answers (tools/scripts/store-listing/), from the file mac.sh copied
+  # the listing/<n> routes: an extension's recorded answers (tools/scripts/app-listing/), from the file mac.sh copied
   if [ -n "${OWNWING_DEV_RECORDING_FILE:-}" ]; then DEV_ENV+=("OWNWING_DEV_RECORDING=$(tr -d '\n' < "$OWNWING_DEV_RECORDING_FILE")"); fi
   local contract=../../packages/contracts/auth
   for c in ACCOUNT:account PEOPLE:people CATALOG:catalog ACTIVITY:activity GROUPS:groups SSO:applications TOTP:totp \

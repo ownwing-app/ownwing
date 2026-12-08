@@ -5,18 +5,32 @@ provides what's below, the next tag builds, signs and ships it; until then the r
 why it skipped. The owner's side (secrets, cutting a tag, F-Droid, App Store Connect):
 `docs/releasing.md`. Nothing here is a publish step: a tag pushed by the owner is.
 
+## How OwnWing releases
+
+A normal project's releases, from 0.2.0 on: each release is a new version, its notes and one new
+commit with its tag on top of the public history. The owner publishes from the development repository
+with `local/release/publish.sh --tag vX.Y.Z` (git-ignored, the owner's: it runs
+`tools/scripts/release/fresh-history.sh` for the scanned tree, commits it on top of the public `main`,
+pushes it and the tag; `--message "…"` publishes a commit between releases without a tag). Never a
+recut: the public history only grows, a tag is never moved or reused, and a failed release is fixed
+in the next patch version. Agents prepare a release in the tree and never run the publish step.
+
+| Step | Where | Gotcha |
+|---|---|---|
+| The version | Android's `versionName`/`versionCode` literals (`clients/android/app/build.gradle.kts`), `MARKETING_VERSION` (`clients/ios/project.yml`), `clients/installer/package.json`, each app's `Cargo.toml` and web `package.json`, the F-Droid draft (`docs/launch/f-droid/app.ownwing.yml`) | `versionCode` is the tag's build number (`feeds.py --version-code`): F-Droid reads the literals at the tag |
+| The notes | `docs/launch/release-notes/<tag>.md` (`v0.2.0.md`), committed before the publish | the workflow uses the file as the GitHub release's text; for the people who run an install: what's new, what changed, any step after `./ownwing update` |
+| A commit between releases | `publish.sh --message "…"` | no tag, no release workflow; installs get it with `./ownwing update` |
+
 ## What each platform's folder provides
 
 | Platform | The workflow runs | The folder must |
 |---|---|---|
 | Android (`clients/android/`) | `./gradlew --no-daemon :app:assembleRelease` in `clients/android/` (JDK 21, the Android SDK 37.1), then `zipalign` + `apksigner` with the release keystore | have an executable `clients/android/gradlew`; leave one `*release*.apk` under `**/outputs/apk/` (unsigned is fine: CI signs); read the Gradle properties `ownwingVersionName` and `ownwingVersionCode` when present (`findProperty`), falling back to its own literals, which the release commit sets to the tag's (F-Droid builds from them); free dependencies only, reproducible (`docs/releasing.md` § F-Droid); `applicationId` is `app.ownwing`, the build's default (no property needed; `ownwing.appIdPrefix` replaces it for an install's own id), the name of `docs/launch/f-droid/app.ownwing.yml` |
 | iPhone (`clients/ios/`) | `clients/ios/scripts/extensions.sh`, `xcodegen generate`, archive the `OwnWing` scheme (Release) for `generic/platform=iOS`, export `app-store-connect` and upload | already does: the build settings it passes are `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION`, `DEVELOPMENT_TEAM`, `OWNWING_BUNDLE_PREFIX`, `OWNWING_DISTRIBUTION`; signing stays Automatic |
-| Mac (`clients/ios`, target `OwnWingMac`, decision 0018) | `clients/ios/scripts/extensions.sh`, `xcodegen generate` from `clients/ios/project.yml`, archive the `OwnWingMac` scheme (`MAC_SCHEME`) for `generic/platform=macOS` twice: `OWNWING_DISTRIBUTION=app-store-connect` (uploaded) and `developer-id` (exported, put in `OwnWing-<version>.dmg`, notarized, stapled: the release asset) | the iPhone's bundle id `$(OWNWING_BUNDLE_PREFIX).ownwing` (one App ID for both systems), its File Provider `.files`; sandboxed in both; the app group is `$(TeamIdentifierPrefix)…` on macOS, so the Developer ID export needs Developer ID profiles for the app and `.files` with the app group and keychain group; Automatic signing; `CFBundleVersion` from `CURRENT_PROJECT_VERSION`. No updater yet: Sparkle isn't linked, so the appcast waits (`OWNWING_UPDATE_FEED` is passed for when it is) |
-| Windows (`clients/desktop/windows/`) | `pwsh clients/desktop/windows/scripts/release.ps1 -Version <1.2.3> -BuildNumber <n> -OutDir <dir>` on `windows-latest`, then Trusted Signing when it is set up | provide that script; it builds the app and leaves exactly one installer (`.exe`, `.msi` or `.msix`) in `-OutDir`, named `OwnWing-Setup-<version>.<ext>` |
 
-All four: the app's own updater (Android, Windows: `latest.json`; the Mac's GitHub build: Sparkle, once the app links it)
-reads the stable address `https://github.com/<owner>/<repo>/releases/latest/download/<file>`
-(the repository from the app's build configuration, never a machine's), checks the file's
+The clients are the web apps (in the server's images), the iPhone and Android (decision 0021): no
+desktop build. The Android app's updater, once it exists, reads `latest.json` at the stable
+address `https://github.com/<owner>/<repo>/releases/latest/download/<file>` (the repository from the app's build configuration, never a machine's), checks the file's
 `sha256` before installing, and treats a higher `versionCode` as newer. The shape:
 `tools/scripts/release/feeds.py` (it writes it; there is no fixture yet).
 
@@ -25,8 +39,8 @@ reads the stable address `https://github.com/<owner>/<repo>/releases/latest/down
 | Change | Where | Gotcha |
 |---|---|---|
 | A platform's build command | `.github/workflows/release.yml` (its job), this table, `docs/releasing.md` | the `prepare` job decides what builds: add the folder and secret test there, with the reason it skips |
-| Apple signing, notarization, the `.dmg`, Sparkle | `tools/scripts/release/apple.sh` | bash 3.2 on the Mac runner's `/bin/bash`: no `mapfile`; secrets only from the environment, files only in `$RUNNER_TEMP` |
-| A feed's shape (`latest.json`, `appcast.xml`, `SHA256SUMS`) | `tools/scripts/release/feeds.py`, the apps' readers, `docs/releasing.md` § Update feeds | the build-number formula is shared by every platform and App Store Connect: never lower it |
+| Apple signing and the upload | `tools/scripts/release/apple.sh` | bash 3.2 on the macOS runner's `/bin/bash`: no `mapfile`; secrets only from the environment, files only in `$RUNNER_TEMP` |
+| A feed's shape (`latest.json`, `SHA256SUMS`) | `tools/scripts/release/feeds.py`, the apps' readers, `docs/releasing.md` § Update feeds | the build-number formula is shared by Android and App Store Connect: never lower it |
 | A new secret or variable | the workflow, `docs/releasing.md`'s tables | never echo one; decode to `$RUNNER_TEMP` and delete it after |
 
 Check a change: `actionlint` in Docker reading the file on stdin (`docker run --rm -i
@@ -45,8 +59,9 @@ of its built-in part, with `--users <dir> --user <name> --data <OWNWING_DATA> --
 
 ## The public repository
 
-`tools/scripts/release/fresh-history.sh <new folder>`: the owner runs it from a clone of its own (it
-refuses the shared working tree), with their patterns in `local/release/personal-patterns.txt`. It
-scans the committed tree (paths that never go public, gitleaks with
-`tools/scripts/release/gitleaks.toml`, emails, tailnet addresses, the owner's patterns) and makes a new
-repository with one commit. Agents never run it for real and never push its result.
+`tools/scripts/release/fresh-history.sh <new folder>`: run from a clone of its own (it refuses the
+shared working tree), with the owner's patterns in `local/release/personal-patterns.txt`. It scans the
+committed tree (paths that never go public, gitleaks with `tools/scripts/release/gitleaks.toml`,
+emails, tailnet addresses, the owner's patterns) and makes one clean commit of it; the publish step
+(§ How OwnWing releases) puts that tree on top of the public `main`. Agents never run either for real
+and never push their result.

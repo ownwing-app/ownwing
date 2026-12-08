@@ -43,7 +43,7 @@ More on moving in: [Bring your data](bring-your-data.md).
 |---|---|
 | iPhone | The OwnWing app's Calendar module, and the iPhone's own Calendar: OwnWing app › Settings › This iPhone › Calendar, Reminders & Contacts installs a profile that adds the account in one tap ([iphone.md](iphone.md)) |
 | Android | The OwnWing app's Calendar module, and Android's own calendar through the account the app adds ([android.md](android.md)) |
-| Mac | The same one-tap profile adds Calendar, Reminders and Contacts to the Mac's own apps ([mac.md](mac.md)) |
+| Mac | OwnWing on the web › Sign-in & security › App passwords › Set up this Mac: the same profile adds Calendar, Reminders and Contacts to the Mac's own apps ([computers.md](computers.md)) |
 | Anything else | Thunderbird, GNOME, KDE, Outlook with a CalDAV add-in, DAVx5: CalDAV with an app password ([sync-clients.md](sync-clients.md)) |
 
 Alerts: in the browser while a Calendar tab is open; on the phones, the phone's own calendar

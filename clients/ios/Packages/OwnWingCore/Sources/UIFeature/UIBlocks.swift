@@ -149,8 +149,6 @@ struct UICommon: ViewModifier {
         content
             .modifier(UILayoutMods(block: block, ctx: ctx, fill: fill))
             .modifier(UIPaintMods(block: block, ctx: ctx))
-            // a clamped block (`UILayoutMods.clamped`) still takes the row it was offered, outside its background, centred
-            .uiIf(UILayoutMods.clamped(block, ctx, fill: fill)) { $0.frame(maxWidth: .infinity) }
             .modifier(UITransformMods(block: block, ctx: ctx))
             .modifier(UIMetaMods(block: block, ctx: ctx))
     }
@@ -177,31 +175,18 @@ struct UILayoutMods: ViewModifier {
         let flexible = minW.points != nil || maxW.points != nil || minH.points != nil || maxH.points != nil || maxW.fill || maxH.fill || minW.fill || minH.fill
         // `grow` in a stack: the block itself takes its share (its background with it), as on the web and Android
         let grows = parentAxis != nil && b["grow"] != nil && (c.eval(b["grow"]).number ?? 0) > 0
-        let clamped = Self.clamped(b, c, fill: fill)
         content
             .uiIf(insets != nil) { $0.padding(insets!) }
-            .uiIf(clamped) { $0.frame(maxWidth: .infinity, alignment: fillAlignment) }
             .uiIf(flexible) {
                 $0.frame(minWidth: minW.points, maxWidth: maxW.fill ? .infinity : maxW.points, minHeight: minH.points, maxHeight: maxH.fill ? .infinity : maxH.points, alignment: fillAlignment)
             }
             .uiIf(w.points != nil || h.points != nil) { $0.frame(width: w.points, height: h.points, alignment: fillAlignment) }
-            .uiIf(fill.contains(.horizontal) && w.points == nil && !w.fill && !clamped) { $0.frame(maxWidth: .infinity, alignment: fillAlignment) }
+            .uiIf(fill.contains(.horizontal) && w.points == nil && !w.fill) { $0.frame(maxWidth: .infinity, alignment: fillAlignment) }
             .uiIf(fill.contains(.vertical) && h.points == nil && !h.fill) { $0.frame(maxHeight: .infinity, alignment: fillAlignment) }
-            .uiIf((w.fill && !clamped) || h.fill) { $0.frame(maxWidth: w.fill && !clamped ? .infinity : nil, maxHeight: h.fill ? .infinity : nil, alignment: fillAlignment) }
+            .uiIf(w.fill || h.fill) { $0.frame(maxWidth: w.fill ? .infinity : nil, maxHeight: h.fill ? .infinity : nil, alignment: fillAlignment) }
             .uiIf(grows) { $0.frame(maxWidth: parentAxis == .horizontal ? .infinity : nil, maxHeight: parentAxis == .vertical ? .infinity : nil, alignment: fillAlignment) }
             .uiIf(ratio != nil) { $0.aspectRatio(CGFloat(ratio!), contentMode: .fit) }
             .modifier(UIAlignSelf(alignSelf: alignSelf, axis: parentAxis))
-    }
-}
-
-extension UILayoutMods {
-    /// `width: fill` (or a stretching stack) with a `maxWidth`: the space offered, then at most the maximum, so the block
-    /// (its background with it) is never wider than its maximum, as on the web; `UICommon` then centres it in the row.
-    /// The Mac's window is the first screen wider than most of them (a timer's 420 pt picker and cards, a readable
-    /// column); the iPhone keeps its frames as they are.
-    static func clamped(_ b: UIBlock, _ c: UICtx, fill: Axis.Set) -> Bool {
-        guard AppleDevice.isMac, b["maxWidth"] != nil, c.size(b, "maxWidth").points != nil else { return false }
-        return c.size(b, "width").fill || fill.contains(.horizontal)
     }
 }
 
@@ -623,9 +608,6 @@ struct UIScrollBlock: View {
                         if lazy { LazyVStack(alignment: .leading, spacing: spacing) { items } } else { VStack(alignment: .leading, spacing: spacing) { items } }
                     }
                 }
-                // the Mac: the scroll view takes the window's width (its scroller at the edge) and a narrower column (a
-                // readable one, a timer's) sits in its middle, as the web centres it
-                .uiIf(AppleDevice.isMac && axes == .vertical) { $0.frame(maxWidth: .infinity) }
                 .uiIf(paged) { $0.scrollTargetLayout() }
             }
             .scrollPosition($position)

@@ -36,7 +36,7 @@ struct AccountsSection: View {
                 .foregroundStyle(Palette.label)
                 .accessibilityIdentifier("settings.account.add")
             } header: {
-                Text(app.accounts.others.isEmpty ? (AppleDevice.isMac ? t("ios.settings.accounts.title_one_mac", "Accounts on this Mac") : t("ios.settings.accounts.title_one", "Accounts on this iPhone")) : t("ios.settings.accounts.switch", "Switch account"))
+                Text(app.accounts.others.isEmpty ? t("ios.settings.accounts.title_one", "Accounts on this iPhone") : t("ios.settings.accounts.switch", "Switch account"))
             } footer: {
                 Text(t("ios.settings.accounts.footer", "Each person keeps their own sign-in and apps here. Signing out removes only the account that's open."))
             }

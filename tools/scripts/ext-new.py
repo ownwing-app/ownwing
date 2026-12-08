@@ -259,13 +259,13 @@ skills beside it). `tools/scripts/agent/sync-agents.sh` links its skills into `.
 | A setting | `ownwing-extension.json` `settings`, read in `src/app.ts`, `compose.yaml` | name it `{n['env']}_…`; `./ownwing ext check` |
 | Its icon | `icon.svg` (the ownwing-icons skill){f', and `{T}Module.swift`' if n['ios'] else ''} | ext remove + ext add to refresh the launcher |
 | New or changed words | `t(…)` calls, then `tools/scripts/i18n/i18n extract` and the translate loop (the ownwing-i18n skill) | never hand-edit `src/locales/` |
-| Its Store listing (the feature graphic, the captioned screenshots on the web, iPhone and Android, light and dark, the descriptions, what's new) | `store/listing.json` (its words and shots), then `tools/scripts/store-listing/make.sh extensions/{i}` (the pictures, from its demo data in `scripts/demo-data.mjs`) (the ownwing-store-listing skill) | part of finishing every change: a change to its screens (`sources`), icon, manifest or demo data makes it stale, and `checks.sh {i}` fails (`{i}-listing`) until it is made again; a new version needs its `whatsNew` |
+| Its listing (the feature graphic, the captioned screenshots on the web, iPhone and Android, light and dark, the descriptions, what's new) | `store/listing.json` (its words and shots), then `tools/scripts/app-listing/make.sh extensions/{i}` (the pictures, from its demo data in `scripts/demo-data.mjs`) (the ownwing-app-listing skill) | part of finishing every change: a change to its screens (`sources`), icon, manifest or demo data makes it stale, and `checks.sh {i}` fails (`{i}-listing`) until it is made again; a new version needs its `whatsNew` |
 | The web renderer it serves, or its look | not this extension's: `packages/sdk/react` (`tools/agent/trees/ui.md`) draws every extension's screens; this one serves its build (`npm run web`, the `Dockerfile`'s `web` stage) | a look that only this extension needs is a screen made from primitives, not a fork of the renderer |{ios_rows}
 
 ## See it
 
 ```sh
-tools/scripts/agent/checks.sh {i} i18n{' swift' if n['ios'] else ''}           # tests, build, its Store listing, catalogs
+tools/scripts/agent/checks.sh {i} i18n{' swift' if n['ios'] else ''}           # tests, build, its listing, catalogs
 ./ownwing ext check extensions/{i}
 npm run web && npm run build            # the renderer into ./web, then dist/server.js
 ./ownwing ext preview {i}                # prints the two variables to start it with, then draws its screens
@@ -314,7 +314,7 @@ how to check and run it. Then, as the change needs:
 - `ownwing-extension-screens`: the blocks, primitives, expressions and actions its screens are made of.
 - The repo's skills for the kind of work: `ownwing-extension-signin`, `ownwing-contracts`,
   `ownwing-i18n`, `ownwing-icons`{', `ownwing-extension-ios`' if n['ios'] else ''}.
-- `ownwing-store-listing`: its Store presentation (`store/`: the descriptions, what's new, a feature graphic and
+- `ownwing-app-listing`: its Community apps presentation (`store/`: the descriptions, what's new, a feature graphic and
   captioned screenshots on the web, iPhone and Android, light and dark). Making {name}, and finishing any change to
   its screens, icon, manifest or demo data, includes making it again, unasked: `tools/scripts/agent/checks.sh {id_}`
   fails while it is missing or stale.
@@ -436,8 +436,8 @@ Next:
      See it: npm run web && npm run build, then ./ownwing ext preview {id_} (it prints how to start the server).
   3. Its icon: icon.svg is a placeholder list; draw its own with the ownwing-icons skill{f' (and the same in {n["type"]}Module.swift)' if ios else ''}.
   4. New strings: tools/scripts/i18n/i18n extract, then translate (the ownwing-i18n skill).
-  5. Its Store listing, once its screens are real: the ownwing-store-listing skill (store/listing.json, then
-     tools/scripts/store-listing/make.sh {rel}); checks.sh {id_} fails until it exists and after its screens change.
+  5. Its listing, once its screens are real: the ownwing-app-listing skill (store/listing.json, then
+     tools/scripts/app-listing/make.sh {rel}); checks.sh {id_} fails until it exists and after its screens change.
   6. Try it in a stack: ./ownwing ext add {rel}  (docs/extensions.md § 7).{'''
   7. On a Mac: tools/scripts/agent/mac.sh sim --route hub --route ''' + id_ + '/home' if ios else ''}
 """)
@@ -446,7 +446,7 @@ Next:
 def generate(n, dest, no_extract):
     id_, name = n["id"], n["name"]
     # ── the web app: Pomodoro, renamed
-    def skip(folder, names):  # builds, Pomodoro's translations (re-extracted below), its README, guide and agent material (rewritten), its Store listing (the app makes its own)
+    def skip(folder, names):  # builds, Pomodoro's translations (re-extracted below), its README, guide and agent material (rewritten), its listing (the app makes its own)
         top = os.path.abspath(folder) == os.path.abspath(TEMPLATE)
         return [x for x in names if x in ("node_modules", "dist", "web", "locales", ".DS_Store") or (top and x in ("README.md", "AGENTS.md", "CLAUDE.md", ".agents", "store"))]
     shutil.copytree(TEMPLATE, dest, ignore=skip)

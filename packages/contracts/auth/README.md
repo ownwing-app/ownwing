@@ -208,21 +208,6 @@ the same "not right". A passkey sign-in asks for no code (it already is possessi
   keystore. A code or token of one native client is refused for the other. Its step-up key comes later
   (`tools/agent/parity.md`).
 
-## The Windows app (desktop sync)
-
-`ownwing-desktop` (`clients/desktop/`, `tools/agent/trees/desktop.md`): a native, public client that signs in
-through the system browser, the standard code flow above with `scope=openid offline_access` and PKCE.
-
-- **Redirect:** `http://127.0.0.1/auth/callback` on any port (RFC 8252 § 7.3: a native app's registered
-  `http://127.0.0.1/<path>` matches `http://127.0.0.1:<port>/<path>`; nothing else is loose).
-- **Its own device:** at `/oauth/token`, the code from a browser session also sends `device_name` and
-  `device_kind` (`windows`); OwnWing makes a device session for it, as the phone's native
-  flow does (`signin.device` in the audit log), so the computer is listed with the person's devices,
-  outlives the browser's session and is signed out from the account page like the phone.
-- **Then as the phone:** the rotating refresh token in the OS's keychain (Credential Manager on
-  Windows), one refresh at a time (a file lock); Files' token
-  by token exchange (`audience=files`) traded at Files' `/api/auth/phone`; sign out = `/oauth/revoke`.
-
 ## Step-up (a fresh check from the phone that a server can verify)
 
 **The key.** The phone makes a P-256 key in its Secure Enclave with `.biometryCurrentSet` +
@@ -338,7 +323,7 @@ Language, Automatic first, then each language by its own name). Kept as a BCP 47
   `/oauth/userinfo`, `/mcp` and `/internal/*` (they take no cookie): a browser's (it sends `Origin`
   or `Sec-Fetch-Site`) needs `Sec-Fetch-Site: same-origin`, or else an `Origin` exactly OwnWing's,
   else 403; with a body, `Content-Type: application/json`, else 415. A request with neither header
-  (the phone, the desktop apps, a script) passes unless it carries OwnWing's cookies without a
+  (the phone, a script) passes unless it carries OwnWing's cookies without a
   bearer token (403). The cookie stays `Lax`: `Strict` would not stop a sibling either, and would
   drop the session when someone arrives from another site (a link in a mail, an agent opening the
   browser), so every app's sign-in would ask again.
@@ -744,7 +729,7 @@ GET  /internal/notifications/person?sub=&app=         → {locale, on}
 GET  /internal/notifications?sub=&app=…, POST /internal/notifications/read|clear {sub, app, ids?}   an app's own page, relayed
 ```
 
-OwnWing posts its own as app `ownwing`: `device.new` (a phone, Mac or the Windows app signed in),
+OwnWing posts its own as app `ownwing`: `device.new` (a phone or Mac signed in),
 `agent.connected` (a coding agent was connected). A person removed for good loses their feed.
 
 ## Across the apps, continued

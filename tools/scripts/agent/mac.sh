@@ -6,10 +6,6 @@
 #                                                   # simulator, screenshot each route
 #   tools/scripts/agent/mac.sh install                    # pull main on the Mac, build, sign, install on
 #                                                   # the iPhone, wait for the result
-#   tools/scripts/agent/mac.sh install-mac                # sync this tree, build OwnWing for Mac (Release),
-#                                                   # sign, put it in /Applications, open it
-#   tools/scripts/agent/mac.sh mac-shot [--route R]… [--dark]  # sync, build the Mac app (Debug), screenshot
-#                                                   # its window at each route (same routes as sim)
 #   tools/scripts/agent/mac.sh run '<command>'            # anything else, in ~/Developer/ownwing
 #   tools/scripts/agent/mac.sh tunnels                    # the ports sim tunnels, each extension's variables
 # Every step holds ~/.cache/ownwing-agent/mac.lock: parallel sessions share one Mac and simulator.
@@ -25,7 +21,7 @@
 # tools/agent/design/extensions.md). Set OWNWING_DEV_* variables yourself to sign the app in to them: every
 # one set is passed on (clients/ios/scripts/dev-sim.sh lists the core's, `mac.sh tunnels` each extension's).
 # A running Photos test server (photos-test) signs in by itself. OWNWING_DEV_RECORDING_FILE=<recording.json> (an
-# extension's answers, recorded by tools/scripts/store-listing/) is copied over for the store/<n> routes. Routes: OWNWING_DEV_ROUTE values (hub,
+# extension's answers, recorded by tools/scripts/app-listing/) is copied over for the listing/<n> routes. Routes: OWNWING_DEV_ROUTE values (hub,
 # hub/search-lease, signin, photos/home, files/recent, <extension id>/<screen>, …). Screenshots land in
 # ~/.cache/ownwing-agent/shots/.
 set -uo pipefail
@@ -95,7 +91,7 @@ ext_sync() {
 # clients/ios, packages/contracts, the extensions and this install's build settings onto the Mac's checkout
 sync_tree() {
   ssh "${KEY[@]}" "$1" 'mkdir -p ~/Developer/ownwing/clients ~/Developer/ownwing/packages' || return 1
-  rsync -az --delete -e "ssh ${KEY[*]}" --exclude build --exclude '*.xcodeproj' --exclude '.build' --exclude 'OwnWing/Info.plist' --exclude 'Mac/Info.plist' --exclude 'Mac/FileProvider-Info.plist' --exclude Config.xcconfig "$REPO/clients/ios/" "$1:Developer/ownwing/clients/ios/" || return 1
+  rsync -az --delete -e "ssh ${KEY[*]}" --exclude build --exclude '*.xcodeproj' --exclude '.build' --exclude 'OwnWing/Info.plist' --exclude Config.xcconfig "$REPO/clients/ios/" "$1:Developer/ownwing/clients/ios/" || return 1
   rsync -az --delete -e "ssh ${KEY[*]}" "$REPO/packages/contracts/" "$1:Developer/ownwing/packages/contracts/" || return 1
   ext_sync "$1" || return 1
   config "$1"
@@ -119,7 +115,7 @@ case $cmd in
       OWNWING_DEV_PHOTOS_URL=http://localhost:8097
       OWNWING_DEV_PHOTOS_COOKIE=$(cd "$REPO/apps/photos" && PHOTOS_URL=http://127.0.0.1:8097 node scripts/dev-signin.mjs 2>/dev/null | tail -1)
     fi
-    # OWNWING_DEV_RECORDING_FILE: a recording on this machine (tools/scripts/store-listing/), copied beside the build
+    # OWNWING_DEV_RECORDING_FILE: a recording on this machine (tools/scripts/app-listing/), copied beside the build
     if [ -n "${OWNWING_DEV_RECORDING_FILE:-}" ]; then
       ssh "${KEY[@]}" "$M" 'mkdir -p ~/Developer/ownwing/clients/ios/build' && scp -q "${KEY[@]}" "$OWNWING_DEV_RECORDING_FILE" "$M:Developer/ownwing/clients/ios/build/recording.json" || exit 1
       OWNWING_DEV_RECORDING_FILE=build/recording.json
@@ -147,31 +143,5 @@ case $cmd in
     done
     echo "$out"
     echo "$out" | grep -q "· done" ;;
-  install-mac)
-    # this tree, not main: the Mac app is built from what you have here (CONFIG=Debug for a Debug build).
-    # Signing needs the Mac's login session (its keychain and Xcode's account), so the script runs in Terminal there.
-    M=$(host) || exit 1; lock
-    sync_tree "$M" || exit 1
-    ssh "${KEY[@]}" "$M" "cd ~/Developer/ownwing && rm -f clients/ios/build/install-mac.log && printf '#!/bin/bash\ncd ~/Developer/ownwing && CONFIG=${CONFIG:-Release} clients/ios/scripts/install-on-mac.sh\n' > clients/ios/build/install-mac.command && chmod +x clients/ios/build/install-mac.command && open -a Terminal clients/ios/build/install-mac.command" || exit 1
-    for _ in $(seq 1 90); do
-      sleep 10
-      out=$(ssh "${KEY[@]}" "$M" 'grep -E "^·|ERROR|BUILD FAILED|error:|Permission denied|command not found|No such file" ~/Developer/ownwing/clients/ios/build/install-mac.log 2>/dev/null | tail -n 6')
-      echo "$out" | grep -qE "· done|BUILD FAILED|error:|Permission denied|command not found|No such file" && break
-    done
-    echo "$out"
-    echo "$out" | grep -q "· done" ;;
-  mac-shot)
-    M=$(host) || exit 1; lock
-    sync_tree "$M" || exit 1
-    ENVS=""
-    for v in $(compgen -v | grep '^OWNWING_DEV_'); do ENVS+="$v='${!v}' "; done
-    read -ra TUNNELS <<<"$(tunnel_args)"
-    ssh "${KEY[@]}" "${TUNNELS[@]}" "$M" \
-      "rm -rf ~/Developer/ownwing/clients/ios/build/mac-shots; cd ~/Developer/ownwing && $ENVS clients/ios/scripts/dev-mac.sh $*"
-    rc=$?
-    mkdir -p "$CACHE/mac-shots"; rm -f "$CACHE/mac-shots"/*.png
-    rsync -az -e "ssh ${KEY[*]}" "$M:Developer/ownwing/clients/ios/build/mac-shots/" "$CACHE/mac-shots/" 2>/dev/null
-    ls "$CACHE/mac-shots" 2>/dev/null | sed "s|^|$CACHE/mac-shots/|"
-    exit $rc ;;
-  *) sed -n '2,15p' "$0"; exit 2 ;;
+  *) sed -n '2,11p' "$0"; exit 2 ;;
 esac

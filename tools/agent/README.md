@@ -14,7 +14,7 @@ the product, for any contributor; an install's own notes live in `local/` (git-i
 | `memory/` | Durable facts and the project's decisions, one fact per file | The entries a tree links to |
 | `decisions/` | Architecture decisions (ADRs) with their reasons (`decisions/README.md` lists them) | Before changing structure, stack or auth |
 | `design/` | Longer designs and specs (`design/README.md` says which are current) | When a tree or skill points there |
-| `parity.md` | Web ↔ iOS feature matrix | Any feature work |
+| `parity.md` | Web ↔ iOS ↔ Android feature matrix | Any feature work |
 | `status.md` | Where things stand and what's next | Starting a session; update when you finish one |
 | `extensions.md` | Generated, git-ignored: the extensions in this checkout, each with its guide, skills and `.agents/` | When work touches an extension |
 

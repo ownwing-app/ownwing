@@ -586,13 +586,13 @@ Put the change where updates keep it (.env, or compose.override.yaml: docs/confi
     # (its compose files may need what only its up makes, a new secret for one)
     [ "$(git rev-parse HEAD)" = "$was" ] || exec "$ROOT/ownwing" update --new-code
   fi
-  # the apps added from the Store or a git address move on their own: say so once
+  # the apps added from Community apps or a git address move on their own: say so once
   local d from=
   for d in "$ROOT"/extensions/*/; do
     [ -f "$d/ownwing-extension.json" ] || continue
-    case $(ext_source "${d%/}") in store|git) from="$from $(basename "$d")" ;; esac
+    case $(ext_source "${d%/}") in community|git) from="$from $(basename "$d")" ;; esac
   done
-  [ -z "$from" ] || say "apps from the Store or a git address (${from# }): ./ownwing ext update moves them"
+  [ -z "$from" ] || say "apps from Community apps or a git address (${from# }): ./ownwing ext update moves them"
   dc pull --ignore-buildable --quiet || warn "couldn't pull every image; going on with what's here"
   cmd_up --build
 }
@@ -1047,31 +1047,31 @@ ext_asks() {
     (.ports // [] | .[] | "    publishes port \(.published) on the host (an extension should not: Caddy is the way in)")'
 }
 
-# --- the OwnWing Store ----------------------------------------------------------------------------
-# Community apps (tools/agent/design/store.md): a static index of listings (repository + an exact
+# --- Community apps ------------------------------------------------------------------------------
+# (tools/agent/design/community-apps.md): a static index of listings (repository + an exact
 # commit), searched here, cloned into extensions/<id> by `ext add <id>`, kept by `ext update`.
 
-STORE_DEFAULT_URL=https://store.ownwing.app/index.json
-STORE_REPO=ownwing-app/ownwing-store   # where `ext publish` opens its pull request
-STORE_MAX_AGE=60                       # minutes a downloaded index is used before the next fetch
-STORE_REFRESH=                         # --refresh: fetch the index now
-STORE_ID_RE='^[a-z][a-z0-9-]{1,31}$'
-STORE_PATH_RE='^(\.|[A-Za-z0-9_-][A-Za-z0-9_.-]*(/[A-Za-z0-9_-][A-Za-z0-9_.-]*)*)$'
+COMMUNITY_DEFAULT_URL=https://store.ownwing.app/index.json
+COMMUNITY_REPO=ownwing-app/ownwing-store   # where `ext publish` opens its pull request
+COMMUNITY_MAX_AGE=60                       # minutes a downloaded index is used before the next fetch
+COMMUNITY_REFRESH=                         # --refresh: fetch the index now
+COMMUNITY_ID_RE='^[a-z][a-z0-9-]{1,31}$'
+COMMUNITY_PATH_RE='^(\.|[A-Za-z0-9_-][A-Za-z0-9_.-]*(/[A-Za-z0-9_-][A-Za-z0-9_.-]*)*)$'
 
-store_url() { local u=${OWNWING_STORE_URL:-}; [ -n "$u" ] || u=$(env_get OWNWING_STORE_URL); printf '%s\n' "${u:-$STORE_DEFAULT_URL}"; }
-store_dir() { printf '%s/store\n' "$(abs_path "$(env_get OWNWING_DATA)" "$ROOT/data")"; }
+community_url() { local u=${OWNWING_COMMUNITY_APPS_URL:-}; [ -n "$u" ] || u=$(env_get OWNWING_COMMUNITY_APPS_URL); printf '%s\n' "${u:-$COMMUNITY_DEFAULT_URL}"; }
+community_dir() { printf '%s/community-apps\n' "$(abs_path "$(env_get OWNWING_DATA)" "$ROOT/data")"; }
 
-# the path of the Store's index: the cached copy when it is under an hour old, else fetched (and
+# the path of the Community apps index: the cached copy when it is under an hour old, else fetched (and
 # cached); offline, the cached copy whatever its age
-store_index() {
+community_index() {
   need_jq
   local dir url cache tmp why=
-  dir=$(store_dir); url=$(store_url); cache=$dir/index.json
-  if [ -z "$STORE_REFRESH" ] && [ -f "$cache" ] && [ "$(cat "$dir/index.url" 2>/dev/null)" = "$url" ] \
-     && [ -n "$(find "$cache" -mmin "-$STORE_MAX_AGE" 2>/dev/null)" ]; then
+  dir=$(community_dir); url=$(community_url); cache=$dir/index.json
+  if [ -z "$COMMUNITY_REFRESH" ] && [ -f "$cache" ] && [ "$(cat "$dir/index.url" 2>/dev/null)" = "$url" ] \
+     && [ -n "$(find "$cache" -mmin "-$COMMUNITY_MAX_AGE" 2>/dev/null)" ]; then
     printf '%s\n' "$cache"; return 0
   fi
-  command -v curl >/dev/null 2>&1 || die "the Store needs curl (apt install curl)."
+  command -v curl >/dev/null 2>&1 || die "Community apps need curl (apt install curl)."
   mkdir -p "$dir"
   tmp=$(mktemp "$dir/index.XXXXXX")
   if curl -fsSL --max-time 20 "$url" -o "$tmp" 2>"$tmp.err"; then
@@ -1079,81 +1079,81 @@ store_index() {
       mv "$tmp" "$cache"; rm -f "$tmp.err"; printf '%s' "$url" > "$dir/index.url"
       printf '%s\n' "$cache"; return 0
     fi
-    why="it isn't a Store index (version 1)"
+    why="it isn't a Community apps index (version 1)"
   else
     why=$(sed -n '1p' "$tmp.err" | sed 's/^curl: ([0-9]*) //')
   fi
   rm -f "$tmp" "$tmp.err"
   if [ -f "$cache" ] && [ "$(cat "$dir/index.url" 2>/dev/null)" = "$url" ]; then
-    warn "couldn't read the Store at $url ($why): using the list saved $(date -r "$cache" '+%Y-%m-%d %H:%M' 2>/dev/null || echo earlier)."
+    warn "couldn't read Community apps at $url ($why): using the list saved $(date -r "$cache" '+%Y-%m-%d %H:%M' 2>/dev/null || echo earlier)."
     printf '%s\n' "$cache"; return 0
   fi
-  die "couldn't read the Store at $url ($why). Check the connection, or OWNWING_STORE_URL."
+  die "couldn't read Community apps at $url ($why). Check the connection, or OWNWING_COMMUNITY_APPS_URL."
 }
 
-store_entry() { jq -c --arg id "$1" '[.apps[] | select(.id == $id)] | first // empty | .ref = (.ref // .commit)' "$2"; } # store_entry <id> <index>
+community_entry() { jq -c --arg id "$1" '[.apps[] | select(.id == $id)] | first // empty | .ref = (.ref // .commit)' "$2"; } # community_entry <id> <index>
 
-# a Store listing's fields are the network's word: only sane ones go on
-store_entry_ok() { # store_entry_ok <entry json>
+# a Community apps listing's fields are the network's word: only sane ones go on
+community_entry_ok() { # community_entry_ok <entry json>
   local id repo ref path
   id=$(jq -r '.id // ""' <<<"$1"); repo=$(jq -r '.repo // ""' <<<"$1"); ref=$(jq -r '.ref // ""' <<<"$1"); path=$(jq -r '.path // "."' <<<"$1")
-  printf '%s' "$id" | grep -Eq "$STORE_ID_RE" || die "the Store's listing has a bad id ($id)."
-  printf '%s' "$ref" | grep -Eq '^[0-9a-f]{40}$' || die "the Store's listing for $id has no exact commit (ref: $ref)."
-  printf '%s' "$path" | grep -Eq "$STORE_PATH_RE" || die "the Store's listing for $id has a bad path ($path)."
-  case $repo in ''|-*) die "the Store's listing for $id has no repository." ;; esac
+  printf '%s' "$id" | grep -Eq "$COMMUNITY_ID_RE" || die "the Community apps listing has a bad id ($id)."
+  printf '%s' "$ref" | grep -Eq '^[0-9a-f]{40}$' || die "the Community apps listing for $id has no exact commit (ref: $ref)."
+  printf '%s' "$path" | grep -Eq "$COMMUNITY_PATH_RE" || die "the Community apps listing for $id has a bad path ($path)."
+  case $repo in ''|-*) die "the Community apps listing for $id has no repository." ;; esac
 }
 
-store_git() { GIT_TERMINAL_PROMPT=0 git -c protocol.ext.allow=never "$@"; }
+community_git() { GIT_TERMINAL_PROMPT=0 git -c protocol.ext.allow=never "$@"; }
 
-# store_checkout <id> <repo> <ref>: the app's source at exactly <ref>, in the cache (<data>/store/src/<id>)
-store_checkout() {
-  command -v git >/dev/null 2>&1 || die "git is needed to add an app from the Store."
-  local d; d=$(store_dir)/src/$1
+# community_checkout <id> <repo> <ref>: the app's source at exactly <ref>, in the cache (<data>/community-apps/src/<id>)
+community_checkout() {
+  command -v git >/dev/null 2>&1 || die "git is needed to add an app from Community apps."
+  local d; d=$(community_dir)/src/$1
   mkdir -p "$d"
-  [ -d "$d/.git" ] || store_git -C "$d" init -q
-  store_git -C "$d" remote remove origin >/dev/null 2>&1 || true
-  store_git -C "$d" remote add origin "$2"
-  if ! store_git -C "$d" cat-file -e "$3^{commit}" 2>/dev/null; then
-    store_git -C "$d" fetch -q --depth 1 origin "$3" 2>/dev/null || store_git -C "$d" fetch -q origin 2>/dev/null || true
-    store_git -C "$d" cat-file -e "$3^{commit}" 2>/dev/null || die "couldn't get commit ${3:0:12} of $2 (is the repository public, and the commit still there?)."
+  [ -d "$d/.git" ] || community_git -C "$d" init -q
+  community_git -C "$d" remote remove origin >/dev/null 2>&1 || true
+  community_git -C "$d" remote add origin "$2"
+  if ! community_git -C "$d" cat-file -e "$3^{commit}" 2>/dev/null; then
+    community_git -C "$d" fetch -q --depth 1 origin "$3" 2>/dev/null || community_git -C "$d" fetch -q origin 2>/dev/null || true
+    community_git -C "$d" cat-file -e "$3^{commit}" 2>/dev/null || die "couldn't get commit ${3:0:12} of $2 (is the repository public, and the commit still there?)."
   fi
 }
 
-# store_tree <id> <ref> <path> <into>: its files at <ref> (the extension's folder <path> of the repository), without .git
-store_tree() {
-  local d tree=$2; d=$(store_dir)/src/$1
+# community_tree <id> <ref> <path> <into>: its files at <ref> (the extension's folder <path> of the repository), without .git
+community_tree() {
+  local d tree=$2; d=$(community_dir)/src/$1
   [ "$3" = . ] || tree=$2:$3
   mkdir -p "$4"
-  store_git -C "$d" archive "$tree" | tar -x -C "$4" || die "$3 isn't in that commit of the repository."
+  community_git -C "$d" archive "$tree" | tar -x -C "$4" || die "$3 isn't in that commit of the repository."
 }
 
-# store_record <dir> <id> <repo> <ref> <path>: where an installed app came from
-store_record() {
+# community_record <dir> <id> <repo> <ref> <path>: where an installed app came from
+community_record() {
   jq -n --arg id "$2" --arg repo "$3" --arg ref "$4" --arg path "$5" --arg at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
     '{id: $id, repo: $repo, ref: $ref, path: $path, installed_at: $at}' > "$1/.ownwing-store.json"
 }
 
-# store_fetch_app <id> <into>: the listing's commit, its extension folder, and its record, in <into>
-store_fetch_app() {
+# community_fetch_app <id> <into>: the listing's commit, its extension folder, and its record, in <into>
+community_fetch_app() {
   local idx entry repo ref path
-  idx=$(store_index)
-  entry=$(store_entry "$1" "$idx")
-  [ -n "$entry" ] || die "the Store has no app '$1' (./ownwing ext search)."
-  store_entry_ok "$entry"
+  idx=$(community_index)
+  entry=$(community_entry "$1" "$idx")
+  [ -n "$entry" ] || die "no app '$1' in Community apps (./ownwing ext search)."
+  community_entry_ok "$entry"
   repo=$(jq -r .repo <<<"$entry"); ref=$(jq -r .ref <<<"$entry"); path=$(jq -r '.path // "."' <<<"$entry")
-  say "from the OwnWing Store: $repo at ${ref:0:7}$([ "$path" = . ] || printf " (%s)" "$path")"
-  store_checkout "$1" "$repo" "$ref"
-  store_tree "$1" "$ref" "$path" "$2"
-  store_record "$2" "$1" "$repo" "$ref" "$path"
+  say "from Community apps: $repo at ${ref:0:7}$([ "$path" = . ] || printf " (%s)" "$path")"
+  community_checkout "$1" "$repo" "$ref"
+  community_tree "$1" "$ref" "$path" "$2"
+  community_record "$2" "$1" "$repo" "$ref" "$path"
 }
 
-store_search() {
+community_search() {
   local q= idx n id name summary author needs inst
   while [ $# -gt 0 ]; do
-    case $1 in --refresh) STORE_REFRESH=1 ;; -*) die "ext search [words] [--refresh]" ;; *) q="$q $1" ;; esac
+    case $1 in --refresh) COMMUNITY_REFRESH=1 ;; -*) die "ext search [words] [--refresh]" ;; *) q="$q $1" ;; esac
     shift
   done
-  idx=$(store_index)
+  idx=$(community_index)
   n=0
   while IFS=$'\t' read -r id name summary author needs; do
     n=$((n + 1))
@@ -1168,21 +1168,21 @@ store_search() {
     | sort_by(.name | ascii_downcase) | .[]
     | [.id, .name, .summary, (.author.name // ""), ((.needs // []) | join(", "))] | @tsv' "$idx")
   if [ "$n" = 0 ]; then
-    if [ -n "${q// /}" ]; then die "no app in the Store matches:${q}"; else die "the Store lists no apps yet."; fi
+    if [ -n "${q// /}" ]; then die "no app in Community apps matches:${q}"; else die "no apps in Community apps yet."; fi
   fi
   printf '\n  %s%d app%s. More: ./ownwing ext info <id>; add one: ./ownwing ext add <id>%s\n' "$D" "$n" "$([ "$n" = 1 ] || printf s)" "$N"
 }
 
-store_info() {
+community_info() {
   local id= idx entry L req
   while [ $# -gt 0 ]; do
-    case $1 in --refresh) STORE_REFRESH=1 ;; -*) die "ext info <id> [--refresh]" ;; *) id=$1 ;; esac
+    case $1 in --refresh) COMMUNITY_REFRESH=1 ;; -*) die "ext info <id> [--refresh]" ;; *) id=$1 ;; esac
     shift
   done
   [ -n "$id" ] || die "ext info <id> (./ownwing ext search)"
-  idx=$(store_index)
-  entry=$(store_entry "$id" "$idx")
-  [ -n "$entry" ] || die "the Store has no app '$id' (./ownwing ext search)."
+  idx=$(community_index)
+  entry=$(community_entry "$id" "$idx")
+  [ -n "$entry" ] || die "no app '$id' in Community apps (./ownwing ext search)."
   L='def L: if type == "array" then map(if type == "string" then . else (.id // .name // tojson) end) | join(", ") elif type == "object" then keys | join(", ") else tostring end;'
   title "$(jq -r '"\(.name)  (\(.id))" + (if .version then "  \(.version)" else "" end)' <<<"$entry")"
   jq -r '.summary, "", ((.description // "") | rtrimstr("\n") | split("\n") | map("  " + .) | join("\n"))' <<<"$entry"
@@ -1201,16 +1201,16 @@ store_info() {
   printf '\n  Add it: ./ownwing ext add %s   (shows what it asks of this machine, and asks first)\n' "$id"
 }
 
-# the app's own source or its folder: store, git (a cloned address) or local
+# the app's own source or its folder: community, git (a cloned address) or local
 ext_source() {
-  if [ -f "$1/.ownwing-store.json" ]; then echo store
+  if [ -f "$1/.ownwing-store.json" ]; then echo community
   elif [ -d "$1/.git" ]; then echo git
   else echo local; fi
 }
 
-# the Store's ref for an id, from the cached index only (nothing when there is none)
-store_cached_ref() {
-  local f; f=$(store_dir)/index.json
+# The Community apps ref for an id, from the cached index only (nothing when there is none)
+community_cached_ref() {
+  local f; f=$(community_dir)/index.json
   [ -f "$f" ] || return 0
   jq -r --arg id "$1" '[.apps[] | select(.id == $id) | (.ref // .commit)] | first // empty' "$f" 2>/dev/null || true
 }
@@ -1240,7 +1240,7 @@ ext_update() {
   local ids=() force= yes= bad= a d
   while [ $# -gt 0 ]; do
     case $1 in
-      --force) force=1 ;; --yes|-y) yes=1 ;; --refresh) STORE_REFRESH=1 ;;
+      --force) force=1 ;; --yes|-y) yes=1 ;; --refresh) COMMUNITY_REFRESH=1 ;;
       -*) die "ext update [<id>] [--force] [--yes] [--refresh]" ;;
       *) ids+=("$1") ;;
     esac
@@ -1254,7 +1254,7 @@ ext_update() {
       { [ -f "$d/.ownwing-store.json" ] || [ -d "$d/.git" ]; } && ids+=("${d#extensions/}")
     done
   fi
-  [ ${#ids[@]} -gt 0 ] || { say "nothing to update: no app here came from the Store or a git address."; return 0; }
+  [ ${#ids[@]} -gt 0 ] || { say "nothing to update: no app here came from Community apps or a git address."; return 0; }
   for a in "${ids[@]}"; do
     ext_update_one "$a" "$force" "$yes" || bad=1
   done
@@ -1268,9 +1268,9 @@ ext_update_one() {
   if [ -d "extensions/$arg" ]; then dir=extensions/$arg; else dir=$(ext_dir "$arg"); fi
   [ -d "$dir" ] || { warn "$arg isn't here (./ownwing ext list)."; return 1; }
   case $(ext_source "$dir") in
-    store) ext_update_store "$dir" "$force" "$yes" ;;
+    community) ext_update_community "$dir" "$force" "$yes" ;;
     git) ext_update_git "$dir" "$force" "$yes" ;;
-    *) say "$arg: a folder of your own, nothing to update (it didn't come from the Store or a git address)." ;;
+    *) say "$arg: a folder of your own, nothing to update (it didn't come from Community apps or a git address)." ;;
   esac
 }
 
@@ -1281,39 +1281,39 @@ ext_confirm() { # ext_confirm <question> <yes>
   case $p in y|Y|yes) return 0 ;; *) return 1 ;; esac
 }
 
-ext_update_store() { # ext_update_store <dir> <force> <yes>
+ext_update_community() { # ext_update_community <dir> <force> <yes>
   local dir=$1 force=$2 yes=$3 rec id repo ref path idx entry nrepo nref npath tmp changed oldv newv
   rec=$dir/.ownwing-store.json
   id=$(jq -r .id "$rec"); repo=$(jq -r .repo "$rec"); ref=$(jq -r .ref "$rec"); path=$(jq -r '.path // "."' "$rec")
-  idx=$(store_index)
-  entry=$(store_entry "$id" "$idx")
-  [ -n "$entry" ] || { warn "$id is no longer listed in the Store: it stays as it is."; return 0; }
-  store_entry_ok "$entry"
+  idx=$(community_index)
+  entry=$(community_entry "$id" "$idx")
+  [ -n "$entry" ] || { warn "$id is no longer listed in Community apps: it stays as it is."; return 0; }
+  community_entry_ok "$entry"
   nrepo=$(jq -r .repo <<<"$entry"); nref=$(jq -r .ref <<<"$entry"); npath=$(jq -r '.path // "."' <<<"$entry")
   if [ "$nref" = "$ref" ] && [ "$nrepo" = "$repo" ] && [ "$npath" = "$path" ]; then
     good "$id is up to date (${ref:0:7})"; return 0
   fi
   tmp=$(mktemp -d "$ROOT/extensions/.incoming-XXXXXX"); CLEANUP=$tmp
   # local changes: the folder against the commit it was installed from
-  store_checkout "$id" "$repo" "$ref"
-  store_tree "$id" "$ref" "$path" "$tmp/old"
+  community_checkout "$id" "$repo" "$ref"
+  community_tree "$id" "$ref" "$path" "$tmp/old"
   changed=$(diff -rq -x .ownwing-store.json "$tmp/old" "$dir" || true)
   if [ -n "$changed" ] && [ -z "$force" ]; then
     printf '%s\n' "$changed" | sed 's/^/  /' >&2
     warn "$id has local changes (above): updating would overwrite them. Keep them and stay on ${ref:0:7}, or run ./ownwing ext update $id --force."
     rm -rf "$tmp"; CLEANUP=; return 1
   fi
-  store_checkout "$id" "$nrepo" "$nref"
-  store_tree "$id" "$nref" "$npath" "$tmp/new"
+  community_checkout "$id" "$nrepo" "$nref"
+  community_tree "$id" "$nref" "$npath" "$tmp/new"
   [ -f "$tmp/new/ownwing-extension.json" ] || die "$id at ${nref:0:7} has no ownwing-extension.json in $npath."
   ext_check "$tmp/new" >/dev/null
   [ "$(jq -r .id "$tmp/new/ownwing-extension.json")" = "$id" ] || die "$id at ${nref:0:7} says it is another app (its manifest id)."
   oldv=$(jq -r .version "$dir/ownwing-extension.json"); newv=$(jq -r .version "$tmp/new/ownwing-extension.json")
   title "$id: $oldv (${ref:0:7}) -> $newv (${nref:0:7})"
   # (the cache holds shallow commits: the history between the two is fetched to show it)
-  [ "$nrepo" != "$repo" ] || store_git -C "$(store_dir)/src/$id" fetch -q --unshallow origin >/dev/null 2>&1 || true
-  if [ "$nrepo" = "$repo" ] && store_git -C "$(store_dir)/src/$id" merge-base --is-ancestor "$ref" "$nref" 2>/dev/null; then
-    store_git -C "$(store_dir)/src/$id" log --oneline -n 30 "$ref..$nref" -- "$npath" | sed 's/^/  /'
+  [ "$nrepo" != "$repo" ] || community_git -C "$(community_dir)/src/$id" fetch -q --unshallow origin >/dev/null 2>&1 || true
+  if [ "$nrepo" = "$repo" ] && community_git -C "$(community_dir)/src/$id" merge-base --is-ancestor "$ref" "$nref" 2>/dev/null; then
+    community_git -C "$(community_dir)/src/$id" log --oneline -n 30 "$ref..$nref" -- "$npath" | sed 's/^/  /'
   else
     say "its history can't be compared with the version you have (another repository, or rewritten)."
   fi
@@ -1321,7 +1321,7 @@ ext_update_store() { # ext_update_store <dir> <force> <yes>
   ext_review "$dir" "$tmp/new"
   ext_confirm "Update $id?" "$yes" || { rm -rf "$tmp"; CLEANUP=; warn "$id: nothing changed."; return 1; }
   rm -rf "$dir"; mv "$tmp/new" "$dir"; rm -rf "$tmp"; CLEANUP=
-  store_record "$dir" "$id" "$nrepo" "$nref" "$npath"
+  community_record "$dir" "$id" "$nrepo" "$nref" "$npath"
   good "$id is now at ${nref:0:7} ($dir)"
   if ext_ids | grep -qx "$id"; then ext_refresh "$dir" "$id"; fi
 }
@@ -1335,7 +1335,7 @@ ext_update_git() { # ext_update_git <dir> <force> <yes>
     warn "$id has local changes (above): pulling could overwrite them. Commit or stash them there, or run ./ownwing ext update $id --force."
     return 1
   fi
-  store_git -C "$dir" fetch -q || { warn "$id: couldn't fetch its git address."; return 1; }
+  community_git -C "$dir" fetch -q || { warn "$id: couldn't fetch its git address."; return 1; }
   old=$(git -C "$dir" rev-parse HEAD)
   up=$(git -C "$dir" rev-parse -q --verify '@{u}' 2>/dev/null) || { warn "$id: its checkout follows no branch."; return 1; }
   [ "$old" != "$up" ] || { good "$id is up to date (${old:0:7})"; return 0; }
@@ -1371,8 +1371,8 @@ license_of() {
   esac
 }
 
-# the Store's `needs` for a compose file: what its services ask beyond their own container and data
-store_needs() { # store_needs <compose file> <id>
+# The Community apps `needs` for a compose file: what its services ask beyond their own container and data
+community_needs() { # community_needs <compose file> <id>
   local envf=$ENV_FILE users
   [ -f "$envf" ] || envf=$EXAMPLE
   users=$(env_get OWNWING_USERS "$envf")
@@ -1416,7 +1416,7 @@ ext_publish() {
   listing=$dir/store/listing.json
 
   # where it lives: a public repository, at a commit that is pushed
-  top=$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null) || die "$dir isn't in a git repository: git init, commit, and push it to GitHub, GitLab or Codeberg first. The Store lists a public repository at an exact commit."
+  top=$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null) || die "$dir isn't in a git repository: git init, commit, and push it to GitHub, GitLab or Codeberg first. Community apps lists a public repository at an exact commit."
   top=$(cd "$top" && pwd -P)
   url=$(git -C "$top" remote get-url origin 2>/dev/null) || die "the repository has no remote called origin: push it to GitHub, GitLab or Codeberg first."
   repo=$(printf '%s' "$url" | sed -E 's#^git@([^:]+):#https://\1/#; s#^ssh://git@([^/]+)/#https://\1/#; s#\.git$##; s#/$##')
@@ -1424,7 +1424,7 @@ ext_publish() {
     || die "the remote $url isn't a public GitHub, GitLab or Codeberg repository."
   ref=$(git -C "$top" rev-parse HEAD)
   [ -z "$(git -C "$dir" status --porcelain -uno -- .)" ] || die "$dir has uncommitted changes: commit them first (the listing pins a commit)."
-  [ -n "$(git -C "$top" branch -r --contains "$ref" 2>/dev/null)" ] || die "commit ${ref:0:7} isn't pushed to origin yet: git push, then run this again (the Store's checks clone it)."
+  [ -n "$(git -C "$top" branch -r --contains "$ref" 2>/dev/null)" ] || die "commit ${ref:0:7} isn't pushed to origin yet: git push, then run this again (the Community apps checks clone it)."
   rel=${dir#"$top"}; rel=${rel#/}; rel=${rel:-.}
 
   # the licence
@@ -1435,7 +1435,7 @@ ext_publish() {
     [ -n "$license" ] || die "no open-source licence found (a LICENSE file with MIT, Apache-2.0, BSD, ISC, MPL-2.0 or Unlicense text). Add one, or name its SPDX id: --license GPL-3.0-or-later."
   fi
   case " MIT MIT-0 Apache-2.0 BSD-2-Clause BSD-3-Clause ISC 0BSD Zlib Unlicense MPL-2.0 EUPL-1.2 BSL-1.0 GPL-2.0-only GPL-2.0-or-later GPL-3.0-only GPL-3.0-or-later LGPL-2.1-only LGPL-2.1-or-later LGPL-3.0-only LGPL-3.0-or-later AGPL-3.0-only AGPL-3.0-or-later " in
-    *" $license "*) ;; *) die "$license isn't an OSI-approved licence the Store lists (SPDX ids: MIT, Apache-2.0, GPL-3.0-or-later, …)." ;;
+    *" $license "*) ;; *) die "$license isn't an OSI-approved licence Community apps accepts (SPDX ids: MIT, Apache-2.0, GPL-3.0-or-later, …)." ;;
   esac
 
   # the listing: from the manifest, its store/listing.json (checked above) and git, nothing typed twice; its
@@ -1447,7 +1447,7 @@ ext_publish() {
   if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then gh_login=$(gh api user -q .login 2>/dev/null || true); fi
   author=$(git -C "$top" config user.name 2>/dev/null || true); author=${author:-${gh_login:-$(printf '%s' "$repo" | cut -d/ -f4)}}
   [ -n "$gh_login" ] || case $repo in https://github.com/*) gh_login=$(printf '%s' "$repo" | cut -d/ -f4) ;; esac
-  needs=$(store_needs "$dir/compose.yaml" "$(jq -r .id "$man")" | paste -sd, - | sed 's/,/, /g')
+  needs=$(community_needs "$dir/compose.yaml" "$(jq -r .id "$man")" | paste -sd, - | sed 's/,/, /g')
 
   local file id
   id=$(jq -r .id "$man")
@@ -1469,37 +1469,37 @@ ext_publish() {
   [ -n "$needs" ] || printf '  %s(it asks nothing beyond its own container and data: no "needs")%s\n' "$D" "$N"
 
   if [ -z "$print" ] && command -v gh >/dev/null 2>&1 && [ -n "$gh_login" ] && gh auth status >/dev/null 2>&1; then
-    ext_confirm "Fork $STORE_REPO and open a pull request with this listing?" "$yes" || die "nothing sent."
+    ext_confirm "Fork $COMMUNITY_REPO and open a pull request with this listing?" "$yes" || die "nothing sent."
     local work branch existing kind idx
     work=$(mktemp -d); CLEANUP=$work
-    gh repo fork "$STORE_REPO" --clone=false >/dev/null 2>&1 || true
-    gh repo sync "$gh_login/${STORE_REPO#*/}" -b main >/dev/null 2>&1 || true
-    gh repo clone "$gh_login/${STORE_REPO#*/}" "$work/store" -- -q --depth 1 || die "couldn't clone your fork $gh_login/${STORE_REPO#*/}."
-    idx=$(store_index 2>/dev/null) || idx=
-    existing=; [ -z "$idx" ] || existing=$(store_entry "$id" "$idx")
+    gh repo fork "$COMMUNITY_REPO" --clone=false >/dev/null 2>&1 || true
+    gh repo sync "$gh_login/${COMMUNITY_REPO#*/}" -b main >/dev/null 2>&1 || true
+    gh repo clone "$gh_login/${COMMUNITY_REPO#*/}" "$work/listings" -- -q --depth 1 || die "couldn't clone your fork $gh_login/${COMMUNITY_REPO#*/}."
+    idx=$(community_index 2>/dev/null) || idx=
+    existing=; [ -z "$idx" ] || existing=$(community_entry "$id" "$idx")
     kind=Add; [ -z "$existing" ] || kind=Update
     branch=$(printf '%s-%s' "$(printf '%s' "$kind" | tr '[:upper:]' '[:lower:]')" "$id")-${ref:0:7}
-    git -C "$work/store" checkout -q -b "$branch"
-    mkdir -p "$work/store/apps/$id"
-    printf '%s\n' "$file" > "$work/store/apps/$id/app.yml"
-    git -C "$work/store" add "apps/$id/app.yml"
-    if git -C "$work/store" config user.name >/dev/null 2>&1 && git -C "$work/store" config user.email >/dev/null 2>&1; then
-      git -C "$work/store" commit -q -m "$kind $name (${ref:0:7})"
+    git -C "$work/listings" checkout -q -b "$branch"
+    mkdir -p "$work/listings/apps/$id"
+    printf '%s\n' "$file" > "$work/listings/apps/$id/app.yml"
+    git -C "$work/listings" add "apps/$id/app.yml"
+    if git -C "$work/listings" config user.name >/dev/null 2>&1 && git -C "$work/listings" config user.email >/dev/null 2>&1; then
+      git -C "$work/listings" commit -q -m "$kind $name (${ref:0:7})"
     else
-      git -C "$work/store" -c user.name="$gh_login" -c user.email="$gh_login@users.noreply.github.com" commit -q -m "$kind $name (${ref:0:7})"
+      git -C "$work/listings" -c user.name="$gh_login" -c user.email="$gh_login@users.noreply.github.com" commit -q -m "$kind $name (${ref:0:7})"
     fi
-    git -C "$work/store" push -q origin "$branch" || die "couldn't push to your fork."
-    gh pr create --repo "$STORE_REPO" --head "$gh_login:$branch" --base main --title "$kind $name (${ref:0:7})" \
+    git -C "$work/listings" push -q origin "$branch" || die "couldn't push to your fork."
+    gh pr create --repo "$COMMUNITY_REPO" --head "$gh_login:$branch" --base main --title "$kind $name (${ref:0:7})" \
       --body "$(printf 'Lists **%s** (`%s`) from %s at `%s`%s.\n\nLicence: %s. Asks for: %s.\n\nOpened by `./ownwing ext publish`.' "$name" "$id" "$repo" "${ref:0:12}" "$([ "$rel" = . ] || printf ' (in `%s`)' "$rel")" "$license" "${needs:-nothing beyond its own container and data}")" \
       || die "the branch $branch is pushed to your fork, but the pull request wasn't opened: open it on GitHub."
     rm -rf "$work"; CLEANUP=
-    good "pull request opened: the Store's checks run on it, then a maintainer reviews it."
+    good "pull request opened: the Community apps checks run on it, then a maintainer reviews it."
   else
     title "To list it (by hand)"
     cat <<EOF
-  1. Fork https://github.com/$STORE_REPO (GitHub: Fork).
+  1. Fork https://github.com/$COMMUNITY_REPO (GitHub: Fork).
   2. In your fork add apps/$id/app.yml with the listing above.
-  3. Open a pull request to $STORE_REPO. Its checks clone your repository at that commit,
+  3. Open a pull request to $COMMUNITY_REPO. Its checks clone your repository at that commit,
      validate the manifest, run ./ownwing ext check and read what the app asks for; a maintainer merges.
   With the GitHub CLI (gh auth login) this command does all of it: ./ownwing ext publish
 EOF
@@ -1510,8 +1510,8 @@ cmd_ext() {
   local sub=${1:-list}; shift || true
   case $sub in
     add) ext_add "$@" ;;
-    search) store_search "$@" ;;
-    info) store_info "$@" ;;
+    search) community_search "$@" ;;
+    info) community_info "$@" ;;
     update|upgrade) ext_update "$@" ;;
     publish) ext_publish "$@" ;;
     list|ls) ext_list ;;
@@ -1592,24 +1592,24 @@ ext_check() {
   good "$dir: $(jq -r '"\(.name) \(.version)"' "$dir/ownwing-extension.json")"
 }
 
-# its Store listing (store/listing.json and its pictures, the ownwing-store-listing skill): `warn` prints what is
-# missing or stale, `strict` refuses it (ext publish: the Store shows it)
+# its listing (store/listing.json and its pictures, the ownwing-app-listing skill): `warn` prints what is
+# missing or stale, `strict` refuses it (ext publish: Community apps shows it)
 ext_listing() {
   local dir=${1:?} mode=${2:-warn} out
-  command -v python3 >/dev/null 2>&1 || { [ "$mode" = warn ] && return 0; die "python3 is needed to check the Store listing."; }
-  if out=$(python3 "$ROOT/tools/scripts/store-listing/listing.py" check "$dir" 2>&1 >/dev/null); then return 0; fi
+  command -v python3 >/dev/null 2>&1 || { [ "$mode" = warn ] && return 0; die "python3 is needed to check the app's listing."; }
+  if out=$(python3 "$ROOT/tools/scripts/app-listing/listing.py" check "$dir" 2>&1 >/dev/null); then return 0; fi
   if [ "$mode" = warn ]; then
     printf '%s\n' "$out" | while IFS= read -r l; do warn "$l"; done
     return 0
   fi
   printf '%s\n' "$out" | sed 's/^/  /' >&2
-  die "its Store listing isn't ready (above): ask your agent to make it (the ownwing-store-listing skill), commit and push it, then publish."
+  die "its listing isn't ready (above): ask your agent to make it (the ownwing-app-listing skill), commit and push it, then publish."
 }
 
 ext_add() {
-  local src= yes= tmp= dir id p svc reserved store=
-  while [ $# -gt 0 ]; do case $1 in --yes|-y) yes=1 ;; --refresh) STORE_REFRESH=1 ;; *) src=$1 ;; esac; shift; done
-  [ -n "$src" ] || die "ext add <store id | folder | git url>  (./ownwing ext search: the Store's apps)"
+  local src= yes= tmp= dir id p svc reserved listed=
+  while [ $# -gt 0 ]; do case $1 in --yes|-y) yes=1 ;; --refresh) COMMUNITY_REFRESH=1 ;; *) src=$1 ;; esac; shift; done
+  [ -n "$src" ] || die "ext add <id | folder | git url>  (./ownwing ext search: Community apps)"
   need_docker; need_jq; load
   [ -t 0 ] || [ -n "$yes" ] || die "ext add needs a terminal to ask before adding (or --yes once you've read what it asks)."
 
@@ -1623,14 +1623,14 @@ ext_add() {
       git clone -q --depth 1 "$src" "$tmp" || die "couldn't clone $src."
       dir=$tmp ;;
     *)
-      # a name with no / that isn't a folder here is an app of the Store; one in extensions/ is used in place
+      # a name with no / that isn't a folder here is an app of Community apps; one in extensions/ is used in place
       if [ ! -d "$src" ] && [ "${src#*/}" = "$src" ]; then
         if [ -d "$ROOT/extensions/$src" ]; then src=extensions/$src
         else
-          store=$src
+          listed=$src
           tmp=$(mktemp -d "$ROOT/extensions/.incoming-XXXXXX")
           CLEANUP=$tmp
-          store_fetch_app "$store" "$tmp"
+          community_fetch_app "$listed" "$tmp"
           src=$tmp
         fi
       fi
@@ -1639,7 +1639,7 @@ ext_add() {
   esac
   ext_check "$dir" >/dev/null
   id=$(jq -r .id "$dir/ownwing-extension.json")
-  [ -z "$store" ] || [ "$id" = "$store" ] || die "the Store lists $store, but its manifest says the id is $id."
+  [ -z "$listed" ] || [ "$id" = "$listed" ] || die "Community apps lists $listed, but its manifest says the id is $id."
   reserved=" id ownwing caddy photos photos-ml files notes calendar reminders contacts mcp www "
   case $reserved in *" $id "*) die "the id $id belongs to OwnWing itself: choose another one in the manifest." ;; esac
   case $reserved in *" $(jq -r .host "$dir/ownwing-extension.json") "*) die "the host $(jq -r .host "$dir/ownwing-extension.json") belongs to OwnWing itself." ;; esac
@@ -1749,16 +1749,16 @@ ext_remove() {
 ext_list() {
   load
   local e f d state src latest
-  [ -n "$(ext_dirs)" ] || { say "no extensions yet: ./ownwing ext search, then ./ownwing ext add <store id | folder | git url>"; return 0; }
+  [ -n "$(ext_dirs)" ] || { say "no extensions yet: ./ownwing ext search, then ./ownwing ext add <id | folder | git url>"; return 0; }
   need_jq
   for e in $(ext_ids); do
     d=$(ext_dir "$e"); f=$d/ownwing-extension.json
     state=$(dc ps -a --format '{{.State}} {{.Health}}' "$(jq -r '.service | split(":")[0]' "$f")" 2>/dev/null | head -n 1 || true)
-    # where it came from; an update is known from the Store's list as last fetched (no network here)
+    # where it came from; an update is known from the Community apps index as last fetched (no network here)
     src=$(ext_source "$d")
-    if [ "$src" = store ]; then
-      latest=$(store_cached_ref "$e")
-      [ -z "$latest" ] || [ "$latest" = "$(jq -r .ref "$d/.ownwing-store.json")" ] || src="store, update"
+    if [ "$src" = community ]; then
+      latest=$(community_cached_ref "$e")
+      [ -z "$latest" ] || [ "$latest" = "$(jq -r .ref "$d/.ownwing-store.json")" ] || src="community, update"
     fi
     printf '  %-12s %-24s %-8s %-14s %-40s %s\n' "$e" "$(jq -r .name "$f")" "$(jq -r .version "$f")" "$src" "$(url_of "$e" "$(ext_label "$e")")" "${state:-not running}"
   done
@@ -1823,10 +1823,10 @@ ${B}OwnWing${N}: your agentic private cloud, on your own machine.
   ./ownwing setup-link         a new one-time link to create the owner's account
   ./ownwing doctor             check Docker, Compose, ports, disk and names
   ./ownwing demo [--user N]    made-up photos, files, events, contacts, notes (a new install only)
-  ./ownwing ext search [words]         the OwnWing Store's community apps (./ownwing ext info <id>: one app)
-  ./ownwing ext add <id|folder|url>    add an app: a Store id, a folder or a git address (shows what it asks for first)
-  ./ownwing ext update [<id>]          move Store and git-address apps to their newest version (shows what changes; --force over local edits)
-  ./ownwing ext publish [<folder>]     list your app in the Store: checks it and its listing, then opens a pull request (needs gh)
+  ./ownwing ext search [words]         Community apps: apps people built (./ownwing ext info <id>: one app)
+  ./ownwing ext add <id|folder|url>    add an app: a Community apps id, a folder or a git address (shows what it asks for first)
+  ./ownwing ext update [<id>]          move Community and git-address apps to their newest version (shows what changes; --force over local edits)
+  ./ownwing ext publish [<folder>]     list your app in Community apps: checks it and its listing, then opens a pull request (needs gh)
   ./ownwing ext list | remove <id> | check <folder>
   ./ownwing ext new <id> [--name N] [--color #RRGGBB] [--ios]   a new extension, from Pomodoro (to develop)
   ./ownwing ext preview <id|folder> [--target URL] [--port N]   its adaptive screens, drawn on the web, against its dev server

@@ -20,16 +20,6 @@ struct SelectionBar: View {
     var chosen: [TimelineItem] { items.filter { selection.contains($0.id) } }
 
     var body: some View {
-        #if os(macOS)
-        // the Mac: one bar along the window's bottom edge, the count first, the actions as push buttons
-        HStack(spacing: 8) {
-            title.font(.headline)
-            selectAll.buttonStyle(.link)
-            Spacer(minLength: 12)
-            actionButtons.disabled(selection.isEmpty)
-        }
-        .modifier(BarPlacement())
-        #else
         VStack(spacing: 10) {
             HStack {
                 title.font(.system(size: 15, weight: .semibold))
@@ -40,7 +30,6 @@ struct SelectionBar: View {
                 .disabled(selection.isEmpty)
         }
         .modifier(BarPlacement())
-        #endif
     }
 
     var title: Text {
@@ -65,27 +54,16 @@ struct SelectionBar: View {
             bar(t("ios.photos.trash", "Trash"), "trash", role: .destructive) { actions.trash(ids, then: done) }
             Menu { more } label: { item(t("ios.photos.more", "More"), "ellipsis.circle") }
                 .disabled(selection.isEmpty)
-                #if os(macOS)
-                .fixedSize()
-                #endif
         }
     }
 
-    /// The iPhone's floating glass panel; on the Mac a bar along the window's bottom edge (§ 11: no floating bars).
+    /// The floating glass panel.
     private struct BarPlacement: ViewModifier {
         func body(content: Content) -> some View {
-            #if os(macOS)
-            content
-                .padding(.horizontal, Metrics.gutter).padding(.vertical, 8)
-                .frame(maxWidth: .infinity)
-                .background(.bar)
-                .overlay(alignment: .top) { Divider() }
-            #else
             content
                 .padding(.horizontal, 16).padding(.vertical, 12)
                 .glassEffect(.regular, in: RoundedRectangle(cornerRadius: PhotosTokens.rSheet, style: .continuous))
                 .padding(.horizontal, 12).padding(.bottom, 6)
-            #endif
         }
     }
 
@@ -132,27 +110,14 @@ struct SelectionBar: View {
     }
 
     @ViewBuilder func bar(_ title: String, _ symbol: String, role: ButtonRole? = nil, _ action: @escaping () -> Void) -> some View {
-        #if os(macOS)
-        Button(role: role, action: action) { item(title, symbol) }
-            .buttonStyle(.bordered)
-        #else
         Button(role: role, action: action) { item(title, symbol) }
             .foregroundStyle(role == .destructive ? PhotosTokens.danger : PhotosTokens.ink)
-        #endif
     }
 
-    @ViewBuilder func item(_ title: String, _ symbol: String) -> some View {
-        #if os(macOS)
-        Label(title, systemImage: symbol)
-        #else
-        phoneItem(title, symbol)
-        #endif
-    }
-
-    func phoneItem(_ title: String, _ symbol: String) -> some View {
+    func item(_ title: String, _ symbol: String) -> some View {
         VStack(spacing: 4) {
-            Image(systemName: symbol).font(.system(size: Metrics.type(19), weight: .medium)).frame(height: 24)
-            Text(title).font(.system(size: Metrics.type(11), weight: .medium))
+            Image(systemName: symbol).font(.system(size: 19, weight: .medium)).frame(height: 24)
+            Text(title).font(.system(size: 11, weight: .medium))
         }
         .frame(maxWidth: .infinity)
         .contentShape(Rectangle())

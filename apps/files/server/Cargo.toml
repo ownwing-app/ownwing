@@ -1,6 +1,6 @@
 [package]
 name = "files"
-version = "0.1.1"
+version = "0.2.0"
 license = "MIT"
 edition = "2024"
 description = "Files: OwnWing's drive, on each person's own folder of plain files"

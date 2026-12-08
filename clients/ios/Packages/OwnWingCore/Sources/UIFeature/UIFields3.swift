@@ -1,8 +1,6 @@
 import SwiftUI
 import PhotosUI
-#if os(iOS)
 import VisionKit
-#endif
 import AVFoundation
 import UniformTypeIdentifiers
 import OwnWingCore
@@ -23,7 +21,6 @@ struct UISecretField: View {
     @Binding var text: String
     @State private var shown = false
 
-    #if os(iOS)
     private var contentType: UITextContentType? {
         switch autocomplete {
         case "current-password": return .password
@@ -32,7 +29,6 @@ struct UISecretField: View {
         default: return .newPassword
         }
     }
-    #endif
 
     var body: some View {
         LabeledContent(label) {
@@ -40,9 +36,7 @@ struct UISecretField: View {
                 Group {
                     if shown { TextField(placeholder, text: $text) } else { SecureField(placeholder, text: $text) }
                 }
-                #if os(iOS)
                 .textContentType(contentType)
-                #endif
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .keyboardType(autocomplete == "one-time-code" ? .numberPad : .default)
@@ -345,20 +339,19 @@ enum UICapture {
     }
 
     /// One camera photo as JPEG (a HEIC original is converted by drawing it).
-    static func photo(_ image: PlatformImage) -> UICaptured? {
+    static func photo(_ image: UIImage) -> UICaptured? {
         guard let data = image.jpegData(compressionQuality: 0.9) else { return nil }
         return UICaptured(name: "Photo \(stamp()).jpg", type: "image/jpeg", data: data)
     }
 
     /// The scanned pages: all in one PDF (`application/pdf`), or one JPEG each.
-    static func scan(_ pages: [PlatformImage], format: String) -> [UICaptured] {
+    static func scan(_ pages: [UIImage], format: String) -> [UICaptured] {
         let stamp = stamp()
         if format == "jpeg" {
             return pages.enumerated().compactMap { i, img in
                 img.jpegData(compressionQuality: 0.85).map { UICaptured(name: "Scan \(stamp)\(pages.count > 1 ? " \(i + 1)" : "").jpg", type: "image/jpeg", data: $0) }
             }
         }
-        #if os(iOS)
         guard !pages.isEmpty else { return [] }
         let data = UIGraphicsPDFRenderer(bounds: CGRect(origin: .zero, size: pages[0].size)).pdfData { ctx in
             for img in pages {
@@ -368,24 +361,13 @@ enum UICapture {
             }
         }
         return [UICaptured(name: "Scan \(stamp).pdf", type: "application/pdf", data: data)]
-        #else
-        return []
-        #endif
     }
 
-    #if os(iOS)
     static var cameraAvailable: Bool { UIImagePickerController.isSourceTypeAvailable(.camera) }
     static var cameraRefused: Bool { [.denied, .restricted].contains(AVCaptureDevice.authorizationStatus(for: .video)) }
     static var scannerAvailable: Bool { VNDocumentCameraViewController.isSupported }
-    #else
-    // a Mac has no document camera and no capture sheet: the photo field offers the library only
-    static var cameraAvailable: Bool { false }
-    static var cameraRefused: Bool { false }
-    static var scannerAvailable: Bool { false }
-    #endif
 }
 
-#if os(iOS)
 /// `UIImagePickerController` on the camera: one photo.
 struct UICameraView: UIViewControllerRepresentable {
     let done: (UIImage?) -> Void
@@ -425,16 +407,3 @@ struct UIScannerView: UIViewControllerRepresentable {
         func documentCameraViewController(_ controller: VNDocumentCameraViewController, didFailWithError error: Error) { done(nil) }
     }
 }
-#else
-/// Never shown on the Mac (`cameraAvailable` is false); keeps the field's one code path.
-struct UICameraView: View {
-    let done: (PlatformImage?) -> Void
-    var body: some View { Color.clear.onAppear { done(nil) } }
-}
-
-/// Never shown on the Mac (`scannerAvailable` is false).
-struct UIScannerView: View {
-    let done: ([PlatformImage]?) -> Void
-    var body: some View { Color.clear.onAppear { done(nil) } }
-}
-#endif

@@ -1,4 +1,4 @@
-# OwnWing's brand on the web (and the Mac, § 11): the guide to replicate it
+# OwnWing's brand on the web: the guide to replicate it
 
 Read first for **any** web screen: a core app's page, an extension's web, the adaptive renderer
 (`packages/sdk/react`), a brand page. Everything here is measured from the apps as they run (OwnWing
@@ -472,79 +472,6 @@ the system font, `.tint` of the accent, a native tab bar. Android is Material 3 
 `Space` in `clients/android/app/src/main/java/app/ownwing/ui/Theme.kt`, the theme's `primary` for the
 accent. Neither copies the web's colours or pills; all three are compared side by side (home.md § Look
 at it).
-
-## 11. The Mac: a first-party Mac app
-
-**The full rules, sourced from Apple's macOS HIG and WWDC25: [macos.md](macos.md).** This section is their summary
-and the shared levers. The Mac app (decision 0018) draws every screen from the iPhone's SwiftUI, so this is how
-those screens become a Mac app: the same places, groups, rows and words, laid out the way Finder, Mail, Notes, Photos, Calendar,
-Contacts, Reminders and System Settings lay them out (Apple's Human Interface Guidelines for macOS). Never the
-iPhone's measures stretched across a window. Where a screen must differ, it says so with `Platform.isMac` /
-`#if os(macOS)` or a shared lever below, never by degrading the iPhone.
-
-**The shared levers** (OwnWingUI; use them before writing a Mac branch in a screen):
-
-| Lever | iPhone | Mac |
-|---|---|---|
-| `Metrics.type(n)` around every literal size (`.system(size: Metrics.type(15))`) | n | Apple's mapping: ×0.77 from 13 up (17 → 13, 15 → 11.5, 22 → 17, 34 → 26), 10 for 10–12, smaller stays |
-| Text styles (`.body`, `.headline`, `.subheadline`, `.caption`, `.title`) | iOS sizes | the Mac's own (body 13, headline 13 semibold, subheadline 11, title 22, largeTitle 26): prefer them |
-| `GroupedList { Section … }` | `List` `.insetGrouped` | `Form` `.formStyle(.grouped)`: System Settings' boxed groups |
-| `Metrics.cardRadius / cardPadding / gap / controlRadius / gutter / controlHeight` | 24 / 20 / 16 / 14 / 16 / 50 | 12 / 14 / 12 / 6 / 20 / 28 |
-| `SegmentedPicker` | OwnWing's 40 pt capsule | the system's segmented control (22 pt) |
-| `Platform.swift` shims | the iPhone's modifiers | a Mac window's: inline titles, a large sheet for a full-screen cover, toolbar placements |
-
-**The window.**
-- **Sidebar**: the system's source list (`List` `.listStyle(.sidebar)`; its row size follows the person's
-  Sidebar icon size setting, never forced), 220 wide, section headers in the system's small secondary style
-  ("Workspace", "More apps"), the selection the system's accent capsule, floating as Liquid Glass over the
-  content (`glassEffect`; never an `NSVisualEffectView` sidebar material, which blocks the glass). Hidden and
-  shown with the toolbar's sidebar button and View › Hide Sidebar (⌃⌘S).
-- **Toolbar**: the unified title-bar toolbar. The place's title at its leading edge (`navigationTitle`, under
-  15 characters, a `navigationSubtitle` for a count or a path); items are borderless symbols the system groups
-  on glass (at most three groups, `ToolbarSpacer` between them, labels in the system colour, not a module's
-  accent; one prominent primary action last); every item also a menu command; search is the toolbar's field at the trailing end
-  (`.searchable(placement: .toolbar)`; Home's search across the apps is that field on the Mac). An app's tabs
-  sit in the toolbar's centre as a segmented control (`TabView`), never a bar along the bottom.
-- **No floating bars over content**: an accessory or a selection bar is a bar along the window's bottom edge
-  (`safeAreaInset`), 8 inside, the system's material.
-
-**Content.**
-- **Margins**: 20 from the window's edges and between unrelated groups, 8 between related controls, 12
-  between a label and its control. A centred column (Home, Settings panes) is at most 720 wide.
-- **Lists**: a list of things (files, contacts, reminders, notes) is the Mac's list, full width, no inset
-  cards: single-line rows 28 pt (a 16–20 pt icon), two-line rows 40–44 pt (13 pt title, 11 pt secondary),
-  separators inset to the text, the selection the system's (a list that selects uses `List(selection:)`).
-  A section header is 11 pt semibold secondary, never a 17 pt title. A list never sits under the toolbar:
-  its first row and its header start below it, nothing clipped.
-- **Settings-like screens** are `GroupedList` (a grouped `Form`): a row is 13 pt with its control at the
-  trailing edge (a switch `.toggleStyle(.switch)` `.controlSize(.small)`, a pop-up `Picker`, a value in
-  secondary text), an `IconChip` of 20 pt; a footer is 11 pt secondary under its box.
-- **Controls**: the Mac's sizes. Buttons are push buttons (`.bordered`, `.borderedProminent` for the one
-  default action, `.controlSize(.regular)` or `.large` for a page's main action, 28 pt at most); fields are
-  the Mac's (`.textFieldStyle(.roundedBorder)` in forms, or the screen's own well at `Metrics.controlHeight`);
-  nothing is 50 pt tall.
-- **Type**: 13 body, 11 secondary, 10 small; titles 17 (a section in content), 22 (a page), 26 (a hero such
-  as Home's greeting is the one exception, larger). Never the iPhone's 15–17 pt for body text.
-- **Cards** (Home's bento and app cards): radius 12, 14 inside, 12 apart.
-- **Sheets**: the Mac's sheets, 420–560 wide for a form, the content's height, 20 inside; Cancel and the
-  default action at the bottom trailing (`.cancellationAction`, `.confirmationAction`, Return and Escape); a
-  full-screen thing (the photo viewer) is a large sheet (`macCover()`, 820 × 600 at least).
-- **Popovers and menus**: the system's; menus never hold more than a screen's worth of items.
-- **Empty states**: `ContentUnavailableView` (or `MessageView`) centred in the content area, 13 pt.
-- **Hover, focus, keyboard**: rows and buttons show the system's hover and focus ring; Return opens,
-  Delete removes (with Undo), ⌘F searches, arrows move in lists and the viewer, Escape closes.
-- **Light and dark** follow the person's choice (Settings › Appearance); the content background is the
-  window's (`Palette.bg` maps to the Mac's window background), the sidebar's its vibrancy.
-- **Window sizes**: the main window opens at 1180 × 780 and works down to 900 × 600 (its minimum 760 × 520):
-  nothing clipped, a toolbar's items collapse into its overflow, a list's header never under the toolbar.
-
-**Settings** is a macOS Settings window (OwnWing › Settings…, ⌘,), toolbar panes in the iPhone's order:
-Account (your card, sign-in and security, Sign Out), Apps, General (appearance, language, animations; this
-Mac), People (admins), Server; each pane a `GroupedList` that pushes the iPhone's own pages.
-
-**Look at it**: `tools/scripts/agent/mac.sh mac-shot --route <route> [--dark]`, at the default size and with
-`OWNWING_DEV_WINDOW=900x600`, beside the matching Apple app (Files ↔ Finder's list, Notes ↔ Notes, Photos ↔
-Photos, Calendar ↔ Calendar, Contacts ↔ Contacts, Reminders ↔ Reminders, Settings ↔ System Settings).
 
 ## Known debt (2026-12-06)
 

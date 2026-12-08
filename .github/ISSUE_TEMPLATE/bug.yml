@@ -14,7 +14,7 @@ body:
     attributes:
       label: Where
       multiple: true
-      options: [Web, iPhone, Android, Mac, Windows, Setup or the ./ownwing CLI, MCP gateway, An extension]
+      options: [Web, iPhone, Android, Files over WebDAV, Setup or the ./ownwing CLI, MCP gateway, An extension]
     validations:
       required: true
   - type: dropdown

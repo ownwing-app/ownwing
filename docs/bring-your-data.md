@@ -20,10 +20,10 @@ phones, the OwnWing app backs up the camera roll to your server ([iphone.md](iph
 
 ## Files
 
-Drag files or whole folders into Files on the web, upload from the iPhone and Android apps, or let
-the Mac and Windows apps sync a folder ([mac.md](mac.md), [windows.md](windows.md)). Any WebDAV
-client also works, with an app password ([sync-clients.md](sync-clients.md)). Everything lands as
-plain files in the person's folder.
+Drag files or whole folders into Files on the web, upload from the iPhone and Android apps, or copy
+them into Files mounted as a drive on your computer ([computers.md](computers.md)). Any WebDAV
+client also works, rclone included, with an app password ([sync-clients.md](sync-clients.md)).
+Everything lands as plain files in the person's folder.
 
 ## Calendar
 

@@ -72,50 +72,6 @@ enum SettingsPage: Hashable {
     #endif
 }
 
-/// A pane of the Mac's Settings window (its toolbar's tabs): the iPhone's Settings groups, in the iPhone's order and
-/// words (brand.md § 11 "Settings"). The iPhone shows them all on one screen.
-enum SettingsPane: String, CaseIterable, Identifiable, Hashable {
-    case account, apps, general, people, server
-    var id: String { rawValue }
-
-    var title: String {
-        switch self {
-        case .account: t("ios.settings.profile.account", "Account")
-        case .apps: t("ios.settings.apps", "Apps")
-        case .general: t("ios.settings.general", "General")
-        case .people: t("ios.settings.people", "People")
-        case .server: t("ios.settings.server", "Server")
-        }
-    }
-
-    var symbol: String {
-        switch self {
-        case .account: "person.crop.circle"
-        case .apps: "square.grid.2x2"
-        case .general: "gearshape"
-        case .people: "person.2"
-        case .server: "server.rack"
-        }
-    }
-
-    /// The pane a page lives in (an empty path: Account, as Home's avatar opens it).
-    static func of(_ page: SettingsPage?) -> SettingsPane {
-        switch page {
-        case nil, .profile, .security, .passkeys, .twoStep, .devices, .appPasswords, .agents: .account
-        case .app: .apps
-        case .appearance, .notifications, .language, .deviceSync: .general
-        case .people, .person, .groups, .group, .activity, .sso, .ssoApp, .ssoSite, .ssoRole: .people
-        case .ownwingID, .certificate, .about: .server
-        }
-    }
-}
-
-/// How tall a Mac Settings pane's groups are, so the window fits them (Mac/MacSettings.swift).
-struct SettingsPaneHeight: PreferenceKey {
-    static let defaultValue: CGFloat = 0
-    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = max(value, nextValue()) }
-}
-
 /// Settings opened at a page (the hub's avatar, a module's "Your OwnWing account", a dev route).
 struct SettingsLaunch: Identifiable {
     let id = UUID()
@@ -191,48 +147,36 @@ struct SettingsScreen: View {
     /// The people on the server, for search (admins; loaded on the first query).
     @State private var people: [OwnWingID.AdminPerson] = []
     @State private var peopleAsked = false
-    /// A Mac pane's groups, measured (their content, the margin under them and 20 above): the Settings window is as tall as
-    /// them (`SettingsPaneHeight`).
-    @State private var paneHeight: CGFloat = 0
     @AppStorage(OwnWingAppearance.key) private var appearance = OwnWingAppearance.system.rawValue
     @AppStorage(OwnWingMotion.key) private var motion = "full"
     @AppStorage(Haptics.key) private var haptics = true
     @Environment(\.accessibilityReduceMotion) private var systemReduced
 
-    /// The Mac Settings window's pane this screen draws (its groups only, as System Settings' boxes); nil on the
-    /// iPhone: every group on one screen, with search.
-    let pane: SettingsPane?
-
-    init(path: [SettingsPage] = [], pane: SettingsPane? = nil) { _path = State(initialValue: path); self.pane = pane }
+    init(path: [SettingsPage] = []) { _path = State(initialValue: path) }
 
     var person: OwnWingID.Person? { data.account?.user ?? app.person }
     var admin: Bool { app.isAdmin(data.account) }
 
     var body: some View {
         NavigationStack(path: $path) {
-            Group {
-                if let pane { paneList(pane) } else { phoneList }
-            }
+            list
             .navigationDestination(for: SettingsPage.self) { page in
                 destination(page)
-                    .settingsPaneBack(back: path.first == page ? pane?.title : nil)
             }
             .confirmationDialog(t("ios.settings.sign_out_title", "Sign out of OwnWing?"), isPresented: $confirmSignOut, titleVisibility: .visible) {
                 Button(t("ios.settings.sign_out", "Sign Out"), role: .destructive) {
                     Task { await app.signOut(); dismiss() }
                 }
             } message: {
-                Text((AppleDevice.isMac ? t("ios.settings.sign_out_message_mac", "Every app on this Mac signs out. You'll need your passcode or {unlock} again.", ["unlock": Biometry.available ? Biometry.current.name : t("ios.settings.your_passcode", "your passcode")]) : t("ios.settings.sign_out_message", "Every app on this iPhone signs out. You'll need your passcode or {unlock} again.", ["unlock": Biometry.available ? Biometry.current.name : t("ios.settings.your_passcode", "your passcode")])))
+                Text(t("ios.settings.sign_out_message", "Every app on this iPhone signs out. You'll need your passcode or {unlock} again.", ["unlock": Biometry.available ? Biometry.current.name : t("ios.settings.your_passcode", "your passcode")]))
             }
         }
         .environment(data)
         .environment(adminData)
-        .environment(\.settingsPane, pane)
         // a language picked here shows in the rest of the app once Settings is closed
         .onDisappear { app.language.flush() }
         .task {
-            // the Mac's Settings window has no sheet whose dismissal opens an app picked here: it opens now
-            data.close = { dismiss(); if pane != nil { app.openPending() } }
+            data.close = { dismiss() }
             data.push = { path.append($0) }
             await data.load(app)
         }
@@ -268,8 +212,8 @@ struct SettingsScreen: View {
         }
     }
 
-    /// The iPhone's Settings: every group on one screen, with search.
-    var phoneList: some View {
+    /// Settings: every group on one screen, with search.
+    var list: some View {
         ScrollViewReader { scroller in
             List {
                 if !query.trimmingCharacters(in: .whitespaces).isEmpty {
@@ -319,36 +263,10 @@ struct SettingsScreen: View {
         .navigationTitle(t("ios.settings.title", "Settings"))
         .navigationBarTitleDisplayMode(.large)
         .toolbar {
-            // the Mac's Settings are a window of their own, closed like any window
-            if !Platform.isMac {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(t("ios.settings.done", "Done")) { dismiss() }.fontWeight(.semibold)
-                }
+            ToolbarItem(placement: .confirmationAction) {
+                Button(t("ios.settings.done", "Done")) { dismiss() }.fontWeight(.semibold)
             }
         }
-    }
-
-    /// A pane of the Mac's Settings window: its groups as System Settings' boxes, the window's title its name.
-    func paneList(_ pane: SettingsPane) -> some View {
-        GroupedList {
-            switch pane {
-            case .account:
-                personCard
-                security
-                signOut
-            case .apps: apps
-            case .general:
-                general
-                thisDevice
-            case .people: if admin { administration }
-            case .server: server
-            }
-        }
-        .navigationTitle(pane.title)
-        .onScrollGeometryChange(for: CGFloat.self) { $0.contentSize.height + $0.contentInsets.bottom + 20 } action: { _, h in
-            paneHeight = h.rounded()
-        }
-        .preference(key: SettingsPaneHeight.self, value: paneHeight)
     }
 
     // MARK: the groups
@@ -363,38 +281,22 @@ struct SettingsScreen: View {
         }
     }
 
-    /// Sign Out, alone at the end: the iPhone's red row; in the Mac's Account pane a push button at the row's trailing
-    /// edge beside where OwnWing is, as System Settings signs out of an account.
+    /// Sign Out, alone at the end: a red row.
     var signOut: some View {
         let privacy = app.ownwingIDHost.isEmpty ? t("ios.settings.footer_private", "OwnWing · private to your server") : t("ios.settings.footer_private_host", "OwnWing · {host} · private to your server", ["host": app.ownwingIDHost])
-        return Group {
-            if pane == nil {
-                Section {
-                    Button(role: .destructive) { confirmSignOut = true } label: {
-                        Text(t("ios.settings.sign_out", "Sign Out")).frame(maxWidth: .infinity)
-                    }
-                    .foregroundStyle(Palette.danger)
-                    .accessibilityIdentifier("settings.signout")
-                } footer: {
-                    Label(privacy, systemImage: "lock.fill")
-                        .font(.footnote)
-                        .frame(maxWidth: .infinity)
-                        .padding(.top, 8)
-                }
-                .id("signout")
-            } else {
-                Section {
-                    LabeledContent {
-                        // it asks first, so its title ends with "…" (Apple's HIG)
-                        Button(t("ios.mac.settings.sign_out", "Sign Out…")) { confirmSignOut = true }
-                            .buttonStyle(.bordered)
-                            .accessibilityIdentifier("settings.signout")
-                    } label: {
-                        Label(privacy, systemImage: "lock.fill").foregroundStyle(Palette.label2)
-                    }
-                }
+        return Section {
+            Button(role: .destructive) { confirmSignOut = true } label: {
+                Text(t("ios.settings.sign_out", "Sign Out")).frame(maxWidth: .infinity)
             }
+            .foregroundStyle(Palette.danger)
+            .accessibilityIdentifier("settings.signout")
+        } footer: {
+            Label(privacy, systemImage: "lock.fill")
+                .font(.footnote)
+                .frame(maxWidth: .infinity)
+                .padding(.top, 8)
         }
+        .id("signout")
     }
 
     var apps: some View {
@@ -407,8 +309,7 @@ struct SettingsScreen: View {
                 .id(m == app.modules.first ? "apps" : m.rawValue)
             }
         } header: {
-            // a pane of the same name needs no header
-            if pane != .apps { Text(t("ios.settings.apps", "Apps")) }
+            Text(t("ios.settings.apps", "Apps"))
         } footer: {
             Text(t("ios.settings.apps_footer", "Each app's own settings, and the server it talks to. Which apps you have is up to your OwnWing admin."))
         }
@@ -440,7 +341,7 @@ struct SettingsScreen: View {
         } header: {
             Text(t("ios.settings.security_header", "Sign-in & security"))
         } footer: {
-            Text((AppleDevice.isMac ? t("ios.settings.security_footer_mac", "{lock} and the passcode keep OwnWing safe on this Mac. Passkeys, two-step codes and devices are your OwnWing account everywhere.", ["lock": Biometry.available ? Biometry.current.name : t("ios.settings.the_lock", "The lock")]) : t("ios.settings.security_footer", "{lock} and the passcode keep OwnWing safe on this iPhone. Passkeys, two-step codes and devices are your OwnWing account everywhere.", ["lock": Biometry.available ? Biometry.current.name : t("ios.settings.the_lock", "The lock")])))
+            Text(t("ios.settings.security_footer", "{lock} and the passcode keep OwnWing safe on this iPhone. Passkeys, two-step codes and devices are your OwnWing account everywhere.", ["lock": Biometry.available ? Biometry.current.name : t("ios.settings.the_lock", "The lock")]))
         }
     }
 
@@ -453,7 +354,7 @@ struct SettingsScreen: View {
             .id("this-iphone")
             .accessibilityIdentifier("settings.sync")
         } header: {
-            Text(app.deviceKind == "ipad" ? t("ios.settings.this_ipad", "This iPad") : app.deviceKind == "mac" ? t("ios.settings.this_mac", "This Mac") : (AppleDevice.isMac ? t("ios.settings.this_iphone_mac", "This Mac") : t("ios.settings.this_iphone", "This iPhone")))
+            Text(app.deviceKind == "ipad" ? t("ios.settings.this_ipad", "This iPad") : t("ios.settings.this_iphone", "This iPhone"))
         }
     }
 
@@ -506,20 +407,17 @@ struct SettingsScreen: View {
             }
             .disabled(systemReduced)
             .id("animations")
-            // a Mac has no haptics to turn off (decision 0018)
-            if !Platform.isMac {
-                Toggle(isOn: $haptics) {
-                    SettingLabel(t("ios.settings.haptics", "Haptics")) { IconChip("hand.tap.fill", .pink) }
-                }
-                .id("haptics")
-                .onChange(of: haptics) { _, on in if on { Haptics.success() } }
+            Toggle(isOn: $haptics) {
+                SettingLabel(t("ios.settings.haptics", "Haptics")) { IconChip("hand.tap.fill", .pink) }
             }
+            .id("haptics")
+            .onChange(of: haptics) { _, on in if on { Haptics.success() } }
         } header: {
-            if pane != .general { Text(t("ios.settings.general", "General")) }
+            Text(t("ios.settings.general", "General"))
         } footer: {
             Text(systemReduced
-                 ? (AppleDevice.isMac ? t("ios.settings.general_footer_reduced_mac", "Appearance is one setting for every app, here and on the web. Reduce Motion is on in System Settings, so OwnWing keeps still.") : t("ios.settings.general_footer_reduced", "Appearance is one setting for every app, here and on the web. Reduce Motion is on in iOS Settings, so OwnWing keeps still."))
-                 : (AppleDevice.isMac ? t("ios.settings.general_footer_mac", "Appearance is one setting for every app, here and on the web. Animations are for this Mac.") : t("ios.settings.general_footer", "Appearance is one setting for every app, here and on the web. Animations and haptics are for this iPhone.")))
+                 ? t("ios.settings.general_footer_reduced", "Appearance is one setting for every app, here and on the web. Reduce Motion is on in iOS Settings, so OwnWing keeps still.")
+                 : t("ios.settings.general_footer", "Appearance is one setting for every app, here and on the web. Animations and haptics are for this iPhone."))
         }
     }
 
@@ -536,7 +434,7 @@ struct SettingsScreen: View {
                 SettingLabel(t("ios.settings.about", "About"), value: AboutPage.version) { IconChip("info", .gray) }
             }
         } header: {
-            if pane != .server { Text(t("ios.settings.server", "Server")) }
+            Text(t("ios.settings.server", "Server"))
         } footer: {
             Text(t("ios.settings.server_footer", "OwnWing talks only to your own server. Nothing goes anywhere else."))
         }
@@ -562,80 +460,5 @@ extension AppModel {
         if connected.contains(m) { return nil }
         if !isSetUp(m) { return t("ios.settings.not_set_up", "Not set up") }
         return connectErrors[m] == nil ? t("ios.settings.connecting", "Connecting…") : t("ios.settings.offline", "Offline")
-    }
-}
-
-extension EnvironmentValues {
-    /// The Mac Settings window's pane a page is pushed in (nil on the iPhone).
-    @Entry var settingsPane: SettingsPane? = nil
-}
-
-/// A pushed page's title, for the Mac pane's bar (`SettingsPaneBack`).
-struct SettingsPageTitle: PreferenceKey {
-    static let defaultValue: String? = nil
-    static func reduce(value: inout String?, nextValue: () -> String?) { value = nextValue() ?? value }
-}
-
-extension View {
-    /// A Settings page's title: the iPhone's navigation title; on the Mac the title in the pane's bar beside the back
-    /// chevron, the window's title staying the pane's name (Apple's HIG for a settings window).
-    @ViewBuilder func settingsTitle(_ title: String) -> some View {
-        #if os(macOS)
-        preference(key: SettingsPageTitle.self, value: title)
-        #else
-        navigationTitle(title)
-        #endif
-    }
-
-    /// A page pushed in a Mac Settings pane gets its way back and its title at the top of the pane
-    /// (`SettingsPaneBack`); `back`: where it goes back to (the pane's name from its first page, nil: "Back"). Nothing
-    /// changes on the iPhone.
-    func settingsPaneBack(back: String? = nil) -> some View { modifier(SettingsPaneBack(back: back)) }
-}
-
-/// A page pushed in a Mac Settings pane, as System Settings shows one: a back chevron and the page's title at the top
-/// of the pane (⌘[ goes back), the window's title staying the pane's name, and no back button in the toolbar, which
-/// holds the panes. The iPhone's pages keep their navigation bar.
-struct SettingsPaneBack: ViewModifier {
-    let back: String?
-    @Environment(\.settingsPane) private var pane
-    @Environment(\.dismiss) private var dismiss
-    /// the page's title (`settingsTitle`)
-    @State private var title: String?
-    /// the page's groups, measured with the bar above them: the window grows to fit a taller page (`SettingsPaneHeight`)
-    @State private var height: CGFloat = 0
-
-    func body(content: Content) -> some View {
-        if let pane {
-            content
-                .onPreferenceChange(SettingsPageTitle.self) { title = $0 }
-                .onScrollGeometryChange(for: CGFloat.self) { $0.contentSize.height + $0.contentInsets.bottom + 56 } action: { _, h in
-                    height = h.rounded()
-                }
-                .preference(key: SettingsPaneHeight.self, value: height)
-                .navigationBarBackButtonHidden(true)
-                .navigationTitle(pane.title)
-                .safeAreaInset(edge: .top, spacing: 0) {
-                    HStack(spacing: 8) {
-                        Button { dismiss() } label: {
-                            Image(systemName: "chevron.backward").fontWeight(.semibold).frame(width: 20, height: 20).contentShape(Rectangle())
-                        }
-                        .buttonStyle(.borderless)
-                        .keyboardShortcut("[", modifiers: .command)
-                        .help(back ?? t("ios.mac.settings.back", "Back"))
-                        .accessibilityLabel(back ?? t("ios.mac.settings.back", "Back"))
-                        .accessibilityIdentifier("settings.back")
-                        if let title { Text(title).font(.headline).lineLimit(1) }
-                        Spacer()
-                    }
-                    .padding(.horizontal, 20)
-                    .padding(.top, 12)
-                    .padding(.bottom, 4)
-                    // the window's own background, the grouped form's under it
-                    .background(.background)
-                }
-        } else {
-            content
-        }
     }
 }

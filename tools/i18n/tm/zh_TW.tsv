@@ -25,7 +25,6 @@
 27htytfb	已永久刪除{what}
 2aizasbu	往年今日
 2atgkypq	諸聖節
-2avbaon5	暫停同步
 2axu4ebl	在項目間移動（按住 Shift 可延伸選取）
 2b3gw6j5	編輯表格
 2b66s4gq	OwnWing 未能讓你登入
@@ -74,7 +73,6 @@
 2ji6a7xv	你的 OwnWing 帳號是所有 OwnWing 應用程式和手機的唯一登入方式。它在你的伺服器上運作，其保存的內容不會離開伺服器。
 2jtuucej	登出其他裝置
 2jx4xb2h	正在允許
-2jxzrtoa	將相機膠卷保存在你的伺服器上
 2jyc73mx	透過 {tool}
 2k4rae46	上鎖的筆記需要以指紋或臉部解鎖。這只是鎖定，並非加密：伺服器仍可讀取你的筆記。
 2kfhvcp7	貓和狗，即影像模型所見的類別。
@@ -131,7 +129,6 @@
 2wsjbyrh	OwnWing 未獲准使用相機。請改選照片，或前往「設定」開啟。
 2wwu7t4t	釘選常開的筆記：它們會留在每個清單的頂部。
 2x64dlyc	下載
-2xg2bv76	這台 Mac 已登出 OwnWing。請重新登入。
 2xikgc2r	行事曆
 2xpwa7jw	待檢視中沒有待處理項目。分類器對所有項目都很有把握。
 2xqb63wg	在照片上輕觸愛心，即可將它保留在此。
@@ -140,7 +137,6 @@
 2xz2ivx4	共 {total} 張照片及影片：{trash} 項在垃圾桶，{rest} 項已刪除
 2ycdccty	顯示中
 2yg3xidz	優先順序
-2ynxb6ki	你的 OwnWing 地址：即你登入時使用的地址，例如 https://ownwing.example.com。
 2ypwcc6f	登入權杖
 2yqrfh7w	{n, plural, other {已歸檔 # 張照片}}
 2z2gbofl	離線 · 更新於 {time}
@@ -154,7 +150,6 @@
 323lfi5u	加入相簿
 325ktdmb	加星號（S）
 32pqk6sh	永遠
-33f7pd73	OwnWing 只接受能證明自身身分（App Attest）的裝置，發出的 OwnWing 應用程式快速登入。
 33qbb4tc	在這些日子
 344b5nf3	某人
 345s2o27	拉巴特之旅
@@ -209,7 +204,6 @@
 3gkdy7pd	{n} 個時刻拍了多於一張。照片為每個時刻圈出最佳者：先是最愛，其次是最清晰的。輕觸另一張照片即可改為保留它。
 3heaozpa	Takeout ZIP（只需 Keep 即可），或一則筆記的 .json。
 3hhj4jc3	如果不是你本人，請在「登入與安全性」中登出。
-3hhx64l7	繼續同步
 3hraxwpl	相簿會對所有成員消失。成員新增的照片仍保留在各自的圖庫中。
 3hwjec7i	每個 App 都會將 {name} 的資料匯出至你伺服器上的資料夾。
 3iguoln2	{count, plural, other {# 年前的今日}}
@@ -243,7 +237,6 @@
 3of7bbxq	群組 · {n, plural, other {# 位人員}}
 3oydjs3p	− 欄
 3ozrx7yc	另外 {count} 則通知
-3pfkghaw	與 Mac 相同
 3pgv465x	淺色
 3pkd772n	新增連結並關閉兩步驟驗證碼
 3pl5rsl2	目前沒有應用程式。你的 OwnWing 管理員會選擇提供給你的應用程式。
@@ -281,7 +274,6 @@
 3ulhsbo6	版本
 3ulldhoc	其中 {size} 在垃圾桶中
 3va3kihx	連結僅適用於您的家用網路與 tailnet。位址只會顯示一次。
-3vpekrr7	Mac 語言設定
 3wh2gho5	任何能連上你伺服器的人都能使用這個連結。
 3wli755s	依類型
 3xaslqzp	{season, select, spring {{year} 春季} summer {{year} 夏季} other {{year} 秋季}}
@@ -316,7 +308,6 @@
 46e7bm6y	移除連結
 46redxv2	URL
 46sgp3cw	{done} / {total}
-46tuxjv5	要在這部 Mac 接收通知嗎？
 46wvelvd	應用程式
 476y3trv	一週後
 47a7sha2	已歸類
@@ -385,7 +376,6 @@
 4mizmdbx	要刪除此活動嗎？
 4mkk3qq2	在垃圾桶中
 4mo6767h	{count, plural, other {# 個故事}}
-4mwvzgjx	這個 PDF 無法在此開啟。請分享它，以便在其他應用程式中開啟。
 4nl5hfuh	加星號
 4o3elsji	連結密碼須為 4 至 256 個字元。
 4o4j5hjt	帳號
@@ -517,7 +507,6 @@
 5mh26vcb	取消標記
 5mlwqxzw	關閉詳細資料
 5mnhby4s	捨棄
-5mnztobh	外觀是所有應用程式共用的設定，包括這裡與網頁版。「系統設定」中已開啟「減少動態效果」，因此 OwnWing 保持靜止。
 5mx32wuh	就是這個人
 5nfvkydt	找不到照片
 5ngn5pmc	引言
@@ -673,7 +662,6 @@
 6mwivbyb	在 {name} 中建立
 6mzp55qz	未標註日期
 6n3cbhkk	全部 {n} 項
-6n7z3msj	這台 Mac 還沒有 OwnWing 金鑰。請輸入一次你的密碼登入。
 6o3hkuut	這些設定屬於你，會在每部裝置上生效。
 6o7pzrvr	試算表
 6oidcmqw	已儲存至檔案。原始版本會保留；還原即可將其恢復。
@@ -684,7 +672,6 @@
 6orc22yr	Alice 的 iPhone
 6p6fmtgq	已合併為一人
 6pevbyya	要關閉兩步驟驗證碼嗎？
-6prlgbxx	{unlock} 可開啟 OwnWing；{unlock} 失敗時則改用 Mac 密碼。離開五分鐘後，OwnWing 會自動鎖定。
 6qi2d63c	自由比例
 6qr5e3vo	鎖定可讓備忘錄在你確認是你本人之前保持隱藏。這不是加密：管理你伺服器的人仍然可以讀取。
 6rcj3gg3	「{address}」不是完整的 https 網址（不能有 # 部分，也不能有空格）。
@@ -705,7 +692,6 @@
 6uue4v7m	無名稱
 6uzmhueq	從清單中移除
 6v6q3o5a	沒有人擁有此角色，因此不會有人被登出。
-6vgyurre	已儲存在這台 Mac 上 · 等待伺服器
 6vkevcns	匯入筆記
 6vqwzyxo	快速預覽
 6vstddis	取消封存
@@ -897,7 +883,6 @@ abaxdfnr	較小
 abelashm	{generic, select, yes {於一部裝置上建立，{date}} other {於 {device} 上建立，{date}}}{synced, select, yes { · 會同步} other {}}
 abkoob6v	備份
 abyaojws	只會從這支手機刪除伺服器目前確認已保存的內容，其餘內容保留不變。
-ac54nan2	與 Mac 相同，跟隨你在系統設定中為 OwnWing 設定的語言。與我的 OwnWing 帳號相同，使用你為帳號選擇的語言，因此這台 Mac 與網頁保持一致。
 acgbrczi	你的行事曆、提醒事項與聯絡人來自 OwnWing，以 {username} 登入。
 acib2va5	你在瀏覽器中登入時使用的位址。管理 OwnWing 的人可以告訴你。
 acirmias	使用指紋登入
@@ -905,7 +890,6 @@ acl4kh7z	新增角色
 aclpjhw7	{days, plural, other {# 天}}
 acrh7dsn	已取消星號{count, plural, other {# 個項目}}
 ad7ae4ts	 · 已加上標籤 {n} 項
-adhyrneb	登出 OwnWing
 adqt5v5p	公司
 adxne6n4	只有撰寫留言的人可以刪除它。
 adzyyl6n	尚未有應用程式密碼。
@@ -970,7 +954,6 @@ asekzrr5	合約
 at7b2l7u	設定 · {app}
 atnii6zt	{title} · Files
 atrs2fta	在 {host} 的瀏覽器中使用同一帳號：你的網站，以及新的密碼金鑰。
-atx24p6h	顯示側邊欄
 atyrqlut	請向你的 OwnWing 管理員索取 {app}。
 au4llp6t	所有聯絡人（vCard）
 aucxjld7	確認是你本人 · OwnWing
@@ -992,7 +975,6 @@ awfslfmt	時數：{n}
 awhaor5m	伺服器發生錯誤。
 awvviret	行動數據時的影片
 awy6ex6k	伺服器上的實際檔案。在這裡、Files 中、網路共享或終端機所做的變更，都會寫入相同的檔案。新增和修改的檔案會自動接收；完整掃描會再次檢查所有內容。縮圖和影片副本可以重建；目錄保存最愛、相簿、人物和歷程。
-axer7v64	每部手機、iPad 或 Mac 各自為一個工作階段，並列於其所屬人員的帳號頁面。
 axesnhgp	允許存取你的照片以進行備份。
 axeuxpqd	WhatsApp 名稱
 axubrg7b	每張照片會按照分類器的方式，放入其拍攝年份的資料夾（相機照片還會按月份分類）。
@@ -1067,8 +1049,6 @@ biozxsfb	要永久刪除{what}嗎？
 bjastwqw	此照片
 bjmpdvn3	空間、配額、磁碟、用量、已滿、大小
 bjndobpw	撤銷「{name}」？
-bjr7fcnc	「自動」會跟隨 Mac 設定。此選項適用於所有 OwnWing 應用程式，包括這台 Mac 與網頁版。
-bjtdrlqz	給你自己伺服器用的原生應用程式：每個畫面都在這台 Mac 上繪製，而且只與你的伺服器通訊。
 bjy7gshm	此瀏覽器中的提醒
 bkf6rgss	字詞
 bkmiunco	最少 {n} 個字元
@@ -1152,7 +1132,6 @@ c3i4sbik	表格
 c3sdt6fs	OwnWing 不認得把你送來的代理程式，或它已一個月未使用。請從代理程式重新連接。
 c3wcuj23	證件
 c424ck2j	{n, plural, other {# 項尚未在你的伺服器上確認}}
-c46yrv6i	自此 Mac 啟用起
 c4bsfizp	資訊
 c4fhllm3	以故事形式呈現你的圖庫：往年今日、外出旅程、照片共有的時刻、人物、季節與年份。
 c4k4ujdm	釋放 {size}
@@ -1215,7 +1194,6 @@ cjnm24y4	以{method}登入
 cjocukoq	編輯 (E)
 cjpwqntg	把檔案或資料夾拖放到此頁任何位置，或：
 ck4aefd2	嘗試次數過多；請 {seconds} 秒後再試
-ckdgbm5j	供要求密碼而非使用 OwnWing 登入的行事曆、聯絡人與檔案應用程式使用。每個裝置一組；每組只會顯示一次。這台 Mac 自己的「行事曆」、「提醒事項」與「聯絡人」，請在「設定 › 這台 Mac」中設定。
 ckjh64vc	{place}，{when}
 ckmy3dvz	此帳號已暫停，請聯絡你的 OwnWing 管理員。
 ckmztkkk	其中的子工作也會一併刪除。
@@ -1265,7 +1243,6 @@ cvniolxe	此回憶已沒有任何照片。
 cvnrv4qf	清除搜尋
 cvswfxex	無法將「我的雲端硬碟」移到垃圾桶。
 cw3bs5fs	地點
-cwisjymo	OwnWing 沒有回應。這台 Mac 能連到你的伺服器嗎？
 cwljj5ik	請使用此地址、你的使用者名稱，以及 OwnWing 帳號中的應用程式密碼，將此帳號加入手機或電腦的行事曆 App (CalDAV)。
 cwlso3nt	{what} 指向你的雲端硬碟以外的位置。
 cwqbjuu4	此操作需要{biometry}，但這部 iPhone 無法產生其 OwnWing 金鑰。請先以密碼登入，再試一次。
@@ -1292,6 +1269,7 @@ d2mly5gr	日期取自檔名
 d34i7yi6	伺服器已滿
 d37jutyp	{actor} 恢復了 {subject}
 d3ortynj	無法使用 · OwnWing
+d3xrousa	每個瀏覽器，以及每台安裝 OwnWing App 並以你的身分登入的 iPhone、iPad 或 Android 手機。
 d4fmxnhd	保留最佳，把 {n} 張移到垃圾桶
 d5hxqqj5	名字 姓氏
 d5phamei	{name} 在各應用程式中可執行的操作。{soon, select, yes { 「即將推出」：該應用程式暫未將每人的內容分開存放。其存取權已儲存，待應用程式推出後生效。} other {}}
@@ -1416,7 +1394,6 @@ e2ddortw	保險箱及其內容不能被分享或建立連結。
 e2yfe224	設定日期
 e34bkaix	你的名稱和帳號由你的 OwnWing 管理員設定。帳號是你在新裝置上與密碼一併輸入的內容。
 e47g7e32	放回相機上傳
-e4t752y5	你其他所有瀏覽器與 OwnWing 應用程式。這台 Mac 會保持登入。
 e4tyxv35	{n, plural, other {# 個標籤稍後保留：請在檢視中套用}}
 e4ywv46i	請在手機或電腦的「聯絡人」或「帳號」設定中，以此地址與你的使用者名稱新增 CardDAV 帳號。密碼請在 OwnWing（登入與安全性、應用程式密碼）中為「聯絡人」建立應用程式密碼。
 e57un7mr	在此應用程式內開啟
@@ -1481,7 +1458,6 @@ ehfdsr5q	上鎖的筆記需要以 OwnWing 重新確認。這不是加密：管�
 ehueskjy	小時
 ehwnjv6m	準備就緒 · {left}
 ehyvsw3b	修正
-ehzx2yw3	在這台 Mac 上開啟該檔案，然後在「鑰匙圈存取」中信任它。
 ei6b4dna	要重建索引嗎？
 eibdbyxa	其自有通訊錄
 eicnrnwc	刪除角色 {name}
@@ -1597,7 +1573,6 @@ fcfp7vbc	{type} 放在這裡
 fck4vg45	已標籤
 fcldfvdc	沒有相機資訊
 fco3ytrl	沒有待處理項目。分類器對所有項目都很有把握。
-fcxvtkap	這台 Mac 上的 {biometry} 已變更，因此 OwnWing 需要你再輸入一次密碼。
 fd2n2u6t	正在摘要…
 fd7rnjsz	你建立的群組會顯示在這裡。
 fda6jmrb	預覽只顯示開頭。下載檔案以查看全部內容。
@@ -1651,7 +1626,6 @@ fna6dihj	移入 {folder}，分類器未歸檔期間會保留在該處。
 fnpmi3sn	隱藏已完成
 fnwu3vci	無法返回 {app}
 foopo63h	忙碌
-fosuplgp	保險庫會保持鎖定，直到你確認身分後，才會在這台 Mac 上維持開啟 {minutes} 分鐘。其中的檔案絕不會出現在「最近使用」、「已加星號」或搜尋結果中。
 fp6oejwn	要還原此版本嗎？
 fpbyfcpd	{count, plural, other {{what} 已寫入 # 個檔案}}
 fpfwlsfc	請開啟 OwnWing 並登入 Files，然後再次分享。
@@ -1759,7 +1733,6 @@ gil7opaa	請從清單中選擇一人。
 git2vftg	瀏覽
 giutawnf	家庭清單會被家中所有人看到。
 gj3hjt5f	自動已開啟
-gj3pocpe	OwnWing 將工作階段保存在這台 Mac 的鑰匙圈中。請在「設定」中變更伺服器位址。
 gj4ue2xe	下載（D）
 gjcvmb3n	{device} 上的 {browser}
 gjfrgt2x	預覽
@@ -1777,6 +1750,7 @@ gluavf2p	這裡無法使用相機。你可以改從照片中選擇。
 gm3rd67o	公開（PKCE）
 gm3yaj7s	你以及其他管理員帳號的使用者。
 gm4btufa	有人邀請你時，會在這裡顯示。
+gm7cyea3	每台 iPhone、iPad 或 Android 手機上的 App；其鎖定（Face ID、Touch ID 或指紋）在 App 中設定。
 gmals5xr	「{name}」保留給應用程式自己的資料夾使用。
 gmbs66mt	{tool}  {value}
 gmop35hr	尚未有人與您共享任何內容。
@@ -1834,6 +1808,7 @@ h2g4kopl	{count, plural, other {要將 # 張照片移至垃圾桶嗎？}}
 h2jo7n3g	取消訂閱
 h2l7fb2v	如果第一個連結遺失或已過期，請建立新的邀請連結。
 h2mznwho	搜尋照片、人物、地點
+h2v4y4p5	每台手機或 iPad 都是獨立的工作階段，列在其所屬使用者的帳號頁面中。
 h37nhxu5	檔案名稱
 h3jtv6yk	需要再次使用密碼金鑰或密碼才能登入。
 h3ntlm5x	迷因或圖像
@@ -1853,7 +1828,6 @@ haq5p45k	移至 {folder}
 hascp335	{count, plural, other {# 個上傳已完成}}
 hauny26l	此 iPhone 上的 {items} 已安全存放於你的伺服器。
 hb3o4em2	你的照片和影片會儲存到你自己的伺服器，即使關閉 OwnWing 也一樣。在這裡刪除照片，絕不會刪除伺服器上的那張。
-hb7jakww	密碼會保存在這台 Mac 上，並受 {biometry} 保護。
 hbbj5u3o	照片會保留在您的圖庫中。
 hbodkw2l	只有受保護的網站才有允許清單。
 hcnxzx3w	代理伺服器提供的主機位址；絕不能是 OwnWing 自己的主機，或代理的管理頁面。管理員可以先開啟它；之後再選擇其他主機，然後把其片段貼到你的代理中。
@@ -1873,7 +1847,6 @@ hexehepo	{amount}k
 hfnnkbyy	為你伺服器上的所有人記錄登入、應用程式開啟，以及每項人員變更。
 hg53ogp2	群組
 hgal2hxt	沒有符合「{q}」的聯絡人。
-hgbrdsgk	Safari 會下載一組含有新 App 密碼的描述檔，供這台 Mac 使用。請在「系統設定」›「一般」›「裝置管理」中安裝。
 hguv5usw	請輸入地址，例如 ownwing.example.com。
 hhbwonoe	Alice 的 Mac
 hhq2qlyn	代理程式要求把你送回一個它未註冊的位址，因此 OwnWing 在此停止。
@@ -1961,7 +1934,6 @@ i5j6tonm	至少 8 個字元。短句較容易記住。
 i5mutcwc	建立
 i5qswmlv	虹膜
 i6jhzmcc	備份時發生問題
-i6vpyg56	你可以關閉此視窗。OwnWing 正在設定你的檔案。
 i7e3t2ew	此筆記不在此處，或沒有與你分享。
 i7ne4vih	方格檢視
 iamv3r4h	要在這部 iPhone 接收通知嗎？
@@ -1986,6 +1958,7 @@ ievqop64	開啟兩步驟驗證碼
 iexczago	{mm} 毫米
 ifcpqsyr	{name} 的新登入連結
 ifji4gj5	{actor} 變更了 {app}
+ifrs7nsm	每台手機或 iPad 都是獨立的工作階段，列在其所屬使用者的帳號頁面中。
 ifyq3n4r	在你的檔案中找不到該內容。
 ig556cot	中斷連線「{name}」？
 igimbr7m	開啟檔案
@@ -2104,9 +2077,7 @@ jajwkozs	信用卡號碼
 jaomdhom	全部還原
 jaw32mg6	已儲存分享設定
 jbilc5fx	必填
-jbs2kfya	外觀是所有應用程式共用的設定，包括這裡與網頁版。動畫則只套用於這台 Mac。
 jbwdfpv6	自有清單
-jbwyarbm	只能用 {unlock} 開啟 OwnWing，不能使用 Mac 密碼（但多次失敗後仍可使用）。離開五分鐘後，OwnWing 會自動鎖定。
 jc5jhdxh	注音姓氏
 jck7omlx	未設定
 jckttumb	行事曆、聯絡人、提醒事項、CalDAV、CardDAV、手機同步
@@ -2118,7 +2089,6 @@ jdm6ndp3	與 Android 應用程式同步
 jdynhu4x	登出
 je24e4f4	沒有此裝置。
 je4vxfmu	簽署金鑰
-jep4shgx	未登入
 jf2f4k3r	2019 年 7 月
 jfba7b4f	所提供的應用程式
 jfbzvrzb	下載此資料夾（ZIP）
@@ -2137,7 +2107,6 @@ jgyzsdwr	OwnWing 帳戶
 jhbgnovk	搜尋
 jhitvpkb	已連結至 {name}
 jhokmxzw	美國
-ji2gtaaz	找不到 {host}。請檢查位址，並確認這台 Mac 能連到你的伺服器。
 jicaallz	OwnWing 無法新增至你的照片。請在「設定」›「OwnWing」›「Photos」中允許。
 jicf5dfo	取消最愛
 jihoihlx	放回
@@ -2151,7 +2120,6 @@ jjl3pkvs	或許也是此人
 jjlehhfr	正在載入照片
 jjselhza	從選單鎖定備忘錄，即可以{biometry}保護它。
 jjtgukmb	這部 iPhone 上的所有 App 都會登出。你需要重新登入。
-jjz7z3ym	使用 Mac 密碼
 jk54nxjm	未知的應用程式 {app}。
 jkpiz442	先詢問
 jksqkv2p	已移至家庭圖庫
@@ -2161,7 +2129,6 @@ jl4fzfp2	密碼
 jlbgrpbm	用 {name} 的手機相機掃描，或傳送連結。連結只能使用一次，有效期至 {until}。
 jldqtksy	解鎖
 jlgw4mvg	這些快速鍵
-jloawobf	所有 OwnWing 應用程式共用同一種語言，包括這台 Mac 與網頁版。「自動」會跟隨各裝置自己的語言。
 jlpnl6xr	用戶端密鑰
 jlxeeo3c	根據你自己檔案的內容作答，由伺服器上的模型處理。內容不會離開伺服器。
 jm3ohiwz	群組的應用程式會疊加在其本身的應用程式之上。
@@ -2270,7 +2237,6 @@ kd4zktga	圖像模型在你的照片中所辨識的貓與狗。
 kdbboxud	已永久保留
 kdelqh5p	標示為已讀
 kdvkheeh	儲存到 Photos
-kegr7hcs	登出…
 kezjkbco	共和國日
 kf6furgt	封存：{folder}
 kfcmnprb	共 {quota}
@@ -2287,7 +2253,6 @@ kh6c2jg7	分享…
 kh6vtanq	此檔案中沒有可供摘要的文字。
 khcqjupq	關閉：沒有人可以登入，其中所有人都會被登出。對所有人開放：它會讓每個人的內容彼此分開；關閉時，只有擁有者可以使用。
 khri7v34	儲存空間：{figures}
-khroi7h2	OwnWing 位址
 kijqg3tp	Evernote
 kiv3nvhb	你沒有行事曆、提醒事項或聯絡人。
 kjeqau7x	要暫停 {name} 的帳號嗎？
@@ -2450,9 +2415,7 @@ lppzwvep	無法連接伺服器的模型：類型、副本及建議仍可使用�
 lpwo5pom	暫時沒有內容
 lpykz2si	無法連線到應用程式。
 lq643f5b	每天一次備份目錄、重新掃描、清空舊的垃圾桶並修剪備份。
-lqdueoo6	這台 Mac 尚未設定 Touch ID。
 lqi5jynn	正在返回 {agent}…
-lqnfnsyb	正在準備你的檔案…
 lqrb3ilh	OwnWing 沒有回應。此裝置能否連到你的伺服器？
 lquiuhkf	新增社群個人檔案
 lrfvegpl	目前還沒有給你的內容
@@ -2528,7 +2491,6 @@ mctcpx2a	收據
 mcwmkpyt	深色
 md2z433q	對一個 ZIP 來說太多了。請逐一下載其資料夾。
 mdfq7jdz	登入 {app} · OwnWing
-mdgkz7nh	此電腦上的資料夾
 mdmopzkb	開啟 Photos 以下載
 mdxf7iwo	檔案要求
 me3djlhm	手冊
@@ -2588,7 +2550,6 @@ mq6uyzsc	等待充電 · {left}
 mqlncin3	封存資料夾
 mrhsayij	{kind, select, you {你在帳號暫停時嘗試登入} named {{subject}在帳號暫停時嘗試登入} other {已暫停的帳號在暫停期間嘗試登入}}
 mrmyfrjl	全部重設
-mruujus4	OwnWing 會先進行檢查，然後在 {unlock} 的保護下保存在這台 Mac 上。之後再次登入只需一瞥。
 mrwbyzyd	通知已在系統的「設定」中關閉。
 msalwrr5	共享連結
 msgjlb5v	保留此時刻
@@ -2714,7 +2675,6 @@ no6kzk6f	移除密鑰
 nopqje5z	新增地址
 noql33gl	裝置
 nov2hsvn	在伺服器上執行 ./ownwing ca。它會將 ownwing-root-ca.crt 寫入資料夾。
-np7bmeum	在這台 Mac 上輸入。清除後即可使用 OwnWing 提供的位址。
 nppej4d6	{age} 歲生日
 npqjbas4	排序
 nprwzje6	遺失
@@ -2734,7 +2694,6 @@ ns4oc26w	OwnWing 將工作階段保存在此 iPhone 的鑰匙圈中。可在「�
 nsbhzxbs	已封存的照片會保留在資料夾中，但會離開圖庫時間軸。
 nslcuu3s	位移後的日期
 nsq2proh	{kind, select, on_this_day {往年今日 · 今日精選} trip {旅程 · 今日精選} season {季節 · 今日精選} year {年份 · 今日精選} theme {時刻 · 今日精選} other {人物 · 今日精選}}
-ntefdg4r	前往
 ntfffern	新增資料夾…
 ntfkmqk3	內文
 nture5xs	同步行事曆與聯絡人
@@ -2769,7 +2728,6 @@ nzs6ogox	調整所有日期
 o2ia6g75	返回
 o2rv2cul	摘要
 o2y3vpin	使用此地址
-o32dglpl	未選取聯絡人
 o3bv4pue	應用程式要求把你送回一個非其本身的網址，因此 OwnWing 已在此停止。管理員可在 OwnWing › 單一登入 中檢查其重新導向網址。
 o3c5vmld	無法顯示此文件
 o3fc7phi	於伺服器自身的網路：OwnWing 會告知其將某人踢出的位置（POST …/auth/events）。
@@ -2954,7 +2912,6 @@ pcf6vald	這已不再存在。
 pcldsbpt	日期
 pco33ozt	無法連線至你的伺服器
 pdd4uvh7	德國統一日
-pdowflwl	這需要 {biometry}，但這台 Mac 無法建立 OwnWing 金鑰。請先用密碼登入，然後再試一次。
 pdtxog4l	橘色
 pdwcdcgz	設定儲存空間上限
 pdzf3r77	登出其中一個帳號會結束其 OwnWing 登入，因此需要重新登入。在瀏覽器中，已打開的 App 會保留其工作階段，直到過期。
@@ -2971,7 +2928,6 @@ pg5pk5b4	「{name}」的選項
 pgix3ok3	請先以 OwnWing 確認是你本人。
 pgmjgcmc	{m} 分
 pgootbpq	相機：{make}。
-pgsk57bz	這台 Mac
 pgtuuwwz	掃描文件
 pgx6uxxv	已從你的資料夾學習：對 {held} 張它未見過的照片，準確率為 {accuracy}%，其中 {share}% 的判斷有把握（有把握時準確率為 {precision}%）。
 pgy2vspe	關閉：即使已登入，也沒有人可以進入。
@@ -2985,7 +2941,6 @@ pjd3wskc	調整「{title}」欄寬
 pjf2acpb	同時從 iPhone 刪除：iOS 會要求你確認，這些項目會在此 iPhone 的「最近刪除」中保留 30 天。
 pjfncfde	保留最佳的，將 {count} 張移至垃圾桶
 pjgf6qac	家中還沒有其他人開啟行事曆或提醒事項。
-pjnqpcfy	這台 Mac 上的所有應用程式都會登出。你需要再次輸入密碼或使用 {unlock}。
 pjp2hyni	將此內容加入 {host} 的伺服器區塊（在 Nginx Proxy Manager 中：Hosts › Proxy Hosts › {host} › Edit › Advanced › 「Custom Nginx Configuration」）並儲存。在此之前，該網站並未受到保護。
 pk2ms6t6	尚無相簿。請在圖庫中選取照片，然後選擇「加入相簿」。
 pkwsl6qi	{n, plural, other {# 張照片將重新嘗試}}
@@ -3051,13 +3006,11 @@ py537osd	來自照片
 pynq2vsb	帳號
 pypd576c	此相簿是空的。請在圖庫中選取照片，然後選擇「加入相簿」。
 pyslzyw2	已選取的照片
-pyvzi2va	這台 Mac 上的帳號
 pyxwz6d6	您自己伺服器上的照片庫，處理一般檔案。SigLIP2 與 InsightFace 在您的伺服器上執行；沒有任何資料會離開伺服器。
 pyzkoknr	密鑰
 pze4ndnt	沒有回應
 pzwfsx7n	請先在「人物」中為人物命名。
 pzx677yp	已隱藏
-q22mn6mg	「密碼」會保存驗證碼，並在這台 Mac 上自動填入。若要在其他裝置上使用驗證器，請掃描 QR 碼或輸入金鑰。
 q25427jp	旅程
 q2f4634r	{n, plural, other {有 # 個項目無法從 Photos 讀取。}}
 q2g2icj6	匯出為 CSV
@@ -3132,7 +3085,6 @@ qk3zxtbb	第一次使用？請開啟你收到的邀請連結。
 qkgkbzc7	每年
 ql2gfadv	無法顯示受密碼保護的文件
 ql6srioy	Safari 會下載一個描述檔，其中含有此 iPhone 的新應用程式密碼。請在「設定」中安裝；在 Mac 上的運作方式相同。
-qlh54d6n	你的 Mac 密碼
 qlrtkqyq	你其他所有瀏覽器和 OwnWing App 都需要重新登入。這部 iPhone 會保持登入。
 qlv42maa	戲劇化
 qm2hrqq7	全部 {n} 行
@@ -3185,7 +3137,6 @@ qyveitrh	你的筆記存放於伺服器上的資料庫中，其圖片與檔案�
 qywcgjdi	取消 (Esc)
 qywtwjuw	建立我的帳號
 qz7izn4n	使用此密碼的應用程式將無法再登入。
-qzejcts2	開啟 OwnWing 資料夾
 qzgikxr5	有人
 qzh5k7eh	尚無較早的版本。
 qznnatsf	計時結束或有事需要你處理時。
@@ -3230,7 +3181,6 @@ rclgdzox	陣亡將士紀念日
 rcquulp5	所有筆記
 rcqyqhya	父親
 rcxcq5s7	假日與生日會顯示為唯讀行事曆。這些設定屬於你，會在每部裝置上生效。
-rcztujbq	你的事件、提醒事項與聯絡人會保存在這台 Mac 自己的應用程式中，讓提醒能響鈴，Siri 也能掌握這些資料。OwnWing 應用程式自身的模組不需要此設定。
 rdbgjedy	你已將其標記為私人
 rdfvf36v	每個人都有自己的私人照片與檔案。你可以選擇每個人可以使用哪些應用程式。
 rdkiyaq5	為群組命名。
@@ -3311,7 +3261,6 @@ rutbunzp	同步
 rv5mbj5g	請先新增通訊錄。
 rvdzsasd	你的檔案，存放在你自己的伺服器上。
 rvi6twfy	保留在這支手機上
-rvilaskp	結束 OwnWing
 rvjf4xyv	已複製
 rvrqodiz	在此新增資料夾
 rw2hkffx	{name}，位於 OwnWing Photos 垃圾桶
@@ -3321,7 +3270,6 @@ rwub5az6	變更 {name} 的權限
 rx2u5owl	新增標籤，然後按 Enter
 rxft2p3p	單次使用的連結讓 {name} 可選擇新密碼。在此之前，其舊密碼仍可使用，除非你讓其登出。
 rxlk4cez	正在準備影片…
-rxnanuad	你已登入
 rxnik5zr	僅限你允許的內容；由你負責其登入。
 ry2hpigx	無應用程式
 ry6gtv4e	搜尋與 AI
@@ -3338,7 +3286,6 @@ s3n633fh	開始
 s3nuekuf	永不過期
 s3oxtplp	沒有可供備份的專屬圖庫
 s3r7bgs7	全部複製
-s4e2hmxf	隱藏側邊欄
 s4wwgivk	{count, plural, other {此處有 # 個項目}}
 s53feu3b	你沒有可新增的通訊錄。
 s55amr6f	日期格式必須為 YYYY-MM-DDTHH:MM:SS
@@ -3444,14 +3391,11 @@ suw2joio	{reason}（實況照片 {id}）
 suwspqjd	Files 無法開啟
 sva2dlt5	沒有此項目。
 sva55qv5	移除密碼金鑰
-sviguk2z	{name} ({device})
 svkxjsey	以 {how} 登入
 svqvjtsc	兩步驟驗證碼已開啟。密碼登入現在會要求輸入驗證碼。
 svwmrc3x	複製、剪下並貼上到另一個資料夾
 svzgqiuz	相簿會被刪除，連同為它建立的所有分享連結。照片會保留在圖庫和資料夾中，不會更動任何檔案。
-sw2vmwjj	macOS 允許每個應用程式使用各自的語言：「系統設定」›「一般」›「語言與地區」›「應用程式」。
 swpqfbpz	無法存取其照片
-swrosnuu	每個以你身分登入的瀏覽器，以及每部已安裝 OwnWing 應用程式並以你身分登入的 iPhone、iPad 或 Mac。
 swt6ikus	此網址不屬於此應用程式。
 swthann4	{actor} 刪除了一個角色
 swtiqinq	無效的日期
@@ -3474,7 +3418,6 @@ t3xcg6c3	已在此處
 t42ctfmh	嘗試次數過多。請等待 {minutes, plural, other {# 分鐘}}。
 t42v3xnz	加上或移除星號
 t43q6wpo	由 480 Design 設計的 Solar，採用 Creative Commons 姓名標示 4.0 授權。
-t43xats3	OwnWing 改用新的方式為這台 Mac 登入。請再登入一次，你的應用程式會跟著更新。
 t4ei3pv5	進階
 t4goqtnp	已刪除的備忘錄會保留 {days, plural, other {# 天}}。
 t522yc35	刪除通訊錄
@@ -3590,7 +3533,6 @@ u2ksbmqj	一個密碼金鑰
 u2oe33hb	儲存空間
 u2r2bnl7	這些項目仍在你的 iPhone 上，但已不在 OwnWing Photos 中：位於 OwnWing Photos 垃圾桶，或已刪除。「釋放空間」不會處理這些項目。
 u2rs3pcw	連結
-u2sxepk2	登入…
 u323bzms	合約
 u36c5nbg	{name} 現在可以使用你的 App
 u3prdzyg	版本紀錄
@@ -3631,7 +3573,6 @@ ubtdbig3	前 {n, plural, other {# 天}}
 ucjk224l	尚未有筆記
 ucsllfry	已從最愛移除
 ucvb2vkv	擁有者的筆記永遠不會被刪除。
-udjuz4gh	你的帳號…
 udskssxd	「待檢視」中有 {n} 項。可逐一查看模型對每項的判斷，或在下方選取多項並選擇「歸檔為」。
 udtd27dr	暫時不要
 udv3dii5	Photos 中的人物
@@ -3657,7 +3598,6 @@ uk3ua756	筆記 · 與 OwnWing
 ukrfhwt3	即時照片：按住 LIVE 即可播放。其動態檔案會隨之一起移動。
 uktfwd3k	{name}，目前的資料夾
 ukxf7o3e	"{name}" 在垃圾桶中。
-ul27feph	{lock} 與密碼可保護這台 Mac 上的 OwnWing。通行密鑰、兩步驟驗證碼與裝置在各處都屬於你的 OwnWing 帳號。
 ul7afhbf	衝突時保留或取代
 ulcrgcwa	地圖，{n, plural, other {# 個地點}}
 uljilm2s	拒絕
@@ -3863,7 +3803,6 @@ w3aaojzk	@{username} · {kind}
 w3gibvdi	{apps} · 尚未使用
 w3mehw45	一個日期
 w3vj5hvr	要刪除「{name}」及其提醒事項嗎？
-w3zttjik	登入後，你的帳號、應用程式與這台 Mac 的設定會顯示在這裡。
 w42frjl3	已暫停：上傳項目會留在相機上傳中。
 w4hkjrch	尚未分析
 w4rkdzoe	{name} 邀請你參加 {event}
@@ -3927,7 +3866,6 @@ wjxgkhvy	迷因與圖像
 wkc5y4rz	寫入檔案
 wkccsfo4	此類型的檔案沒有預覽。
 wkuq6hdg	在手機上開啟備份功能，或將一些照片加入圖庫資料夾，它們便會出現在這裡。
-wkvslhnf	位址開頭為 https://
 wl6psalg	已在 {folder} 中建立「{name}」
 wldycr7n	停止分享
 wlhlzaxv	新增清單
@@ -3948,7 +3886,6 @@ woiyqtzt	已註冊代理程式：{name}
 wozqixxy	{count, plural, other {已刪除的照片會保留 # 天}}
 wpg4mniy	六一九紀念日
 wpqedyuh	新密碼
-wq24spq6	每台 iPhone、iPad 或 Mac 都是一個獨立工作階段，列在其所屬人員的帳號頁面上。
 wq3pwlmm	只剩下 {percent}% 的空間。
 wq3xppmh	請先恢復帳號。
 wqcdwc4c	GB
@@ -4029,7 +3966,6 @@ xbzle6gu	動態
 xcgzmygp	新增應用程式密碼
 xci5qazy	連結會立即對所有擁有它的人失效。照片本身不會受影響。
 xcx33vr7	舊密鑰會立即失效：在 .env 加入新密鑰之前，{app} 無法讓任何人登入。
-xcyehlas	無法連線到 OwnWing，正在重試
 xdbattpk	提問
 xddv3d6t	存入{folder}
 xdonggn4	依遞減排序
@@ -4121,7 +4057,6 @@ xynazkxu	我（{name}）
 xz7c6ias	圖片
 xzk66p2m	加拿大
 xzmahwst	照片為拍攝時的原樣，不含你的編輯。Live Photo 會保留其動態。
-xzwz3t66	關閉此視窗，然後從 OwnWing 圖示重新選擇「登入」。
 xzybxriq	{subjectYou, select, yes {你的帳號} other {{subject}}}輸入了錯誤的{method, select, totp {驗證碼} other {密碼}}
 y26blqhq	更換照片
 y2c2fsn2	黃色
@@ -4159,14 +4094,12 @@ yckqqxqd	之後每個 App 都會刪除其資料。
 ycksyt22	目前只有你。
 yckyhxpq	你最近新增、變更或開啟的內容。
 ydefyike	移動 {count}
-ydfdqdca	每部 iPhone、iPad 或 Mac 上的 App；其鎖定方式（Face ID、Touch ID 或指紋）在 App 內設定。
 ydfronrn	移除{item}
 ydk5sil4	「唯讀」只可查看，不可變更。
 ydu3nbm4	上傳的大小不符；請重新開始。
 ydxhtvyj	{when}變更
 ye45nu7o	此 {device}
 yegtckc5	開啟對方的 Photos
-yeifypgg	適用於 Windows 的 OwnWing 需要 Windows 10 (1809) 或以上版本。
 yeijfpai	正方形
 yety7drx	{name} 與你分享了「{item}」
 yf3uutcn	新增群組…
@@ -4286,11 +4219,9 @@ zcvydl3o	備份無法存取你的照片
 zcz2a4xb	正在開啟 OwnWing
 zdx5v2og	新增提醒事項
 zdzijw7j	備份無法連線到你的伺服器
-zehkc65i	你其他所有瀏覽器與 OwnWing 應用程式都需要重新登入。這台 Mac 會保持登入。
 zeini5g4	一般
 zejjajn5	排序依據
 zel6h7mh	還沒有共享相簿。建立一本，並邀請家人或家中成員加入。
-zesjyomy	無需輸入你的 OwnWing 密碼。它會保存在這台 Mac 上，並受 {unlock} 保護。
 zetmfrio	正在開啟…
 zexmojur	iCloud 鑰匙圈密碼金鑰
 zf3m56m5	{who} 變更了 {item}
@@ -4334,7 +4265,6 @@ zmpxp7ek	開啟至 {time}
 zmr4abeq	為網站命名。
 zndt4axe	複製設定片段
 znqgyndb	目前沒有與你分享的 Photos 內容。如果你需要自己的照片庫，請詢問管理 OwnWing 的人。
-znvk7hll	這台 Mac 上的所有應用程式都會登出。你需要重新登入。
 zo3pj2lm	模型正在啟動；其判斷會在數秒內出現。
 zo3pw4a5	輸入你的名稱。
 zo5b4yea	加入最愛

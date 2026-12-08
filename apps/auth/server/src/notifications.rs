@@ -647,7 +647,7 @@ pub fn own(st: &AppState, user: &User, kind: &str, url: &str, key: Option<String
     }
 }
 
-/// A phone, a Mac or the Windows app signed in to this person's account.
+/// A phone signed in to this person's account.
 pub fn new_device(st: &AppState, user: &User, device: &str, name: &str) {
     own(st, user, "device.new", &format!("/security/devices/{device}"), None, || {
         (t("notifications.device_new", "New sign-in on {name}", &[("name", name.into())]), Some(t("notifications.device_new_body", "If this wasn't you, sign it out in Sign-in & security.", &[])))

@@ -1,9 +1,7 @@
 // Compiled into both the app and the OwnWingLive widget extension (project.yml), as ActivityKit and App Intents
 // want: the same attributes type and the same intent on both sides.
 import Foundation
-#if os(iOS)
 import ActivityKit
-#endif
 import UICore
 
 /// One extension's live activity (packages/contracts/ui/README.md § 2.2): which extension and which activity `id` it
@@ -36,10 +34,8 @@ public struct OwnWingLiveAttributes {
     }
 }
 
-#if os(iOS)
-// the Lock Screen's and the Dynamic Island's; the Mac draws the same content in its menu bar (Mac/MacLive.swift)
+// a Live Activity, on the Lock Screen and in the Dynamic Island
 extension OwnWingLiveAttributes: ActivityAttributes {}
-#endif
 
 /// The address a tap on the Live Activity opens: the extension's `open` screen (§ 2.2), handled by the app.
 public enum OwnWingLiveLink {

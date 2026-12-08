@@ -21,11 +21,7 @@ public struct ContactsApp: View {
         @Bindable var model = model
         NavigationStack(path: $model.path) {
             Group {
-                #if os(macOS)
-                ContactsSplit()
-                #else
                 ContactsHome()
-                #endif
             }
                 .navigationDestination(for: ContactsRoute.self) { r in
                     switch r {
@@ -37,12 +33,6 @@ public struct ContactsApp: View {
                 }
         }
         .reportsModuleDepth(model.path.count)
-        #if os(macOS)
-        // a card opened from the list's level shows beside the list, not pushed over it
-        .onChange(of: model.path) { _, p in
-            if p.count == 1, case .contact(let id) = p[0] { model.selected = id; model.path = [] }
-        }
-        #endif
         // opened at an item from Home: closing it goes back to Home
         .onChange(of: model.path.count, initial: true) { _, d in if model.homeReturn.moved(to: d) { goHome?.callAsFunction() } }
         .sheet(item: $model.sheet) { s in
@@ -56,20 +46,10 @@ public struct ContactsApp: View {
                 case .members(let g): GroupMembersSheet(group: g)
                 }
             }
-            // a Mac sheet: a grouped form, the card's editor taller than the rest
-            .macSheet(width: 520, height: { if case .editor = s { 640 } else { 480 } }())
             .environment(model)
             .tint(ConTokens.accentText)
         }
-        #if os(iOS)
         .sheet(item: $model.shareFile) { f in ShareSheet(items: [f.url]).presentationDetents([.medium, .large]) }
-        #else
-        .onChange(of: model.shareFile) { _, f in
-            guard let f else { return }
-            model.shareFile = nil
-            ShareSheet.show([f.url])
-        }
-        #endif
         .fileImporter(isPresented: $model.showImporter,
                       allowedContentTypes: [.vCard, .commaSeparatedText, .plainText], allowsMultipleSelection: false) { result in
             guard let target = model.importTarget, case .success(let urls) = result, let url = urls.first else { return }
@@ -94,34 +74,7 @@ public struct ContactsApp: View {
     }
 }
 
-#if os(macOS)
-/// Contacts on the Mac, as Apple's: the list and, beside it, the selected contact's card.
-struct ContactsSplit: View {
-    @Environment(ContactsModel.self) private var model
 
-    var body: some View {
-        HStack(spacing: 0) {
-            ContactsHome()
-                .frame(width: 280)
-            Divider()
-            Group {
-                if let id = model.selected {
-                    ContactDetail(id: id).id(id)
-                } else {
-                    MessageView(symbol: "person.crop.circle", title: t("ios.contacts.none_selected", "No contact selected"))
-                }
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-        }
-        // the first contact shows at the start, as Contacts opens on one
-        .onChange(of: model.sections.first?.contacts.first?.id, initial: true) { _, first in
-            if model.selected == nil { model.selected = first }
-        }
-    }
-}
-#endif
-
-#if os(iOS)
 /// UIKit's share sheet (Save to Files is in it): SwiftUI's ShareLink can't wait for a download.
 struct ShareSheet: UIViewControllerRepresentable {
     let items: [Any]
@@ -130,16 +83,6 @@ struct ShareSheet: UIViewControllerRepresentable {
     }
     func updateUIViewController(_ vc: UIActivityViewController, context: Context) {}
 }
-#else
-/// The Mac's sharing picker, under the window's top edge.
-enum ShareSheet {
-    @MainActor static func show(_ items: [Any]) {
-        guard let view = NSApp.keyWindow?.contentView else { return }
-        let anchor = NSRect(x: view.bounds.midX, y: view.bounds.maxY - 1, width: 1, height: 1)
-        NSSharingServicePicker(items: items).show(relativeTo: anchor, of: view, preferredEdge: .minY)
-    }
-}
-#endif
 
 /// A short message above the bottom bar.
 struct ContactsToast: View {

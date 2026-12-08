@@ -89,7 +89,6 @@ public extension Color {
     /// This accent as text or a glyph: the same hue, lightened in dark mode and deepened in light
     /// until it reads at 4.5:1 (`AccentText`). For a fill, use the colour itself.
     var accentText: Color {
-        #if canImport(UIKit)
         func rgb(_ style: UIUserInterfaceStyle) -> UInt32 {
             let ui = UIColor(self).resolvedColor(with: UITraitCollection(userInterfaceStyle: style))
             var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
@@ -98,18 +97,6 @@ public extension Color {
             return byte(r) << 16 | byte(g) << 8 | byte(b)
         }
         return Color(light: AccentText.hex(rgb(.light), dark: false), dark: AccentText.hex(rgb(.dark), dark: true))
-        #else
-        func rgb(_ name: NSAppearance.Name) -> UInt32 {
-            var out: UInt32 = 0
-            NSAppearance(named: name)?.performAsCurrentDrawingAppearance {
-                let ns = NSColor(self).usingColorSpace(.sRGB) ?? .black
-                func byte(_ v: CGFloat) -> UInt32 { UInt32((max(0, min(1, v)) * 255).rounded()) }
-                out = byte(ns.redComponent) << 16 | byte(ns.greenComponent) << 8 | byte(ns.blueComponent)
-            }
-            return out
-        }
-        return Color(light: AccentText.hex(rgb(.aqua), dark: false), dark: AccentText.hex(rgb(.darkAqua), dark: true))
-        #endif
     }
 
     init(light: UInt32, dark: UInt32) {
@@ -117,14 +104,7 @@ public extension Color {
     }
 
     init(light: UInt32, lightOpacity: Double, dark: UInt32, darkOpacity: Double) {
-        #if canImport(UIKit)
         self.init(UIColor { $0.userInterfaceStyle == .dark ? UIColor(Color(hex: dark, opacity: darkOpacity)) : UIColor(Color(hex: light, opacity: lightOpacity)) })
-        #else
-        self.init(nsColor: NSColor(name: nil) { appearance in
-            appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
-                ? NSColor(Color(hex: dark, opacity: darkOpacity)) : NSColor(Color(hex: light, opacity: lightOpacity))
-        })
-        #endif
     }
 }
 
@@ -197,46 +177,29 @@ public enum Space {
     public static let xxl: CGFloat = 32
 }
 
-/// The components' own measures (tokens.md § Spacing and components): the iPhone's, and on the Mac the measures of
-/// Apple's Mac apps (brand.md § 11): smaller corners, a 20 pt window margin, 13 pt body text.
+/// The components' own measures (tokens.md § Spacing and components).
 public enum Metrics {
-    public static let cardRadius: CGFloat = AppleDevice.isMac ? 12 : 24
-    public static let cardPadding: CGFloat = AppleDevice.isMac ? 14 : 20
-    public static let gap: CGFloat = AppleDevice.isMac ? Space.md : Space.lg
-    public static let labRadius: CGFloat = AppleDevice.isMac ? 8 : 14
+    public static let cardRadius: CGFloat = 24
+    public static let cardPadding: CGFloat = 20
+    public static let gap: CGFloat = Space.lg
+    public static let labRadius: CGFloat = 14
     /// a button's or a field's corner (`r-control`)
-    public static let controlRadius: CGFloat = AppleDevice.isMac ? 6 : 14
-    /// the page's edge: 16 on a phone, the Mac's window margin of 20
-    public static let gutter: CGFloat = AppleDevice.isMac ? 20 : Space.lg
-    /// the segmented control: a 40 pt capsule, a 4 pt inset around a 32 pt pill (the Mac draws its own control)
+    public static let controlRadius: CGFloat = 14
+    /// the page's edge
+    public static let gutter: CGFloat = Space.lg
+    /// the segmented control: a 40 pt capsule, a 4 pt inset around a 32 pt pill
     public static let segmentHeight: CGFloat = 40
     public static let segmentInset: CGFloat = Space.xs
-    /// a main button's and a field's height: 50 on a phone, a Mac's large control (28)
-    public static let controlHeight: CGFloat = AppleDevice.isMac ? 28 : 50
-
-    /// A type size written for the iPhone, on this system. The iPhone's sizes stay; the Mac takes Apple's own
-    /// mapping of the text styles (body 17 → 13, subheadline 15 → 11, footnote 13 → 10, title 28 → 22, large
-    /// title 34 → 26): about 0.77 from 13 pt up, 10 for the small sizes, a 9 pt badge stays 9.
-    public static func type(_ iPhone: CGFloat) -> CGFloat {
-        guard AppleDevice.isMac else { return iPhone }
-        if iPhone >= 13 { return (iPhone * 0.77 * 2).rounded() / 2 }
-        return iPhone >= 10 ? 10 : iPhone
-    }
+    /// a main button's and a field's height
+    public static let controlHeight: CGFloat = 50
 }
 
-/// A settings-like screen's groups: the iPhone's inset grouped `List`, and on the Mac a grouped `Form` (the boxed
-/// groups of System Settings), never the iPhone's list stretched wide (brand.md § 11).
+/// A settings-like screen's groups: an inset grouped `List`.
 public struct GroupedList<Content: View>: View {
     private let content: Content
     public init(@ViewBuilder content: () -> Content) { self.content = content() }
     public var body: some View {
-        #if os(macOS)
-        Form { content }
-            .formStyle(.grouped)
-            .scrollContentBackground(.visible)
-        #else
         List { content }
             .listStyle(.insetGrouped)
-        #endif
     }
 }

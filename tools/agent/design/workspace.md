@@ -3,6 +3,8 @@
 Status: **accepted** (owner, 2026-12-03, every choice in § 13). This is the launch's scope:
 nothing else gets added before the launch, and everything in it ships on the web, the iPhone and
 Android (§ 11). Decision record: `tools/agent/decisions/0011-the-launch-workspace.md`.
+Decision 0021 (2026-12-08) supersedes its Mac and Windows apps (§ 10 and their distribution in § 11): OwnWing's
+clients are the web, the iPhone and Android, and a computer mounts Files over WebDAV (`docs/computers.md`).
 
 The owner's brief (2026-12-03): OwnWing is a **local cloud**, an alternative to Google Workspace,
 Nextcloud and iCloud on the household's own server. Finish every app so it has everything people
@@ -234,7 +236,7 @@ the iPhone and Android:
   target (`clients/ios`, `OwnWingMac`): Home, every app, the extensions, Settings, a sidebar, menus and
   shortcuts, the live timer in the menu bar, and OwnWing in Finder's sidebar through the iPhone's File
   Provider built for macOS. It replaced the Rust-engine sync app.
-- **Windows:** a sync app on a Rust engine (`clients/desktop/`) and the Cloud Files API: OwnWing in
+- **Windows:** a sync app on a Rust engine (clients/desktop/) and the Cloud Files API: OwnWing in
   Explorer's navigation pane, placeholders downloaded when opened, "always keep on this device", status
   icons, folders to choose, pause, conflicts kept as a copy with the device's name. A full Windows app
   like the Mac's is not started (decision 0018's follow-ups).

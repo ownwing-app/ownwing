@@ -1,7 +1,5 @@
 import SwiftUI
-#if os(iOS)
 import UIKit
-#endif
 import Observation
 import CryptoKit
 import LocalAuthentication
@@ -156,7 +154,7 @@ final class AppModel {
         connected = signedIn ? Set(ModuleID.allCases.filter { store.load($0.rawValue) != nil && ServerSettings.url(for: $0) != nil }) : []
         loadSaved()
         if unusable {
-            signInNotice = (AppleDevice.isMac ? t("ios.app.model.new_way_mac", "OwnWing signs this Mac in a new way. Sign in once more; your apps follow.") : t("ios.app.model.new_way", "OwnWing signs this iPhone in a new way. Sign in once more; your apps follow."))
+            signInNotice = t("ios.app.model.new_way", "OwnWing signs this iPhone in a new way. Sign in once more; your apps follow.")
             keepUsername()
             cleanup = Task { await self.signOut() }
         }
@@ -213,7 +211,7 @@ final class AppModel {
             }
         }
         if bioOnly {
-            guard StepUpKey.shared.exists else { throw APIError.unauthorized((AppleDevice.isMac ? t("ios.app.model.no_key_mac", "This needs {biometry}, and this Mac couldn't make its OwnWing key. Try again after signing in with your passcode.", ["biometry": Biometry.name]) : t("ios.app.model.no_key", "This needs {biometry}, and this iPhone couldn't make its OwnWing key. Try again after signing in with your passcode.", ["biometry": Biometry.name]))) }
+            guard StepUpKey.shared.exists else { throw APIError.unauthorized(t("ios.app.model.no_key", "This needs {biometry}, and this iPhone couldn't make its OwnWing key. Try again after signing in with your passcode.", ["biometry": Biometry.name])) }
             do { token = try await ownwingID.stepUp(audience: audience) } catch StepUpKey.Failure.cancelled { throw CancellationError() }
         }
         return token
@@ -340,7 +338,6 @@ final class AppModel {
         applyDevAdaptive(env)
         // OWNWING_DEV_ORIENTATION=landscape: the app turned on its side, for screenshots (a script can't rotate
         // the simulator; simctl's screenshot stays in the device's portrait frame, so it comes out on its side)
-        #if os(iOS)
         if env["OWNWING_DEV_ORIENTATION"] == "landscape" {
             Task { @MainActor in
                 try? await Task.sleep(for: .milliseconds(1500))
@@ -350,7 +347,6 @@ final class AppModel {
                 }
             }
         }
-        #endif
         if let m = env["OWNWING_DEV_OPEN"].flatMap(ModuleID.init(appID:)) { open(m, entry: env["OWNWING_DEV_ROUTE"]?.hasSuffix("/entry-settings") == true ? .settings : .main) }
         // the sign-in screen, for screenshots (OWNWING_DEV_ROUTE=signin; signin-face: as if Face ID were on);
         // a simulator that never typed an address shows a placeholder one (kept in memory only)
@@ -370,7 +366,7 @@ final class AppModel {
     /// `ui/<example>`: one of packages/contracts/ui/examples drawn natively from a bundled fake extension
     /// (`OWNWING_DEV_UI` holds them, clients/ios/scripts/dev-sim.sh passes it); `ext/<id>`: an adaptive
     /// extension's own dev server (`OWNWING_DEV_EXT_URL`, `_TOKEN` a session, `_ENTRY` its first screen, `_COLOR`,
-    /// `_ACCESSORY`, `_LIVE` its live document, followed as `/api/apps`' `ui.live` is: the Live Activity, the Mac's menu bar).
+    /// `_ACCESSORY`, `_LIVE` its live document, followed as `/api/apps`' `ui.live` is: the Live Activity).
     private func applyDevAdaptive(_ env: [String: String]) {
         guard let route = env["OWNWING_DEV_ROUTE"] else { return }
         if route.hasPrefix("ui/"), let json = env["OWNWING_DEV_UI"], let docs = try? JSON.parse(json).map {
@@ -388,11 +384,11 @@ final class AppModel {
             signedIn = true
             devMode = true
             open(m)
-        } else if route.hasPrefix("store/"), let json = env["OWNWING_DEV_RECORDING"], let rec = try? JSON.parse(json),
-                  let n = Int(route.dropFirst(6)), let shots = rec["shots"].list, shots.indices.contains(n),
+        } else if route.hasPrefix("listing/"), let json = env["OWNWING_DEV_RECORDING"], let rec = try? JSON.parse(json),
+                  let n = Int(route.dropFirst(8)), let shots = rec["shots"].list, shots.indices.contains(n),
                   let entry = shots[n]["screen"].string, let id = rec["app"]["id"].string, let routes = rec["routes"].map {
-            // `store/<n>`: the Store listing's picture n, drawn from an extension's recorded answers
-            // (tools/scripts/store-listing/; `OWNWING_DEV_RECORDING` holds the recording)
+            // `listing/<n>`: the listing's picture n, drawn from an extension's recorded answers
+            // (tools/scripts/app-listing/; `OWNWING_DEV_RECORDING` holds the recording)
             var table: [String: JSON] = [:]
             for (k, v) in routes.entries { table[k] = v }
             let name = rec["app"]["name"].string ?? id
@@ -454,12 +450,6 @@ final class AppModel {
     /// Back to the hub, from anywhere in a module: its "‹ Home", a swipe down, signing out.
     func goHome() { open(nil) }
 
-    /// The Mac: another window came to the front, showing `m`; what the app opens and "Home" now speak to it. Nothing
-    /// is forgotten (each window keeps its own place).
-    func focus(_ m: ModuleID?) {
-        if openModule != m { openModule = m }
-    }
-
     /// An app picked inside a sheet: kept until the sheet has gone (`openPending()`).
     func openAfterDismiss(_ m: ModuleID?, entry: ModuleEntry = .main) { pending = (m, entry) }
 
@@ -504,15 +494,10 @@ final class AppModel {
     /// Whether this module has an address (from OwnWing, or typed in Settings).
     func isSetUp(_ m: ModuleID) -> Bool { ServerSettings.url(for: m) != nil }
     var ownwingIDHost: String { serverAddress?.host ?? "" }
-    var deviceName: String { Platform.deviceName }
-    /// What OwnWing lists this as: the app on an iPhone, an iPad, or a Mac.
+    var deviceName: String { UIDevice.current.name }
+    /// What OwnWing lists this as: the app on an iPhone or an iPad.
     var deviceKind: String {
-        #if os(macOS)
-        return "mac"
-        #else
-        if ProcessInfo.processInfo.isiOSAppOnMac { return "mac" }
-        return UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone"
-        #endif
+        UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone"
     }
 
     // MARK: OwnWing
@@ -620,7 +605,7 @@ final class AppModel {
     /// A network failure keeps the session.
     func signedOutElsewhere() async {
         guard signedIn, !devMode, await !ownwingID.isSignedIn else { return }
-        signInNotice = (AppleDevice.isMac ? t("ios.app.model.signed_out_mac", "This Mac was signed out of OwnWing. Sign in again.") : t("ios.app.model.signed_out", "This iPhone was signed out of OwnWing. Sign in again."))
+        signInNotice = t("ios.app.model.signed_out", "This iPhone was signed out of OwnWing. Sign in again.")
         await signOut()
     }
 

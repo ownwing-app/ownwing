@@ -8,4 +8,4 @@ contact_links:
     about: Please report it privately, as SECURITY.md explains, not in a public issue.
   - name: Share or find a community app
     url: https://github.com/ownwing-app/ownwing-store
-    about: The OwnWing Store lists apps people built; publish yours with ./ownwing ext publish.
+    about: Community apps lists apps people built; publish yours with ./ownwing ext publish.

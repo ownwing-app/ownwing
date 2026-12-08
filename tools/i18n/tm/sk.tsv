@@ -25,7 +25,6 @@
 27htytfb	{what} natrvalo vymazané
 2aizasbu	Tento deň
 2atgkypq	Sviatok Všetkých svätých
-2avbaon5	Pozastaviť synchronizáciu
 2axu4ebl	Pohyb medzi položkami (Shift rozširuje výber)
 2b3gw6j5	Upraviť tabuľku
 2b66s4gq	OwnWing vás neprihlásilo
@@ -74,7 +73,6 @@
 2ji6a7xv	Váš účet OwnWing je jediné prihlásenie do každej aplikácie a telefónu OwnWing. Beží na vašom serveri a nič, čo uchováva, z neho neodchádza.
 2jtuucej	Odhlásiť ostatné zariadenia
 2jx4xb2h	Povoľujem
-2jxzrtoa	Nechajte si fotoroll na vašom serveri
 2jyc73mx	Cez {tool}
 2k4rae46	Zamknuté poznámky vyžadujú odtlačok prsta alebo odomknutie tvárou. Ide o zámok, nie o šifrovanie: server môže čítať vaše poznámky.
 2kfhvcp7	Mačky a psy, tak ako ich vidí obrazový model.
@@ -131,7 +129,6 @@
 2wsjbyrh	Prístup k fotoaparátu pre OwnWing je vypnutý. Vyberte fotku alebo ho zapnite v Nastaveniach.
 2wwu7t4t	Pripnite poznámky, ktoré často otvárate: zostanú hore v každom zozname.
 2x64dlyc	Sťahovanie
-2xg2bv76	Tento Mac bol odhlásený z OwnWing. Prihláste sa znova.
 2xikgc2r	Kalendár
 2xpwa7jw	V Na kontrolu nič nečaká. Sorter bol pri všetkom istý.
 2xqb63wg	Klepnutím na srdiečko fotky ju tu nechajte.
@@ -140,7 +137,6 @@
 2xz2ivx4	{total} fotiek a videí: {trash} v koši, {rest} vymazaných
 2ycdccty	Zobrazuje sa
 2yg3xidz	Priorita
-2ynxb6ki	Vaša adresa OwnWing: tá, na ktorej sa prihlasujete, napríklad https://ownwing.example.com.
 2ypwcc6f	Prihlasovací token
 2yqrfh7w	{n, plural, one {# fotka zaradená} few {# fotky zaradené} other {# fotiek zaradených}}
 2z2gbofl	Offline · aktualizované {time}
@@ -154,7 +150,6 @@
 323lfi5u	Pridať do albumu
 325ktdmb	Obľúbené (S)
 32pqk6sh	Vždy
-33f7pd73	OwnWing prijíma rýchle prihlásenie len z aplikácie OwnWing na zariadení, ktoré to dokáže overiť (App Attest).
 33qbb4tc	V tieto dni
 344b5nf3	osoba
 345s2o27	Výlet do Rabatu
@@ -209,7 +204,6 @@
 3gkdy7pd	{n} momentov nafotených viackrát. Photos označilo najlepšiu z každého: najskôr obľúbenú, potom najostrejšiu. Klepnutím na inú fotku ju namiesto toho ponecháte.
 3heaozpa	ZIP z Takeout (stačí iba Keep), alebo .json jednej poznámky.
 3hhj4jc3	Ak ste to neboli vy, odhláste ho v časti Prihlásenie a zabezpečenie.
-3hhx64l7	Obnoviť synchronizáciu
 3hraxwpl	Zmizne pre všetkých, ktorí sú v ňom. Fotky, ktoré pridali ľudia, zostanú v ich vlastných knižniciach.
 3hwjec7i	Každá aplikácia exportuje údaje {name} do priečinka na vašom serveri.
 3iguoln2	{count, plural, one {Pred rokom presne dnes} few {Pred # rokmi presne dnes} other {Pred # rokmi presne dnes}}
@@ -243,7 +237,6 @@
 3of7bbxq	Skupina · {n, plural, one {# osoba} few {# osoby} other {# osôb}}
 3oydjs3p	− Stĺpec
 3ozrx7yc	Ďalšie upozornenia: {count}
-3pfkghaw	Rovnako ako Mac
 3pgv465x	Svetlý
 3pkd772n	Nový odkaz a vypnúť dvojkrokové kódy
 3pl5rsl2	Zatiaľ žiadne aplikácie. Váš správca OwnWing vyberá, ktoré aplikácie dostanete.
@@ -281,7 +274,6 @@
 3ulhsbo6	Verzia
 3ulldhoc	{size} z toho v koši
 3va3kihx	Odkazy fungujú iba vo vašej domácej sieti a v tailnete. Adresa sa zobrazí iba raz.
-3vpekrr7	Nastavenia jazyka Macu
 3wh2gho5	Odkaz funguje pre každého, kto sa dostane na váš server.
 3wli755s	Podľa typu
 3xaslqzp	{season, select, spring {Jar {year}} summer {Leto {year}} other {Jeseň {year}}}
@@ -316,7 +308,6 @@
 46e7bm6y	Odstrániť odkaz
 46redxv2	URL
 46sgp3cw	{done} z {total}
-46tuxjv5	Chcete dostávať upozornenia na tomto Macu?
 46wvelvd	Aplikácia
 476y3trv	o týždeň
 47a7sha2	Zaradené
@@ -385,7 +376,6 @@
 4mizmdbx	Zmazať túto udalosť?
 4mkk3qq2	V koši
 4mo6767h	{count, plural, one {# príbeh} few {# príbehy} other {# príbehov}}
-4mwvzgjx	Tento PDF sa tu nedá otvoriť. Zdieľajte ho a otvorte v inej aplikácii.
 4nl5hfuh	Obľúbené
 4o3elsji	Heslo odkazu má 4 až 256 znakov.
 4o4j5hjt	Používateľské meno
@@ -517,7 +507,6 @@
 5mh26vcb	Odznačiť
 5mlwqxzw	Zavrieť podrobnosti
 5mnhby4s	Zahodiť
-5mnztobh	Vzhľad je jedno nastavenie pre každú aplikáciu, tu aj na webe. Zníženie pohybu je v Systémových nastaveniach zapnuté, takže OwnWing zostáva bez pohybu.
 5mx32wuh	Sú to oni
 5nfvkydt	Nenašli sa žiadne fotky
 5ngn5pmc	Citát
@@ -673,7 +662,6 @@
 6mwivbyb	Vytvoriť v {name}
 6mzp55qz	Bez dátumu
 6n3cbhkk	Všetkých {n} je
-6n7z3msj	Tento Mac zatiaľ nemá kľúč OwnWing. Raz sa prihláste prístupovým kódom.
 6o3hkuut	Tieto nastavenia sú vaše, na každom zariadení.
 6o7pzrvr	Tabuľka
 6oidcmqw	Uložené do súboru. Pôvodný záber sa ponechá; Vrátiť ho obnoví.
@@ -684,7 +672,6 @@
 6orc22yr	iPhone používateľky Alice
 6p6fmtgq	Zlúčené do jednej osoby
 6pevbyya	Vypnúť kódy dvojstupňového overenia?
-6prlgbxx	{unlock} otvorí OwnWing, alebo heslo Macu, keď {unlock} zlyhá. OwnWing sa po piatich minútach mimo zamkne.
 6qi2d63c	Voľné
 6qr5e3vo	Zámok skryje poznámku, kým nepotvrdíte, že ste to vy. Nie je to šifrovanie: ten, kto spravuje váš server, ju stále môže čítať.
 6rcj3gg3	„{address}“ nie je úplná adresa https (bez časti # a medzier).
@@ -705,7 +692,6 @@
 6uue4v7m	Bez mena
 6uzmhueq	Odstrániť zo zoznamu
 6v6q3o5a	Nikto ju nemá, takže sa nikto neodhlási.
-6vgyurre	Uložené na tomto Macu · čaká sa na server
 6vkevcns	Importovať poznámky
 6vqwzyxo	Rýchly náhľad
 6vstddis	Vrátiť z archívu
@@ -897,7 +883,6 @@ abaxdfnr	Menšie
 abelashm	{generic, select, yes {Vytvorené na zariadení {date}} other {Vytvorené na zariadení {device} {date}}}{synced, select, yes { · synchronizuje sa} other {}}
 abkoob6v	Zálohovať
 abyaojws	Z tohto telefónu sa vymaže iba to, čo váš server práve potvrdí, že má. Všetko ostatné zostane.
-ac54nan2	Rovnako ako Mac nasleduje jazyk, ktorý ste nastavili pre OwnWing v Systémových nastaveniach. Rovnako ako môj účet OwnWing používa jazyk, ktorý ste zvolili pre svoj účet, takže tento Mac a web sa zhodujú.
 acgbrczi	Váš Kalendár, Pripomienky a Kontakty z OwnWing, prihlásené ako {username}.
 acib2va5	Adresa, na ktorej sa prihlasujete v prehliadači. Môže vám ju povedať správca svojho OwnWing.
 acirmias	Prihlásiť sa odtlačkom prsta
@@ -905,7 +890,6 @@ acl4kh7z	Nová rola
 aclpjhw7	{days, plural, one {# deň} few {# dni} other {# dní}}
 acrh7dsn	Odstránená hviezdička: {count, plural, one {# položka} few {# položky} other {# položiek}}
 ad7ae4ts	 · označené: {n}
-adhyrneb	Odhlásiť sa z OwnWing
 adqt5v5p	práca
 adxne6n4	Komentár môže odstrániť iba jeho autor.
 adzyyl6n	Zatiaľ žiadne heslá aplikácií.
@@ -970,7 +954,6 @@ asekzrr5	Zmluvy
 at7b2l7u	Nastavenia · {app}
 atnii6zt	{title} · Files
 atrs2fta	Rovnaký účet v prehliadači na {host}: vaše weby a nové prístupové kľúče.
-atx24p6h	Zobraziť bočný panel
 atyrqlut	Požiadajte správcu OwnWing, aby vám dal prístup k {app}.
 au4llp6t	Všetky kontakty ako vCard
 aucxjld7	Potvrďte, že ste to vy · OwnWing
@@ -992,7 +975,6 @@ awfslfmt	Hodín: {n}
 awhaor5m	Na serveri sa niečo pokazilo.
 awvviret	Videá cez mobilné dáta
 awy6ex6k	Skutočné súbory na vašom serveri. Zmeny urobené tu, vo Files, cez sieťové zdieľanie alebo v termináli sa všetky dostanú do tých istých súborov. Nové a zmenené súbory sa zachytia samy; úplné skenovanie všetko overí ešte raz. Náhľady a videokópie sa dajú znovu vytvoriť; katalóg obsahuje obľúbené, albumy, osoby a históriu.
-axer7v64	Každý telefón, iPad alebo Mac je samostatná relácia, uvedená na stránke účtu jeho osoby.
 axesnhgp	Povoľte prístup k fotkám, aby sa mohli zálohovať.
 axeuxpqd	názov WhatsApp
 axubrg7b	Každá fotografia sa uloží do priečinka pre svoj rok (a pri fotoaparáte aj mesiac), tak ako by ju zaradil triedič.
@@ -1067,8 +1049,6 @@ biozxsfb	Natrvalo vymazať {what}?
 bjastwqw	Táto fotka
 bjmpdvn3	miesto, kvóta, disk, využitie, plný, veľkosť
 bjndobpw	Zrušiť „{name}“?
-bjr7fcnc	Automaticky sa riadi podľa Macu. Voľba platí pre každú aplikáciu OwnWing, na tomto Macu aj na webe.
-bjtdrlqz	Natívna aplikácia pre váš vlastný server: každá obrazovka sa vykresľuje na tomto Macu a komunikuje len s vaším serverom.
 bjy7gshm	Upozornenia v tomto prehliadači
 bkf6rgss	Slová
 bkmiunco	Najmenej {n} znakov
@@ -1152,7 +1132,6 @@ c3i4sbik	Tabuľka
 c3sdt6fs	OwnWing nepozná agenta, ktorý vás poslal, alebo sa mesiac nepoužíval. Pripojte ho znova z agenta.
 c3wcuj23	Doklady
 c424ck2j	{n, plural, one {# fotka nie je potvrdená na vašom serveri} few {# fotky nie sú potvrdené na vašom serveri} other {# fotiek nie je potvrdených na vašom serveri}}
-c46yrv6i	Na tomto Macu od
 c4bsfizp	Info
 c4fhllm3	Vaša knižnica ako príbehy: tento dátum v iných rokoch, výlety, okamihy, ktoré fotky spájajú, ľudia, ročné obdobia a roky.
 c4k4ujdm	Uvoľniť {size}
@@ -1215,7 +1194,6 @@ cjnm24y4	Prihlásiť sa cez {method}
 cjocukoq	Upraviť (E)
 cjpwqntg	Súbory alebo priečinky pustite kdekoľvek na tejto stránke, alebo:
 ck4aefd2	príliš veľa pokusov; skúste to znova o {seconds} s
-ckdgbm5j	Pre aplikácie kalendára, kontaktov a súborov, ktoré žiadajú heslo namiesto prihlásenia cez OwnWing. Jedno na zariadenie; každé sa zobrazí raz. Kalendár, Pripomienky a Kontakty tohto Macu sa nastavujú v Nastaveniach › Tento Mac.
 ckjh64vc	{place}, {when}
 ckmy3dvz	Tento účet je pozastavený. Požiadajte správcu OwnWing.
 ckmztkkk	Vymažú sa aj jeho podúlohy.
@@ -1265,7 +1243,6 @@ cvniolxe	Táto spomienka už nemá žiadne fotky.
 cvnrv4qf	Vymazať hľadanie
 cvswfxex	Môj disk sa nedá presunúť do koša.
 cw3bs5fs	Miesto
-cwisjymo	OwnWing neodpovedá. Dokáže tento Mac dosiahnuť váš server?
 cwljj5ik	Pridajte tento účet do kalendárovej aplikácie vo svojom telefóne alebo počítači (CalDAV) s touto adresou, vaším používateľským menom a heslom aplikácie z vášho účtu OwnWing.
 cwlso3nt	{what} smeruje mimo vášho disku.
 cwqbjuu4	Na toto treba {biometry}, no tento iPhone nedokázal vytvoriť svoj kľúč OwnWing. Skúste to znova po prihlásení prístupovým kódom.
@@ -1292,6 +1269,7 @@ d2mly5gr	Dátum z názvu súboru
 d34i7yi6	Server je plný
 d37jutyp	{actor} obnovil účet: {subject}
 d3ortynj	Nedostupné · OwnWing
+d3xrousa	Každý prehliadač a každý iPhone, iPad alebo telefón s Androidom s aplikáciou OwnWing, prihlásenou na váš účet.
 d4fmxnhd	Nechať najlepšie, do koša {n}
 d5hxqqj5	Meno Priezvisko
 d5phamei	Čo {name} môže robiť v každej aplikácii.{soon, select, yes { „Čoskoro“: táto aplikácia zatiaľ neoddeľuje veci jednotlivých ľudí. Ich prístup sa uloží a začne platiť, keď to bude možné.} other {}}
@@ -1416,7 +1394,6 @@ e2ddortw	Trezor a jeho obsah sa nedajú zdieľať ani prepájať.
 e2yfe224	Nastaviť dátum
 e34bkaix	Vaše meno a používateľské meno nastavuje váš správca OwnWing. Používateľské meno zadávate spolu s prístupovým kódom na novom zariadení.
 e47g7e32	Vrátiť do priečinka Camera Uploads
-e4t752y5	Všetky ostatné prehliadače a aplikácie OwnWing. Tento Mac zostane prihlásený.
 e4tyxv35	{n, plural, one {# štítok je uložený na neskôr: použite ho pri kontrole} few {# štítky sú uložené na neskôr: použite ich pri kontrole} other {# štítkov je uložených na neskôr: použite ich pri kontrole}}
 e4ywv46i	Pridajte účet CardDAV v nastaveniach Kontaktov alebo Účtov vášho telefónu či počítača s touto adresou a vaším používateľským menom. Pre heslo vytvorte v OwnWing heslo aplikácie (Prihlásenie a bezpečnosť, Heslá aplikácií) pre Contacts.
 e57un7mr	Otvorí sa tu, v aplikácii
@@ -1481,7 +1458,6 @@ ehfdsr5q	Zamknuté poznámky vyžadujú nové overenie cez OwnWing. Nie je to š
 ehueskjy	Hodiny
 ehwnjv6m	Pripravené · {left}
 ehyvsw3b	Opraviť
-ehzx2yw3	Otvorte ten súbor na tomto Macu a potom mu dôverujte v Prístupe ku kľúčenke.
 ei6b4dna	Znova vytvoriť index?
 eibdbyxa	Ich vlastné adresáre
 eicnrnwc	Odstrániť rolu {name}
@@ -1597,7 +1573,6 @@ fcfp7vbc	{type} sem patria
 fck4vg45	Označené
 fcldfvdc	bez údajov o fotoaparáte
 fco3ytrl	Nič nečaká. Sorter bol pri všetkom istý.
-fcxvtkap	{biometry} sa na tomto Macu zmenilo, takže OwnWing ešte raz potrebuje prístupový kód.
 fd2n2u6t	Zhrňujem…
 fd7rnjsz	Skupiny, ktoré vytvoríte, sa zobrazia tu.
 fda6jmrb	Náhľad zobrazuje začiatok. Stiahnite si súbor, aby ste videli všetko.
@@ -1651,7 +1626,6 @@ fna6dihj	Do priečinka {folder}, potom tam zostanú, kým ich sorter nezaradí.
 fnpmi3sn	Skryť dokončené
 fnwu3vci	Nedá sa vrátiť do {app}
 foopo63h	Zaneprázdnený
-fosuplgp	Trezor zostáva zamknutý, kým potvrdíte, že ste to vy, potom zostane na tomto Macu otvorený {minutes} minút. Jeho súbory sa nikdy nezobrazia v Nedávnych, Označených ani vo vyhľadávaní.
 fp6oejwn	Obnoviť túto verziu?
 fpbyfcpd	{count, plural, one {{what} zapísané do # súboru} few {{what} zapísané do # súborov} other {{what} zapísané do # súborov}}
 fpfwlsfc	Otvorte OwnWing a prihláste sa do Files, potom zdieľajte znova.
@@ -1759,7 +1733,6 @@ gil7opaa	Vyberte niekoho zo zoznamu.
 git2vftg	Prehliadať
 giutawnf	Rodinný zoznam vidia všetci v domácnosti.
 gj3hjt5f	Auto je zapnuté
-gj3pocpe	OwnWing ukladá reláciu do kľúčenky tohto Macu. Adresu servera zmeňte v Nastaveniach.
 gj4ue2xe	Stiahnuť (D)
 gjcvmb3n	{browser} na {device}
 gjfrgt2x	Náhľad
@@ -1777,6 +1750,7 @@ gluavf2p	Tu nie je dostupný žiadny fotoaparát. Namiesto toho si môžete vybr
 gm3rd67o	verejný (PKCE)
 gm3yaj7s	Vy a každý ďalší, koho účet je správcovský.
 gm4btufa	Keď vás niekto pozve, zobrazí sa to tu.
+gm7cyea3	Aplikácia na každom iPhone, iPade alebo telefóne s Androidom; jej zámku (Face ID, Touch ID alebo odtlačok prsta) nastavíte v aplikácii.
 gmals5xr	"{name}" je vyhradené pre priečinok aplikácie.
 gmbs66mt	{tool}  {value}
 gmop35hr	Zatiaľ nič nebolo zdieľané s vami.
@@ -1834,6 +1808,7 @@ h2g4kopl	{count, plural, one {Presunúť túto fotku do koša?} few {Presunúť 
 h2jo7n3g	Zrušiť odber
 h2l7fb2v	Vytvorte nový odkaz na pozvánku, ak sa prvý stratil alebo vypršal.
 h2mznwho	Hľadať fotky, ľudí, miesta
+h2v4y4p5	Každý telefón alebo iPad je samostatná relácia, uvedená na účtovej stránke jeho používateľa.
 h37nhxu5	Názov súboru
 h3jtv6yk	Na prihlásenie potrebuje prístupový kľúč alebo prístupový kód znova.
 h3ntlm5x	Mem alebo grafika
@@ -1853,7 +1828,6 @@ haq5p45k	Presunúť do {folder}
 hascp335	{count, plural, one {# nahrávanie dokončené} few {# nahrávania dokončené} other {# nahrávaní dokončených}}
 hauny26l	{items} na tomto iPhone sú bezpečne na vašom serveri.
 hb3o4em2	Vaše fotky a videá sa ukladajú na váš vlastný server, aj keď je OwnWing zatvorený. Vymazanie fotky tu ju nikdy nevymaže ani tam.
-hb7jakww	Prístupový kód zostáva na tomto Macu, chránený funkciou {biometry}.
 hbbj5u3o	Fotky zostanú vo vašej knižnici.
 hbodkw2l	Zoznam povolených má iba chránená stránka.
 hcnxzx3w	Hostiteľ, ktorý obsluhuje váš proxy server; nikdy hostiteľ samotného OwnWing ani správcovská stránka proxy. Správcovia ho môžu najprv otvoriť; ostatných vyberte potom a vložte úryvok do proxy.
@@ -1873,7 +1847,6 @@ hexehepo	{amount} tis.
 hfnnkbyy	Prihlásenia, otvorenia aplikácií a každá zmena ľudí, pre všetkých na vašom serveri.
 hg53ogp2	Skupiny
 hgal2hxt	Žiadne kontakty nezodpovedajú „{q}“.
-hgbrdsgk	Safari stiahne profil s novým heslom aplikácie pre tento Mac. Nainštalujte ho v Systémových nastaveniach › Všeobecné › Správa zariadení.
 hguv5usw	Zadajte adresu, napríklad ownwing.example.com.
 hhbwonoe	Mac od Alice
 hhq2qlyn	Agent žiadal presmerovanie na adresu, ktorú nemá zaregistrovanú, preto OwnWing tu zastavil.
@@ -1961,7 +1934,6 @@ i5j6tonm	Aspoň 8 znakov. Krátka veta sa ľahko pamätá.
 i5mutcwc	Vytvoriť
 i5qswmlv	iris
 i6jhzmcc	Pri zálohovaní nastal problém
-i6vpyg56	Toto okno môžete zavrieť. OwnWing pripravuje vaše súbory.
 i7e3t2ew	Táto poznámka tu nie je alebo nie je s vami zdieľaná.
 i7ne4vih	Zobrazenie mriežky
 iamv3r4h	Chcete dostávať upozornenia na tomto iPhone?
@@ -1986,6 +1958,7 @@ ievqop64	Zapnúť dvojstupňové kódy
 iexczago	{mm} mm
 ifcpqsyr	Nový prihlasovací odkaz pre {name}
 ifji4gj5	{actor} zmenil {app}
+ifrs7nsm	Každý telefón alebo iPad je samostatná relácia, uvedená na účtovej stránke jeho používateľa.
 ifyq3n4r	Nenašiel som to vo vašich súboroch.
 ig556cot	Odpojiť „{name}“?
 igimbr7m	Otvoriť súbor
@@ -2104,9 +2077,7 @@ jajwkozs	číslo platobnej karty
 jaomdhom	Obnoviť všetko
 jaw32mg6	Zdieľanie uložené
 jbilc5fx	Povinné
-jbs2kfya	Vzhľad je jedno nastavenie pre každú aplikáciu, tu aj na webe. Animácie sú pre tento Mac.
 jbwdfpv6	Vlastné zoznamy
-jbwyarbm	OwnWing otvorí iba {unlock}, nikdy heslo Macu (to funguje aj po príliš mnohých neúspešných pokusoch). OwnWing sa po piatich minútach mimo zamkne.
 jc5jhdxh	Fonetické priezvisko
 jck7omlx	Nenastavené
 jckttumb	kalendár, kontakty, pripomienky, CalDAV, CardDAV, synchronizácia telefónu
@@ -2118,7 +2089,6 @@ jdm6ndp3	Synchronizovať s aplikáciami Android
 jdynhu4x	Odhlásiť sa
 je24e4f4	Takéto zariadenie neexistuje.
 je4vxfmu	Podpisový kľúč
-jep4shgx	Nie ste prihlásení
 jf2f4k3r	Júl 2019
 jfba7b4f	Udelené aplikácie
 jfbzvrzb	Stiahnuť tento priečinok (ZIP)
@@ -2137,7 +2107,6 @@ jgyzsdwr	účte OwnWing
 jhbgnovk	Hľadať
 jhitvpkb	Prepojené s {name}
 jhokmxzw	Spojené štáty
-ji2gtaaz	Nepodarilo sa nájsť {host}. Skontrolujte adresu a či tento Mac dosiahne váš server.
 jicaallz	OwnWing nemôže pridávať do vašich fotiek. Povoľte to v Nastaveniach › OwnWing › Photos.
 jicf5dfo	Odobrať z obľúbených
 jihoihlx	Vrátiť späť
@@ -2151,7 +2120,6 @@ jjl3pkvs	Možno aj táto osoba
 jjlehhfr	Načítavajú sa fotky
 jjselhza	Ak chcete poznámku chrániť pomocou {biometry}, zamknite ju z jej ponuky.
 jjtgukmb	Všetky aplikácie na tomto iPhone sa odhlásia. Budete sa musieť znova prihlásiť.
-jjz7z3ym	Použiť heslo Macu
 jk54nxjm	Neznáma aplikácia {app}.
 jkpiz442	Najprv sa pýtať
 jksqkv2p	Presunuté do rodinnej knižnice
@@ -2161,7 +2129,6 @@ jl4fzfp2	prístupový kód
 jlbgrpbm	Naskenujte ho fotoaparátom telefónu používateľa {name} alebo pošlite odkaz. Funguje raz, do {until}.
 jldqtksy	Odomknúť
 jlgw4mvg	Tieto klávesové skratky
-jloawobf	Jeden jazyk pre každú aplikáciu OwnWing, na tomto Macu aj na webe. Automaticky sleduje jazyk každého zariadenia.
 jlpnl6xr	Klientsky tajný kľúč
 jlxeeo3c	Otázky zodpovedané z vašich súborov modelom na vašom serveri. Nič z neho neodchádza.
 jm3ohiwz	Aplikácie skupiny pribudnú k ich vlastným.
@@ -2270,7 +2237,6 @@ kd4zktga	Mačky a psy, tak ako ich model obrazu vidí vo vašich fotkách.
 kdbboxud	Ponechané natrvalo
 kdelqh5p	Označiť ako prečítané
 kdvkheeh	Uložiť do Photos
-kegr7hcs	Odhlásiť sa…
 kezjkbco	Deň republiky
 kf6furgt	Archív: {folder}
 kfcmnprb	z {quota}
@@ -2287,7 +2253,6 @@ kh6c2jg7	Zdieľať…
 kh6vtanq	V tomto súbore nie sú žiadne slová na zhrnutie.
 khcqjupq	Vypnuté: prihlásiť sa doň nemôže nikto a všetkým v ňom sa odhlási. Pre všetkých: každý má svoje údaje oddelene; vypnuté – používať ho môže len vlastník.
 khri7v34	Úložisko: {figures}
-khroi7h2	Adresa OwnWing
 kijqg3tp	Evernote
 kiv3nvhb	Nemáte Kalendár, Pripomienky ani Kontakty.
 kjeqau7x	Pozastaviť účet {name}?
@@ -2450,9 +2415,7 @@ lppzwvep	Modely servera nie sú dostupné: typy, kópie a tipy stále fungujú; 
 lpwo5pom	Zatiaľ nič
 lpykz2si	Aplikáciu sa nepodarilo kontaktovať.
 lq643f5b	Raz denne zálohuje katalóg, znova prehľadá knižnicu, vyprázdni starý kôš a odstráni staré zálohy.
-lqdueoo6	Touch ID na tomto Macu nie je nastavené.
 lqi5jynn	Návrat k {agent}…
-lqnfnsyb	Pripravujeme vaše súbory…
 lqrb3ilh	OwnWing neodpovedá. Dokáže toto zariadenie dosiahnuť váš server?
 lquiuhkf	pridať profil na sociálnej sieti
 lrfvegpl	Zatiaľ tu pre vás nič nie je
@@ -2528,7 +2491,6 @@ mctcpx2a	Účtenky
 mcwmkpyt	Tmavý
 md2z433q	Je to príliš veľa pre jeden ZIP. Stiahnite jeho priečinky jeden po druhom.
 mdfq7jdz	Prihlásiť sa do {app} · OwnWing
-mdgkz7nh	Priečinky v tomto PC
 mdmopzkb	Na stiahnutie ho otvorte v Photos
 mdxf7iwo	Žiadosť o súbor
 me3djlhm	Návody
@@ -2588,7 +2550,6 @@ mq6uyzsc	Čaká na nabíjanie · {left}
 mqlncin3	Priečinok archívu
 mrhsayij	{kind, select, you {Pokúsili ste sa prihlásiť počas pozastavenia} named {Pokus o prihlásenie od {subject} počas pozastavenia} other {Pokus o prihlásenie z pozastaveného účtu počas pozastavenia}}
 mrmyfrjl	Obnoviť všetko
-mruujus4	OwnWing to overí a potom zostane na tomto Macu chránené funkciou {unlock}. Opätovné prihlásenie bude len pohľad.
 mrwbyzyd	Upozornenia sú vypnuté v nastaveniach systému.
 msalwrr5	Zdieľať odkaz
 msgjlb5v	Zachovať tento okamih
@@ -2714,7 +2675,6 @@ no6kzk6f	Odstrániť tajomstvo
 nopqje5z	pridať adresu
 noql33gl	Zariadenie
 nov2hsvn	Na serveri spustite ./ownwing ca. Zapíše ownwing-root-ca.crt do priečinka s dátami.
-np7bmeum	Zadané na tomto Macu. Vymažte ho a použite adresu, ktorú poskytuje OwnWing.
 nppej4d6	má {age}
 npqjbas4	Poradie
 nprwzje6	Chýba
@@ -2734,7 +2694,6 @@ ns4oc26w	OwnWing uchováva reláciu v kľúčenke tohto iPhonu. Adresu servera z
 nsbhzxbs	Archivované fotky zostávajú vo svojich priečinkoch, ale nezobrazujú sa na časovej osi knižnice.
 nslcuu3s	Posunutý dátum
 nsq2proh	{kind, select, on_this_day {Tento deň · vybrané pre dnešok} trip {Výlet · vybrané pre dnešok} season {Ročné obdobie · vybrané pre dnešok} year {Rok · vybrané pre dnešok} theme {Okamih · vybrané pre dnešok} other {Osoba · vybrané pre dnešok}}
-ntefdg4r	Prejsť
 ntfffern	Nový priečinok…
 ntfkmqk3	Telo
 nture5xs	Synchronizovať kalendár a kontakty
@@ -2769,7 +2728,6 @@ nzs6ogox	Posunúť každý dátum
 o2ia6g75	Späť
 o2rv2cul	Zhrnúť
 o2y3vpin	Použiť túto adresu
-o32dglpl	Nie je vybratý žiadny kontakt
 o3bv4pue	Aplikácia žiadala presmerovať vás na adresu, ktorá nie je jej vlastná, preto OwnWing tu zastavil prihlásenie. Správca môže presmerovacie adresy skontrolovať v OwnWing › Jednotné prihlásenie.
 o3c5vmld	Tento dokument sa nedá zobraziť
 o3fc7phi	V sieti samotného servera: kam OwnWing nariadi niekoho vyhodiť (POST …/auth/events).
@@ -2954,7 +2912,6 @@ pcf6vald	Toto tu už nie je.
 pcldsbpt	Dátumy
 pco33ozt	Nepodarilo sa spojiť s vaším serverom
 pdd4uvh7	Deň nemeckej jednoty
-pdowflwl	Vyžaduje to {biometry}, ale tento Mac nedokázal vytvoriť svoj kľúč OwnWing. Skúste to znova po prihlásení prístupovým kódom.
 pdtxog4l	Oranžová
 pdwcdcgz	Obmedziť úložisko
 pdzf3r77	Odhlásenie jedného zariadenia ukončí jeho prihlásenie do OwnWing, takže sa bude musieť prihlásiť znova. V prehliadači si už otvorená aplikácia ponechá vlastnú reláciu, kým nevyprší.
@@ -2971,7 +2928,6 @@ pg5pk5b4	Možnosti pre {name}
 pgix3ok3	Najprv cez OwnWing potvrďte, že ste to vy.
 pgmjgcmc	{m} min
 pgootbpq	Fotoaparát: {make}.
-pgsk57bz	Tento Mac
 pgtuuwwz	Naskenovať dokument
 pgx6uxxv	Naučené z vašich priečinkov: {accuracy}% správne na {held} fotkách, ktoré model nevidel, a istý je na {share}% z nich ({precision}% správne, keď je istý).
 pgy2vspe	Vypnuté: nikto sa nedostane dnu, ani prihlásený.
@@ -2985,7 +2941,6 @@ pjd3wskc	Zmeniť veľkosť stĺpca {title}
 pjf2acpb	Vymazať aj z iPhone: iOS vás požiada o potvrdenie a zostanú v Nedávno vymazané na tomto iPhone 30 dní.
 pjfncfde	Ponechať najlepší, do koša {count}
 pjgf6qac	Nikto ďalší vo vašej domácnosti zatiaľ neotvoril Kalendár ani Pripomienky.
-pjnqpcfy	Všetky aplikácie na tomto Macu sa odhlásia. Znova budete potrebovať prístupový kód alebo {unlock}.
 pjp2hyni	Pridajte toto do bloku server pre {host} (v Nginx Proxy Manager: Hosts › Proxy Hosts › {host} › Edit › Advanced › „Custom Nginx Configuration“) a uložte. Dovtedy nie je stránka chránená.
 pk2ms6t6	Zatiaľ žiadne albumy. Vyberte fotky v knižnici a zvoľte Pridať do albumu.
 pkwsl6qi	{n, plural, one {# fotka sa skúsi znova} few {# fotky sa skúsia znova} other {# fotiek sa skúsi znova}}
@@ -3051,13 +3006,11 @@ py537osd	Z fotografií
 pynq2vsb	Účet
 pypd576c	Tento album je prázdny. Vyberte fotky v knižnici a zvoľte Pridať do albumu.
 pyslzyw2	Vybrané fotky
-pyvzi2va	Účty na tomto Macu
 pyxwz6d6	Vaša fotoknižnica na vlastnom serveri, pracuje s bežnými súbormi. SigLIP2 a InsightFace bežia na vašom serveri; nič ho neopúšťa.
 pyzkoknr	Tajný kľúč
 pze4ndnt	Žiadna odpoveď
 pzwfsx7n	Najskôr pomenujte ľudí v sekcii Ľudia.
 pzx677yp	Skryté
-q22mn6mg	Heslá uchovávajú kódy a vypĺňajú ich na tomto Macu. Pre overovaciu aplikáciu na inom zariadení naskenujte QR kód alebo zadajte kľúč.
 q25427jp	Výlety
 q2f4634r	{n, plural, one {# položku sa nepodarilo prečítať z Photos.} few {# položky sa nepodarilo prečítať z Photos.} other {# položiek sa nepodarilo prečítať z Photos.}}
 q2g2icj6	Exportovať ako CSV
@@ -3132,7 +3085,6 @@ qk3zxtbb	Ste tu noví? Otvorte pozvánku, ktorú ste dostali.
 qkgkbzc7	Každý rok
 ql2gfadv	Dokumenty chránené heslom sa nedajú zobraziť
 ql6srioy	Safari stiahne profil s novým heslom aplikácie pre tento iPhone. Nainštalujte ho v Nastaveniach; na Macu funguje rovnako.
-qlh54d6n	heslo k vášmu Macu
 qlrtkqyq	Všetky ostatné prehliadače a aplikácie OwnWing, ktoré máte, sa budú musieť znova prihlásiť. Tento iPhone zostane prihlásený.
 qlv42maa	Dramatický
 qm2hrqq7	Všetky riadky: {n}
@@ -3185,7 +3137,6 @@ qyveitrh	Vaše poznámky sú v databáze na vašom serveri, s obrázkami a súbo
 qywcgjdi	Zrušiť (Esc)
 qywtwjuw	Vytvoriť môj účet
 qz7izn4n	Aplikácie, ktoré používajú toto heslo, sa už nebudú môcť prihlásiť.
-qzejcts2	Otvoriť priečinok OwnWing
 qzgikxr5	Niekto
 qzh5k7eh	Zatiaľ žiadne staršie verzie.
 qznnatsf	Keď časovač skončí alebo niečo potrebuje vašu pozornosť.
@@ -3230,7 +3181,6 @@ rclgdzox	Deň pamiatky padlých
 rcquulp5	Poznámky, všetky poznámky
 rcqyqhya	otec
 rcxcq5s7	Sviatky a narodeniny sa zobrazujú ako kalendáre len na čítanie. Tieto nastavenia sú vaše, na každom zariadení.
-rcztujbq	Vaše udalosti, pripomienky a kontakty v aplikáciách tohto Macu, aby upozornenia zvonili a Siri ich poznala. Moduly samotnej aplikácie OwnWing to nevyžadujú.
 rdbgjedy	označené vami ako súkromné
 rdfvf36v	Každý má vlastné súkromné fotky a súbory. Vy vyberáte, ktoré aplikácie má každá osoba.
 rdkiyaq5	Zadajte názov skupiny.
@@ -3311,7 +3261,6 @@ rutbunzp	Synchronizácia
 rv5mbj5g	Najskôr pridajte adresár.
 rvdzsasd	Vaše súbory na vašom vlastnom serveri.
 rvi6twfy	Ponechať v tomto telefóne
-rvilaskp	Ukončiť OwnWing
 rvjf4xyv	Skopírované
 rvrqodiz	Nový priečinok tu
 rw2hkffx	{name}, v koši OwnWing Photos
@@ -3321,7 +3270,6 @@ rwub5az6	Zmeniť, čo smie {name} robiť
 rx2u5owl	Pridajte štítok a potom stlačte Enter
 rxft2p3p	Jednorazový odkaz umožní {name} zvoliť nový prístupový kód. Starý funguje dovtedy, pokiaľ ho neodhlásite.
 rxlk4cez	Príprava videa…
-rxnanuad	Ste prihlásení
 rxnik5zr	Iba to, čo povolíte; staráte sa o jeho prihlásenie.
 ry2hpigx	Žiadne aplikácie
 ry6gtv4e	Hľadanie a AI
@@ -3338,7 +3286,6 @@ s3n633fh	Začína
 s3nuekuf	Nikdy nevypršať
 s3oxtplp	Nemá vlastnú knižnicu na zálohovanie
 s3r7bgs7	Kopírovať všetko
-s4e2hmxf	Skryť bočný panel
 s4wwgivk	{count, plural, one {# položka tu} few {# položky tu} other {# položiek tu}}
 s53feu3b	Nemáte žiadny adresár, do ktorého by sa dalo pridávať.
 s55amr6f	dátum musí byť vo formáte YYYY-MM-DDTHH:MM:SS
@@ -3444,14 +3391,11 @@ suw2joio	{reason} (Live Photo {id})
 suwspqjd	Files sa nedajú otvoriť
 sva2dlt5	Takáto položka neexistuje.
 sva55qv5	Odstrániť prístupový kľúč
-sviguk2z	{name} ({device})
 svkxjsey	Prihlásené cez {how}
 svqvjtsc	Kódy dvojstupňového overenia sú zapnuté. Prihlásenie prístupovým kódom teraz vyžaduje jeden z nich.
 svwmrc3x	Kopírovanie, vystrihnutie a vloženie do iného priečinka
 svzgqiuz	Album zmizne spolu so všetkými odkazmi na zdieľanie, ktoré pre neho vznikli. Jeho fotky zostanú v knižnici a vo svojich priečinkoch; žiadny súbor sa nedotkne.
-sw2vmwjj	macOS umožňuje, aby mala každá aplikácia vlastný jazyk: Systémové nastavenia › Všeobecné › Jazyk a región › Aplikácie.
 swpqfbpz	Bez prístupu k jeho fotkám
-swrosnuu	Každý prehliadač a každý iPhone, iPad alebo Mac s aplikáciou OwnWing, prihlásený ako vy.
 swt6ikus	Táto adresa nepatrí k tejto aplikácii.
 swthann4	{actor} odstránil rolu
 swtiqinq	neplatný dátum
@@ -3474,7 +3418,6 @@ t3xcg6c3	Už je tu
 t42ctfmh	Priveľa pokusov. Počkajte {minutes, plural, one {minútu} few {# minúty} other {# minút}}.
 t42v3xnz	Pridať do obľúbených alebo odobrať
 t43q6wpo	Solar by 480 Design, pod licenciou Creative Commons Attribution 4.0.
-t43xats3	OwnWing sa na tomto Macu prihlasuje novým spôsobom. Prihláste sa ešte raz a vaše aplikácie nasledujú.
 t4ei3pv5	Rozšírené
 t4goqtnp	Vymazané poznámky sa tu uchovajú {days, plural, one {# deň} few {# dni} other {# dní}}.
 t522yc35	Vymazať adresár
@@ -3590,7 +3533,6 @@ u2ksbmqj	prístupový kľúč
 u2oe33hb	Úložisko
 u2r2bnl7	Tieto sú na vašom iPhone, ale už nie sú v OwnWing Photos: sú v koši OwnWing Photos alebo odstránené. Uvoľniť miesto ich nechá na pokoji.
 u2rs3pcw	Odkaz
-u2sxepk2	Prihlásiť sa…
 u323bzms	Zmluva
 u36c5nbg	{name} teraz môže používať vaše aplikácie
 u3prdzyg	História verzií
@@ -3631,7 +3573,6 @@ ubtdbig3	{n, plural, one {# deň} few {# dni} other {# dní}} pred
 ucjk224l	Zatiaľ žiadne poznámky
 ucsllfry	Odstránené z obľúbených
 ucvb2vkv	Poznámky vlastníka sa nikdy nevymažú.
-udjuz4gh	Váš účet…
 udskssxd	{n} na kontrolu. Prechádzajte ich jeden po druhom s pohľadom modelu na každý alebo vyberte viacero nižšie a zvoľte Uložiť ako.
 udtd27dr	Teraz nie
 udv3dii5	Osoba vo Photos
@@ -3657,7 +3598,6 @@ uk3ua756	Poznámky · s OwnWing
 ukrfhwt3	Live Photo: podržte LIVE na prehranie. Jeho súbor pohybu ide spolu s ním.
 uktfwd3k	{name}, aktuálny priečinok
 ukxf7o3e	„{name}“ je v koši.
-ul27feph	{lock} a prístupový kód chránia OwnWing na tomto Macu. Prístupové kľúče, dvojfázové kódy a zariadenia sú vaším účtom OwnWing všade.
 ul7afhbf	konflikt: ponechať alebo nahradiť
 ulcrgcwa	Mapa, {n, plural, one {# miesto} few {# miesta} other {# miest}}
 uljilm2s	Odmietnuť
@@ -3863,7 +3803,6 @@ w3aaojzk	@{username} · {kind}
 w3gibvdi	{apps} · zatiaľ nepoužité
 w3mehw45	Dátum
 w3vj5hvr	Zmazať „{name}“ aj s jeho pripomienkami?
-w3zttjik	Váš účet, vaše aplikácie a nastavenia tohto Macu sa tu zobrazia po prihlásení.
 w42frjl3	Pozastavené: nahrávania zostávajú v priečinku Camera Uploads.
 w4hkjrch	ešte nebolo analyzované
 w4rkdzoe	{name} vás pozval(a) na {event}
@@ -3927,7 +3866,6 @@ wjxgkhvy	Memes a grafika
 wkc5y4rz	Uložiť do súboru
 wkccsfo4	Pre tento typ súboru náhľad nie je.
 wkuq6hdg	Zapnite zálohovanie v telefóne alebo pridajte nejaké do priečinka knižnice a zobrazia sa tu.
-wkvslhnf	Adresa začína na https://
 wl6psalg	Vytvorené „{name}“ v {folder}
 wldycr7n	Zrušiť zdieľanie
 wlhlzaxv	Nový zoznam
@@ -3948,7 +3886,6 @@ woiyqtzt	Zaregistrovaný agent: {name}
 wozqixxy	{count, plural, one {Vymazané fotky sa uchovávajú # deň} few {Vymazané fotky sa uchovávajú # dni} other {Vymazané fotky sa uchovávajú # dní}}
 wpg4mniy	Juneteenth
 wpqedyuh	Nový prístupový kód
-wq24spq6	Každý telefón, iPad alebo Mac je samostatná relácia, uvedená na stránke účtu danej osoby.
 wq3pwlmm	Zostáva len {percent}% miesta.
 wq3xppmh	Najprv účet obnovte.
 wqcdwc4c	GB
@@ -4029,7 +3966,6 @@ xbzle6gu	Live
 xcgzmygp	Nové heslo aplikácie
 xci5qazy	Odkaz okamžite prestane fungovať pre každého, kto ho má. Samotné fotky sa nedotknú.
 xcx33vr7	Starý prestane fungovať okamžite: {app} nikoho neprihlási, kým jeho .env nebude mať nový.
-xcyehlas	Nepodarilo sa pripojiť k OwnWing: skúšame znova
 xdbattpk	Opýtať sa
 xddv3d6t	Do {folder}
 xdonggn4	zoradené zostupne
@@ -4121,7 +4057,6 @@ xynazkxu	Ja ({name})
 xz7c6ias	Obrázky
 xzk66p2m	Kanada
 xzmahwst	Fotka tak, ako bola nasnímaná, bez úprav. Live Photos si ponechajú pohyb.
-xzwz3t66	Zatvorte toto okno a znova vyberte Prihlásiť sa z ikony OwnWing.
 xzybxriq	Nesprávny {method, select, totp {kód} other {prístupový kód}} pre {subjectYou, select, yes {váš účet} other {{subject}}}
 y26blqhq	Zmeniť fotku
 y2c2fsn2	žltá
@@ -4159,14 +4094,12 @@ yckqqxqd	Potom ich vymaže každá aplikácia.
 ycksyt22	Zatiaľ iba vy.
 yckyhxpq	Nedávno pridané, upravené alebo otvorené súbory.
 ydefyike	Presunúť {count}
-ydfdqdca	Aplikácia na každom iPhone, iPade alebo Macu; jej zámok (Face ID, Touch ID alebo odtlačok prsta) sa nastavuje v aplikácii.
 ydfronrn	Odstrániť {item}
 ydk5sil4	Iba čítanie mu umožní len vidieť, nikdy nemeniť.
 ydu3nbm4	Veľkosť nahrávky nesedí; spustite ju znova.
 ydxhtvyj	zmenené {when}
 ye45nu7o	Toto: {device}
 yegtckc5	Otvoriť ich Photos
-yeifypgg	OwnWing pre Windows beží vo Windows 10 (1809) alebo novšom.
 yeijfpai	Štvorec
 yety7drx	{name} s vami zdieľa „{item}“
 yf3uutcn	Nová skupina…
@@ -4286,11 +4219,9 @@ zcvydl3o	Zálohovanie nevidí vaše fotky
 zcz2a4xb	Otváranie OwnWing
 zdx5v2og	Nová pripomienka
 zdzijw7j	Zálohovanie sa nemôže pripojiť k vášmu serveru
-zehkc65i	Všetky ostatné vaše prehliadače a aplikácie OwnWing sa musia prihlásiť znova. Tento Mac zostane prihlásený.
 zeini5g4	Všeobecné
 zejjajn5	Zoradiť podľa
 zel6h7mh	Zatiaľ nemáte žiadne spoločné albumy. Vytvorte si ho a pozvite ľudí zo svojej domácnosti alebo celú rodinu.
-zesjyomy	Namiesto zadávania prístupového kódu OwnWing. Zostáva na tomto Macu, chránený funkciou {unlock}.
 zetmfrio	Otváranie…
 zexmojur	Prístupový kľúč z iCloud kľúčenky
 zf3m56m5	{who} zmenil {item}
@@ -4334,7 +4265,6 @@ zmpxp7ek	Otvorené do {time}
 zmr4abeq	Zadajte názov stránky.
 zndt4axe	Skopírovať snippet
 znqgyndb	Vo Photos s vami zatiaľ nič nie je zdieľané. Opýtajte sa toho, kto spravuje OwnWing, či máte mať vlastnú knižnicu.
-znvk7hll	Všetky aplikácie na tomto Macu sa odhlásia. Bude potrebné sa prihlásiť znova.
 zo3pj2lm	Model sa práve zapína; jeho pohľad sa zobrazí o pár sekúnd.
 zo3pw4a5	Zadajte svoje meno.
 zo5b4yea	Pridať k obľúbeným

@@ -13,7 +13,7 @@ struct ServerRow: View {
 
     var body: some View {
         HStack {
-            // the Mac's form names the field beside it ("Address  [app.example.com]"); the iPhone shows the placeholder alone
+            // the placeholder alone names it
             TextField(t("ios.settings.server.address", "Address"), text: $text, prompt: Text(verbatim: ServerSettings.discovered(for: module)?.absoluteString ?? "\(module.title.lowercased()).example.com"))
                 .keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
                 .onSubmit(save)
@@ -51,7 +51,7 @@ struct OwnWingIDRow: View {
 
     var body: some View {
         HStack {
-            // the group's header names it ("Address"): the field fills the row, on the Mac too
+            // the group's header names it ("Address"): the field fills the row
             TextField(t("ios.settings.server.address", "Address"), text: $text, prompt: Text(verbatim: "ownwing.example.com"))
                 .labelsHidden()
                 .keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
@@ -85,7 +85,7 @@ struct OwnWingIDRow: View {
     }
 }
 
-/// One thing signed in to OwnWing: the app on an iPhone / iPad / Mac, or a browser.
+/// One thing signed in to OwnWing: the app on an iPhone, iPad or Android phone, or a browser.
 struct SignedIn: Identifiable {
     let id: String
     let title: String
@@ -124,7 +124,7 @@ struct SignedInRow: View {
     var since: String { Date(timeIntervalSince1970: item.since / 1000).formatted(.dateTime.day().month(.abbreviated).year().locale(I18n.locale)) }
     var body: some View {
         HStack(spacing: 12) {
-            Image(systemName: item.symbol).font(.system(size: Metrics.type(16), weight: .medium)).frame(width: 30)
+            Image(systemName: item.symbol).font(.system(size: 16, weight: .medium)).frame(width: 30)
                 .foregroundStyle(item.this ? Palette.accentText : Palette.label2)
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 6) {
@@ -152,7 +152,7 @@ struct PasskeyRow: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 12) {
                 Image(systemName: passkey.device == "mac" ? "touchid" : apple ? "faceid" : "key.horizontal")
-                    .font(.system(size: Metrics.type(16), weight: .medium)).frame(width: 30).foregroundStyle(.secondary)
+                    .font(.system(size: 16, weight: .medium)).frame(width: 30).foregroundStyle(.secondary)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(passkey.synced && apple ? t("ios.settings.icloud_passkey", "iCloud Keychain passkey") : t("ios.settings.passkey_on", "{unlock} on {device}", ["unlock": OwnWingID.Kind.unlock(passkey.device), "device": OwnWingID.Kind.name(passkey.device)]))
                     Text(passkey.synced ? t("ios.settings.passkey_made_synced", "Made on {device} · syncs to your Apple devices", ["device": OwnWingID.Kind.name(passkey.device)]) : t("ios.settings.passkey_made_local", "Made on {device} · stays on that device", ["device": OwnWingID.Kind.name(passkey.device)]))
@@ -191,7 +191,7 @@ struct KeepPasscodeSheet: View {
                 Section {
                     SecureField(t("ios.settings.ownwing_passcode", "OwnWing passcode"), text: $passcode).textContentType(.password).submitLabel(.done).onSubmit(save)
                 } footer: {
-                    Text(error ?? (AppleDevice.isMac ? t("ios.settings.keep_footer_mac", "OwnWing checks it, then it stays on this Mac behind {unlock}. Signing in again becomes a glance.", ["unlock": Biometry.current.name]) : t("ios.settings.keep_footer", "OwnWing checks it, then it stays on this iPhone behind {unlock}. Signing in again becomes a glance.", ["unlock": Biometry.current.name])))
+                    Text(error ?? t("ios.settings.keep_footer", "OwnWing checks it, then it stays on this iPhone behind {unlock}. Signing in again becomes a glance.", ["unlock": Biometry.current.name]))
                         .foregroundStyle(error == nil ? Palette.label2 : Palette.danger)
                 }
             }
@@ -224,33 +224,5 @@ struct KeepPasscodeSheet: View {
             }
             busy = false
         }
-    }
-}
-
-extension View {
-    /// A Settings page's Save on the Mac: the default push button (Return) at the bottom trailing edge of the pane, as
-    /// the Settings window's toolbar holds the panes; the iPhone keeps its Save in the top bar (the page's own toolbar,
-    /// which skips it on the Mac).
-    @ViewBuilder func macSaveBar(_ shown: Bool, busy: Bool, disabled: Bool, action: @escaping () -> Void) -> some View {
-        #if os(macOS)
-        safeAreaInset(edge: .bottom, spacing: 0) {
-            if shown {
-                HStack {
-                    Spacer()
-                    Button(action: action) {
-                        if busy { ProgressView().controlSize(.small) } else { Text(t("ios.settings.save", "Save")) }
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .keyboardShortcut(.defaultAction)
-                    .disabled(disabled)
-                }
-                .padding(.horizontal, 20)
-                .padding(.vertical, 12)
-                .background(.background)
-            }
-        }
-        #else
-        self
-        #endif
     }
 }

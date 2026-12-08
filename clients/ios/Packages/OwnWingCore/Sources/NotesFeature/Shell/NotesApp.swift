@@ -78,14 +78,7 @@ struct NotesStack<Content: View>: View {
 }
 
 private struct NotesPushKey: EnvironmentKey { static let defaultValue: ((NotesRoute) -> Void)? = nil }
-private struct NotesCloseNoteKey: EnvironmentKey { static let defaultValue: (() -> Void)? = nil }
 extension EnvironmentValues {
-    /// Closes the open note where it shows beside its list (the Mac); a pushed note is dismissed instead.
-    var notesCloseNote: (() -> Void)? {
-        get { self[NotesCloseNoteKey.self] }
-        set { self[NotesCloseNoteKey.self] = newValue }
-    }
-
     /// Pushes onto the current tab's stack.
     var notesPush: ((NotesRoute) -> Void)? {
         get { self[NotesPushKey.self] }
@@ -109,20 +102,8 @@ struct NotesChrome<T: View>: ViewModifier {
     func body(content: Content) -> some View {
         content.toolbar {
             if root { ToolbarItem(placement: .topBarLeading) { OwnWingHubButton() } }
-            #if os(macOS)
-            // on the Mac the account menu first, the page's own action (New note) last, at the trailing end
+            ToolbarItemGroup(placement: .topBarTrailing) { trailing }
             if root {
-                ToolbarItem(placement: .topBarTrailing) {
-                    ModuleAccountMenu(tint: NotesTokens.accentText) { push?(.settings) }
-                }
-                .sharedBackgroundVisibility(.hidden)
-                ToolbarSpacer(.fixed, placement: .topBarTrailing)
-            }
-            ToolbarItemGroup(placement: .topBarTrailing) { trailing }
-            #else
-            ToolbarItemGroup(placement: .topBarTrailing) { trailing }
-            #endif
-            if root, !Platform.isMac {
                 ToolbarSpacer(.fixed, placement: .topBarTrailing)
                 ToolbarItem(placement: .topBarTrailing) {
                     ModuleAccountMenu(tint: NotesTokens.accentText) { push?(.settings) }
@@ -151,8 +132,6 @@ struct NotesSheetsHost: ViewModifier {
                 case .files(let urls): NotesActivitySheet(items: urls).ignoresSafeArea()
                 }
             }
-            // a Mac sheet: a grouped form at a Mac sheet's size (the share sheet sizes itself)
-            .macSheet(width: 480, height: { switch s { case .newFolder, .renameFolder: 160; case .files: 200; default: 480 } }())
             .environment(model)
         }
     }
@@ -176,7 +155,6 @@ struct NotesToastHost: ViewModifier {
     }
 }
 
-#if os(iOS)
 /// UIKit's share sheet (Save to Files is in it), for an exported note.
 struct NotesActivitySheet: UIViewControllerRepresentable {
     let items: [Any]
@@ -185,33 +163,6 @@ struct NotesActivitySheet: UIViewControllerRepresentable {
     }
     func updateUIViewController(_ vc: UIActivityViewController, context: Context) {}
 }
-#else
-/// The Mac's share for an exported note: the files, shared by the system's share menu.
-struct NotesActivitySheet: View {
-    let items: [Any]
-    @Environment(\.dismiss) private var dismiss
-    private var urls: [URL] { items.compactMap { $0 as? URL } }
-    var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            ForEach(urls, id: \.self) { url in
-                HStack(spacing: 10) {
-                    Image(systemName: "doc").foregroundStyle(.secondary)
-                    Text(url.lastPathComponent).lineLimit(1).truncationMode(.middle)
-                    Spacer(minLength: 12)
-                    ShareLink(item: url) { Image(systemName: "square.and.arrow.up") }
-                        .buttonStyle(.borderless)
-                }
-            }
-            HStack {
-                Spacer()
-                Button(t("ios.notes.cancel", "Cancel")) { dismiss() }.keyboardShortcut(.cancelAction)
-            }
-        }
-        .padding(20)
-        .frame(minWidth: 360)
-    }
-}
-#endif
 
 #if DEBUG
 extension NotesModel {

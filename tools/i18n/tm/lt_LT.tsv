@@ -25,7 +25,6 @@
 27htytfb	Visam laikui ištrinta {what}
 2aizasbu	Šią dieną
 2atgkypq	Visų Šventųjų diena
-2avbaon5	Pristabdyti sinchronizavimą
 2axu4ebl	Judėti per elementus (Shift išplečia)
 2b3gw6j5	Redaguoti lentelę
 2b66s4gq	OwnWing neprisijungė jūsų
@@ -74,7 +73,6 @@
 2ji6a7xv	Jūsų OwnWing paskyra yra vienas prisijungimas visoms OwnWing programoms ir telefonams. Ji veikia jūsų serveryje, o tai, ką ji saugo, iš jo neišeina.
 2jtuucej	Atsijungti nuo kitų įrenginių
 2jx4xb2h	Leidžiama
-2jxzrtoa	Laikyti fotoaparato ritinį serveryje
 2jyc73mx	Per {tool}
 2k4rae46	Užrakintiems užrašams reikia pirštų atspaudo arba veido atrakinimo. Tai užraktas, o ne šifravimas: serveris gali skaityti jūsų užrašus.
 2kfhvcp7	Katės ir šunys, kaip juos mato vaizdo modelis.
@@ -131,7 +129,6 @@
 2wsjbyrh	Fotoaparato prieiga OwnWing išjungta. Pasirinkite nuotrauką arba įjunkite nustatymuose.
 2wwu7t4t	Prisekite dažnai atidaromas pastabas: jos visada bus kiekvieno sąrašo viršuje.
 2x64dlyc	Atsisiuntimai
-2xg2bv76	Šis Mac atsijungė nuo OwnWing. Prisijunkite iš naujo.
 2xikgc2r	Kalendorius
 2xpwa7jw	Peržiūroje nieko nelaukia. Rūšiuotojas viskuo buvo tikras.
 2xqb63wg	Bakstelėkite širdelę nuotraukoje, kad ją laikytumėte čia.
@@ -140,7 +137,6 @@
 2xz2ivx4	Nuotraukų ir vaizdo įrašų: {total}: šiukšlinėje {trash}, ištrinta {rest}
 2ycdccty	Rodoma
 2yg3xidz	Prioritetas
-2ynxb6ki	Jūsų OwnWing adresas: tas, kuriuo prisijungiate, pavyzdžiui https://ownwing.example.com.
 2ypwcc6f	Prisijungimo žetonas
 2yqrfh7w	{n, plural, one {# nuotrauka surūšiuota} few {# nuotraukos surūšiuotos} other {# nuotraukų surūšiuota}}
 2z2gbofl	Nėra ryšio · atnaujinta {time}
@@ -154,7 +150,6 @@
 323lfi5u	Pridėti į albumą
 325ktdmb	Žvaigždutė (S)
 32pqk6sh	Visada
-33f7pd73	OwnWing priima greitą prisijungimą tik iš OwnWing programos įrenginyje, kuris gali tai įrodyti (App Attest).
 33qbb4tc	Tomis dienomis
 344b5nf3	asmuo
 345s2o27	Kelionė į Rabatą
@@ -209,7 +204,6 @@
 3gkdy7pd	{n} akimirkos nufotografuotos daugiau nei vieną kartą. Photos apibrėžė geriausią iš kiekvienos: pirmiausia mėgstamiausią, po to ryškiausią. Palieskite kitą nuotrauką, kad vietoj jos ją paliktumėte.
 3heaozpa	Takeout ZIP (pakanka tik Keep), arba vienos pastabos .json.
 3hhj4jc3	Jei tai nebuvote jūs, atsijunkite skiltyje Prisijungimas ir saugumas.
-3hhx64l7	Tęsti sinchronizavimą
 3hraxwpl	Jis dingsta visiems jame. Žmonių pridėtos nuotraukos lieka jų pačių bibliotekose.
 3hwjec7i	Kiekviena programa eksportuoja {name} duomenis į aplanką jūsų serveryje.
 3iguoln2	{count, plural, one {Prieš metus šią dieną} few {Prieš # metus šią dieną} other {Prieš # metų šią dieną}}
@@ -243,7 +237,6 @@
 3of7bbxq	Grupė · {n, plural, one {# asmuo} few {# asmenys} other {# asmenų}}
 3oydjs3p	− Stulpelis
 3ozrx7yc	Dar {count} pranešimų
-3pfkghaw	Kaip Mac
 3pgv465x	Šviesi
 3pkd772n	Nauja nuoroda ir išjungti dviejų žingsnių kodai
 3pl5rsl2	Programėlių dar nėra. OwnWing administratorius parenka, kurias programėles gausite.
@@ -281,7 +274,6 @@
 3ulhsbo6	Versija
 3ulldhoc	{size} jo šiukšlinėje
 3va3kihx	Nuorodos veikia tik jūsų namų tinkle ir tailnet. Adresas rodomas vieną kartą.
-3vpekrr7	Mac kalbos nustatymai
 3wh2gho5	Nuoroda veikia visiems, kas gali pasiekti jūsų serverį.
 3wli755s	Pagal tipą
 3xaslqzp	{season, select, spring {Pavasaris {year}} summer {Vasara {year}} other {Ruduo {year}}}
@@ -316,7 +308,6 @@
 46e7bm6y	Pašalinti nuorodą
 46redxv2	URL
 46sgp3cw	{done} iš {total}
-46tuxjv5	Gauti pranešimus šiame Mac?
 46wvelvd	Programa
 476y3trv	per savaitę
 47a7sha2	Surūšiuota
@@ -385,7 +376,6 @@
 4mizmdbx	Ištrinti šį renginį?
 4mkk3qq2	Šiukšliadėžėje
 4mo6767h	{count, plural, one {# istorija} few {# istorijos} other {# istorijų}}
-4mwvzgjx	Šio PDF čia atidaryti negalima. Bendrinkite jį, kad atidarytumėte kitoje programoje.
 4nl5hfuh	Žvaigždutė
 4o3elsji	Nuorodos slaptažodį turi sudaryti nuo 4 iki 256 simbolių.
 4o4j5hjt	Naudotojo vardas
@@ -517,7 +507,6 @@
 5mh26vcb	Pašalinti vėliavėlę
 5mlwqxzw	Uždaryti informaciją
 5mnhby4s	Atmesti
-5mnztobh	Išvaizda yra vienas nustatymas visoms programoms, čia ir tinkle. Reduce Motion įjungta sistemos nustatymuose, todėl OwnWing išlieka ramus.
 5mx32wuh	Tai jie
 5nfvkydt	Nuotraukų nerasta
 5ngn5pmc	Citata
@@ -673,7 +662,6 @@
 6mwivbyb	Kurti {name}
 6mzp55qz	Be datos
 6n3cbhkk	Visi {n} yra
-6n7z3msj	Šiame Mac dar nėra OwnWing rakto. Kartą prisijunkite savo prieigos kodu.
 6o3hkuut	Šie nustatymai yra jūsų, visuose įrenginiuose.
 6o7pzrvr	Skaičiuoklė
 6oidcmqw	Įrašyta į failą. Originalas išsaugomas; Grąžinti originalą jį atkuria.
@@ -684,7 +672,6 @@
 6orc22yr	Alice iPhone
 6p6fmtgq	Sujungta į vieną asmenį
 6pevbyya	Išjungti dviejų žingsnių kodus?
-6prlgbxx	{unlock} atveria OwnWing, arba Mac slaptažodis, kai {unlock} nepavyksta. OwnWing užsirakina po penkių minučių nebuvimo.
 6qi2d63c	Laisva
 6qr5e3vo	Užraktas paslepia pastabą, kol patvirtinate, kad esate jūs. Tai nėra šifravimas: jūsų serverį administruojantis asmuo vis tiek gali ją skaityti.
 6rcj3gg3	"{address}" nėra pilnas https adresas (be # dalies, be tarpų).
@@ -705,7 +692,6 @@
 6uue4v7m	Be vardo
 6uzmhueq	Pašalinti iš sąrašo
 6v6q3o5a	Niekas jo neturi, todėl niekas neatjungiamas.
-6vgyurre	Įrašyta šiame Mac · laukiama jūsų serverio
 6vkevcns	Importuoti pastabas
 6vqwzyxo	Greitoji peržiūra
 6vstddis	Išimti iš archyvo
@@ -897,7 +883,6 @@ abaxdfnr	Mažesnis
 abelashm	{generic, select, yes {Sukurta įrenginyje {date}} other {Sukurta {device} {date}}}{synced, select, yes { · sinchronizuojamas} other {}}
 abkoob6v	Kurti atsarginę kopiją
 abyaojws	Iš šio telefono ištrinama tik tai, ką jūsų serveris dabar patvirtina, kad turi. Viskas kita lieka.
-ac54nan2	Kaip ir Mac, kalba seka kalbą, kurią nustatėte OwnWing sistemos nustatymuose. Kaip ir mano OwnWing paskyra, kuri kalba jūsų paskyrai pasirinkta kalba, todėl šis Mac ir žiniatinklis sutampa.
 acgbrczi	Jūsų Kalendorius, Priminimai ir Kontaktai iš OwnWing, prisijungę kaip {username}.
 acib2va5	Adresas, kuriuo prisijungiate naršyklėje. Tai gali pasakyti, kas valdo jūsų OwnWing.
 acirmias	Prisijungti piršto atspaudu
@@ -905,7 +890,6 @@ acl4kh7z	Naujas vaidmuo
 aclpjhw7	{days, plural, one {# diena} few {# dienos} other {# dienų}}
 acrh7dsn	Nuimta žvaigždutė nuo {count, plural, one {# elemento} few {# elementų} other {# elementų}}
 ad7ae4ts	 · pažymėta: {n}
-adhyrneb	Atsijungti nuo OwnWing
 adqt5v5p	darbas
 adxne6n4	Komentarą gali ištrinti tik jį parašęs asmuo.
 adzyyl6n	Programos slaptažodžių dar nėra.
@@ -970,7 +954,6 @@ asekzrr5	Sutartys
 at7b2l7u	Nustatymai · {app}
 atnii6zt	{title} · Files
 atrs2fta	Ta pati paskyra naršyklėje adresu {host}: jūsų svetainės ir nauji prieigos raktai.
-atx24p6h	Rodyti šoninę juostą
 atyrqlut	Paprašykite OwnWing administratoriaus suteikti jums {app}.
 au4llp6t	Visi kontaktai kaip vCard
 aucxjld7	Patvirtinkite, kad tai jūs · OwnWing
@@ -992,7 +975,6 @@ awfslfmt	Valandos: {n}
 awhaor5m	Serveryje kažkas nutiko ne taip.
 awvviret	Vaizdo įrašai per mobiliuosius duomenis
 awy6ex6k	Tikri failai jūsų serveryje. Pakeitimai, padaryti čia, Files, tinklo bendrinimu ar terminale, visi patenka į tuos pačius failus. Nauji ir pakeisti failai pasiimami automatiškai; visas nuskaitymas patikrina viską dar kartą. Miniatiūras ir vaizdo įrašų kopijas galima atkurti; kataloge saugomi mėgstamiausi, albumai, asmenys ir istorija.
-axer7v64	Kiekvienas telefonas, iPad ar Mac yra atskira sesija, rodoma jo asmens paskyros puslapyje.
 axesnhgp	Suteikite prieigą prie nuotraukų, kad galėtume sukurti jų atsarginę kopiją.
 axeuxpqd	WhatsApp pavadinimas
 axubrg7b	Kiekviena nuotrauka patenka į savo metų aplanką (o Camera – ir į mėnesio), kaip ją surūšiuotų rūšiuoklė.
@@ -1067,8 +1049,6 @@ biozxsfb	Ištrinti {what} visam laikui?
 bjastwqw	Ši nuotrauka
 bjmpdvn3	vieta, kvota, diskas, naudojimas, pilnas, dydis
 bjndobpw	Panaikinti „{name}“?
-bjr7fcnc	Automatinis seka Mac. Pasirinkimas galioja visoms OwnWing programoms, šiame Mac ir tinkle.
-bjtdrlqz	Vietinė programa jūsų serveriui: kiekvienas ekranas piešiamas šiame Mac, ir ji bendrauja tik su jūsų serveriu.
 bjy7gshm	Įspėjimai šioje naršyklėje
 bkf6rgss	Žodžiai
 bkmiunco	Ne mažiau kaip {n} simbolių
@@ -1152,7 +1132,6 @@ c3i4sbik	Lentelė
 c3sdt6fs	OwnWing nežino agento, kuris jus atsiuntė, arba jis nenaudotas mėnesį. Prijunkite jį iš naujo iš agento.
 c3wcuj23	Asmens dokumentai
 c424ck2j	{n, plural, one {# nepatvirtinta jūsų serveryje} few {# nepatvirtinta jūsų serveryje} other {# nepatvirtinta jūsų serveryje}}
-c46yrv6i	Šiame Mac nuo
 c4bsfizp	Informacija
 c4fhllm3	Jūsų biblioteka papasakota istorijomis: ši diena kitais metais, kelionės, nuotraukose bendros akimirkos, žmonės, sezonai ir metai.
 c4k4ujdm	Atlaisvinti {size}
@@ -1215,7 +1194,6 @@ cjnm24y4	Prisijungti naudojant {method}
 cjocukoq	Redaguoti (E)
 cjpwqntg	Numeskite failus ar aplankus bet kur šiame puslapyje arba:
 ck4aefd2	per daug bandymų; bandykite po {seconds} s
-ckdgbm5j	Kalendoriaus, kontaktų ir failų programoms, kurios prašo slaptažodžio vietoj prisijungimo per OwnWing. Po vieną kiekvienam įrenginiui; kiekvienas rodomas vieną kartą. Šio Mac kalendorius, priminimai ir kontaktai nustatomi Nustatymai › Šis Mac.
 ckjh64vc	{place}, {when}
 ckmy3dvz	Ši paskyra pristabdyta. Kreipkitės į OwnWing administratorių.
 ckmztkkk	Jo pografiai taip pat ištrinami.
@@ -1265,7 +1243,6 @@ cvniolxe	Šiame prisiminime nebėra nuotraukų.
 cvnrv4qf	Išvalyti paiešką
 cvswfxex	Mano disko perkelti į šiukšlinę negalima.
 cw3bs5fs	Vieta
-cwisjymo	OwnWing neatsako. Ar šis Mac gali pasiekti jūsų serverį?
 cwljj5ik	Pridėkite šią paskyrą prie savo telefono ar kompiuterio kalendoriaus programos (CalDAV) naudodami šį adresą, savo naudotojo vardą ir programėlės slaptažodį iš savo OwnWing paskyros.
 cwlso3nt	{what} veda už jūsų disko ribų.
 cwqbjuu4	Tam reikia {biometry}, o šis iPhone nepajėgė sukurti savo OwnWing rakto. Bandykite dar kartą prisijungę slaptažodžiu.
@@ -1292,6 +1269,7 @@ d2mly5gr	Data iš failo pavadinimo
 d34i7yi6	Serveris pilnas
 d37jutyp	{actor} atnaujino {subject}
 d3ortynj	Nepasiekiama · OwnWing
+d3xrousa	Kiekviena naršyklė ir kiekvienas iPhone, iPad ar Android telefonas su OwnWing programėle, prisijungusia kaip jūs.
 d4fmxnhd	Palikti geriausias, į šiukšlinę {n}
 d5hxqqj5	Vardas Pavardė
 d5phamei	Ką {name} gali daryti kiekvienoje programėlėje.{soon, select, yes { „Netrukus“: ši programėlė dar neskiria visų žmonių daiktų. Jų prieiga išsaugota ir pradės veikti, kai tai bus galima.} other {}}
@@ -1416,7 +1394,6 @@ e2ddortw	Saugykla ir jos turinys negali būti bendrinami ar susieti nuorodomis.
 e2yfe224	Nustatyti datą
 e34bkaix	Jūsų vardą ir naudotojo vardą nustato jūsų OwnWing administratorius. Naudotojo vardas – tai, ką įvedate kartu su prieigos kodu naujame įrenginyje.
 e47g7e32	Grąžinti į Fotoaparato įkėlimus
-e4t752y5	Visos kitos jūsų naršyklės ir OwnWing programos. Šis Mac lieka prisijungęs.
 e4tyxv35	{n, plural, one {# etiketė laikoma vėlesniam laikui: pritaikykite ją peržiūroje} few {# etiketės laikomos vėlesniam laikui: pritaikykite jas peržiūroje} other {# etikečių laikoma vėlesniam laikui: pritaikykite jas peržiūroje}}
 e4ywv46i	Pridėkite CardDAV paskyrą savo telefono ar kompiuterio Kontaktų arba Paskyrų nustatymuose su šiuo adresu ir savo naudotojo vardu. Slaptažodžiui OwnWing (Prisijungimas ir sauga, Programėlių slaptažodžiai) sukurkite Kontaktų programėlės slaptažodį.
 e57un7mr	Atidaroma čia, programoje
@@ -1481,7 +1458,6 @@ ehfdsr5q	Užrakintiems užrašams reikia naujo patvirtinimo su OwnWing. Tai nėr
 ehueskjy	Valandos
 ehwnjv6m	Paruošta · {left}
 ehyvsw3b	Ištaisyti
-ehzx2yw3	Atidarykite tą failą šiame Mac, tada jam patikėkite Keychain Access programoje.
 ei6b4dna	Atkurti indeksą?
 eibdbyxa	Jų adresatai
 eicnrnwc	Ištrinti vaidmenį {name}
@@ -1597,7 +1573,6 @@ fcfp7vbc	{type} čia
 fck4vg45	Pažymėta
 fcldfvdc	nėra informacijos apie kamerą
 fco3ytrl	Nieko nelaukia. Rūšiuotojas viskuo buvo tikras.
-fcxvtkap	{biometry} šiame Mac pasikeitė, todėl OwnWing dar kartą reikia prieigos kodo.
 fd2n2u6t	Apibendrinama…
 fd7rnjsz	Jūsų sukurtos grupės rodomos čia.
 fda6jmrb	Peržiūroje rodomas tik pradžia. Atsisiųskite failą, kad matytumėte visą.
@@ -1651,7 +1626,6 @@ fna6dihj	Į {folder}, paliekama ten, kol rūšiuotojas neįrašo.
 fnpmi3sn	Slėpti atliktus
 fnwu3vci	Negalima grįžti į {app}
 foopo63h	Užimtas
-fosuplgp	Seifas lieka užrakintas, kol patvirtinsite, kad tai jūs, ir tada šiame Mac lieka atviras {minutes} min. Jo failai niekada nerodomi skiltyse Neseniai, Pažymėta ar paieškoje.
 fp6oejwn	Atkurti šią versiją?
 fpbyfcpd	{count, plural, one {{what} įrašyta į # failą} few {{what} įrašyta į # failus} other {{what} įrašyta į # failų}}
 fpfwlsfc	Atidarykite OwnWing ir prisijunkite prie Files, tada bendrinkite dar kartą.
@@ -1759,7 +1733,6 @@ gil7opaa	Pasirinkite asmenį iš sąrašo.
 git2vftg	Naršyti
 giutawnf	Šeimos sąrašą mato visi namų ūkio nariai.
 gj3hjt5f	Automatinis įjungtas
-gj3pocpe	OwnWing sesiją saugo šio Mac raktų grandinėje. Serverio adresą pakeiskite Nustatymuose.
 gj4ue2xe	Atsisiųsti (D)
 gjcvmb3n	{browser} įrenginyje {device}
 gjfrgt2x	Peržiūra
@@ -1777,6 +1750,7 @@ gluavf2p	Čia kameros nėra. Vietoj to galite pasirinkti iš savo nuotraukų.
 gm3rd67o	viešas (PKCE)
 gm3yaj7s	Jūs ir visi kiti, kurių paskyra yra administratoriaus.
 gm4btufa	Kai kas nors jus pakvies, tai bus rodoma čia.
+gm7cyea3	Programėlė kiekviename iPhone, iPad ar Android telefone; jos užraktas (Face ID, Touch ID ar piršto atspaudas) nustatomas programėlėje.
 gmals5xr	"{name}" saugomas programėlės aplankui.
 gmbs66mt	{tool}  {value}
 gmop35hr	Dar niekas nebendrinta su jumis.
@@ -1834,6 +1808,7 @@ h2g4kopl	{count, plural, one {Perkelti šią nuotrauką į šiukšliadėžę?} f
 h2jo7n3g	Atsisakyti prenumeratos
 h2l7fb2v	Sukurkite naują kvietimo nuorodą, jei pirmoji prarasta arba baigėsi.
 h2mznwho	Ieškoti nuotraukų, žmonių, vietų
+h2v4y4p5	Kiekvienas telefonas ar iPad yra atskira sesija, išvardyta to asmens paskyros puslapyje.
 h37nhxu5	Failo pavadinimas
 h3jtv6yk	Norint prisijungti, reikia prieigos rakto arba prieigos kodo dar kartą.
 h3ntlm5x	Memas ar grafika
@@ -1853,7 +1828,6 @@ haq5p45k	Perkelti į {folder}
 hascp335	{count, plural, one {# įkėlimas baigtas} few {# įkėlimai baigti} other {# įkėlimų baigta}}
 hauny26l	{items} šiame iPhone saugiai laikomi jūsų serveryje.
 hb3o4em2	Jūsų nuotraukos ir vaizdo įrašai keliauja į jūsų pačių serverį, net kai OwnWing uždarytas. Čia ištrynus nuotrauką, ten ji niekada neištrinama.
-hb7jakww	Prieigos kodas lieka šiame Mac, už {biometry}.
 hbbj5u3o	Nuotraukos lieka jūsų bibliotekoje.
 hbodkw2l	Leidžiamųjų sąrašas yra tik apsaugotoje svetainėje.
 hcnxzx3w	Serveris, kurį aptarnauja jūsų tarpinis serveris; niekada ne pats OwnWing serveris ar tarpinio serverio administravimo puslapis. Administratoriai pradžioje gali jį atidaryti; kitus pasirinkite vėliau ir įklijuokite jo fragmentą į savo tarpinį serverį.
@@ -1873,7 +1847,6 @@ hexehepo	{amount} tūkst.
 hfnnkbyy	Prisijungimai, programų atidarymai ir kiekvienas žmonių pakeitimas, visiems jūsų serveryje.
 hg53ogp2	Grupės
 hgal2hxt	Nėra kontaktų, atitinkančių „{q}“.
-hgbrdsgk	Safari atsisiunčia profilį su nauju programos slaptažodžiu šiam Mac. Įdiekite jį Sistemos nustatymai › Bendra › Įrenginių valdymas.
 hguv5usw	Įveskite adresą, pavyzdžiui ownwing.example.com.
 hhbwonoe	Alice Mac
 hhq2qlyn	Agentas paprašė grąžinti jus į adresą, kurio neužregistravo, todėl OwnWing čia sustojo.
@@ -1961,7 +1934,6 @@ i5j6tonm	Bent 8 simboliai. Trumpą sakinį lengva prisiminti.
 i5mutcwc	Sukurti
 i5qswmlv	rainelė
 i6jhzmcc	Kuriant atsarginę kopiją įvyko problema
-i6vpyg56	Šį langą galite uždaryti. OwnWing ruošia jūsų failus.
 i7e3t2ew	Šios pastabos čia nėra arba ji su jumis nebendrinama.
 i7ne4vih	Tinklelio rodinys
 iamv3r4h	Gauti pranešimus šiame iPhone?
@@ -1986,6 +1958,7 @@ ievqop64	Įjungti dviejų žingsnių kodus
 iexczago	{mm} mm
 ifcpqsyr	Nauja prisijungimo nuoroda {name}
 ifji4gj5	{actor} pakeitė {app}
+ifrs7nsm	Kiekvienas telefonas ar iPad yra atskira sesija, išvardyta to asmens paskyros puslapyje.
 ifyq3n4r	Nepavyko to rasti jūsų failuose.
 ig556cot	Atjungti „{name}“?
 igimbr7m	Atidaryti failą
@@ -2104,9 +2077,7 @@ jajwkozs	mokėjimo kortelės numeris
 jaomdhom	Grąžinti visus
 jaw32mg6	Bendrinimas išsaugotas
 jbilc5fx	Privaloma
-jbs2kfya	Išvaizda yra vienas nustatymas visoms programoms, čia ir tinkle. Animacijos skirtos šiam Mac.
 jbwdfpv6	Savi sąrašai
-jbwyarbm	OwnWing atveria tik {unlock}, niekada Mac slaptažodis (jis vis dar veikia po daugelio klaidingų bandymų). OwnWing užsirakina po penkių minučių nebuvimo.
 jc5jhdxh	Fonetinė pavardė
 jck7omlx	Nenustatyta
 jckttumb	kalendorius, kontaktai, priminimai, CalDAV, CardDAV, telefono sinchronizavimas
@@ -2118,7 +2089,6 @@ jdm6ndp3	Sinchronizuoti su Android programomis
 jdynhu4x	Atsijungti
 je24e4f4	Tokio įrenginio nėra.
 je4vxfmu	Parašo raktas
-jep4shgx	Neprisijungta
 jf2f4k3r	2019 m. liepa
 jfba7b4f	Suteikiamos programėlės
 jfbzvrzb	Atsisiųsti šį aplanką (ZIP)
@@ -2137,7 +2107,6 @@ jgyzsdwr	OwnWing paskyra
 jhbgnovk	Ieškoti
 jhitvpkb	Susieta su {name}
 jhokmxzw	Jungtinės Valstijos
-ji2gtaaz	Nepavyksta rasti {host}. Patikrinkite adresą ir ar šis Mac gali pasiekti jūsų serverį.
 jicaallz	OwnWing negali pridėti prie jūsų nuotraukų. Leiskite tai nustatymuose: Nustatymai › OwnWing › Photos.
 jicf5dfo	Pašalinti iš mėgstamiausių
 jihoihlx	Atkurti
@@ -2151,7 +2120,6 @@ jjl3pkvs	Galbūt ir šis asmuo
 jjlehhfr	Įkeliamos nuotraukos
 jjselhza	Užrakinkite užrašą iš jo meniu, kad jis būtų už {biometry}.
 jjtgukmb	Kiekviena programa šiame iPhone atsijungs. Reikės prisijungti iš naujo.
-jjz7z3ym	Naudoti Mac slaptažodį
 jk54nxjm	Nežinoma programa {app}.
 jkpiz442	Klausti pirma
 jksqkv2p	Perkelta į šeimos biblioteką
@@ -2161,7 +2129,6 @@ jl4fzfp2	kodas
 jlbgrpbm	Nuskaitykite ją {name} telefono kamera arba išsiųskite nuorodą. Ji veikia vieną kartą, iki {until}.
 jldqtksy	Atrakinti
 jlgw4mvg	Šie spartieji klavišai
-jloawobf	Viena kalba visoms OwnWing programoms, šiame Mac ir tinkle. Automatinis seka kiekvieno įrenginio kalbą.
 jlpnl6xr	Kliento paslaptis
 jlxeeo3c	Atsakymai į klausimus iš jūsų failų, pateikiami serverio modelio. Niekas neišeina iš serverio.
 jm3ohiwz	Grupės programos papildo jų pačių.
@@ -2270,7 +2237,6 @@ kd4zktga	Katės ir šunys, kaip vaizdo modelis juos mato jūsų nuotraukose.
 kdbboxud	Saugoma amžinai
 kdelqh5p	Pažymėti kaip perskaitytą
 kdvkheeh	Įrašyti į Photos
-kegr7hcs	Atsijungti…
 kezjkbco	Respublikos diena
 kf6furgt	Archyvas: {folder}
 kfcmnprb	iš {quota}
@@ -2287,7 +2253,6 @@ kh6c2jg7	Bendrinti…
 kh6vtanq	Šiame faile nėra žodžių, kuriuos būtų galima apibendrinti.
 khcqjupq	Išjungta: niekas negali prisijungti, o visi jos nariai atjungiami. Paruošta visiems: ji atskiria kiekvieno asmens duomenis; išjungta – ją gali naudoti tik savininkas.
 khri7v34	Saugykla: {figures}
-khroi7h2	OwnWing adresas
 kijqg3tp	Evernote
 kiv3nvhb	Neturite Kalendoriaus, Priminimų ar Kontaktų.
 kjeqau7x	Sustabdyti {name} paskyrą?
@@ -2450,9 +2415,7 @@ lppzwvep	Serverio modeliai nepasiekiami: tipai, kopijos ir patarimai vis dar vei
 lpwo5pom	Kol kas nieko
 lpykz2si	Nepavyko pasiekti programos.
 lq643f5b	Kartą per parą kuria katalogo atsarginę kopiją, nuskaito iš naujo, išvalo seną šiukšliadėžę ir apkarpo atsargines kopijas.
-lqdueoo6	Touch ID šiame Mac nenustatytas.
 lqi5jynn	Grįžtama į {agent}…
-lqnfnsyb	Ruošiami jūsų failai…
 lqrb3ilh	OwnWing neatsako. Ar šis įrenginys gali pasiekti jūsų serverį?
 lquiuhkf	pridėti socialinį profilį
 lrfvegpl	Jums čia kol kas nieko nėra
@@ -2528,7 +2491,6 @@ mctcpx2a	Kvitai
 mcwmkpyt	Tamsi
 md2z433q	Per daug vienam ZIP. Atsisiųskite jo aplankus po vieną.
 mdfq7jdz	Prisijungti prie {app} · OwnWing
-mdgkz7nh	Šiame kompiuteryje esantys aplankai
 mdmopzkb	Atverkite Photos, kad atsisiųstumėte
 mdxf7iwo	Failų prašymas
 me3djlhm	Instrukcijos
@@ -2588,7 +2550,6 @@ mq6uyzsc	Laukia įkrovimo · {left}
 mqlncin3	Archyvo aplankas
 mrhsayij	{kind, select, you {Bandėte prisijungti, kai buvo pristabdyta} named {{subject} bandė prisijungti, kai buvo pristabdyta} other {Pristabdyta paskyra bandė prisijungti, kai buvo pristabdyta}}
 mrmyfrjl	Atstatyti visus
-mruujus4	OwnWing tikrina jį, tada jis lieka šiame Mac už {unlock}. Prisijungti iš naujo taps vos akimirkos reikalu.
 mrwbyzyd	Pranešimai išjungti sistemos nustatymuose.
 msalwrr5	Bendrinti nuorodą
 msgjlb5v	Išsaugoti šį momentą
@@ -2714,7 +2675,6 @@ no6kzk6f	Pašalinti paslaptį
 nopqje5z	pridėti adresą
 noql33gl	Įrenginys
 nov2hsvn	Serveryje paleiskite ./ownwing ca. Jis įrašo ownwing-root-ca.crt į duomenų aplanką.
-np7bmeum	Įvesta šiame Mac. Ištrinkite, kad naudotumėte OwnWing pateiktą adresą.
 nppej4d6	sukaks {age}
 npqjbas4	Tvarka
 nprwzje6	Trūksta
@@ -2734,7 +2694,6 @@ ns4oc26w	OwnWing saugo sesiją šio iPhone raktų grandinėje. Serverio adresą 
 nsbhzxbs	Archyvuotos nuotraukos lieka savo aplankuose, bet išnyksta iš bibliotekos laiko linijos.
 nslcuu3s	Perkelta data
 nsq2proh	{kind, select, on_this_day {Šią dieną · parinkta šiandienai} trip {Kelionė · parinkta šiandienai} season {Sezonas · parinkta šiandienai} year {Metai · parinkta šiandienai} theme {Akimirka · parinkta šiandienai} other {Žmogus · parinkta šiandienai}}
-ntefdg4r	Eiti
 ntfffern	Naujas aplankas…
 ntfkmqk3	Tekstas
 nture5xs	Sinchronizuoti kalendorių ir kontaktus
@@ -2769,7 +2728,6 @@ nzs6ogox	Perkelti visas datas
 o2ia6g75	Atgal
 o2rv2cul	Apibendrinti
 o2y3vpin	Naudoti šį adresą
-o32dglpl	Nėra pasirinkto kontakto
 o3bv4pue	Programa paprašė grąžinti jus į adresą, kuris nėra jos pačios, todėl OwnWing čia sustojo. Administratorius gali patikrinti jos peradresavimo adresus OwnWing › Single sign-on.
 o3c5vmld	Šio dokumento rodyti negalima
 o3fc7phi	Serverio paties tinkle: kur OwnWing nurodo kam nors išeiti (POST …/auth/events).
@@ -2954,7 +2912,6 @@ pcf6vald	Čia to nebėra.
 pcldsbpt	Datos
 pco33ozt	Nepavyko pasiekti jūsų serverio
 pdd4uvh7	Vokietijos vienybės diena
-pdowflwl	Reikia {biometry}, o šis Mac nepavyko sukurti savo OwnWing rakto. Bandykite dar kartą prisijungę prieigos kodu.
 pdtxog4l	Oranžinė
 pdwcdcgz	Riboti saugyklą
 pdzf3r77	Atsijungus nutrūksta jos OwnWing prisijungimas, todėl reikės prisijungti iš naujo. Naršyklėje jau atidaryta programa išlaiko savo sesiją, kol ji baigiasi.
@@ -2971,7 +2928,6 @@ pg5pk5b4	Kalendoriaus „{name}“ parinktys
 pgix3ok3	Pirmiausia patvirtinkite su OwnWing, kad tai esate jūs.
 pgmjgcmc	{m} min.
 pgootbpq	Fotoaparatas: {make}.
-pgsk57bz	Šis Mac
 pgtuuwwz	Nuskenuoti dokumentą
 pgx6uxxv	Išmokta iš jūsų aplankų: {accuracy}% teisingai su {held} nuotraukomis, kurių nebuvo matęs, tikras dėl {share}% jų ({precision}% teisingai, kai tikras).
 pgy2vspe	Išjungta: niekas neįeina, net prisijungęs.
@@ -2985,7 +2941,6 @@ pjd3wskc	Keisti stulpelio dydį: {title}
 pjf2acpb	Ištrinti ir iš iPhone: iOS paprašys patvirtinti, o jos 30 dienų išliks Neseniai ištrinta šiame iPhone.
 pjfncfde	Palikti geriausią, išmesti {count}
 pjgf6qac	Kiti jūsų namų ūkio nariai dar neatidarė kalendoriaus ar priminimų.
-pjnqpcfy	Visos programos šiame Mac atsijungs. Prireiks prieigos kodo arba {unlock} iš naujo.
 pjp2hyni	Įdėkite tai į {host} serverio bloką (Nginx Proxy Manager: Hosts › Proxy Hosts › {host} › Edit › Advanced › „Custom Nginx Configuration“) ir išsaugokite. Kol to nepadarysite, svetainė neapsaugota.
 pk2ms6t6	Albumų dar nėra. Bibliotekoje pažymėkite nuotraukas ir pasirinkite Pridėti į albumą.
 pkwsl6qi	{n, plural, one {# nuotrauka bus bandoma dar kartą} few {# nuotraukos bus bandomos dar kartą} other {# nuotraukų bus bandoma dar kartą}}
@@ -3051,13 +3006,11 @@ py537osd	Iš nuotraukų
 pynq2vsb	Paskyra
 pypd576c	Šis albumas tuščias. Bibliotekoje pažymėkite nuotraukas ir pasirinkite Pridėti į albumą.
 pyslzyw2	Pasirinktos nuotraukos
-pyvzi2va	Paskyros šiame Mac
 pyxwz6d6	Jūsų nuotraukų biblioteka jūsų serveryje, veikianti su įprastais failais. SigLIP2 ir InsightFace veikia jūsų serveryje; niekas iš jo neišeina.
 pyzkoknr	Paslaptis
 pze4ndnt	Atsakymo nėra
 pzwfsx7n	Pirma pavadinkite asmenis programoje People.
 pzx677yp	Paslėpta
-q22mn6mg	Slaptažodžiai saugo kodus ir įveda juos šiame Mac. Autentifikatoriui kitame įrenginyje nuskaitykite QR kodą arba įveskite raktą.
 q25427jp	Kelionės
 q2f4634r	{n, plural, one {Iš Photos nepavyko perskaityti # elementą.} few {Iš Photos nepavyko perskaityti # elementus.} other {Iš Photos nepavyko perskaityti # elementų.}}
 q2g2icj6	Eksportuoti kaip CSV
@@ -3132,7 +3085,6 @@ qk3zxtbb	Čia pirmą kartą? Atidarykite jums išsiųstą kvietimo nuorodą.
 qkgkbzc7	Kiekvienais metais
 ql2gfadv	Dokumentų, apsaugotų slaptažodžiu, rodyti negalima
 ql6srioy	Safari atsisiunčia profilį su nauju programėlės slaptažodžiu šiam iPhone. Įdiekite jį iš Nustatymų; Mac veikia taip pat.
-qlh54d6n	Jūsų Mac slaptažodis
 qlrtkqyq	Visos kitos jūsų naršyklės ir OwnWing programos turės prisijungti iš naujo. Šis iPhone lieka prisijungęs.
 qlv42maa	Dramatiškas
 qm2hrqq7	Visos {n} eilutės
@@ -3185,7 +3137,6 @@ qyveitrh	Jūsų pastabos laikomos serverio duomenų bazėje, šalia jų – pave
 qywcgjdi	Atšaukti (Esc)
 qywtwjuw	Sukurti mano paskyrą
 qz7izn4n	Programos, naudojančios šį slaptažodį, daugiau negali prisijungti.
-qzejcts2	Atidaryti OwnWing aplanką
 qzgikxr5	Kažkas
 qzh5k7eh	Ankstesnių versijų dar nėra.
 qznnatsf	Kai laikmatis baigiasi arba kažko reikia.
@@ -3230,7 +3181,6 @@ rclgdzox	Atminimo diena
 rcquulp5	Pastabos, visos pastabos
 rcqyqhya	tėvas
 rcxcq5s7	Šventės ir gimtadieniai rodomi kaip tik skaitomi kalendoriai. Šie nustatymai yra jūsų, visuose įrenginiuose.
-rcztujbq	Jūsų įvykiai, priminimai ir kontaktai šio Mac programose, kad signalai skambėtų ir Siri juos žinotų. OwnWing programos moduliams to nereikia.
 rdbgjedy	pažymėjote kaip privatų
 rdfvf36v	Kiekvienas asmuo gauna savo privačias nuotraukas ir failus. Jūs pasirenkate, kurias programas turi kiekvienas.
 rdkiyaq5	Suteikite grupei pavadinimą.
@@ -3311,7 +3261,6 @@ rutbunzp	Sinchronizuoti
 rv5mbj5g	Pirma pridėkite adresų knygą.
 rvdzsasd	Jūsų failai jūsų serveryje.
 rvi6twfy	Palikti šiame telefone
-rvilaskp	Išeiti iš OwnWing
 rvjf4xyv	Nukopijuota
 rvrqodiz	Čia naujas aplankas
 rw2hkffx	{name}, OwnWing Photos šiukšlinėje
@@ -3321,7 +3270,6 @@ rwub5az6	Pakeisti, ką {name} gali daryti
 rx2u5owl	Pridėkite žymą, tada Enter
 rxft2p3p	Vienkartinė nuoroda leidžia {name} pasirinkti naują prieigos kodą. Senasis veikia iki tol, nebent jį atjungsite.
 rxlk4cez	Ruošiamas vaizdo įrašas…
-rxnanuad	Esate prisijungę
 rxnik5zr	Tik tai, ką leidžiate; jų prisijungimą prižiūrite jūs.
 ry2hpigx	Be programėlių
 ry6gtv4e	Paieška ir DI
@@ -3338,7 +3286,6 @@ s3n633fh	Prasideda
 s3nuekuf	Niekada nebegalioja
 s3oxtplp	Nėra savo bibliotekos, į kurią kurti kopiją
 s3r7bgs7	Kopijuoti visus
-s4e2hmxf	Slėpti šoninę juostą
 s4wwgivk	{count, plural, one {Čia # elementas} few {Čia # elementai} other {Čia # elementų}}
 s53feu3b	Neturite adresų knygos, į kurią galėtumėte pridėti.
 s55amr6f	data turi būti YYYY-MM-DDTHH:MM:SS
@@ -3444,14 +3391,11 @@ suw2joio	{reason} (Live Photo {id})
 suwspqjd	Files negali atidaryti
 sva2dlt5	Tokio elemento nėra.
 sva55qv5	Pašalinti prieigos raktą
-sviguk2z	{name} ({device})
 svkxjsey	Prisijungta naudojant {how}
 svqvjtsc	Dviejų žingsnių kodai įjungti. Prisijungiant prieigos kodu dabar reikės vieno.
 svwmrc3x	Kopijuoti, iškirpti ir įklijuoti į kitą aplanką
 svzgqiuz	Albumas pašalinamas kartu su visomis jam sukurtomis bendrinimo nuorodomis. Jo nuotraukos lieka jūsų bibliotekoje ir savo aplankuose; joks failas nepaliečiamas.
-sw2vmwjj	macOS leidžia kiekvienai programai turėti savo kalbą: Sistemos nustatymai › Bendra › Kalba ir sritis › Programos.
 swpqfbpz	Nėra prieigos prie jo nuotraukų
-swrosnuu	Kiekviena naršyklė ir kiekvienas iPhone, iPad ar Mac su OwnWing programėle, prisijungę kaip jūs.
 swt6ikus	Šis adresas nepriklauso šiai programai.
 swthann4	{actor} ištrynė vaidmenį
 swtiqinq	netinkama data
@@ -3474,7 +3418,6 @@ t3xcg6c3	Jau čia
 t42ctfmh	Per daug bandymų. Palaukite {minutes, plural, one {minutę} few {# minutės} other {# minučių}}.
 t42v3xnz	Pažymėti arba nuimti žvaigždutę
 t43q6wpo	Solar – 480 Design, pagal Creative Commons Attribution 4.0 licenciją.
-t43xats3	OwnWing šį Mac prisijungia nauju būdu. Prisijunkite dar kartą; jūsų programos seks.
 t4ei3pv5	Išplėstiniai
 t4goqtnp	Ištrinti užrašai čia išlieka {days, plural, one {# dieną} few {# dienas} other {# dienų}}.
 t522yc35	Ištrinti adresų knygą
@@ -3590,7 +3533,6 @@ u2ksbmqj	prieigos raktas
 u2oe33hb	Saugykla
 u2r2bnl7	Tai yra jūsų iPhone, bet nebėra OwnWing Photos: OwnWing Photos šiukšlinėje arba ištrinta. Atlaisvinant vietą jų neliečia.
 u2rs3pcw	Nuoroda
-u2sxepk2	Prisijungti…
 u323bzms	Sutartis
 u36c5nbg	{name} dabar gali naudotis jūsų programomis
 u3prdzyg	Versijų istorija
@@ -3631,7 +3573,6 @@ ubtdbig3	{n, plural, one {prieš # dieną} few {prieš # dienas} other {prieš #
 ucjk224l	Pastabų dar nėra
 ucsllfry	Pašalinta iš Mėgstamiausių
 ucvb2vkv	Savininko pastabų niekada neištrinama.
-udjuz4gh	Jūsų paskyra…
 udskssxd	{n} skiltyje Peržiūrėti. Peržiūrėkite jas po vieną su modelio vaizdu arba pasirinkite kelias žemiau ir pasirinkite Įrašyti kaip.
 udtd27dr	Ne dabar
 udv3dii5	Asmuo programoje Photos
@@ -3657,7 +3598,6 @@ uk3ua756	Notes · su OwnWing
 ukrfhwt3	Live Photo: laikykite LIVE, kad paleistumėte. Judesio failas keliauja kartu.
 uktfwd3k	{name}, dabartinis aplankas
 ukxf7o3e	„{name}“ yra šiukšlinėje.
-ul27feph	{lock} ir prieigos kodas saugo OwnWing šiame Mac. Raktai, dviejų žingsnių kodai ir įrenginiai yra jūsų OwnWing paskyroje visur.
 ul7afhbf	Išlaikyti arba pakeisti
 ulcrgcwa	Žemėlapis, {n, plural, one {# vieta} few {# vietos} other {# vietų}}
 uljilm2s	Atmesti
@@ -3863,7 +3803,6 @@ w3aaojzk	@{username} · {kind}
 w3gibvdi	{apps} · dar nenaudota
 w3mehw45	Data
 w3vj5hvr	Ištrinti „{name}“ ir jo priminimus?
-w3zttjik	Jūsų paskyra, programos ir šio Mac nustatymai bus rodomi čia, kai prisijungsite.
 w42frjl3	Sustabdyta: įkėlimai lieka Fotoaparato įkėlimuose.
 w4hkjrch	dar neanalizuota
 w4rkdzoe	{name} pakvietė jus į {event}
@@ -3927,7 +3866,6 @@ wjxgkhvy	Memai ir grafika
 wkc5y4rz	Įrašyti į failą
 wkccsfo4	Šio tipo failo peržiūros nėra.
 wkuq6hdg	Įjunkite telefono atsarginę kopiją arba pridėkite nuotraukų į bibliotekos aplanką, ir jos pasirodys čia.
-wkvslhnf	Adresas prasideda https://
 wl6psalg	Sukurta „{name}“ aplanke {folder}
 wldycr7n	Nustoti bendrinti
 wlhlzaxv	Naujas sąrašas
@@ -3948,7 +3886,6 @@ woiyqtzt	Užregistruotas agentas: {name}
 wozqixxy	{count, plural, one {Ištrintos nuotraukos saugomos # dieną} few {Ištrintos nuotraukos saugomos # dienas} other {Ištrintos nuotraukos saugomos # dienų}}
 wpg4mniy	Juneteenth
 wpqedyuh	Naujas prieigos kodas
-wq24spq6	Kiekvienas telefonas, iPad ar Mac yra atskira sesija, išvardyta jo asmens paskyros puslapyje.
 wq3pwlmm	Liko tik {percent} % vietos.
 wq3xppmh	Pirmiausia atnaujinkite paskyrą.
 wqcdwc4c	GB
@@ -4029,7 +3966,6 @@ xbzle6gu	Live
 xcgzmygp	Naujas programos slaptažodis
 xci5qazy	Nuoroda iškart nustoja veikti visiems, kas ją turi. Pačios nuotraukos nepaliečiamos.
 xcx33vr7	Senoji iškart nustoja veikti: {app} negali prijungti jokio asmens, kol .env nebus naujosios.
-xcyehlas	Nepavyksta pasiekti OwnWing: bandoma dar kartą
 xdbattpk	Klausti
 xddv3d6t	Į {folder}
 xdonggn4	surūšiuota mažėjimo tvarka
@@ -4121,7 +4057,6 @@ xynazkxu	Aš ({name})
 xz7c6ias	Vaizdai
 xzk66p2m	Kanada
 xzmahwst	Nuotrauka tokia, kokia buvo nufotografuota, be jūsų redagavimų. Live Photos išsaugo savo judesį.
-xzwz3t66	Uždarykite šį langą ir iš OwnWing piktogramos vėl pasirinkite Prisijungti.
 xzybxriq	Neteisingas {method, select, totp {kodas} other {prieigos kodas}}: {subjectYou, select, yes {jūsų paskyra} other {{subject}}}
 y26blqhq	Keisti nuotrauką
 y2c2fsn2	geltona
@@ -4159,14 +4094,12 @@ yckqqxqd	Tada kiekviena programa tai ištrina.
 ycksyt22	Kol kas tik jūs.
 yckyhxpq	Neseniai pridėta, pakeista ar atidaryta.
 ydefyike	Perkelti {count}
-ydfdqdca	Programa kiekviename iPhone, iPad ar Mac; jos užraktas (Face ID, Touch ID ar piršto atspaudas) nustatomas programoje.
 ydfronrn	Pašalinti {item}
 ydk5sil4	Tik skaitymas leidžia tik žiūrėti, niekada keisti.
 ydu3nbm4	Įkėlimo dydis nesutampa; pradėkite iš naujo.
 ydxhtvyj	pakeista {when}
 ye45nu7o	Šis {device}
 yegtckc5	Atidaryti jų Photos
-yeifypgg	OwnWing for Windows veikia Windows 10 (1809) ar naujesnėje versijoje.
 yeijfpai	Kvadratas
 yety7drx	{name} pasidalijo su jumis „{item}“
 yf3uutcn	Nauja grupė…
@@ -4286,11 +4219,9 @@ zcvydl3o	Atsarginė kopija negali matyti jūsų nuotraukų
 zcz2a4xb	Atidaromas OwnWing
 zdx5v2og	Naujas priminimas
 zdzijw7j	Atsarginė kopija negali pasiekti jūsų serverio
-zehkc65i	Visos kitos jūsų naršyklės ir OwnWing programos turi prisijungti iš naujo. Šis Mac lieka prisijungęs.
 zeini5g4	Bendra
 zejjajn5	Rūšiuoti pagal
 zel6h7mh	Bendrų albumų dar nėra. Sukurkite vieną ir pakvieskite žmones iš namų ar visą šeimą.
-zesjyomy	Vietoj OwnWing prieigos kodo įvedimo. Jis lieka šiame Mac, už {unlock}.
 zetmfrio	Atidaroma…
 zexmojur	iCloud Keychain prieigos raktas
 zf3m56m5	{who} pakeitė {item}
@@ -4334,7 +4265,6 @@ zmpxp7ek	Atidaryta iki {time}
 zmr4abeq	Suteikite svetainei pavadinimą.
 zndt4axe	Nukopijuoti fragmentą
 znqgyndb	Photos dar nieko su jumis nebendrina. Paklauskite to, kas administruoja OwnWing, ar turėtumėte savo biblioteką.
-znvk7hll	Visos programos šiame Mac atsijungs. Turėsite prisijungti iš naujo.
 zo3pj2lm	Modelis pabunda; jo vaizdas pasirodys po kelių sekundžių.
 zo3pw4a5	Įveskite savo vardą.
 zo5b4yea	Pridėti prie mėgstamiausių

@@ -1,40 +1,10 @@
-#if os(iOS)
 import UIKit
-#else
-import AppKit
-#endif
 import OwnWingCore
 
 /// Asks for the OwnWing passcode (or a two-step code) over whatever is on screen, for a step-up on
-/// a phone that has no step-up key yet. UIKit's alert, so it shows above any module sheet too; on the
-/// Mac, AppKit's, as a sheet on the window in front.
+/// a phone that has no step-up key yet. UIKit's alert, so it shows above any module sheet too.
 @MainActor
 enum StepUpPrompt {
-    #if os(macOS)
-    /// The typed text, or nil when cancelled.
-    static func ask(title: String, message: String, code: Bool = false) async -> String? {
-        let a = NSAlert()
-        a.messageText = title
-        a.informativeText = message
-        let frame = NSRect(x: 0, y: 0, width: 240, height: 24)
-        let field: NSTextField = code ? NSTextField(frame: frame) : NSSecureTextField(frame: frame)
-        field.placeholderString = code ? t("ios.app.stepup.code", "6-digit code") : t("ios.app.stepup.passcode", "Passcode")
-        field.contentType = code ? .oneTimeCode : .password
-        a.accessoryView = field
-        a.addButton(withTitle: t("ios.app.stepup.continue", "Continue"))
-        a.addButton(withTitle: t("ios.app.stepup.cancel", "Cancel"))
-        a.window.initialFirstResponder = field
-        let answer: NSApplication.ModalResponse
-        if let window = NSApp.keyWindow ?? NSApp.mainWindow {
-            answer = await a.beginSheetModal(for: window)
-        } else {
-            answer = a.runModal()
-        }
-        guard answer == .alertFirstButtonReturn else { return nil }
-        let text = field.stringValue.trimmingCharacters(in: .whitespaces)
-        return text.isEmpty ? nil : text
-    }
-    #else
     /// The typed text, or nil when cancelled.
     static func ask(title: String, message: String, code: Bool = false) async -> String? {
         guard let top = topController() else { return nil }
@@ -66,5 +36,4 @@ enum StepUpPrompt {
         while let p = vc?.presentedViewController, !p.isBeingDismissed { vc = p }
         return vc
     }
-    #endif
 }

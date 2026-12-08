@@ -31,7 +31,7 @@ struct SharedAlbumsSection: View {
         if model.sharing {
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
-                    Text(t("ios.photos.shared.title", "Shared albums")).font(.system(size: Metrics.type(20), weight: .semibold)).foregroundStyle(PhotosTokens.ink)
+                    Text(t("ios.photos.shared.title", "Shared albums")).font(.system(size: 20, weight: .semibold)).foregroundStyle(PhotosTokens.ink)
                     Spacer()
                     Button { naming = true } label: { Label(t("ios.photos.shared.new", "New shared album"), systemImage: "plus") }.buttonStyle(.photos(.secondary, compact: true))
                 }
@@ -71,7 +71,7 @@ struct SharedAlbumsSection: View {
                     if let key = a.cover { RemoteImage(model.url(PhotosAPI.Paths.sharedThumb(a.id, key, .large)), headers: model.headers, maxPixel: 600, placeholder: Color(hex: a.color ?? 0x999999)) } else { PhotosTokens.tileEmpty }
                 }
                 .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-            Text(a.name).font(.system(size: Metrics.type(15), weight: .semibold)).foregroundStyle(PhotosTokens.ink).lineLimit(1)
+            Text(a.name).font(.system(size: 15, weight: .semibold)).foregroundStyle(PhotosTokens.ink).lineLimit(1)
             Text([PhotosFormat.count(a.count, "photo"), a.role == .owner ? roleLabel(.owner) : t("ios.photos.shared.from", "From {name}", ["name": a.owner.name ?? ""])].joined(separator: " · "))
                 .font(PhotosType.meta).foregroundStyle(PhotosTokens.ink3).lineLimit(1)
         }
@@ -151,7 +151,7 @@ struct SharedAlbumScreen: View {
     func members(_ d: SharedAlbumDetail) -> some View {
         let added = d.added
         return VStack(alignment: .leading, spacing: 8) {
-            Text(t("ios.photos.shared.people", "People")).font(.system(size: Metrics.type(15), weight: .semibold)).foregroundStyle(PhotosTokens.ink)
+            Text(t("ios.photos.shared.people", "People")).font(.system(size: 15, weight: .semibold)).foregroundStyle(PhotosTokens.ink)
             row(name(d, d.owner), roleLabel(.owner), added[d.owner] ?? 0, remove: nil)
             ForEach(d.grants, id: \.self) { g in
                 row(name(d, g.grantee.sub), roleLabel(g.role == .editor ? .editor : .viewer), added[g.grantee.sub] ?? 0, remove: album.role == .owner ? {
@@ -199,7 +199,7 @@ struct SharedPhotoView: View {
             Color.black.ignoresSafeArea()
             RemoteImage(model.url(PhotosAPI.Paths.sharedFull(album, photo)), headers: model.headers, maxPixel: 2400, contentMode: .fit, placeholder: .black)
             HStack {
-                Button(action: close) { Image(systemName: "xmark").font(.system(size: Metrics.type(17), weight: .semibold)) }
+                Button(action: close) { Image(systemName: "xmark").font(.system(size: 17, weight: .semibold)) }
                     .accessibilityLabel(t("ios.photos.close", "Close"))
                 Spacer()
                 if mine {

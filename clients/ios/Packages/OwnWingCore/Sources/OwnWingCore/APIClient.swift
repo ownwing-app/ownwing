@@ -213,7 +213,7 @@ public actor APIClient {
         let ns = error as NSError
         if ns.domain == NSURLErrorDomain {
             switch ns.code {
-            case NSURLErrorCannotFindHost, NSURLErrorDNSLookupFailed: return (AppleDevice.isMac ? t("ios.core.cant_find_host_mac", "Can't find {host}. Check the address, and that this Mac can reach your server.", ["host": host]) : t("ios.core.cant_find_host", "Can't find {host}. Check the address, and that this iPhone can reach your server.", ["host": host]))
+            case NSURLErrorCannotFindHost, NSURLErrorDNSLookupFailed: return t("ios.core.cant_find_host", "Can't find {host}. Check the address, and that this iPhone can reach your server.", ["host": host])
             case NSURLErrorCannotConnectToHost, NSURLErrorNetworkConnectionLost: return t("ios.core.host_not_answering", "{host} isn't answering.", ["host": host])
             case NSURLErrorTimedOut: return t("ios.core.host_too_slow", "{host} took too long to answer.", ["host": host])
             case NSURLErrorNotConnectedToInternet: return t("ios.core.offline", "You're offline.")

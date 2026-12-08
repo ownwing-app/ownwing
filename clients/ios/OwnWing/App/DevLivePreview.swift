@@ -98,7 +98,7 @@ struct DevLivePreview: View {
             ZStack {
                 Circle().stroke(tint.opacity(0.25), lineWidth: 2.5)
                 Circle().trim(from: 0, to: f).stroke(tint, style: StrokeStyle(lineWidth: 2.5, lineCap: .round)).rotationEffect(.degrees(-90))
-                Image(systemName: m.symbol).font(.system(size: Metrics.type(10), weight: .bold)).foregroundStyle(tint)
+                Image(systemName: m.symbol).font(.system(size: 10, weight: .bold)).foregroundStyle(tint)
             }
         } else {
             OwnWingLiveIsland.Minimal(model: m)

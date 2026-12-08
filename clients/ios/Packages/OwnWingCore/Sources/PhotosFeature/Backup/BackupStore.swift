@@ -1,4 +1,3 @@
-#if os(iOS)
 import Foundation
 import SQLite3
 import PhotosCore
@@ -344,4 +343,3 @@ final class BackupStore: @unchecked Sendable {
         run("DELETE FROM chunk WHERE key=?1", [.text(key)])
     }
 }
-#endif

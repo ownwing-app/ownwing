@@ -33,7 +33,7 @@ struct NeedsGPUNote: View {
     var message: String?
     var body: some View {
         VStack(spacing: 10) {
-            Image(systemName: "cpu").font(.system(size: Metrics.type(34), weight: .medium)).foregroundStyle(FilesTokens.ink3)
+            Image(systemName: "cpu").font(.system(size: 34, weight: .medium)).foregroundStyle(FilesTokens.ink3)
             Text(t("ios.files.ai.needs_gpu_title", "Needs a GPU")).font(.headline).foregroundStyle(FilesTokens.ink)
             Text(message?.isEmpty == false ? message! : t("ios.files.ai.needs_gpu", "Ask and summaries run on a local language model, which needs a GPU on your server. Search by meaning, text in scans, types, duplicates and tips work without one."))
                 .font(.subheadline).foregroundStyle(FilesTokens.ink3).multilineTextAlignment(.center)

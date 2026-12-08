@@ -62,7 +62,7 @@ echo "$BUNDLE" > build/sim-bundle-id  # mac.sh quits the app by it afterwards
 xcrun simctl install "$SIM" "$APP"
 xcrun simctl ui "$SIM" appearance $([ $DARK = 1 ] && echo dark || echo light)
 [ ${#ROUTES[@]} -eq 0 ] && ROUTES=("${OWNWING_DEV_ROUTE:-photos/home}")
-# the variables each route launches with (dev-env.sh, shared with the Mac's dev-mac.sh)
+# the variables each route launches with (dev-env.sh)
 . scripts/dev-env.sh
 for r in "${ROUTES[@]}"; do
   xcrun simctl terminate "$SIM" "$BUNDLE" 2>/dev/null || true

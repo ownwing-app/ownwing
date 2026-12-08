@@ -77,33 +77,6 @@ clients/ios/
 extensions/<id>/ios/            an extension's package (<Type>Core, <Type>Feature, Tests; from tools/templates/extension-ios)
 ```
 
-## The Mac (`OwnWingMac`, decision 0018)
-
-The same app on the Mac: a second target in `clients/ios/project.yml` (macOS 26) built from the same package and the
-shared app shell (`OwnWing/App`, minus the iPhone's `OwnWingApp`, `RootView`, `ModuleEdgeSwipe`, `DevLivePreview`), with
-the Mac's own frame in `clients/ios/Mac/`, and Finder's OwnWing as `OwnWingFilesMac` (the `FileProvider` sources built
-for macOS). Words: the same `ios` catalog; a sentence that names the device has a `_mac` twin (`AppleDevice.isMac`).
-
-**See it.** `tools/scripts/agent/mac.sh mac-shot --route <route> [--route …] [--dark]`: the iPhone's routes and `OWNWING_DEV_*`
-variables (`clients/ios/scripts/dev-env.sh` is shared with `dev-sim.sh`), a Debug build signed ad hoc as `<id>.dev`,
-each window drawn into `~/.cache/ownwing-agent/mac-shots/<route>.png` by the app itself (`Mac/MacDevShot.swift`, no
-screen-recording permission). Install for real: `tools/scripts/agent/mac.sh install-mac` (this tree, Release, signed,
-into `/Applications`; `clients/ios/scripts/install-on-mac.sh`, run in the Mac's Terminal for the keychain).
-
-| Change | Where, in order | Gotcha |
-|---|---|---|
-| The window: sidebar, places, what the window in front follows | `Mac/MacWindow.swift` (`MacPlace`, `MacSidebar`; `AppModel.focus`) | each window keeps its own place; `app.open` reaches the key window |
-| A menu or shortcut | `Mac/MacCommands.swift` | ⌘1 Home, ⌘2… the apps in Home's order |
-| Settings in the app menu | `Mac/MacSettings.swift` (`MacSettingsRoute`), the shared `SettingsScreen` | Home's avatar and a module's account open the window at a page |
-| The menu bar's live item | `Mac/MacLive.swift`, `LiveCenter.shown` (the Live Activity's content), `Live/Shared/LiveViews.swift` | Live Activities are the iPhone's (`#if os(iOS)`); controls run `OwnWingLiveControlIntent` in the app |
-| How a shared screen looks on the Mac (rows, type, forms, sheets, sizes) | `ownwing-design` › `references/brand.md` § 11; the levers `Metrics.type`, `Metrics` (Mac values), `GroupedList`, `SegmentedPicker` in OwnWingUI | never the iPhone's measures on the Mac; never change the iPhone's drawing for the Mac |
-| An iOS-only API in shared code | `OwnWingUI/Platform.swift` (`PlatformImage`, `Pasteboard`, `Platform.open`, the Mac's versions of `navigationBarTitleDisplayMode`, `fullScreenCover`, `.topBarTrailing`…) | a shim only when SwiftUI has no Mac meaning; a UIKit view gets a Mac twin of the same name (`PhotoPagerMac`, Files' `ZoomableImage`) or `#if os(iOS)` with its entry point hidden, and a dated parity row |
-| A sentence that names "this iPhone" | `AppleDevice.isMac ? t("<key>_mac", "…this Mac…") : t("<key>", "…")` | both literals, so `i18n extract` finds them |
-| Signing | `Entitlements/OwnWingMac*.entitlements`; `install-on-mac.sh` (`SIGNING=team` with Xcode's account, `local` without: no keychain group, no Finder) | on macOS the app group is `$(TeamIdentifierPrefix)…` |
-| An extension's compiled module on the Mac | `"mac": true` in its manifest's `ios` (`clients/ios/scripts/extensions.sh`) | without it the Mac draws its screens from data, or opens it in the browser |
-
-
-
 - People see **OwnWing**, **Photos**, **Files** and each extension by its
   own name (`ModuleID.title`); Swift types use them. What an installed phone stores keeps the old ids:
   `ModuleID.photos.rawValue` is `"photos"` (`files` `"files"`; an extension's is its id), which keys the
@@ -197,7 +170,7 @@ capabilities, what is never shown (the Vault), conflict names, `FilesProviderSta
 | How server changes reach Files | `FilesModel.listen` → `FilesProviderHost.signalChange`; `ProviderContext.changes`, `FilesProviderState.apply` | an anchor is only good as handed out (`canResume`); a listing the Files app was just given is `absorb`ed, not reported |
 | The share sheet | `ShareExtension/ShareViewController.swift`; activation rule in `project.yml` | the system's copy of a shared file lives only inside the load callback: copy it there |
 
-Mac only: `mac.sh sim` builds the extensions with the app; they run on a device (a File Provider needs the
+On the build Mac: `mac.sh sim` builds the extensions with the app; they run on a device (a File Provider needs the
 Files app, the share sheet needs the Share menu), and App Groups need a paid Apple team.
 
 ## Languages

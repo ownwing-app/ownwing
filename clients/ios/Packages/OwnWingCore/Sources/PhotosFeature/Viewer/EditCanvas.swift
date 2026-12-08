@@ -17,14 +17,9 @@ import SwiftUI
         v.enableSetNeedsDisplay = true
         v.framebufferOnly = false
         v.colorPixelFormat = .bgra8Unorm
-        #if os(iOS)
         v.isOpaque = false
         v.backgroundColor = .clear
         v.isUserInteractionEnabled = false
-        #else
-        v.layer?.isOpaque = false
-        v.clearColor = MTLClearColor(red: 0, green: 0, blue: 0, alpha: 0)
-        #endif
         // the values are the file's own (colour management is off): let the display read them in its space
         (v.layer as? CAMetalLayer)?.colorspace = renderer.colorSpace
         v.delegate = context.coordinator
@@ -64,21 +59,8 @@ import SwiftUI
     }
 }
 
-#if os(iOS)
 extension EditCanvas: UIViewRepresentable {
     func makeUIView(context: Context) -> MTKView { makeMTKView(context: context) }
     func updateUIView(_ v: MTKView, context: Context) { updateMTKView(v, context: context) }
 }
-#else
-extension EditCanvas: NSViewRepresentable {
-    func makeNSView(context: Context) -> MTKView { makeMTKView(context: context) }
-    func updateNSView(_ v: MTKView, context: Context) { updateMTKView(v, context: context) }
-}
-#endif
 
-#if os(macOS)
-private extension MTKView {
-    /// UIKit's name for "draw again".
-    func setNeedsDisplay() { needsDisplay = true }
-}
-#endif

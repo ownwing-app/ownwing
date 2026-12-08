@@ -235,7 +235,7 @@ struct UploadPill: View {
                         Circle().trim(from: 0, to: u.active.isEmpty ? 1 : max(0.02, u.progress))
                             .stroke(u.active.isEmpty ? FilesTokens.up : Iris.accent, style: StrokeStyle(lineWidth: 3, lineCap: .round))
                             .rotationEffect(.degrees(-90))
-                        if u.active.isEmpty { Image(systemName: "checkmark").font(.system(size: Metrics.type(9), weight: .bold)).foregroundStyle(FilesTokens.up) }
+                        if u.active.isEmpty { Image(systemName: "checkmark").font(.system(size: 9, weight: .bold)).foregroundStyle(FilesTokens.up) }
                     }
                     .frame(width: 20, height: 20)
                     Text(u.active.isEmpty ? t("ios.files.upload.done_many", "{n, plural, one {# upload} other {# uploads}} complete", ["n": u.jobs.filter { $0.state == .done }.count])
@@ -294,7 +294,6 @@ struct UploadList: View {
             }
         }
         .presentationDetents([.medium, .large])
-        .macSheet(width: 480, height: 420)
     }
 }
 

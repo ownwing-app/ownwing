@@ -13,7 +13,7 @@ body:
     id: kind
     attributes:
       label: What kind
-      options: [A change to a core app, A new app (could be an extension), Setup or the CLI, Phone or desktop apps, Something else]
+      options: [A change to a core app, A new app (could be an extension), Setup or the CLI, The iPhone or Android app, Something else]
   - type: textarea
     id: why
     attributes:

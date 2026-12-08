@@ -6,13 +6,15 @@
 are adaptive UI (data the clients draw natively) and extensions, built by coding agents, add more.
 One Docker Compose stack runs them (`./ownwing`, `compose.yaml`, `Caddyfile`); extensions plug in
 from `extensions/` (**Pomodoro**, `extensions/pomodoro`, ships here as the one to copy; § Extensions);
-one native SwiftUI iPhone app in `clients/ios/` holds them all as modules, its native Android twin in
-`clients/android/` (Kotlin, Compose, Material 3 Expressive), the Mac app built from the iPhone's code
-(`clients/ios`, target `OwnWingMac`, decision 0018), and a Windows sync app in `clients/desktop/`; 54 languages. Releases are cut from the maintainers' development repository,
-one commit per release (`docs/releasing.md`); community: https://discord.gg/jek3qUzUzv.
+one native SwiftUI iPhone app in `clients/ios/` holds them all as modules, and its native Android
+twin in `clients/android/` (Kotlin, Compose, Material 3 Expressive). Those three are the clients
+(decision 0021): a computer uses the web apps, and mounts Files over WebDAV (`docs/computers.md`);
+54 languages. Releases are published from the maintainers' development repository, one new commit
+and tag per release on top of the public history (`docs/releasing.md`); community:
+https://discord.gg/jek3qUzUzv.
 
 **Layout:** six folders at the top: `apps/` and `extensions/` (what runs), `clients/` (iOS, Android,
-desktop, the installer), `packages/` (contracts, sdk, crates), `docs/` (user docs; `docs/site`,
+the installer), `packages/` (contracts, sdk, crates), `docs/` (user docs; `docs/site`,
 `docs/brand`, `docs/launch`) and `tools/` (scripts, i18n, templates, `agent/` the context). The
 stack's files (`compose.yaml`, `Caddyfile`, `ownwing`) stay at the root. Decision 0014.
 
@@ -54,13 +56,11 @@ code (`./ownwing ext new` writes a new extension's guide; `docs-paths.py` fails 
 | The Android app: a screen, sign-in, a module, its build | `ownwing-android` | `tools/agent/trees/android.md`, `docs/android.md` |
 | An extension's own work (its features, screens, checks) | its own skills (`<id>-*`) | its `extensions/<id>/AGENTS.md` (`tools/agent/extensions.md` lists them) |
 | A new extension (someone's own app in the stack), copied from Pomodoro | `ownwing-extension-new` | `tools/agent/design/extensions.md`, `docs/extensions.md` |
-| An app's Store listing: the feature graphic, captioned screenshots on the web, iPhone and Android, the descriptions, what's new (made with every app, refreshed when it changes) | `ownwing-store-listing` | `tools/agent/design/store.md` § The listing, `tools/scripts/store-listing/` |
+| An app's listing: the feature graphic, captioned screenshots on the web, iPhone and Android, the descriptions, what's new (made with every app, refreshed when it changes) | `ownwing-app-listing` | `tools/agent/design/community-apps.md` § The listing, `tools/scripts/app-listing/` |
 | An extension's screens as data (the web, iPhone and Android draw them; `ui` in its manifest), a block or action for them | `ownwing-extension-screens` | `packages/contracts/ui/README.md`, `tools/agent/trees/ui.md`, `packages/sdk/README.md` |
 | Sign-in, roles, events, per-person storage inside an extension; `packages/sdk/` | `ownwing-extension-signin` | `packages/sdk/README.md` |
 | An extension's compiled iPhone module (`extensions/<id>/ios`; only for what screens can't express) | `ownwing-extension-ios` | `tools/agent/design/extensions.md` |
 | OwnWing's sign-in (`apps/auth`): OIDC, tokens, step-up, applications, people and roles, the outpost | `ownwing-id` | `tools/agent/trees/auth.md`, `packages/contracts/auth/README.md`; people: `tools/agent/design/multi-user.md` |
-| The Mac app: its window, sidebar, menus, Settings window, menu-bar item, Finder; an iPhone screen on the Mac | `ownwing-ios` | `tools/agent/trees/ios.md` § The Mac, `docs/mac.md` |
-| The Windows sync app: the Rust engine, Explorer's Cloud Files | — | `tools/agent/trees/desktop.md`, `docs/windows.md` |
 | A user-visible string, a translation, a language, dates and numbers | `ownwing-i18n` | `tools/i18n/`, `tools/scripts/i18n/i18n` |
 | How a screen looks: the app frame, colours, type, sign-in, waiting and settings pages | `ownwing-design` | its `references/app-shell.md`, `apps/files/web/src/styles/tokens.css`, OwnWingUI `Palette` |
 | Home (OwnWing's start page, the iPhone's and Android's hub: one screen) or the search across the apps | `ownwing-design` | its `references/home.md`; `packages/contracts/workspace/README.md` § Search |
@@ -82,7 +82,6 @@ python3 tools/scripts/agent/docs-paths.py          # docs: named paths, skills, 
 tools/scripts/i18n/i18n check                      # translations, after any t("id", "English") change
 clients/ios/scripts/extensions.sh                    # this checkout's iPhone extension files (git-ignored; dev-sim, install and CI run it)
 tools/scripts/agent/mac.sh sim --route <route> [--dark]   # an iPhone screen in the simulator, on a Mac over SSH
-tools/scripts/agent/mac.sh mac-shot --route <route> [--dark]  # the same screen in the Mac app; install-mac puts it in /Applications
 tools/scripts/agent/routes.sh                             # every simulator route and OWNWING_DEV_* variable, read from the code
 tools/scripts/agent/cargo.sh <crate dir> test      # one Rust crate in Docker (rust:1.100.0-trixie)
 tools/scripts/agent/swift.sh test [--filter <Name>]   # the Swift Core packages on Linux, in Docker
@@ -116,8 +115,8 @@ Dev servers (safe; never test on real data):
   login with Face ID everywhere, and one place to revoke it.
 - **The web apps stay first-class.** Never remove or degrade a web feature to make iOS easier.
   *Why:* the web apps are used daily on the laptop.
-- **One product on every system.** A feature is built the same way on the web, the iPhone, Android
-  and, where it applies, the Mac and Windows apps: the same structure, words, logic and principles,
+- **One product on every system.** A feature is built the same way on the web, the iPhone and
+  Android, OwnWing's three clients (decision 0021): the same structure, words, logic and principles,
   each in its system's own design language (Android: Material 3 Expressive, its icons, shapes and
   lists, never the iPhone's look), unless the owner says otherwise. Building
   one, check every system: where it lives on each, what each draws, that each follows the same

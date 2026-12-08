@@ -22,11 +22,9 @@ import UICore
             return
         }
         do {
-            #if os(iOS)
             let session = AVAudioSession.sharedInstance()
             try session.setCategory(.playback, mode: .default, options: [.mixWithOthers])
             try session.setActive(true)
-            #endif
             let engine = AVAudioEngine()
             let output = engine.outputNode.inputFormat(forBus: 0)
             let rate = output.sampleRate > 0 ? output.sampleRate : 48_000
@@ -55,9 +53,7 @@ import UICore
         if let owner, playing?.owner != owner { return }
         engine?.stop()
         engine = nil
-        #if os(iOS)
         if playing != nil { try? AVAudioSession.sharedInstance().setActive(false, options: [.notifyOthersOnDeactivation]) }
-        #endif
         playing = nil
     }
 }

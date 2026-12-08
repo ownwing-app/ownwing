@@ -1,7 +1,7 @@
 ---
-// One Store app: what it is, how to add it, what it asks for, where its source is.
+// One community app: what it is, how to add it, what it asks for, where its source is.
 import Base from "../../layouts/Base.astro";
-import { apps, PLATFORMS, categoryLabel, needLabel, markdown, requestRows, roleRows, sourceUrl, issuesUrl, listingOf } from "../../lib/store";
+import { apps, PLATFORMS, categoryLabel, needLabel, markdown, requestRows, roleRows, sourceUrl, issuesUrl, listingOf } from "../../lib/community-apps";
 
 export function getStaticPaths() {
   return apps.map((app) => ({ params: { id: app.id }, props: { app } }));
@@ -17,9 +17,9 @@ const shots = listing?.screenshots ?? [];
 const nothing = !app.scopes?.length && !roles.length && !rows.length && !needs.length;
 ---
 
-<Base title={`${app.name} · The OwnWing Store`} description={app.summary}>
+<Base title={`${app.name} · Community apps`} description={app.summary}>
   <div class="wrap page">
-    <p class="crumb"><a href="/apps/">The Store</a><span aria-hidden="true">/</span>{app.name}</p>
+    <p class="crumb"><a href="/apps/">Community apps</a><span aria-hidden="true">/</span>{app.name}</p>
 
     <header class="hd">
       <span class="tile" style={app.color ? `--tile:${app.color}` : undefined}>
@@ -99,7 +99,7 @@ const nothing = !app.scopes?.length && !roles.length && !rows.length && !needs.l
             <code><span class="prompt" aria-hidden="true">$</span>{cmd}</code>
             <button type="button" data-copy={cmd} aria-label={`Copy ${cmd}`}>Copy</button>
           </div>
-          <p>Or ask your agent: <em>“add {app.name} from the OwnWing Store”</em></p>
+          <p>Or ask your agent: <em>“add {app.name} from Community apps”</em></p>
         </div>
         <ul class="links">
           <li><a href={sourceUrl(app)}>Source{app.version ? `, version ${app.version}` : ""}<small>pinned to commit {app.ref.slice(0, 7)}</small></a></li>

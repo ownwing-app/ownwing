@@ -24,29 +24,14 @@ struct UIForm: View {
             }
             if submit != nil, !inSheet {
                 Section {
-                    #if os(macOS)
-                    // a Mac form's default push button, at the trailing edge under the groups (Return)
-                    HStack {
-                        Spacer(minLength: 0)
-                        Button { run(model, c, submit!) } label: { Text(verbatim: label) }
-                            .uiProminent(accent: ctx.accent, ink: ctx.accentInk(scheme))
-                            .keyboardShortcut(.defaultAction)
-                    }
-                    #else
                     Button { run(model, c, submit!) } label: { Text(verbatim: label).frame(maxWidth: .infinity) }
                         .uiProminent(accent: ctx.accent, ink: ctx.accentInk(scheme))
                         .listRowBackground(Color.clear)
-                    #endif
                 }
             }
         }
-        #if os(macOS)
-        .formStyle(.grouped)
-        .scrollContentBackground(.visible)
-        #else
         .scrollContentBackground(.hidden)
         .background(Palette.bg)
-        #endif
         .environment(\.uiInList, true)
         .environment(\.uiCtx, c)
         .uiIf(submit != nil && inSheet) { v in
@@ -209,9 +194,7 @@ struct UIFieldBlock: View {
                 Picker(label, selection: sel) { content }.pickerStyle(.segmented)
             }
         case "inline": Picker(label, selection: sel) { content }.pickerStyle(.inline)
-        #if os(iOS)
         case "wheel": Picker(label, selection: sel) { content }.pickerStyle(.wheel)
-        #endif
         default: Picker(label, selection: sel) { content }.pickerStyle(.menu)
         }
     }
@@ -251,11 +234,7 @@ struct UIFieldBlock: View {
     }
 
     static func hex(_ c: Color) -> String {
-        #if os(iOS)
         let u = UIColor(c)
-        #else
-        let u = NSColor(c).usingColorSpace(.sRGB) ?? NSColor.black
-        #endif
         var r: CGFloat = 0, g: CGFloat = 0, bl: CGFloat = 0, a: CGFloat = 0
         u.getRed(&r, green: &g, blue: &bl, alpha: &a)
         return String(format: "#%02X%02X%02X", Int((r * 255).rounded()), Int((g * 255).rounded()), Int((bl * 255).rounded()))
@@ -301,7 +280,6 @@ struct UIFieldBlock: View {
                 Text(verbatim: label)
                 Spacer()
                 if count > 0 { Text(verbatim: t("ios.ui.files_chosen", "{n, plural, one {# file} other {# files}}", ["n": count])).foregroundStyle(.secondary) }
-                #if os(iOS)
                 if scan {
                     Button(t("ios.ui.scan", "Scan")) { openScanner() }
                 } else if source == "camera" {
@@ -314,10 +292,6 @@ struct UIFieldBlock: View {
                         Button(t("ios.ui.choose_from_library", "Choose from Library"), systemImage: "photo.on.rectangle") { picking = true }
                     }
                 }
-                #else
-                // a Mac has no camera or document scanner to offer: the library is the one source
-                PhotosPicker(selection: $picker, matching: .images) { Text(t("ios.ui.choose", "Choose")) }
-                #endif
             }
             if let cameraProblem {
                 Text(verbatim: cameraProblem).font(.footnote).foregroundStyle(Color(.systemRed))

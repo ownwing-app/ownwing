@@ -24,11 +24,7 @@ struct ContactDetail: View {
 
     func card(_ c: ConContact) -> some View {
         Group {
-            #if os(macOS)
-            macCard(c)
-            #else
             phoneCard(c)
-            #endif
         }
         #if DEBUG
         .task {
@@ -39,14 +35,11 @@ struct ContactDetail: View {
         }
         #endif
         .navigationBarTitleDisplayMode(.inline)
-        #if os(iOS)
-        // on the Mac, Edit is the card's own button (Contacts' card), the toolbar keeping New contact last
         .toolbar {
             if c.writable {
                 ToolbarItem(placement: .topBarTrailing) { Button(t("ios.contacts.edit", "Edit")) { model.edit(c) } }
             }
         }
-        #endif
         .confirmationDialog(t("ios.contacts.delete_q", "Delete “{name}”?", ["name": c.shownName]), isPresented: $confirmDelete, titleVisibility: .visible) {
             Button(t("ios.contacts.delete", "Delete Contact"), role: .destructive) { Task { await model.delete(ContactsDeletion(c)) } }
         }
@@ -161,120 +154,6 @@ struct ContactDetail: View {
         }
     }
 
-    #if os(macOS)
-    /// The Mac's card, as Contacts on the Mac draws it: the picture and the name beside it, Message, Call and Mail
-    /// under the name, then each field as a row (its label in the leading column, in secondary, its value after it),
-    /// the groups of fields a little apart; the card's actions at its end.
-    func macCard(_ c: ConContact) -> some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                HStack(alignment: .center, spacing: 16) {
-                    ContactAvatar(contact: c, size: 72)
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text(c.shownName).font(.title.weight(.semibold)).foregroundStyle(Palette.ink).textSelection(.enabled)
-                        if !c.name.nickname.isEmpty && !c.isCompany { Text("“\(c.name.nickname)”").foregroundStyle(Palette.ink3) }
-                        if !c.subtitle.isEmpty { Text(c.subtitle).foregroundStyle(Palette.ink2) }
-                        actions(c).padding(.top, 6)
-                    }
-                }
-                Grid(alignment: .leadingFirstTextBaseline, horizontalSpacing: 12, verticalSpacing: 8) {
-                    ForEach(Array(c.phones.enumerated()), id: \.offset) { _, p in macField(p.label, p.value) { open(phoneURL("tel", p.value)) } }
-                    if !c.phones.isEmpty { macGap }
-                    ForEach(Array(c.emails.enumerated()), id: \.offset) { _, e in macField(e.label, e.value) { open(URL(string: "mailto:\(e.value)")) } }
-                    if !c.emails.isEmpty { macGap }
-                    ForEach(Array(c.urls.enumerated()), id: \.offset) { _, u in macField(u.label, u.value) { open(webURL(u.value)) } }
-                    ForEach(Array(c.social.enumerated()), id: \.offset) { _, s in macField(s.label, s.value, tappable: false) {} }
-                    if !c.urls.isEmpty || !c.social.isEmpty { macGap }
-                    ForEach(Array(c.addresses.enumerated()), id: \.offset) { _, a in macField(a.label, a.lines.joined(separator: "\n")) { open(mapURL(a)) } }
-                    if !c.addresses.isEmpty { macGap }
-                    if let b = c.birthdayDate { macField(t("ios.contacts.birthday", "birthday"), birthdayText(b), tappable: false) {} }
-                    ForEach(Array(c.dates.enumerated()), id: \.offset) { _, d in macField(d.label, d.date.map(ConFormat.date) ?? d.value, tappable: false) {} }
-                    ForEach(Array(c.relations.enumerated()), id: \.offset) { _, r in macField(r.label, r.name, tappable: false) {} }
-                    if c.birthdayDate != nil || !c.dates.isEmpty || !c.relations.isEmpty { macGap }
-                    if !c.notes.isEmpty { macField(t("ios.contacts.notes", "Notes"), c.notes, tappable: false) {} }
-                    if !c.groups.isEmpty {
-                        GridRow {
-                            macLabel(t("ios.contacts.groups", "Groups"))
-                            HStack(spacing: 10) {
-                                ForEach(c.groups, id: \.self) { g in
-                                    Button(g) { model.filter = .group(g); model.path = [] }
-                                        .buttonStyle(.plain).foregroundStyle(ConTokens.accentText)
-                                }
-                            }
-                        }
-                    }
-                    if let b = model.book(c.book), model.bookList.count > 1 {
-                        GridRow {
-                            macLabel(t("ios.contacts.book", "Address Book"))
-                            HStack(spacing: 6) { Circle().fill(model.color(of: b.id)).frame(width: 8, height: 8); Text(b.name) }.foregroundStyle(Palette.ink2)
-                        }
-                    }
-                }
-                Divider()
-                // the card's actions, as push buttons under it (Delete at the trailing end)
-                HStack(spacing: 8) {
-                    if c.writable {
-                        Button(c.favorite ? t("ios.contacts.remove_favorite", "Remove from Favourites") : t("ios.contacts.add_favorite", "Add to Favourites"), systemImage: c.favorite ? "star.slash" : "star") {
-                            Task { await model.setFavorite(c, !c.favorite) }
-                        }
-                        if model.photosAvailable {
-                            Button { model.sheet = .photosLink(c) } label: {
-                                if let p = c.photosPerson {
-                                    Label(t("ios.contacts.photos.linked", "Linked to {name} in Photos", ["name": p.name ?? t("ios.contacts.photos.unnamed", "a person")]), systemImage: "person.crop.square")
-                                } else {
-                                    Label(t("ios.contacts.photos.link", "Link to a person in Photos"), systemImage: "person.crop.square")
-                                }
-                            }
-                        }
-                    }
-                    if let p = c.photosPerson, let openPerson = openPhotosPerson {
-                        Button(t("ios.contacts.photos.open", "See their photos"), systemImage: "photo.on.rectangle") { openPerson(p.id, name: p.name) }
-                    }
-                    Button(t("ios.contacts.share", "Share Contact"), systemImage: "square.and.arrow.up") { Task { await model.exportContact(c) } }
-                    Spacer(minLength: 0)
-                    if c.writable {
-                        Button(t("ios.contacts.delete", "Delete Contact"), role: .destructive) { confirmDelete = true }
-                        Button(t("ios.contacts.edit", "Edit")) { model.edit(c) }
-                            .keyboardShortcut("e", modifiers: .command)
-                    }
-                }
-                .buttonStyle(.bordered)
-                .controlSize(.regular)
-            }
-            .padding(20)
-            .frame(maxWidth: 720, alignment: .leading)
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        // the window's own background, the list's beside it (Contacts' card)
-    }
-
-    /// A field's row: its label in the leading column (trailing-aligned, secondary), its value after it, in the
-    /// accent when a click does something.
-    func macField(_ label: String, _ value: String, tappable: Bool = true, action: @escaping () -> Void) -> some View {
-        GridRow {
-            macLabel(label.isEmpty ? "" : ConLabelText.title(label))
-            Group {
-                if tappable {
-                    Button(action: action) { Text(value).multilineTextAlignment(.leading) }
-                        .buttonStyle(.plain).foregroundStyle(ConTokens.accentText)
-                } else {
-                    Text(value).foregroundStyle(Palette.ink)
-                }
-            }
-            .textSelection(.enabled)
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
-    }
-
-    func macLabel(_ text: String) -> some View {
-        Text(text).foregroundStyle(Palette.ink3).lineLimit(1)
-            .frame(minWidth: 90, alignment: .trailing)
-            .gridColumnAlignment(.trailing)
-    }
-
-    /// The space between two groups of fields.
-    var macGap: some View { GridRow { Color.clear.frame(height: 4).gridCellColumns(2) } }
-    #endif
 
     /// Message, Call, Mail, as round buttons (only what the card has).
     func actions(_ c: ConContact) -> some View {
@@ -345,12 +224,12 @@ struct ActionButton: View {
     var body: some View {
         Button(action: action) {
             VStack(spacing: 4) {
-                Image(systemName: symbol).font(.system(size: Metrics.type(18), weight: .semibold))
+                Image(systemName: symbol).font(.system(size: 18, weight: .semibold))
                 Text(title).font(.caption2)
             }
             .foregroundStyle(ConTokens.accentText)
-            .frame(width: AppleDevice.isMac ? 56 : 64, height: AppleDevice.isMac ? 40 : 56)
-            .background(AppleDevice.isMac ? Palette.card2 : Palette.card, in: RoundedRectangle(cornerRadius: AppleDevice.isMac ? 8 : 14, style: .continuous))
+            .frame(width: 64, height: 56)
+            .background(Palette.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         }
         .buttonStyle(.plain)
     }

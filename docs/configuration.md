@@ -129,7 +129,7 @@ The `OWNWING_ID_` prefix and the "OwnWing token" are OwnWing's wire names.
 | Variable | Default | What it does |
 |---|---|---|
 | `OWNWING_APP_FOLDERS` | empty | Managed. Each added extension's folder in every person's home (manifest `storage.perPerson`): `<id>=<Folder>[:ro]`, comma separated. Files keeps those names for their app and shows a `:ro` one (`storage.managed`) read-only |
-| `OWNWING_STORE_URL` | `https://store.ownwing.app/index.json` | The OwnWing Store's index: the list `./ownwing ext search`, `ext info` and `ext add <id>` read (a file or an address; `file://` works). Cached for an hour in `<OWNWING_DATA>/store/`; `--refresh` fetches it now, and offline the cached copy is used |
+| `OWNWING_COMMUNITY_APPS_URL` | `https://store.ownwing.app/index.json` | The Community apps index: the list `./ownwing ext search`, `ext info` and `ext add <id>` read (a file or an address; `file://` works). Cached for an hour in `<OWNWING_DATA>/community-apps/`; `--refresh` fetches it now, and offline the cached copy is used |
 
 `./ownwing ext add` includes each extension's `compose.yaml` (through `compose.extensions.yaml`).
 Their settings go at the end of `.env`, as their README and manifest say (for example Pomodoro's

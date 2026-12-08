@@ -1,7 +1,7 @@
 ---
-// One Store app as a card: its tile in its colour, name, summary, author, licence, platforms.
-import { PLATFORMS, categoryLabel, listingOf, type StoreApp } from "../lib/store";
-interface Props { app: StoreApp; compact?: boolean }
+// One community app as a card: its tile in its colour, name, summary, author, licence, platforms.
+import { PLATFORMS, categoryLabel, listingOf, type CommunityApp } from "../lib/community-apps";
+interface Props { app: CommunityApp; compact?: boolean }
 const { app, compact = false } = Astro.props;
 // its feature graphic on top, as the stores' catalogs show an app (its listing's, when it has one)
 const feature = compact ? null : listingOf(app)?.feature;

@@ -64,7 +64,7 @@ struct SearchScreen: View {
                             Button { run(p.displayName) } label: {
                                 VStack(spacing: 6) {
                                     FaceCircle(face: p.face, size: 64)
-                                    Text(p.displayName).font(.system(size: Metrics.type(12.5), weight: .medium)).foregroundStyle(PhotosTokens.ink).lineLimit(1).frame(width: 72)
+                                    Text(p.displayName).font(.system(size: 12.5, weight: .medium)).foregroundStyle(PhotosTokens.ink).lineLimit(1).frame(width: 72)
                                 }
                             }
                             .buttonStyle(.plain)
@@ -86,7 +86,7 @@ struct SearchScreen: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
                 Text(result.isLoading && result.value == nil ? t("ios.photos.searching", "Searching…") : PhotosFormat.count(info?.count ?? result.value?.items.count ?? 0, "photo"))
-                    .font(.system(size: Metrics.type(26), weight: .bold)).tracking(-0.6)
+                    .font(.system(size: 26, weight: .bold)).tracking(-0.6)
                 Spacer()
                 SegmentedPicker(t("ios.photos.order", "Order"), selection: $byDate, options: [
                     (false, t("ios.photos.best_matches", "Best matches")),
@@ -99,19 +99,19 @@ struct SearchScreen: View {
                     FlowLayout(spacing: 6, center: false) {
                         ForEach(info.chips, id: \.self) { c in
                             Button { run(submitted.replacingOccurrences(of: c.source ?? c.label, with: "").trimmingCharacters(in: .whitespaces)) } label: {
-                                HStack(spacing: 4) { Text(c.displayLabel); Image(systemName: "xmark").font(.system(size: Metrics.type(9), weight: .bold)) }
-                                    .font(.system(size: Metrics.type(13), weight: .medium))
+                                HStack(spacing: 4) { Text(c.displayLabel); Image(systemName: "xmark").font(.system(size: 9, weight: .bold)) }
+                                    .font(.system(size: 13, weight: .medium))
                                     .padding(.horizontal, 10).frame(minHeight: 28)
                                     .foregroundStyle(style.accent.text)
                                     .background(style.accent.soft, in: Capsule())
                             }
                             .buttonStyle(.plain)
                         }
-                        if let rest = info.rest, !rest.isEmpty { Text(t("ios.photos.plus_rest", "+ “{rest}”", ["rest": rest])).font(.system(size: Metrics.type(13))).foregroundStyle(PhotosTokens.ink2) }
+                        if let rest = info.rest, !rest.isEmpty { Text(t("ios.photos.plus_rest", "+ “{rest}”", ["rest": rest])).font(.system(size: 13)).foregroundStyle(PhotosTokens.ink2) }
                     }
                 }
                 if let translated = info.translated, !translated.isEmpty, info.lang != "en" {
-                    Text(info.lang == "ar" ? t("ios.photos.read_as_arabic", "Read as Arabic, also searched “{text}”", ["text": translated]) : t("ios.photos.read_as_french", "Read as French, also searched “{text}”", ["text": translated])).font(.system(size: Metrics.type(13))).foregroundStyle(PhotosTokens.ink3)
+                    Text(info.lang == "ar" ? t("ios.photos.read_as_arabic", "Read as Arabic, also searched “{text}”", ["text": translated]) : t("ios.photos.read_as_french", "Read as French, also searched “{text}”", ["text": translated])).font(.system(size: 13)).foregroundStyle(PhotosTokens.ink3)
                 }
             }
         }

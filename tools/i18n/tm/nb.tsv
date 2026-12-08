@@ -25,7 +25,6 @@
 27htytfb	Slettet {what} for godt
 2aizasbu	Denne dagen
 2atgkypq	Alle helgeners dag
-2avbaon5	Sett synkronisering på pause
 2axu4ebl	Flytt mellom elementene (Shift utvider)
 2b3gw6j5	Rediger tabell
 2b66s4gq	OwnWing logget deg ikke inn
@@ -74,7 +73,6 @@
 2ji6a7xv	OwnWing-kontoen din er den ene innloggingen for alle OwnWing-apper og telefonen. Den kjører på serveren din, og ingenting den lagrer forlater den.
 2jtuucej	Logg ut av andre enheter
 2jx4xb2h	Tillater
-2jxzrtoa	Behold kamerarullen din på serveren din
 2jyc73mx	Via {tool}
 2k4rae46	Låste notater ber om fingeravtrykk eller ansiktsgjenkjenning. Det er en lås, ikke kryptering: serveren kan lese notatene dine.
 2kfhvcp7	Katter og hunder, slik bildemodellen ser dem.
@@ -131,7 +129,6 @@
 2wsjbyrh	Kameratilgang er av for OwnWing. Velg et bilde i stedet, eller slå den på i Innstillinger.
 2wwu7t4t	Fest notatene du åpner ofte: de blir værende øverst i hver liste.
 2x64dlyc	Nedlastinger
-2xg2bv76	Denne Mac-en ble logget ut av OwnWing. Logg inn igjen.
 2xikgc2r	Kalender
 2xpwa7jw	Ingenting venter i Å gjennomgå. Sorteringen var sikker på alt.
 2xqb63wg	Trykk på hjertet på et bilde for å beholde det her.
@@ -140,7 +137,6 @@
 2xz2ivx4	{total} bilder og videoer: {trash} i søppelkurven, {rest} slettet
 2ycdccty	Viser
 2yg3xidz	Prioritet
-2ynxb6ki	OwnWing-adressen din: den du logger inn på, for eksempel https://ownwing.example.com.
 2ypwcc6f	Innloggingstoken
 2yqrfh7w	{n, plural, one {# bilde sortert} other {# bilder sortert}}
 2z2gbofl	Frakoblet · oppdatert {time}
@@ -154,7 +150,6 @@
 323lfi5u	Legg til i album
 325ktdmb	Stjernemerk (S)
 32pqk6sh	Alltid
-33f7pd73	OwnWing godtar bare hurtiginnlogging fra en OwnWing-app på en enhet som kan bevise det (App Attest).
 33qbb4tc	På disse dagene
 344b5nf3	en person
 345s2o27	Tur til Rabat
@@ -209,7 +204,6 @@
 3gkdy7pd	{n} øyeblikk tatt mer enn én gang. Photos har ringet inn det beste fra hvert: en favoritt først, deretter den skarpeste. Trykk på et annet bilde for å beholde det i stedet.
 3heaozpa	Takeout-ZIP-en (bare Keep er nok), eller ett notats .json.
 3hhj4jc3	Hvis det ikke var deg, logg den av i Innlogging og sikkerhet.
-3hhx64l7	Fortsett synkronisering
 3hraxwpl	Det forsvinner for alle i det. Bildene folk har lagt til, blir i deres egne biblioteker.
 3hwjec7i	Hver app eksporterer {name}s data til en mappe på serveren din.
 3iguoln2	{count, plural, one {For ett år siden i dag} other {For # år siden i dag}}
@@ -243,7 +237,6 @@
 3of7bbxq	Gruppe · {n, plural, one {# person} other {# personer}}
 3oydjs3p	− Kolonne
 3ozrx7yc	{count} flere varsler
-3pfkghaw	Samme som Mac
 3pgv465x	Lys
 3pkd772n	Ny lenke og slå av tokoder
 3pl5rsl2	Ingen apper ennå. OwnWing-administratoren din velger hvilke apper du får.
@@ -281,7 +274,6 @@
 3ulhsbo6	Versjon
 3ulldhoc	{size} av dette er i papirkurven
 3va3kihx	Lenker fungerer bare på hjemmenettverket og tailnet. Adressen vises én gang.
-3vpekrr7	Språkinnstillinger for Mac
 3wh2gho5	Lenken fungerer for alle som kan nå serveren din.
 3wli755s	Etter type
 3xaslqzp	{season, select, spring {Vår {year}} summer {Sommer {year}} other {Høst {year}}}
@@ -316,7 +308,6 @@
 46e7bm6y	Fjern lenken
 46redxv2	URL
 46sgp3cw	{done} av {total}
-46tuxjv5	Vil du ha varsler på denne Mac-en?
 46wvelvd	Applikasjon
 476y3trv	om en uke
 47a7sha2	Arkivert
@@ -385,7 +376,6 @@
 4mizmdbx	Slette denne hendelsen?
 4mkk3qq2	I papirkurven
 4mo6767h	{count, plural, one {# historie} other {# historier}}
-4mwvzgjx	Denne PDF-en kan ikke åpnes her. Del den for å åpne den i en annen app.
 4nl5hfuh	Stjernemerk
 4o3elsji	Passordet til en lenke har 4 til 256 tegn.
 4o4j5hjt	Brukernavn
@@ -517,7 +507,6 @@
 5mh26vcb	Fjern flagg
 5mlwqxzw	Lukk detaljene
 5mnhby4s	Forkast
-5mnztobh	Utseende er én innstilling for alle apper, her og på nettet. Reduce Motion er på i Systeminnstillinger, så OwnWing holder seg rolig.
 5mx32wuh	Dette er dem
 5nfvkydt	Fant ingen bilder
 5ngn5pmc	Sitat
@@ -673,7 +662,6 @@
 6mwivbyb	Opprett i {name}
 6mzp55qz	Uten dato
 6n3cbhkk	Alle {n} er
-6n7z3msj	Denne Mac-en har ingen OwnWing-nøkkel ennå. Logg inn én gang med passkoden din.
 6o3hkuut	Disse innstillingene er dine, på alle enheter.
 6o7pzrvr	Regneark
 6oidcmqw	Lagret i filen. Originalen beholdes; Gå tilbake gjenoppretter den.
@@ -684,7 +672,6 @@
 6orc22yr	Alices iPhone
 6p6fmtgq	Slått sammen til én person
 6pevbyya	Slå av tofaktorkoder?
-6prlgbxx	{unlock} åpner OwnWing, eller Mac-passordet når {unlock} feiler. OwnWing låses etter fem minutters fravær.
 6qi2d63c	Fri
 6qr5e3vo	En lås holder et notat skjult til du bekrefter at det er deg. Det er ikke kryptering: den som driver serveren din, kan fortsatt lese det.
 6rcj3gg3	"{address}" er ikke en komplett https-adresse (ingen #-del, ingen mellomrom).
@@ -705,7 +692,6 @@
 6uue4v7m	Ingen navn
 6uzmhueq	Fjern fra listen
 6v6q3o5a	Ingen har den, så ingen blir logget ut.
-6vgyurre	Lagret på denne Mac-en · venter på serveren din
 6vkevcns	Importer notater
 6vqwzyxo	Hurtigvisning
 6vstddis	Gjør ikke arkivert
@@ -897,7 +883,6 @@ abaxdfnr	Mindre
 abelashm	{generic, select, yes {Laget på en enhet {date}} other {Laget på {device} {date}}}{synced, select, yes { · synkroniseres} other {}}
 abkoob6v	Sikkerhetskopier
 abyaojws	Fra denne telefonen slettes bare det serveren din bekrefter at den har, akkurat nå. Alt annet blir.
-ac54nan2	Det samme som at Mac følger språket du har valgt for OwnWing i Systeminnstillinger. Det samme som at OwnWing-kontoen min snakker språket du valgte for kontoen din, slik at denne Mac-en og nettet stemmer overens.
 acgbrczi	Din Kalender, Påminnelser og Kontakter fra OwnWing, logget inn som {username}.
 acib2va5	Adressen du logger inn på i en nettleser. Den som driver OwnWing-en din kan si den til deg.
 acirmias	Logg inn med fingeravtrykk
@@ -905,7 +890,6 @@ acl4kh7z	Ny rolle
 aclpjhw7	{days, plural, one {# dag} other {# dager}}
 acrh7dsn	Fjernet stjerne fra {count, plural, one {# element} other {# elementer}}
 ad7ae4ts	 · {n} merket
-adhyrneb	Logg ut av OwnWing
 adqt5v5p	jobb
 adxne6n4	Bare personen som skrev en kommentar kan slette den.
 adzyyl6n	Ingen apppassord ennå.
@@ -970,7 +954,6 @@ asekzrr5	Kontrakter
 at7b2l7u	Innstillinger · {app}
 atnii6zt	{title} · Files
 atrs2fta	Den samme kontoen i en nettleser på {host}: nettstedene dine og nye passnøkler.
-atx24p6h	Vis sidefeltet
 atyrqlut	Be OwnWing-administratoren din om å gi deg {app}.
 au4llp6t	Alle kontakter som vCard
 aucxjld7	Bekreft at det er deg · OwnWing
@@ -992,7 +975,6 @@ awfslfmt	Timer: {n}
 awhaor5m	Noe gikk galt på serveren.
 awvviret	Videoer på mobildata
 awy6ex6k	De faktiske filene på serveren din. Endringer gjort her, i Files, over en nettverksdeling eller i terminalen havner alle i de samme filene. Nye og endrede filer hentes automatisk; en full skanning sjekker alt på nytt. Miniatyrbilder og videokopier kan bygges på nytt; katalogen har favoritter, album, personer og historikken.
-axer7v64	Hver telefon, iPad eller Mac er sin egen økt, og vises på kontosiden til personen.
 axesnhgp	Gi tilgang til bildene dine for å sikkerhetskopiere dem.
 axeuxpqd	WhatsApp-navn
 axubrg7b	Hvert bilde havner i mappen for sitt år (og måned for Kamera), slik sorteringen ville gjort det.
@@ -1067,8 +1049,6 @@ biozxsfb	Slette {what} for godt?
 bjastwqw	Dette bildet
 bjmpdvn3	plass, kvote, disk, bruk, full, størrelse
 bjndobpw	Slette «{name}»?
-bjr7fcnc	Automatisk følger Mac-en. Valget gjelder for alle OwnWing-apper, på denne Mac-en og på nettet.
-bjtdrlqz	En native app for din egen server: hver skjerm tegnes på denne Mac-en, og den snakker bare med serveren din.
 bjy7gshm	Varsler i denne nettleseren
 bkf6rgss	Ord
 bkmiunco	Minst {n} tegn
@@ -1152,7 +1132,6 @@ c3i4sbik	Tabell
 c3sdt6fs	OwnWing kjenner ikke agenten som sendte deg, eller den har ikke vært brukt på en måned. Koble til igjen fra agenten.
 c3wcuj23	ID-er
 c424ck2j	{n, plural, one {# er ikke bekreftet på serveren din} other {# er ikke bekreftet på serveren din}}
-c46yrv6i	På denne Mac-en siden
 c4bsfizp	Info
 c4fhllm3	Biblioteket ditt fortalt som historier: denne datoen i andre år, reiser, øyeblikk bildene deler, personer, sesonger og år.
 c4k4ujdm	Frigjør {size}
@@ -1215,7 +1194,6 @@ cjnm24y4	Logg inn med {method}
 cjocukoq	Rediger (E)
 cjpwqntg	Slipp filer eller mapper hvor som helst på denne siden, eller:
 ck4aefd2	for mange forsøk; prøv igjen om {seconds} s
-ckdgbm5j	For kalender-, kontakt- og filappene som ber om et passord i stedet for å logge inn med OwnWing. Én per enhet; hver vises én gang. Denne Mac-ens egne Kalender, Påminnelser og Kontakter settes opp i Innstillinger › Denne Mac.
 ckjh64vc	{place}, {when}
 ckmy3dvz	Denne kontoen er satt på pause. Spør OwnWing-administratoren din.
 ckmztkkk	Deloppgavene slettes også.
@@ -1265,7 +1243,6 @@ cvniolxe	Dette minnet har ikke lenger noen bilder.
 cvnrv4qf	Tøm søket
 cvswfxex	Min disk kan ikke flyttes til papirkurven.
 cw3bs5fs	Sted
-cwisjymo	OwnWing svarer ikke. Kan denne Mac-en nå serveren din?
 cwljj5ik	Legg til denne kontoen i telefonens eller datamaskinens egen kalenderapp (CalDAV) med denne adressen, brukernavnet ditt og et app-passord fra OwnWing-kontoen din.
 cwlso3nt	{what} fører utenfor disken din.
 cwqbjuu4	Dette krever {biometry}, og denne iPhonen kunne ikke lage OwnWing-nøkkelen sin. Prøv igjen etter at du har logget inn med koden din.
@@ -1292,6 +1269,7 @@ d2mly5gr	Dato fra filnavnet
 d34i7yi6	Serveren er full
 d37jutyp	{actor} aktiverte {subject} igjen
 d3ortynj	Ikke tilgjengelig · OwnWing
+d3xrousa	Hver nettleser og hver iPhone, iPad eller Android-telefon med OwnWing-appen som er logget inn som deg.
 d4fmxnhd	Behold de beste, slett {n}
 d5hxqqj5	Fornavn etternavn
 d5phamei	Hva {name} kan gjøre i hver app.{soon, select, yes { "Kommer snart": appen holder ikke tingene til alle adskilt ennå. Tilgangen lagres og starter når den gjør det.} other {}}
@@ -1416,7 +1394,6 @@ e2ddortw	Hvelvet og det som er i det, kan ikke deles eller lenkes.
 e2yfe224	Sett datoen
 e34bkaix	Navnet og brukernavnet ditt settes av OwnWing-administratoren din. Brukernavnet er det du skriver inn sammen med koden din på en ny enhet.
 e47g7e32	Legg tilbake i Kameraopplastinger
-e4t752y5	Alle andre nettlesere og OwnWing-apper dine. Denne Mac-en forblir innlogget.
 e4tyxv35	{n, plural, one {# etikett er lagret til senere: bruk den fra gjennomgangen} other {# etiketter er lagret til senere: bruk dem fra gjennomgangen}}
 e4ywv46i	Legg til en CardDAV-konto i Kontakter- eller Kontoer-innstillingene på telefonen eller datamaskinen din, med denne adressen og brukernavnet ditt. For passordet lager du et apppassord i OwnWing (Innlogging og sikkerhet, Apppassord) for Contacts.
 e57un7mr	Åpnes her, i appen
@@ -1481,7 +1458,6 @@ ehfdsr5q	Låste notater krever en ny sjekk med OwnWing. Dette er ikke kryptering
 ehueskjy	Timer
 ehwnjv6m	Klar · {left}
 ehyvsw3b	Rett
-ehzx2yw3	Åpne filen på denne Mac-en, og stol på den i Nøkkelringtilgang.
 ei6b4dna	Bygge indeksen på nytt?
 eibdbyxa	Egne adressebøker
 eicnrnwc	Slett rollen {name}
@@ -1597,7 +1573,6 @@ fcfp7vbc	{type} hører hjemme her
 fck4vg45	Merket
 fcldfvdc	ingen kamerainformasjon
 fco3ytrl	Ingenting venter. Sorteringen var sikker på alt.
-fcxvtkap	{biometry} er endret på denne Mac-en, så OwnWing trenger passkoden én gang til.
 fd2n2u6t	Oppsummerer…
 fd7rnjsz	Grupper du lager vises her.
 fda6jmrb	Forhåndsvisningen viser begynnelsen. Last ned filen for å se alt.
@@ -1651,7 +1626,6 @@ fna6dihj	Til {folder}, og blir liggende der mens sorteringen ikke arkiverer.
 fnpmi3sn	Skjul fullførte
 fnwu3vci	Kan ikke gå tilbake til {app}
 foopo63h	Opptatt
-fosuplgp	Hvelvet er låst til du bekrefter at det er deg, og er så åpent i {minutes} minutter på denne Mac-en. Filene vises aldri i Nylige, Stjernemerkede eller søk.
 fp6oejwn	Gjenopprette denne versjonen?
 fpbyfcpd	{count, plural, one {{what} skrevet inn i # fil} other {{what} skrevet inn i # filer}}
 fpfwlsfc	Åpne OwnWing og logg på Files, og del på nytt.
@@ -1759,7 +1733,6 @@ gil7opaa	Velg noen fra listen.
 git2vftg	Bla gjennom
 giutawnf	En familieliste ses av alle i husholdningen.
 gj3hjt5f	Auto er på
-gj3pocpe	OwnWing holder økten i nøkkelringen på denne Mac-en. Endre serveradressen i Innstillinger.
 gj4ue2xe	Last ned (D)
 gjcvmb3n	{browser} på {device}
 gjfrgt2x	Forhåndsvisning
@@ -1777,6 +1750,7 @@ gluavf2p	Ingen kamera er tilgjengelig her. Du kan velge fra bildene dine i stede
 gm3rd67o	offentlig (PKCE)
 gm3yaj7s	Du og alle andre hvis konto er en administrators.
 gm4btufa	Når noen inviterer deg, vises det her.
+gm7cyea3	Appen på hver iPhone, iPad eller Android-telefon; låsen (Face ID, Touch ID eller fingeravtrykk) settes i appen.
 gmals5xr	«{name}» er reservert for en apps egen mappe.
 gmbs66mt	{tool}  {value}
 gmop35hr	Ingenting er delt med deg ennå.
@@ -1834,6 +1808,7 @@ h2g4kopl	{count, plural, one {Flytte dette bildet til papirkurven?} other {Flytt
 h2jo7n3g	Avslutt abonnement
 h2l7fb2v	Lag en ny invitasjonslenke hvis den første gikk tapt eller utløp.
 h2mznwho	Søk etter bilder, personer, steder
+h2v4y4p5	Hver telefon eller iPad er en egen økt, og vises på kontosiden til den personen.
 h37nhxu5	Filnavn
 h3jtv6yk	Den trenger en passnøkkel eller koden igjen for å logge inn.
 h3ntlm5x	Mem eller grafikk
@@ -1853,7 +1828,6 @@ haq5p45k	Flytt til {folder}
 hascp335	{count, plural, one {# opplasting fullført} other {# opplastinger fullført}}
 hauny26l	{items} på denne iPhone-en er trygt på serveren din.
 hb3o4em2	Bildene og videoene dine går til din egen server, også når OwnWing er lukket. Å slette et bilde her sletter det aldri der.
-hb7jakww	Passkoden blir på denne Mac-en, bak {biometry}.
 hbbj5u3o	Bildene blir i biblioteket ditt.
 hbodkw2l	Bare et beskyttet nettsted har en tillatelsesliste.
 hcnxzx3w	Et domene proxyen din serverer; aldri OwnWings eget domene eller proxyens adminside. Admins kan åpne det for å begynne med; velg andre etterpå, og lim så inn utklippet i proxyen din.
@@ -1873,7 +1847,6 @@ hexehepo	{amount}k
 hfnnkbyy	Innlogginger, appåpninger og hver endring av personer, for alle på serveren din.
 hg53ogp2	Grupper
 hgal2hxt	Ingen kontakter samsvarer med «{q}».
-hgbrdsgk	Safari laster ned en profil med et nytt app-passord for denne Mac-en. Installer den i Systeminnstillinger › Generelt › Enhetsadministrasjon.
 hguv5usw	Skriv inn en adresse, for eksempel ownwing.example.com.
 hhbwonoe	Alices Mac
 hhq2qlyn	Agenten ba om å sende deg tilbake til en adresse den ikke har registrert, så OwnWing stoppet her.
@@ -1961,7 +1934,6 @@ i5j6tonm	Minst 8 tegn. En kort setning er lett å huske.
 i5mutcwc	Lag
 i5qswmlv	iris
 i6jhzmcc	Sikkerhetskopieringen fikk et problem
-i6vpyg56	Du kan lukke dette vinduet. OwnWing klargjør filene dine.
 i7e3t2ew	Dette notatet finnes ikke her, eller det er ikke delt med deg.
 i7ne4vih	Rutenettvisning
 iamv3r4h	Vil du ha varsler på denne iPhone-en?
@@ -1986,6 +1958,7 @@ ievqop64	Slå på totrinnskoder
 iexczago	{mm} mm
 ifcpqsyr	En ny innloggingslenke for {name}
 ifji4gj5	{actor} endret {app}
+ifrs7nsm	Hver telefon eller iPad er en egen økt, og vises på kontosiden til den personen.
 ifyq3n4r	Jeg fant ikke det i filene dine.
 ig556cot	Koble fra «{name}»?
 igimbr7m	Åpne fil
@@ -2104,9 +2077,7 @@ jajwkozs	et betalingskortnummer
 jaomdhom	Gjenopprett alle
 jaw32mg6	Deling er lagret
 jbilc5fx	Påkrevd
-jbs2kfya	Utseende er én innstilling for alle apper, her og på nettet. Animasjoner gjelder for denne Mac-en.
 jbwdfpv6	Egne lister
-jbwyarbm	Bare {unlock} åpner OwnWing, aldri Mac-passordet (det fungerer fortsatt etter for mange feil). OwnWing låses etter fem minutters fravær.
 jc5jhdxh	Fonetisk etternavn
 jck7omlx	Ikke angitt
 jckttumb	kalender, kontakter, påminnelser, CalDAV, CardDAV, telefonsynkronisering
@@ -2118,7 +2089,6 @@ jdm6ndp3	Synkroniser med Android-apper
 jdynhu4x	Logg ut
 je24e4f4	Ingen slik enhet.
 je4vxfmu	Signeringsnøkkel
-jep4shgx	Ikke logget inn
 jf2f4k3r	Juli 2019
 jfba7b4f	Apper den gir
 jfbzvrzb	Last ned denne mappen (ZIP)
@@ -2137,7 +2107,6 @@ jgyzsdwr	OwnWing-konto
 jhbgnovk	Søk
 jhitvpkb	Koblet til {name}
 jhokmxzw	USA
-ji2gtaaz	Finner ikke {host}. Sjekk adressen, og at denne Mac-en kan nå serveren din.
 jicaallz	OwnWing kan ikke legge til i bildene dine. Tillat det i Innstillinger › OwnWing › Photos.
 jicf5dfo	Fjern fra favoritter
 jihoihlx	Legg tilbake
@@ -2151,7 +2120,6 @@ jjl3pkvs	Kanskje denne personen også
 jjlehhfr	Laster bilder
 jjselhza	Lås et notat fra menyen for å holde det bak {biometry}.
 jjtgukmb	Alle apper på denne iPhonen logges ut. Du må logge inn igjen.
-jjz7z3ym	Bruk Mac-passord
 jk54nxjm	Ukjent app {app}.
 jkpiz442	Spør først
 jksqkv2p	Flyttet til familiebiblioteket
@@ -2161,7 +2129,6 @@ jl4fzfp2	adgangskoden
 jlbgrpbm	Skann med kameraet på {name} sin telefon, eller send lenken. Den fungerer én gang, til {until}.
 jldqtksy	Lås opp
 jlgw4mvg	Disse snarveiene
-jloawobf	Ett språk for alle OwnWing-apper, på denne Mac-en og på nettet. Automatisk følger hver enhets eget språk.
 jlpnl6xr	Klienthemmelighet
 jlxeeo3c	Spørsmål besvart fra dine egne filer, av en modell på serveren din. Ingenting forlater den.
 jm3ohiwz	En gruppes apper kommer i tillegg til deres egne.
@@ -2270,7 +2237,6 @@ kd4zktga	Katter og hunder, slik bildemodellen ser dem i bildene dine.
 kdbboxud	Beholdt for alltid
 kdelqh5p	Merk som lest
 kdvkheeh	Lagre i Photos
-kegr7hcs	Logg av…
 kezjkbco	Republikkens dag
 kf6furgt	Arkiv: {folder}
 kfcmnprb	av {quota}
@@ -2287,7 +2253,6 @@ kh6c2jg7	Del…
 kh6vtanq	Det er ingen ord i denne filen å oppsummere.
 khcqjupq	Av: ingen kan logge inn på den, og alle i den er logget ut. Klar for alle: den holder hver persons ting adskilt; av, da kan bare eieren bruke den.
 khri7v34	Lagring: {figures}
-khroi7h2	OwnWing-adresse
 kijqg3tp	Evernote
 kiv3nvhb	Du har ikke Kalender, Påminnelser eller Kontakter.
 kjeqau7x	Sette kontoen til {name} på pause?
@@ -2450,9 +2415,7 @@ lppzwvep	Serverens modeller kan ikke nås: typer, kopier og tips fungerer fortsa
 lpwo5pom	Ingenting ennå
 lpykz2si	Kunne ikke nå appen.
 lq643f5b	Sikkerhetskopierer katalogen, skanner på nytt, tømmer gammel papirkurv og rydder sikkerhetskopier én gang om dagen.
-lqdueoo6	Touch ID er ikke satt opp på denne Mac-en.
 lqi5jynn	Går tilbake til {agent}…
-lqnfnsyb	Gjør filene dine klare…
 lqrb3ilh	OwnWing svarer ikke. Kan denne enheten nå serveren din?
 lquiuhkf	legg til sosial profil
 lrfvegpl	Ingenting her for deg ennå
@@ -2528,7 +2491,6 @@ mctcpx2a	Kvitteringer
 mcwmkpyt	Mørk
 md2z433q	Det er for mye for én ZIP. Last ned mappene én om gangen.
 mdfq7jdz	Logg inn på {app} · OwnWing
-mdgkz7nh	Mapper på denne PC-en
 mdmopzkb	Åpne Photos for å laste den ned
 mdxf7iwo	Filforespørsel
 me3djlhm	Håndbøker
@@ -2588,7 +2550,6 @@ mq6uyzsc	Venter på lading · {left}
 mqlncin3	Arkivmappe
 mrhsayij	{kind, select, you {Du prøvde å logge inn mens kontoen var satt på pause} named {{subject} prøvde å logge inn mens kontoen var satt på pause} other {En konto på pause prøvde å logge inn}}
 mrmyfrjl	Tilbakestill alt
-mruujus4	OwnWing sjekker den, og den blir på denne Mac-en bak {unlock}. Å logge inn igjen blir et blikk.
 mrwbyzyd	Varsler er slått av i systemets innstillinger.
 msalwrr5	Del lenke
 msgjlb5v	Behold dette øyeblikket
@@ -2714,7 +2675,6 @@ no6kzk6f	Fjern hemmeligheten
 nopqje5z	legg til adresse
 noql33gl	Enhet
 nov2hsvn	På serveren, kjør ./ownwing ca. Den skriver ownwing-root-ca.crt til datamappen.
-np7bmeum	Skrevet på denne Mac-en. Tøm den for å bruke adressen OwnWing gir.
 nppej4d6	blir {age}
 npqjbas4	Rekkefølge
 nprwzje6	Mangler
@@ -2734,7 +2694,6 @@ ns4oc26w	OwnWing holder økten i nøkkelringen på denne iPhonen. Endre serverad
 nsbhzxbs	Arkiverte bilder blir i mappene sine, men forsvinner fra tidslinjen i biblioteket.
 nslcuu3s	Forskjøvet dato
 nsq2proh	{kind, select, on_this_day {Denne dagen · valgt for i dag} trip {Reise · valgt for i dag} season {Sesong · valgt for i dag} year {År · valgt for i dag} theme {Øyeblikk · valgt for i dag} other {Person · valgt for i dag}}
-ntefdg4r	Gå
 ntfffern	Ny mappe…
 ntfkmqk3	Brødtekst
 nture5xs	Synkroniser kalender og kontakter
@@ -2769,7 +2728,6 @@ nzs6ogox	Forskyv alle datoer
 o2ia6g75	Tilbake
 o2rv2cul	Oppsummer
 o2y3vpin	Bruk denne adressen
-o32dglpl	Ingen kontakt valgt
 o3bv4pue	Appen ba om å sende deg tilbake til en adresse som ikke er dens egen, så OwnWing stoppet her. En administrator kan sjekke omdirigeringsadressene i OwnWing › Single sign-on.
 o3c5vmld	Dette dokumentet kan ikke vises
 o3fc7phi	På serverens eget nettverk: der OwnWing forteller den å kaste ut noen (POST …/auth/events).
@@ -2954,7 +2912,6 @@ pcf6vald	Dette finnes ikke lenger.
 pcldsbpt	Datoer
 pco33ozt	Kunne ikke nå serveren din
 pdd4uvh7	Tysk enhetsdag
-pdowflwl	Dette krever {biometry}, og denne Mac-en kunne ikke lage OwnWing-nøkkelen sin. Prøv igjen etter å ha logget inn med passkoden.
 pdtxog4l	Oransje
 pdwcdcgz	Begrens lagring
 pdzf3r77	Å logge én ut avslutter innloggingen i OwnWing, så vedkommende må logge inn igjen. I en nettleser beholder en app som allerede er åpen sin egen økt til den utløper.
@@ -2971,7 +2928,6 @@ pg5pk5b4	Valg for {name}
 pgix3ok3	Bekreft at det er deg med OwnWing først.
 pgmjgcmc	{m} min
 pgootbpq	Kamera: {make}.
-pgsk57bz	Denne Mac-en
 pgtuuwwz	Skann et dokument
 pgx6uxxv	Lært fra mappene dine: {accuracy} % riktig på {held} bilder den ikke hadde sett, sikker på {share} % av dem ({precision} % riktig når den er sikker).
 pgy2vspe	Av: ingen slipper inn, selv innlogget.
@@ -2985,7 +2941,6 @@ pjd3wskc	Endre størrelse på kolonnen {title}
 pjf2acpb	Slett også fra iPhone: iOS ber deg bekrefte, og de blir værende i Nylig slettet på denne iPhone-en i 30 dager.
 pjfncfde	Behold den beste, slett {count}
 pjgf6qac	Ingen andre i husstanden din har åpnet Kalender eller Påminnelser ennå.
-pjnqpcfy	Alle apper på denne Mac-en logger ut. Du trenger passkoden eller {unlock} igjen.
 pjp2hyni	Legg dette til i server-blokken til {host} (i Nginx Proxy Manager: Hosts › Proxy Hosts › {host} › Edit › Advanced › "Custom Nginx Configuration") og lagre. Inntil da er ikke siden beskyttet.
 pk2ms6t6	Ingen album ennå. Velg bilder i biblioteket og velg Legg til i album.
 pkwsl6qi	{n, plural, one {# bilde forsøkes på nytt} other {# bilder forsøkes på nytt}}
@@ -3051,13 +3006,11 @@ py537osd	Fra bilder
 pynq2vsb	Konto
 pypd576c	Dette albumet er tomt. Velg bilder i biblioteket og velg Legg til i album.
 pyslzyw2	Valgte bilder
-pyvzi2va	Kontoer på denne Mac-en
 pyxwz6d6	Fotobiblioteket ditt på din egen server, som jobber med vanlige filer. SigLIP2 og InsightFace kjører på serveren din; ingenting forlater den.
 pyzkoknr	Hemmelighet
 pze4ndnt	Ikke noe svar
 pzwfsx7n	Gi personer navn i Personer først.
 pzx677yp	Skjult
-q22mn6mg	Passord holder kodene og fyller dem inn på denne Mac-en. For en autentiserer på en annen enhet, skann QR-koden eller skriv inn nøkkelen.
 q25427jp	Reiser
 q2f4634r	{n, plural, one {# element kunne ikke leses fra Photos.} other {# elementer kunne ikke leses fra Photos.}}
 q2g2icj6	Eksporter som CSV
@@ -3132,7 +3085,6 @@ qk3zxtbb	Ny her? Åpne invitasjonslenken du fikk tilsendt.
 qkgkbzc7	Hvert år
 ql2gfadv	Passordbeskyttede dokumenter kan ikke vises
 ql6srioy	Safari laster ned en profil med et nytt app-passord for denne iPhone-en. Installer den fra Innstillinger; det fungerer likt på en Mac.
-qlh54d6n	Mac-passordet ditt
 qlrtkqyq	Alle andre nettlesere og OwnWing-apper dine må logge inn igjen. Denne iPhonen forblir innlogget.
 qlv42maa	Dramatisk
 qm2hrqq7	Alle {n} linjer
@@ -3185,7 +3137,6 @@ qyveitrh	Notatene dine ligger i en database på serveren din, med bildene og fil
 qywcgjdi	Avbryt (Esc)
 qywtwjuw	Lag kontoen min
 qz7izn4n	Apper som bruker dette passordet kan ikke logge inn lenger.
-qzejcts2	Åpne OwnWing-mappen
 qzgikxr5	Noen
 qzh5k7eh	Ingen tidligere versjoner ennå.
 qznnatsf	Når en tidtaker er ferdig eller noe trenger deg.
@@ -3230,7 +3181,6 @@ rclgdzox	Minnedagen
 rcquulp5	Notes, alle notater
 rcqyqhya	far
 rcxcq5s7	Helligdager og bursdager vises som kalendere bare for lesing. Disse innstillingene er dine, på alle enheter.
-rcztujbq	Hendelsene, påminnelsene og kontaktene dine i denne Mac-ens egne apper, slik at varsler ringer og Siri kjenner dem. OwnWing-appens egne moduler trenger ikke dette.
 rdbgjedy	merket privat av deg
 rdfvf36v	Alle får egne private bilder og filer. Du velger hvilke apper hver person har.
 rdkiyaq5	Gi gruppen et navn.
@@ -3311,7 +3261,6 @@ rutbunzp	Synkronisering
 rv5mbj5g	Legg til en adressebok først.
 rvdzsasd	Filene dine, på din egen server.
 rvi6twfy	Behold på denne telefonen
-rvilaskp	Avslutt OwnWing
 rvjf4xyv	Kopiert
 rvrqodiz	Ny mappe her
 rw2hkffx	{name}, i papirkurven i OwnWing Photos
@@ -3321,7 +3270,6 @@ rwub5az6	Endre hva {name} kan gjøre
 rx2u5owl	Legg til en etikett, deretter Enter
 rxft2p3p	En engangslenke lar {name} velge en ny kode. Den gamle koden fungerer til da, med mindre du logger dem ut.
 rxlk4cez	Forbereder videoen…
-rxnanuad	Du er logget inn
 rxnik5zr	Bare det du tillater; du tar vare på innloggingen deres.
 ry2hpigx	Ingen apper
 ry6gtv4e	Søk og AI
@@ -3338,7 +3286,6 @@ s3n633fh	Starter
 s3nuekuf	Utløper aldri
 s3oxtplp	Ingen eget bibliotek å sikkerhetskopiere til
 s3r7bgs7	Kopier alle
-s4e2hmxf	Skjul sidefeltet
 s4wwgivk	{count, plural, one {# element her} other {# elementer her}}
 s53feu3b	Du har ingen adressebok du kan legge til i.
 s55amr6f	datoen må være ÅÅÅÅ-MM-DDTTT:MM:SS
@@ -3444,14 +3391,11 @@ suw2joio	{reason} (Live Photo {id})
 suwspqjd	Files kan ikke åpnes
 sva2dlt5	Ingen slikt element.
 sva55qv5	Fjern passnøkkel
-sviguk2z	{name} ({device})
 svkxjsey	Logget inn med {how}
 svqvjtsc	Tofaktorkoder er på. Innlogging med kode spør nå etter en.
 svwmrc3x	Kopier, klipp ut og lim inn i en annen mappe
 svzgqiuz	Albumet fjernes, sammen med alle delingslenker laget for det. Bildene blir i biblioteket og mappene dine; ingen fil berøres.
-sw2vmwjj	macOS lar hver app ha sitt eget språk: Systeminnstillinger › Generelt › Språk og region › Apper.
 swpqfbpz	Ingen tilgang til bildene
-swrosnuu	Hver nettleser og hver iPhone, iPad eller Mac med OwnWing-appen som er logget inn som deg.
 swt6ikus	Den adressen tilhører ikke denne appen.
 swthann4	{actor} slettet en rolle
 swtiqinq	ikke en gyldig dato
@@ -3474,7 +3418,6 @@ t3xcg6c3	Allerede her
 t42ctfmh	For mange forsøk. Vent {minutes, plural, one {ett minutt} other {# minutter}}.
 t42v3xnz	Stjernemerk eller fjern stjerne
 t43q6wpo	Solar av 480 Design, under lisensen Creative Commons Navngivelse 4.0.
-t43xats3	OwnWing logger denne Mac-en inn på en ny måte. Logg inn én gang til; appene dine følger etter.
 t4ei3pv5	Avansert
 t4goqtnp	Slettede notater blir liggende her i {days, plural, one {# dag} other {# dager}}.
 t522yc35	Slett adressebok
@@ -3590,7 +3533,6 @@ u2ksbmqj	en passnøkkel
 u2oe33hb	Lagring
 u2r2bnl7	Disse er på iPhonen din, men ikke lenger i OwnWing Photos: i papirkurven i OwnWing Photos, eller slettet. Frigjør plass lar dem være i fred.
 u2rs3pcw	Lenke
-u2sxepk2	Logg inn…
 u323bzms	Kontrakt
 u36c5nbg	{name} kan nå bruke appene dine
 u3prdzyg	Versjonshistorikk
@@ -3631,7 +3573,6 @@ ubtdbig3	{n, plural, one {# dag} other {# dager}} før
 ucjk224l	Ingen notater ennå
 ucsllfry	Fjernet fra Favoritter
 ucvb2vkv	Eierens notater slettes aldri.
-udjuz4gh	Kontoen din …
 udskssxd	{n} i Til gjennomgang. Gå gjennom dem én etter én med modellens visning av hver, eller velg flere nedenfor og velg Lagre som.
 udtd27dr	Ikke nå
 udv3dii5	Person i Photos
@@ -3657,7 +3598,6 @@ uk3ua756	Notes · med OwnWing
 ukrfhwt3	Live Photo: hold LIVE for å spille av. Bevegelsesfilen følger med.
 uktfwd3k	{name}, gjeldende mappe
 ukxf7o3e	«{name}» er i papirkurven.
-ul27feph	{lock} og passkoden holder OwnWing trygt på denne Mac-en. Passnøkler, tofaktorkoder og enheter er OwnWing-kontoen din overalt.
 ul7afhbf	behold eller erstatt
 ulcrgcwa	Kart, {n, plural, one {# sted} other {# steder}}
 uljilm2s	Avslå
@@ -3863,7 +3803,6 @@ w3aaojzk	@{username} · {kind}
 w3gibvdi	{apps} · ikke brukt ennå
 w3mehw45	En dato
 w3vj5hvr	Slette «{name}» og påminnelsene i den?
-w3zttjik	Kontoen din, appene dine og denne Mac-ens innstillinger vises her når du er logget inn.
 w42frjl3	Satt på pause: opplastinger blir i Kameraopplastinger.
 w4hkjrch	ikke analysert ennå
 w4rkdzoe	{name} inviterte deg til {event}
@@ -3927,7 +3866,6 @@ wjxgkhvy	Memes og grafikk
 wkc5y4rz	Lagre i filen
 wkccsfo4	Det finnes ingen forhåndsvisning for denne filtypen.
 wkuq6hdg	Slå på Sikkerhetskopiering på telefonen, eller legg noen i biblioteksmappen, så vises de her.
-wkvslhnf	Adressen begynner med https://
 wl6psalg	Laget “{name}” i {folder}
 wldycr7n	Slutt å dele
 wlhlzaxv	Ny liste
@@ -3948,7 +3886,6 @@ woiyqtzt	En agent er registrert: {name}
 wozqixxy	{count, plural, one {Slettede bilder beholdes # dag} other {Slettede bilder beholdes # dager}}
 wpg4mniy	Juneteenth
 wpqedyuh	Ny kode
-wq24spq6	Hver telefon, iPad eller Mac er sin egen økt, listet på kontosiden til personen.
 wq3pwlmm	Bare {percent} % av plassen er igjen.
 wq3xppmh	Gjenoppta kontoen først.
 wqcdwc4c	GB
@@ -4029,7 +3966,6 @@ xbzle6gu	Live
 xcgzmygp	Nytt apppassord
 xci5qazy	Lenken slutter å fungere med én gang for alle som har den. Bildene selv berøres ikke.
 xcx33vr7	Den gamle slutter å virke med en gang: {app} kan ikke logge noen inn før .env har den nye.
-xcyehlas	Får ikke kontakt med OwnWing: prøver igjen
 xdbattpk	Spør
 xddv3d6t	Til {folder}
 xdonggn4	sortert synkende
@@ -4121,7 +4057,6 @@ xynazkxu	Meg ({name})
 xz7c6ias	Bilder
 xzk66p2m	Canada
 xzmahwst	Bildet slik det ble tatt, uten redigeringene dine. Live Photos beholder bevegelsen sin.
-xzwz3t66	Lukk dette vinduet og velg Logg inn igjen fra OwnWing-ikonet.
 xzybxriq	En feil {method, select, totp {engangskode} other {kode}} for {subjectYou, select, yes {kontoen din} other {{subject}}}
 y26blqhq	Endre bilde
 y2c2fsn2	gul
@@ -4159,14 +4094,12 @@ yckqqxqd	Deretter sletter hver app dem.
 ycksyt22	Bare du så langt.
 yckyhxpq	Det du nylig la til, endret eller åpnet.
 ydefyike	Flytt {count}
-ydfdqdca	Appen på hver iPhone, iPad eller Mac; låsen (Face ID, Touch ID eller fingeravtrykk) settes i appen.
 ydfronrn	Fjern {item}
 ydk5sil4	Kun les lar den se, aldri endre.
 ydu3nbm4	Opplastingens størrelse stemmer ikke; start på nytt.
 ydxhtvyj	endret {when}
 ye45nu7o	Denne {device}
 yegtckc5	Åpne deres Photos
-yeifypgg	OwnWing for Windows kjører på Windows 10 (1809) eller nyere.
 yeijfpai	Kvadrat
 yety7drx	{name} delte «{item}» med deg
 yf3uutcn	Ny gruppe…
@@ -4286,11 +4219,9 @@ zcvydl3o	Sikkerhetskopiering kan ikke se bildene dine
 zcz2a4xb	Åpner OwnWing
 zdx5v2og	Ny påminnelse
 zdzijw7j	Sikkerhetskopieringen kan ikke nå serveren din
-zehkc65i	Alle andre nettlesere og OwnWing-apper dine må logge inn på nytt. Denne Mac-en forblir innlogget.
 zeini5g4	Generelt
 zejjajn5	Sorter etter
 zel6h7mh	Ingen delte album ennå. Lag ett og inviter folk fra hjemmet ditt, eller hele familien.
-zesjyomy	I stedet for å skrive OwnWing-passkoden din. Den blir på denne Mac-en, bak {unlock}.
 zetmfrio	Åpner…
 zexmojur	Passnøkkel i iCloud-nøkkelring
 zf3m56m5	{who} endret {item}
@@ -4334,7 +4265,6 @@ zmpxp7ek	Åpen til {time}
 zmr4abeq	Gi nettstedet et navn.
 zndt4axe	Kopier kodesnutten
 znqgyndb	Ingenting i Photos er delt med deg ennå. Spør den som driver OwnWing om du skal ha et eget bibliotek.
-znvk7hll	Alle apper på denne Mac-en logger ut. Du må logge inn igjen.
 zo3pj2lm	Modellen våkner; visningen vises om noen sekunder.
 zo3pw4a5	Skriv inn navnet ditt.
 zo5b4yea	Legg til i favoritter

@@ -1,4 +1,3 @@
-#if os(iOS)
 import SwiftUI
 import UIKit
 import VisionKit
@@ -356,4 +355,3 @@ final class ZoomPage: UIViewController, PhotoPage, UIScrollViewDelegate {
         }
     }
 }
-#endif

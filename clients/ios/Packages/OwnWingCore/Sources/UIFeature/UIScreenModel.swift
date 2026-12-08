@@ -1,9 +1,5 @@
 import SwiftUI
-#if canImport(UIKit)
 import UIKit
-#else
-import AppKit
-#endif
 import Observation
 import OwnWingCore
 import OwnWingUI
@@ -694,7 +690,6 @@ final class UIScreenModel: UIActionHost {
     /// Save to Files (`UIDocumentPickerViewController` exporting a copy: streamed, never held in memory) or the share sheet.
     func deliver(_ file: UIDownloadResult, mode: String) async -> Bool {
         guard let url = file.file else { return false }
-        #if canImport(UIKit)
         return await withCheckedContinuation { cont in
             if mode == "share" {
                 let vc = UIActivityViewController(activityItems: [url], applicationActivities: nil)
@@ -708,14 +703,6 @@ final class UIScreenModel: UIActionHost {
                 UIScreenModel.present(picker)
             }
         }
-        #else
-        if mode == "share" { Self.share([url]); return true }
-        let panel = NSSavePanel()
-        panel.nameFieldStringValue = url.lastPathComponent
-        guard panel.runModal() == .OK, let target = panel.url else { return false }
-        try? FileManager.default.removeItem(at: target)
-        return (try? FileManager.default.copyItem(at: url, to: target)) != nil
-        #endif
     }
 
     // MARK: capture (§ 4.5, § 4.12.3)
@@ -787,7 +774,7 @@ final class UIScreenModel: UIActionHost {
 
     func open(url: URL) {
         if context.openApp(url) { return }
-        Platform.open(url)
+        UIApplication.shared.open(url)
     }
 
     func share(text: String?, url: String?, title: String?) {
@@ -799,7 +786,7 @@ final class UIScreenModel: UIActionHost {
     }
 
     func copy(_ text: String, toast message: String?) {
-        Pasteboard.copy(text)
+        UIPasteboard.general.string = text
         if let m = message { toast(m, style: "info") }
     }
 
@@ -866,38 +853,22 @@ final class UIScreenModel: UIActionHost {
     }
 
     static var voiceOverRunning: Bool {
-        #if canImport(UIKit)
         UIKit.UIAccessibility.isVoiceOverRunning
-        #else
-        NSWorkspace.shared.isVoiceOverEnabled
-        #endif
     }
 
     static func announce(_ message: String) {
-        #if canImport(UIKit)
         UIKit.UIAccessibility.post(notification: .announcement, argument: message)
-        #else
-        NSAccessibility.post(element: NSApp as Any, notification: .announcementRequested, userInfo: [.announcement: message])
-        #endif
     }
 
-    #if canImport(UIKit)
     @MainActor static func present(_ vc: UIViewController) {
         guard let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first, var top = scene.keyWindow?.rootViewController else { return }
         while let p = top.presentedViewController { top = p }
         top.present(vc, animated: true)
     }
-    #endif
 
-    /// The system's share sheet: UIKit's activity controller, the Mac's sharing picker under the window's top edge.
+    /// The system's share sheet: UIKit's activity controller.
     @MainActor static func share(_ items: [Any]) {
-        #if canImport(UIKit)
         present(UIActivityViewController(activityItems: items, applicationActivities: nil))
-        #else
-        guard let view = NSApp.keyWindow?.contentView else { return }
-        let anchor = NSRect(x: view.bounds.midX, y: view.bounds.maxY - 1, width: 1, height: 1)
-        NSSharingServicePicker(items: items).show(relativeTo: anchor, of: view, preferredEdge: .minY)
-        #endif
     }
 }
 
@@ -946,7 +917,6 @@ final class ProgressGate: @unchecked Sendable {
     }
 }
 
-#if canImport(UIKit)
 /// Tells a `download`'s `save` whether the person kept the file.
 final class UIExportDelegate: NSObject, UIDocumentPickerDelegate {
     nonisolated(unsafe) static var key = 0
@@ -957,7 +927,6 @@ final class UIExportDelegate: NSObject, UIDocumentPickerDelegate {
     func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) { finish(false) }
     private func finish(_ ok: Bool) { if !finished { finished = true; done(ok) } }
 }
-#endif
 
 /// What a `photo` field listens to: the `capture` action (§ 4.5) bumps `count`; the field opens when it sees it.
 @MainActor @Observable

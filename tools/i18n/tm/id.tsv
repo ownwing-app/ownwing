@@ -25,7 +25,6 @@
 27htytfb	{what} dihapus permanen
 2aizasbu	Hari ini
 2atgkypq	Hari Semua Orang Kudus
-2avbaon5	Jeda sinkronisasi
 2axu4ebl	Pindah di antara item (Shift untuk memperluas)
 2b3gw6j5	Edit tabel
 2b66s4gq	OwnWing tidak memasukkan Anda
@@ -74,7 +73,6 @@
 2ji6a7xv	Akun OwnWing Anda adalah satu masuk untuk setiap aplikasi dan ponsel OwnWing. Akun ini berjalan di server Anda, dan tidak ada yang disimpannya yang keluar darinya.
 2jtuucej	Keluarkan Perangkat Lain
 2jx4xb2h	Mengizinkan
-2jxzrtoa	Simpan galeri kamera Anda di server Anda
 2jyc73mx	Melalui {tool}
 2k4rae46	Catatan terkunci meminta sidik jari atau buka wajah Anda. Ini kunci, bukan enkripsi: server dapat membaca catatan Anda.
 2kfhvcp7	Kucing dan anjing, seperti yang dilihat model gambar.
@@ -131,7 +129,6 @@
 2wsjbyrh	Akses kamera untuk OwnWing dimatikan. Pilih foto saja, atau aktifkan di Pengaturan.
 2wwu7t4t	Sematkan catatan yang sering Anda buka: mereka tetap di atas setiap daftar.
 2x64dlyc	Unduhan
-2xg2bv76	Mac ini telah keluar dari OwnWing. Masuk lagi.
 2xikgc2r	Kalender
 2xpwa7jw	Tidak ada yang menunggu di Untuk ditinjau. Pengurut yakin akan semuanya.
 2xqb63wg	Ketuk hati di foto untuk menyimpannya di sini.
@@ -140,7 +137,6 @@
 2xz2ivx4	{total} foto dan video: {trash} di tempat sampah, {rest} dihapus
 2ycdccty	Menampilkan
 2yg3xidz	Prioritas
-2ynxb6ki	Alamat OwnWing Anda: alamat tempat Anda masuk, misalnya https://ownwing.example.com.
 2ypwcc6f	Token masuk
 2yqrfh7w	{n, plural, other {# foto diurutkan}}
 2z2gbofl	Offline · diperbarui {time}
@@ -154,7 +150,6 @@
 323lfi5u	Tambah ke album
 325ktdmb	Beri bintang (S)
 32pqk6sh	Selalu
-33f7pd73	OwnWing hanya menerima masuk cepat dari aplikasi OwnWing di perangkat yang dapat membuktikannya (App Attest).
 33qbb4tc	Pada hari-hari ini
 344b5nf3	seseorang
 345s2o27	Perjalanan ke Rabat
@@ -209,7 +204,6 @@
 3gkdy7pd	{n} momen dipotret lebih dari sekali. Photos memberi tanda pada yang terbaik dari tiap momen: favorit lebih dulu, lalu yang paling tajam. Ketuk foto lain untuk menyimpannya sebagai gantinya.
 3heaozpa	ZIP Takeout (cukup Keep saja), atau .json dari satu catatan.
 3hhj4jc3	Jika ini bukan Anda, keluarkan sesinya di Masuk & keamanan.
-3hhx64l7	Lanjutkan sinkronisasi
 3hraxwpl	Album ini hilang untuk semua orang di dalamnya. Foto yang ditambahkan orang tetap ada di perpustakaan mereka sendiri.
 3hwjec7i	Setiap aplikasi mengekspor data {name} ke folder di server Anda.
 3iguoln2	{count, plural, other {# tahun lalu hari ini}}
@@ -243,7 +237,6 @@
 3of7bbxq	Grup · {n, plural, other {# orang}}
 3oydjs3p	− Kolom
 3ozrx7yc	{count} notifikasi lainnya
-3pfkghaw	Sama seperti Mac
 3pgv465x	Terang
 3pkd772n	Tautan baru dan matikan kode dua langkah
 3pl5rsl2	Belum ada aplikasi. Admin OwnWing Anda memilih aplikasi apa saja yang Anda dapatkan.
@@ -281,7 +274,6 @@
 3ulhsbo6	Versi
 3ulldhoc	{size} darinya ada di tempat sampah
 3va3kihx	Tautan hanya berfungsi di jaringan rumah dan tailnet-mu. Alamatnya hanya ditampilkan sekali.
-3vpekrr7	Pengaturan Bahasa Mac
 3wh2gho5	Tautan ini berfungsi untuk siapa pun yang dapat menjangkau server Anda.
 3wli755s	Menurut jenisnya
 3xaslqzp	{season, select, spring {Musim Semi {year}} summer {Musim Panas {year}} other {Musim Gugur {year}}}
@@ -316,7 +308,6 @@
 46e7bm6y	Hapus tautan
 46redxv2	URL
 46sgp3cw	{done} dari {total}
-46tuxjv5	Aktifkan pemberitahuan di Mac ini?
 46wvelvd	Aplikasi
 476y3trv	dalam seminggu
 47a7sha2	Sudah diarsipkan
@@ -385,7 +376,6 @@
 4mizmdbx	Hapus acara ini?
 4mkk3qq2	Di sampah
 4mo6767h	{count, plural, other {# cerita}}
-4mwvzgjx	PDF ini tidak dapat dibuka di sini. Bagikan untuk membukanya di aplikasi lain.
 4nl5hfuh	Beri bintang
 4o3elsji	Kata sandi tautan harus 4 sampai 256 karakter.
 4o4j5hjt	Nama pengguna
@@ -517,7 +507,6 @@
 5mh26vcb	Hapus tanda
 5mlwqxzw	Tutup rincian
 5mnhby4s	Buang
-5mnztobh	Tampilan adalah satu pengaturan untuk setiap aplikasi, di sini dan di web. Kurangi Gerakan aktif di Pengaturan Sistem, jadi OwnWing tetap diam.
 5mx32wuh	Inilah mereka
 5nfvkydt	Foto tidak ditemukan
 5ngn5pmc	Kutipan
@@ -673,7 +662,6 @@
 6mwivbyb	Buat di {name}
 6mzp55qz	Tanpa tanggal
 6n3cbhkk	Semua {n} adalah
-6n7z3msj	Mac ini belum punya kunci OwnWing. Masuk dengan kode sandi Anda sekali.
 6o3hkuut	Pengaturan ini milik Anda, di setiap perangkat.
 6o7pzrvr	Spreadsheet
 6oidcmqw	Disimpan ke file. Asli tetap disimpan; Kembalikan membawanya kembali.
@@ -684,7 +672,6 @@
 6orc22yr	iPhone Alice
 6p6fmtgq	Digabungkan menjadi satu orang
 6pevbyya	Matikan kode dua langkah?
-6prlgbxx	{unlock} membuka OwnWing, atau kata sandi Mac saat {unlock} gagal. OwnWing terkunci setelah lima menit tidak aktif.
 6qi2d63c	Bebas
 6qr5e3vo	Kunci menyembunyikan catatan sampai Anda mengonfirmasi bahwa ini Anda. Ini bukan enkripsi: siapa pun yang menjalankan server Anda tetap dapat membacanya.
 6rcj3gg3	"{address}" bukan alamat https lengkap (tanpa bagian #, tanpa spasi).
@@ -705,7 +692,6 @@
 6uue4v7m	Tanpa nama
 6uzmhueq	Hapus dari daftar
 6v6q3o5a	Tidak ada yang memilikinya, jadi tidak ada yang dikeluarkan.
-6vgyurre	Disimpan di Mac ini · menunggu server Anda
 6vkevcns	Impor catatan
 6vqwzyxo	Pratinjau cepat
 6vstddis	Batal arsip
@@ -897,7 +883,6 @@ abaxdfnr	Lebih kecil
 abelashm	{generic, select, yes {Dibuat di perangkat {date}} other {Dibuat di {device} {date}}}{synced, select, yes { · tersinkron} other {}}
 abkoob6v	Cadangkan
 abyaojws	Dari ponsel ini hanya dihapus yang dikonfirmasi servermu tersimpan saat ini. Yang lain tetap ada.
-ac54nan2	Sama seperti Mac mengikuti bahasa yang Anda atur untuk OwnWing di Pengaturan Sistem. Sama seperti akun OwnWing Anda menggunakan bahasa yang Anda pilih untuk akun, sehingga Mac ini dan web selaras.
 acgbrczi	Kalender, Pengingat, dan Kontak Anda dari OwnWing, masuk sebagai {username}.
 acib2va5	Alamat tempat Anda masuk lewat browser. Pengelola OwnWing Anda bisa memberi tahu.
 acirmias	Masuk dengan Sidik Jari
@@ -905,7 +890,6 @@ acl4kh7z	Peran Baru
 aclpjhw7	{days, plural, other {# hari}}
 acrh7dsn	Bintang dihapus dari {count, plural, other {# item}}
 ad7ae4ts	 · {n} diberi label
-adhyrneb	Keluar dari OwnWing
 adqt5v5p	kantor
 adxne6n4	Hanya orang yang menulis komentar yang bisa menghapusnya.
 adzyyl6n	Belum ada kata sandi aplikasi.
@@ -970,7 +954,6 @@ asekzrr5	Kontrak
 at7b2l7u	Pengaturan · {app}
 atnii6zt	{title} · Files
 atrs2fta	Akun yang sama di browser di {host}: situs Anda, dan kunci sandi baru.
-atx24p6h	Tampilkan bilah sisi
 atyrqlut	Minta admin OwnWing Anda untuk memberi Anda {app}.
 au4llp6t	Semua Kontak sebagai vCard
 aucxjld7	Konfirmasi bahwa ini Anda · OwnWing
@@ -992,7 +975,6 @@ awfslfmt	Jam: {n}
 awhaor5m	Terjadi kesalahan di server.
 awvviret	Video di data seluler
 awy6ex6k	File asli di server Anda. Perubahan yang dibuat di sini, di Files, lewat berbagi jaringan, atau di terminal, semuanya masuk ke file yang sama. File baru dan yang berubah diambil dengan sendirinya; pemindaian penuh memeriksa ulang semuanya. Miniatur dan salinan video bisa dibangun ulang; katalog menyimpan favorit, album, orang, dan riwayat.
-axer7v64	Setiap telepon, iPad, atau Mac adalah sesinya sendiri, tercantum di halaman akun orangnya.
 axesnhgp	Izinkan akses ke foto Anda untuk mencadangkannya.
 axeuxpqd	nama WhatsApp
 axubrg7b	Setiap foto masuk ke folder untuk tahunnya (dan bulan untuk Kamera), sebagaimana penyortir akan mengarsipkannya.
@@ -1067,8 +1049,6 @@ biozxsfb	Hapus {what} secara permanen?
 bjastwqw	Foto ini
 bjmpdvn3	ruang, kuota, disk, penggunaan, penuh, ukuran
 bjndobpw	Cabut “{name}”?
-bjr7fcnc	Otomatis mengikuti Mac. Pilihan ini berlaku untuk setiap aplikasi OwnWing, di Mac ini dan di web.
-bjtdrlqz	Aplikasi native untuk server Anda sendiri: setiap layar digambar di Mac ini, dan hanya berkomunikasi dengan server Anda.
 bjy7gshm	Peringatan di browser ini
 bkf6rgss	Kata
 bkmiunco	Paling sedikit {n} karakter
@@ -1152,7 +1132,6 @@ c3i4sbik	Tabel
 c3sdt6fs	OwnWing tidak mengenali agen yang mengirim Anda, atau agen itu tidak dipakai selama sebulan. Hubungkan lagi dari agen.
 c3wcuj23	Identitas
 c424ck2j	{n, plural, other {# belum dikonfirmasi di server Anda}}
-c46yrv6i	Di Mac ini sejak
 c4bsfizp	Info
 c4fhllm3	Pustaka Anda diceritakan sebagai cerita: tanggal ini di tahun-tahun lain, perjalanan, momen yang dibagikan foto, orang, musim, dan tahun.
 c4k4ujdm	Kosongkan {size}
@@ -1215,7 +1194,6 @@ cjnm24y4	Masuk dengan {method}
 cjocukoq	Edit (E)
 cjpwqntg	Seret file atau folder ke mana saja di halaman ini, atau:
 ck4aefd2	terlalu banyak percobaan; coba lagi dalam {seconds} detik
-ckdgbm5j	Untuk aplikasi kalender, kontak, dan berkas yang meminta kata sandi alih-alih masuk dengan OwnWing. Satu per perangkat; masing-masing hanya ditampilkan sekali. Kalender, Pengingat, dan Kontak milik Mac ini disiapkan di Pengaturan › Mac Ini.
 ckjh64vc	{place}, {when}
 ckmy3dvz	Akun ini dijeda. Tanyakan kepada admin OwnWing Anda.
 ckmztkkk	Subtugasnya juga ikut dihapus.
@@ -1265,7 +1243,6 @@ cvniolxe	Kenangan ini tidak punya foto lagi.
 cvnrv4qf	Hapus pencarian
 cvswfxex	My Drive tidak bisa dipindahkan ke sampah.
 cw3bs5fs	Lokasi
-cwisjymo	OwnWing tidak merespons. Dapatkah Mac ini menjangkau server Anda?
 cwljj5ik	Tambahkan akun ini ke aplikasi kalender bawaan ponsel atau komputer Anda (CalDAV) dengan alamat ini, nama pengguna Anda, dan kata sandi aplikasi dari akun OwnWing Anda.
 cwlso3nt	{what} mengarah ke luar drive Anda.
 cwqbjuu4	Ini memerlukan {biometry}, dan iPhone ini tidak bisa membuat kunci OwnWing-nya. Coba lagi setelah masuk dengan kode sandi Anda.
@@ -1292,6 +1269,7 @@ d2mly5gr	Tanggal dari nama file
 d34i7yi6	Server penuh
 d37jutyp	{actor} melanjutkan {subject}
 d3ortynj	Tidak tersedia · OwnWing
+d3xrousa	Setiap peramban dan setiap iPhone, iPad, atau ponsel Android yang memiliki aplikasi OwnWing dan masuk sebagai Anda.
 d4fmxnhd	Simpan yang terbaik, buang {n}
 d5hxqqj5	Depan Belakang
 d5phamei	Apa yang boleh {name} lakukan di setiap aplikasi.{soon, select, yes { "Segera hadir": aplikasi itu belum memisahkan barang setiap orang. Aksesnya disimpan dan mulai ketika itu siap.} other {}}
@@ -1416,7 +1394,6 @@ e2ddortw	Brankas dan isinya tidak dapat dibagikan atau ditautkan.
 e2yfe224	Atur tanggal
 e34bkaix	Nama dan nama pengguna Anda diatur oleh admin OwnWing Anda. Nama pengguna adalah yang Anda ketik bersama kode sandi di perangkat baru.
 e47g7e32	Kembalikan ke Camera Uploads
-e4t752y5	Setiap peramban dan aplikasi OwnWing lain milik Anda. Mac ini tetap masuk.
 e4tyxv35	{n, plural, other {# label disimpan untuk nanti: terapkan dari tinjauan}}
 e4ywv46i	Tambahkan akun CardDAV di pengaturan Contacts atau Accounts di ponsel atau komputer Anda, dengan alamat ini dan nama pengguna Anda. Untuk kata sandi, buat kata sandi aplikasi di OwnWing (Masuk & keamanan, Kata sandi aplikasi) untuk Contacts.
 e57un7mr	Dibuka di sini, dalam aplikasi
@@ -1481,7 +1458,6 @@ ehfdsr5q	Catatan terkunci memerlukan pemeriksaan baru dengan OwnWing. Ini bukan 
 ehueskjy	Jam
 ehwnjv6m	Siap · {left}
 ehyvsw3b	Perbaiki
-ehzx2yw3	Buka berkas itu di Mac ini, lalu percayai di Keychain Access.
 ei6b4dna	Bangun ulang indeks?
 eibdbyxa	Buku alamat milik mereka sendiri
 eicnrnwc	Hapus peran {name}
@@ -1597,7 +1573,6 @@ fcfp7vbc	{type} disimpan di sini
 fck4vg45	Diberi label
 fcldfvdc	tidak ada info kamera
 fco3ytrl	Tidak ada yang menunggu. Pengurut yakin akan semuanya.
-fcxvtkap	{biometry} di Mac ini telah berubah, jadi OwnWing memerlukan kode sandi sekali lagi.
 fd2n2u6t	Meringkas…
 fd7rnjsz	Grup yang Anda buat tampil di sini.
 fda6jmrb	Pratinjau menampilkan bagian awal. Unduh berkas untuk melihat semuanya.
@@ -1651,7 +1626,6 @@ fna6dihj	Ke {folder}, lalu dibiarkan di sana selama pengurut tidak mengarsipkan.
 fnpmi3sn	Sembunyikan yang selesai
 fnwu3vci	Tidak dapat kembali ke {app}
 foopo63h	Sibuk
-fosuplgp	Brankas tetap terkunci sampai Anda memastikan itu Anda, lalu tetap terbuka selama {minutes} menit di Mac ini. Berkasnya tidak pernah muncul di Terbaru, Berbintang, atau pencarian.
 fp6oejwn	Pulihkan versi ini?
 fpbyfcpd	{count, plural, other {{what} ditulis ke # file}}
 fpfwlsfc	Buka OwnWing dan masuk ke Files, lalu bagikan lagi.
@@ -1759,7 +1733,6 @@ gil7opaa	Pilih seseorang dari daftar.
 git2vftg	Jelajahi
 giutawnf	Daftar keluarga dapat dilihat oleh semua anggota rumah tangga.
 gj3hjt5f	Otomatis aktif
-gj3pocpe	OwnWing menyimpan sesi di keychain Mac ini. Ubah alamat server di Pengaturan.
 gj4ue2xe	Unduh (D)
 gjcvmb3n	{browser} di {device}
 gjfrgt2x	Pratinjau
@@ -1777,6 +1750,7 @@ gluavf2p	Kamera tidak tersedia di sini. Anda dapat memilih dari foto Anda sebaga
 gm3rd67o	publik (PKCE)
 gm3yaj7s	Anda dan siapa pun yang akunnya adalah akun admin.
 gm4btufa	Saat seseorang mengundang Anda, undangan itu muncul di sini.
+gm7cyea3	Aplikasi di setiap iPhone, iPad, atau ponsel Android; kuncinya (Face ID, Touch ID, atau sidik jari) diatur di dalam aplikasi.
 gmals5xr	"{name}" disimpan untuk folder milik aplikasi.
 gmbs66mt	{tool}  {value}
 gmop35hr	Belum ada yang membagikan apa pun kepadamu.
@@ -1834,6 +1808,7 @@ h2g4kopl	{count, plural, other {Pindahkan # foto ke sampah?}}
 h2jo7n3g	Berhenti berlangganan
 h2l7fb2v	Buat tautan undangan baru jika yang pertama hilang atau kedaluwarsa.
 h2mznwho	Cari foto, orang, tempat
+h2v4y4p5	Setiap ponsel atau iPad adalah sesi tersendiri, yang tercantum di halaman akun orang tersebut.
 h37nhxu5	Nama file
 h3jtv6yk	Perlu kunci sandi atau kode sandi lagi untuk masuk.
 h3ntlm5x	Meme atau grafis
@@ -1853,7 +1828,6 @@ haq5p45k	Pindahkan ke {folder}
 hascp335	{count, plural, other {# unggahan selesai}}
 hauny26l	{items} di iPhone ini aman di server Anda.
 hb3o4em2	Foto dan video Anda disimpan di server Anda sendiri, bahkan saat OwnWing ditutup. Menghapus foto di sini tidak pernah menghapusnya di sana.
-hb7jakww	Kode sandi tetap di Mac ini, di balik {biometry}.
 hbbj5u3o	Foto tetap ada di pustakamu.
 hbodkw2l	Hanya situs yang dilindungi yang memiliki daftar izin.
 hcnxzx3w	Host yang dilayani proxy Anda; jangan pernah host OwnWing sendiri atau halaman admin proxy. Admin boleh membukanya untuk memulai; pilih yang lain berikutnya, lalu tempelkan cuplikannya ke proxy Anda.
@@ -1873,7 +1847,6 @@ hexehepo	{amount} rb
 hfnnkbyy	Masuk, pembukaan aplikasi, dan setiap perubahan pada orang, untuk semua orang di server Anda.
 hg53ogp2	Grup
 hgal2hxt	Tidak ada kontak yang cocok dengan “{q}”.
-hgbrdsgk	Safari mengunduh profil dengan kata sandi aplikasi baru untuk Mac ini. Pasang di Pengaturan Sistem › Umum › Manajemen Perangkat.
 hguv5usw	Masukkan alamat, misalnya ownwing.example.com.
 hhbwonoe	Mac milik Alice
 hhq2qlyn	Agen meminta mengirim Anda kembali ke alamat yang tidak didaftarkannya, jadi OwnWing berhenti di sini.
@@ -1961,7 +1934,6 @@ i5j6tonm	Minimal 8 karakter. Kalimat pendek mudah diingat.
 i5mutcwc	Buat
 i5qswmlv	iris
 i6jhzmcc	Pencadangan mengalami masalah
-i6vpyg56	Anda dapat menutup jendela ini. OwnWing sedang menyiapkan file Anda.
 i7e3t2ew	Catatan ini tidak ada di sini, atau tidak dibagikan kepada Anda.
 i7ne4vih	Tampilan kisi
 iamv3r4h	Aktifkan pemberitahuan di iPhone ini?
@@ -1986,6 +1958,7 @@ ievqop64	Nyalakan kode dua langkah
 iexczago	{mm} mm
 ifcpqsyr	Tautan masuk baru untuk {name}
 ifji4gj5	{actor} mengubah {app}
+ifrs7nsm	Setiap ponsel atau iPad adalah sesi tersendiri, yang tercantum di halaman akun orang tersebut.
 ifyq3n4r	Saya tidak menemukan itu di berkas Anda.
 ig556cot	Putuskan “{name}”?
 igimbr7m	Buka file
@@ -2104,9 +2077,7 @@ jajwkozs	nomor kartu pembayaran
 jaomdhom	Kembalikan semua
 jaw32mg6	Pembagian tersimpan
 jbilc5fx	Wajib
-jbs2kfya	Tampilan adalah satu pengaturan untuk setiap aplikasi, di sini dan di web. Animasi berlaku untuk Mac ini.
 jbwdfpv6	Daftar sendiri
-jbwyarbm	Hanya {unlock} yang membuka OwnWing, bukan kata sandi Mac (tetap berfungsi setelah terlalu banyak salah). OwnWing terkunci setelah lima menit tidak aktif.
 jc5jhdxh	Nama belakang fonetik
 jck7omlx	Belum diatur
 jckttumb	kalender, kontak, pengingat, CalDAV, CardDAV, sinkronisasi ponsel
@@ -2118,7 +2089,6 @@ jdm6ndp3	Sinkron dengan Aplikasi Android
 jdynhu4x	Keluar
 je24e4f4	Perangkat tidak ditemukan.
 je4vxfmu	Kunci penandatanganan
-jep4shgx	Belum masuk
 jf2f4k3r	Juli 2019
 jfba7b4f	Aplikasi yang diberikannya
 jfbzvrzb	Unduh folder ini (ZIP)
@@ -2137,7 +2107,6 @@ jgyzsdwr	akun OwnWing
 jhbgnovk	Cari
 jhitvpkb	Ditautkan ke {name}
 jhokmxzw	Amerika Serikat
-ji2gtaaz	Tidak dapat menemukan {host}. Periksa alamatnya, dan pastikan Mac ini dapat menjangkau server Anda.
 jicaallz	OwnWing tidak dapat menambahkan ke foto Anda. Izinkan di Pengaturan › OwnWing › Photos.
 jicf5dfo	Hapus dari Favorit
 jihoihlx	Kembalikan
@@ -2151,7 +2120,6 @@ jjl3pkvs	Mungkin orang ini juga
 jjlehhfr	Memuat foto
 jjselhza	Kunci catatan dari menunya agar tetap di balik {biometry}.
 jjtgukmb	Setiap aplikasi di iPhone ini keluar. Anda perlu masuk lagi.
-jjz7z3ym	Gunakan kata sandi Mac
 jk54nxjm	Aplikasi {app} tidak dikenal.
 jkpiz442	Tanya dulu
 jksqkv2p	Dipindahkan ke pustaka keluarga
@@ -2161,7 +2129,6 @@ jl4fzfp2	sandi
 jlbgrpbm	Pindai dengan kamera telepon {name}, atau kirim tautannya. Hanya berfungsi sekali, hingga {until}.
 jldqtksy	Buka kunci
 jlgw4mvg	Pintasan ini
-jloawobf	Satu bahasa untuk setiap aplikasi OwnWing, di Mac ini dan di web. Otomatis mengikuti bahasa tiap perangkat.
 jlpnl6xr	Rahasia klien
 jlxeeo3c	Pertanyaan dijawab dari berkas Anda sendiri, oleh model di server Anda. Tidak ada yang keluar darinya.
 jm3ohiwz	Aplikasi grup ditampilkan di atas aplikasi mereka sendiri.
@@ -2270,7 +2237,6 @@ kd4zktga	Kucing dan anjing, seperti yang dilihat model gambar di foto Anda.
 kdbboxud	Disimpan selamanya
 kdelqh5p	Tandai sudah dibaca
 kdvkheeh	Simpan ke Photos
-kegr7hcs	Keluar…
 kezjkbco	Hari Republik
 kf6furgt	Arsip: {folder}
 kfcmnprb	dari {quota}
@@ -2287,7 +2253,6 @@ kh6c2jg7	Bagikan…
 kh6vtanq	Tidak ada kata di berkas ini untuk diringkas.
 khcqjupq	Nonaktif: tidak ada yang bisa masuk ke sini, dan semua orang di dalamnya dikeluarkan. Siap untuk semua: setiap orang dipisahkan datanya; saat nonaktif, hanya pemilik yang boleh menggunakannya.
 khri7v34	Penyimpanan: {figures}
-khroi7h2	Alamat OwnWing
 kijqg3tp	Evernote
 kiv3nvhb	Anda tidak punya Kalender, Pengingat, atau Kontak.
 kjeqau7x	Jeda akun {name}?
@@ -2450,9 +2415,7 @@ lppzwvep	Model server tidak dapat dijangkau: jenis, salinan, dan tips tetap berf
 lpwo5pom	Belum ada apa-apa
 lpykz2si	Tidak dapat terhubung ke aplikasi.
 lq643f5b	Mencadangkan katalog, memindai ulang, mengosongkan sampah lama, dan memangkas cadangan sekali sehari.
-lqdueoo6	Touch ID belum disiapkan di Mac ini.
 lqi5jynn	Kembali ke {agent}…
-lqnfnsyb	Menyiapkan file Anda…
 lqrb3ilh	OwnWing tidak merespons. Bisakah perangkat ini menjangkau server Anda?
 lquiuhkf	tambahkan profil sosial
 lrfvegpl	Belum ada yang untuk Anda
@@ -2528,7 +2491,6 @@ mctcpx2a	Bukti
 mcwmkpyt	Gelap
 md2z433q	Itu terlalu banyak untuk satu ZIP. Unduh folder-folder satu per satu.
 mdfq7jdz	Masuk ke {app} · OwnWing
-mdgkz7nh	Folder di PC ini
 mdmopzkb	Buka Photos untuk mengunduhnya
 mdxf7iwo	Permintaan berkas
 me3djlhm	Manual
@@ -2588,7 +2550,6 @@ mq6uyzsc	Menunggu pengisian daya · {left}
 mqlncin3	Folder arsip
 mrhsayij	{kind, select, you {Anda mencoba masuk saat dijeda} named {{subject} mencoba masuk saat dijeda} other {Akun yang dijeda mencoba masuk saat dijeda}}
 mrmyfrjl	Atur ulang semua
-mruujus4	OwnWing memeriksanya, lalu tetap di Mac ini di balik {unlock}. Masuk lagi menjadi sekejap.
 mrwbyzyd	Pemberitahuan dinonaktifkan di Pengaturan sistem.
 msalwrr5	Bagikan Tautan
 msgjlb5v	Simpan momen ini
@@ -2714,7 +2675,6 @@ no6kzk6f	Hapus Rahasia
 nopqje5z	tambahkan alamat
 noql33gl	Perangkat
 nov2hsvn	Di server, jalankan ./ownwing ca. Perintah ini menulis ownwing-root-ca.crt ke folder data.
-np7bmeum	Diketik di Mac ini. Hapus untuk menggunakan alamat yang diberikan OwnWing.
 nppej4d6	berusia {age}
 npqjbas4	Urutan
 nprwzje6	Hilang
@@ -2734,7 +2694,6 @@ ns4oc26w	OwnWing menyimpan sesi di keychain iPhone ini. Ubah alamat server di Pe
 nsbhzxbs	Foto yang diarsipkan tetap di folder-nya tetapi tidak muncul di linimasa pustaka.
 nslcuu3s	Tanggal yang digeser
 nsq2proh	{kind, select, on_this_day {Hari ini · dipilih untuk hari ini} trip {Perjalanan · dipilih untuk hari ini} season {Musim · dipilih untuk hari ini} year {Tahun · dipilih untuk hari ini} theme {Momen · dipilih untuk hari ini} other {Orang · dipilih untuk hari ini}}
-ntefdg4r	Buka
 ntfffern	Folder baru…
 ntfkmqk3	Isi
 nture5xs	Sinkron Kalender dan Kontak
@@ -2769,7 +2728,6 @@ nzs6ogox	Geser semua tanggal
 o2ia6g75	Kembali
 o2rv2cul	Ringkas
 o2y3vpin	Pakai Alamat Ini
-o32dglpl	Tidak ada kontak yang dipilih
 o3bv4pue	Aplikasi meminta mengirim Anda kembali ke alamat yang bukan miliknya, jadi OwnWing berhenti di sini. Admin dapat memeriksa alamat pengalihan aplikasi di OwnWing › Single sign-on.
 o3c5vmld	Dokumen ini tidak dapat ditampilkan
 o3fc7phi	Di jaringan server itu sendiri: tempat OwnWing menyuruh mengeluarkan seseorang (POST …/auth/events).
@@ -2954,7 +2912,6 @@ pcf6vald	Itu tidak ada di sini lagi.
 pcldsbpt	Tanggal
 pco33ozt	Tidak dapat terhubung ke server Anda
 pdd4uvh7	Hari Persatuan Jerman
-pdowflwl	Ini memerlukan {biometry}, dan Mac ini tidak dapat membuat kunci OwnWing-nya. Coba lagi setelah masuk dengan kode sandi Anda.
 pdtxog4l	Oranye
 pdwcdcgz	Batasi Penyimpanan
 pdzf3r77	Mengeluarkan seseorang mengakhiri masuk OwnWing-nya, jadi ia perlu masuk lagi. Di browser, aplikasi yang sudah terbuka tetap memakai sesinya sendiri sampai habis masa berlakunya.
@@ -2971,7 +2928,6 @@ pg5pk5b4	Opsi untuk {name}
 pgix3ok3	Konfirmasi dulu bahwa ini Anda dengan OwnWing.
 pgmjgcmc	{m} m
 pgootbpq	Kamera: {make}.
-pgsk57bz	Mac ini
 pgtuuwwz	Pindai dokumen
 pgx6uxxv	Dipelajari dari folder Anda: {accuracy}% benar pada {held} foto yang belum pernah dilihatnya, yakin untuk {share}% darinya ({precision}% benar saat yakin).
 pgy2vspe	Mati: tidak ada yang bisa masuk, bahkan yang sudah masuk.
@@ -2985,7 +2941,6 @@ pjd3wskc	Ubah ukuran kolom {title}
 pjf2acpb	Hapus juga dari iPhone: iOS meminta konfirmasi, dan item tetap ada di Baru Dihapus di iPhone ini selama 30 hari.
 pjfncfde	Simpan yang terbaik, buang {count}
 pjgf6qac	Belum ada orang lain di rumah Anda yang membuka Kalender atau Pengingat.
-pjnqpcfy	Setiap aplikasi di Mac ini keluar. Anda perlu kode sandi atau {unlock} lagi.
 pjp2hyni	Tambahkan ini ke blok server untuk {host} (di Nginx Proxy Manager: Hosts › Proxy Hosts › {host} › Edit › Advanced › "Custom Nginx Configuration") lalu simpan. Sampai saat itu situs belum dilindungi.
 pk2ms6t6	Belum ada album. Pilih foto di pustaka lalu pilih Tambahkan ke album.
 pkwsl6qi	{n, plural, other {# foto akan dicoba lagi}}
@@ -3051,13 +3006,11 @@ py537osd	Dari foto
 pynq2vsb	Akun
 pypd576c	Album ini kosong. Pilih foto di pustaka lalu pilih Tambahkan ke album.
 pyslzyw2	Foto yang dipilih
-pyvzi2va	Akun di Mac ini
 pyxwz6d6	Pustaka foto Anda di server Anda sendiri, bekerja pada file biasa. SigLIP2 dan InsightFace berjalan di server Anda; tidak ada yang keluar darinya.
 pyzkoknr	Rahasia
 pze4ndnt	Tidak ada jawaban
 pzwfsx7n	Beri nama orang di Orang terlebih dahulu.
 pzx677yp	Tersembunyi
-q22mn6mg	Kata Sandi menyimpan kode dan mengisinya di Mac ini. Untuk autentikator di perangkat lain, pindai kode QR atau ketik kuncinya.
 q25427jp	Perjalanan
 q2f4634r	{n, plural, other {# item tidak dapat dibaca dari Photos.}}
 q2g2icj6	Ekspor sebagai CSV
@@ -3132,7 +3085,6 @@ qk3zxtbb	Baru di sini? Buka tautan undangan yang dikirimkan kepada Anda.
 qkgkbzc7	Setiap tahun
 ql2gfadv	Dokumen yang dilindungi kata sandi tidak dapat ditampilkan
 ql6srioy	Safari mengunduh profil dengan kata sandi aplikasi baru untuk iPhone ini. Pasang dari Pengaturan; caranya sama di Mac.
-qlh54d6n	Kata sandi Mac Anda
 qlrtkqyq	Setiap browser dan aplikasi OwnWing lain milik Anda perlu masuk lagi. iPhone ini tetap masuk.
 qlv42maa	Dramatis
 qm2hrqq7	Semua {n} baris
@@ -3185,7 +3137,6 @@ qyveitrh	Catatan Anda tersimpan di basis data di server Anda, dengan gambar dan 
 qywcgjdi	Batal (Esc)
 qywtwjuw	Buat akun saya
 qz7izn4n	Aplikasi yang memakai kata sandi ini tidak bisa masuk lagi.
-qzejcts2	Buka folder OwnWing
 qzgikxr5	Seseorang
 qzh5k7eh	Belum ada versi sebelumnya.
 qznnatsf	Saat pengatur waktu habis atau ada yang membutuhkan perhatianmu.
@@ -3230,7 +3181,6 @@ rclgdzox	Hari Peringatan
 rcquulp5	Catatan, semua catatan
 rcqyqhya	ayah
 rcxcq5s7	Hari libur dan ulang tahun ditampilkan sebagai kalender hanya-baca. Pengaturan ini milik Anda, di setiap perangkat.
-rcztujbq	Acara, pengingat, dan kontak Anda di aplikasi milik Mac ini, sehingga peringatan berbunyi dan Siri mengenalnya. Modul aplikasi OwnWing sendiri tidak memerlukan ini.
 rdbgjedy	ditandai pribadi oleh Anda
 rdfvf36v	Setiap orang mendapat foto dan file pribadinya sendiri. Anda memilih aplikasi mana yang dimiliki setiap orang.
 rdkiyaq5	Beri nama grup.
@@ -3311,7 +3261,6 @@ rutbunzp	Sinkron
 rv5mbj5g	Tambahkan buku alamat dulu.
 rvdzsasd	File Anda, di server Anda sendiri.
 rvi6twfy	Simpan di ponsel ini
-rvilaskp	Keluar dari OwnWing
 rvjf4xyv	Disalin
 rvrqodiz	Folder baru di sini
 rw2hkffx	{name}, di tempat sampah OwnWing Photos
@@ -3321,7 +3270,6 @@ rwub5az6	Ubah apa yang boleh dilakukan {name}
 rx2u5owl	Tambah tag, lalu Enter
 rxft2p3p	Tautan sekali pakai memungkinkan {name} memilih kode sandi baru. Kode sandi lama mereka tetap berfungsi sampai saat itu, kecuali Anda mengeluarkan mereka.
 rxlk4cez	Menyiapkan video…
-rxnanuad	Anda sudah masuk
 rxnik5zr	Hanya yang Anda izinkan; Anda yang mengurus masuk mereka.
 ry2hpigx	Tanpa aplikasi
 ry6gtv4e	Pencarian & AI
@@ -3338,7 +3286,6 @@ s3n633fh	Dimulai
 s3nuekuf	Jangan pernah kedaluwarsa
 s3oxtplp	Tidak punya pustaka sendiri untuk dicadangkan
 s3r7bgs7	Salin semua
-s4e2hmxf	Sembunyikan bilah sisi
 s4wwgivk	{count, plural, other {# item di sini}}
 s53feu3b	Anda tidak punya buku alamat tempat menambahkan.
 s55amr6f	tanggal harus berformat YYYY-MM-DDTHH:MM:SS
@@ -3444,14 +3391,11 @@ suw2joio	{reason} (Live Photo {id})
 suwspqjd	Files tidak dapat dibuka
 sva2dlt5	Item tidak ditemukan.
 sva55qv5	Hapus kunci sandi
-sviguk2z	{name} ({device})
 svkxjsey	Masuk dengan {how}
 svqvjtsc	Kode dua langkah menyala. Masuk dengan kode sandi sekarang meminta satu.
 svwmrc3x	Salin, potong, dan tempel ke folder lain
 svzgqiuz	Album dihapus, beserta tautan bagikan yang dibuat untuknya. Foto-fotonya tetap ada di pustaka dan folder-nya; tidak ada file yang tersentuh.
-sw2vmwjj	macOS memungkinkan setiap aplikasi memiliki bahasanya sendiri: Pengaturan Sistem › Umum › Bahasa & Wilayah › Aplikasi.
 swpqfbpz	Tidak ada akses ke foto-fotonya
-swrosnuu	Setiap peramban dan setiap iPhone, iPad, atau Mac dengan aplikasi OwnWing yang masuk sebagai Anda.
 swt6ikus	Alamat itu bukan milik aplikasi ini.
 swthann4	{actor} menghapus sebuah peran
 swtiqinq	tanggal tidak valid
@@ -3474,7 +3418,6 @@ t3xcg6c3	Sudah ada di sini
 t42ctfmh	Terlalu banyak percobaan. Tunggu {minutes, plural, other {# menit}}.
 t42v3xnz	Beri atau hapus bintang
 t43q6wpo	Solar oleh 480 Design, di bawah lisensi Creative Commons Attribution 4.0.
-t43xats3	OwnWing memasukkan Mac ini dengan cara baru. Masuk sekali lagi; aplikasi Anda akan mengikuti.
 t4ei3pv5	Lanjutan
 t4goqtnp	Catatan yang dihapus tetap di sini selama {days, plural, other {# hari}}.
 t522yc35	Hapus Buku Alamat
@@ -3590,7 +3533,6 @@ u2ksbmqj	sebuah kunci sandi
 u2oe33hb	Penyimpanan
 u2r2bnl7	Ini ada di iPhone Anda tetapi tidak lagi di OwnWing Photos: di tempat sampah OwnWing Photos, atau sudah dihapus. Membebaskan ruang tidak menyentuhnya.
 u2rs3pcw	Tautan
-u2sxepk2	Masuk…
 u323bzms	Kontrak
 u36c5nbg	{name} sekarang dapat menggunakan aplikasi Anda
 u3prdzyg	Riwayat versi
@@ -3631,7 +3573,6 @@ ubtdbig3	{n, plural, other {# hari}} sebelumnya
 ucjk224l	Belum ada catatan
 ucsllfry	Dihapus dari Favorit
 ucvb2vkv	Catatan milik pemilik tidak pernah dihapus.
-udjuz4gh	Akun Anda…
 udskssxd	{n} di Perlu ditinjau. Telusuri satu per satu dengan tampilan model untuk setiap foto, atau pilih beberapa di bawah dan pilih Simpan sebagai.
 udtd27dr	Nanti saja
 udv3dii5	Orang di Photos
@@ -3657,7 +3598,6 @@ uk3ua756	Catatan · dengan OwnWing
 ukrfhwt3	Live Photo: tahan LIVE untuk memutar. File geraknya ikut bersamanya.
 uktfwd3k	{name}, folder saat ini
 ukxf7o3e	"{name}" ada di sampah.
-ul27feph	{lock} dan kode sandi menjaga OwnWing tetap aman di Mac ini. Kunci sandi, kode dua langkah, dan perangkat adalah akun OwnWing Anda di mana saja.
 ul7afhbf	simpan atau ganti
 ulcrgcwa	Peta, {n, plural, other {# tempat}}
 uljilm2s	Tolak
@@ -3863,7 +3803,6 @@ w3aaojzk	@{username} · {kind}
 w3gibvdi	{apps} · belum dipakai
 w3mehw45	Tanggal
 w3vj5hvr	Hapus “{name}” dan pengingatnya?
-w3zttjik	Akun Anda, aplikasi Anda, dan pengaturan Mac ini tampil di sini setelah Anda masuk.
 w42frjl3	Dijeda: unggahan tetap di Camera Uploads.
 w4hkjrch	belum dianalisis
 w4rkdzoe	{name} mengundang Anda ke {event}
@@ -3927,7 +3866,6 @@ wjxgkhvy	Meme & grafis
 wkc5y4rz	Simpan ke file
 wkccsfo4	Tidak ada pratinjau untuk jenis file ini.
 wkuq6hdg	Aktifkan Pencadangan di ponsel Anda, atau tambahkan beberapa ke folder pustaka Anda, dan foto akan muncul di sini.
-wkvslhnf	Alamat diawali dengan https://
 wl6psalg	“{name}” dibuat di {folder}
 wldycr7n	Berhenti berbagi
 wlhlzaxv	Daftar Baru
@@ -3948,7 +3886,6 @@ woiyqtzt	Agen didaftarkan: {name}
 wozqixxy	{count, plural, other {Foto yang dihapus disimpan # hari}}
 wpg4mniy	Juneteenth
 wpqedyuh	Kode sandi baru
-wq24spq6	Setiap ponsel, iPad, atau Mac adalah sesi tersendiri, dicantumkan di halaman akun orangnya.
 wq3pwlmm	Sisa ruang tinggal {percent}%.
 wq3xppmh	Lanjutkan akun terlebih dahulu.
 wqcdwc4c	GB
@@ -4029,7 +3966,6 @@ xbzle6gu	Live
 xcgzmygp	Kata Sandi Aplikasi Baru
 xci5qazy	Tautan langsung berhenti berfungsi bagi semua yang memilikinya. Foto itu sendiri tidak tersentuh.
 xcx33vr7	Yang lama langsung berhenti berfungsi: {app} tidak dapat memasukkan siapa pun sampai .env-nya memiliki yang baru.
-xcyehlas	Tidak dapat terhubung ke OwnWing: mencoba lagi
 xdbattpk	Tanya
 xddv3d6t	Ke {folder}
 xdonggn4	diurutkan turun
@@ -4121,7 +4057,6 @@ xynazkxu	Saya ({name})
 xz7c6ias	Gambar
 xzk66p2m	Kanada
 xzmahwst	Foto seperti saat diambil, tanpa suntingan Anda. Live Photos tetap mempertahankan gerakannya.
-xzwz3t66	Tutup jendela ini, lalu pilih Masuk lagi dari ikon OwnWing.
 xzybxriq	{method, select, totp {Kode} other {Kode sandi}} salah untuk {subjectYou, select, yes {akun Anda} other {{subject}}}
 y26blqhq	Ubah Foto
 y2c2fsn2	kuning
@@ -4159,14 +4094,12 @@ yckqqxqd	Setiap aplikasi kemudian menghapusnya.
 ycksyt22	Baru Anda sejauh ini.
 yckyhxpq	Yang baru-baru ini Anda tambah, ubah, atau buka.
 ydefyike	Pindahkan {count}
-ydfdqdca	Aplikasi di setiap iPhone, iPad, atau Mac; kuncinya (Face ID, Touch ID, atau sidik jari) diatur di dalam aplikasi.
 ydfronrn	Hapus {item}
 ydk5sil4	Hanya baca hanya memungkinkannya melihat, tidak pernah mengubah.
 ydu3nbm4	Ukuran unggahan tidak cocok; mulai lagi.
 ydxhtvyj	diubah {when}
 ye45nu7o	{device} ini
 yegtckc5	Buka Photos Mereka
-yeifypgg	OwnWing for Windows berjalan di Windows 10 (1809) atau yang lebih baru.
 yeijfpai	Persegi
 yety7drx	{name} membagikan “{item}” kepada Anda
 yf3uutcn	Grup Baru…
@@ -4286,11 +4219,9 @@ zcvydl3o	Pencadangan tidak bisa melihat foto Anda
 zcz2a4xb	Membuka OwnWing
 zdx5v2og	Pengingat Baru
 zdzijw7j	Pencadangan tidak dapat terhubung ke server Anda
-zehkc65i	Setiap peramban dan aplikasi OwnWing lain milik Anda perlu masuk lagi. Mac ini tetap masuk.
 zeini5g4	Umum
 zejjajn5	Urutkan menurut
 zel6h7mh	Belum ada album bersama. Buat satu dan undang orang dari rumah Anda atau seluruh keluarga.
-zesjyomy	Sebagai pengganti mengetik kode sandi OwnWing Anda. Tetap di Mac ini, di balik {unlock}.
 zetmfrio	Membuka…
 zexmojur	Kunci sandi Rantai Kunci iCloud
 zf3m56m5	{who} mengubah {item}
@@ -4334,7 +4265,6 @@ zmpxp7ek	Terbuka sampai {time}
 zmr4abeq	Beri nama situs.
 zndt4axe	Salin cuplikan
 znqgyndb	Belum ada yang dibagikan kepada Anda di Photos. Tanyakan kepada pengelola OwnWing apakah Anda boleh punya pustaka sendiri.
-znvk7hll	Setiap aplikasi di Mac ini keluar. Anda perlu masuk lagi.
 zo3pj2lm	Model sedang bangun; tampilannya muncul dalam beberapa detik.
 zo3pw4a5	Masukkan nama Anda.
 zo5b4yea	Tambahkan ke Favorit

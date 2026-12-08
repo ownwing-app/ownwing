@@ -72,7 +72,7 @@ phase below.
 | Send a file to an app's inbox, a photo to Photos | — | — | — | — | P4, unique to Home |
 | Storage tips: largest files, duplicates, old downloads | ✅ | ✅ ("Recommendations") | ✅ | — | P4 |
 | WebDAV: Finder, Windows Explorer, rclone | — | — | — | ✅ | P5, revocable app tokens |
-| Desktop sync | ✅ (stream or mirror) | ✅ (Desktop & Documents) | ✅ | ✅ | P5: rclone bisync guide now; native Mac app later |
+| Desktop sync | ✅ (stream or mirror) | ✅ (Desktop & Documents) | ✅ | ✅ | P5: rclone bisync and WebDAV mounts (`docs/computers.md`); no native sync app (ADR 0021) |
 | Restore a folder to an earlier day | — | — | ✅ (Rewind) | — | P5, from Btrfs snapshots the owner schedules |
 | iPhone: browse, preview, upload, share sheet | ✅ | ✅ | ✅ | ✅ | P6 |
 | iPhone Files app provider, offline "keep downloaded", optimise storage | ✅ | ✅ | ✅ | ✅ | P6, File Provider extension |

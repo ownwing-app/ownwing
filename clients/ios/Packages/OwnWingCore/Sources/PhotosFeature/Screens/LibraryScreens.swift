@@ -51,21 +51,21 @@ struct MoreRow: View {
     var body: some View {
         HStack(spacing: 14) {
             Image(systemName: entry.symbol)
-                .font(.system(size: Metrics.type(15), weight: .semibold))
+                .font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(.white)
                 .frame(width: 30, height: 30)
                 .background(entry.tint.gradient, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
             VStack(alignment: .leading, spacing: 1) {
-                Text(entry.title).font(.system(size: Metrics.type(16), weight: .medium)).foregroundStyle(PhotosTokens.ink)
-                if let n = entry.note { Text(n).font(.system(size: Metrics.type(12))).foregroundStyle(PhotosTokens.ink3) }
+                Text(entry.title).font(.system(size: 16, weight: .medium)).foregroundStyle(PhotosTokens.ink)
+                if let n = entry.note { Text(n).font(.system(size: 12)).foregroundStyle(PhotosTokens.ink3) }
             }
             Spacer(minLength: 8)
             if entry.badge > 0 {
                 Text(entry.badge > 999 ? "999+" : PhotosFormat.number(entry.badge))
-                    .font(.system(size: Metrics.type(13), weight: .semibold)).monospacedDigit()
+                    .font(.system(size: 13, weight: .semibold)).monospacedDigit()
                     .foregroundStyle(PhotosTokens.ink3)
             }
-            Image(systemName: "chevron.forward").font(.system(size: Metrics.type(13), weight: .semibold)).foregroundStyle(PhotosTokens.ink3.opacity(0.7))
+            Image(systemName: "chevron.forward").font(.system(size: 13, weight: .semibold)).foregroundStyle(PhotosTokens.ink3.opacity(0.7))
         }
         .padding(.horizontal, 14)
         .frame(minHeight: 54)
@@ -118,53 +118,23 @@ struct MoreScreen: View {
                 Entry(title: t("ios.photos.trash", "Trash"), symbol: "trash.fill", tint: Color(red: 0.95, green: 0.26, blue: 0.24), route: .collection(.trash), badge: model.status?.trashed ?? 0),
             ]),
         ]
-        #if os(iOS)
         all.append(
             Category(title: nil, entries: [
                 Entry(title: t("ios.photos.backup", "Backup"), symbol: "arrow.up.circle.fill", tint: Color(red: 0.2, green: 0.7, blue: 0.45), route: .backup,
                       note: PhotosBackup.shared.settings.enabled ? BackupText.status(PhotosBackup.shared.counts, gate: PhotosBackup.shared.gate, running: PhotosBackup.shared.running, lastBackup: PhotosBackup.shared.lastBackup).title : t("ios.photos.keep_photos_on_server", "Keep this iPhone's photos on your server"),
                       badge: PhotosBackup.shared.settings.enabled ? PhotosBackup.shared.counts.pending : 0),
             ]))
-        #endif
         return all
     }
 
     var body: some View {
-        #if os(macOS)
-        // the Mac: System Settings' boxed groups, each place a row that pushes it (the tab's name is the toolbar's)
-        GroupedList {
-            ForEach(groups) { g in
-                Section {
-                    ForEach(g.entries) { e in
-                        NavigationLink(value: e.route) {
-                            HStack {
-                                SettingLabel(e.title, subtitle: e.note) { IconChip(e.symbol, color: e.tint) }
-                                if e.badge > 0 {
-                                    Spacer()
-                                    Text(e.badge > 999 ? "999+" : PhotosFormat.number(e.badge)).monospacedDigit().foregroundStyle(.secondary)
-                                }
-                            }
-                        }
-                    }
-                } header: {
-                    if let title = g.title { Text(title) }
-                }
-            }
-        }
-        .navigationTitle(t("ios.photos.more", "More"))
-        #else
-        phone
-        #endif
-    }
-
-    var phone: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 PageHead(t("ios.photos.more", "More"))
                 ForEach(groups) { g in
                     VStack(alignment: .leading, spacing: 8) {
                         if let title = g.title {
-                            Text(title).font(.system(size: Metrics.type(13), weight: .semibold)).foregroundStyle(PhotosTokens.ink3)
+                            Text(title).font(.system(size: 13, weight: .semibold)).foregroundStyle(PhotosTokens.ink3)
                                 .padding(.leading, 6)
                                 .accessibilityAddTraits(.isHeader)
                         }

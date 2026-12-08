@@ -4,7 +4,6 @@ import OwnWingCore
 import OwnWingUI
 import FilesCore
 
-#if os(iOS)
 import UIKit
 import VisionKit
 
@@ -34,18 +33,10 @@ struct FilesDocumentScanner: UIViewControllerRepresentable {
     }
 }
 
-#else
-/// No document camera on the Mac: nothing offers Scan there.
-struct FilesDocumentScanner: View {
-    let done: ([PlatformImage]) -> Void
-    static var isSupported: Bool { false }
-    var body: some View { EmptyView() }
-}
-#endif
 
 enum FilesScan {
     /// The pages as one PDF, in a folder of its own that Files deletes once it is sent.
-    static func pdf(from pages: [PlatformImage], named name: String) throws -> URL {
+    static func pdf(from pages: [UIImage], named name: String) throws -> URL {
         let doc = PDFDocument()
         for image in pages {
             if let page = PDFKit.PDFPage(image: image, options: [.compressionQuality: 0.75]) { doc.insert(page, at: doc.pageCount) }
@@ -92,7 +83,6 @@ struct ScanSaveSheet: View {
             }
         }
         .presentationDetents([.large])
-        .macSheet(width: 520, height: 560)
         .interactiveDismissDisabled()
         .onAppear {
             name = pdf.deletingPathExtension().lastPathComponent

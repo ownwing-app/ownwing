@@ -28,7 +28,7 @@ struct AlbumsScreen: View {
                                             if let key = a.cover { RemoteImage(model.thumb(key, .large), headers: model.headers, maxPixel: 600, placeholder: Color(hex: a.color ?? 0x999999)) } else { PhotosTokens.tileEmpty }
                                         }
                                         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-                                    Text(a.name).font(.system(size: Metrics.type(15), weight: .semibold)).foregroundStyle(PhotosTokens.ink).lineLimit(1)
+                                    Text(a.name).font(.system(size: 15, weight: .semibold)).foregroundStyle(PhotosTokens.ink).lineLimit(1)
                                     Text([a.count.map { PhotosFormat.count($0, "photo") }, a.to.map { PhotosFormat.shortDate($0) }].compactMap { $0 }.joined(separator: " · "))
                                         .font(PhotosType.meta).foregroundStyle(PhotosTokens.ink3).lineLimit(1)
                                 }
@@ -129,7 +129,7 @@ struct FoldersScreen: View {
                                             else { ZStack { PhotosTokens.surface2; Image(systemName: "folder").font(.title2).foregroundStyle(PhotosTokens.ink3) } }
                                         }
                                         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-                                    Text(f.name).font(.system(size: Metrics.type(15), weight: .semibold)).foregroundStyle(PhotosTokens.ink).lineLimit(1)
+                                    Text(f.name).font(.system(size: 15, weight: .semibold)).foregroundStyle(PhotosTokens.ink).lineLimit(1)
                                     Text((f.count ?? 0) == 0 ? t("ios.photos.empty", "Empty") : [PhotosFormat.count(f.count ?? 0, "item"), (f.latest ?? 0) > 0 ? PhotosFormat.shortDate(f.latest!) : nil].compactMap { $0 }.joined(separator: " · "))
                                         .font(PhotosType.meta).foregroundStyle(PhotosTokens.ink3).lineLimit(1)
                                 }

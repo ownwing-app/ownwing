@@ -90,7 +90,7 @@ fun isCoreApp(id: String) = id in CORE_APP_IDS
 @Serializable
 data class AppList(val apps: List<AppEntry> = emptyList())
 
-/** The OwnWing app signed in on a device (an iPhone, an iPad, a Mac, an Android phone). */
+/** The OwnWing app signed in on a device (an iPhone, an iPad, an Android phone). */
 @Serializable
 data class Device(
     val id: String,

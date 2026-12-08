@@ -85,19 +85,6 @@ private struct ViewerContent: View {
             if r.hasSuffix("/viewer-edit") { editing = true }
         }
         #endif
-        #if os(macOS)
-        .inspector(isPresented: $info) {
-            InfoSheet(id: current, asset: asset, reload: { await loadAsset() }) { route in
-                info = false
-                path.append(route)
-            }
-            .photosActions()
-            .environment(\.colorScheme, .dark)
-            // the darkroom's panel: the viewer's own dark, whatever the window's appearance
-            .background(PhotosTokens.Dark.bg2.ignoresSafeArea())
-            .inspectorColumnWidth(min: 260, ideal: 300, max: 380)
-        }
-        #else
         .sheet(isPresented: $info) {
             InfoSheet(id: current, asset: asset, reload: { await loadAsset() }) { route in
                 info = false
@@ -107,7 +94,6 @@ private struct ViewerContent: View {
             .presentationDetents([.medium, .large])
             .presentationBackground(.regularMaterial)
         }
-        #endif
         .fullScreenCover(isPresented: $editing, onDismiss: { Task { await loadAsset() } }) {
             if let item { EditorScreen(item: item, asset: asset) }
         }
@@ -124,22 +110,22 @@ private struct ViewerContent: View {
 
     var name: String { asset?.fileName ?? model.brief[current]?.name ?? "" }
 
-    /// the chrome's round buttons: the iPhone's 44, a Mac toolbar button's 30
-    var chromeSide: CGFloat { AppleDevice.isMac ? 30 : 44 }
+    /// the chrome's round buttons
+    var chromeSide: CGFloat { 44 }
 
     var topBar: some View {
         HStack(spacing: 10) {
-            Button(action: close) { Image(systemName: "chevron.down").font(.system(size: Metrics.type(17), weight: .semibold)).frame(width: chromeSide, height: chromeSide) }
+            Button(action: close) { Image(systemName: "chevron.down").font(.system(size: 17, weight: .semibold)).frame(width: chromeSide, height: chromeSide) }
                 .glassEffect(.regular.interactive(), in: Circle())
                 .accessibilityLabel(t("ios.photos.back_to_the_library", "Back to the library"))
             VStack(spacing: 1) {
-                Text(name).font(.system(size: Metrics.type(14), weight: .semibold)).lineLimit(1)
+                Text(name).font(.system(size: 14, weight: .semibold)).lineLimit(1)
                 if let it = item, !it.isUndated {
-                    Text("\(PhotosFormat.datelineShort(it.taken)) · \(PhotosFormat.clock(it.taken))").font(.system(size: Metrics.type(11.5))).foregroundStyle(PhotosTokens.Dark.ink2)
+                    Text("\(PhotosFormat.datelineShort(it.taken)) · \(PhotosFormat.clock(it.taken))").font(.system(size: 11.5)).foregroundStyle(PhotosTokens.Dark.ink2)
                 }
             }
             .frame(maxWidth: .infinity)
-            Menu { moreMenu } label: { Image(systemName: "ellipsis").font(.system(size: Metrics.type(17), weight: .semibold)).frame(width: chromeSide, height: chromeSide) }
+            Menu { moreMenu } label: { Image(systemName: "ellipsis").font(.system(size: 17, weight: .semibold)).frame(width: chromeSide, height: chromeSide) }
                 .glassEffect(.regular.interactive(), in: Circle())
                 .accessibilityLabel(t("ios.photos.more_actions", "More actions"))
         }
@@ -150,7 +136,7 @@ private struct ViewerContent: View {
 
     var liveBadge: some View {
         Label(t("ios.photos.live", "LIVE"), systemImage: "livephoto")
-            .font(.system(size: Metrics.type(12), weight: .bold))
+            .font(.system(size: 12, weight: .bold))
             .padding(.horizontal, 10).frame(height: 30)
             .glassEffect(.regular.interactive(), in: Capsule())
             .foregroundStyle(.white)
@@ -167,13 +153,13 @@ private struct ViewerContent: View {
         if let it = item {
             VStack(alignment: .leading, spacing: 3) {
                 if it.isUndated {
-                    Text(t("ios.photos.no_date", "No date")).font(.system(size: Metrics.type(17), weight: .semibold))
+                    Text(t("ios.photos.no_date", "No date")).font(.system(size: 17, weight: .semibold))
                 } else {
-                    Text(PhotosFormat.dateline(it.taken)).font(.system(size: Metrics.type(17), weight: .semibold))
+                    Text(PhotosFormat.dateline(it.taken)).font(.system(size: 17, weight: .semibold))
                 }
                 let place = asset?.place?.label
-                if let place { Label(place, systemImage: "mappin").font(.system(size: Metrics.type(13.5))).foregroundStyle(PhotosTokens.Dark.ink2) }
-                if let d = asset?.description, !d.isEmpty { Text(d).font(.system(size: Metrics.type(14.5))).lineLimit(3) }
+                if let place { Label(place, systemImage: "mappin").font(.system(size: 13.5)).foregroundStyle(PhotosTokens.Dark.ink2) }
+                if let d = asset?.description, !d.isEmpty { Text(d).font(.system(size: 14.5)).lineLimit(3) }
             }
             .foregroundStyle(PhotosTokens.Dark.ink)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -193,12 +179,10 @@ private struct ViewerContent: View {
             .foregroundStyle(fav ? Color(oklch: 0.66, 0.2, 18) : PhotosTokens.Dark.ink)
             .ownwingSensory(.impact(weight: .light), trigger: fav)
             barButton("info.circle", t("ios.photos.details", "Details")) { info = true }
-            #if os(iOS)
             if asset?.lines == true || liveText {
                 barButton(liveText ? "text.viewfinder" : "text.viewfinder", liveText ? t("ios.photos.done_with_text", "Done with the text") : t("ios.photos.select_text", "Select text in this photo")) { liveText.toggle() }
                     .foregroundStyle(liveText ? style.accent.accent : PhotosTokens.Dark.ink)
             }
-            #endif
             if item?.isVideo == false { barButton("slider.horizontal.3", t("ios.photos.edit", "Edit")) { editing = true } }
             if item?.isTrashed == true || asset?.isTrashed == true {
                 barButton("arrow.uturn.backward", t("ios.photos.restore", "Restore")) { Task { await model.restore([current]); removeCurrent() } }
@@ -207,15 +191,14 @@ private struct ViewerContent: View {
             }
         }
         .foregroundStyle(PhotosTokens.Dark.ink)
-        .frame(height: AppleDevice.isMac ? 36 : 54)
+        .frame(height: 54)
         .glassEffect(.regular.interactive(), in: Capsule())
-        // the Mac: a compact bar centred under the photo, as Photos for Mac's toolbar holds these
-        .frame(maxWidth: AppleDevice.isMac ? 380 : .infinity)
-        .padding(.horizontal, 16).padding(.bottom, AppleDevice.isMac ? 14 : 6)
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, 16).padding(.bottom, 6)
     }
 
     func barButton(_ symbol: String, _ label: String, _ action: @escaping () -> Void) -> some View {
-        Button(action: action) { Image(systemName: symbol).font(.system(size: Metrics.type(19), weight: .medium)).frame(maxWidth: .infinity, minHeight: AppleDevice.isMac ? 32 : 50) }
+        Button(action: action) { Image(systemName: symbol).font(.system(size: 19, weight: .medium)).frame(maxWidth: .infinity, minHeight: 50) }
             .buttonStyle(.plain)
             .accessibilityLabel(label)
     }
@@ -325,7 +308,6 @@ private struct LiveMotionLayer: View {
 }
 
 /// An AVPlayerLayer without controls (the Live motion over its photo).
-#if os(iOS)
 private struct VideoPlayerLayer: UIViewRepresentable {
     let player: AVPlayer
     final class PlayerView: UIView {
@@ -340,25 +322,3 @@ private struct VideoPlayerLayer: UIViewRepresentable {
     }
     func updateUIView(_ v: PlayerView, context: Context) { v.playerLayer.player = player }
 }
-#else
-private struct VideoPlayerLayer: NSViewRepresentable {
-    let player: AVPlayer
-    final class PlayerView: NSView {
-        let playerLayer = AVPlayerLayer()
-        override init(frame: NSRect) {
-            super.init(frame: frame)
-            wantsLayer = true
-            layer?.addSublayer(playerLayer)
-        }
-        required init?(coder: NSCoder) { fatalError("not used") }
-        override func layout() { super.layout(); playerLayer.frame = bounds }
-    }
-    func makeNSView(context: Context) -> PlayerView {
-        let v = PlayerView()
-        v.playerLayer.videoGravity = .resizeAspect
-        v.playerLayer.player = player
-        return v
-    }
-    func updateNSView(_ v: PlayerView, context: Context) { v.playerLayer.player = player }
-}
-#endif

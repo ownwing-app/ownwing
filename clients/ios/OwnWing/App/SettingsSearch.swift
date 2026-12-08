@@ -46,7 +46,7 @@ extension SettingsHit {
             .init(id: "devices", title: t("ios.settings.devices", "Devices"), place: security, icon: .chip("laptopcomputer.and.iphone", .blue), page: .devices),
             .init(id: "agents", title: t("ios.agents.title", "Connected Agents"), place: security, icon: .chip("chevron.left.forwardslash.chevron.right", .blue), page: .agents),
             .init(id: "app-passwords", title: t("ios.apppw.title", "App Passwords"), place: security, icon: .chip("key.fill", .indigo), page: .appPasswords),
-            .init(id: "sync", title: t("ios.sync.title", "Calendar, Reminders & Contacts"), place: (AppleDevice.isMac ? t("ios.settings.this_iphone_mac", "This Mac") : t("ios.settings.this_iphone", "This iPhone")), icon: .chip("calendar", .red), page: .deviceSync),
+            .init(id: "sync", title: t("ios.sync.title", "Calendar, Reminders & Contacts"), place: t("ios.settings.this_iphone", "This iPhone"), icon: .chip("calendar", .red), page: .deviceSync),
         ]
         if admin {
             hits += [
@@ -63,12 +63,7 @@ extension SettingsHit {
             .init(id: "alerts", title: t("ios.notifications.alerts_device", "Alerts on this device"), place: general, icon: .chip("bell.badge.fill", .red), page: .notifications),
             .init(id: "language", title: t("ios.settings.language", "Language"), place: general, icon: .chip("globe", .teal), page: .language),
             .init(id: "animations", title: t("ios.settings.animations", "Animations"), place: general, icon: .chip("sparkles", .purple), page: nil, anchor: "animations"),
-        ]
-        // a Mac has no haptics to turn off
-        if !AppleDevice.isMac {
-            hits.append(.init(id: "haptics", title: t("ios.settings.haptics", "Haptics"), place: general, icon: .chip("hand.tap.fill", .pink), page: nil, anchor: "haptics"))
-        }
-        hits += [
+            .init(id: "haptics", title: t("ios.settings.haptics", "Haptics"), place: general, icon: .chip("hand.tap.fill", .pink), page: nil, anchor: "haptics"),
             .init(id: "ownwing-id", title: t("ios.settings.ownwing_id", "OwnWing"), place: server, icon: .ownwing, page: .ownwingID),
             .init(id: "certificate", title: t("ios.settings.certificate", "Certificate"), place: server, icon: .chip("checkmark.seal.fill", .gray), page: .certificate),
             .init(id: "about", title: t("ios.settings.about", "About"), place: server, icon: .chip("info", .gray), page: .about),

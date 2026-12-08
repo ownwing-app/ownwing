@@ -3,7 +3,7 @@ import OwnWingCore
 import OwnWingUI
 
 // The notifications' screens (.claude/skills/ownwing-design/references/notifications.md), the same parts, order and
-// words as the web's and Android's: the inbox (Home's bell, the Mac's sidebar), each app's own place (its module's
+// words as the web's and Android's: the inbox (Home's bell), each app's own place (its module's
 // bell; no app headings) and Settings › Notifications.
 
 /// The list: the inbox (`appID` nil: every app, grouped by app within a day) or one app's place.
@@ -59,10 +59,8 @@ struct NotificationsScreen: View {
             }
         }
         .listStyle(.insetGrouped)
-        #if os(iOS)
         // a day's app groups sit close together
         .listSectionSpacing(.compact)
-        #endif
         // an app's heading row is as tall as its line
         .environment(\.defaultMinListRowHeight, 20)
         .overlay {
@@ -81,10 +79,8 @@ struct NotificationsScreen: View {
         .background(Palette.bg.ignoresSafeArea())
         .navigationTitle(t("ios.notifications.title", "Notifications"))
         .navigationBarTitleDisplayMode(.large)
-        #if os(iOS)
         // Home hides its bar; the inbox pushed from it shows its own
         .toolbar(.visible, for: .navigationBar)
-        #endif
         .toolbar { toolbar }
         .alert(t("ios.notifications.clear_all_title", "Clear all notifications?"), isPresented: $confirmClear) {
             Button(t("ios.notifications.clear", "Clear"), role: .destructive) { Task { await clearAll() } }
@@ -103,12 +99,7 @@ struct NotificationsScreen: View {
                 Button(t("ios.notifications.done", "Done")) { dismiss() }.fontWeight(.semibold)
             }
         }
-        if Platform.isMac {
-            ToolbarItemGroup(placement: .topBarTrailing) {
-                if unread > 0 { Button(t("ios.notifications.mark_all_read", "Mark all as read")) { Task { await markAllRead() } } }
-                if !items.isEmpty { Button(t("ios.notifications.clear_all", "Clear all")) { confirmClear = true } }
-            }
-        } else if unread > 0 || !items.isEmpty {
+        if unread > 0 || !items.isEmpty {
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
                     if unread > 0 {
@@ -126,7 +117,7 @@ struct NotificationsScreen: View {
     }
 
     func row(_ n: Notifications.Item) -> some View {
-        NotificationRow(item: n, showsMark: true, open: { tap(n) }, action: { a in tap(n, url: a.url) }, clear: { Task { await clear(n) } })
+        NotificationRow(item: n, showsMark: true, open: { tap(n) }, action: { a in tap(n, url: a.url) })
             .swipeActions(edge: .trailing, allowsFullSwipe: true) {
                 Button(role: .destructive) { Task { await clear(n) } } label: {
                     Label(t("ios.notifications.clear", "Clear"), systemImage: "xmark")
@@ -216,8 +207,6 @@ struct NotificationRow: View {
     var showsMark = true
     let open: () -> Void
     let action: (Notifications.Item.Action) -> Void
-    let clear: () -> Void
-    @State private var hovering = false
 
     var body: some View {
         HStack(alignment: .top, spacing: 10) {
@@ -233,14 +222,8 @@ struct NotificationRow: View {
                         .foregroundStyle(item.read ? Palette.label2 : Palette.label)
                         .lineLimit(2)
                     Spacer(minLength: 4)
-                    if Platform.isMac && hovering {
-                        // the Mac's hover button, where the phones swipe
-                        Button(t("ios.notifications.clear", "Clear"), action: clear)
-                            .buttonStyle(.bordered).controlSize(.small)
-                    } else {
-                        Text(item.date.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(I18n.locale)))
-                            .font(.system(size: 13)).foregroundStyle(Palette.label2).monospacedDigit()
-                    }
+                    Text(item.date.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(I18n.locale)))
+                        .font(.system(size: 13)).foregroundStyle(Palette.label2).monospacedDigit()
                 }
                 if let body = item.body {
                     Text(verbatim: body)
@@ -261,7 +244,6 @@ struct NotificationRow: View {
         .padding(.vertical, 2)
         .contentShape(Rectangle())
         .onTapGesture(perform: open)
-        .onHover { hovering = $0 }
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isButton)
         .accessibilityAction(.default, open)
@@ -318,7 +300,7 @@ struct NotificationsBanner: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Label {
-                Text(AppleDevice.isMac ? t("ios.notifications.banner_mac", "Get alerts on this Mac?") : t("ios.notifications.banner", "Get alerts on this iPhone?"))
+                Text(t("ios.notifications.banner", "Get alerts on this iPhone?"))
                     .font(.system(size: 15, weight: .semibold)).foregroundStyle(Palette.label)
             } icon: {
                 Image(systemName: "bell.badge").foregroundStyle(Palette.accent)
@@ -358,7 +340,7 @@ struct NotificationsSettingsPage: View {
                 if center.refused {
                     VStack(alignment: .leading, spacing: 8) {
                         Text(t("ios.notifications.refused", "Alerts are turned off in the system's Settings."))
-                        Button(t("ios.notifications.open_settings", "Open Settings")) { Platform.openSettings() }
+                        Button(t("ios.notifications.open_settings", "Open Settings")) { UIApplication.shared.open(URL(string: UIApplication.openSettingsURLString)!) }
                             .font(.footnote.weight(.semibold))
                     }
                 } else {

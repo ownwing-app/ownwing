@@ -20,11 +20,6 @@ struct HubView: View {
     @State private var arrival = HubArrival()
     /// The inbox, pushed from the bell (NotificationsView.swift)
     @State private var inbox = false
-    #if os(macOS)
-    /// The Mac's Settings are the app menu's window (Mac/MacSettings.swift), not a sheet
-    @Environment(\.openSettings) private var openSettings
-    @Environment(MacSettingsRoute.self) private var settingsRoute
-    #endif
 
     var body: some View {
         NavigationStack {
@@ -36,10 +31,6 @@ struct HubView: View {
             .onAppear { arrival.begin() }
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
             .scrollIndicators(.hidden)
-            #if os(macOS)
-            .searchable(text: $search.text, placement: .toolbar, prompt: t("ios.app.hub.search.prompt", "Search your apps"))
-            .onChange(of: search.text) { _, _ in search.changed(app) }
-            #endif
             .scrollDismissesKeyboard(.immediately)
             .refreshable { await today.load(app) }
             .background(Palette.bg.ignoresSafeArea())
@@ -59,19 +50,15 @@ struct HubView: View {
                 if r == "stepup" { try? await Task.sleep(for: .seconds(1)); _ = await StepUpPrompt.ask(title: "Confirm it's you", message: "Unlock the Mac screen\n\nEnter your OwnWing passcode. Next time, \(Biometry.name) will do.") }
             }
             #endif
-            #if os(iOS)
             .toolbar(.hidden, for: .navigationBar)
-            #endif
             // an app picked in Settings opens once the sheet has gone, so closing the app lands here
             .sheet(item: $settings, onDismiss: app.openPending) { s in SettingsScreen(path: s.path) }
             .task { await today.load(app) }
             .navigationDestination(isPresented: $inbox) { NotificationsScreen(appID: nil) }
-            #if os(iOS)
-            // the inbox asked for from elsewhere (a tapped summary alert); the Mac's window selects its sidebar item
+            // the inbox asked for from elsewhere (a tapped summary alert)
             .onChange(of: app.notifications.inboxRequests) { inbox = true }
-            // OwnWing's notifications: every 60 s while open, the counts and the alerts (the Mac's window runs it there)
+            // OwnWing's notifications: every 60 s while open, the counts and the alerts
             .task { await app.notifications.watch() }
-            #endif
         }
     }
 
@@ -83,12 +70,9 @@ struct HubView: View {
                 .arrive(0, 300, rise: 0)
             greeting
                 .padding(.top, 14)
-            // the Mac's search is the toolbar's field (below), as in Apple's Mac apps
-            if !Platform.isMac {
-                HubSearchField(search: search)
-                    .padding(.top, 22)
-                    .arrive(420, 420, rise: 12)
-            }
+            HubSearchField(search: search)
+                .padding(.top, 22)
+                .arrive(420, 420, rise: 12)
             Group {
                 if search.active {
                     HubSearchResults(search: search) { app.openFound(app: $0, url: $1, origin: $2, title: $3, subtitle: $4, kind: $5, openURL: openURL) }
@@ -123,22 +107,14 @@ struct HubView: View {
         .padding(.bottom, 32)
     }
 
-    /// OwnWing's Settings at a page: a sheet over Home on the iPhone, the Settings window on the Mac.
+    /// OwnWing's Settings at a page: a sheet over Home.
     func openSettingsPage(_ path: [SettingsPage]) {
-        #if os(macOS)
-        settingsRoute.open(path, with: openSettings)
-        #else
         settings = SettingsLaunch(path)
-        #endif
     }
 
-    /// The inbox: pushed here on the iPhone, the window's sidebar item on the Mac.
+    /// The inbox: pushed here.
     func openInbox() {
-        #if os(macOS)
-        app.notifications.showInbox()
-        #else
         inbox = true
-        #endif
     }
 
     /// An app by its id: its module, else its address in Safari.
@@ -162,7 +138,7 @@ struct HubView: View {
     var topRow: some View {
         HStack(alignment: .center, spacing: 12) {
             Text(HubClock.now().formatted(Date.FormatStyle().weekday(.wide).month(.wide).day().locale(I18n.locale)))
-                .font(.system(size: Metrics.type(15))).foregroundStyle(Palette.label2)
+                .font(.system(size: 15)).foregroundStyle(Palette.label2)
             Spacer(minLength: 8)
             // the inbox, with the unread count
             Button { Haptics.tap(); openInbox() } label: {
@@ -179,7 +155,7 @@ struct HubView: View {
                     // your own avatar is the accent, as on the web and Android
                     OwnWingAvatar(name: p.name, seed: p.sub, size: HubLayout.avatar, fill: Palette.accent)
                 } else {
-                    Image(systemName: "person.crop.circle.fill").font(.system(size: Metrics.type(36))).foregroundStyle(Palette.label3)
+                    Image(systemName: "person.crop.circle.fill").font(.system(size: 36)).foregroundStyle(Palette.label3)
                         .frame(width: HubLayout.avatar, height: HubLayout.avatar)
                 }
             }
@@ -199,11 +175,11 @@ struct HubView: View {
         let spoken = name.isEmpty ? line : h < 5 ? t("ios.app.hub.hello_night", "Good night, {name}", v) : h < 12 ? t("ios.app.hub.hello_morning", "Good morning, {name}", v) : h < 18 ? t("ios.app.hub.hello_afternoon", "Good afternoon, {name}", v) : t("ios.app.hub.hello_evening", "Good evening, {name}", v)
         // line height 1.05 (a 44 pt line is about 52 high on its own)
         return VStack(alignment: .leading, spacing: -6) {
-            Text(verbatim: line).font(.system(size: Metrics.type(44), weight: .regular))
+            Text(verbatim: line).font(.system(size: 44, weight: .regular))
                 .lineLimit(1).minimumScaleFactor(28.0 / 44)
                 .arrive(120, 560, rise: 20)
             if !name.isEmpty {
-                Text(verbatim: name).font(.system(size: Metrics.type(44), weight: .bold))
+                Text(verbatim: name).font(.system(size: 44, weight: .bold))
                     .lineLimit(1).minimumScaleFactor(28.0 / 44)
                     .arrive(220, 560, rise: 20)
             }
@@ -323,7 +299,7 @@ struct HomeMark: View {
     }
     let source: Source
     let size: CGFloat
-    @State private var image: PlatformImage?
+    @State private var image: UIImage?
     @State private var failed = false
 
     var shape: RoundedRectangle { RoundedRectangle(cornerRadius: size * 0.225, style: .continuous) }
@@ -337,7 +313,7 @@ struct HomeMark: View {
         case .image(let url, let color, let name):
             Group {
                 if let image {
-                    Image(platformImage: image).resizable().scaledToFill().frame(width: size, height: size).clipShape(shape)
+                    Image(uiImage: image).resizable().scaledToFill().frame(width: size, height: size).clipShape(shape)
                 } else if failed {
                     letter(color, name)
                 } else {
@@ -346,7 +322,7 @@ struct HomeMark: View {
             }
             .task(id: url) {
                 // a dev build's fixture is a file; a server's mark is public, no sign-in
-                let img = url.isFileURL ? PlatformImage(contentsOfFile: url.path) : await ImageLoader.shared.image(url, headers: [:], maxPixel: 180)
+                let img = url.isFileURL ? UIImage(contentsOfFile: url.path) : await ImageLoader.shared.image(url, headers: [:], maxPixel: 180)
                 image = img
                 failed = img == nil
             }
@@ -364,27 +340,25 @@ struct HomeMark: View {
     }
 }
 
-/// Home's measures: the iPhone's (home.md), and on the Mac a Mac app's (brand.md § 11): cards of radius 12, 14 inside,
-/// 12 apart, a 13 pt name under a 36 pt mark, 17 pt section titles, 20 between groups, a 32 pt avatar.
+/// Home's measures (home.md).
 enum HubLayout {
-    static let mac = AppleDevice.isMac
-    static let groupGap: CGFloat = mac ? 20 : 28
-    static let cardGap: CGFloat = mac ? Metrics.gap : 10
-    static let cardRadius: CGFloat = mac ? Metrics.cardRadius : 22
-    static let cardHeight: CGFloat = mac ? 88 : 104
-    static let cardMark: CGFloat = mac ? 36 : 44
-    static let cardTitle: CGFloat = mac ? 13 : 15
-    static let sectionTitle: CGFloat = mac ? 17 : 20
-    static let avatar: CGFloat = mac ? 32 : 40
+    static let groupGap: CGFloat = 28
+    static let cardGap: CGFloat = 10
+    static let cardRadius: CGFloat = 22
+    static let cardHeight: CGFloat = 104
+    static let cardMark: CGFloat = 44
+    static let cardTitle: CGFloat = 15
+    static let sectionTitle: CGFloat = 20
+    static let avatar: CGFloat = 40
     /// Today's short cards (the tall one is two of them and the gap)
-    static let todayHeight: CGFloat = mac ? 96 : 112
-    /// a card's small label and line: the Mac's 11 secondary, the iPhone's 13
-    static let small: CGFloat = mac ? 11 : 13
-    /// two app cards to a row on a phone, three from 600 wide, four in a Mac window's column from 620
-    static func columns(_ width: CGFloat) -> Int { width < 600 ? 2 : (mac && width >= 620 ? 4 : 3) }
+    static let todayHeight: CGFloat = 112
+    /// a card's small label and line
+    static let small: CGFloat = 13
+    /// two app cards to a row on a phone, three from 600 wide
+    static func columns(_ width: CGFloat) -> Int { width < 600 ? 2 : 3 }
 }
 
-/// A section's title on Home: 20 bold, primary (17 on the Mac).
+/// A section's title on Home: 20 bold, primary.
 struct HubSectionHead: View {
     let text: String
     var body: some View {

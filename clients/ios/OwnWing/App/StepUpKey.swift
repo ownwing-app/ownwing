@@ -19,7 +19,7 @@ final class StepUpKey {
         case noKey, cancelled
         var errorDescription: String? {
             switch self {
-            case .noKey: (AppleDevice.isMac ? t("ios.app.lock.no_key_mac", "This Mac has no OwnWing key yet. Sign in with your passcode once.") : t("ios.app.lock.no_key", "This iPhone has no OwnWing key yet. Sign in with your passcode once."))
+            case .noKey: t("ios.app.lock.no_key", "This iPhone has no OwnWing key yet. Sign in with your passcode once.")
             case .cancelled: t("ios.app.lock.cancelled", "{biometry} was cancelled.", ["biometry": Biometry.name])
             }
         }

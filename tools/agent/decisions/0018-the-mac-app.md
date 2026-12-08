@@ -1,10 +1,10 @@
 # 0018 · The Mac app: the iPhone's packages in a native macOS app
 
 Date: 2026-12-06 · Status: accepted (owner's request, 2026-12-06: "the full features as the other iOS,
-web and Android") · Amends: 0004 (the Apple app has two targets), 0011 (the Mac's sync app folds
-into it), `tools/agent/trees/ios.md`, `tools/agent/trees/desktop.md`
+web and Android"); superseded by 0021 (2026-12-08: the Mac app goes) · Amends: 0004 (the Apple app has two targets), 0011 (the Mac's sync app folds
+into it), `tools/agent/trees/ios.md`, tools/agent/trees/desktop.md
 
-Until now the Mac had only a sync app (a menu-bar app in `clients/desktop/` on the Rust engine,
+Until now the Mac had only a sync app (a menu-bar app in clients/desktop/ on the Rust engine,
 with a Finder File Provider). Every other system has the whole of OwnWing: Home and its search, Photos,
 Files, Notes, Calendar, Reminders, Contacts, the extensions, Settings, step-up. The Mac gets the same.
 
@@ -14,7 +14,7 @@ Files, Notes, Calendar, Reminders, Contacts, the extensions, Settings, step-up. 
   and `OwnWingMac` (macOS 26) from the same `OwnWingCore` package: every `<M>Core` and `<M>Feature`,
   `UICore`/`UIFeature` (extensions drawn from screen data), `OwnWingUI`, and the app shell's shared
   files in `clients/ios/OwnWing/App` (`AppModel`, sign-in, lock, Home, Settings, people, storage).
-  Only the frame is the Mac's own, in `clients/ios/Mac/`: one window per scene with a sidebar
+  Only the frame is the Mac's own, in clients/ios/Mac/: one window per scene with a sidebar
   (Home, the apps, the extensions), the toolbar and its search, menus with keyboard shortcuts (⌘1…
   for the apps, ⌘F search, ⌘N a new window), Settings in the app menu (⌘,), and a menu-bar item for
   an extension's live document (Pomodoro's timer) where the iPhone has a Live Activity.

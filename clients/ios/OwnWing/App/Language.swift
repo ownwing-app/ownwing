@@ -66,7 +66,7 @@ final class OwnWingLanguage {
 
     /// What the Language row shows.
     var summary: String {
-        source == .phone ? (AppleDevice.isMac ? t("ios.settings.language.same_iphone_mac", "Same as Mac") : t("ios.settings.language.same_iphone", "Same as iPhone")) : t("ios.settings.language.same_account", "Same as my OwnWing account")
+        source == .phone ? t("ios.settings.language.same_iphone", "Same as iPhone") : t("ios.settings.language.same_account", "Same as my OwnWing account")
     }
 }
 

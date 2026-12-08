@@ -24,7 +24,7 @@ Six folders at the top, nested by role (decision 0014): `apps/` and `extensions/
 ```
 apps/        auth photos files notes calendar contacts mcp
 extensions/  pomodoro (the example) schema  (+ an install's own, git-ignored)
-clients/     ios android (app/fastlane/: F-Droid's store text)  desktop installer
+clients/     ios android (app/fastlane/: F-Droid's store text)  installer
 packages/    contracts crates sdk
 docs/        *.md (user docs)  site/ (ownwing.app)  brand/  launch/
 tools/       scripts/ (agent ci release demo i18n ext-new.py)  i18n/  templates/  agent/
@@ -40,7 +40,6 @@ tools/       scripts/ (agent ci release demo i18n ext-new.py)  i18n/  templates/
 | `apps/contacts/` | Contacts: `server/` Rust, `web/` React + Vite | `trees/contacts.md` |
 | `packages/crates/` | Rust libraries several apps share: `packages/crates/dav` (CalDAV, CardDAV), `packages/crates/stack` (the stack's trust: `X-Real-IP` from the proxy only, the keys to `/internal/` routes; built by path, compose passes `packages/crates` as the `crates` build context) | `packages/crates/dav/README.md`, `packages/crates/stack/README.md` |
 | `clients/ios/` | The OwnWing iPhone app | `trees/ios.md` |
-| `clients/desktop/` | The Windows sync app on its Rust engine (the Mac's app is `clients/ios`'s `OwnWingMac`, decision 0018) | `trees/desktop.md` |
 | `packages/contracts/` | Shared response fixtures | `trees/contracts.md` |
 | `packages/contracts/ui/` | The adaptive UI's specification, schema and expression vectors | `trees/ui.md` |
 | `tools/scripts/agent/` | Agent helpers: `checks.sh` (local checks), `swift.sh` (Core tests in `swift:6.2-noble`), `cargo.sh` (Rust tests in `rust:1.100.0-trixie`), `mac.sh` (iOS steps on the Mac), `routes.sh` (every iPhone dev route, from the Swift matchers), `docs-paths.py` (paths the docs name exist), `config-docs.py` (`docs/configuration.md` ↔ `.env.example`) | memory `local-checks`, `ios-builds` |
@@ -77,7 +76,7 @@ test). Memory `local-checks`, `ios-builds`.
 | `extensions.yml` | `extensions/**`, `packages/sdk/**`, `tools/templates/**`, the generator | each extension's check areas (`checks.sh --extensions`, one job per area; `[macos]` ones on a Mac runner), every manifest (`./ownwing ext check`), `tools/scripts/agent/test-ext-new.sh` |
 | `photos.yml` | `apps/photos/**` | web lint + build; server `cargo test` in `rust:1.100.0-trixie` with libvips/ffmpeg |
 | `ownwing-id.yml` | `apps/auth/**`, `packages/contracts/auth/**` | web lint + build; server `cargo test` in `rust:1.100.0-trixie` and the test vectors up to date; the Docker image starts and serves `/signin` |
-| `release.yml` | a `v*.*.*` tag (or run by hand on a tag) | `prepare` (what builds, and why the rest skips), the checks and every image, then Android (signed APK), the iPhone and the Mac App Store (App Store Connect), the Mac's notarized `.dmg` with Sparkle, Windows' installer; the GitHub release with `SHA256SUMS`, `latest.json`, `appcast.xml` (`runbooks/release.md`) |
+| `release.yml` | a `v*.*.*` tag (or run by hand on a tag) | `prepare` (what builds, and why the rest skips), the checks and every image, then Android (signed APK) and the iPhone (App Store Connect); the GitHub release with `SHA256SUMS` and `latest.json` (`runbooks/release.md`) |
 | `i18n.yml` | `tools/i18n/**`, `tools/scripts/i18n/**`, the SDKs' i18n runtimes, OwnWing's web, extensions' `src/` | `tools/scripts/i18n/i18n.py check` and its unit tests |
 
 Files has no workflow. If runs come back, keep `ios.yml` path-filtered (macOS minutes cost 10× on

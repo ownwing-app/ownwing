@@ -59,8 +59,8 @@ public struct AppLauncher: View {
         return h
     }
 
-    /// a tile's mark: 62 on the iPhone, 48 in a Mac sheet
-    static let tile: CGFloat = AppleDevice.isMac ? 48 : 62
+    /// a tile's mark
+    static let tile: CGFloat = 62
 
     private let columns = [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14), GridItem(.flexible())]
 
@@ -71,17 +71,14 @@ public struct AppLauncher: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             HStack {
-                Text(t("ios.ui.your_apps", "Your apps")).font(.system(size: Metrics.type(22), weight: .bold)).tracking(-0.4)
+                Text(t("ios.ui.your_apps", "Your apps")).font(.system(size: 22, weight: .bold)).tracking(-0.4)
                 Spacer()
                 Button { dismiss() } label: {
-                    Image(systemName: "xmark").font(.system(size: Metrics.type(14), weight: .semibold)).frame(width: 32, height: 32)
+                    Image(systemName: "xmark").font(.system(size: 14, weight: .semibold)).frame(width: 32, height: 32)
                 }
                 .buttonStyle(.plain)
                 .background(.thinMaterial, in: Circle())
                 .accessibilityLabel(t("ios.ui.close", "Close"))
-                #if os(macOS)
-                .keyboardShortcut(.cancelAction)
-                #endif
             }
             head(t("ios.ui.ownwing_apps", "OwnWing apps"))
             LazyVGrid(columns: columns, spacing: 18) {
@@ -103,14 +100,8 @@ public struct AppLauncher: View {
         .padding(.top, 28)
         .padding(.bottom, 20)
         .frame(maxHeight: .infinity, alignment: .top)
-        #if os(macOS)
-        // a Mac sheet: its content's height, 460 wide; Escape closes it
-        .frame(width: 460)
-        .fixedSize(horizontal: false, vertical: true)
-        #else
         .presentationDetents([.height(height)])
         .presentationCornerRadius(32)
-        #endif
         .onAppear { shown = true }
     }
 
@@ -133,7 +124,7 @@ public struct AppLauncher: View {
                     .overlay(alignment: .bottomTrailing) {
                         if url != nil {
                             Image(systemName: "arrow.up.forward")
-                                .font(.system(size: Metrics.type(9), weight: .bold))
+                                .font(.system(size: 9, weight: .bold))
                                 .foregroundStyle(Palette.label2)
                                 .frame(width: 20, height: 20)
                                 .background(Palette.card, in: Circle())
@@ -141,7 +132,7 @@ public struct AppLauncher: View {
                                 .offset(x: 5, y: 5)
                         }
                     }
-                Text(title).font(.system(size: Metrics.type(13), weight: current ? .semibold : .medium)).foregroundStyle(.primary).lineLimit(1)
+                Text(title).font(.system(size: 13, weight: current ? .semibold : .medium)).foregroundStyle(.primary).lineLimit(1)
             }
             .scaleEffect(shown ? 1 : 0.6)
             .opacity(shown ? 1 : 0)

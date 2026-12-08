@@ -1,17 +1,17 @@
 ---
-// The Store's catalog: every app in the Store's index (src/data/store.json). The whole list is in the
+// The Community apps catalog: every app in the Community apps index (src/data/community-apps.json). The whole list is in the
 // HTML; the search box and the category chips are added by the script below and only hide cards.
 import Base from "../../layouts/Base.astro";
 import AppCard from "../../components/AppCard.astro";
-import { apps, categoryLabel } from "../../lib/store";
+import { apps, categoryLabel } from "../../lib/community-apps";
 
 const cats = [...new Set(apps.flatMap((a) => a.categories ?? []))].sort();
 ---
 
-<Base title="The OwnWing Store" description="Apps people built for their homes, open source: add one to your OwnWing in one command.">
+<Base title="Community apps" description="Apps people built for their homes, open source: add one to your OwnWing in one command.">
   <section class="head wrap">
-    <h1>The OwnWing Store</h1>
-    <p class="lede">Community apps for your OwnWing, built with a coding agent or by hand. Every one is open source, runs on your own server and keeps its data there. Add one with a single command.</p>
+    <h1>Community apps</h1>
+    <p class="lede">Apps people built for their homes, with a coding agent or by hand. Every one is open source, runs on your own server and keeps its data there. Add one with a single command.</p>
     <div class="tools" data-tools hidden>
       <label class="search">
         <span class="visually-hidden">Search apps</span>

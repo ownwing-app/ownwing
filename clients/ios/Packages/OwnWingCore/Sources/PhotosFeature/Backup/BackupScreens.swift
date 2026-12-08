@@ -1,4 +1,3 @@
-#if os(iOS)
 import SwiftUI
 import Photos
 import PhotosUI
@@ -62,7 +61,7 @@ struct BackupScreen: View {
                                 Label(t("ios.photos.deleted_in_ownwing_photos", "Deleted in OwnWing Photos"), systemImage: "trash.slash").foregroundStyle(PhotosTokens.ink)
                                 Spacer()
                                 Text("\(BackupText.count(backup.counts.gone))").monospacedDigit().foregroundStyle(PhotosTokens.ink3)
-                                Image(systemName: "chevron.forward").font(.system(size: Metrics.type(13), weight: .semibold)).foregroundStyle(PhotosTokens.ink3.opacity(0.7))
+                                Image(systemName: "chevron.forward").font(.system(size: 13, weight: .semibold)).foregroundStyle(PhotosTokens.ink3.opacity(0.7))
                             }
                             .contentShape(Rectangle())
                         }
@@ -214,13 +213,13 @@ struct BackupStatusCard: View {
                 HStack(spacing: 16) {
                     ZStack {
                         Ring(backup.counts.fraction, tint: backup.counts.failed > 0 ? PhotosTokens.danger : (backup.gate.canRun ? PhotosTokens.up : PhotosTokens.ink3), lineWidth: 6)
-                        Image(systemName: icon).font(.system(size: Metrics.type(20), weight: .semibold)).foregroundStyle(PhotosTokens.ink)
+                        Image(systemName: icon).font(.system(size: 20, weight: .semibold)).foregroundStyle(PhotosTokens.ink)
                             .symbolEffect(.pulse, isActive: backup.running)
                     }
                     .frame(width: 58, height: 58)
                     .animation(.spring(response: 0.35, dampingFraction: 1), value: backup.counts.fraction)
                     VStack(alignment: .leading, spacing: 3) {
-                        Text(status.title).font(.system(size: Metrics.type(18), weight: .semibold)).foregroundStyle(PhotosTokens.ink)
+                        Text(status.title).font(.system(size: 18, weight: .semibold)).foregroundStyle(PhotosTokens.ink)
                             .accessibilityIdentifier("backup.status")
                         Text(status.detail).font(PhotosType.meta).foregroundStyle(PhotosTokens.ink2)
                             .fixedSize(horizontal: false, vertical: true)
@@ -234,8 +233,8 @@ struct BackupStatusCard: View {
                         }
                         .frame(width: 34, height: 34).clipShape(RoundedRectangle(cornerRadius: PhotosTokens.rTile, style: .continuous))
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(name).font(.system(size: Metrics.type(14), weight: .medium)).lineLimit(1)
-                            Text(t("ios.photos.going_up_now", "Going up now")).font(.system(size: Metrics.type(12))).foregroundStyle(PhotosTokens.ink3)
+                            Text(name).font(.system(size: 14, weight: .medium)).lineLimit(1)
+                            Text(t("ios.photos.going_up_now", "Going up now")).font(.system(size: 12)).foregroundStyle(PhotosTokens.ink3)
                         }
                         Spacer()
                         ProgressView().controlSize(.small)
@@ -294,7 +293,7 @@ struct BackupOnboarding: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
-                    Image(systemName: "photo.badge.arrow.down.fill").font(.system(size: Metrics.type(44), weight: .semibold)).foregroundStyle(PhotosTokens.ink)
+                    Image(systemName: "photo.badge.arrow.down.fill").font(.system(size: 44, weight: .semibold)).foregroundStyle(PhotosTokens.ink)
                     Text(t("ios.photos.back_up_this_iphone_to", "Back up this iPhone to OwnWing Photos")).font(PhotosType.title).tracking(PhotosType.titleTracking)
                     VStack(alignment: .leading, spacing: 14) {
                         point("externaldrive", t("ios.photos.your_photos_and_videos_go", "Your photos and videos go to your own server, full quality, as they are in Photos."))
@@ -411,7 +410,7 @@ struct BackupIssuesScreen: View {
                     ForEach(backup.skippedByYou) { i in
                         HStack(spacing: 12) {
                             BackupThumb(backup: backup, key: i.id)
-                            Text(i.name).font(.system(size: Metrics.type(15), weight: .medium)).lineLimit(1)
+                            Text(i.name).font(.system(size: 15, weight: .medium)).lineLimit(1)
                             Spacer()
                             Button(t("ios.photos.back_up", "Back up")) { backup.backUpAgain(i) }.buttonStyle(.borderless)
                         }
@@ -443,7 +442,7 @@ struct BackupIssueRow: View {
         HStack(alignment: .top, spacing: 12) {
             BackupThumb(backup: backup, key: issue.id)
             VStack(alignment: .leading, spacing: 3) {
-                Text(issue.name).font(.system(size: Metrics.type(15), weight: .medium)).lineLimit(1)
+                Text(issue.name).font(.system(size: 15, weight: .medium)).lineLimit(1)
                 Text(issue.reason).font(.footnote).foregroundStyle(PhotosTokens.ink2).lineLimit(2)
                 if issue.nextTry > Date() && issue.kind != .gone {
                     Text(t("ios.photos.tries_again", "Tries again {when}", ["when": issue.nextTry.formatted(.relative(presentation: .named).locale(I18n.locale))])).font(.caption).foregroundStyle(PhotosTokens.ink3)
@@ -455,7 +454,7 @@ struct BackupIssueRow: View {
                     Button(role: f == .skip || f == .remove ? .destructive : nil) { Task { await backup.fix(f, [issue]) } } label: { Label(f.label, systemImage: f.symbol) }
                 }
             } label: {
-                Text(t("ios.photos.fix", "Fix")).font(.system(size: Metrics.type(14), weight: .semibold))
+                Text(t("ios.photos.fix", "Fix")).font(.system(size: 14, weight: .semibold))
                     .padding(.horizontal, 14).frame(minHeight: 32)
                     .foregroundStyle(PhotosTokens.ink)
                     .background(PhotosTokens.surface2, in: Capsule())
@@ -541,7 +540,7 @@ struct LocalTile: View {
             .clipped()
             .overlay(alignment: .bottomTrailing) {
                 if let b = badge {
-                    Image(systemName: b.0).font(.system(size: Metrics.type(11), weight: .bold)).foregroundStyle(.white)
+                    Image(systemName: b.0).font(.system(size: 11, weight: .bold)).foregroundStyle(.white)
                         .padding(4).background(b.1, in: Circle()).padding(4)
                 }
             }
@@ -587,7 +586,7 @@ struct DeletedInPhotosSheet: View {
                 VStack(alignment: .leading, spacing: 20) {
                     VStack(alignment: .leading, spacing: 10) {
                         Image(systemName: "trash.slash")
-                            .font(.system(size: Metrics.type(24), weight: .semibold))
+                            .font(.system(size: 24, weight: .semibold))
                             .foregroundStyle(style.accent.ink)
                             .frame(width: 56, height: 56)
                             .background(style.accent.accent, in: Circle())
@@ -601,7 +600,7 @@ struct DeletedInPhotosSheet: View {
                             FreeUpThumb(key: p.id)
                                 .overlay(alignment: .bottomLeading) {
                                     Text(p.inTrash ? t("ios.photos.in_trash", "In trash") : t("ios.photos.deleted", "Deleted"))
-                                        .font(.system(size: Metrics.type(10), weight: .semibold))
+                                        .font(.system(size: 10, weight: .semibold))
                                         .foregroundStyle(.white)
                                         .padding(.horizontal, 6).padding(.vertical, 2)
                                         .background(.black.opacity(0.55), in: Capsule())
@@ -714,13 +713,13 @@ struct BackupHomePill: View {
     func pill(icon: String, title: String, detail: String) -> some View {
         NavigationLink(value: PhotosRoute.backup) {
             HStack(spacing: 12) {
-                Image(systemName: icon).font(.system(size: Metrics.type(18), weight: .semibold)).foregroundStyle(PhotosTokens.ink)
+                Image(systemName: icon).font(.system(size: 18, weight: .semibold)).foregroundStyle(PhotosTokens.ink)
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(title).font(.system(size: Metrics.type(15), weight: .semibold)).foregroundStyle(PhotosTokens.ink)
-                    Text(detail).font(.system(size: Metrics.type(12.5))).foregroundStyle(PhotosTokens.ink2)
+                    Text(title).font(.system(size: 15, weight: .semibold)).foregroundStyle(PhotosTokens.ink)
+                    Text(detail).font(.system(size: 12.5)).foregroundStyle(PhotosTokens.ink2)
                 }
                 Spacer(minLength: 6)
-                Image(systemName: "chevron.forward").font(.system(size: Metrics.type(12), weight: .semibold)).foregroundStyle(PhotosTokens.ink3)
+                Image(systemName: "chevron.forward").font(.system(size: 12, weight: .semibold)).foregroundStyle(PhotosTokens.ink3)
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
@@ -824,10 +823,9 @@ struct BackupSettingsRow: View {
         SettingLabel(t("ios.photos.backup", "Backup"), subtitle: st.title) {
             ZStack {
                 Ring(backup.counts.fraction, tint: backup.gate.canRun ? PhotosTokens.up : PhotosTokens.ink3, lineWidth: 3)
-                Image(systemName: "arrow.up").font(.system(size: Metrics.type(11), weight: .bold))
+                Image(systemName: "arrow.up").font(.system(size: 11, weight: .bold))
             }
             .frame(width: 29, height: 29)
         }
     }
 }
-#endif

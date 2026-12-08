@@ -56,7 +56,7 @@ struct MonthView: View {
                     .background(Circle().fill(today ? CalTokens.accent : selected ? Palette.card2 : .clear))
                 ForEach(events.prefix(3), id: \.key) { e in
                     Text(e.title.isEmpty ? t("ios.calendar.untitled", "New event") : e.title)
-                        .font(.system(size: Metrics.type(10), weight: .medium))
+                        .font(.system(size: 10, weight: .medium))
                         .lineLimit(1)
                         .padding(.horizontal, 3)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -64,7 +64,7 @@ struct MonthView: View {
                         .background(RoundedRectangle(cornerRadius: 3).fill(e.allDay ? model.color(e) : model.color(e).opacity(0.12)))
                 }
                 if events.count > 3 {
-                    Text(t("ios.calendar.more", "+{n} more", ["n": events.count - 3])).font(.system(size: Metrics.type(9))).foregroundStyle(Palette.ink3)
+                    Text(t("ios.calendar.more", "+{n} more", ["n": events.count - 3])).font(.system(size: 9)).foregroundStyle(Palette.ink3)
                 }
                 Spacer(minLength: 0)
             }
@@ -77,103 +77,6 @@ struct MonthView: View {
     }
 }
 
-#if os(macOS)
-/// The month on the Mac, as Calendar draws it: the weeks fill the window, thin lines between the days, each day's
-/// number at its cell's top trailing corner (today's in the accent's circle), its first events as 11 pt chips; a
-/// click on an event opens it, a click on a day picks it, a second click opens the day.
-struct MacMonthView: View {
-    @Environment(CalendarModel.self) private var model
-    @State private var picked: Date?
-
-    var body: some View {
-        let cal = model.cal
-        let weeks = CalLayout.month(model.focus, calendar: cal)
-        let month = cal.component(.month, from: model.focus)
-        VStack(spacing: 0) {
-            HStack(spacing: 0) {
-                ForEach(weeks.first ?? [], id: \.self) { d in
-                    Text(CalFormat.string(d, "EEE")).font(.subheadline).foregroundStyle(Palette.ink3)
-                        .frame(maxWidth: .infinity, alignment: .trailing).padding(.trailing, 8)
-                }
-            }
-            .padding(.bottom, 4)
-            Divider()
-            GeometryReader { g in
-                let rowHeight = g.size.height / CGFloat(max(weeks.count, 1))
-                let fits = max(0, Int((rowHeight - 26) / 17))
-                // a timed event's time beside its title when the day is wide enough for both
-                let showTime = g.size.width / 7 >= 150
-                VStack(spacing: 0) {
-                    ForEach(weeks, id: \.self) { week in
-                        HStack(spacing: 0) {
-                            ForEach(Array(week.enumerated()), id: \.element) { i, d in
-                                cell(d, inMonth: cal.component(.month, from: d) == month, fits: fits, showTime: showTime, cal: cal)
-                                if i < week.count - 1 { Divider() }
-                            }
-                        }
-                        .frame(height: rowHeight)
-                        Divider()
-                    }
-                }
-            }
-        }
-    }
-
-    func cell(_ d: Date, inMonth: Bool, fits: Int, showTime: Bool, cal: Calendar) -> some View {
-        let events = model.events(on: d)
-        let today = cal.isDateInToday(d)
-        let selected = picked.map { cal.isDate($0, inSameDayAs: d) } ?? false
-        let shown = events.count > fits ? max(0, fits - 1) : events.count
-        return VStack(alignment: .leading, spacing: 2) {
-            Text(CalFormat.dayNumber(d))
-                .font(.body.weight(today ? .semibold : .regular)).monospacedDigit()
-                .foregroundStyle(today ? Color.white : inMonth ? Palette.ink : Palette.ink3)
-                .padding(.horizontal, 5).frame(minWidth: 22, minHeight: 20)
-                .background(Capsule().fill(today ? CalTokens.accent : .clear))
-                .frame(maxWidth: .infinity, alignment: .trailing)
-            ForEach(events.prefix(shown), id: \.key) { e in
-                Button { model.path.append(.event(e)) } label: { chip(e, showTime: showTime, cal: cal) }
-                    .buttonStyle(.plain)
-            }
-            if events.count > shown {
-                Text(t("ios.calendar.more", "+{n} more", ["n": events.count - shown])).font(.subheadline).foregroundStyle(Palette.ink3)
-                    .padding(.leading, 4)
-            }
-            Spacer(minLength: 0)
-        }
-        .padding(4)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(selected ? Palette.card2.opacity(0.7) : .clear)
-        .contentShape(Rectangle())
-        .onTapGesture { if selected { model.openDay(d) } else { picked = d } }
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel(CalFormat.day(d))
-    }
-
-    /// An event in a day: an all-day one as a filled bar; a timed one as its colour's dot, its title and its time.
-    func chip(_ e: CalEvent, showTime: Bool, cal: Calendar) -> some View {
-        let color = model.color(e)
-        let title = e.title.isEmpty ? t("ios.calendar.untitled", "New event") : e.title
-        return HStack(spacing: 4) {
-            if e.allDay {
-                Text(title).foregroundStyle(.white).lineLimit(1)
-            } else {
-                Circle().fill(color).frame(width: 6, height: 6)
-                Text(title).foregroundStyle(Palette.ink).lineLimit(1)
-                if showTime {
-                    Spacer(minLength: 2)
-                    Text(CalFormat.time(e.startDate(cal))).foregroundStyle(Palette.ink3).lineLimit(1).monospacedDigit()
-                }
-            }
-        }
-        .font(.subheadline)
-        .padding(.horizontal, 4).frame(height: 15)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(RoundedRectangle(cornerRadius: 3).fill(e.allDay ? color : .clear))
-        .contentShape(Rectangle())
-    }
-}
-#endif
 
 /// One day's events as rows (under the month, and in the list).
 struct DayList: View {
@@ -217,14 +120,8 @@ struct EventRow: View {
                 }
                 if event.repeats { Image(systemName: "repeat").font(.caption).foregroundStyle(Palette.ink3) }
             }
-            #if os(macOS)
-            // a Mac list's two-line row (13 pt over 11 pt), no card around it
-            .padding(.vertical, 3)
-            .contentShape(Rectangle())
-            #else
             .padding(12)
             .background(Palette.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-            #endif
         }
         .buttonStyle(.plain)
     }
@@ -249,7 +146,7 @@ struct CalTimeline: View {
                     ForEach(days, id: \.self) { d in
                         Button { model.openDay(d) } label: {
                             VStack(spacing: 2) {
-                                Text(AppleDevice.isMac ? CalFormat.string(d, "EEE") : CalFormat.weekdayShort(d)).font(.caption2).foregroundStyle(Palette.ink3)
+                                Text(CalFormat.weekdayShort(d)).font(.caption2).foregroundStyle(Palette.ink3)
                                 Text(CalFormat.dayNumber(d)).font(.subheadline.weight(.semibold))
                                     .foregroundStyle(cal.isDateInToday(d) ? Color.white : Palette.ink)
                                     .frame(width: 28, height: 28)
@@ -275,8 +172,6 @@ struct CalTimeline: View {
                             Color.clear.frame(width: Self.gutter)
                             ForEach(Array(days.enumerated()), id: \.element) { i, d in
                                 DayColumn(day: d, index: i, count: days.count)
-                                    // the Mac's week: a thin line between the days, as Calendar's
-                                    .overlay(alignment: .leading) { if AppleDevice.isMac && days.count > 1 { Rectangle().fill(.separator).frame(width: 1) } }
                             }
                         }
                     }
@@ -295,7 +190,7 @@ struct CalTimeline: View {
         VStack(spacing: 0) {
             ForEach(0..<24, id: \.self) { h in
                 HStack(alignment: .top, spacing: 4) {
-                    Text(hourLabel(h)).font(.system(size: Metrics.type(10))).foregroundStyle(Palette.ink3).frame(width: Self.gutter - 4, alignment: .trailing).offset(y: -6)
+                    Text(hourLabel(h)).font(.system(size: 10)).foregroundStyle(Palette.ink3).frame(width: Self.gutter - 4, alignment: .trailing).offset(y: -6)
                     VStack { Divider() }
                 }
                 .frame(height: Self.hour, alignment: .top)
@@ -313,12 +208,12 @@ struct CalTimeline: View {
         let all = days.map { d in model.events(on: d).filter(\.allDay) }
         if all.contains(where: { !$0.isEmpty }) {
             HStack(alignment: .top, spacing: 0) {
-                Text(t("ios.calendar.all_day", "All day")).font(.system(size: Metrics.type(9))).foregroundStyle(Palette.ink3).frame(width: Self.gutter)
+                Text(t("ios.calendar.all_day", "All day")).font(.system(size: 9)).foregroundStyle(Palette.ink3).frame(width: Self.gutter)
                 ForEach(Array(days.enumerated()), id: \.offset) { i, _ in
                     VStack(spacing: 2) {
                         ForEach(all[i], id: \.key) { e in
                             Button { model.path.append(.event(e)) } label: {
-                                Text(e.title).font(.system(size: Metrics.type(11), weight: .medium)).lineLimit(1).foregroundStyle(.white)
+                                Text(e.title).font(.system(size: 11, weight: .medium)).lineLimit(1).foregroundStyle(.white)
                                     .padding(.horizontal, 4).padding(.vertical, 2)
                                     .frame(maxWidth: .infinity, alignment: .leading)
                                     .background(RoundedRectangle(cornerRadius: 4).fill(model.color(e)))
@@ -369,27 +264,6 @@ struct AgendaView: View {
 
     var body: some View {
         let days = CalLayout.agenda(model.shown, from: model.focus, days: 31, calendar: model.cal)
-        #if os(macOS)
-        // the Mac's list: a full-width list, each day a section header in small secondary type
-        List {
-            ForEach(days, id: \.day) { d in
-                Section {
-                    ForEach(d.events, id: \.key) { e in EventRow(event: e) }
-                } header: {
-                    Text(CalFormat.day(d.day))
-                        .foregroundStyle(model.cal.isDateInToday(d.day) ? CalTokens.accentText : Palette.ink3)
-                }
-            }
-        }
-        .listStyle(.inset)
-        .scrollContentBackground(.hidden) // the calendar's background under the header and the list alike
-        .measuresArrivingSections(empty: days.isEmpty)
-        .overlay {
-            if days.isEmpty && !model.events(in: model.visibleRange).isLoading {
-                MessageView(symbol: "calendar", title: t("ios.calendar.list_empty", "Nothing in the next month"))
-            }
-        }
-        #else
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 18) {
                 if days.isEmpty && !model.events(in: model.visibleRange).isLoading {
@@ -406,7 +280,6 @@ struct AgendaView: View {
             }
             .padding(16)
         }
-        #endif
     }
 }
 
@@ -491,14 +364,14 @@ struct DayColumn: View {
         let color = model.color(e)
         VStack(alignment: .leading, spacing: 1) {
             if let live, bottom - top < 40 {
-                Text("\(e.title) \(CalFormat.range(live.start, live.end))").font(.system(size: Metrics.type(10), weight: .semibold)).lineLimit(1)
+                Text("\(e.title) \(CalFormat.range(live.start, live.end))").font(.system(size: 10, weight: .semibold)).lineLimit(1)
             } else {
-                Text(e.title).font(.system(size: Metrics.type(11), weight: .semibold)).lineLimit(2).minimumScaleFactor(0.75)
+                Text(e.title).font(.system(size: 11, weight: .semibold)).lineLimit(2).minimumScaleFactor(0.75)
             }
             if let live, bottom - top >= 40 {
-                Text(CalFormat.range(live.start, live.end)).font(.system(size: Metrics.type(10), weight: .medium)).lineLimit(1).minimumScaleFactor(0.8)
+                Text(CalFormat.range(live.start, live.end)).font(.system(size: 10, weight: .medium)).lineLimit(1).minimumScaleFactor(0.8)
             } else if live == nil, m.end - m.start >= 45 {
-                Text(CalFormat.time(e.startDate(cal))).font(.system(size: Metrics.type(10))).lineLimit(1).minimumScaleFactor(0.8)
+                Text(CalFormat.time(e.startDate(cal))).font(.system(size: 10)).lineLimit(1).minimumScaleFactor(0.8)
             }
         }
         .foregroundStyle(color)
@@ -631,7 +504,7 @@ struct DayColumn: View {
         let f = CalDrag.frame(start: t.start, end: t.end, day: day, calendar: cal)
         return RoundedRectangle(cornerRadius: 5).fill(CalTokens.accent.opacity(0.22))
             .overlay(alignment: .topLeading) {
-                Text(CalFormat.range(t.start, t.end)).font(.system(size: Metrics.type(10), weight: .semibold)).foregroundStyle(CalTokens.accent).padding(4)
+                Text(CalFormat.range(t.start, t.end)).font(.system(size: 10, weight: .semibold)).foregroundStyle(CalTokens.accent).padding(4)
             }
             .overlay(alignment: .bottom) { Circle().fill(CalTokens.accent).frame(width: 10, height: 10).offset(y: 5) }
             .overlay(RoundedRectangle(cornerRadius: 5).stroke(CalTokens.accent, lineWidth: 1.5))

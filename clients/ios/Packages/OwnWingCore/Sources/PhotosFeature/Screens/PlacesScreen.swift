@@ -52,7 +52,7 @@ struct PlacesScreen: View {
 
             if let n = points.value?.count {
                 Text(n == 0 ? t("ios.photos.no_photos_with_place", "No photos with a place yet") : t("ios.photos.photos_with_place", "{photos} with a place", ["photos": PhotosFormat.count(n, "photo")]))
-                    .font(.system(size: Metrics.type(13), weight: .semibold))
+                    .font(.system(size: 13, weight: .semibold))
                     .padding(.horizontal, 14).frame(height: 34)
                     .glassEffect(.regular, in: Capsule())
                     .padding(.top, 8)
@@ -156,7 +156,7 @@ struct PlacesScreen: View {
                 .overlay(alignment: .topTrailing) {
                     if count > 1 {
                         Text(count >= 1000 ? "\(count / 1000)k" : PhotosFormat.number(count))
-                            .font(.system(size: Metrics.type(11.5), weight: .bold)).monospacedDigit()
+                            .font(.system(size: 11.5, weight: .bold)).monospacedDigit()
                             .padding(.horizontal, 6).frame(minWidth: 22, minHeight: 22)
                             .foregroundStyle(accent.ink)
                             .background(accent.accent, in: Capsule())

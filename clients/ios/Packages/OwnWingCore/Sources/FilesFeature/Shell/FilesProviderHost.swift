@@ -1,4 +1,5 @@
 import FileProvider
+import UIKit
 import OwnWingCore
 import OwnWingUI
 import FilesCore
@@ -26,7 +27,7 @@ public enum FilesProviderHost {
             return
         }
         let url = await api.client.baseURL
-        let device = await Platform.deviceName
+        let device = await UIDevice.current.name
         let link = FilesProviderLink(url: url, token: token, sub: person, username: username, device: device)
         // someone else's drive was in the Files app: it goes first
         if let before = defaults.string(forKey: sub), before != person { try? await NSFileProviderManager.remove(domain) }

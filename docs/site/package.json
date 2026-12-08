@@ -4,9 +4,9 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "predev": "node scripts/brand.mjs && node scripts/store.mjs",
+    "predev": "node scripts/brand.mjs && node scripts/community-apps.mjs",
     "dev": "astro dev --port 4321",
-    "prebuild": "node scripts/brand.mjs && node scripts/store.mjs",
+    "prebuild": "node scripts/brand.mjs && node scripts/community-apps.mjs",
     "build": "astro build",
     "preview": "astro preview --port 4321"
   },

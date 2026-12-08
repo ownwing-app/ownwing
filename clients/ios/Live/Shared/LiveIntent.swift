@@ -5,14 +5,7 @@ import AppIntents
 
 /// One control of a live activity (packages/contracts/ui/README.md § 2.2 `activity.actions`): the app calls `path` on
 /// the extension with `method` and `body`, its session and `X-OwnWing-UI: 1`, then fetches the live document again.
-#if os(iOS)
-public typealias OwnWingLiveIntentKind = LiveActivityIntent
-#else
-// the Mac's menu bar item runs it in the app itself (Mac/MacLive.swift): a plain App Intent
-public typealias OwnWingLiveIntentKind = AppIntent
-#endif
-
-public struct OwnWingLiveControlIntent: OwnWingLiveIntentKind {
+public struct OwnWingLiveControlIntent: LiveActivityIntent {
     public static let title: LocalizedStringResource = "Live activity control"
     public static let isDiscoverable = false
 

@@ -21,7 +21,8 @@ The stack (`compose.yaml`, `Caddyfile`, the `./ownwing` CLI) puts them behind Ca
 published port: `trees/stack.md`. The stack is the only way they run; each app reads its machine's
 settings from variables (`design/ownwing.md` § The configuration contract).
 
-The iPhone app is `clients/ios/` (XcodeGen `project.yml`, core modules in `clients/ios/Packages/OwnWingCore`, each
+The clients are the web apps, the iPhone app and the Android app (decision 0021); a computer uses the
+web apps and mounts Files over WebDAV at `files.<domain>/dav/` (`docs/computers.md`). The iPhone app is `clients/ios/` (XcodeGen `project.yml`, core modules in `clients/ios/Packages/OwnWingCore`, each
 extension's module in its own `extensions/<id>/ios` package). Response shapes shared by web and
 iPhone live in `packages/contracts/<app>/` (an extension's in `extensions/<id>/contract/`); the Swift tests
 decode them. One name per thing, in code, wire and data alike: `design/names.md` maps the old ones.
@@ -45,7 +46,7 @@ decode them. One name per thing, in code, wire and data alike: `design/names.md`
 
 OwnWing keeps each person's notifications (`<data>/id/notifications/<sub>.json`); the apps post to
 `http://id:3000/internal/notifications` (core apps with OwnWing's internal key, extensions known by
-their address), each app's own web page reads through its server, the phones and the Mac ask OwnWing.
+their address), each app's own web page reads through its server, the phones ask OwnWing.
 Alerts come from polling and background refresh, no push keys. Contract
 `packages/contracts/notifications/README.md`, ADR 0019, screens `ownwing-design` › `references/notifications.md`.
 
@@ -91,7 +92,7 @@ extensions/<id>/        any other extension: its own AGENTS.md, .agents/, contra
 clients/                what runs on people's devices
   ios/                  the iPhone app: project.yml (XcodeGen) + Packages/OwnWingCore (core modules)
   android/              the Android app (Kotlin, Compose); app/fastlane/ its store text for F-Droid
-  desktop/              the Windows sync app on its Rust engine (the Mac: clients/ios, OwnWingMac)
+
   installer/            npx ownwing
 packages/               what apps, extensions and clients share
   contracts/            JSON each core server answers, per app; decoded by the Swift and Kotlin tests

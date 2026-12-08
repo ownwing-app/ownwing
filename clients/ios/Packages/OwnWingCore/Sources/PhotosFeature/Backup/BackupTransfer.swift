@@ -1,4 +1,3 @@
-#if os(iOS)
 import Foundation
 import CryptoKit
 import PhotosCore
@@ -170,4 +169,3 @@ enum APIClientMessage {
         (try? JSONSerialization.jsonObject(with: d) as? [String: Any])?["error"] as? String
     }
 }
-#endif

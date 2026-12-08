@@ -21,7 +21,7 @@ public struct SignInScreen<Fields: View>: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 Image(systemName: module.symbol)
-                    .font(.system(size: Metrics.type(26), weight: .semibold))
+                    .font(.system(size: 26, weight: .semibold))
                     .frame(width: 56, height: 56)
                     .foregroundStyle(module.style.accentInk)
                     .background(module.style.gradient, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
@@ -34,12 +34,12 @@ public struct SignInScreen<Fields: View>: View {
                     Label(error, systemImage: "exclamationmark.circle.fill").font(.footnote).foregroundStyle(Palette.danger)
                 }
                 Button(action: submit) {
-                    if busy { ProgressView().tint(Palette.primaryInk).controlSize(AppleDevice.isMac ? .small : .regular) } else { Text(actionTitle) }
+                    if busy { ProgressView().tint(Palette.primaryInk).controlSize(.regular) } else { Text(actionTitle) }
                 }
-                .primaryActionButton()
+                .buttonStyle(PrimaryButtonStyle())
                 .disabled(!canSubmit || busy)
-                .opacity(canSubmit || AppleDevice.isMac ? 1 : 0.5)
-                Text((AppleDevice.isMac ? t("ios.ui.sign_in_note_mac", "OwnWing keeps the session in this Mac's keychain. Change the server address in Settings.") : t("ios.ui.sign_in_note", "OwnWing keeps the session in this iPhone's keychain. Change the server address in Settings.")))
+                .opacity(canSubmit ? 1 : 0.5)
+                Text(t("ios.ui.sign_in_note", "OwnWing keeps the session in this iPhone's keychain. Change the server address in Settings."))
                     .font(.footnote).foregroundStyle(Palette.label2)
             }
             .padding(20)
@@ -48,23 +48,12 @@ public struct SignInScreen<Fields: View>: View {
     }
 }
 
-/// A labelled field in the sign-in card: the iPhone's 48 pt well; on the Mac the system's rounded field (large) under
-/// its label, as the Mac's own sign-in sheets draw them.
+/// A labelled field in the sign-in card: a 48 pt well.
 public struct FieldRow<Field: View>: View {
     let label: String
     let field: Field
     public init(_ label: String, @ViewBuilder field: () -> Field) { self.label = label; self.field = field() }
     public var body: some View {
-        #if os(macOS)
-        VStack(alignment: .leading, spacing: 4) {
-            Text(label).font(.callout.weight(.medium)).foregroundStyle(Palette.label2)
-            field
-                .font(.body)
-                .textFieldStyle(.roundedBorder)
-                .controlSize(.large)
-                .tint(Palette.accent)
-        }
-        #else
         VStack(alignment: .leading, spacing: 6) {
             Text(label).font(.footnote.weight(.medium)).foregroundStyle(Palette.label2)
             field
@@ -74,6 +63,5 @@ public struct FieldRow<Field: View>: View {
                 .frame(minHeight: 48)
                 .background(Palette.card2, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         }
-        #endif
     }
 }

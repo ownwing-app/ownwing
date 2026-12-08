@@ -45,8 +45,6 @@ In scope: the code in this repository.
   left weak or readable, a port opened that shouldn't be, a backup readable by others).
 - **The phone apps** (`clients/ios/`, `clients/android/`): how they keep tokens, verify servers and
   handle step-up.
-- **The Mac and Windows sync apps** (`clients/desktop/`): how they keep the sign-in, and how they
-  handle files on disk.
 - **The installer** (`clients/installer/`, `npx ownwing`): what it fetches and runs.
 - **The SDKs** (`packages/sdk/`): token and event verification.
 

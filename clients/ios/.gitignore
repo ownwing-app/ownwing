@@ -14,5 +14,3 @@ Config.xcconfig
 FileProvider/Info.plist
 ShareExtension/Info.plist
 Live/Widget/Info.plist
-Mac/Info.plist
-Mac/FileProvider-Info.plist

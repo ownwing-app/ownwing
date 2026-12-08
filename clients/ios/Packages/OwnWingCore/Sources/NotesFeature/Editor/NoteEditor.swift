@@ -10,7 +10,6 @@ import NotesCore
 struct NoteEditorScreen: View {
     @Environment(NotesModel.self) private var model
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.notesCloseNote) private var closeNote
     let noteID: String
     @State private var editor: NoteEditorModel?
     @FocusState private var focus: UUID?
@@ -77,10 +76,6 @@ struct NoteEditorScreen: View {
         }
         .onChange(of: focus) { _, id in if id != nil { editor.editing = id } }
         .toolbar { readyToolbar(editor) }
-        #if os(macOS)
-        // the note's title is the window's (the toolbar's centre holds the app's tabs)
-        .navigationTitle({ let title = NotesRules.title(editor.blocks); return title.isEmpty ? t("ios.notes.untitled", "New note") : title }())
-        #endif
         .fullScreenCover(isPresented: $scanning) {
             DocumentScanner { pages in
                 scanning = false
@@ -97,7 +92,7 @@ struct NoteEditorScreen: View {
             Task {
                 var data: [Data] = []
                 for i in items {
-                    if let d = try? await i.loadTransferable(type: Data.self), let img = PlatformImage(data: d), let jpg = img.jpegData(compressionQuality: 0.85) { data.append(jpg) }
+                    if let d = try? await i.loadTransferable(type: Data.self), let img = UIImage(data: d), let jpg = img.jpegData(compressionQuality: 0.85) { data.append(jpg) }
                 }
                 await editor.addPictures(data, after: focus, prefix: t("ios.notes.photo.name", "Photo"))
             }
@@ -106,7 +101,7 @@ struct NoteEditorScreen: View {
             Button(t("ios.notes.trash", "Trash"), role: .destructive) {
                 Task {
                     if let s = editor.summary { await model.trash(s) }
-                    if let closeNote { closeNote() } else { dismiss() }
+                    dismiss()
                 }
             }
         }
@@ -114,12 +109,10 @@ struct NoteEditorScreen: View {
 
     @ToolbarContentBuilder
     func readyToolbar(_ editor: NoteEditorModel) -> some ToolbarContent {
-            #if os(iOS)
             ToolbarItem(placement: .principal) {
                 let title = NotesRules.title(editor.blocks)
                 Text(title.isEmpty ? t("ios.notes.untitled", "New note") : title).font(.headline).lineLimit(1)
             }
-            #endif
             ToolbarItemGroup(placement: .topBarTrailing) {
                 if !editor.peers.isEmpty { PeersView(peers: editor.peers) }
                 menu(editor)
@@ -137,7 +130,7 @@ struct NoteEditorScreen: View {
         let text: String? = {
             if !editor.canEdit { return t("ios.notes.view_only", "You can view this note") }
             if editor.saving { return t("ios.notes.saving", "Saving…") }
-            if editor.waiting { return (AppleDevice.isMac ? t("ios.notes.waiting_mac", "Saved on this Mac · waiting for your server") : t("ios.notes.waiting", "Saved on this iPhone · waiting for your server")) }
+            if editor.waiting { return t("ios.notes.waiting", "Saved on this iPhone · waiting for your server") }
             return editor.summary.map { NotesFormat.long($0.updated) }
         }()
         if let text {
@@ -487,7 +480,7 @@ struct LockedNoteView: View {
     let unlock: () -> Void
     var body: some View {
         VStack(spacing: 16) {
-            Image(systemName: "lock.fill").font(.system(size: Metrics.type(30), weight: .semibold))
+            Image(systemName: "lock.fill").font(.system(size: 30, weight: .semibold))
                 .foregroundStyle(NotesTokens.accentText)
                 .frame(width: 64, height: 64)
                 .background(NotesTokens.accentSoft, in: Circle())

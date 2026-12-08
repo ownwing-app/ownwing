@@ -13,8 +13,8 @@
 //
 // --record keeps every JSON answer to a GET under /api/ (screens and the data they read) in a recording
 // file, at the address the page asked for; --replay answers from such a file with no extension running
-// (writes answer {}, the event stream stays open and quiet). The Store listing's pictures are drawn this
-// way on the web, the iPhone and Android from one recording (tools/scripts/store-listing/).
+// (writes answer {}, the event stream stays open and quiet). The listing's pictures are drawn this
+// way on the web, the iPhone and Android from one recording (tools/scripts/app-listing/).
 import { createServer, request as httpRequest } from "node:http";
 import { request as httpsRequest } from "node:https";
 import { createPrivateKey, createPublicKey, randomBytes, sign } from "node:crypto";
@@ -87,7 +87,7 @@ const config = () => ({
   // it posts notifications: the frame's Notifications place, read from its /api/notifications relay
   notifications: manifest.notifications ? true : undefined,
   app: { id: manifest.id, name: manifest.name ?? manifest.id, color: manifest.launcher?.color ?? "#1068F0" },
-  // a replay shows the recording's person (the Store listing's pictures: a fictional one)
+  // a replay shows the recording's person (the listing's pictures: a fictional one)
   person: (replayFrom && recording.person) || { sub: "owner", name: "Preview Author", username: "preview" },
 });
 

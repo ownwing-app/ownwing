@@ -8,9 +8,10 @@
 //                slab, and six more apps land on it
 //   2. devices   pinned: the launcher on the web and the iPhone, then each app opens out of its tile
 //   3. make      type an app nobody sells: it's built and lands on both devices
+//   ·  community Community apps: every home is missing some small app; an agent builds it, every home
+//                adds it with one command; three from its catalog, and Discord to share yours (still)
 //   4. folders   pinned: Photos' grid rearranges itself into the plain files on the disk
 //   ·  everyday  the apps a home uses daily, each with what it replaces (still)
-//   ·  store     the OwnWing Store: community apps, three from its catalog (still)
 //   ·  download  one card per platform, with its own mark; the visitor's device is marked
 //   5. start     the dark finale: the install command types itself, the agents stream past
 // The motion is src/scripts/home.ts (GSAP); without it, or with reduced motion, every moment is a
@@ -19,9 +20,9 @@ import Base from "../layouts/Base.astro";
 import InstallCommand from "../components/InstallCommand.astro";
 import PhoneList from "../components/PhoneList.astro";
 import AppCard from "../components/AppCard.astro";
-import { REPO, RELEASES, INTRO, DISCORD, INSTALL } from "../lib/site";
+import { REPO, RELEASES, INTRO, DISCORD, DISCORD_APPS_CHANNEL, INSTALL } from "../lib/site";
 import { ICONS } from "../lib/icons";
-import { apps as storeApps } from "../lib/store";
+import { apps as communityApps } from "../lib/community-apps";
 
 const tiles = [
   { id: "photos", mark: "/marks/photos.svg", x: 8, y: 18, s: 1.1, r: -12 },
@@ -63,14 +64,20 @@ const photos = [
 const ideas = ["Chores", "Garden log", "Band setlists", "Kids’ allowance", "Wine cellar"];
 const justAdded = { ...recipes, note: "Just added" };
 
-// the Store's first three apps (src/data/store.json); the rest of the row is open slots, never made-up apps
-const featured = storeApps.slice(0, 3);
+// the first three of Community apps (src/data/community-apps.json); the rest of the row is open slots, never made-up apps
+const featured = communityApps.slice(0, 3);
+// Community apps in three steps: an agent builds it, its author shares it, every home adds it
+const communitySteps = [
+  { t: "Your agent builds it", d: "Anyone's coding agent makes it an OwnWing extension: sign-in, storage and native screens on the web, iPhone and Android are already there.", cmd: "./ownwing ext new chores" },
+  { t: "You share it", d: "Publish it to Community apps: open source, pinned to an exact commit, and read by a person before it's listed.", cmd: "./ownwing ext publish" },
+  { t: "Every home adds it", d: "One command on any OwnWing. It shows what the app asks for first, and the app's data stays on that home's server.", cmd: "./ownwing ext add pomodoro" },
+];
 const openSlots = Array.from({ length: Math.max(0, 3 - featured.length) });
 
 // every app a home uses daily, each with its mark from docs/brand/ (scripts/brand.mjs copies it)
 const everyday = [
   { id: "photos", name: "Photos", text: "Timeline, albums, places and faces, with the phones' backup.", instead: "iCloud Photos, Google Photos" },
-  { id: "files", name: "Files", text: "Your folder, shared by link, in Finder and Explorer.", instead: "iCloud Drive, Dropbox" },
+  { id: "files", name: "Files", text: "Your folder, shared by link, a drive on your computer.", instead: "iCloud Drive, Dropbox" },
   { id: "calendar", name: "Calendar", text: "A family calendar, synced with the phones' own.", instead: "Google Calendar" },
   { id: "reminders", name: "Reminders", text: "Shared lists, groceries and chores.", instead: "Google Tasks, iCloud Reminders" },
   { id: "contacts", name: "Contacts", text: "The family address book, on every phone.", instead: "Google Contacts" },
@@ -104,11 +111,9 @@ const lean = [[-1.5, -3], [1, 4], [-0.5, -2], [2, 3], [-1, -4], [1.5, 2]];
 
 // one card per platform, with its own mark (src/lib/icons.ts); "ready" ones download today
 const downloads = [
-  { id: "web", name: "Web", icon: ICONS.web, ready: true, status: "Any browser", note: "Every app at your server's address.", cta: "Set it up", href: "/docs/coding-agents/" },
+  { id: "web", name: "Web", icon: ICONS.web, ready: true, status: "Any computer", note: "Every app in your browser, and Files as a drive over WebDAV.", cta: "Guide", href: "/docs/computers/" },
   { id: "iphone", name: "iPhone", icon: ICONS.apple, ready: false, status: "Build with Xcode", note: "App Store: coming soon.", cta: "Guide", href: "/docs/iphone/" },
   { id: "android", name: "Android", icon: ICONS.android, ready: true, status: "APK available", note: "F-Droid: coming soon.", cta: "Download", href: RELEASES },
-  { id: "mac", name: "Mac", icon: ICONS.apple, ready: false, status: "Build with Xcode", note: "Files in Finder. Signed app: coming soon.", cta: "Guide", href: "/docs/mac/" },
-  { id: "windows", name: "Windows", icon: ICONS.windows, ready: false, status: "Build from source", note: "Files in Explorer. Installer: coming soon.", cta: "Guide", href: "/docs/windows/" },
 ];
 
 // the coding agents the setup works with, each with its own mark (src/assets/agents, inlined so a
@@ -128,7 +133,7 @@ const asks = ["/ownwing init", "/ownwing add photos", "/ownwing invite", "/ownwi
 
 <Base
   title="OwnWing: your agentic private cloud"
-  description="Photos, files, calendar and notes on your own server, with native apps on every device and a coding agent that builds the apps your family is missing. Free and open source."
+  description="Photos, files, calendar and notes on your own server, on the web and in native iPhone and Android apps, with a coding agent that builds the apps your family is missing. Free and open source."
 >
   <!-- 0 ─ the gate: shown only when this runs before the page paints (motion, a fresh visit at the
        top, no #link); src/scripts/home.ts plays it and takes it away. Without it, the hero as ever -->
@@ -164,7 +169,7 @@ const asks = ["/ownwing init", "/ownwing add photos", "/ownwing invite", "/ownwi
           <span class="ln"><span>Your agentic</span></span>
           <span class="ln"><span>private cloud.</span></span>
         </h1>
-        <p class="lede" data-rise>Photos, files, calendar and notes on your own server, with native apps on every device. Describe the app your family is missing, and your coding agent builds it.</p>
+        <p class="lede" data-rise>Photos, files, calendar and notes on your own server, on the web and in native iPhone and Android apps. Describe the app your family is missing: your coding agent builds it, and <a href="#community">Community apps</a> shares it with every other home.</p>
         <div class="actions" data-rise>
           <InstallCommand />
           <div class="btn-pair">
@@ -174,7 +179,7 @@ const asks = ["/ownwing init", "/ownwing add photos", "/ownwing invite", "/ownwi
         </div>
         <p class="hero-links" data-rise>
           <a href="#intro"><Fragment set:html={ICONS.play} />Watch the introduction video <span>{INTRO.length}</span></a>
-          <a class="plat" href="#download" aria-label="Apps for the web, iPhone, Android, Mac and Windows"><Fragment set:html={ICONS.web} /><Fragment set:html={ICONS.apple} /><Fragment set:html={ICONS.android} /><Fragment set:html={ICONS.windows} /><span>Every device</span></a>
+          <a class="plat" href="#download" aria-label="The web, iPhone and Android"><Fragment set:html={ICONS.web} /><Fragment set:html={ICONS.apple} /><Fragment set:html={ICONS.android} /><span>Every device</span></a>
         </p>
       </div>
 
@@ -322,6 +327,44 @@ const asks = ["/ownwing init", "/ownwing add photos", "/ownwing invite", "/ownwi
     </div>
   </section>
 
+  <!-- community apps: every home is missing some small app; an agent builds it, every home adds it -->
+  <section class="community wrap" id="community" aria-labelledby="community-title">
+    <div class="section-head">
+      <p class="eyebrow"><Fragment set:html={ICONS.users} />Community apps</p>
+      <h2 id="community-title" data-reveal>Every home is missing some small app</h2>
+      <p>A chore chart, the band’s setlists, the kids’ allowance. Nobody sells them. Build yours once, share it, and every other home can add it.</p>
+    </div>
+    <ol class="community-steps" data-cards>
+      {communitySteps.map((st, i) => (
+        <li>
+          <span class="step-n" aria-hidden="true">{i + 1}</span>
+          <h3>{st.t}</h3>
+          <p>{st.d}</p>
+          <p class="step-cmd"><span aria-hidden="true">$</span> <code>{st.cmd}</code></p>
+        </li>
+      ))}
+    </ol>
+    <h3 class="community-now">In Community apps now</h3>
+    <ul class="community-apps" data-cards>
+      {featured.map((a) => <AppCard app={a} compact />)}
+      {openSlots.map(() => (
+        <li class="slot-card">
+          <a href="/apps/publish/">
+            <span class="plus" aria-hidden="true">+</span>
+            <span class="slot-name">Your app here</span>
+            <span class="slot-text">Publish it</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="actions community-actions">
+      <a class="btn btn-primary" href="/apps/">Browse Community apps</a>
+      <a class="btn btn-quiet" href="/apps/publish/">Publish your app</a>
+      <a class="btn btn-discord" href={DISCORD}><Fragment set:html={ICONS.discord} /><span>Share yours on Discord</span></a>
+    </div>
+    <p class="community-more">Show what your agent built in <a href={DISCORD}>{DISCORD_APPS_CHANNEL}</a> on Discord, and find what others made.</p>
+  </section>
+
   <!-- 4 ─ still just folders -->
   <section class="folders" data-folders>
     <div class="wrap fold-inner">
@@ -367,35 +410,11 @@ const asks = ["/ownwing init", "/ownwing add photos", "/ownwing invite", "/ownwi
     </ul>
   </section>
 
-  <!-- the store -->
-  <section class="store wrap" aria-labelledby="store-title">
-    <div class="section-head">
-      <h2 id="store-title" data-reveal>The OwnWing Store</h2>
-      <p>Community apps for your OwnWing. Open source, added with one command.</p>
-    </div>
-    <ul class="store-apps" data-cards>
-      {featured.map((a) => <AppCard app={a} compact />)}
-      {openSlots.map(() => (
-        <li class="slot-card">
-          <a href="/apps/publish/">
-            <span class="plus" aria-hidden="true">+</span>
-            <span class="slot-name">Your app here</span>
-            <span class="slot-text">Publish it</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-    <div class="actions store-actions">
-      <a class="btn btn-primary" href="/apps/">Browse the Store</a>
-      <a class="btn btn-quiet" href="/apps/publish/">Publish your app</a>
-    </div>
-  </section>
-
   <!-- download -->
   <section class="download wrap" id="download" aria-labelledby="download-title">
     <div class="section-head">
       <h2 id="download-title" data-reveal>On every device</h2>
-      <p>Native apps, no web views, talking only to your server.</p>
+      <p>The web apps on any computer, native apps on the phones, all talking only to your server.</p>
     </div>
     <ul class="platforms" data-cards data-platforms>
       {downloads.map((d) => (
@@ -409,7 +428,7 @@ const asks = ["/ownwing init", "/ownwing add photos", "/ownwing invite", "/ownwi
         </li>
       ))}
     </ul>
-    <p class="dl-more">Also with any CalDAV, CardDAV or WebDAV app (<a href="/docs/sync-clients/">sync clients</a>), and <a href="/docs/tailnet/">away from home</a>. Every release lists its <a href={RELEASES}>checksums</a>.</p>
+    <p class="dl-more">Files mounts as a drive in Finder, File Explorer or Linux (<a href="/docs/computers/">on a computer</a>); calendars and contacts sync with any CalDAV or CardDAV app (<a href="/docs/sync-clients/">sync clients</a>), and <a href="/docs/tailnet/">away from home</a>. Every release lists its <a href={RELEASES}>checksums</a>.</p>
   </section>
 
   <!-- 5 ─ start -->
@@ -462,7 +481,7 @@ const asks = ["/ownwing init", "/ownwing add photos", "/ownwing invite", "/ownwi
   // the downloads: the visitor's own device is marked
   const ua = navigator.userAgent;
   const mine = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "iphone"
-    : /Android/.test(ua) ? "android" : /Macintosh/.test(ua) ? "mac" : /Windows/.test(ua) ? "windows" : "";
+    : /Android/.test(ua) ? "android" : /Macintosh|Windows|Linux|CrOS/.test(ua) ? "web" : "";
   if (mine) document.querySelector(`[data-platform="${mine}"]`)?.setAttribute("data-mine", "");
 </script>
 
@@ -503,6 +522,7 @@ const asks = ["/ownwing init", "/ownwing add photos", "/ownwing invite", "/ownwi
   h1 .ln { display: block; overflow: clip; padding-bottom: 0.06em; }
   h1 .ln > span { display: inline-block; }
   .lede { font-size: clamp(17px, min(1.5vw, 2.5svh), 22px); color: var(--ink-2); max-width: 44ch; line-height: 1.4; }
+  .lede a { color: var(--ink); text-underline-offset: 3px; }
   /* the ongoing-project notice: a caution pill above the title */
   .notice { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 8px; padding: 7px 16px 7px 12px; border: 1px solid var(--caution-line); border-radius: 999px; background: var(--caution-soft); color: var(--ink); font-size: 15px; line-height: 1.3; text-decoration: none; }
   .notice :global(svg) { width: 18px; height: 18px; color: var(--caution); }
@@ -586,7 +606,6 @@ const asks = ["/ownwing init", "/ownwing add photos", "/ownwing invite", "/ownwi
   .hero-links .plat:hover :global(svg) { color: var(--ink); translate: 0 -2px; }
   .hero-links .plat:hover :global(svg:nth-child(2)) { transition-delay: 30ms; }
   .hero-links .plat:hover :global(svg:nth-child(3)) { transition-delay: 60ms; }
-  .hero-links .plat:hover :global(svg:nth-child(4)) { transition-delay: 90ms; }
 
   /* ── 2 devices */
   .devices { position: relative; }
@@ -697,7 +716,7 @@ const asks = ["/ownwing init", "/ownwing add photos", "/ownwing invite", "/ownwi
 
   /* ── download: one card per platform, its mark first */
   .download { padding-top: 0; }
-  .platforms { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .platforms { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .platforms li { position: relative; display: grid; grid-template-rows: auto auto auto 1fr auto; justify-items: start; gap: 4px; padding: 24px; border-radius: var(--r-panel); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm); min-width: 0; transition: translate 250ms var(--ease-out), box-shadow 250ms var(--ease-out), border-color 250ms var(--ease-out); }
   .platforms li:hover { translate: 0 -4px; box-shadow: var(--shadow-lg); }
   .platforms li[data-mine] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow-lg); }
@@ -715,10 +734,22 @@ const asks = ["/ownwing init", "/ownwing add photos", "/ownwing invite", "/ownwi
   .platforms li[data-mine] .mine { display: block; }
   .dl-more { margin-top: 24px; color: var(--ink-3); font-size: 15px; max-width: 72ch; }
 
-  /* ── the store: three cards from its catalog, open slots otherwise */
-  .store { padding-top: 0; }
-  .store-apps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .store-actions { justify-content: flex-start; margin-top: 32px; }
+  /* ── community apps: three steps, then three cards from its catalog (open slots otherwise) */
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--accent-text); font-size: 15px; font-weight: 600; letter-spacing: 0.01em; }
+  .eyebrow :global(svg) { width: 20px; height: 20px; }
+  .community-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .community-steps li { display: grid; grid-template-rows: auto auto 1fr auto; gap: 8px; padding: 28px; border-radius: var(--r-panel); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm); min-width: 0; }
+  .step-n { display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 8px; border-radius: 999px; background: var(--accent-fill); color: var(--accent-ink); font-weight: 700; font-size: 17px; }
+  .community-steps h3 { font-size: 22px; letter-spacing: -0.02em; }
+  .community-steps p { color: var(--ink-2); font-size: 16px; }
+  .community-steps .step-cmd { margin-top: 12px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--term-line); background: var(--term); color: var(--term-ink); font: 450 13.5px/1.4 var(--mono); white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .step-cmd > span { color: var(--term-ink-3); }
+  .step-cmd code { font-size: inherit; }
+  .community-now { margin: clamp(40px, 6vw, 64px) 0 20px; font-size: 22px; letter-spacing: -0.02em; }
+  .community-apps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .community-actions { justify-content: flex-start; margin-top: 32px; }
+  .community-more { margin-top: 16px; color: var(--ink-3); font-size: 15px; }
+  .community-more a { color: var(--ink-2); }
   .slot-card a { display: grid; align-content: start; gap: 4px; height: 100%; min-height: 132px; padding: 24px; border-radius: var(--r-panel); border: 1px dashed var(--line-strong); color: var(--ink); text-decoration: none; transition: background-color 150ms var(--ease-out); }
   .slot-card a:hover { background: var(--surface); }
   .plus { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 12px; border-radius: 22.5%; background: var(--surface-2); color: var(--ink-3); font-size: 28px; line-height: 1; }
@@ -808,7 +839,7 @@ const asks = ["/ownwing init", "/ownwing add photos", "/ownwing invite", "/ownwi
     .rows li { grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; padding: 3px 4px; }
     .thumb { width: 28px; height: 28px; }
     .fname, .fsize { font-size: 13px; }
-    .apps, .platforms, .store-apps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .apps, .platforms, .community-steps, .community-apps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .story-inner { gap: 24px; }
     :global(html.motion) .story-inner { padding-block: 72px 24px; }
     .story h2 { font-size: clamp(30px, 7.4vw, 56px); }
@@ -838,7 +869,7 @@ const asks = ["/ownwing init", "/ownwing add photos", "/ownwing invite", "/ownwi
     .section-head h2 { font-size: clamp(32px, 6vw, 52px); }
   }
   @media (max-width: 560px) {
-    .apps, .platforms, .store-apps { grid-template-columns: minmax(0, 1fr); }
+    .apps, .platforms, .community-steps, .community-apps { grid-template-columns: minmax(0, 1fr); }
     /* a phone: each platform is one row, its mark, its name and status, its button */
     .platforms { gap: 10px; }
     .platforms li { grid-template-columns: 48px minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 14px; row-gap: 2px; align-items: center; padding: 16px; border-radius: 22px; }

@@ -46,7 +46,6 @@ struct NameSheet: View {
             }
         }
         .presentationDetents(isRename ? [.height(220)] : [.large])
-        .macSheet(width: 480, height: isRename ? 180 : 520)
         .onAppear {
             switch mode {
             case .rename(let n): name = n.name
@@ -207,7 +206,6 @@ struct MovePicker: View {
                 }
             }
         }
-        .macSheet(width: 520, height: 520)
         .onAppear {
             if browser == nil { browser = FolderBrowser(api: model.api, start: nodes.count == 1 ? (nodes[0].parent ?? 1) : 1) }
         }
@@ -233,10 +231,10 @@ struct InfoSheet: View {
     var body: some View {
         let n = model.current(node)
         NavigationStack {
-            SheetList {
+            List {
                 Section {
                     HStack(spacing: 14) {
-                        Glyph(node: n, size: AppleDevice.isMac ? 40 : 56)
+                        Glyph(node: n, size: 56)
                         VStack(alignment: .leading, spacing: 4) {
                             Text(n.name).font(.headline).foregroundStyle(FilesTokens.ink).lineLimit(3)
                             Text(n.folder ? t("ios.files.info.folder", "Folder") : t("ios.files.info.kind_size", "{kind} · {size}", ["kind": n.kind.single, "size": FilesFormat.bytes(n.size)])).font(.subheadline).foregroundStyle(FilesTokens.ink3)
@@ -272,7 +270,7 @@ struct InfoSheet: View {
                     }
                     Section {
                         Text(d.where).font(.system(.footnote, design: .monospaced)).foregroundStyle(FilesTokens.ink2).textSelection(.enabled)
-                            .contextMenu { Button(t("ios.files.info.copy_path", "Copy path"), systemImage: "doc.on.doc") { Pasteboard.copy(d.where) } }
+                            .contextMenu { Button(t("ios.files.info.copy_path", "Copy path"), systemImage: "doc.on.doc") { UIPasteboard.general.string = d.where } }
                     } header: { Text(t("ios.files.info.on_server", "On your server")) } footer: { Text(t("ios.files.info.plain_files", "Plain files: any other tool on your server sees the same.")) }
                 } else if let e = details.error {
                     Text(e.localizedDescription).foregroundStyle(FilesTokens.danger)
@@ -296,7 +294,6 @@ struct InfoSheet: View {
             }
         }
         .presentationDetents([.medium, .large])
-        .macSheet(width: 520, height: 640)
         .task {
             details.start()
             do { details.finish(try await model.api.details(node.id)) } catch { details.fail(error) }
@@ -353,7 +350,6 @@ struct DecorateSheet: View {
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(t("ios.files.done", "Done")) { dismiss() } } }
         }
         .presentationDetents([.medium, .large])
-        .macSheet(width: 440, height: 440)
     }
 
     func swatch(_ c: (name: String, hue: Double)?, _ on: Bool) -> some View {
@@ -361,7 +357,7 @@ struct DecorateSheet: View {
             ZStack {
                 Circle().fill(c.map { FolderColor.swatch($0.hue) } ?? FilesTokens.surface)
                     .overlay(Circle().stroke(FilesTokens.line, lineWidth: c == nil ? 1 : 0))
-                if on { Image(systemName: "checkmark").font(.system(size: Metrics.type(14), weight: .bold)).foregroundStyle(c == nil ? FilesTokens.ink : .white) }
+                if on { Image(systemName: "checkmark").font(.system(size: 14, weight: .bold)).foregroundStyle(c == nil ? FilesTokens.ink : .white) }
             }
             .frame(width: 44, height: 44)
         }

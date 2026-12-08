@@ -12,7 +12,7 @@ set -u
 # runs each (`<it> <area>`, from any folder); otherwise a Node extension (a package.json: Pomodoro, and
 # what `./ownwing ext new` makes) is one area named after its folder: npm ci, tests, build.
 ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
-ALL=(auth photos files notes calendar contacts dav mcp swift android desktop sdk ui-web stack i18n ext-new website)
+ALL=(auth photos files notes calendar contacts dav mcp swift android sdk ui-web stack i18n ext-new website)
 EXT=(); EXT_RUN=(); EXT_WHAT=()   # per extension area, in step: the script that runs it ("" = npm), what it covers
 for d in "$ROOT"/extensions/*/; do
   d=${d%/}; f=$(basename "$d")
@@ -25,7 +25,7 @@ for d in "$ROOT"/extensions/*/; do
       EXT+=("$area"); EXT_RUN+=("$d/.agents/checks.sh"); EXT_WHAT+=("$what")
     done < <("$d/.agents/checks.sh" --list)
   elif [ -f "$d/package.json" ]; then
-    EXT+=("$f"); EXT_RUN+=(""); EXT_WHAT+=("the extension extensions/$f: npm ci, tests, build, its Store listing")
+    EXT+=("$f"); EXT_RUN+=(""); EXT_WHAT+=("the extension extensions/$f: npm ci, tests, build, its listing")
   fi
 done
 ALL+=("${EXT[@]}")
@@ -44,10 +44,9 @@ dav        the DAV layer (packages/crates/dav): its tests with iOS-style request
 mcp        the MCP gateway (apps/mcp): server tests against fake apps and a fake OwnWing
 swift      the Swift Core packages (clients/ios/Packages, extensions/*/ios), on Linux in Docker
 android    the Android app (clients/android/): the APK, the JVM tests (packages/contracts/ fixtures included) and lint, in Docker
-desktop    the Windows sync app (clients/desktop/): the engine's and the Windows app's tests, the Windows .exe cross-compiled (MinGW, Docker)
 sdk        packages/sdk/typescript, packages/sdk/rust, packages/sdk/swift (and packages/contracts/auth/vectors.json; packages/contracts/ui: schema, vectors, examples)
 ui-web     the adaptive UI's web renderer (packages/sdk/react): lint, vitest (the shared vectors, blocks, actions, gestures, preview), build, and the browser tests against a fake extension (Chromium)
-stack      the stack's trust crate's tests (packages/crates/stack: X-Real-IP from the proxy only, the internal keys), ./ownwing parses, its Store commands (a fake Store and git source: test-store.sh), the npx installer's tests (and its MCP bridge's), docs/configuration.md, the core names no extension, extensions' agent material, compose configs (each extension's too), the Caddyfile
+stack      the stack's trust crate's tests (packages/crates/stack: X-Real-IP from the proxy only, the internal keys), ./ownwing parses, its Community apps commands (a fake index and git source: test-community-apps.sh), the npx installer's tests (and its MCP bridge's), docs/configuration.md, the core names no extension, extensions' agent material, compose configs (each extension's too), the Caddyfile
 i18n       tools/scripts/i18n/i18n check and the pipeline's tests
 ext-new    ./ownwing ext new --ios, generated and checked in a copy of the repo (Swift needs Docker)
 website    the site ownwing.app (docs/site/): npm ci and the build, which renders docs/
@@ -80,8 +79,6 @@ for s in "${SEL[@]}"; do
     dav)       run dav "$A/cargo.sh" packages/crates/dav test & ;;
     swift)     run swift "$A/swift.sh" test & ;;
     android)   run android "$A/android.sh" assembleDebug testDebugUnitTest lintDebug & ;;
-    desktop)   run desktop-tests "$A/cargo.sh" clients/desktop test --workspace &
-               run desktop-windows "$REPO/clients/desktop/scripts/windows.sh" & ;;
     sdk)       run sdk-typescript flock "$CACHE/sdk-typescript.lock" sh -c 'python3 packages/contracts/ui/schema.py --check && cd packages/sdk/typescript && npm ci --silent && npm test' &
                run sdk-rust "$A/cargo.sh" packages/sdk/rust test --all-features &
                run sdk-swift "$A/swift.sh" --package packages/sdk/swift test & ;;
@@ -91,7 +88,7 @@ for s in "${SEL[@]}"; do
     # names no extension (core-generic.py), compose.yaml
     # (with compose.proxy.yaml, and each extension's compose.yaml) load with .env.example, and Caddy accepts the Caddyfile
     stack)     run stack-crate "$A/cargo.sh" packages/crates/stack test &
-               run stack sh -c 'bash -n ownwing && tools/scripts/agent/test-store.sh && (cd clients/installer && node --test) && python3 tools/scripts/agent/config-docs.py && python3 tools/scripts/agent/core-generic.py && tools/scripts/agent/sync-agents.sh --quiet \
+               run stack sh -c 'bash -n ownwing && tools/scripts/agent/test-community-apps.sh && (cd clients/installer && node --test) && python3 tools/scripts/agent/config-docs.py && python3 tools/scripts/agent/core-generic.py && tools/scripts/agent/sync-agents.sh --quiet \
                  && docker compose --env-file .env.example -f compose.yaml config --quiet \
                  && OWNWING_PROXY_NETWORK=check docker compose --env-file .env.example -f compose.yaml -f compose.proxy.yaml config --quiet \
                  && for f in extensions/*/compose.yaml; do [ -f "$f" ] || continue; echo "$f"; \
@@ -118,8 +115,8 @@ for s in "${SEL[@]}"; do
        elif [ -n "$s" ] && ext_at "$s" >/dev/null; then
          run "$s" flock "$CACHE/sdk-typescript.lock" sh -c "cd extensions/$s && npm ci --silent && npm test && npm run build" &
        else echo "unknown check: $s (one of: ${ALL[*]})"; exit 2; fi
-       # an extension's area also checks its Store listing (store/: present, valid, current; ownwing-store-listing)
-       if [ -f "extensions/$s/ownwing-extension.json" ]; then run "$s-listing" python3 "$A/../store-listing/listing.py" check "extensions/$s" & fi ;;
+       # an extension's area also checks its listing (store/: present, valid, current; ownwing-app-listing)
+       if [ -f "extensions/$s/ownwing-extension.json" ]; then run "$s-listing" python3 "$A/../app-listing/listing.py" check "extensions/$s" & fi ;;
   esac
 done
 wait

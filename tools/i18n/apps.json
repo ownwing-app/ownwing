@@ -92,11 +92,10 @@
     },
     {
       "id": "ios",
-      "name": "OwnWing for iPhone and Mac (core modules)",
+      "name": "OwnWing for iPhone (core modules)",
       "catalog": "clients/ios/OwnWing/Resources/Locales",
       "code": [
         "clients/ios/OwnWing",
-        "clients/ios/Mac",
         "clients/ios/FileProvider",
         "clients/ios/ShareExtension",
         "clients/ios/Packages/OwnWingCore/Sources/OwnWingCore",
@@ -122,12 +121,6 @@
       "name": "OwnWing for Android (core modules)",
       "catalog": "clients/android/app/src/main/assets/locales",
       "code": ["clients/android/app/src/main/java"]
-    },
-    {
-      "id": "desktop-windows",
-      "name": "OwnWing for Windows",
-      "catalog": "clients/desktop/windows/locales",
-      "code": ["clients/desktop/windows/src"]
     }
   ]
 }

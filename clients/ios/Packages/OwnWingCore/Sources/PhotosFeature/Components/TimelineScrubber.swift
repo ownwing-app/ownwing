@@ -28,7 +28,7 @@ struct TimelineScrubber: View {
                     HStack(spacing: 10) {
                         if dragging, let label {
                             Text(label)
-                                .font(.system(size: Metrics.type(15), weight: .semibold)).monospacedDigit()
+                                .font(.system(size: 15, weight: .semibold)).monospacedDigit()
                                 .foregroundStyle(PhotosTokens.ink)
                                 .padding(.horizontal, 14).frame(height: 36)
                                 .glassEffect(.regular, in: Capsule())
@@ -63,8 +63,8 @@ struct TimelineScrubber: View {
 
     var handle: some View {
         VStack(spacing: 2) {
-            Image(systemName: "chevron.up").font(.system(size: Metrics.type(9), weight: .bold))
-            Image(systemName: "chevron.down").font(.system(size: Metrics.type(9), weight: .bold))
+            Image(systemName: "chevron.up").font(.system(size: 9, weight: .bold))
+            Image(systemName: "chevron.down").font(.system(size: 9, weight: .bold))
         }
         .foregroundStyle(dragging ? style.accent.ink : PhotosTokens.ink2)
         .frame(width: 30, height: 44)

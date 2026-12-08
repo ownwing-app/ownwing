@@ -17,7 +17,7 @@ Each one is for the person who runs the install: plain words, their decisions, t
 |---|---|---|
 | `init` | Set this machine up: read it, ask a few questions, build, start, hand over the account link. Run again to change a choice | [references/init.md](references/init.md) |
 | *(none)*, `status` | What runs, where, what's left to do | [references/run.md](references/run.md) § Status |
-| `add <app or extension>` | Photos, or an extension (an app from the Store by name, a folder, a git address); `add <name> from the Store`, `update`, `publish my app` | [references/run.md](references/run.md) § Add |
+| `add <app or extension>` | Photos, or an extension (an app from Community apps by name, a folder, a git address); `add <name> from Community apps`, `update`, `publish my app` | [references/run.md](references/run.md) § Add |
 | `invite` | Someone in the home gets an account and their apps | [references/run.md](references/run.md) § Invite |
 | `iphone` | Build and install the iPhone app (a Mac with Xcode) | [references/run.md](references/run.md) § iPhone |
 | `fix` | Something is down, won't sign in, or warns about certificates | [references/run.md](references/run.md) § Fix |
@@ -41,10 +41,10 @@ Load them in this order; every job ends with `ownwing-workflow` (checks, `tools/
   `ownwing-workflow`.
 - **A new extension**: `ownwing-extension-new` → `ownwing-extension-screens` (its screens: the web, iPhone and
   Android apps draw them) → `ownwing-extension-signin` → `ownwing-icons` (its launcher icon) →
-  `ownwing-store-listing` (its Store presentation, unasked) → `ownwing-workflow`; `ownwing-extension-ios` only for
+  `ownwing-app-listing` (its Community apps presentation, unasked) → `ownwing-workflow`; `ownwing-extension-ios` only for
   a compiled module (what blocks can't express).
 - **Work inside an extension that changes what it shows** (screens, icon, demo data, a new version): end with
-  `ownwing-store-listing` before `ownwing-workflow` (its check fails while the listing is stale).
+  `ownwing-app-listing` before `ownwing-workflow` (its check fails while the listing is stale).
 - **An extension's screens** (a list, a form, a chart, a planner; src/screens.ts; `ui` in a manifest):
   `ownwing-extension-screens` → `ownwing-i18n` (its words) → `ownwing-workflow`. A new block or action for
   every extension is `tools/agent/trees/ui.md` (Common changes).

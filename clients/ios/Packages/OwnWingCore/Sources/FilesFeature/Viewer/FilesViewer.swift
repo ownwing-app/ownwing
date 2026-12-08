@@ -1,7 +1,5 @@
 import SwiftUI
-#if os(iOS)
 import UIKit
-#endif
 import AVKit
 import PDFKit
 import OwnWingCore
@@ -14,20 +12,12 @@ import FilesCore
 struct FilesViewer: View {
     @Environment(FilesModel.self) private var model
     @State private var chrome = true
-    #if os(macOS)
-    @FocusState private var keys: Bool
-    private func move(_ by: Int, count: Int) {
-        guard let i = model.viewer?.index, (0..<count).contains(i + by) else { return }
-        model.viewer?.index = i + by
-    }
-    #endif
 
     var body: some View {
         if let v = model.viewer, v.items.indices.contains(v.index) {
             let n = v.items[v.index]
             ZStack {
                 FilesTokens.Dark.bg.ignoresSafeArea()
-                #if os(iOS)
                 TabView(selection: Binding(get: { model.viewer?.index ?? 0 }, set: { model.viewer?.index = $0 })) {
                     ForEach(Array(v.items.enumerated()), id: \.element.id) { i, item in
                         PreviewPage(node: item, active: i == v.index)
@@ -37,19 +27,6 @@ struct FilesViewer: View {
                 }
                 .tabViewStyle(.page(indexDisplayMode: .never))
                 .ignoresSafeArea()
-                #else
-                // the Mac has no pager: one page, the arrow keys move through the list, Escape closes
-                PreviewPage(node: n, active: true)
-                    .id(n.id)
-                    .onTapGesture { withAnimation(.easeOut(duration: 0.2)) { chrome.toggle() } }
-                    .focusable()
-                    .focused($keys)
-                    .focusEffectDisabled()
-                    .onAppear { keys = true }
-                    .onKeyPress(.leftArrow) { move(-1, count: v.items.count); return .handled }
-                    .onKeyPress(.rightArrow) { move(1, count: v.items.count); return .handled }
-                    .onKeyPress(.escape) { model.viewer = nil; return .handled }
-                #endif
             }
             .overlay(alignment: .top) { if chrome { bar(n, count: v.items.count, index: v.index).transition(.opacity) } }
             .preferredColorScheme(.dark)
@@ -62,7 +39,7 @@ struct FilesViewer: View {
 
     func bar(_ n: FilesNode, count: Int, index: Int) -> some View {
         HStack(spacing: 10) {
-            Button { model.viewer = nil } label: { Image(systemName: "xmark").font(.system(size: Metrics.type(17), weight: .semibold)).frame(width: AppleDevice.isMac ? 30 : 44, height: AppleDevice.isMac ? 30 : 44) }
+            Button { model.viewer = nil } label: { Image(systemName: "xmark").font(.system(size: 17, weight: .semibold)).frame(width: 44, height: 44) }
                 .glassEffect(.regular.interactive(), in: Circle())
                 .accessibilityLabel(t("ios.files.viewer.close", "Close"))
             VStack(alignment: .leading, spacing: 1) {
@@ -76,18 +53,18 @@ struct FilesViewer: View {
                 if !n.isTrashed {
                     Button { Task { await model.star([n], !n.starred) } } label: {
                         Image(systemName: n.starred ? "star.fill" : "star").foregroundStyle(n.starred ? Color(oklch: 0.82, 0.15, 85) : FilesTokens.Dark.ink)
-                            .frame(width: AppleDevice.isMac ? 30 : 40, height: AppleDevice.isMac ? 30 : 44)
+                            .frame(width: 40, height: 44)
                     }
                     .accessibilityLabel(n.starred ? t("ios.files.info.unstar", "Remove from Starred") : t("ios.files.info.star", "Add to Starred"))
                 }
-                Button { model.sheet = .info(n) } label: { Image(systemName: "info.circle").frame(width: AppleDevice.isMac ? 30 : 40, height: AppleDevice.isMac ? 30 : 44) }
+                Button { model.sheet = .info(n) } label: { Image(systemName: "info.circle").frame(width: 40, height: 44) }
                     .accessibilityLabel(t("ios.files.info.details", "Details"))
-                Menu { NodeMenu(nodes: [n], inViewer: true) } label: { Image(systemName: "ellipsis").frame(width: AppleDevice.isMac ? 30 : 40, height: AppleDevice.isMac ? 30 : 44) }
+                Menu { NodeMenu(nodes: [n], inViewer: true) } label: { Image(systemName: "ellipsis").frame(width: 40, height: 44) }
                     .accessibilityLabel(t("ios.files.viewer.more", "More"))
-                Button { Task { await model.share([n]) } } label: { Image(systemName: "square.and.arrow.up").frame(width: AppleDevice.isMac ? 30 : 40, height: AppleDevice.isMac ? 30 : 44) }
+                Button { Task { await model.share([n]) } } label: { Image(systemName: "square.and.arrow.up").frame(width: 40, height: 44) }
                     .accessibilityLabel(t("ios.files.viewer.share", "Share or save"))
             }
-            .font(.system(size: Metrics.type(17), weight: .medium))
+            .font(.system(size: 17, weight: .medium))
             .foregroundStyle(FilesTokens.Dark.ink)
             .padding(.horizontal, 4)
             .glassEffect(.regular.interactive(), in: Capsule())
@@ -120,7 +97,7 @@ struct PreviewPage: View {
 struct ImagePage: View {
     let node: FilesNode
     @Environment(FilesModel.self) private var model
-    @State private var image: PlatformImage?
+    @State private var image: UIImage?
     @State private var failed = false
     static let native: Set<String> = ["jpg", "jpeg", "png", "gif", "webp", "heic", "heif", "bmp", "tif", "tiff", "avif"]
 
@@ -137,7 +114,6 @@ struct ImagePage: View {
     }
 }
 
-#if os(iOS)
 /// UIKit's scroll view for zooming (one gesture owner: pinch and double-tap live in UIKit).
 struct ZoomableImage: UIViewRepresentable {
     let image: UIImage
@@ -181,48 +157,6 @@ struct ZoomableImage: UIViewRepresentable {
         }
     }
 }
-#else
-/// AppKit's scroll view for zooming: pinch or scroll-wheel magnification, double-click to zoom in and out.
-struct ZoomableImage: NSViewRepresentable {
-    let image: PlatformImage
-
-    func makeNSView(context: Context) -> NSScrollView {
-        let s = NSScrollView()
-        s.allowsMagnification = true
-        s.maxMagnification = 5
-        s.minMagnification = 1
-        s.hasVerticalScroller = false
-        s.hasHorizontalScroller = false
-        s.drawsBackground = false
-        let iv = NSImageView(image: image)
-        iv.imageScaling = .scaleProportionallyUpOrDown
-        iv.autoresizingMask = [.width, .height]
-        iv.frame = CGRect(origin: .zero, size: s.contentSize)
-        s.documentView = iv
-        context.coordinator.imageView = iv
-        let dbl = NSClickGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.doubleClick(_:)))
-        dbl.numberOfClicksRequired = 2
-        s.addGestureRecognizer(dbl)
-        return s
-    }
-
-    func updateNSView(_ s: NSScrollView, context: Context) {
-        if context.coordinator.imageView?.image !== image { context.coordinator.imageView?.image = image }
-    }
-
-    func makeCoordinator() -> Coordinator { Coordinator() }
-
-    final class Coordinator: NSObject {
-        weak var imageView: NSImageView?
-        @objc func doubleClick(_ g: NSClickGestureRecognizer) {
-            guard let s = g.view as? NSScrollView else { return }
-            if s.magnification > 1 { s.setMagnification(1, centeredAt: .zero) } else {
-                s.setMagnification(2.5, centeredAt: g.location(in: imageView))
-            }
-        }
-    }
-}
-#endif
 
 /// A file fetched to this phone first (PDFs), then shown.
 struct FilePage<Content: View>: View {
@@ -252,7 +186,7 @@ struct PDFPreview: View {
     var body: some View {
         Group {
             if let doc { PDFPage(document: doc).padding(.top, 60) }
-            else if tried { NoPreview(node: node, why: (AppleDevice.isMac ? t("ios.files.viewer.pdf_failed_mac", "This PDF can't be opened here. Share it to open it in another app.") : t("ios.files.viewer.pdf_failed", "This PDF can't be opened on the iPhone. Share it to open it in another app."))) }
+            else if tried { NoPreview(node: node, why: t("ios.files.viewer.pdf_failed", "This PDF can't be opened on the iPhone. Share it to open it in another app.")) }
             else { ProgressView().tint(.white) }
         }
         .task(id: url) {
@@ -262,7 +196,6 @@ struct PDFPreview: View {
     }
 }
 
-#if os(iOS)
 struct PDFPage: UIViewRepresentable {
     let document: PDFDocument
     func makeUIView(context: Context) -> FitPDFView {
@@ -294,24 +227,6 @@ final class FitPDFView: PDFView {
         scaleFactor = fit
     }
 }
-#else
-struct PDFPage: NSViewRepresentable {
-    let document: PDFDocument
-    func makeNSView(context: Context) -> PDFView {
-        let v = PDFView()
-        v.displayMode = .singlePageContinuous
-        v.displayDirection = .vertical
-        v.autoScales = true
-        v.backgroundColor = .clear
-        v.pageShadowsEnabled = true
-        v.document = document
-        return v
-    }
-    func updateNSView(_ v: PDFView, context: Context) {
-        if v.document !== document { v.document = document }
-    }
-}
-#endif
 
 /// Video and audio, streamed from the NAS (Range requests) with the session's header.
 struct MediaPage: View {
@@ -323,7 +238,7 @@ struct MediaPage: View {
         ZStack {
             if node.kind == .audio {
                 VStack(spacing: 18) {
-                    Image(systemName: "waveform").font(.system(size: Metrics.type(44), weight: .medium)).foregroundStyle(FilesTokens.Dark.ink2)
+                    Image(systemName: "waveform").font(.system(size: 44, weight: .medium)).foregroundStyle(FilesTokens.Dark.ink2)
                         .frame(width: 120, height: 120).background(FilesTokens.Dark.bg2, in: RoundedRectangle(cornerRadius: 32, style: .continuous))
                     Text(node.name).font(.headline).foregroundStyle(FilesTokens.Dark.ink)
                 }
@@ -366,7 +281,7 @@ struct TextPage: View {
                                 Text(l.isEmpty ? " " : l).foregroundStyle(FilesTokens.Dark.ink).textSelection(.enabled)
                                     .frame(maxWidth: .infinity, alignment: .leading)
                             }
-                            .font(.system(size: Metrics.type(13), design: .monospaced))
+                            .font(.system(size: 13, design: .monospaced))
                             .padding(.vertical, 1)
                         }
                         if node.size > Int64(Self.limit) {
@@ -425,7 +340,7 @@ struct NoPreview: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            Image(systemName: node.kind.symbol).font(.system(size: Metrics.type(46), weight: .medium)).foregroundStyle(FilesTokens.Dark.ink2)
+            Image(systemName: node.kind.symbol).font(.system(size: 46, weight: .medium)).foregroundStyle(FilesTokens.Dark.ink2)
                 .frame(width: 120, height: 120).background(FilesTokens.Dark.bg2, in: RoundedRectangle(cornerRadius: 32, style: .continuous))
             Text(node.name).font(.headline).foregroundStyle(FilesTokens.Dark.ink).multilineTextAlignment(.center)
             Text(why ?? (([.doc, .sheet, .slides] as [FilesKind]).contains(node.kind) ? t("ios.files.viewer.open_elsewhere", "Open it in another app with Share.") : t("ios.files.viewer.no_preview", "There's no preview for this kind of file.")))

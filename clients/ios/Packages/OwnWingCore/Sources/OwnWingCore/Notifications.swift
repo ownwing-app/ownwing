@@ -2,7 +2,7 @@ import Foundation
 
 // One feed in OwnWing, every app posts, every system shows it (tools/agent/decisions/0019-notifications.md,
 // packages/contracts/notifications/README.md): the inbox is the whole list, an app's own Notifications place the
-// same list for that app. The phones and the Mac ask OwnWing directly with the access token, as Home's search does.
+// same list for that app. The phones ask OwnWing directly with the access token, as Home's search does.
 // Decoders are lenient: a new field is ignored, a missing optional one is nil, and one item the phone can't read
 // is left out instead of failing the whole answer. Times are ms since 1970.
 

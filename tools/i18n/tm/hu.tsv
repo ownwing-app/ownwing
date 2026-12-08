@@ -25,7 +25,6 @@
 27htytfb	{what} véglegesen törölve
 2aizasbu	Ezen a napon
 2atgkypq	Mindenszentek
-2avbaon5	Szinkronizálás szüneteltetése
 2axu4ebl	Mozgás az elemek között (Shift bővíti)
 2b3gw6j5	Táblázat szerkesztése
 2b66s4gq	Az OwnWing nem jelentkeztetett be
@@ -74,7 +73,6 @@
 2ji6a7xv	Az OwnWing-fiókod az egyetlen bejelentkezés minden OwnWing-alkalmazáshoz és telefonhoz. A kiszolgálódon fut, és amit tárol, nem hagyja el.
 2jtuucej	Kijelentkezés a többi eszközről
 2jx4xb2h	Engedélyezés folyamatban
-2jxzrtoa	Tartsa a kameratekercsét a szerverén
 2jyc73mx	Ezen keresztül: {tool}
 2k4rae46	A zárolt jegyzetek ujjlenyomatot vagy arcfelismerést kérnek a feloldáshoz. Ez zárolás, nem titkosítás: a szerver el tudja olvasni a jegyzeteit.
 2kfhvcp7	Macskák és kutyák, ahogyan a képmodell látja őket.
@@ -131,7 +129,6 @@
 2wsjbyrh	A kamerahozzáférés ki van kapcsolva az OwnWing számára. Válasszon helyette fotót, vagy kapcsolja be a Beállításokban.
 2wwu7t4t	Tűzze ki a gyakran megnyitott jegyzeteit: mindig a listák tetején maradnak.
 2x64dlyc	Letöltések
-2xg2bv76	Ez a Mac ki lett jelentkeztetve az OwnWingből. Jelentkezz be újra.
 2xikgc2r	Naptár
 2xpwa7jw	Az Áttekintésre várók között nincs elem. A rendező mindenben biztos volt.
 2xqb63wg	Koppints egy fotó szívére, hogy itt tartsd.
@@ -140,7 +137,6 @@
 2xz2ivx4	{total} fotó és videó: {trash} a kukában, {rest} törölve
 2ycdccty	Megjelenítve
 2yg3xidz	Prioritás
-2ynxb6ki	Az OwnWing-címed: amelyen bejelentkezel, például https://ownwing.example.com.
 2ypwcc6f	Bejelentkezési token
 2yqrfh7w	{n, plural, one {# fotó rendezve} other {# fotó rendezve}}
 2z2gbofl	Offline · frissítve: {time}
@@ -154,7 +150,6 @@
 323lfi5u	Hozzáadás albumhoz
 325ktdmb	Csillagozás (S)
 32pqk6sh	Mindig
-33f7pd73	Az OwnWing csak olyan eszközön lévő OwnWing-appból fogad el gyors bejelentkezést, amely ezt igazolni tudja (App Attest).
 33qbb4tc	Ezeken a napokon
 344b5nf3	egy személy
 345s2o27	Utazás Rabatba
@@ -209,7 +204,6 @@
 3gkdy7pd	{n} pillanatot többször fotóztak. A Fotók mindegyikből a legjobbat jelölte: először a kedvencet, majd a legélesebbet. Koppintson egy másik fotóra, ha inkább azt szeretné megtartani.
 3heaozpa	A Takeout ZIP (elég a csak Keep) vagy egy jegyzet .json fájlja.
 3hhj4jc3	Ha nem Ön volt, a Bejelentkezés és biztonság menüpontban jelentkeztesse ki.
-3hhx64l7	Szinkronizálás folytatása
 3hraxwpl	Mindenki számára megszűnik, aki benne van. Az emberek által hozzáadott fotók saját könyvtárukban maradnak.
 3hwjec7i	Minden alkalmazás {name} adatait a kiszolgálón lévő mappába exportálja.
 3iguoln2	{count, plural, one {Pontosan egy éve ma} other {# éve ma}}
@@ -243,7 +237,6 @@
 3of7bbxq	Csoport · {n, plural, one {# személy} other {# személy}}
 3oydjs3p	− Oszlop
 3ozrx7yc	{count} további értesítés
-3pfkghaw	Mac szerint
 3pgv465x	Világos
 3pkd772n	Új hivatkozás és a kétlépcsős kódok kikapcsolása
 3pl5rsl2	Még nincs alkalmazás. Az OwnWing-rendszergazda választja ki, melyiket kapja.
@@ -281,7 +274,6 @@
 3ulhsbo6	Verzió
 3ulldhoc	Ebből {size} a kukában van
 3va3kihx	A linkek csak az otthoni hálózatodon és a tailneten működnek. A cím csak egyszer látható.
-3vpekrr7	Mac nyelvi beállításai
 3wh2gho5	A hivatkozás bárki számára működik, aki eléri a kiszolgálódat.
 3wli755s	Típus szerint
 3xaslqzp	{season, select, spring {Tavasz {year}} summer {Nyár {year}} other {Ősz {year}}}
@@ -316,7 +308,6 @@
 46e7bm6y	Hivatkozás eltávolítása
 46redxv2	URL
 46sgp3cw	{done} / {total}
-46tuxjv5	Értesítések engedélyezése ezen a Mac-en?
 46wvelvd	Alkalmazás
 476y3trv	egy hét múlva
 47a7sha2	Besorolva
@@ -385,7 +376,6 @@
 4mizmdbx	Törli ezt az eseményt?
 4mkk3qq2	A kukában
 4mo6767h	{count, plural, one {# történet} other {# történet}}
-4mwvzgjx	Ezt a PDF-et itt nem lehet megnyitni. Oszd meg, hogy más appban nyisd meg.
 4nl5hfuh	Csillagozás
 4o3elsji	A hivatkozás jelszavának 4 és 256 karakter közötti hosszúságúnak kell lennie.
 4o4j5hjt	Felhasználónév
@@ -517,7 +507,6 @@
 5mh26vcb	Jelölés törlése
 5mlwqxzw	Részletek bezárása
 5mnhby4s	Elvetés
-5mnztobh	A megjelenés minden appra egyformán vonatkozik, itt és a weben. A Rendszerbeállításokban be van kapcsolva a Mozgáscsökkentés, ezért az OwnWing nyugton marad.
 5mx32wuh	Ők azok
 5nfvkydt	Nincs fotó
 5ngn5pmc	Idézet
@@ -673,7 +662,6 @@
 6mwivbyb	Létrehozás ebben: {name}
 6mzp55qz	Dátum nélkül
 6n3cbhkk	Mind a(z) {n}
-6n7z3msj	Ezen a Macen még nincs OwnWing-kulcs. Jelentkezz be egyszer a jelkóddal.
 6o3hkuut	Ezek a beállítások az öné, minden eszközön.
 6o7pzrvr	Táblázat
 6oidcmqw	A fájlba mentve. Az eredeti megmarad; a Visszaállítás visszahozza.
@@ -684,7 +672,6 @@
 6orc22yr	Alice iPhone-ja
 6p6fmtgq	Egy személlyé egyesítve
 6pevbyya	Kikapcsolja a kétlépcsős kódokat?
-6prlgbxx	A {unlock} nyitja meg az OwnWinget, vagy a Mac jelszava, ha a {unlock} nem sikerül. Az OwnWing öt perc távollét után zárat.
 6qi2d63c	Szabad
 6qr5e3vo	A zár addig rejti el a jegyzetet, amíg meg nem erősíti, hogy Ön az. Ez nem titkosítás: aki a kiszolgálót üzemelteti, továbbra is olvashatja.
 6rcj3gg3	A(z) „{address}” nem teljes https-cím (nincs # rész, nincs szóköz).
@@ -705,7 +692,6 @@
 6uue4v7m	Nincs név
 6uzmhueq	Eltávolítás a listáról
 6v6q3o5a	Senkinél nincs, ezért senki nincs kijelentkeztetve.
-6vgyurre	Mentve ezen a Macen · várakozás a szerverre
 6vkevcns	Jegyzetek importálása
 6vqwzyxo	Gyorsnézet
 6vstddis	Archiválás visszavonása
@@ -897,7 +883,6 @@ abaxdfnr	Kisebb
 abelashm	{generic, select, yes {Eszközön készült: {date}} other {Ezen: {device}, készült: {date}}}{synced, select, yes { · szinkronizálódik} other {}}
 abkoob6v	Biztonsági mentés
 abyaojws	Ebből a telefonból csak azt törli, amit a szerver most megerősít, hogy birtokol. Minden más marad.
-ac54nan2	Ahogy a Mac is, úgy követi azt a nyelvet, amelyet az OwnWingnek a Rendszerbeállításokban megadott. Ahogy az OwnWing-fiók is azt a nyelvet használja, amelyet a fiókjához választott, így ez a Mac és a webes felület egyezik.
 acgbrczi	Az OwnWingből származó Naptára, Emlékeztetői és Névjegyei, a következő felhasználóként bejelentkezve: {username}.
 acib2va5	Az a cím, amelyen böngészőben bejelentkezik. Az OwnWing üzemeltetője megmondja.
 acirmias	Bejelentkezés ujjlenyomattal
@@ -905,7 +890,6 @@ acl4kh7z	Új szerepkör
 aclpjhw7	{days, plural, one {# nap} other {# nap}}
 acrh7dsn	{count, plural, one {# elem} other {# elem}} csillagozása megszüntetve
 ad7ae4ts	 · {n} címkézve
-adhyrneb	Kijelentkezés az OwnWingből
 adqt5v5p	munka
 adxne6n4	Megjegyzést csak az törölhet, aki írta.
 adzyyl6n	Még nincs alkalmazásjelszó.
@@ -970,7 +954,6 @@ asekzrr5	Szerződések
 at7b2l7u	Beállítások · {app}
 atnii6zt	{title} · Files
 atrs2fta	Ugyanez a fiók böngészőben itt: {host}; a webhelyeid és az új jelszókulcsok.
-atx24p6h	Oldalsáv megjelenítése
 atyrqlut	Kérje meg az OwnWing rendszergazdáját, hogy adja hozzá ehhez: {app}.
 au4llp6t	Összes névjegy exportálása vCardként
 aucxjld7	Erősítse meg, hogy Ön az · OwnWing
@@ -992,7 +975,6 @@ awfslfmt	Órák: {n}
 awhaor5m	Valami hiba történt a kiszolgálón.
 awvviret	Videók mobiladaton
 awy6ex6k	A szerveren lévő valódi fájlok. Az itt, a Files-ban, hálózati megosztáson vagy a terminálban végzett módosítások mind ugyanazokba a fájlokba kerülnek. Az új és a módosított fájlokat magától felveszi; a teljes átvizsgálás mindent újraellenőriz. A bélyegképek és a videómásolatok újraépíthetők; a katalógus tárolja a kedvenceket, albumokat, személyeket és az előzményeket.
-axer7v64	Minden telefon, iPad vagy Mac saját munkamenet, a személy fiókoldalán felsorolva.
 axesnhgp	Engedélyezd a fotóidhoz való hozzáférést, hogy menteni lehessen őket.
 axeuxpqd	WhatsApp-név
 axubrg7b	Minden fotó abba a mappába kerül, amely az évének (Fényképezőgép esetén a hónapjának) felel meg, ahogy a rendező elrendezné.
@@ -1067,8 +1049,6 @@ biozxsfb	Véglegesen törli ezt: {what}?
 bjastwqw	Ez a fotó
 bjmpdvn3	tárhely, kvóta, lemez, használat, megtelt, méret
 bjndobpw	Visszavonja ezt: „{name}”?
-bjr7fcnc	Az Automatikus a Macet követi. A választás minden OwnWing-appra vonatkozik, ezen a Macen és a weben is.
-bjtdrlqz	Saját szerverhez készült natív app: minden képernyőt ezen a Macen rajzolunk ki, és csak a szerveddel kommunikál.
 bjy7gshm	Riasztások ebben a böngészőben
 bkf6rgss	Szavak
 bkmiunco	Legalább {n} karakter
@@ -1152,7 +1132,6 @@ c3i4sbik	Táblázat
 c3sdt6fs	Az OwnWing nem ismeri a téged küldő ügynököt, vagy egy hónapja nem használták. Csatlakoztasd újra az ügynökből.
 c3wcuj23	Igazolványok
 c424ck2j	{n, plural, one {# nincs megerősítve a szerverén} other {# nincs megerősítve a szerverén}}
-c46yrv6i	Ezen a Macen, ettől kezdve
 c4bsfizp	Információ
 c4fhllm3	A könyvtárad történetekben: ez a dátum más években, távoli utazások, a fotók által megosztott pillanatok, emberek, évszakok és évek.
 c4k4ujdm	{size} felszabadítása
@@ -1215,7 +1194,6 @@ cjnm24y4	Bejelentkezés ezzel: {method}
 cjocukoq	Szerkesztés (E)
 cjpwqntg	Húzzon fájlokat vagy mappákat az oldal bármely pontjára, vagy:
 ck4aefd2	túl sok próbálkozás; próbálja újra {seconds} másodperc múlva
-ckdgbm5j	A naptár-, kapcsolatkezelő- és fájlappokhoz, amelyek OwnWing-bejelentkezés helyett jelszót kérnek. Eszközönként egy; mindegyiket egyszer mutatjuk meg. Ennek a Macnek a saját Naptárát, Emlékeztetőit és Kapcsolatait a Beállítások › Ez a Mac menüpontban állíthatod be.
 ckjh64vc	{place}, {when}
 ckmy3dvz	Ez a fiók szüneteltetve van. Kérdezze az OwnWing rendszergazdáját.
 ckmztkkk	A részfeladatai is törlődnek.
@@ -1265,7 +1243,6 @@ cvniolxe	Ebben az emlékben már nincsenek fotók.
 cvnrv4qf	Keresés törlése
 cvswfxex	A My Drive nem helyezhető a kukába.
 cw3bs5fs	Hely
-cwisjymo	Az OwnWing nem válaszol. El tudja érni ez a Mac a szervered?
 cwljj5ik	Adja hozzá ezt a fiókot telefonja vagy számítógépe saját naptár-alkalmazásához (CalDAV) ezzel a címmel, felhasználónevével és az OwnWing-fiókjából származó alkalmazásjelszóval.
 cwlso3nt	A(z) {what} kivezet a meghajtójából.
 cwqbjuu4	Ehhez a(z) {biometry} szükséges, és ez az iPhone nem tudta létrehozni az OwnWing-kulcsát. Próbálja újra, miután jelkóddal bejelentkezett.
@@ -1292,6 +1269,7 @@ d2mly5gr	Dátum a fájlnévből
 d34i7yi6	A kiszolgáló megtelt
 d37jutyp	{actor} újraindította: {subject}
 d3ortynj	Nem elérhető · OwnWing
+d3xrousa	Minden böngésző, és minden olyan iPhone, iPad vagy Android-telefon, amelyen van OwnWing-alkalmazás, és amelyen Ön be van jelentkezve.
 d4fmxnhd	Tartsa meg a legjobbakat, dobja ki {n}-t
 d5hxqqj5	Keresztnév Vezetéknév
 d5phamei	Mit tehet {name} az egyes alkalmazásokban.{soon, select, yes { "Hamarosan": az alkalmazás még nem különíti el mindenki dolgait. A hozzáférésük mentésre kerül, és akkor indul, amikor ez megvalósul.} other {}}
@@ -1416,7 +1394,6 @@ e2ddortw	A Széf és tartalma nem osztható meg és nem hivatkozható.
 e2yfe224	Dátum beállítása
 e34bkaix	A nevet és a felhasználónevet az OwnWing rendszergazdája állítja be. A felhasználónév az, amelyet új eszközön a jelkóddal együtt ír be.
 e47g7e32	Visszaküldés a Camera Uploads mappába
-e4t752y5	A többi böngésződ és OwnWing-appod. Ez a Mac bejelentkezve marad.
 e4tyxv35	{n, plural, one {# címke megmarad későbbre: alkalmazza az áttekintésből} other {# címke marad későbbre: alkalmazza az áttekintésből}}
 e4ywv46i	Adj hozzá CardDAV-fiókot a telefonod vagy számítógéped Contacts vagy Fiókok beállításaiban, ezzel a címmel és a felhasználóneveddel. A jelszóhoz készíts alkalmazásjelszót az OwnWingben (Bejelentkezés és biztonság, Alkalmazásjelszavak) a Contacts-hoz.
 e57un7mr	Itt nyílik meg, az alkalmazásban
@@ -1481,7 +1458,6 @@ ehfdsr5q	A zárolt jegyzetekhez friss ellenőrzés kell az OwnWinggel. Ez nem ti
 ehueskjy	Órák
 ehwnjv6m	Kész · {left}
 ehyvsw3b	Javítás
-ehzx2yw3	Nyisd meg ezen a Macen a fájlt, majd bízd meg a Kulcstartó-hozzáférésben.
 ei6b4dna	Újraépíti az indexet?
 eibdbyxa	Saját címjegyzékeik
 eicnrnwc	A(z) {name} szerepkör törlése
@@ -1597,7 +1573,6 @@ fcfp7vbc	{type} ide kerülnek
 fck4vg45	Megjelölve
 fcldfvdc	nincs kamerainformáció
 fco3ytrl	Nincs várakozó elem. A rendező mindenben biztos volt.
-fcxvtkap	Ezen a Macen megváltozott a {biometry}, ezért az OwnWingnek még egyszer kell a jelkód.
 fd2n2u6t	Összefoglalás…
 fd7rnjsz	Az Ön által létrehozott csoportok itt jelennek meg.
 fda6jmrb	Az előnézet az elejét mutatja. A teljes tartalomért töltse le a fájlt.
@@ -1651,7 +1626,6 @@ fna6dihj	Ide: {folder}, majd ott marad, amíg a rendező nem rendez.
 fnpmi3sn	Befejezettek elrejtése
 fnwu3vci	Nem lehet visszatérni ide: {app}
 foopo63h	Foglalt
-fosuplgp	A Széf zárva marad, amíg meg nem erősíted, hogy te vagy, majd {minutes} percig nyitva marad ezen a Macen. Fájljai sosem jelennek meg a Legutóbbiak, a Csillagozottak vagy a keresés között.
 fp6oejwn	Visszaállítja ezt a verziót?
 fpbyfcpd	{count, plural, one {{what} beírva # fájlba} other {{what} beírva # fájlba}}
 fpfwlsfc	Nyisd meg az OwnWinget, jelentkezz be a Filesbe, majd oszd meg újra.
@@ -1759,7 +1733,6 @@ gil7opaa	Válasszon valakit a listából.
 git2vftg	Tallózás
 giutawnf	A családi listát a háztartás minden tagja látja.
 gj3hjt5f	Az automatikus be van kapcsolva
-gj3pocpe	Az OwnWing a munkamenetet ennek a Macnek a kulcstartójában tárolja. A szerver címét a Beállításokban változtasd.
 gj4ue2xe	Letöltés (D)
 gjcvmb3n	{browser} ezen: {device}
 gjfrgt2x	Előnézet
@@ -1777,6 +1750,7 @@ gluavf2p	Itt nincs elérhető kamera. Helyette a fényképeid közül is válasz
 gm3rd67o	nyilvános (PKCE)
 gm3yaj7s	Ön és bárki más, akinek a fiókja rendszergazdai.
 gm4btufa	Ha valaki meghív, itt jelenik meg.
+gm7cyea3	Az alkalmazás minden iPhone-on, iPaden vagy Android-telefonon megvan; zárolása (Face ID, Touch ID vagy ujjlenyomat) az alkalmazásban állítható be.
 gmals5xr	A(z) „{name}” nevet egy alkalmazás saját mappája számára tartjuk fenn.
 gmbs66mt	{tool}  {value}
 gmop35hr	Még nem osztottak meg veled semmit.
@@ -1834,6 +1808,7 @@ h2g4kopl	{count, plural, one {Kukába helyezed ezt a fotót?} other {Kukába hel
 h2jo7n3g	Leiratkozás
 h2l7fb2v	Készítsen új meghívó hivatkozást, ha az első elveszett vagy lejárt.
 h2mznwho	Fotók, személyek, helyek keresése
+h2v4y4p5	Minden telefon vagy iPad külön munkamenet, amely az illető fiókoldalán jelenik meg.
 h37nhxu5	Fájlnév
 h3jtv6yk	Bejelentkezéshez jelszókulcs vagy újra a jelkód kell.
 h3ntlm5x	Mém vagy grafika
@@ -1853,7 +1828,6 @@ haq5p45k	Áthelyezés ide: {folder}
 hascp335	{count, plural, one {# feltöltés kész} other {# feltöltés kész}}
 hauny26l	Az ezen az iPhone-on lévő {items} biztonságban van a szerverén.
 hb3o4em2	A fotóid és videóid a saját szerveredre kerülnek, akkor is, ha az OwnWing be van zárva. A fotó itt törlése sosem törli ott.
-hb7jakww	A jelkód ezen a Macen marad, {biometry} mögött.
 hbbj5u3o	A fotók a könyvtáradban maradnak.
 hbodkw2l	Csak védett webhelynek van engedélyezési listája.
 hcnxzx3w	Olyan gazdagép, amelyet a proxy kiszolgál; soha nem az OwnWing saját gazdagépe vagy a proxy adminisztrációs oldala. Az adminok kezdésként megnyithatják; a többit ezután válaszd ki, majd a kódrészletét illeszd be a proxyba.
@@ -1873,7 +1847,6 @@ hexehepo	{amount} E
 hfnnkbyy	Bejelentkezések, alkalmazásmegnyitások és minden személyes módosítás, a kiszolgálón lévő mindenki számára.
 hg53ogp2	Csoportok
 hgal2hxt	Nincs névjegy, amely megfelel ennek: „{q}”.
-hgbrdsgk	A Safari egy új appjelszóval rendelkező profilt tölt le ehhez a Machez. Telepítsd a Rendszerbeállítások › Általános › Eszközkezelés menüpontban.
 hguv5usw	Adj meg egy címet, például ownwing.example.com.
 hhbwonoe	Alice Mac-je
 hhq2qlyn	Az ügynök egy olyan címre akart visszaküldeni, amelyet nem regisztrált, ezért az OwnWing itt megállt.
@@ -1961,7 +1934,6 @@ i5j6tonm	Legalább 8 karakter. A rövid mondatot könnyű megjegyezni.
 i5mutcwc	Létrehozás
 i5qswmlv	íriszszín
 i6jhzmcc	A mentés problémába ütközött
-i6vpyg56	Bezárhatja ezt az ablakot. Az OwnWing beállítja a fájljait.
 i7e3t2ew	Ez a jegyzet nincs itt, vagy nincs Önnel megosztva.
 i7ne4vih	Rácsnézet
 iamv3r4h	Értesítések engedélyezése ezen az iPhone-on?
@@ -1986,6 +1958,7 @@ ievqop64	Kétlépcsős kód bekapcsolása
 iexczago	{mm} mm
 ifcpqsyr	Új bejelentkezési hivatkozás ennek: {name}
 ifji4gj5	{actor} megváltoztatta ezt: {app}
+ifrs7nsm	Minden telefon vagy iPad külön munkamenet, amely az illető fiókoldalán jelenik meg.
 ifyq3n4r	Nem találtam ezt a fájljai között.
 ig556cot	Bontja a kapcsolatot ezzel: „{name}”?
 igimbr7m	Fájl megnyitása
@@ -2104,9 +2077,7 @@ jajwkozs	fizetési kártyaszám
 jaomdhom	Összes visszaállítása
 jaw32mg6	A megosztás mentve
 jbilc5fx	Kötelező
-jbs2kfya	A megjelenés minden appra egyformán vonatkozik, itt és a weben. Az animációk erre a Macre vonatkoznak.
 jbwdfpv6	Saját listák
-jbwyarbm	Csak a {unlock} nyitja meg az OwnWinget, soha nem a Mac jelszava (az is működik, miután sokszor elrontották). Az OwnWing öt perc távollét után zárat.
 jc5jhdxh	Fonetikus vezetéknév
 jck7omlx	Nincs beállítva
 jckttumb	naptár, névjegyek, emlékeztetők, CalDAV, CardDAV, telefonszinkronizálás
@@ -2118,7 +2089,6 @@ jdm6ndp3	Szinkronizálás Android-appokkal
 jdynhu4x	Kijelentkezés
 je24e4f4	Nincs ilyen eszköz.
 je4vxfmu	Aláírókulcs
-jep4shgx	Nincs bejelentkezve
 jf2f4k3r	2019. július
 jfba7b4f	Az általa adott alkalmazások
 jfbzvrzb	Ez a mappa letöltése (ZIP)
@@ -2137,7 +2107,6 @@ jgyzsdwr	OwnWing fiók
 jhbgnovk	Keresés
 jhitvpkb	Összekapcsolva ezzel: {name}
 jhokmxzw	Egyesült Államok
-ji2gtaaz	Nem található ez a cím: {host}. Ellenőrizd a címet, és hogy ez a Mac eléri-e a szervered.
 jicaallz	Az OwnWing nem adhat hozzá a fotóihoz. Engedélyezze a Beállítások › OwnWing › Photos menüpontban.
 jicf5dfo	Eltávolítás a kedvencek közül
 jihoihlx	Visszaállítás
@@ -2151,7 +2120,6 @@ jjl3pkvs	Talán ő is
 jjlehhfr	Fotók betöltése
 jjselhza	A jegyzet menüjéből zárolható, így {biometry} mögött marad.
 jjtgukmb	Minden alkalmazás kijelentkezik ezen az iPhone-on. Újra be kell jelentkezni.
-jjz7z3ym	Mac-jelszó használata
 jk54nxjm	Ismeretlen alkalmazás: {app}.
 jkpiz442	Először kérdezzen
 jksqkv2p	Áthelyezve a családi könyvtárba
@@ -2161,7 +2129,6 @@ jl4fzfp2	a jelkód
 jlbgrpbm	Olvassa be {name} telefonjának kamerájával, vagy küldje el a hivatkozást. Egyszer működik, {until}-ig.
 jldqtksy	Feloldás
 jlgw4mvg	Ezek a billentyűparancsok
-jloawobf	Egy nyelv minden OwnWing-appra, ezen a Macen és a weben. Az Automatikus minden eszköz saját nyelvét követi.
 jlpnl6xr	Kliens titkos kulcs
 jlxeeo3c	Kérdések a saját fájljai alapján, a szerveren futó modellel megválaszolva. Semmi nem hagyja el.
 jm3ohiwz	A csoport alkalmazásai a saját alkalmazásaik mellé kerülnek.
@@ -2270,7 +2237,6 @@ kd4zktga	Macskák és kutyák, ahogy a képmodell látja őket a fotóidon.
 kdbboxud	Örökre megtartva
 kdelqh5p	Megjelölés olvasottként
 kdvkheeh	Mentés a Photos-ba
-kegr7hcs	Kijelentkezés…
 kezjkbco	Köztársaság napja
 kf6furgt	Archívum: {folder}
 kfcmnprb	{quota} közül
@@ -2287,7 +2253,6 @@ kh6c2jg7	Megosztás…
 kh6vtanq	Nincs összefoglalható szöveg ebben a fájlban.
 khcqjupq	Ki: senki sem jelentkezhet be rá, és mindenki ki van jelentkeztetve. Mindenkinek kész: minden személy dolgait elkülönítve tartja; kikapcsolva csak a tulajdonos használhatja.
 khri7v34	Tárhely: {figures}
-khroi7h2	OwnWing-cím
 kijqg3tp	Evernote
 kiv3nvhb	Nincs Önnek Naptár, Emlékeztetők vagy Névjegyek.
 kjeqau7x	Szüneteltetja {name} fiókját?
@@ -2450,9 +2415,7 @@ lppzwvep	A szerver modelljei nem érhetők el: a típusok, a másolatok és a ti
 lpwo5pom	Még nincs semmi
 lpykz2si	Nem sikerült elérni az alkalmazást.
 lq643f5b	Naponta egyszer biztonsági mentést készít a katalógusról, újra átvizsgál, kiüríti a régi kukát és megtisztítja a biztonsági mentéseket.
-lqdueoo6	A Touch ID nincs beállítva ezen a Macen.
 lqi5jynn	Visszatérés ide: {agent}…
-lqnfnsyb	A fájlok előkészítése…
 lqrb3ilh	Az OwnWing nem válaszol. Eléri ez az eszköz a kiszolgálódat?
 lquiuhkf	közösségi profil hozzáadása
 lrfvegpl	Még nincs itt semmi Önnek
@@ -2528,7 +2491,6 @@ mctcpx2a	Bizonylatok
 mcwmkpyt	Sötét
 md2z433q	Ez túl sok egy ZIP-hez. Mappáit egyenként töltse le.
 mdfq7jdz	Bejelentkezés ide: {app} · OwnWing
-mdgkz7nh	Mappák ezen a számítógépen
 mdmopzkb	Nyissa meg a Photost a letöltéshez
 mdxf7iwo	Fájlkérés
 me3djlhm	Kézikönyvek
@@ -2588,7 +2550,6 @@ mq6uyzsc	Töltésre vár · {left}
 mqlncin3	Archív mappa
 mrhsayij	{kind, select, you {Szüneteltetés alatt próbált bejelentkezni} named {{subject} szüneteltetés alatt próbált bejelentkezni} other {Egy szüneteltetett fiók szüneteltetés alatt próbált bejelentkezni}}
 mrmyfrjl	Mindent alaphelyzetbe
-mruujus4	Az OwnWing ellenőrzi, majd ezen a Macen {unlock} mögött marad. Az újbóli bejelentkezés egy pillantás lesz.
 mrwbyzyd	Az értesítések ki vannak kapcsolva a rendszerbeállításokban.
 msalwrr5	Megosztási link
 msgjlb5v	Ez a pillanat megtartása
@@ -2714,7 +2675,6 @@ no6kzk6f	Titok eltávolítása
 nopqje5z	cím hozzáadása
 noql33gl	Eszköz
 nov2hsvn	A kiszolgálón futtassa a ./ownwing ca parancsot. Az ownwing-root-ca.crt fájlt az adatmappába írja.
-np7bmeum	Ezen a Macen gépelve. Töröld, hogy az OwnWing által adott címet használd.
 nppej4d6	{age} éves lesz
 npqjbas4	Sorrend
 nprwzje6	Hiányzik
@@ -2734,7 +2694,6 @@ ns4oc26w	Az OwnWing a munkamenetet ezen az iPhone kulcstartójában tárolja. A 
 nsbhzxbs	Az archivált fotók a mappájukban maradnak, de kikerülnek a könyvtár idővonaláról.
 nslcuu3s	Eltolt dátum
 nsq2proh	{kind, select, on_this_day {Ezen a napon · mai választás} trip {Utazás · mai választás} season {Évszak · mai választás} year {Év · mai választás} theme {Pillanat · mai választás} other {Személy · mai választás}}
-ntefdg4r	Indítás
 ntfffern	Új mappa…
 ntfkmqk3	Törzs
 nture5xs	Naptár és névjegyek szinkronizálása
@@ -2769,7 +2728,6 @@ nzs6ogox	Minden dátum eltolása
 o2ia6g75	Vissza
 o2rv2cul	Összefoglalás
 o2y3vpin	Cím használata
-o32dglpl	Nincs kiválasztott kapcsolat
 o3bv4pue	Az alkalmazás olyan címre akart visszaküldeni, amely nem a saját címe, ezért az OwnWing itt megállt. Az adminisztrátor az OwnWing › Single sign-on menüpontban ellenőrizheti az átirányítási címeit.
 o3c5vmld	Ezt a dokumentumot nem lehet megjeleníteni
 o3fc7phi	A kiszolgáló saját hálózatán: ahová az OwnWing utasítja, hogy dobjon ki valakit (POST …/auth/events).
@@ -2954,7 +2912,6 @@ pcf6vald	Ez már nincs itt.
 pcldsbpt	Dátumok
 pco33ozt	Nem érhető el a szerver
 pdd4uvh7	Német egység napja
-pdowflwl	Ehhez {biometry} kell, de ez a Mac nem tudta létrehozni az OwnWing-kulcsát. Próbáld újra, miután a jelkóddal bejelentkeztél.
 pdtxog4l	Narancs
 pdwcdcgz	Tárhely korlátozása
 pdzf3r77	Ha valakinek a munkamenetét kijelentkezteted, annak OwnWing-bejelentkezése megszűnik, így újra be kell jelentkeznie. Böngészőben a már megnyitott alkalmazás a saját munkamenetét tartja, amíg le nem jár.
@@ -2971,7 +2928,6 @@ pg5pk5b4	Lehetőségek ehhez: {name}
 pgix3ok3	Erősítsd meg először az OwnWinggel, hogy te vagy.
 pgmjgcmc	{m} p
 pgootbpq	Kamera: {make}.
-pgsk57bz	Ez a Mac
 pgtuuwwz	Dokumentum beolvasása
 pgx6uxxv	A mappáidból tanult: {accuracy}%-ban helyes {held} olyan fotón, amelyet nem látott, a fotók {share}%-ában biztos, ebből {precision}%-ban helyes, amikor biztos.
 pgy2vspe	Kikapcsolva: senki sem jut be, még bejelentkezve sem.
@@ -2985,7 +2941,6 @@ pjd3wskc	{title} oszlop átméretezése
 pjf2acpb	Törlés az iPhone-ról is: az iOS megerősítést kér, és ezek 30 napig a Nemrég törölt között maradnak ezen az iPhone-on.
 pjfncfde	A legjobb megtartása, {count} kukába
 pjgf6qac	A háztartásában még senki más nem nyitotta meg a Naptárat vagy az Emlékeztetőket.
-pjnqpcfy	Minden app kijelentkezik ezen a Macen. Újra a jelkódra vagy a {unlock}-ra lesz szükséged.
 pjp2hyni	Ezt adja a(z) {host} szerverblokkjához (Nginx Proxy Managerben: Hosts › Proxy Hosts › {host} › Edit › Advanced › "Custom Nginx Configuration"), majd mentse. Addig a webhely nincs védve.
 pk2ms6t6	Még nincsenek albumok. Jelölj ki fotókat a könyvtárban, és válaszd a Hozzáadás albumhoz lehetőséget.
 pkwsl6qi	{n, plural, one {# fotó újrapróbálva} other {# fotó újrapróbálva}}
@@ -3051,13 +3006,11 @@ py537osd	Fotókból
 pynq2vsb	Fiók
 pypd576c	Ez az album üres. Jelölj ki fotókat a könyvtárban, és válaszd a Hozzáadás albumhoz lehetőséget.
 pyslzyw2	Kijelölt fotók
-pyvzi2va	Fiókok ezen a Macen
 pyxwz6d6	A saját szerveredön lévő fotókönyvtárad, a sima fájlokon dolgozva. A SigLIP2 és az InsightFace a szerveren fut; semmi nem hagyja el.
 pyzkoknr	Titok
 pze4ndnt	Nincs válasz
 pzwfsx7n	Először nevezze el a személyeket a Személyek részben.
 pzx677yp	Rejtett
-q22mn6mg	A Jelszavak tárolja a kódokat, és ezen a Macen tölti ki őket. Egy másik eszközön lévő hitelesítőhöz olvasd be a QR-kódot, vagy írd be a kulcsot.
 q25427jp	Utazások
 q2f4634r	{n, plural, one {# elemet nem sikerült beolvasni a Photos alkalmazásból.} other {# elemet nem sikerült beolvasni a Photos alkalmazásból.}}
 q2g2icj6	Exportálás CSV-ként
@@ -3132,7 +3085,6 @@ qk3zxtbb	Először jár itt? Nyissa meg a kapott meghívó hivatkozást.
 qkgkbzc7	Minden évben
 ql2gfadv	Jelszóval védett dokumentumokat nem lehet megjeleníteni
 ql6srioy	A Safari új alkalmazásjelszóval rendelkező profilt tölt le ehhez az iPhone-hoz. Telepítse a Beállításokból; Macen ugyanígy működik.
-qlh54d6n	a Mac jelszava
 qlrtkqyq	Minden más böngészőben és OwnWing alkalmazásban újra be kell jelentkezni. Ez az iPhone bejelentkezve marad.
 qlv42maa	Drámai
 qm2hrqq7	Mind a(z) {n} sor
@@ -3185,7 +3137,6 @@ qyveitrh	A jegyzetei egy adatbázisban élnek a szerverén, a képeikkel és fá
 qywcgjdi	Mégse (Esc)
 qywtwjuw	Fiókom létrehozása
 qz7izn4n	Az ezt a jelszót használó appok nem tudnak többé bejelentkezni.
-qzejcts2	Az OwnWing mappa megnyitása
 qzgikxr5	Valaki
 qzh5k7eh	Még nincsenek korábbi verziók.
 qznnatsf	Amikor egy időzítő lejár, vagy valamihez szükség van rád.
@@ -3230,7 +3181,6 @@ rclgdzox	Emléknap
 rcquulp5	Jegyzetek, összes jegyzet
 rcqyqhya	apa
 rcxcq5s7	Az ünnepek és a születésnapok csak olvasható naptárakként jelennek meg. Ezek a beállítások az öné, minden eszközön.
-rcztujbq	Eseményeid, emlékeztetőid és kapcsolataid ennek a Macnek a saját appjaiban, hogy a riasztások megszólaljanak és a Siri ismerje őket. Az OwnWing-appok saját moduljainak ez nem kell.
 rdbgjedy	ön jelölte privátként
 rdfvf36v	Mindenki saját privát fotókat és fájlokat kap. Ön dönti el, melyik alkalmazásokat használja minden személy.
 rdkiyaq5	Adjon nevet a csoportnak.
@@ -3311,7 +3261,6 @@ rutbunzp	Szinkronizálás
 rv5mbj5g	Előbb adjon hozzá egy címjegyzéket.
 rvdzsasd	Fájljai az Ön saját kiszolgálóján.
 rvi6twfy	Megtartás ezen a telefonon
-rvilaskp	Kilépés az OwnWingből
 rvjf4xyv	Másolva
 rvrqodiz	Új mappa itt
 rw2hkffx	{name}, az OwnWing Photos kukájában
@@ -3321,7 +3270,6 @@ rwub5az6	{name} lehetőségeinek módosítása
 rx2u5owl	Címke hozzáadása, majd Enter
 rxft2p3p	Egyszer használható hivatkozással {name} új jelkódot választhat. A régi addig is működik, hacsak ki nem jelentkezteti őket.
 rxlk4cez	A videó előkészítése…
-rxnanuad	Be van jelentkezve
 rxnik5zr	Csak amit engedélyez; Ön felügyeli a bejelentkezésüket.
 ry2hpigx	Nincs alkalmazás
 ry6gtv4e	Keresés és MI
@@ -3338,7 +3286,6 @@ s3n633fh	Kezdete
 s3nuekuf	Soha nem jár le
 s3oxtplp	Nincs saját könyvtáruk a mentéshez
 s3r7bgs7	Mindet másolja
-s4e2hmxf	Oldalsáv elrejtése
 s4wwgivk	{count, plural, one {# elem itt} other {# elem itt}}
 s53feu3b	Nincs olyan címjegyzéke, amelyhez hozzáadhatna.
 s55amr6f	a dátumnak ilyen formátumúnak kell lennie: YYYY-MM-DDTHH:MM:SS
@@ -3444,14 +3391,11 @@ suw2joio	{reason} (Live Photo {id})
 suwspqjd	A Files nem tudja megnyitni
 sva2dlt5	Nincs ilyen elem.
 sva55qv5	Jelszókulcs eltávolítása
-sviguk2z	{name} ({device})
 svkxjsey	Bejelentkezve ezzel: {how}
 svqvjtsc	A kétlépcsős kódok be vannak kapcsolva. A jelkóddal való bejelentkezés most egyet kér.
 svwmrc3x	Másolás, kivágás és beillesztés másik mappába
 svzgqiuz	Az album megszűnik, a hozzá készült megosztási hivatkozásokkal együtt. Fotói megmaradnak a könyvtáradban és a mappáikban; fájlhoz nem nyúl.
-sw2vmwjj	A macOS minden appnak saját nyelvet enged: Rendszerbeállítások › Általános › Nyelv és régió › Alkalmazások.
 swpqfbpz	Nincs hozzáférés a fotóihoz
-swrosnuu	Minden böngésző és minden iPhone, iPad vagy Mac az OwnWing alkalmazással, amely az Ön nevében van bejelentkezve.
 swt6ikus	Ez a cím nem ennek az alkalmazásnak a címe.
 swthann4	{actor} törölt egy szerepkört
 swtiqinq	nem érvényes dátum
@@ -3474,7 +3418,6 @@ t3xcg6c3	Már itt van
 t42ctfmh	Túl sok próbálkozás. Várjon {minutes, plural, one {egy percet} other {# percet}}.
 t42v3xnz	Csillagozás vagy csillagozás megszüntetése
 t43q6wpo	Solar, 480 Design, Creative Commons Nevezd meg 4.0 licenc alatt.
-t43xats3	Az OwnWing új módon jelentkezteti be ezt a Macet. Jelentkezz be még egyszer; az appjaid követik.
 t4ei3pv5	Speciális
 t4goqtnp	A törölt jegyzetek {days, plural, one {# napig} other {# napig}} maradnak itt.
 t522yc35	Címjegyzék törlése
@@ -3590,7 +3533,6 @@ u2ksbmqj	egy jelszókulcs
 u2oe33hb	Tárhely
 u2r2bnl7	Ezek az iPhone-on vannak, de már nincsenek az OwnWing Photos-ban: az OwnWing Photos kukájában vannak, vagy törölve lettek. A helyfelszabadítás nem érinti őket.
 u2rs3pcw	Hivatkozás
-u2sxepk2	Bejelentkezés…
 u323bzms	Szerződés
 u36c5nbg	{name} mostantól használhatja az alkalmazásait
 u3prdzyg	Verziótörténet
@@ -3631,7 +3573,6 @@ ubtdbig3	{n, plural, one {# nappal} other {# nappal}} korábban
 ucjk224l	Még nincs jegyzet
 ucsllfry	Eltávolítva a kedvencek közül
 ucvb2vkv	A tulajdonos jegyzetei soha nem törlődnek.
-udjuz4gh	Fiókod…
 udskssxd	{n} a Felülvizsgálandók között. Nézze át őket egyenként a modell nézetével, vagy jelöljön ki többet alul, és válassza a Mentés másként lehetőséget.
 udtd27dr	Most nem
 udv3dii5	Személy a Photosban
@@ -3657,7 +3598,6 @@ uk3ua756	Jegyzetek · OwnWing-gel
 ukrfhwt3	Live Photo: tartsd nyomva a LIVE-ot a lejátszáshoz. A mozgásfájlja vele együtt utazik.
 uktfwd3k	{name}, jelenlegi mappa
 ukxf7o3e	A(z) "{name}" a kukában van.
-ul27feph	A {lock} és a jelkód védi az OwnWinget ezen a Macen. A kulcsok, a kétlépcsős kódok és az eszközök mindenhol az OwnWing-fiókod részei.
 ul7afhbf	megtartás vagy csere
 ulcrgcwa	Térkép, {n, plural, one {# hely} other {# hely}}
 uljilm2s	Elutasítás
@@ -3863,7 +3803,6 @@ w3aaojzk	@{username} · {kind}
 w3gibvdi	{apps} · még nincs használva
 w3mehw45	Dátum
 w3vj5hvr	Törli a(z) „{name}” listát és emlékeztetőit?
-w3zttjik	A fiókod, az appjaid és ennek a Macnek a beállításai itt jelennek meg, miután bejelentkeztél.
 w42frjl3	Szüneteltetve: a feltöltések a Camera Uploads mappában maradnak.
 w4hkjrch	még nincs elemezve
 w4rkdzoe	{name} meghívta a következő eseményre: {event}
@@ -3927,7 +3866,6 @@ wjxgkhvy	Mémek és grafika
 wkc5y4rz	Mentés a fájlba
 wkccsfo4	Ehhez a fájltípushoz nincs előnézet.
 wkuq6hdg	Kapcsolja be a biztonsági mentést a telefonján, vagy adjon hozzá néhányat a könyvtármappához, és itt megjelennek.
-wkvslhnf	A cím https://-sel kezdődik
 wl6psalg	„{name}” létrehozva ebben: {folder}
 wldycr7n	Megosztás megszüntetése
 wlhlzaxv	Új lista
@@ -3948,7 +3886,6 @@ woiyqtzt	Ügynök regisztrálva: {name}
 wozqixxy	{count, plural, one {A törölt fotók # napig megmaradnak} other {A törölt fotók # napig megmaradnak}}
 wpg4mniy	Juneteenth
 wpqedyuh	Új jelkód
-wq24spq6	Minden telefon, iPad vagy Mac külön munkamenet, és a személy fiókoldalán látszik.
 wq3pwlmm	Csak a hely {percent}%-a maradt szabad.
 wq3xppmh	Előbb folytassa a fiókot.
 wqcdwc4c	GB
@@ -4029,7 +3966,6 @@ xbzle6gu	Élő
 xcgzmygp	Új alkalmazásjelszó
 xci5qazy	A hivatkozás azonnal leáll mindenki számára, aki birtokolja. Maguk a fotók nem változnak.
 xcx33vr7	A régi azonnal megszűnik: a(z) {app} senkit sem tud bejelentkeztetni, amíg a .env fájljában nincs az új.
-xcyehlas	Az OwnWing nem érhető el, újrapróbálkozás
 xdbattpk	Kérdezés
 xddv3d6t	Ide: {folder}
 xdonggn4	csökkenő sorrendben rendezve
@@ -4121,7 +4057,6 @@ xynazkxu	Én ({name})
 xz7c6ias	Képek
 xzk66p2m	Kanada
 xzmahwst	A fotó úgy, ahogy készült, a szerkesztéseid nélkül. A Live Photos megtartják a mozgásukat.
-xzwz3t66	Zárja be ezt az ablakot, és az OwnWing ikonjából válassza újra a Bejelentkezés lehetőséget.
 xzybxriq	Hibás {method, select, totp {kód} other {jelkód}} ehhez: {subjectYou, select, yes {az Ön fiókja} other {{subject}}}
 y26blqhq	Fotó módosítása
 y2c2fsn2	sárga
@@ -4159,14 +4094,12 @@ yckqqxqd	Ezután minden alkalmazás törli.
 ycksyt22	Egyelőre csak Ön.
 yckyhxpq	Amit nemrég hozzáadott, módosított vagy megnyitott.
 ydefyike	{count} áthelyezése
-ydfdqdca	Az alkalmazás minden iPhone-on, iPad-en vagy Mac-en; zárolása (Face ID, Touch ID vagy ujjlenyomat) az alkalmazásban állítható be.
 ydfronrn	{item} eltávolítása
 ydk5sil4	A csak olvasás engedi nézni, sosem módosítani.
 ydu3nbm4	A feltöltés mérete nem egyezik; indítsa újra.
 ydxhtvyj	módosítva: {when}
 ye45nu7o	Ez a(z) {device}
 yegtckc5	Az ő Photos-uk megnyitása
-yeifypgg	Az OwnWing for Windows a Windows 10 (1809) vagy újabb verzióján fut.
 yeijfpai	Négyzet
 yety7drx	{name} megosztotta veled ezt: “{item}”
 yf3uutcn	Új csoport…
@@ -4286,11 +4219,9 @@ zcvydl3o	A mentés nem éri el a fotóidat
 zcz2a4xb	OwnWing megnyitása
 zdx5v2og	Új emlékeztető
 zdzijw7j	A mentés nem éri el a szerveredet
-zehkc65i	A többi böngésződnek és OwnWing-appodnak újra be kell jelentkeznie. Ez a Mac bejelentkezve marad.
 zeini5g4	Általános
 zejjajn5	Rendezés szerint
 zel6h7mh	Még nincs megosztott album. Hozzon létre egyet, és hívjon meg embereket otthonából vagy az egész családot.
-zesjyomy	Az OwnWing-jelkód begépelése helyett. Ezen a Macen marad, {unlock} mögött.
 zetmfrio	Megnyitás…
 zexmojur	iCloud-kulcstartós jelszókulcs
 zf3m56m5	{who} módosította: {item}
@@ -4334,7 +4265,6 @@ zmpxp7ek	Nyitva {time}-ig
 zmr4abeq	Adjon nevet a webhelynek.
 zndt4axe	Snippet másolása
 znqgyndb	A Photos-ban még semmi sincs megosztva Önnel. Kérdezze meg, aki az OwnWinget üzemelteti, kaphat-e saját könyvtárat.
-znvk7hll	Minden app kijelentkezik ezen a Macen. Újra be kell jelentkezned.
 zo3pj2lm	A modell ébredezik; a nézete néhány másodpercen belül megjelenik.
 zo3pw4a5	Adja meg a nevét.
 zo5b4yea	Hozzáadás a kedvencekhez

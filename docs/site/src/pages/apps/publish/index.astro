@@ -1,20 +1,20 @@
 ---
-// How to list an app in the Store: build it, check it, open a pull request; and what the review is.
+// How to list an app in Community apps: build it, check it, open a pull request; and what the review is.
 import Base from "../../../layouts/Base.astro";
-import { STORE_REPO } from "../../../lib/store";
+import { COMMUNITY_REPO } from "../../../lib/community-apps";
 
 const steps = [
   { t: "Build your app", d: "Describe it to your coding agent: it writes an extension (its screens are data, so the web, iPhone and Android draw them with no app update). Run it on your own OwnWing until it does what you want." },
   { t: "Put its source on GitHub", d: "A public repository with an OSI-approved licence file. The extension can be the whole repository or a folder inside it." },
-  { t: "Publish it", d: "Run ./ownwing ext publish in your install. It checks the extension, then opens a pull request to the Store with your listing (with the GitHub CLI; without it, it prints the steps)." },
-  { t: "A person reads it", d: "A bot checks the listing within minutes and comments what the app asks for. A maintainer reads the pull request and merges it. The Store rebuilds and your app appears here." },
+  { t: "Publish it", d: "Run ./ownwing ext publish in your install. It checks the extension, then opens a pull request to Community apps with your listing (with the GitHub CLI; without it, it prints the steps)." },
+  { t: "A person reads it", d: "A bot checks the listing within minutes and comments what the app asks for. A maintainer reads the pull request and merges it. Community apps rebuilds and your app appears here." },
 ];
 const rules = [
   { t: "Open source", d: "Public source under an OSI-approved licence, with a LICENSE file that matches the one you list." },
   { t: "A valid extension", d: "Its ownwing-extension.json passes OwnWing's schema and ./ownwing ext check, and its images build." },
   { t: "Pinned", d: "The listing names a repository and one exact commit. A new version is another pull request that moves the commit." },
   { t: "Nothing opened up", d: "No published ports and no privileged containers. The Docker socket is allowed only when the listing says so, and then people see it in red." },
-  { t: "No tracking", d: "No analytics, no calls home, nothing that reports who installed or uses the app. The Store itself counts nobody." },
+  { t: "No tracking", d: "No analytics, no calls home, nothing that reports who installed or uses the app. Community apps itself counts nobody." },
 ];
 const looks = [
   "What the compose file asks for: folders, ports, devices, the Docker socket.",
@@ -24,14 +24,14 @@ const looks = [
 ];
 ---
 
-<Base title="Publish your app · The OwnWing Store" description="List your OwnWing app in the Store: build it with your agent, run one command, and a reviewed pull request adds it.">
+<Base title="Publish your app · Community apps" description="List your OwnWing app in Community apps: build it with your agent, run one command, and a reviewed pull request adds it.">
   <section class="head wrap">
-    <p class="crumb"><a href="/apps/">The Store</a><span aria-hidden="true">/</span>Publish</p>
+    <p class="crumb"><a href="/apps/">Community apps</a><span aria-hidden="true">/</span>Publish</p>
     <h1>Publish your app</h1>
     <p class="lede">Built something your home uses? Anyone with an OwnWing can add it with one command. A listing is a pull request, checked by a bot and merged by a person.</p>
     <div class="actions">
       <a class="btn btn-primary" href="/docs/extensions/">How to build an extension</a>
-      <a class="btn btn-quiet" href={STORE_REPO}>The Store repository</a>
+      <a class="btn btn-quiet" href={COMMUNITY_REPO}>The Community apps repository</a>
     </div>
   </section>
 
@@ -59,7 +59,7 @@ const looks = [
       <h2>What reviewers look at</h2>
       <ul class="looks">{looks.map((l) => <li>{l}</li>)}</ul>
       <p class="after">The review is a person’s: the bot informs, a maintainer decides. You can ask for changes in the pull request like in any other.</p>
-      <p class="after">Not ready to share? Your app works on your own OwnWing without the Store. See <a href="/docs/extensions/">Build an extension</a>.</p>
+      <p class="after">Not ready to share? Your app works on your own OwnWing without Community apps. See <a href="/docs/extensions/">Build an extension</a>.</p>
     </div>
   </section>
 </Base>

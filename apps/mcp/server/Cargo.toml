@@ -1,6 +1,6 @@
 [package]
 name = "mcp"
-version = "0.1.1"
+version = "0.2.0"
 license = "MIT"
 edition = "2024"
 description = "OwnWing MCP gateway: one MCP server for coding agents, in front of every app's own"

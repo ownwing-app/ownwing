@@ -25,7 +25,6 @@
 27htytfb	S'ha esborrat {what} per sempre
 2aizasbu	Aquest dia
 2atgkypq	Tots Sants
-2avbaon5	Posa la sincronització en pausa
 2axu4ebl	Mou-te pels elements (Maj amplia)
 2b3gw6j5	Edita la taula
 2b66s4gq	OwnWing no t'ha iniciat la sessió
@@ -74,7 +73,6 @@
 2ji6a7xv	El teu compte d'OwnWing és l'inici de sessió únic per a totes les aplicacions d'OwnWing i el telèfon. Funciona al teu servidor i res del que guarda en surt.
 2jtuucej	Tanca la sessió d'altres dispositius
 2jx4xb2h	Permetent
-2jxzrtoa	Guarda el teu rodet de la càmera al teu servidor
 2jyc73mx	Amb {tool}
 2k4rae46	Les notes bloquejades demanen l'empremta o el desbloqueig facial. És un bloqueig, no xifratge: el servidor pot llegir les teves notes.
 2kfhvcp7	Gats i gossos, tal com els veu el model d'imatge.
@@ -131,7 +129,6 @@
 2wsjbyrh	L'accés a la càmera està desactivat per a OwnWing. Tria una foto en lloc seu o activa'l a Configuració.
 2wwu7t4t	Fixeu les notes que obriu sovint: es queden a dalt de totes les llistes.
 2x64dlyc	Descàrregues
-2xg2bv76	Aquest Mac ha tancat la sessió d'OwnWing. Torna a iniciar-la.
 2xikgc2r	Calendari
 2xpwa7jw	No hi ha res pendent a Per revisar. El classificador ho tenia clar amb tot.
 2xqb63wg	Toca el cor d'una foto per guardar-la aquí.
@@ -140,7 +137,6 @@
 2xz2ivx4	{total} fotos i vídeos: {trash} a la paperera, {rest} esborrats
 2ycdccty	Mostrant
 2yg3xidz	Prioritat
-2ynxb6ki	La teva adreça d'OwnWing: la que uses per iniciar sessió, com https://ownwing.example.com.
 2ypwcc6f	Token d'inici de sessió
 2yqrfh7w	{n, plural, one {# foto classificada} other {# fotos classificades}}
 2z2gbofl	Sense connexió · actualitzat {time}
@@ -154,7 +150,6 @@
 323lfi5u	Afegeix a àlbum
 325ktdmb	Destaca (S)
 32pqk6sh	Sempre
-33f7pd73	OwnWing només accepta un inici de sessió ràpid des d'una app d'OwnWing en un dispositiu que pugui demostrar-ho (App Attest).
 33qbb4tc	En aquests dies
 344b5nf3	una persona
 345s2o27	Viatge a Rabat
@@ -209,7 +204,6 @@
 3gkdy7pd	{n} moments amb més d'una foto. Photos ha marcat la millor de cada un: primer una preferida, després la més nítida. Toca una altra foto per quedar-te amb aquesta.
 3heaozpa	El ZIP de Takeout (n'hi ha prou amb Keep), o el .json d'una nota.
 3hhj4jc3	Si no has sigut tu, tanca la sessió a Inici de sessió i seguretat.
-3hhx64l7	Reprèn la sincronització
 3hraxwpl	Desapareix per a tothom que n'és membre. Les fotos que han afegit les persones es queden a les seves biblioteques.
 3hwjec7i	Cada aplicació exporta les dades de {name} a una carpeta del vostre servidor.
 3iguoln2	{count, plural, one {Fa un any avui} other {Fa # anys avui}}
@@ -243,7 +237,6 @@
 3of7bbxq	Grup · {n, plural, one {# persona} other {# persones}}
 3oydjs3p	− Columna
 3ozrx7yc	{count} notificacions més
-3pfkghaw	Igual que el Mac
 3pgv465x	Clar
 3pkd772n	Enllaç nou i desactiva els codis de dos passos
 3pl5rsl2	Encara no hi ha aplicacions. El teu administrador d'OwnWing tria quines aplicacions tens.
@@ -281,7 +274,6 @@
 3ulhsbo6	Versió
 3ulldhoc	{size} d'això a la paperera
 3va3kihx	Els enllaços només funcionen a la teva xarxa domèstica i a la tailnet. L'adreça es mostra una vegada.
-3vpekrr7	Configuració d'idioma del Mac
 3wh2gho5	L'enllaç funciona per a qualsevol que pugui arribar al teu servidor.
 3wli755s	Pel seu tipus
 3xaslqzp	{season, select, spring {Primavera {year}} summer {Estiu {year}} other {Tardor {year}}}
@@ -316,7 +308,6 @@
 46e7bm6y	Suprimeix l'enllaç
 46redxv2	URL
 46sgp3cw	{done} de {total}
-46tuxjv5	Vols rebre avisos en aquest Mac?
 46wvelvd	Aplicació
 476y3trv	d'aquí a una setmana
 47a7sha2	Arxivat
@@ -385,7 +376,6 @@
 4mizmdbx	Voleu suprimir aquest esdeveniment?
 4mkk3qq2	A la paperera
 4mo6767h	{count, plural, one {# història} other {# històries}}
-4mwvzgjx	Aquest PDF no es pot obrir aquí. Comparteix-lo per obrir-lo en una altra app.
 4nl5hfuh	Destaca
 4o3elsji	La contrasenya d'un enllaç té de 4 a 256 caràcters.
 4o4j5hjt	Nom d'usuari
@@ -517,7 +507,6 @@
 5mh26vcb	Treu la marca
 5mlwqxzw	Tanca els detalls
 5mnhby4s	Descarta
-5mnztobh	L'aparença és una configuració per a totes les apps, aquí i a la web. Reduir el moviment està activat a Configuració del sistema, així que OwnWing es manté quiet.
 5mx32wuh	Són ells
 5nfvkydt	No s'han trobat fotos
 5ngn5pmc	Cita
@@ -673,7 +662,6 @@
 6mwivbyb	Crea a {name}
 6mzp55qz	Sense data
 6n3cbhkk	Totes les {n} són
-6n7z3msj	Aquest Mac encara no té cap clau d'OwnWing. Inicia la sessió amb el teu codi d'accés una vegada.
 6o3hkuut	Aquestes configuracions són vostres, a tots els dispositius.
 6o7pzrvr	Full de càlcul
 6oidcmqw	Desat al fitxer. L'original es conserva; Revertix el torna.
@@ -684,7 +672,6 @@
 6orc22yr	L'iPhone d'Alice
 6p6fmtgq	Fusionades en una sola persona
 6pevbyya	Desactivar els codis de dos passos?
-6prlgbxx	{unlock} obre OwnWing, o la contrasenya del Mac quan {unlock} falla. OwnWing es bloqueja després de cinc minuts fora.
 6qi2d63c	Lliure
 6qr5e3vo	Un bloqueig manté una nota fora de vista fins que confirmeu que sou vós. No és un xifratge: qui gestiona el vostre servidor encara la pot llegir.
 6rcj3gg3	«{address}» no és una adreça https completa (sense part #, sense espais).
@@ -705,7 +692,6 @@
 6uue4v7m	Sense nom
 6uzmhueq	Elimina de la llista
 6v6q3o5a	Ningú el té, així que ningú no es desconnecta.
-6vgyurre	Desat en aquest Mac · esperant el teu servidor
 6vkevcns	Importa notes
 6vqwzyxo	Vista ràpida
 6vstddis	Desarxiva
@@ -897,7 +883,6 @@ abaxdfnr	Més petit
 abelashm	{generic, select, yes {Creada en un dispositiu el {date}} other {Creada al {device} el {date}}}{synced, select, yes { · se sincronitza} other {}}
 abkoob6v	Fes una còpia de seguretat
 abyaojws	Suprimeix d'aquest telèfon només el que el teu servidor confirma que té, ara mateix. La resta es queda.
-ac54nan2	Mac segueix l'idioma que has definit per a OwnWing a Configuració del sistema. El meu compte d'OwnWing parla l'idioma que has triat per al teu compte, de manera que aquest Mac i la web coincideixen.
 acgbrczi	El vostre Calendari, Recordatoris i Contactes d'OwnWing, amb la sessió iniciada com a {username}.
 acib2va5	L'adreça on inicies la sessió en un navegador. Qui gestiona el teu OwnWing te la pot dir.
 acirmias	Inicia la sessió amb empremta digital
@@ -905,7 +890,6 @@ acl4kh7z	Rol nou
 aclpjhw7	{days, plural, one {# dia} other {# dies}}
 acrh7dsn	S'ha tret l'estrella de {count, plural, one {# element} other {# elements}}
 ad7ae4ts	 · {n} etiquetades
-adhyrneb	Tanca la sessió d'OwnWing
 adqt5v5p	feina
 adxne6n4	Només qui ha escrit un comentari el pot suprimir.
 adzyyl6n	Encara no hi ha contrasenyes d'aplicacions.
@@ -970,7 +954,6 @@ asekzrr5	Contractes
 at7b2l7u	Configuració · {app}
 atnii6zt	{title} · Files
 atrs2fta	El mateix compte en un navegador a {host}: els teus llocs i les noves claus d''accés.
-atx24p6h	Mostra la barra lateral
 atyrqlut	Demana al teu administrador d'OwnWing que et doni {app}.
 au4llp6t	Tots els contactes en vCard
 aucxjld7	Confirma que ets tu · OwnWing
@@ -992,7 +975,6 @@ awfslfmt	Hores: {n}
 awhaor5m	Hi ha hagut un error al servidor.
 awvviret	Vídeos amb dades mòbils
 awy6ex6k	Els fitxers reals del vostre servidor. Els canvis fets aquí, a Files, en una xarxa compartida o al terminal arriben tots als mateixos fitxers. Els fitxers nous i modificats es detecten sols; un escaneig complet ho revisa tot. Les miniatures i les còpies de vídeo es poden reconstruir; el catàleg guarda els favorits, àlbums, persones i l'historial.
-axer7v64	Cada telèfon, iPad o Mac és una sessió pròpia, llistada a la pàgina del compte de la seva persona.
 axesnhgp	Permet l'accés a les teves fotos per fer-ne una còpia de seguretat.
 axeuxpqd	nom de WhatsApp
 axubrg7b	Cada foto va a la carpeta del seu any (i del seu mes, per a Càmera), com ho faria el classificador.
@@ -1067,8 +1049,6 @@ biozxsfb	Vols esborrar {what} per sempre?
 bjastwqw	Aquesta foto
 bjmpdvn3	espai, quota, disc, ús, ple, mida
 bjndobpw	Revocar «{name}»?
-bjr7fcnc	Automàtic segueix el Mac. L'elecció és una per a totes les apps d'OwnWing, en aquest Mac i a la web.
-bjtdrlqz	Una app nativa per al teu servidor: cada pantalla es dibuixa en aquest Mac, i només es comunica amb el teu servidor.
 bjy7gshm	Avisos en aquest navegador
 bkf6rgss	Paraules
 bkmiunco	Com a mínim {n} caràcters
@@ -1152,7 +1132,6 @@ c3i4sbik	Taula
 c3sdt6fs	OwnWing no coneix l'agent que us ha enviat, o no s'ha usat durant un mes. Torneu-lo a connectar des de l'agent.
 c3wcuj23	Documents d'identitat
 c424ck2j	{n, plural, one {# no està confirmat al teu servidor} other {# no estan confirmats al teu servidor}}
-c46yrv6i	En aquest Mac des del
 c4bsfizp	Informació
 c4fhllm3	La teva biblioteca explicada com a històries: aquesta data en altres anys, viatges, moments que comparteixen les fotos, persones, estacions i anys.
 c4k4ujdm	Allibera {size}
@@ -1215,7 +1194,6 @@ cjnm24y4	Inicia la sessió amb {method}
 cjocukoq	Edita (E)
 cjpwqntg	Deixa fitxers o carpetes en qualsevol lloc d'aquesta pàgina, o:
 ck4aefd2	massa intents; torna-ho a provar d'aquí a {seconds} s
-ckdgbm5j	Per a les apps de calendari, contactes i fitxers que demanen una contrasenya en lloc d'iniciar sessió amb OwnWing. Una per dispositiu; cada una es mostra una vegada. El Calendari, els Recordatoris i els Contactes propis d'aquest Mac es configuren a Configuració › Aquest Mac.
 ckjh64vc	{place}, {when}
 ckmy3dvz	Aquest compte està en pausa. Demana-ho a l'administrador d'OwnWing.
 ckmztkkk	També se suprimeixen les seves subtasques.
@@ -1265,7 +1243,6 @@ cvniolxe	Aquest record ja no té fotos.
 cvnrv4qf	Esborra la cerca
 cvswfxex	My Drive no es pot enviar a la paperera.
 cw3bs5fs	Ubicació
-cwisjymo	OwnWing no respon. Pot aquest Mac arribar al teu servidor?
 cwljj5ik	Afegiu aquest compte al calendari del telèfon o de l'ordinador (CalDAV) amb aquesta adreça, el vostre nom d'usuari i una contrasenya d'aplicació del vostre compte d'OwnWing.
 cwlso3nt	{what} porta fora del teu disc.
 cwqbjuu4	Això requereix {biometry}, i aquest iPhone no ha pogut crear la seva clau d'OwnWing. Torneu-ho a provar després d'iniciar la sessió amb el vostre codi d'accés.
@@ -1292,6 +1269,7 @@ d2mly5gr	Data del nom del fitxer
 d34i7yi6	El servidor és ple
 d37jutyp	{actor} ha reactivat {subject}
 d3ortynj	No disponible · OwnWing
+d3xrousa	Cada navegador i cada iPhone, iPad o telèfon Android amb l''aplicació OwnWing i la teva sessió iniciada.
 d4fmxnhd	Conserva les millors, envia {n} a la paperera
 d5hxqqj5	Nom Cognom
 d5phamei	Què pot fer {name} a cada aplicació.{soon, select, yes { «Pròximament»: aquesta aplicació encara no separa les coses de cadascú. El seu accés es desa i comença quan ho faci.} other {}}
@@ -1416,7 +1394,6 @@ e2ddortw	La Caixa forta i el que hi ha dins no es poden compartir ni enllaçar.
 e2yfe224	Definiu la data
 e34bkaix	El teu nom i el teu nom d'usuari els defineix el teu administrador d'OwnWing. El nom d'usuari és el que escrius amb el codi d'accés en un dispositiu nou.
 e47g7e32	Torna a Pujades de la càmera
-e4t752y5	Tots els altres navegadors i apps d'OwnWing teus. Aquest Mac es manté amb la sessió iniciada.
 e4tyxv35	{n, plural, one {# etiqueta es guarda per més tard: aplica-la des de la revisió} other {# etiquetes es guarden per més tard: aplica-les des de la revisió}}
 e4ywv46i	Afegeix un compte de CardDAV a la configuració de Contactes o Comptes del teu telèfon o ordinador, amb aquesta adreça i el teu nom d'usuari. Per a la contrasenya, crea una contrasenya d'aplicació a OwnWing (Inici de sessió i seguretat, Contrasenyes d'aplicacions) per a Contactes.
 e57un7mr	S'obre aquí, a l'aplicació
@@ -1481,7 +1458,6 @@ ehfdsr5q	Les notes bloquejades necessiten una comprovació recent amb OwnWing. N
 ehueskjy	Hores
 ehwnjv6m	Preparat · {left}
 ehyvsw3b	Corregeix
-ehzx2yw3	Obre aquest fitxer en aquest Mac i després confia-hi a l'Accés a Clavers.
 ei6b4dna	Voleu tornar a construir l'índex?
 eibdbyxa	Les seves pròpies llibretes d'adreces
 eicnrnwc	Suprimeix el rol {name}
@@ -1597,7 +1573,6 @@ fcfp7vbc	{type} van aquí
 fck4vg45	Etiquetada
 fcldfvdc	sense informació de càmera
 fco3ytrl	No hi ha res pendent. El classificador ho tenia clar amb tot.
-fcxvtkap	{biometry} ha canviat en aquest Mac, així que OwnWing necessita el codi d'accés una vegada més.
 fd2n2u6t	Resumint…
 fd7rnjsz	Els grups que creeu es mostren aquí.
 fda6jmrb	La vista prèvia mostra l'inici. Descarregueu el fitxer per veure'l tot.
@@ -1651,7 +1626,6 @@ fna6dihj	A {folder}, i s'hi deixa mentre el classificador no arxiva.
 fnpmi3sn	Amaga els completats
 fnwu3vci	No es pot tornar a {app}
 foopo63h	Ocupat
-fosuplgp	La Caixa forta es manté bloquejada fins que confirmis que ets tu, i després es manté oberta {minutes} minuts en aquest Mac. Els seus fitxers no es mostren mai a Recents, Destacats ni a la cerca.
 fp6oejwn	Voleu restaurar aquesta versió?
 fpbyfcpd	{count, plural, one {{what} escrit a # fitxer} other {{what} escrit a # fitxers}}
 fpfwlsfc	Obriu OwnWing i inicieu sessió a Files, i després torneu a compartir.
@@ -1759,7 +1733,6 @@ gil7opaa	Trieu algú de la llista.
 git2vftg	Explora
 giutawnf	Tothom de la casa veu una llista familiar.
 gj3hjt5f	L'automàtic està activat
-gj3pocpe	OwnWing guarda la sessió al clauer d'aquest Mac. Canvia l'adreça del servidor a Configuració.
 gj4ue2xe	Baixa (D)
 gjcvmb3n	{browser} al {device}
 gjfrgt2x	Vista prèvia
@@ -1777,6 +1750,7 @@ gluavf2p	Aquí no hi ha cap càmera disponible. Pots triar des de les teves foto
 gm3rd67o	públic (PKCE)
 gm3yaj7s	Tu i qualsevol altre el compte del qual és d'administrador.
 gm4btufa	Quan algú us convidi, es mostrarà aquí.
+gm7cyea3	L''aplicació a cada iPhone, iPad o telèfon Android; el seu bloqueig (Face ID, Touch ID o empremta digital) es configura a l''aplicació.
 gmals5xr	«{name}» està reservat per a la carpeta d'una aplicació.
 gmbs66mt	{tool}  {value}
 gmop35hr	Encara no t'han compartit res.
@@ -1834,6 +1808,7 @@ h2g4kopl	{count, plural, one {Vols moure aquesta foto a la paperera?} other {Vol
 h2jo7n3g	Dona de baixa
 h2l7fb2v	Crea un enllaç d'invitació nou si el primer s'ha perdut o ha caducat.
 h2mznwho	Cerca fotos, persones, llocs
+h2v4y4p5	Cada telèfon o iPad és una sessió pròpia, que apareix a la pàgina del compte de la seva persona.
 h37nhxu5	Nom del fitxer
 h3jtv6yk	Necessita una clau d'accés o el codi d'accés un altre cop per iniciar la sessió.
 h3ntlm5x	Meme o gràfic
@@ -1853,7 +1828,6 @@ haq5p45k	Mou a {folder}
 hascp335	{count, plural, one {# pujada completada} other {# pujades completades}}
 hauny26l	{items} d'aquest iPhone estan segurs al teu servidor.
 hb3o4em2	Les teves fotos i vídeos es guarden al teu propi servidor, fins i tot quan OwnWing està tancat. Esborrar una foto aquí mai no l'esborra allà.
-hb7jakww	El codi d'accés es queda en aquest Mac, darrere de {biometry}.
 hbbj5u3o	Les fotos es queden a la teva biblioteca.
 hbodkw2l	Només un lloc protegit té una llista de permesos.
 hcnxzx3w	Un host que serveix el teu proxy; mai el host propi d''OwnWing ni la pàgina d''administració del proxy. Els administradors hi poden accedir per començar; tria''n altres després i enganxa el seu fragment al proxy.
@@ -1873,7 +1847,6 @@ hexehepo	{amount} k
 hfnnkbyy	Inicis de sessió, obertures d'apps i cada canvi de persones, per a tothom al teu servidor.
 hg53ogp2	Grups
 hgal2hxt	Cap contacte coincideix amb “{q}”.
-hgbrdsgk	Safari descarrega un perfil amb una contrasenya d'app nova per a aquest Mac. Instal·la'l a Configuració del sistema › General › Gestió de dispositius.
 hguv5usw	Introdueix una adreça, com ownwing.example.com.
 hhbwonoe	Mac d'Alice
 hhq2qlyn	L'agent ha demanat enviar-vos a una adreça que no havia registrat, així que OwnWing s'ha aturat aquí.
@@ -1961,7 +1934,6 @@ i5j6tonm	Almenys 8 caràcters. Una frase curta és fàcil de recordar.
 i5mutcwc	Crea
 i5qswmlv	iris
 i6jhzmcc	La còpia de seguretat ha tingut un problema
-i6vpyg56	Pots tancar aquesta finestra. OwnWing està preparant els teus fitxers.
 i7e3t2ew	Aquesta nota no és aquí, o no es comparteix amb vosaltres.
 i7ne4vih	Vista de quadrícula
 iamv3r4h	Vols rebre avisos en aquest iPhone?
@@ -1986,6 +1958,7 @@ ievqop64	Activa els codis de dos passos
 iexczago	{mm} mm
 ifcpqsyr	Un enllaç nou d'inici de sessió per a {name}
 ifji4gj5	{actor} ha canviat {app}
+ifrs7nsm	Cada telèfon o iPad és una sessió pròpia, que apareix a la pàgina del compte de la seva persona.
 ifyq3n4r	No he trobat això als vostres fitxers.
 ig556cot	Desconnectar «{name}»?
 igimbr7m	Obre el fitxer
@@ -2104,9 +2077,7 @@ jajwkozs	un número de targeta de pagament
 jaomdhom	Recupera-ho tot
 jaw32mg6	Compartició desada
 jbilc5fx	Obligatori
-jbs2kfya	L'aparença és una configuració per a totes les apps, aquí i a la web. Les animacions són per a aquest Mac.
 jbwdfpv6	Llistes pròpies
-jbwyarbm	Només {unlock} obre OwnWing, mai la contrasenya del Mac (encara funciona després de moltes equivocacions). OwnWing es bloqueja després de cinc minuts fora.
 jc5jhdxh	Cognom fonètic
 jck7omlx	Sense definir
 jckttumb	calendari, contactes, recordatoris, CalDAV, CardDAV, sincronització del telèfon
@@ -2118,7 +2089,6 @@ jdm6ndp3	Sincronitza amb les aplicacions d'Android
 jdynhu4x	Tanca la sessió
 je24e4f4	No existeix aquest dispositiu.
 je4vxfmu	Clau de signatura
-jep4shgx	No has iniciat la sessió
 jf2f4k3r	Juliol de 2019
 jfba7b4f	Aplicacions que ofereix
 jfbzvrzb	Baixa aquesta carpeta (ZIP)
@@ -2137,7 +2107,6 @@ jgyzsdwr	compte d'OwnWing
 jhbgnovk	Cerca
 jhitvpkb	Enllaçat amb {name}
 jhokmxzw	Estats Units
-ji2gtaaz	No es troba {host}. Revisa l'adreça i que aquest Mac pugui arribar al teu servidor.
 jicaallz	OwnWing no pot afegir fotos a la teva galeria. Permet-ho a Configuració › OwnWing › Photos.
 jicf5dfo	Treu dels preferits
 jihoihlx	Torna-la
@@ -2151,7 +2120,6 @@ jjl3pkvs	Potser també aquesta persona
 jjlehhfr	S'estan carregant les fotos
 jjselhza	Bloqueja una nota des del seu menú per protegir-la amb {biometry}.
 jjtgukmb	Totes les aplicacions d'aquest iPhone tanquen la sessió. Haureu de tornar a iniciar-la.
-jjz7z3ym	Usa la contrasenya del Mac
 jk54nxjm	Aplicació desconeguda {app}.
 jkpiz442	Pregunta primer
 jksqkv2p	Mogut a la biblioteca familiar
@@ -2161,7 +2129,6 @@ jl4fzfp2	el codi
 jlbgrpbm	Escaneja-ho amb la càmera del telèfon de {name} o envia l'enllaç. Funciona una sola vegada, fins al {until}.
 jldqtksy	Desbloqueja
 jlgw4mvg	Aquestes dreceres
-jloawobf	Un idioma per a totes les apps d'OwnWing, en aquest Mac i a la web. Automàtic segueix l'idioma de cada dispositiu.
 jlpnl6xr	Secret de client
 jlxeeo3c	Preguntes respostes a partir dels vostres fitxers propis, per un model del vostre servidor. Res no en surt.
 jm3ohiwz	Les aplicacions del grup s''afegeixen per sobre de les seves.
@@ -2270,7 +2237,6 @@ kd4zktga	Gats i gossos, tal com els veu el model d'imatge a les teves fotos.
 kdbboxud	Conservat per sempre
 kdelqh5p	Marca com a llegit
 kdvkheeh	Desa a Photos
-kegr7hcs	Tanca la sessió…
 kezjkbco	Dia de la República
 kf6furgt	Arxiu: {folder}
 kfcmnprb	de {quota}
@@ -2287,7 +2253,6 @@ kh6c2jg7	Comparteix…
 kh6vtanq	No hi ha paraules en aquest fitxer per resumir.
 khcqjupq	Apagat: ningú no hi pot iniciar la sessió, i tothom que hi és queda desconnectat. Preparat per a tothom: manté les coses de cada persona separades; apagat, només el propietari hi pot accedir.
 khri7v34	Emmagatzematge: {figures}
-khroi7h2	Adreça d'OwnWing
 kijqg3tp	Evernote
 kiv3nvhb	No teniu Calendari, Recordatoris ni Contactes.
 kjeqau7x	Pausar el compte de {name}?
@@ -2450,9 +2415,7 @@ lppzwvep	Els models del servidor no són accessibles: els tipus, les còpies i e
 lpwo5pom	Encara res
 lpykz2si	No s'ha pogut connectar amb l'aplicació.
 lq643f5b	Fa una còpia del catàleg, torna a escanejar, buida la paperera antiga i poda les còpies un cop al dia.
-lqdueoo6	Touch ID no està configurat en aquest Mac.
 lqi5jynn	Tornant a {agent}…
-lqnfnsyb	Preparant els teus fitxers…
 lqrb3ilh	OwnWing no respon. Pot aquest dispositiu arribar al teu servidor?
 lquiuhkf	afegeix un perfil social
 lrfvegpl	Encara no hi ha res per a tu
@@ -2528,7 +2491,6 @@ mctcpx2a	Rebuts
 mcwmkpyt	Fosc
 md2z433q	És massa per a un sol ZIP. Descarregueu les seves carpetes d'una en una.
 mdfq7jdz	Inicia la sessió a {app} · OwnWing
-mdgkz7nh	Carpetes en aquest PC
 mdmopzkb	Obre Photos per baixar-la
 mdxf7iwo	Sol·licitud de fitxers
 me3djlhm	Manuals
@@ -2588,7 +2550,6 @@ mq6uyzsc	Esperant a carregar-se · {left}
 mqlncin3	Carpeta d'arxiu
 mrhsayij	{kind, select, you {Has intentat iniciar la sessió mentre estaves en pausa} named {{subject} ha intentat iniciar la sessió mentre estava en pausa} other {Un compte en pausa ha intentat iniciar la sessió mentre estava en pausa}}
 mrmyfrjl	Restableix-ho tot
-mruujus4	OwnWing ho comprova i després es queda en aquest Mac darrere de {unlock}. Tornar a iniciar la sessió passa a ser un cop d'ull.
 mrwbyzyd	Els avisos estan desactivats a la configuració del sistema.
 msalwrr5	Comparteix l'enllaç
 msgjlb5v	Conserva aquest moment
@@ -2714,7 +2675,6 @@ no6kzk6f	Elimina el secret
 nopqje5z	afegeix una adreça
 noql33gl	Dispositiu
 nov2hsvn	Al servidor, executa ./ownwing ca. Escriu ownwing-root-ca.crt a la carpeta de dades.
-np7bmeum	Escrit en aquest Mac. Esborra-ho per usar l'adreça que dona OwnWing.
 nppej4d6	fa {age} anys
 npqjbas4	Ordre
 nprwzje6	Falten
@@ -2734,7 +2694,6 @@ ns4oc26w	OwnWing guarda la sessió al clauer d'aquest iPhone. Canvia l'adreça d
 nsbhzxbs	Les fotos arxivades es queden a les seves carpetes però surten de la línia de temps de la biblioteca.
 nslcuu3s	Data desplaçada
 nsq2proh	{kind, select, on_this_day {Aquest dia · triat per avui} trip {Viatge · triat per avui} season {Estació · triat per avui} year {Any · triat per avui} theme {Moment · triat per avui} other {Persona · triat per avui}}
-ntefdg4r	Endavant
 ntfffern	Carpeta nova…
 ntfkmqk3	Cos
 nture5xs	Sincronitza calendari i contactes
@@ -2769,7 +2728,6 @@ nzs6ogox	Desplaça totes les dates
 o2ia6g75	Enrere
 o2rv2cul	Resumeix
 o2y3vpin	Usa aquesta adreça
-o32dglpl	No heu seleccionat cap contacte
 o3bv4pue	L'aplicació ha demanat tornar-te a una adreça que no és seva, així que OwnWing s'ha aturat aquí. Un administrador pot revisar les seves adreces de redirecció a OwnWing › Inici de sessió únic.
 o3c5vmld	No es pot mostrar aquest document
 o3fc7phi	A la xarxa pròpia del servidor: on OwnWing li diu que expulsi algú (POST …/auth/events).
@@ -2954,7 +2912,6 @@ pcf6vald	Això ja no hi és.
 pcldsbpt	Dates
 pco33ozt	No s'ha pogut contactar amb el teu servidor
 pdd4uvh7	Dia de la Unitat Alemanya
-pdowflwl	Cal {biometry}, i aquest Mac no ha pogut crear la seva clau d'OwnWing. Torna-ho a provar després d'iniciar la sessió amb el teu codi d'accés.
 pdtxog4l	Taronja
 pdwcdcgz	Limita l'emmagatzematge
 pdzf3r77	Tancar la sessió d'un dispositiu acaba el seu inici de sessió a OwnWing, així que cal tornar a iniciar-la. En un navegador, una aplicació ja oberta manté la seva pròpia sessió fins que caduca.
@@ -2971,7 +2928,6 @@ pg5pk5b4	Opcions per a {name}
 pgix3ok3	Primer confirmeu que sou vosaltres amb OwnWing.
 pgmjgcmc	{m} min
 pgootbpq	Càmera: {make}.
-pgsk57bz	Aquest Mac
 pgtuuwwz	Escaneja un document
 pgx6uxxv	Après de les vostres carpetes: {accuracy}% d'encerts en {held} fotos que no havia vist, segur en el {share}% d'elles ({precision}% d'encerts quan n'està segur).
 pgy2vspe	Desactivat: ningú hi entra, ni tan sols amb la sessió iniciada.
@@ -2985,7 +2941,6 @@ pjd3wskc	Canvia la mida de la columna {title}
 pjf2acpb	Suprimeix també de l'iPhone: iOS et demanarà confirmació, i es quedaran a Suprimits recentment d'aquest iPhone durant 30 dies.
 pjfncfde	Conserva la millor i envia {count} a la paperera
 pjgf6qac	Ningú més de la llar ha obert Calendari ni Recordatoris encara.
-pjnqpcfy	Totes les apps d'aquest Mac tanquen la sessió. Necessitaràs el codi d'accés o {unlock} de nou.
 pjp2hyni	Afegeix això al bloc de servidor de {host} (a Nginx Proxy Manager: Hosts › Proxy Hosts › {host} › Edit › Advanced › «Custom Nginx Configuration») i desa. Fins llavors el lloc no està protegit.
 pk2ms6t6	Encara no hi ha àlbums. Selecciona fotos a la biblioteca i tria Afegeix a un àlbum.
 pkwsl6qi	{n, plural, one {# foto es tornarà a provar} other {# fotos es tornaran a provar}}
@@ -3051,13 +3006,11 @@ py537osd	Des de fotos
 pynq2vsb	Compte
 pypd576c	Aquest àlbum és buit. Selecciona fotos a la biblioteca i tria Afegeix a un àlbum.
 pyslzyw2	Fotos seleccionades
-pyvzi2va	Comptes en aquest Mac
 pyxwz6d6	La vostra biblioteca de fotos al vostre propi servidor, treballant amb els fitxers normals. SigLIP2 i InsightFace s'executen al vostre servidor; res no en surt.
 pyzkoknr	Secret
 pze4ndnt	Sense resposta
 pzwfsx7n	Poseu nom primer a les persones de la pestanya Persones.
 pzx677yp	Amagat
-q22mn6mg	Contrasenyes guarda els codis i els omple en aquest Mac. Per a un autenticador en un altre dispositiu, escaneja el codi QR o escriu la clau.
 q25427jp	Viatges
 q2f4634r	{n, plural, one {# element no s'ha pogut llegir de Photos.} other {# elements no s'han pogut llegir de Photos.}}
 q2g2icj6	Exporta com a CSV
@@ -3132,7 +3085,6 @@ qk3zxtbb	Nou aquí? Obre l'enllaç d'invitació que t'han enviat.
 qkgkbzc7	Cada any
 ql2gfadv	No es poden mostrar documents protegits amb contrasenya
 ql6srioy	Safari baixa un perfil amb una contrasenya d'aplicació nova per a aquest iPhone. Instal·leu-lo des de Configuració; funciona igual en un Mac.
-qlh54d6n	la contrasenya del teu Mac
 qlrtkqyq	Tots els altres navegadors i aplicacions d'OwnWing vostres hauran de tornar a iniciar la sessió. Aquest iPhone es manté amb la sessió iniciada.
 qlv42maa	Dramàtic
 qm2hrqq7	Totes les {n} línies
@@ -3185,7 +3137,6 @@ qyveitrh	Les vostres notes viuen en una base de dades del vostre servidor, amb l
 qywcgjdi	Cancel·la (Esc)
 qywtwjuw	Crea el meu compte
 qz7izn4n	Les aplicacions que usen aquesta contrasenya ja no poden iniciar sessió.
-qzejcts2	Obre la carpeta d'OwnWing
 qzgikxr5	Algú
 qzh5k7eh	Encara no hi ha versions anteriors.
 qznnatsf	Quan acabi un temporitzador o alguna cosa et necessiti.
@@ -3230,7 +3181,6 @@ rclgdzox	Dia del Record
 rcquulp5	Notes, totes les notes
 rcqyqhya	pare
 rcxcq5s7	Els festius i els aniversaris es mostren com a calendaris de només lectura. Aquestes configuracions són vostres, a tots els dispositius.
-rcztujbq	Els teus esdeveniments, recordatoris i contactes a les apps pròpies d'aquest Mac, perquè les alertes sonin i Siri els conegui. Els mòduls propis de l'app d'OwnWing no ho necessiten.
 rdbgjedy	marcat com a privat per tu
 rdfvf36v	Cada persona té les seves pròpies fotos i fitxers privats. Vosaltres decidiu quines aplicacions té cada persona.
 rdkiyaq5	Posa un nom al grup.
@@ -3311,7 +3261,6 @@ rutbunzp	Sincronitza
 rv5mbj5g	Primer afegiu una llibreta d'adreces.
 rvdzsasd	Els teus fitxers, al teu propi servidor.
 rvi6twfy	Mantén en aquest telèfon
-rvilaskp	Surt d'OwnWing
 rvjf4xyv	Copiat
 rvrqodiz	Carpeta nova aquí
 rw2hkffx	{name}, a la paperera d'OwnWing Photos
@@ -3321,7 +3270,6 @@ rwub5az6	Canvia què pot fer {name}
 rx2u5owl	Afegeix una etiqueta i després Intro
 rxft2p3p	Un enllaç d'un sol ús permet a {name} triar un codi d'accés nou. El seu codi antic continua funcionant fins aleshores, tret que el desconnectis.
 rxlk4cez	Preparant el vídeo…
-rxnanuad	Has iniciat la sessió
 rxnik5zr	Només el que permetis; tu cuides el seu inici de sessió.
 ry2hpigx	Cap aplicació
 ry6gtv4e	Cerca i IA
@@ -3338,7 +3286,6 @@ s3n633fh	Comença
 s3nuekuf	Mai no caduca
 s3oxtplp	No té cap biblioteca pròpia on fer còpia
 s3r7bgs7	Copia-ho tot
-s4e2hmxf	Amaga la barra lateral
 s4wwgivk	{count, plural, one {# element aquí} other {# elements aquí}}
 s53feu3b	No teniu cap llibreta d'adreces on afegir.
 s55amr6f	la data ha de ser YYYY-MM-DDTHH:MM:SS
@@ -3444,14 +3391,11 @@ suw2joio	{reason} (Live Photo {id})
 suwspqjd	Files no es pot obrir
 sva2dlt5	No existeix aquest element.
 sva55qv5	Elimina la clau d'accés
-sviguk2z	{name} ({device})
 svkxjsey	Sessió iniciada amb {how}
 svqvjtsc	Els codis de dos passos estan activats. Un inici de sessió amb codi d'accés ara en demana un.
 svwmrc3x	Copia, retalla i enganxa en una altra carpeta
 svzgqiuz	L'àlbum desapareix, juntament amb els enllaços per compartir que s'hi hagin creat. Les seves fotos es mantenen a la biblioteca i a les seves carpetes; no es toca cap fitxer.
-sw2vmwjj	macOS permet que cada app tingui el seu propi idioma: Configuració del sistema › General › Idioma i regió › Aplicacions.
 swpqfbpz	Sense accés a les seves fotos
-swrosnuu	Cada navegador i cada iPhone, iPad o Mac amb l'aplicació d'OwnWing on has iniciat la sessió com a tu.
 swt6ikus	Aquesta adreça no és una de les d'aquesta aplicació.
 swthann4	{actor} ha suprimit un rol
 swtiqinq	data no vàlida
@@ -3474,7 +3418,6 @@ t3xcg6c3	Ja és aquí
 t42ctfmh	Massa intents. Espera {minutes, plural, one {un minut} other {# minuts}}.
 t42v3xnz	Destaca o desmarca
 t43q6wpo	Solar de 480 Design, sota la llicència Creative Commons Reconeixement 4.0.
-t43xats3	OwnWing inicia la sessió en aquest Mac d'una manera nova. Inicia-la una vegada més; les teves apps se'n faran càrrec.
 t4ei3pv5	Avançat
 t4goqtnp	Les notes eliminades es mantenen aquí durant {days, plural, one {# dia} other {# dies}}.
 t522yc35	Suprimeix la llibreta d'adreces
@@ -3590,7 +3533,6 @@ u2ksbmqj	una clau d'accés
 u2oe33hb	Emmagatzematge
 u2r2bnl7	Són a l'iPhone però ja no a OwnWing Photos: a la paperera d'OwnWing Photos, o suprimits. Alliberar espai no els toca.
 u2rs3pcw	Enllaç
-u2sxepk2	Inicia la sessió…
 u323bzms	Contracte
 u36c5nbg	{name} ja pot utilitzar les teves aplicacions
 u3prdzyg	Historial de versions
@@ -3631,7 +3573,6 @@ ubtdbig3	{n, plural, one {# dia} other {# dies}} abans
 ucjk224l	Encara no hi ha notes
 ucsllfry	Tret de Preferits
 ucvb2vkv	Les notes del propietari mai no s'esborren.
-udjuz4gh	El teu compte…
 udskssxd	{n} a Per revisar. Repassa-les una per una amb la visió del model de cadascuna, o selecciona-ne diverses a sota i tria Arxiva com a.
 udtd27dr	Ara no
 udv3dii5	Persona a Photos
@@ -3657,7 +3598,6 @@ uk3ua756	Notes · amb OwnWing
 ukrfhwt3	Live Photo: manté LIVE per reproduir-la. El seu fitxer de moviment viatja amb ella.
 uktfwd3k	{name}, carpeta actual
 ukxf7o3e	"{name}" és a la paperera.
-ul27feph	{lock} i el codi d'accés mantenen OwnWing segur en aquest Mac. Les claus d'accés, els codis de dos passos i els dispositius són el teu compte d'OwnWing a tot arreu.
 ul7afhbf	mantenir o substituir
 ulcrgcwa	Mapa, {n, plural, one {# lloc} other {# llocs}}
 uljilm2s	Refusa
@@ -3863,7 +3803,6 @@ w3aaojzk	@{username} · {kind}
 w3gibvdi	{apps} · encara no usada
 w3mehw45	Una data
 w3vj5hvr	Voleu suprimir “{name}” i els seus recordatoris?
-w3zttjik	El teu compte, les teves apps i la configuració d'aquest Mac es mostren aquí quan hagis iniciat la sessió.
 w42frjl3	En pausa: les pujades es queden a Pujades de la càmera.
 w4hkjrch	encara no analitzada
 w4rkdzoe	{name} t'ha convidat a {event}
@@ -3927,7 +3866,6 @@ wjxgkhvy	Memes i gràfics
 wkc5y4rz	Desa al fitxer
 wkccsfo4	No hi ha vista prèvia per a aquest tipus de fitxer.
 wkuq6hdg	Activa la Còpia de seguretat al telèfon, o afegeix-ne algunes a la carpeta de la biblioteca, i apareixeran aquí.
-wkvslhnf	L'adreça comença per https://
 wl6psalg	S'ha creat «{name}» a {folder}
 wldycr7n	Deixa de compartir
 wlhlzaxv	Llista nova
@@ -3948,7 +3886,6 @@ woiyqtzt	Un agent s'ha registrat: {name}
 wozqixxy	{count, plural, one {Les fotos eliminades es conserven # dia} other {Les fotos eliminades es conserven # dies}}
 wpg4mniy	Juneteenth
 wpqedyuh	Codi d'accés nou
-wq24spq6	Cada telèfon, iPad o Mac és una sessió pròpia, que apareix a la pàgina del compte de la seva persona.
 wq3pwlmm	Només queda un {percent} % de l'espai.
 wq3xppmh	Reprèn primer el compte.
 wqcdwc4c	GB
@@ -4029,7 +3966,6 @@ xbzle6gu	Directe
 xcgzmygp	Nova contrasenya d'aplicació
 xci5qazy	L'enllaç deixa de funcionar de seguida per a tothom que el tingui. Les fotos no es toquen.
 xcx33vr7	L''antic deixa de funcionar de seguida: {app} no pot fer iniciar la sessió a ningú fins que el seu .env tingui el nou.
-xcyehlas	No es pot connectar amb OwnWing: tornant-ho a provar
 xdbattpk	Pregunta
 xddv3d6t	A {folder}
 xdonggn4	ordenat descendent
@@ -4121,7 +4057,6 @@ xynazkxu	Jo ({name})
 xz7c6ias	Imatges
 xzk66p2m	Canadà
 xzmahwst	La foto tal com es va fer, sense les teves edicions. Les Live Photos mantenen el seu moviment.
-xzwz3t66	Tanca aquesta finestra i tria Inicia la sessió de nou des de la icona d'OwnWing.
 xzybxriq	Un {method, select, totp {codi} other {codi d'accés}} incorrecte per a {subjectYou, select, yes {el teu compte} other {{subject}}}
 y26blqhq	Canvia la foto
 y2c2fsn2	groc
@@ -4159,14 +4094,12 @@ yckqqxqd	Després cada aplicació l'esborra.
 ycksyt22	Només tu, de moment.
 yckyhxpq	El que has afegit, canviat o obert darrerament.
 ydefyike	Mou {count}
-ydfdqdca	L'aplicació de cada iPhone, iPad o Mac; el seu bloqueig (Face ID, Touch ID o empremta digital) es defineix a l'aplicació.
 ydfronrn	Elimina {item}
 ydk5sil4	«Només lectura» només el deixa veure, mai canviar res.
 ydu3nbm4	La mida de la pujada no coincideix; torna-la a començar.
 ydxhtvyj	canviat {when}
 ye45nu7o	Aquest {device}
 yegtckc5	Obre les seves Photos
-yeifypgg	OwnWing per a Windows funciona a Windows 10 (1809) o posterior.
 yeijfpai	Quadrat
 yety7drx	{name} ha compartit «{item}» amb tu
 yf3uutcn	Grup nou…
@@ -4286,11 +4219,9 @@ zcvydl3o	La còpia de seguretat no pot veure les teves fotos
 zcz2a4xb	Obrint OwnWing
 zdx5v2og	Recordatori nou
 zdzijw7j	La còpia de seguretat no pot connectar-se amb el teu servidor
-zehkc65i	Tots els altres navegadors i apps d'OwnWing teus han d'iniciar la sessió de nou. Aquest Mac es manté amb la sessió iniciada.
 zeini5g4	General
 zejjajn5	Ordena per
 zel6h7mh	Encara no hi ha àlbums compartits. Creeu-ne un i convideu persones de casa vostra o de tota la família.
-zesjyomy	En lloc d'escriure el teu codi d'accés d'OwnWing. Es queda en aquest Mac, darrere de {unlock}.
 zetmfrio	Obrint…
 zexmojur	Clau d'accés del Llavallaves d'iCloud
 zf3m56m5	{who} ha canviat {item}
@@ -4334,7 +4265,6 @@ zmpxp7ek	Oberta fins a les {time}
 zmr4abeq	Posa un nom al lloc.
 zndt4axe	Copia el fragment
 znqgyndb	Encara no hi ha res de Photos compartit amb tu. Demana a qui gestiona OwnWing si hauries de tenir una biblioteca pròpia.
-znvk7hll	Totes les apps d'aquest Mac tanquen la sessió. Hauràs d'iniciar-la de nou.
 zo3pj2lm	El model s'està despertant; la seva vista apareixerà en uns segons.
 zo3pw4a5	Posa el teu nom.
 zo5b4yea	Afegeix als preferits

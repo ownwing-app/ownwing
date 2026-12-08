@@ -137,11 +137,10 @@ public struct GridLayout: Sendable {
         return Int64(c.year ?? 1970) * 12 + Int64((c.month ?? 1) - 1)
     }
 
-    /// `gutter`: the space between tiles when a window wants its own (Photos for Mac's 2 pt); else the web's.
-    public static func make(items: [TimelineItem], width W: CGFloat, view: GridView, phone: Bool = true, gutter: CGFloat? = nil) -> GridLayout {
+    public static func make(items: [TimelineItem], width W: CGFloat, view: GridView, phone: Bool = true) -> GridLayout {
         let n = items.count
         let sp = spec(view, phone: phone)
-        let gap: CGFloat = sp.kind == .list ? 0 : gutter ?? (phone ? 3 : 5)
+        let gap: CGFloat = sp.kind == .list ? 0 : (phone ? 3 : 5)
         let rowH = sp.rowH, header = sp.header
         var boxes = [CGRect](repeating: .zero, count: n)
         var sections: [GridSection] = []

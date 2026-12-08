@@ -1,4 +1,4 @@
-# Checks: one-offs, the Mac, the cache
+# Checks: one-offs, the build Mac, the cache
 
 Read when running a single test, checking iPhone screens, or when a check behaves oddly.
 

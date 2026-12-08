@@ -190,17 +190,13 @@
       }
     },
     "ios": {
-      "description": "An optional native module: the OwnWingModule type and the library product of the extension's ios/Package.swift that holds it, whether the Mac app holds it too, and what it asks iOS for.",
+      "description": "An optional native module: the OwnWingModule type and the library product of the extension's ios/Package.swift that holds it, and what it asks iOS for.",
       "type": "object",
       "required": ["module", "product"],
       "additionalProperties": false,
       "properties": {
         "module": { "$ref": "#/$defs/swiftName" },
         "product": { "$ref": "#/$defs/swiftName" },
-        "mac": {
-          "description": "The module builds for macOS too, and the Mac app holds it (decision 0018). Without it the Mac draws the extension's screens from data (`ui`), or opens it in the browser.",
-          "type": "boolean"
-        },
         "usage": {
           "description": "What the module asks iOS for, each with the sentence iOS shows when it asks the person (the app's Info.plist; clients/ios/scripts/extensions.sh writes it there).",
           "type": "object",

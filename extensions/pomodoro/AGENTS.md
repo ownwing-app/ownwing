@@ -36,7 +36,7 @@ and one `setTimeout` per person moves a timer on at the end of a round so open s
 | What OwnWing's Home search finds in it | `src/app.ts` (`GET /api/search`, with `rank`, `searchQuery`, `searchAnswer` from `@ownwing/sdk/search`), the manifest's `search`, `contract/search.json` + `contract/README.md`, `test/app.test.ts` (§ search) | only the person's own tasks; `url` opens the task's form on Pomodoro's address; `docs/extensions.md` § Search |
 | The icon | `icon.svg` (the `ownwing-icons` skill: a pink tile, a white ring and crown, a pale wedge), the manifest's `launcher.color` | a changed icon needs `./ownwing ext remove pomodoro` and `ext add` |
 | Its words | `t("pomodoro.<what>", …)`, then `tools/scripts/i18n/i18n extract` | the generator re-extracts under the new id; a number in a sentence is a placeholder `replace`d in the expression, formatted with `formatNumber` |
-| Its Store listing (the feature graphic, six captioned screenshots on the web, iPhone and Android, light and dark, the descriptions, what's new) | `store/listing.json`, then `tools/scripts/store-listing/make.sh extensions/pomodoro` (the ownwing-store-listing skill; its demo data is `scripts/demo-data.mjs`) | a change to `src/screens.ts`, `src/live.ts`, the demo data, the icon or the manifest makes it stale (`pomodoro-listing` fails); a new version needs a new `whatsNew`; the generator doesn't copy `store/` |
+| Its listing (the feature graphic, six captioned screenshots on the web, iPhone and Android, light and dark, the descriptions, what's new) | `store/listing.json`, then `tools/scripts/app-listing/make.sh extensions/pomodoro` (the ownwing-app-listing skill; its demo data is `scripts/demo-data.mjs`) | a change to `src/screens.ts`, `src/live.ts`, the demo data, the icon or the manifest makes it stale (`pomodoro-listing` fails); a new version needs a new `whatsNew`; the generator doesn't copy `store/` |
 
 ## See it
 
@@ -60,7 +60,7 @@ in as `preview`). Screenshots of every platform are in `docs/screenshots/pomodor
   key, trade a device token for a session at `/api/auth/phone` (as `packages/sdk/react/preview/serve.mjs` does; the
   subject is `owner` or `u_` and ten letters), then `OWNWING_DEV_EXT_URL=http://localhost:3999
   OWNWING_DEV_EXT_TOKEN=<session> OWNWING_DEV_EXT_ENTRY=/api/ui/home?tab=stats OWNWING_DEV_EXT_COLOR=#EE5596
-  OWNWING_DEV_EXT_ACCESSORY=/api/ui/accessory OWNWING_DEV_EXT_LIVE=/api/live tools/scripts/agent/mac.sh sim --route ext/pomodoro [--dark]` (the Mac: `mac.sh mac-shot`, and `--route ext/pomodoro/menubar` for the menu bar's live item);
+  OWNWING_DEV_EXT_ACCESSORY=/api/ui/accessory OWNWING_DEV_EXT_LIVE=/api/live tools/scripts/agent/mac.sh sim --route ext/pomodoro [--dark]`;
   `OWNWING_DEV_ORIENTATION=landscape` turns the app on its side (the picture comes out rotated: turn it upright).
 - **Android**: `node scripts/screens-fixtures.mjs http://127.0.0.1:3999 <session>
   ../../clients/android/app/src/test/resources/pomodoro` dumps the screens and their data, then

@@ -57,7 +57,7 @@ products += [
 
 let package = Package(
     name: "OwnWingCore",
-    platforms: [.iOS(.v26), .macOS(.v26)],
+    platforms: [.iOS(.v26)],
     products: products,
     targets: coreTargets + uiTargets,
     // Swift 5 mode for now (ADR 0004); Swift 6 mode once the app settles

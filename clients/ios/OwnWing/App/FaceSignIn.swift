@@ -46,8 +46,8 @@ enum FaceSignIn {
         case unavailable, missing, keychain(OSStatus)
         var errorDescription: String? {
             switch self {
-            case .unavailable: return (AppleDevice.isMac ? t("ios.app.signin.face_unavailable_mac", "Touch ID isn't set up on this Mac.") : t("ios.app.signin.face_unavailable", "Face ID, Touch ID or Optic ID isn't set up on this iPhone."))
-            case .missing: return (AppleDevice.isMac ? t("ios.app.signin.face_changed_mac", "{biometry} changed on this Mac, so OwnWing needs the passcode once more.", ["biometry": Biometry.name]) : t("ios.app.signin.face_changed", "{biometry} changed on this iPhone, so OwnWing needs the passcode once more.", ["biometry": Biometry.name]))
+            case .unavailable: return t("ios.app.signin.face_unavailable", "Face ID, Touch ID or Optic ID isn't set up on this iPhone.")
+            case .missing: return t("ios.app.signin.face_changed", "{biometry} changed on this iPhone, so OwnWing needs the passcode once more.", ["biometry": Biometry.name])
             case .keychain(let s): return t("ios.app.signin.keychain", "The keychain refused ({status}).", ["status": Int(s)])
             }
         }

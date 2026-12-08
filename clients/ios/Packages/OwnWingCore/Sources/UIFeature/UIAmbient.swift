@@ -75,7 +75,7 @@ final class UIAmbientState {
     private static var awake = 0
     static func keepAwake(_ on: Bool) {
         awake = max(0, awake + (on ? 1 : -1))
-        Platform.keepAwake(awake > 0)
+        UIApplication.shared.isIdleTimerDisabled = awake > 0
     }
 }
 
@@ -157,13 +157,9 @@ struct UIAmbientChrome: ViewModifier {
         return content
             .background(canvas.ignoresSafeArea())
             .toolbar(.hidden, for: .navigationBar)
-            #if os(iOS)
             .toolbar(.hidden, for: .tabBar)
-            #endif
-            #if os(iOS)
             .statusBarHidden(true)
             .persistentSystemOverlays(.hidden)
-            #endif
     }
 
     /// a touch shows Close and restarts the dim clock; the one that wakes a dimmed screen goes no further
@@ -203,7 +199,7 @@ struct UIAmbientChrome: ViewModifier {
     private func round(_ symbol: String, label: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: symbol)
-                .font(.system(size: Metrics.type(15), weight: .semibold))
+                .font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(.secondary)
                 .frame(width: 36, height: 36)
                 .background(.regularMaterial, in: Circle())
