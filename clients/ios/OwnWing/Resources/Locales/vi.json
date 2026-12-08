@@ -23,6 +23,7 @@
   "ios.agents.runs": "Lượt chạy",
   "ios.agents.runs_app": "Trong ứng dụng {host}",
   "ios.agents.runs_loopback": "Trên máy tính này ({host})",
+  "ios.agents.runs_remote": "Trên máy tính khác (bạn dán một mã vào đó)",
   "ios.agents.save": "Lưu",
   "ios.agents.title": "Agent đã kết nối",
   "ios.agents.touched": "Đã chạm",

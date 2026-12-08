@@ -54,6 +54,7 @@
 2esarjre	{count, plural, other {# item}} dipulihkan
 2eszh5e5	Saat aplikasi Anda punya sesuatu untuk disampaikan, itu akan muncul di sini.
 2eugbqq6	Tautan disalin
+2f2ov2jh	Kode agen Anda · OwnWing
 2f6s26gx	Model
 2fr2qmnf	OwnWing berhenti melindunginya. Hapus juga cuplikannya dari proxy Anda, atau tidak ada yang bisa masuk.
 2gjpy325	Pindahkan ke folder…
@@ -794,7 +795,9 @@
 7kalgn6g	{who} membuat permintaan berkas untuk {item}
 7l22ywat	Tidak ada akses ke Catatan
 7l2bympu	Hapus Selamanya
+7lbbx5bw	Tempelkan hanya ke agen yang baru saja Anda mulai sendiri.
 7mit23oz	Kirim berkas ke {owner}
+7mpmfrrp	Tidak ada kode di sini. Mulai masuk lagi dari agen.
 7nhxkc6n	Ubah Sandi OwnWing
 7nvr5h43	Hapus
 7ojuutsq	Belum ada foto dengan lokasi
@@ -904,6 +907,7 @@ ah5p3y4c	Untuk setiap aplikasi. Otomatis mengikuti setiap peramban dan telepon.
 ah6ctvdw	{count, plural, other {# foto}}
 ahadgglp	Terakhir dipakai {date}
 ai6h3foh	Lokasi dihapus
+aicuyy43	Agen tidak terhubung
 aifl7v2w	Galat: {message}
 aijqjlo2	hanya pratinjau
 aipasdvm	Unggah dari Files
@@ -996,6 +1000,7 @@ b2iwcaix	Segarkan
 b2ntvico	Gunung
 b32jxb6t	Buka dengan…
 b32mw63u	{notes} di catatan, {attachments} di gambar dan berkas, {versions} di versi
+b3inqwbr	Tempelkan kode ini ke agen Anda
 b3seg6c4	Peran OwnWing Anda tidak mencakup berkas bersama.
 b45mwtu5	Berikan rahasia
 b4oaluf6	Baca semuanya lagi
@@ -1357,6 +1362,7 @@ dr5k2uzs	Folder {folder} milik aplikasinya: folder tetap mempertahankan nama dan
 drbjbgdr	Tautan ini hanya menerima berkas.
 drfgc3q4	Versi dari {date} dikembalikan
 drn6jtk2	Peran baru…
+drsvgl4o	Kembali ke terminal tempat agen menunggu, lalu tempelkan di sana. Hanya berfungsi sekali, dalam lima menit ke depan.
 ds5byqh5	Itu sudah milik Anda.
 dsc4i2ig	sebuah kode sandi
 dsdn5uc2	Sudah ada aplikasi {id}.
@@ -4075,6 +4081,7 @@ y4tdte2j	{host} · {n, plural, other {# orang}}
 y4xrhuhb	Ini perlu masuk ulang.
 y5ebj6xb	Salinan persis
 y5hktxe4	Fungsinya
+y5jiy5zc	Di komputer lain (Anda menempelkan kode ke sana)
 y5xgpef4	Diambil
 y6di4t2k	Mode terang atau gelap diatur sekali untuk setiap aplikasi, di akun OwnWing Anda. Aksen Files adalah iris, juga di iPhone.
 y6lfldno	Aktifkan pemberitahuan di ponsel ini?

@@ -54,6 +54,7 @@
 2esarjre	{count, plural, one {# Element} other {# Elemente}} wiederhergestellt
 2eszh5e5	Wenn deine Apps dir etwas mitteilen möchten, erscheint es hier.
 2eugbqq6	Link kopiert
+2f2ov2jh	Code deines Agenten · OwnWing
 2f6s26gx	Modelle
 2fr2qmnf	OwnWing schützt sie nicht mehr. Entferne auch ihr Snippet aus deinem Proxy, sonst kommt niemand hinein.
 2gjpy325	In einen Ordner verschieben…
@@ -794,7 +795,9 @@
 7kalgn6g	{who} hat eine Dateianfrage für {item} erstellt
 7l22ywat	Kein Zugriff auf Notizen
 7l2bympu	Endgültig entfernen
+7lbbx5bw	Füge ihn nur in einen Agenten ein, den du selbst gerade eben gestartet hast.
 7mit23oz	Dateien an {owner} senden
+7mpmfrrp	Hier gibt es keinen Code. Starte die Anmeldung noch einmal über den Agenten.
 7nhxkc6n	OwnWing-Code ändern
 7nvr5h43	Löschen
 7ojuutsq	Noch keine Fotos mit einem Ort
@@ -904,6 +907,7 @@ ah5p3y4c	Für jede App. Automatisch folgt jedem Browser und Telefon.
 ah6ctvdw	{count, plural, one {# Aufnahme} other {# Aufnahmen}}
 ahadgglp	Zuletzt verwendet {date}
 ai6h3foh	Ort entfernt
+aicuyy43	Der Agent war nicht verbunden
 aifl7v2w	Fehler: {message}
 aijqjlo2	nur Vorschauen
 aipasdvm	Aus Files hochladen
@@ -996,6 +1000,7 @@ b2iwcaix	Aktualisieren
 b2ntvico	Berge
 b32jxb6t	Öffnen mit…
 b32mw63u	{notes} in Notizen, {attachments} in Bildern und Dateien, {versions} in Versionen
+b3inqwbr	Füge diesen Code in deinen Agenten ein
 b3seg6c4	Deine OwnWing-Rolle umfasst keine geteilten Dateien.
 b45mwtu5	Secret vergeben
 b4oaluf6	Alles noch einmal lesen
@@ -1357,6 +1362,7 @@ dr5k2uzs	Der Ordner {folder} gehört zur App: Er behält Namen und Platz.
 drbjbgdr	Dieser Link nimmt nur Dateien an.
 drfgc3q4	Version von {date} zurückgeholt
 drn6jtk2	Neue Rolle…
+drsvgl4o	Geh zurück zum Terminal, in dem der Agent wartet, und füge ihn dort ein. Er funktioniert einmal, in den nächsten fünf Minuten.
 ds5byqh5	Das gehört dir schon.
 dsc4i2ig	ein Passcode
 dsdn5uc2	Es gibt schon eine App {id}.
@@ -4075,6 +4081,7 @@ y4tdte2j	{host} · {n, plural, one {# Person} other {# Personen}}
 y4xrhuhb	Dafür ist eine neue Anmeldung nötig.
 y5ebj6xb	Exakte Kopie
 y5hktxe4	Was es macht
+y5jiy5zc	Auf einem anderen Computer (du fügst dort einen Code ein)
 y5xgpef4	Aufgenommen
 y6di4t2k	Hell oder dunkel wird einmal für alle Apps in deinem OwnWing-Konto festgelegt. Files' Akzentfarbe ist Iris, auch auf dem iPhone.
 y6lfldno	Benachrichtigungen auf diesem Telefon aktivieren?

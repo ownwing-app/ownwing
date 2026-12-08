@@ -54,6 +54,7 @@
 2esarjre	Gjenopprettet {count, plural, one {# element} other {# elementer}}
 2eszh5e5	Når appene dine har noe å si deg, vises det her.
 2eugbqq6	Lenken er kopiert
+2f2ov2jh	Agentens kode · OwnWing
 2f6s26gx	Modeller
 2fr2qmnf	OwnWing slutter å beskytte den. Fjern også kodesnutten fra proxyen din, ellers kommer ingen inn.
 2gjpy325	Flytt til en mappe…
@@ -794,7 +795,9 @@
 7kalgn6g	{who} laget en filforespørsel for {item}
 7l22ywat	Ingen tilgang til Notes
 7l2bympu	Fjern for godt
+7lbbx5bw	Lim den bare inn i en agent du selv nettopp startet.
 7mit23oz	Send filer til {owner}
+7mpmfrrp	Det finnes ingen kode her. Start innloggingen på nytt fra agenten.
 7nhxkc6n	Endre OwnWing-adgangskode
 7nvr5h43	Slett
 7ojuutsq	Ingen bilder med sted ennå
@@ -904,6 +907,7 @@ ah5p3y4c	For alle apper. Automatisk følger hver nettleser og telefon.
 ah6ctvdw	{count, plural, one {# bilde} other {# bilder}}
 ahadgglp	Sist brukt {date}
 ai6h3foh	Fjernet sted
+aicuyy43	Agenten var ikke tilkoblet
 aifl7v2w	Feil: {message}
 aijqjlo2	kun forhåndsvisninger
 aipasdvm	Last opp fra Files
@@ -996,6 +1000,7 @@ b2iwcaix	Oppdater
 b2ntvico	Fjell
 b32jxb6t	Åpne med…
 b32mw63u	{notes} i notater, {attachments} i bilder og filer, {versions} i versjoner
+b3inqwbr	Lim inn denne koden i agenten din
 b3seg6c4	OwnWing-rollen din inkluderer ikke delte filer.
 b45mwtu5	Gi den en hemmelighet
 b4oaluf6	Les alt på nytt
@@ -1357,6 +1362,7 @@ dr5k2uzs	Mappen {folder} tilhører appen: den beholder navn og plass.
 drbjbgdr	Denne lenken tar bare imot filer.
 drfgc3q4	Gjenopprettet versjonen fra {date}
 drn6jtk2	Ny rolle…
+drsvgl4o	Gå tilbake til terminalen der agenten venter, og lim den inn der. Den virker én gang, i løpet av de neste fem minuttene.
 ds5byqh5	Det er allerede ditt.
 dsc4i2ig	en kode
 dsdn5uc2	Det finnes allerede en app {id}.
@@ -4075,6 +4081,7 @@ y4tdte2j	{host} · {n, plural, one {# person} other {# personer}}
 y4xrhuhb	Dette krever en ny innlogging.
 y5ebj6xb	Eksakt kopi
 y5hktxe4	Hva den gjør
+y5jiy5zc	På en annen datamaskin (du limer inn en kode i den)
 y5xgpef4	Tatt
 y6di4t2k	Lys eller mørk er satt én gang for alle apper, i OwnWing-kontoen din. Files-aksentfargen er iris, også på iPhone.
 y6lfldno	Vil du ha varsler på denne telefonen?

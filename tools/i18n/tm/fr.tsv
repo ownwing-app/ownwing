@@ -54,6 +54,7 @@
 2esarjre	{count, plural, one {# élément restauré} other {# éléments restaurés}}
 2eszh5e5	Lorsque vos applications ont quelque chose à vous signaler, cela apparaît ici.
 2eugbqq6	Lien copié
+2f2ov2jh	Code de votre agent · OwnWing
 2f6s26gx	Modèles
 2fr2qmnf	OwnWing cesse de le protéger. Retirez aussi son extrait de votre proxy, sans quoi personne n’entre.
 2gjpy325	Déplacer vers un dossier…
@@ -794,7 +795,9 @@
 7kalgn6g	{who} a créé une demande de fichiers pour {item}
 7l22ywat	Pas d'accès à Notes
 7l2bympu	Supprimer définitivement
+7lbbx5bw	Collez-le uniquement dans un agent que vous venez de démarrer vous-même.
 7mit23oz	Envoyer des fichiers à {owner}
+7mpmfrrp	Il n'y a aucun code ici. Relancez la connexion depuis l'agent.
 7nhxkc6n	Changer le code OwnWing
 7nvr5h43	Supprimer
 7ojuutsq	Aucune photo avec un lieu pour l’instant
@@ -904,6 +907,7 @@ ah5p3y4c	Pour chaque application. Automatique suit le navigateur ou le télépho
 ah6ctvdw	{count, plural, one {# prise} other {# prises}}
 ahadgglp	Dernière utilisation le {date}
 ai6h3foh	Lieu retiré
+aicuyy43	L'agent n'était pas connecté
 aifl7v2w	Erreur : {message}
 aijqjlo2	aperçus uniquement
 aipasdvm	Envoyer depuis Files
@@ -996,6 +1000,7 @@ b2iwcaix	Actualiser
 b2ntvico	Montagnes
 b32jxb6t	Ouvrir avec…
 b32mw63u	{notes} dans les notes, {attachments} dans les images et fichiers, {versions} dans les versions
+b3inqwbr	Collez ce code dans votre agent
 b3seg6c4	Votre rôle OwnWing n'inclut pas les fichiers partagés.
 b45mwtu5	Attribuer un secret
 b4oaluf6	Tout relire
@@ -1357,6 +1362,7 @@ dr5k2uzs	Le dossier {folder} appartient à son app : il garde son nom et son emp
 drbjbgdr	Ce lien ne sert qu'à recevoir des fichiers.
 drfgc3q4	Version du {date} restaurée
 drn6jtk2	Nouveau rôle…
+drsvgl4o	Retournez au terminal où l'agent attend et collez-le là-bas. Il fonctionne une seule fois, dans les cinq prochaines minutes.
 ds5byqh5	C'est déjà le vôtre.
 dsc4i2ig	un code
 dsdn5uc2	Une application {id} existe déjà.
@@ -4075,6 +4081,7 @@ y4tdte2j	{host} · {n, plural, one {# personne} other {# personnes}}
 y4xrhuhb	Une nouvelle connexion est nécessaire.
 y5ebj6xb	Copie exacte
 y5hktxe4	Rôle
+y5jiy5zc	Sur un autre ordinateur (vous y collez un code)
 y5xgpef4	Prise de vue
 y6di4t2k	Le mode clair ou sombre est défini une fois pour toutes les applications, dans votre compte OwnWing. La couleur d'accent de Files est l'iris, sur iPhone aussi.
 y6lfldno	Recevoir les alertes sur ce téléphone ?

@@ -54,6 +54,7 @@
 2esarjre	{count, plural, one {# elemento ripristinato} other {# elementi ripristinati}}
 2eszh5e5	Quando le tue app avranno qualcosa da dirti, comparirà qui.
 2eugbqq6	Link copiato
+2f2ov2jh	Codice del tuo agente · OwnWing
 2f6s26gx	Modelli
 2fr2qmnf	OwnWing smette di proteggerlo. Rimuovi anche il suo snippet dal proxy, altrimenti nessuno entra.
 2gjpy325	Sposta in una cartella…
@@ -794,7 +795,9 @@
 7kalgn6g	{who} ha creato una richiesta di file per {item}
 7l22ywat	Nessun accesso a Note
 7l2bympu	Rimuovi in modo definitivo
+7lbbx5bw	Incollalo solo in un agente che hai avviato tu, proprio ora.
 7mit23oz	Invia file a {owner}
+7mpmfrrp	Qui non c'è nessun codice. Avvia di nuovo l'accesso dall'agente.
 7nhxkc6n	Cambia codice OwnWing
 7nvr5h43	Elimina
 7ojuutsq	Nessuna foto con un luogo, per ora
@@ -904,6 +907,7 @@ ah5p3y4c	Per tutte le app. Automatico segue ogni browser e telefono.
 ah6ctvdw	{count, plural, one {# scatto} other {# scatti}}
 ahadgglp	Ultimo uso: {date}
 ai6h3foh	Luogo rimosso
+aicuyy43	L'agente non era connesso
 aifl7v2w	Errore: {message}
 aijqjlo2	solo anteprime
 aipasdvm	Carica da Files
@@ -996,6 +1000,7 @@ b2iwcaix	Aggiorna
 b2ntvico	Montagne
 b32jxb6t	Apri con…
 b32mw63u	{notes} in note, {attachments} in immagini e file, {versions} in versioni
+b3inqwbr	Incolla questo codice nel tuo agente
 b3seg6c4	Il tuo ruolo in OwnWing non include i file condivisi.
 b45mwtu5	Crea un secret
 b4oaluf6	Rileggi tutto
@@ -1357,6 +1362,7 @@ dr5k2uzs	La cartella {folder} appartiene alla sua app: mantiene nome e posizione
 drbjbgdr	Questo link accetta solo file.
 drfgc3q4	Ripristinata la versione del {date}
 drn6jtk2	Nuovo ruolo…
+drsvgl4o	Torna al terminale in cui l'agente sta aspettando e incollalo lì. Funziona una sola volta, nei prossimi cinque minuti.
 ds5byqh5	È già tuo.
 dsc4i2ig	un passcode
 dsdn5uc2	Esiste già un'app {id}.
@@ -4075,6 +4081,7 @@ y4tdte2j	{host} · {n, plural, one {# persona} other {# persone}}
 y4xrhuhb	Serve un nuovo accesso.
 y5ebj6xb	Copia esatta
 y5hktxe4	Cosa fa
+y5jiy5zc	Su un altro computer (ci incolli un codice)
 y5xgpef4	Scattata
 y6di4t2k	Chiaro o scuro è impostato una sola volta per ogni app, nel tuo account OwnWing. L'accento di Files è iris, anche su iPhone.
 y6lfldno	Vuoi ricevere avvisi su questo telefono?

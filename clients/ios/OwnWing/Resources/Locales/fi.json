@@ -23,6 +23,7 @@
   "ios.agents.runs": "Ajot",
   "ios.agents.runs_app": "Sovelluksessa {host}",
   "ios.agents.runs_loopback": "Tässä tietokoneessa ({host})",
+  "ios.agents.runs_remote": "Toisella tietokoneella (liität siihen koodin)",
   "ios.agents.save": "Tallenna",
   "ios.agents.title": "Yhdistetyt agentit",
   "ios.agents.touched": "Viimeksi koskettu",

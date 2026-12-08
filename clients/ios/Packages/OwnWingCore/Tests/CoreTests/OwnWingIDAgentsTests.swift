@@ -28,8 +28,9 @@ final class OwnWingIDAgentsTests: XCTestCase {
         XCTAssertTrue(pending.agent.scopes == ["mcp"] && pending.agent.apps.isEmpty)
         XCTAssertEqual(pending.agent.host, "127.0.0.1")
         XCTAssertEqual(pending.agent.loopback, true)
+        XCTAssertEqual(pending.agent.remote, false)
         XCTAssertTrue(pending.canAdmin)
-        XCTAssertEqual(pending.apps.map(\.id), ["photos", "sample-notes"])
+        XCTAssertEqual(pending.apps.map(\.id), ["photos", "notes", "calendar", "reminders", "contacts", "sample-notes"])
 
         let list = a.list.data
         XCTAssertEqual(list.agents.count, 1)

@@ -54,6 +54,7 @@
 2esarjre	{count, plural, one {# öğe} other {# öğe}} geri yüklendi
 2eszh5e5	Uygulamalarınızın size bildireceği bir şey olduğunda burada görünür.
 2eugbqq6	Bağlantı kopyalandı
+2f2ov2jh	Ajanınızın kodu · OwnWing
 2f6s26gx	Modeller
 2fr2qmnf	OwnWing bu siteyi korumayı bırakır. Parçacığını proxy'nizden de kaldırın; yoksa kimse giremez.
 2gjpy325	Bir klasöre taşı…
@@ -794,7 +795,9 @@
 7kalgn6g	{who}, {item} için bir dosya isteği oluşturdu
 7l22ywat	Notlar'a erişim yok
 7l2bympu	Kalıcı olarak kaldır
+7lbbx5bw	Yalnızca az önce kendiniz başlattığınız bir ajana yapıştırın.
 7mit23oz	{owner} kişisine dosya gönder
+7mpmfrrp	Burada kod yok. Oturum açmayı ajandan yeniden başlatın.
 7nhxkc6n	OwnWing parolasını değiştir
 7nvr5h43	Sil
 7ojuutsq	Henüz yeri olan fotoğraf yok
@@ -904,6 +907,7 @@ ah5p3y4c	Her uygulama için. Otomatik, her tarayıcıyı ve telefonu takip eder.
 ah6ctvdw	{count, plural, one {# çekim} other {# çekim}}
 ahadgglp	Son kullanım: {date}
 ai6h3foh	Yer kaldırıldı
+aicuyy43	Ajan bağlı değildi
 aifl7v2w	Hata: {message}
 aijqjlo2	yalnızca önizlemeler
 aipasdvm	Files'tan yükle
@@ -996,6 +1000,7 @@ b2iwcaix	Yenile
 b2ntvico	Dağlar
 b32jxb6t	Birlikte aç…
 b32mw63u	Notlarda {notes}, resimler ve dosyalarda {attachments}, sürümlerde {versions}
+b3inqwbr	Bu kodu ajanınıza yapıştırın
 b3seg6c4	OwnWing rolünüz paylaşılan dosyaları içermiyor.
 b45mwtu5	Gizli anahtar oluştur
 b4oaluf6	Her şeyi yeniden oku
@@ -1357,6 +1362,7 @@ dr5k2uzs	{folder} klasörü uygulamasına aittir: adını ve yerini korur.
 drbjbgdr	Bu bağlantı yalnızca dosya kabul eder.
 drfgc3q4	{date} tarihli sürüm geri getirildi
 drn6jtk2	Yeni rol…
+drsvgl4o	Ajanın beklediği terminale dönün ve kodu orada yapıştırın. Önümüzdeki beş dakika içinde bir kez çalışır.
 ds5byqh5	Zaten sizin.
 dsc4i2ig	bir parola
 dsdn5uc2	Zaten {id} adlı bir uygulama var.
@@ -4075,6 +4081,7 @@ y4tdte2j	{host} · {n, plural, one {# kişi} other {# kişi}}
 y4xrhuhb	Yeniden oturum açmanız gerekiyor.
 y5ebj6xb	Birebir kopya
 y5hktxe4	Ne işe yarar
+y5jiy5zc	Başka bir bilgisayarda (ona bir kod yapıştırırsınız)
 y5xgpef4	Çekildi
 y6di4t2k	Açık veya koyu tema, OwnWing hesabınızda her uygulama için bir kez ayarlanır. Files'ın vurgu rengi iris'tir; iPhone'da da öyle.
 y6lfldno	Bu telefonda bildirim alınsın mı?

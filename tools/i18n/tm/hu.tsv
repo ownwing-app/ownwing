@@ -54,6 +54,7 @@
 2esarjre	{count, plural, one {# elem} other {# elem}} visszaállítva
 2eszh5e5	Amikor az alkalmazásoknak van közölnivalójuk, itt jelenik meg.
 2eugbqq6	Hivatkozás másolva
+2f2ov2jh	Az ügynök kódja · OwnWing
 2f6s26gx	Modellek
 2fr2qmnf	Az OwnWing többé nem védi. Vedd ki a proxyból a kódrészletét is, különben senki nem jut be.
 2gjpy325	Áthelyezés mappába…
@@ -794,7 +795,9 @@
 7kalgn6g	{who} fájlkérést készített ehhez: {item}
 7l22ywat	Nincs hozzáférés a Jegyzetekhez
 7l2bympu	Végleges eltávolítás
+7lbbx5bw	Csak ahhoz az ügynökhöz illessze be, amelyet éppen most indított el.
 7mit23oz	Fájlok küldése ide: {owner}
+7mpmfrrp	Itt nincs kód. Kezdje újra a bejelentkezést az ügynöktől.
 7nhxkc6n	OwnWing jelkód módosítása
 7nvr5h43	Törlés
 7ojuutsq	Még nincsenek helyhez tartozó fotók
@@ -904,6 +907,7 @@ ah5p3y4c	Minden alkalmazáshoz. Az automatikus minden böngészőt és telefont 
 ah6ctvdw	{count, plural, one {# felvétel} other {# felvétel}}
 ahadgglp	Utoljára használva: {date}
 ai6h3foh	Hely eltávolítva
+aicuyy43	Az ügynök nem volt csatlakoztatva
 aifl7v2w	Hiba: {message}
 aijqjlo2	csak előnézet
 aipasdvm	Feltöltés a Files alkalmazásból
@@ -996,6 +1000,7 @@ b2iwcaix	Frissítés
 b2ntvico	Hegyek
 b32jxb6t	Megnyitás ezzel…
 b32mw63u	{notes} jegyzetben, {attachments} képben és fájlban, {versions} verzióban
+b3inqwbr	Illessze be ezt a kódot az ügynökbe
 b3seg6c4	Az OwnWing-szerepköre nem tartalmazza a megosztott fájlokat.
 b45mwtu5	Titok beállítása
 b4oaluf6	Összes fájl újraolvasása
@@ -1357,6 +1362,7 @@ dr5k2uzs	A(z) {folder} mappa az alkalmazáshoz tartozik: megtartja nevét és he
 drbjbgdr	Ez a hivatkozás csak fájlokat fogad.
 drfgc3q4	Visszaállítva a(z) {date} verzió
 drn6jtk2	Új szerepkör…
+drsvgl4o	Térjen vissza ahhoz a terminálhoz, ahol az ügynök vár, és illessze be ott. Egyszer működik, a következő öt percen belül.
 ds5byqh5	Ez már az Öné.
 dsc4i2ig	egy jelkód
 dsdn5uc2	Már van {id} azonosítójú alkalmazás.
@@ -4075,6 +4081,7 @@ y4tdte2j	{host} · {n, plural, one {# személy} other {# személy}}
 y4xrhuhb	Új bejelentkezés szükséges.
 y5ebj6xb	Pontos másolat
 y5hktxe4	Mit csinál
+y5jiy5zc	Egy másik számítógépen (ide illeszt be egy kódot)
 y5xgpef4	Készítés ideje
 y6di4t2k	A világos vagy sötét mód egyszer áll be minden alkalmazásnak az OwnWing-fiókodban. A Files kiemelőszíne az írisz, az iPhone-on is.
 y6lfldno	Értesítések engedélyezése ezen a telefonon?

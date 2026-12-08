@@ -23,6 +23,7 @@
   "ios.agents.runs": "Uruchomienia",
   "ios.agents.runs_app": "W aplikacji {host}",
   "ios.agents.runs_loopback": "Na tym komputerze ({host})",
+  "ios.agents.runs_remote": "Na innym komputerze (wklejasz w nim kod)",
   "ios.agents.save": "Zapisz",
   "ios.agents.title": "Połączeni agenci",
   "ios.agents.touched": "Dotknięto",

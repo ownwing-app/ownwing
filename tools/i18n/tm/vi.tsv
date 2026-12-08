@@ -54,6 +54,7 @@
 2esarjre	Đã khôi phục {count, plural, other {# mục}}
 2eszh5e5	Khi ứng dụng có thông báo cho bạn, thông báo sẽ hiện ở đây.
 2eugbqq6	Đã sao chép liên kết
+2f2ov2jh	Mã của tác nhân · OwnWing
 2f6s26gx	Mô hình
 2fr2qmnf	OwnWing ngừng bảo vệ trang. Cũng hãy xóa đoạn mã của nó khỏi proxy, nếu không sẽ không ai vào được.
 2gjpy325	Chuyển vào thư mục…
@@ -794,7 +795,9 @@
 7kalgn6g	{who} đã tạo yêu cầu tệp cho {item}
 7l22ywat	Không có quyền truy cập Ghi chú
 7l2bympu	Xóa vĩnh viễn
+7lbbx5bw	Chỉ dán vào tác nhân do chính bạn vừa khởi chạy.
 7mit23oz	Gửi tệp cho {owner}
+7mpmfrrp	Không có mã ở đây. Hãy bắt đầu đăng nhập lại từ tác nhân.
 7nhxkc6n	Đổi mật mã OwnWing
 7nvr5h43	Xóa
 7ojuutsq	Chưa có ảnh nào có địa điểm
@@ -904,6 +907,7 @@ ah5p3y4c	Cho mọi ứng dụng. Tự động theo từng trình duyệt và đi
 ah6ctvdw	{count, plural, other {# ảnh}}
 ahadgglp	Dùng lần cuối {date}
 ai6h3foh	Đã xóa địa điểm
+aicuyy43	Tác nhân chưa được kết nối
 aifl7v2w	Lỗi: {message}
 aijqjlo2	chỉ xem trước
 aipasdvm	Tải lên từ Files
@@ -996,6 +1000,7 @@ b2iwcaix	Làm mới
 b2ntvico	Núi
 b32jxb6t	Mở bằng…
 b32mw63u	{notes} trong ghi chú, {attachments} trong ảnh và tệp, {versions} trong phiên bản
+b3inqwbr	Dán mã này vào tác nhân của bạn
 b3seg6c4	Vai trò OwnWing của bạn không bao gồm tệp được chia sẻ.
 b45mwtu5	Tạo bí mật
 b4oaluf6	Đọc lại tất cả
@@ -1357,6 +1362,7 @@ dr5k2uzs	Thư mục {folder} thuộc về ứng dụng của nó: thư mục gi�
 drbjbgdr	Liên kết này chỉ nhận tệp.
 drfgc3q4	Đã khôi phục phiên bản từ {date}
 drn6jtk2	Vai trò mới…
+drsvgl4o	Quay lại cửa sổ terminal nơi tác nhân đang chờ và dán mã vào đó. Mã chỉ dùng được một lần, trong vòng năm phút tới.
 ds5byqh5	Vốn đã là của bạn.
 dsc4i2ig	một mã truy cập
 dsdn5uc2	Đã có ứng dụng {id}.
@@ -4075,6 +4081,7 @@ y4tdte2j	{host} · {n, plural, other {# người}}
 y4xrhuhb	Cần đăng nhập lại.
 y5ebj6xb	Bản sao giống hệt
 y5hktxe4	Chức năng
+y5jiy5zc	Trên máy tính khác (bạn dán một mã vào đó)
 y5xgpef4	Chụp lúc
 y6di4t2k	Chế độ sáng hoặc tối được đặt một lần cho mọi ứng dụng, trong tài khoản OwnWing của bạn. Màu nhấn của Files là iris, trên iPhone cũng vậy.
 y6lfldno	Nhận thông báo trên điện thoại này?

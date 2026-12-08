@@ -23,6 +23,7 @@
   "ios.agents.runs": "Execucions",
   "ios.agents.runs_app": "A l'aplicació {host}",
   "ios.agents.runs_loopback": "En aquest ordinador ({host})",
+  "ios.agents.runs_remote": "En un altre ordinador (hi enganxes un codi)",
   "ios.agents.save": "Desa",
   "ios.agents.title": "Agents connectats",
   "ios.agents.touched": "Tocat",

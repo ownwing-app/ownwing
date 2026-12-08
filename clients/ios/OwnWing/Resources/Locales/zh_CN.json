@@ -23,6 +23,7 @@
   "ios.agents.runs": "运行次数",
   "ios.agents.runs_app": "在应用 {host} 中",
   "ios.agents.runs_loopback": "在此电脑上（{host}）",
+  "ios.agents.runs_remote": "在另一台电脑上（在其中粘贴代码）",
   "ios.agents.save": "保存",
   "ios.agents.title": "已连接的助手",
   "ios.agents.touched": "最近接触",

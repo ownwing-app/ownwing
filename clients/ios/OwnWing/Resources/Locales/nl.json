@@ -21,6 +21,7 @@
   "ios.agents.runs": "Uitvoeringen",
   "ios.agents.runs_app": "In de app {host}",
   "ios.agents.runs_loopback": "Op deze computer ({host})",
+  "ios.agents.runs_remote": "Op een andere computer (je plakt er een code in)",
   "ios.agents.save": "Opslaan",
   "ios.agents.title": "Verbonden agents",
   "ios.agents.touched": "Aangeraakt",

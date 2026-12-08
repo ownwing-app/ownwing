@@ -54,6 +54,7 @@
 2esarjre	{count, plural, one {# ta element} other {# ta element}} tiklandi
 2eszh5e5	Ilovalaringizda xabar bo'lganda, u shu yerda chiqadi.
 2eugbqq6	Havola nusxalandi
+2f2ov2jh	Agentingizning kodi · OwnWing
 2f6s26gx	Modellar
 2fr2qmnf	OwnWing uni himoya qilishni to'xtatadi. Parchasini proksingizdan ham olib tashlang, aks holda hech kim kira olmaydi.
 2gjpy325	Papkaga ko‘chirish…
@@ -794,7 +795,9 @@
 7kalgn6g	{who} {item} uchun fayl so‘rovi yaratdi
 7l22ywat	Eslatmalarga kirish yo‘q
 7l2bympu	Butunlay olib tashlash
+7lbbx5bw	Uni faqat o‘zingiz hozirgina ishga tushirgan agentga joylang.
 7mit23oz	{owner} ga fayllar yuborish
+7mpmfrrp	Bu yerda kod yo‘q. Kirishni agentdan qaytadan boshlang.
 7nhxkc6n	OwnWing parol kodini o'zgartirish
 7nvr5h43	O‘chirish
 7ojuutsq	Hali joyli suratlar yo'q
@@ -904,6 +907,7 @@ ah5p3y4c	Har bir ilova uchun. Avtomatik har bir brauzer va telefonga moslashadi.
 ah6ctvdw	{count, plural, one {# ta kadr} other {# ta kadr}}
 ahadgglp	Oxirgi marta ishlatilgan: {date}
 ai6h3foh	Joy olib tashlandi
+aicuyy43	Agent ulanmagan edi
 aifl7v2w	Xato: {message}
 aijqjlo2	faqat oldindan ko‘rish
 aipasdvm	Files‘dan yuklash
@@ -996,6 +1000,7 @@ b2iwcaix	Yangilash
 b2ntvico	Tog‘lar
 b32jxb6t	Bilan ochish…
 b32mw63u	Eslatmalarda {notes}, rasmlar va fayllarda {attachments}, versiyalarda {versions}
+b3inqwbr	Bu kodni agentingizga joylang
 b3seg6c4	OwnWing rolingizga ulashilgan fayllar kirmaydi.
 b45mwtu5	Sir berish
 b4oaluf6	Hammasini qayta o‘qish
@@ -1357,6 +1362,7 @@ dr5k2uzs	{folder} jildi ilovaga tegishli: u oʻz nomi va joyini saqlaydi.
 drbjbgdr	Bu havola faqat fayllarni qabul qiladi.
 drfgc3q4	{date} dagi versiya qaytarildi
 drn6jtk2	Yangi rol…
+drsvgl4o	Agent kutib turgan terminalga qayting va kodni o‘sha yerga joylang. U bir marta, keyingi besh daqiqa ichida ishlaydi.
 ds5byqh5	Bu allaqachon sizniki.
 dsc4i2ig	kod-parol
 dsdn5uc2	{id} nomli ilova allaqachon mavjud.
@@ -4075,6 +4081,7 @@ y4tdte2j	{host} · {n, plural, one {# kishi} other {# kishi}}
 y4xrhuhb	Bu uchun yangi kirish kerak.
 y5ebj6xb	Aniq nusxa
 y5hktxe4	Bu nima qiladi
+y5jiy5zc	Boshqa kompyuterda (unga kod joylaysiz)
 y5xgpef4	Olingan
 y6di4t2k	Yorug' yoki qorong'i rejim OwnWing hisobingizda har bir ilova uchun bir marta o'rnatiladi. Files urg'u rangi — iris, iPhone'da ham shunday.
 y6lfldno	Ushbu telefonda bildirishnomalar olinsinmi?

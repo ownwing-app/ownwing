@@ -23,6 +23,7 @@
   "ios.agents.runs": "Rulări",
   "ios.agents.runs_app": "În aplicația {host}",
   "ios.agents.runs_loopback": "Pe acest calculator ({host})",
+  "ios.agents.runs_remote": "Pe alt calculator (lipești un cod în el)",
   "ios.agents.save": "Salvează",
   "ios.agents.title": "Agenți conectați",
   "ios.agents.touched": "Ultima utilizare",

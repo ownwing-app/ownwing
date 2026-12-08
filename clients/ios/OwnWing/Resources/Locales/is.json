@@ -23,6 +23,7 @@
   "ios.agents.runs": "Keyrslur",
   "ios.agents.runs_app": "Í forritinu {host}",
   "ios.agents.runs_loopback": "Í þessari tölvu ({host})",
+  "ios.agents.runs_remote": "Í annarri tölvu (þú límir kóða inn í hana)",
   "ios.agents.save": "Vista",
   "ios.agents.title": "Tengd forrit",
   "ios.agents.touched": "Snert",

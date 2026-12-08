@@ -54,6 +54,7 @@
 2esarjre	{count, plural, other {# 件の項目}} を復元しました
 2eszh5e5	アプリからのお知らせは、ここに表示されます。
 2eugbqq6	リンクをコピーしました
+2f2ov2jh	エージェントのコード · OwnWing
 2f6s26gx	モデル
 2fr2qmnf	OwnWingはこのサイトを守らなくなります。プロキシからもスニペットを削除してください。そうしないと誰も入れなくなります。
 2gjpy325	フォルダーへ移動…
@@ -794,7 +795,9 @@
 7kalgn6g	{who}が{item}のファイルリクエストを作成しました
 7l22ywat	メモへのアクセスがありません
 7l2bympu	完全に削除
+7lbbx5bw	ご自身で今起動したエージェントにだけ貼り付けてください。
 7mit23oz	{owner}にファイルを送る
+7mpmfrrp	コードがありません。エージェントからサインインをやり直してください。
 7nhxkc6n	OwnWingパスコードを変更
 7nvr5h43	削除
 7ojuutsq	場所のある写真はまだありません
@@ -904,6 +907,7 @@ ah5p3y4c	すべてのアプリに適用されます。自動は各ブラウザ�
 ah6ctvdw	{count, plural, other {# 枚}}
 ahadgglp	最終使用: {date}
 ai6h3foh	場所を削除しました
+aicuyy43	エージェントに接続されていませんでした
 aifl7v2w	エラー: {message}
 aijqjlo2	プレビューのみ
 aipasdvm	Files からアップロード
@@ -996,6 +1000,7 @@ b2iwcaix	更新
 b2ntvico	山
 b32jxb6t	別のアプリで開く…
 b32mw63u	メモ{notes}件、画像とファイル{attachments}件、バージョン{versions}件
+b3inqwbr	このコードをエージェントに貼り付けてください
 b3seg6c4	OwnWingのロールには共有ファイルが含まれていません。
 b45mwtu5	シークレットを発行
 b4oaluf6	すべて再読み取り
@@ -1357,6 +1362,7 @@ dr5k2uzs	{folder} フォルダはアプリのものです。名前と場所は�
 drbjbgdr	このリンクはファイルのみ受け付けます。
 drfgc3q4	{date} のバージョンを戻しました
 drn6jtk2	新しいロール…
+drsvgl4o	エージェントが待機しているターミナルに戻り、そこに貼り付けてください。一度だけ有効で、次の5分以内に使ってください。
 ds5byqh5	すでにあなたのものです。
 dsc4i2ig	パスコード
 dsdn5uc2	アプリ {id} はすでにあります。
@@ -4075,6 +4081,7 @@ y4tdte2j	{host} · {n, plural, other {#人}}
 y4xrhuhb	再度サインインが必要です。
 y5ebj6xb	完全一致
 y5hktxe4	機能
+y5jiy5zc	別のコンピュータで（そこにコードを貼り付けます）
 y5xgpef4	撮影日
 y6di4t2k	ライトまたはダークは、OwnWingアカウントでアプリごとに一度設定されます。Filesのアクセントはirisで、iPhoneでも同じです。
 y6lfldno	このスマホで通知を受け取りますか?

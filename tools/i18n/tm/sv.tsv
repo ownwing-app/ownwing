@@ -54,6 +54,7 @@
 2esarjre	Återställde {count, plural, one {# objekt} other {# objekt}}
 2eszh5e5	När dina appar har något att berätta visas det här.
 2eugbqq6	Länken kopierad
+2f2ov2jh	Din agents kod · OwnWing
 2f6s26gx	Modeller
 2fr2qmnf	OwnWing slutar skydda den. Ta bort dess utdrag ur din proxy också, annars släpps ingen in.
 2gjpy325	Flytta till en mapp…
@@ -794,7 +795,9 @@
 7kalgn6g	{who} skapade en filbegäran för {item}
 7l22ywat	Ingen åtkomst till Anteckningar
 7l2bympu	Ta bort för gott
+7lbbx5bw	Klistra in den bara i en agent som du själv precis startade.
 7mit23oz	Skicka filer till {owner}
+7mpmfrrp	Det finns ingen kod här. Starta inloggningen igen från agenten.
 7nhxkc6n	Ändra OwnWing-kod
 7nvr5h43	Radera
 7ojuutsq	Inga foton med plats än
@@ -904,6 +907,7 @@ ah5p3y4c	För alla appar. Automatiskt följer varje webbläsare och telefon.
 ah6ctvdw	{count, plural, one {# bild} other {# bilder}}
 ahadgglp	Senast använd {date}
 ai6h3foh	Borttagen plats
+aicuyy43	Agenten var inte ansluten
 aifl7v2w	Fel: {message}
 aijqjlo2	endast förhandsgranskningar
 aipasdvm	Ladda upp från Files
@@ -996,6 +1000,7 @@ b2iwcaix	Uppdatera
 b2ntvico	Berg
 b32jxb6t	Öppna med…
 b32mw63u	{notes} i anteckningar, {attachments} i bilder och filer, {versions} i versioner
+b3inqwbr	Klistra in den här koden i din agent
 b3seg6c4	Din OwnWing-roll inkluderar inte delade filer.
 b45mwtu5	Ge den en hemlighet
 b4oaluf6	Läs allt igen
@@ -1357,6 +1362,7 @@ dr5k2uzs	Mappen {folder} tillhör sin app: den behåller sitt namn och sin plats
 drbjbgdr	Den här länken tar bara emot filer.
 drfgc3q4	Återställde versionen från {date}
 drn6jtk2	Ny roll…
+drsvgl4o	Gå tillbaka till terminalen där agenten väntar och klistra in den där. Den fungerar en gång, under de närmaste fem minuterna.
 ds5byqh5	Den är redan din.
 dsc4i2ig	en lösenkod
 dsdn5uc2	Det finns redan en app {id}.
@@ -4075,6 +4081,7 @@ y4tdte2j	{host} · {n, plural, one {# person} other {# personer}}
 y4xrhuhb	Det kräver en ny inloggning.
 y5ebj6xb	Exakt kopia
 y5hktxe4	Vad den gör
+y5jiy5zc	På en annan dator (du klistrar in en kod i den)
 y5xgpef4	Tagen
 y6di4t2k	Ljust eller mörkt ställs in en gång för alla appar, på ditt OwnWing-konto. Files accentfärg är iris, även på iPhone.
 y6lfldno	Få aviseringar på den här telefonen?

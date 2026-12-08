@@ -22,6 +22,7 @@
   "ios.agents.runs": "Ritheann",
   "ios.agents.runs_app": "Sa aip {host}",
   "ios.agents.runs_loopback": "Ar an ríomhaire seo ({host})",
+  "ios.agents.runs_remote": "Ar ríomhaire eile (greamaíonn tú cód isteach ann)",
   "ios.agents.save": "Sábháil",
   "ios.agents.title": "Gníomhairí nasctha",
   "ios.agents.touched": "Teagmhaithe",

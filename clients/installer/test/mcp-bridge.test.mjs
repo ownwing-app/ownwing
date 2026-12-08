@@ -4,7 +4,8 @@ import http from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { Bridge, TokenStore, accessToken, discover, parseSse, pkce, resolveUrl } from "../bin/mcp-bridge.mjs";
+import { Bridge, TokenStore, accessToken, discover, localBrowser, login, parseSse, pastedCode, pkce, resolveUrl } from "../bin/mcp-bridge.mjs";
+import { PassThrough } from "node:stream";
 import { createHash } from "node:crypto";
 
 const listen = (handler) =>
@@ -93,7 +94,7 @@ test("discovery, dynamic registration and the code flow with PKCE, then the toke
   // the "browser": follows the authorize address to the loopback callback
   const open = (url) => fetch(url).catch(() => {});
   const out = [];
-  const bridge = new Bridge({ url: `${f.gw.url}/mcp`, token: ({ force }) => accessToken({ gatewayUrl: `${f.gw.url}/mcp`, store, force, open, log: () => {} }), write: (m) => out.push(m), log: () => {} });
+  const bridge = new Bridge({ url: `${f.gw.url}/mcp`, token: ({ force }) => accessToken({ gatewayUrl: `${f.gw.url}/mcp`, store, force, open, log: () => {}, browser: true }), write: (m) => out.push(m), log: () => {} });
 
   await bridge.handle(JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: {} }));
   assert.deepEqual(f.seen.registered.redirect_uris.length, 1);
@@ -130,4 +131,57 @@ test("a gateway that does not answer becomes a JSON-RPC error for the request, n
   await bridge.handle(JSON.stringify({ jsonrpc: "2.0", id: 7, method: "tools/list" }));
   assert.equal(out[0].id, 7);
   assert.match(out[0].error.message, /not reachable/);
+});
+
+test("a browser here: not over SSH, and on Linux a display", () => {
+  assert.equal(localBrowser({}, "darwin"), true);
+  assert.equal(localBrowser({ SSH_CONNECTION: "1.2.3.4 5 6.7.8.9 22" }, "darwin"), false);
+  assert.equal(localBrowser({}, "linux"), false);
+  assert.equal(localBrowser({ WAYLAND_DISPLAY: "wayland-0" }, "linux"), true);
+  assert.equal(localBrowser({ DISPLAY: ":0", SSH_TTY: "/dev/pts/1" }, "linux"), false);
+});
+
+test("the pasted line is the code only when its state is this sign-in's", () => {
+  assert.equal(pastedCode("  hac_abc#st-1\n", "st-1"), "hac_abc");
+  assert.equal(pastedCode("hac_abc#other", "st-1"), null);
+  assert.equal(pastedCode("hac_abc", "st-1"), null);
+});
+
+test("over SSH with a terminal: the code page's address is printed and the pasted code signs in", async () => {
+  const f = await fakes();
+  const input = new PassThrough();
+  const said = [];
+  let shown = null;
+  const log = async (line) => {
+    said.push(line);
+    // a wrong line is refused; then they paste the right one
+    if (/isn't this sign-in's code/.test(line)) return setTimeout(() => input.write(`${shown}\n`), 10);
+    const url = line.match(/https?:\/\/\S+authorize\S+/)?.[0];
+    if (!url) return;
+    // the person, on another computer: OwnWing sends the browser to its code page, which shows code#state
+    const r = await fetch(url, { redirect: "manual" });
+    const back = new URL(r.headers.get("location"));
+    shown = `${back.searchParams.get("code")}#${back.searchParams.get("state")}`;
+    setTimeout(() => input.write("wrong#line\n"), 10);
+  };
+  const t = await login({ gatewayUrl: `${f.gw.url}/mcp`, browser: false, open: () => assert.fail("no browser here"), log, paste: { input, output: new PassThrough() } });
+  assert.equal(f.seen.registered.redirect_uris.length, 2);
+  assert.equal(f.seen.registered.redirect_uris[1], `${f.id.url}/agent/code`);
+  assert.equal(f.seen.authorize.redirect_uri, `${f.id.url}/agent/code`, "the printed address ends on the code page");
+  assert.ok(said.some((l) => /isn't this sign-in's code/.test(l)), "a wrong line is refused");
+  assert.equal(f.seen.token[0].redirect_uri, `${f.id.url}/agent/code`);
+  assert.equal(f.seen.token[0].code, "the-code");
+  assert.equal(t.access_token, "at-1");
+  f.close();
+});
+
+test("no terminal and no browser here: the agent is told to run --login, nothing is registered", async () => {
+  const f = await fakes();
+  const out = [];
+  const store = new TokenStore({ name: "t", dir: mkdtempSync(join(tmpdir(), "ownwing-mcp-")), keychain: false });
+  const bridge = new Bridge({ url: `${f.gw.url}/mcp`, token: ({ force }) => accessToken({ gatewayUrl: `${f.gw.url}/mcp`, store, force, browser: false, log: () => {} }), write: (m) => out.push(m), log: () => {} });
+  await bridge.handle(JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: {} }));
+  assert.match(out[0].error.message, /npx ownwing mcp --login/);
+  assert.equal(f.seen.registered, null);
+  f.close();
 });

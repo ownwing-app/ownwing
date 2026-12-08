@@ -434,7 +434,11 @@ it and `/.well-known/openid-configuration` name `registration_endpoint` (`/oauth
 Public clients only (PKCE S256, no secret). Redirect addresses (1–5): `http://127.0.0.1[:port]/…`,
 `http://localhost[:port]/…`, `http://[::1][:port]/…` (RFC 8252 § 7.3), or a private-use scheme
 named as a reverse domain, with a dot (`com.example.agent:/cb`, § 7.1); besides those only
-`cursor:` (Cursor's own). Never https, nor a scheme a browser may answer (`microsoft-edge:`,
+`cursor:` (Cursor's own), and **OwnWing's code page**, exactly `<issuer>/agent/code`: for an agent on
+another computer than the browser (over SSH), the code goes to that page (`?code&state&iss`, or
+`?error…`), which shows `<code>#<state>` for the person to paste into the agent; such a code lives
+five minutes (others one minute), and the agent's `remote` is true (`agents.json`: the consent page
+and Connected agents say "On another computer"). No other https address, nor a scheme a browser may answer (`microsoft-edge:`,
 `googlechrome:`, `javascript:`, `data:`…). A loopback address matches on **any port**, host and
 path exact; every other one exactly. A
 registration is **pending** until a person connects it; one unused for **30 days** (no sign-in,

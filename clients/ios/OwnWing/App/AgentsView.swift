@@ -55,7 +55,8 @@ struct AgentsPage: View {
 /// The words both screens use for an agent.
 enum AgentText {
     static func runsOn(_ a: OwnWingID.Agent) -> String {
-        a.loopback == true ? t("ios.agents.runs_loopback", "On this computer ({host})", ["host": a.host]) : t("ios.agents.runs_app", "In the app {host}", ["host": a.host])
+        if a.remote == true { return t("ios.agents.runs_remote", "On another computer (you paste a code into it)") }
+        return a.loopback == true ? t("ios.agents.runs_loopback", "On this computer ({host})", ["host": a.host]) : t("ios.agents.runs_app", "In the app {host}", ["host": a.host])
     }
 
     static func appName(_ id: String, _ apps: [OwnWingID.AgentApp]) -> String {

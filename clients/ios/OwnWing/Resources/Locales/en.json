@@ -23,6 +23,7 @@
   "ios.agents.runs": "Runs",
   "ios.agents.runs_app": "In the app {host}",
   "ios.agents.runs_loopback": "On this computer ({host})",
+  "ios.agents.runs_remote": "On another computer (you paste a code into it)",
   "ios.agents.save": "Save",
   "ios.agents.title": "Connected Agents",
   "ios.agents.touched": "Touched",

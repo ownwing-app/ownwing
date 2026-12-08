@@ -22,6 +22,7 @@
   "ios.agents.runs": "Kører",
   "ios.agents.runs_app": "I appen {host}",
   "ios.agents.runs_loopback": "På denne computer ({host})",
+  "ios.agents.runs_remote": "På en anden computer (du indsætter en kode i den)",
   "ios.agents.save": "Gem",
   "ios.agents.title": "Forbundne agenter",
   "ios.agents.touched": "Berørt",

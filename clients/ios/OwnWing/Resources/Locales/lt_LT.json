@@ -23,6 +23,7 @@
   "ios.agents.runs": "Vykdoma",
   "ios.agents.runs_app": "Programoje {host}",
   "ios.agents.runs_loopback": "Šiame kompiuteryje ({host})",
+  "ios.agents.runs_remote": "Kitame kompiuteryje (įklijuojate jame kodą)",
   "ios.agents.save": "Išsaugoti",
   "ios.agents.title": "Prijungti agentai",
   "ios.agents.touched": "Paliesta",

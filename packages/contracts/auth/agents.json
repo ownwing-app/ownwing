@@ -1,7 +1,7 @@
 {
   "register": {
-    "client_id": "ag_efub27ptwxv8d3jdzeh6",
-    "client_id_issued_at": 1796300088,
+    "client_id": "ag_wmk48kikxgk7hp8qn37g",
+    "client_id_issued_at": 1796768851,
     "client_name": "Claude Code",
     "redirect_uris": [
       "http://127.0.0.1:33418/callback"
@@ -20,17 +20,18 @@
     "ok": true,
     "data": {
       "agent": {
-        "id": "ag_efub27ptwxv8d3jdzeh6",
+        "id": "ag_wmk48kikxgk7hp8qn37g",
         "name": "Claude Code",
         "host": "127.0.0.1",
         "loopback": true,
+        "remote": false,
         "clientUri": null,
         "apps": {},
         "admin": false,
         "scopes": [
           "mcp"
         ],
-        "createdAt": 1796300088401,
+        "createdAt": 1796768851808,
         "connectedAt": null,
         "lastUsedAt": null,
         "lastAction": null
@@ -44,6 +45,34 @@
           "detail": "Photos and videos",
           "icon": "https://ownwing.example.com/icons/photos.svg",
           "color": "#F4CE23"
+        },
+        {
+          "id": "notes",
+          "name": "Notes",
+          "detail": "Notes, lists and documents",
+          "icon": "https://ownwing.example.com/icons/notes.svg",
+          "color": "#BF4E0A"
+        },
+        {
+          "id": "calendar",
+          "name": "Calendar",
+          "detail": "Calendars and events",
+          "icon": "https://ownwing.example.com/icons/calendar.svg",
+          "color": "#C8282E"
+        },
+        {
+          "id": "reminders",
+          "name": "Reminders",
+          "detail": "Lists and to-dos",
+          "icon": "https://ownwing.example.com/icons/reminders.svg",
+          "color": "#008474"
+        },
+        {
+          "id": "contacts",
+          "name": "Contacts",
+          "detail": "Address books and contacts",
+          "icon": "https://ownwing.example.com/icons/contacts.svg",
+          "color": "#5B6983"
         },
         {
           "id": "sample-notes",
@@ -63,10 +92,11 @@
     "data": {
       "agents": [
         {
-          "id": "ag_gp8uqg5udgwe9c3524fb",
+          "id": "ag_zhwz4tqhm4z2kr6ji8q4",
           "name": "Claude Code",
           "host": "127.0.0.1",
           "loopback": true,
+          "remote": false,
           "clientUri": null,
           "apps": {
             "photos": "write",
@@ -79,11 +109,11 @@
             "sample-notes:read",
             "id:admin"
           ],
-          "createdAt": 1796300088402,
-          "connectedAt": 1796300088403,
-          "lastUsedAt": 1796300088412,
+          "createdAt": 1796768851811,
+          "connectedAt": 1796768851812,
+          "lastUsedAt": 1796768851822,
           "lastAction": {
-            "at": 1796300088412,
+            "at": 1796768851822,
             "app": "photos",
             "tool": "create_album",
             "targets": [
@@ -102,6 +132,34 @@
           "color": "#F4CE23"
         },
         {
+          "id": "notes",
+          "name": "Notes",
+          "detail": "Notes, lists and documents",
+          "icon": "https://ownwing.example.com/icons/notes.svg",
+          "color": "#BF4E0A"
+        },
+        {
+          "id": "calendar",
+          "name": "Calendar",
+          "detail": "Calendars and events",
+          "icon": "https://ownwing.example.com/icons/calendar.svg",
+          "color": "#C8282E"
+        },
+        {
+          "id": "reminders",
+          "name": "Reminders",
+          "detail": "Lists and to-dos",
+          "icon": "https://ownwing.example.com/icons/reminders.svg",
+          "color": "#008474"
+        },
+        {
+          "id": "contacts",
+          "name": "Contacts",
+          "detail": "Address books and contacts",
+          "icon": "https://ownwing.example.com/icons/contacts.svg",
+          "color": "#5B6983"
+        },
+        {
           "id": "sample-notes",
           "name": "Sample Notes",
           "detail": "Sample Notes for the household",
@@ -116,10 +174,11 @@
     "ok": true,
     "data": {
       "agent": {
-        "id": "ag_gp8uqg5udgwe9c3524fb",
+        "id": "ag_zhwz4tqhm4z2kr6ji8q4",
         "name": "Claude Code",
         "host": "127.0.0.1",
         "loopback": true,
+        "remote": false,
         "clientUri": null,
         "apps": {
           "photos": "read"
@@ -129,11 +188,11 @@
           "mcp",
           "photos:read"
         ],
-        "createdAt": 1796300088402,
-        "connectedAt": 1796300088403,
-        "lastUsedAt": 1796300088412,
+        "createdAt": 1796768851811,
+        "connectedAt": 1796768851812,
+        "lastUsedAt": 1796768851822,
         "lastAction": {
-          "at": 1796300088412,
+          "at": 1796768851822,
           "app": "photos",
           "tool": "create_album",
           "targets": [
@@ -147,17 +206,17 @@
   "introspect": {
     "active": true,
     "token_type": "Bearer",
-    "client_id": "ag_gp8uqg5udgwe9c3524fb",
+    "client_id": "ag_zhwz4tqhm4z2kr6ji8q4",
     "sub": "owner",
     "username": "owner",
     "name": "Owner",
     "scope": "mcp photos:write sample-notes:read id:admin",
     "aud": "https://mcp.example.com",
     "iss": "https://ownwing.example.com",
-    "exp": 1796303688,
-    "auth_time": 1796300088,
+    "exp": 1796772451,
+    "auth_time": 1796768851,
     "act": {
-      "sub": "agent:ag_gp8uqg5udgwe9c3524fb",
+      "sub": "agent:ag_zhwz4tqhm4z2kr6ji8q4",
       "name": "Claude Code"
     }
   },

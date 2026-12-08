@@ -54,6 +54,7 @@
 2esarjre	已還原{count, plural, other {# 個項目}}
 2eszh5e5	當應用程式有事要通知你，就會在這裡顯示。
 2eugbqq6	已複製連結
+2f2ov2jh	你嘅智能體代碼 · OwnWing
 2f6s26gx	模型
 2fr2qmnf	OwnWing 將停止保護該網站。也請從你的代理伺服器中移除其程式碼片段，否則將無人可以進入。
 2gjpy325	移至資料夾…
@@ -794,7 +795,9 @@
 7kalgn6g	{who} 為 {item} 建立了檔案要求
 7l22ywat	無法存取「備忘錄」
 7l2bympu	永久移除
+7lbbx5bw	只貼落你啱啱自己啟動嘅智能體度。
 7mit23oz	傳送檔案給 {owner}
+7mpmfrrp	呢度冇代碼。請由智能體度重新開始登入。
 7nhxkc6n	更改 OwnWing 密碼
 7nvr5h43	刪除
 7ojuutsq	暫時沒有帶地點的照片
@@ -904,6 +907,7 @@ ah5p3y4c	適用於所有應用程式。「自動」會跟隨各瀏覽器和手�
 ah6ctvdw	{count, plural, other {# 張}}
 ahadgglp	上次使用：{date}
 ai6h3foh	已移除位置
+aicuyy43	智能體未連接
 aifl7v2w	錯誤：{message}
 aijqjlo2	僅預覽
 aipasdvm	從 Files 上傳
@@ -996,6 +1000,7 @@ b2iwcaix	重新整理
 b2ntvico	山巒
 b32jxb6t	用…開啟
 b32mw63u	筆記中有 {notes}，圖片及檔案中有 {attachments}，版本中有 {versions}
+b3inqwbr	將呢個代碼貼落你嘅智能體
 b3seg6c4	你的 OwnWing 角色不包括共用檔案。
 b45mwtu5	設定密鑰
 b4oaluf6	重新讀取所有內容
@@ -1357,6 +1362,7 @@ dr5k2uzs	{folder} 資料夾屬於其應用：它會保留其名稱和位置。
 drbjbgdr	此連結只接收檔案。
 drfgc3q4	已還原 {date} 嘅版本
 drn6jtk2	新增角色…
+drsvgl4o	返去智能體等緊嘅終端機，喺嗰度貼上代碼。佢只可以用一次，而且喺接下嚟五分鐘內有效。
 ds5byqh5	這已經是你的了。
 dsc4i2ig	一組密碼
 dsdn5uc2	已經有應用程式 {id}。
@@ -4075,6 +4081,7 @@ y4tdte2j	{host} · {n, plural, other {# 位人員}}
 y4xrhuhb	需要重新登入。
 y5ebj6xb	完全相同
 y5hktxe4	功能簡介
+y5jiy5zc	喺另一部電腦上（喺嗰部電腦貼上代碼）
 y5xgpef4	拍攝
 y6di4t2k	淺色或深色模式在您的 OwnWing 帳戶中為每個應用程式設定一次。Files 的強調色為 iris，iPhone 上亦然。
 y6lfldno	要在這部手機接收通知嗎？

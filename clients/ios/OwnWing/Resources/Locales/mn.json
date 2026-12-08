@@ -23,6 +23,7 @@
   "ios.agents.runs": "Ажиллуулсан",
   "ios.agents.runs_app": "{host} аппд",
   "ios.agents.runs_loopback": "Энэ компьютер дээр ({host})",
+  "ios.agents.runs_remote": "Өөр компьютер дээр (та тэнд код буулгана)",
   "ios.agents.save": "Хадгалах",
   "ios.agents.title": "Холбогдсон агентууд",
   "ios.agents.touched": "Хандсан",

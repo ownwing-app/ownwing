@@ -23,6 +23,7 @@
   "ios.agents.runs": "Εκτελέσεις",
   "ios.agents.runs_app": "Στην εφαρμογή {host}",
   "ios.agents.runs_loopback": "Σε αυτόν τον υπολογιστή ({host})",
+  "ios.agents.runs_remote": "Σε άλλον υπολογιστή (επικολλάτε σε αυτόν έναν κωδικό)",
   "ios.agents.save": "Αποθήκευση",
   "ios.agents.title": "Συνδεδεμένοι πράκτορες",
   "ios.agents.touched": "Αγγίχτηκε",

@@ -23,6 +23,7 @@
   "ios.agents.runs": "ทำงานอยู่",
   "ios.agents.runs_app": "ในแอป {host}",
   "ios.agents.runs_loopback": "บนคอมพิวเตอร์เครื่องนี้ ({host})",
+  "ios.agents.runs_remote": "บนคอมพิวเตอร์อีกเครื่อง (คุณวางรหัสลงในเครื่องนั้น)",
   "ios.agents.save": "บันทึก",
   "ios.agents.title": "เอเจนต์ที่เชื่อมต่อ",
   "ios.agents.touched": "แตะล่าสุด",

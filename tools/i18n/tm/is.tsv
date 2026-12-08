@@ -54,6 +54,7 @@
 2esarjre	Endurheimti {count, plural, one {# atriði} other {# atriði}}
 2eszh5e5	Þegar forritin þín hafa eitthvað að segja þér birtist það hér.
 2eugbqq6	Tengli afritaður
+2f2ov2jh	Kóði frá agentinum þínum · OwnWing
 2f6s26gx	Líkön
 2fr2qmnf	OwnWing hættir að vernda það. Taktu búthlutann líka út úr proxy-inum, annars kemst enginn inn.
 2gjpy325	Færa í möppu…
@@ -794,7 +795,9 @@
 7kalgn6g	{who} bjó til skjalabeiðni fyrir {item}
 7l22ywat	Enginn aðgangur að Glósum
 7l2bympu	Fjarlægja varanlega
+7lbbx5bw	Límdu hann aðeins inn í agent sem þú ræstir sjálf(ur) rétt áðan.
 7mit23oz	Senda skrár til {owner}
+7mpmfrrp	Það er enginn kóði hér. Byrjaðu innskráninguna aftur frá agentinum.
 7nhxkc6n	Breyta OwnWing lykilorði
 7nvr5h43	Eyða
 7ojuutsq	Engar myndir með stað enn
@@ -904,6 +907,7 @@ ah5p3y4c	Fyrir öll forrit. Sjálfvirkt fylgir hverjum vafra og síma.
 ah6ctvdw	{count, plural, one {# skot} other {# skot}}
 ahadgglp	Síðast notað {date}
 ai6h3foh	Fjarlægði stað
+aicuyy43	Agentinn var ekki tengdur
 aifl7v2w	Villa: {message}
 aijqjlo2	aðeins forskoðun
 aipasdvm	Hlaða upp úr Files
@@ -996,6 +1000,7 @@ b2iwcaix	Endurnýja
 b2ntvico	Fjöll
 b32jxb6t	Opna með…
 b32mw63u	{notes} í glósum, {attachments} í myndum og skrám, {versions} í útgáfum
+b3inqwbr	Límdu þennan kóða inn í agentinn þinn
 b3seg6c4	OwnWing-hlutverkið þitt nær ekki yfir deildar skrár.
 b45mwtu5	Búa til leyndarlykil
 b4oaluf6	Lesa allt aftur
@@ -1357,6 +1362,7 @@ dr5k2uzs	Mappan {folder} tilheyrir forritinu sínu: hún heldur nafni sínu og s
 drbjbgdr	Þessi tengill tekur aðeins við skrám.
 drfgc3q4	Sótti til baka útgáfuna frá {date}
 drn6jtk2	Nýtt hlutverk…
+drsvgl4o	Farðu aftur í skipanalínuna þar sem agentinn bíður og límdu hann þar inn. Það virkar einu sinni, næstu fimm mínúturnar.
 ds5byqh5	Það er nú þegar þitt.
 dsc4i2ig	aðgangskóða
 dsdn5uc2	Forrit {id} er þegar til.
@@ -4075,6 +4081,7 @@ y4tdte2j	{host} · {n, plural, one {# einstaklingur} other {# einstaklingar}}
 y4xrhuhb	Þetta krefst nýrrar innskráningar.
 y5ebj6xb	Nákvæmt afrit
 y5hktxe4	Hvað það gerir
+y5jiy5zc	Í annarri tölvu (þú límir kóða inn í hana)
 y5xgpef4	Tekin
 y6di4t2k	Ljóst eða dökkt er stillt einu sinni fyrir hvert forrit, í OwnWing-aðganginum þínum. Áherslulitur Files er iris, líka á iPhone.
 y6lfldno	Virkja tilkynningar á þessum síma?

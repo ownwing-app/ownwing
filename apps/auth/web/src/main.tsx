@@ -9,13 +9,13 @@ import { Welcome } from "./Welcome";
 import { Denied } from "./Denied";
 import { Setup } from "./Setup";
 import { Consent } from "./Consent";
-import { AgentConsent } from "./Agents";
+import { AgentCode, AgentConsent } from "./Agents";
 import { Settings } from "./Settings";
 import { initI18n, onLocaleChange, tr } from "./i18n";
 
 applyTheme();
 // the brand moments are pages of their own; everything behind sign-in is the app in its frame
-const pages: Record<string, () => React.JSX.Element> = { "/signin": SignIn, "/welcome": Welcome, "/setup": Setup, "/denied": Denied, "/consent": Consent, "/agent": AgentConsent };
+const pages: Record<string, () => React.JSX.Element> = { "/signin": SignIn, "/welcome": Welcome, "/setup": Setup, "/denied": Denied, "/consent": Consent, "/agent": AgentConsent, "/agent/code": AgentCode };
 const path = location.pathname.replace(/\/+$/, "") || "/";
 const Page = pages[path] ?? Settings;
 const root = createRoot(document.getElementById("root")!);

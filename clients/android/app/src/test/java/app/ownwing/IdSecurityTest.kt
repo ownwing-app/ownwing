@@ -60,11 +60,11 @@ class IdSecurityTest {
         val l = OwnWingJson.decodeFromJsonElement(Envelope.serializer(AgentList.serializer()), f.getValue("list")).data!!
         val a = l.agents.first()
         assertEquals("Claude Code", a.name)
-        assertTrue(a.admin && a.loopback)
+        assertTrue(a.admin && a.loopback && !a.remote)
         assertEquals("write", a.apps["photos"])
         assertEquals("create_album", a.lastAction!!.tool)
         assertTrue(l.canAdmin)
-        assertEquals(listOf("photos", "sample-notes"), l.apps.map { it.id })
+        assertEquals(listOf("photos", "notes", "calendar", "reminders", "contacts", "sample-notes"), l.apps.map { it.id })
     }
 
     @Test fun totp_storage_people_groups() {

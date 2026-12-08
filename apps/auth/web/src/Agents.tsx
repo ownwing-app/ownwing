@@ -18,6 +18,8 @@ export type Agent = {
   name: string;
   host: string;
   loopback: boolean;
+  /** it signs in through the code page: it runs on another computer than the browser */
+  remote?: boolean;
   clientUri?: string | null;
   apps: Record<string, Access>;
   admin: boolean;
@@ -33,8 +35,9 @@ type List = { agents: Agent[]; apps: AgentApp[]; canAdmin: boolean };
 
 const security = () => ({ href: "/security", label: t("settings.security", "Sign-in & security") });
 
-/** "On this computer (127.0.0.1)" or "The app cursor:": where the agent runs. */
+/** "On this computer (127.0.0.1)", "On another computer" or "The app cursor:": where the agent runs. */
 export function runsOn(a: Agent): string {
+  if (a.remote) return t("agents.runs.remote", "On another computer (you paste a code into it)");
   return a.loopback ? t("agents.runs.loopback", "On this computer ({host})", { host: a.host }) : t("agents.runs.app", "In the app {host}", { host: a.host });
 }
 
@@ -107,6 +110,8 @@ export function AgentConsent() {
         if (r.status === 401) return location.replace(`/signin?return=${encodeURIComponent(location.pathname + location.search)}`);
         return setError(r.error);
       }
+      // connecting is a step-up: sign in again first, so the choices are made once, not lost to it
+      if (!r.data.fresh) return location.replace(`/signin?return=${encodeURIComponent(location.pathname + location.search)}`);
       setInfo(r.data);
       if (r.data.connected) setGrant({ apps: r.data.agent.apps, admin: r.data.agent.admin });
     });
@@ -151,6 +156,47 @@ export function AgentConsent() {
         <button className="text-btn" onClick={deny}>{t("agents.consent.deny", "Don't Connect")}</button>
         <p className="footnote">{info.fresh ? t("agents.consent.foot", "You can change or disconnect it any time in Sign-in & security › Connected agents.") : t("agents.consent.stepup", "You'll confirm it's you first.")}</p>
       </div>
+    </BrandPage>
+  );
+}
+
+/** `/agent/code`: where OwnWing sends the code of an agent that runs on another computer than this
+ * browser (over SSH, on a server; packages/contracts/auth/README.md § Coding agents). The person copies
+ * `<code>#<state>` into the terminal where the agent waits; it works once, within five minutes. The
+ * address bar forgets it at once. */
+export function AgentCode() {
+  const [q] = useState(() => new URLSearchParams(location.search));
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    document.title = t("agents.code.doc", "Your agent's code · OwnWing");
+    history.replaceState(null, "", location.pathname);
+  }, []);
+  const code = q.get("code");
+  const value = code ? `${code}#${q.get("state") ?? ""}` : "";
+  return (
+    <BrandPage>
+      <header className="brand-head">
+        <Chip glyph="code" color={code ? "blue" : "gray"} big />
+        <h1 className="large-title">{code ? t("agents.code.title", "Paste this code into your agent") : t("agents.code.none_title", "The agent wasn't connected")}</h1>
+        <WithOwnWing />
+        <p className="body">
+          {code
+            ? t("agents.code.lede", "Go back to the terminal where the agent is waiting and paste it there. It works once, in the next five minutes.")
+            : (q.get("error_description") ?? t("agents.code.none_text", "There's no code here. Start the sign-in again from the agent."))}
+        </p>
+      </header>
+      {code && (
+        <Group foot={t("agents.code.foot", "Only paste it into an agent you started yourself, just now.")}>
+          <li>
+            <div className="row block">
+              <div className="linkbox">
+                <code dir="ltr" style={{ fontSize: 15, color: "var(--ink)", wordBreak: "break-all" }}>{value}</code>
+                <button className="btn primary small" onClick={() => { void navigator.clipboard.writeText(value).then(() => setCopied(true), () => undefined); }}>{copied ? t("ui.copied", "Copied") : t("ui.copy", "Copy")}</button>
+              </div>
+            </div>
+          </li>
+        </Group>
+      )}
     </BrandPage>
   );
 }

@@ -54,6 +54,7 @@
 2esarjre	{count, plural, one {elementu # leheneratu} other {# elementu leheneratu}}
 2eszh5e5	Zure aplikazioek zerbait esan nahi dizutenean, hemen agertuko da.
 2eugbqq6	Esteka kopiatu da
+2f2ov2jh	Zure agentearen kodea · OwnWing
 2f6s26gx	Ereduak
 2fr2qmnf	OwnWingek ez du gehiago babesten. Atera ere haren fragmentua zure proxyatik, bestela inor ez da sartuko.
 2gjpy325	Mugitu karpetara…
@@ -794,7 +795,9 @@
 7kalgn6g	{who}-k {item}-rako fitxategi-eskaera egin du
 7l22ywat	Oharretarako sarbiderik ez
 7l2bympu	Kendu betiko
+7lbbx5bw	Itsatsi agente bakarrik, zuk orain berehala abiarazi duzuna.
 7mit23oz	Bidali fitxategiak {owner}-ri
+7mpmfrrp	Hemen ez dago kodeik. Hasi saioa berriro agentetik.
 7nhxkc6n	Aldatu OwnWing pasahitza
 7nvr5h43	Ezabatu
 7ojuutsq	Oraindik ez dago lekua duen argazkirik
@@ -904,6 +907,7 @@ ah5p3y4c	Aplikazio guztientzat. Automatikoak arakatzaile eta telefono bakoitza j
 ah6ctvdw	{count, plural, one {Argazki #} other {# argazki}}
 ahadgglp	Azken erabilera: {date}
 ai6h3foh	Lekua kendu da
+aicuyy43	Agentea ez zegoen konektatuta
 aifl7v2w	Errorea: {message}
 aijqjlo2	aurrebistak bakarrik
 aipasdvm	Igo Files-etik
@@ -996,6 +1000,7 @@ b2iwcaix	Eguneratu
 b2ntvico	Mendiak
 b32jxb6t	Ireki honekin…
 b32mw63u	{notes} oharretan, {attachments} irudi eta fitxategietan, {versions} bertsioetan
+b3inqwbr	Itsatsi kode hau zure agentean
 b3seg6c4	Zure OwnWing rolak ez du partekatutako fitxategirik barne hartzen.
 b45mwtu5	Eman sekretu bat
 b4oaluf6	Berriro irakurri dena
@@ -1357,6 +1362,7 @@ dr5k2uzs	{folder} karpeta bere aplikazioarena da: bere izena eta lekua gordetzen
 drbjbgdr	Esteka honek fitxategiak bakarrik hartzen ditu.
 drfgc3q4	{date}-ko bertsioa berreskuratu da
 drn6jtk2	Rol berria…
+drsvgl4o	Itzuli agentea itxaroten dagoen terminalera, eta itsatsi han. Behin bakarrik funtzionatzen du, hurrengo bost minutuetan.
 ds5byqh5	Jada zurea da.
 dsc4i2ig	pasakode bat
 dsdn5uc2	Badago dagoeneko {id} aplikazioa.
@@ -4075,6 +4081,7 @@ y4tdte2j	{host} · {n, plural, one {pertsona #} other {# pertsona}}
 y4xrhuhb	Saio-hasiera berri bat behar du.
 y5ebj6xb	Kopia zehatza
 y5hktxe4	Zer egiten du
+y5jiy5zc	Beste ordenagailu batean (kode bat itsasten duzu bertan)
 y5xgpef4	Ateratakoa
 y6di4t2k	Argi edo iluna OwnWing kontuan ezarri da aplikazio guztietarako behin. Files-en azentua iris da, iPhone-en ere bai.
 y6lfldno	Alertak jaso nahi dituzu telefono honetan?

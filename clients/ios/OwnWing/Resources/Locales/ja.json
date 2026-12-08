@@ -23,6 +23,7 @@
   "ios.agents.runs": "実行",
   "ios.agents.runs_app": "アプリ内 {host}",
   "ios.agents.runs_loopback": "このコンピューター（{host}）",
+  "ios.agents.runs_remote": "別のコンピュータで（そこにコードを貼り付けます）",
   "ios.agents.save": "保存",
   "ios.agents.title": "接続中のエージェント",
   "ios.agents.touched": "最終操作",

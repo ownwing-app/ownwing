@@ -23,6 +23,7 @@
   "ios.agents.runs": "Изпълнения",
   "ios.agents.runs_app": "В приложението {host}",
   "ios.agents.runs_loopback": "На този компютър ({host})",
+  "ios.agents.runs_remote": "На друг компютър (поставяш код в него)",
   "ios.agents.save": "Запази",
   "ios.agents.title": "Свързани агенти",
   "ios.agents.touched": "Докосвано",

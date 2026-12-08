@@ -23,6 +23,7 @@
   "ios.agents.runs": "Запуски",
   "ios.agents.runs_app": "В приложении {host}",
   "ios.agents.runs_loopback": "На этом компьютере ({host})",
+  "ios.agents.runs_remote": "На другом компьютере (вы вставляете в него код)",
   "ios.agents.save": "Сохранить",
   "ios.agents.title": "Подключённые агенты",
   "ios.agents.touched": "Последнее использование",

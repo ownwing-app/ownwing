@@ -23,6 +23,7 @@
   "ios.agents.runs": "Çalışır",
   "ios.agents.runs_app": "Uygulamada {host}",
   "ios.agents.runs_loopback": "Bu bilgisayarda ({host})",
+  "ios.agents.runs_remote": "Başka bir bilgisayarda (ona bir kod yapıştırırsınız)",
   "ios.agents.save": "Kaydet",
   "ios.agents.title": "Bağlı ajanlar",
   "ios.agents.touched": "Dokunulan",

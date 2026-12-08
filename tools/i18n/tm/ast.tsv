@@ -54,6 +54,7 @@
 2esarjre	Restaurados {count, plural, one {# elementu} other {# elementos}}
 2eszh5e5	Cuando les tos aplicaciones tengan dalgo que dicite, apaecerá equí.
 2eugbqq6	Enllaz copiáu
+2f2ov2jh	El códigu del to agente · OwnWing
 2f6s26gx	Modelos
 2fr2qmnf	OwnWing deja de protexelo. Quita tamién el so fragmentu del to proxy, o nun va entrar naide.
 2gjpy325	Mover a una carpeta…
@@ -794,7 +795,9 @@
 7kalgn6g	{who} creó una solicitú de ficheros pa {item}
 7l22ywat	Ensin accesu a Notes
 7l2bympu	Quitar pa siempre
+7lbbx5bw	Apégalo solo nun agente que tu aviaras tú, agora mesmo.
 7mit23oz	Unviar ficheros a {owner}
+7mpmfrrp	Equí nun hai nengún códigu. Inicia sesión otra vuelta dende l'agente.
 7nhxkc6n	Cambiar el códigu d'OwnWing
 7nvr5h43	Borrar
 7ojuutsq	Entá nun hai fotos con llugar
@@ -904,6 +907,7 @@ ah5p3y4c	Pa toles aplicaciones. Automáticu sigue a cada navegador y teléfonu.
 ah6ctvdw	{count, plural, one {# foto} other {# fotos}}
 ahadgglp	Caberu usada'l {date}
 ai6h3foh	Sitiu quitáu
+aicuyy43	El agente nun se coneutó
 aifl7v2w	Error: {message}
 aijqjlo2	namái vistes previes
 aipasdvm	Xubir dende Files
@@ -996,6 +1000,7 @@ b2iwcaix	Anovar
 b2ntvico	Montañes
 b32jxb6t	Abrir con…
 b32mw63u	{notes} en notes, {attachments} en imaxes y ficheros, {versions} en versiones
+b3inqwbr	Apega esti códigu nel to agente
 b3seg6c4	El to rol en OwnWing nun incluye ficheros compartíos.
 b45mwtu5	Dar un secretu
 b4oaluf6	Volver a lleelo too
@@ -1357,6 +1362,7 @@ dr5k2uzs	La carpeta {folder} pertenez a la so aplicación: caltién el so nome y
 drbjbgdr	Esti enllaz namái recibe ficheros.
 drfgc3q4	Recuperóse la versión de {date}
 drn6jtk2	Rol nuevu…
+drsvgl4o	Vuelve a la terminal onde ta esperando l'agente y apégalo ehí. Funciona una vez, nos próximos cinco minutos.
 ds5byqh5	Yá ye tuyu.
 dsc4i2ig	una contraseña
 dsdn5uc2	Yá hai una aplicación {id}.
@@ -4075,6 +4081,7 @@ y4tdte2j	{host} · {n, plural, one {# persona} other {# persones}}
 y4xrhuhb	Esto necesita un aniciu de sesión nuevu.
 y5ebj6xb	Copia exacta
 y5hktxe4	Qué fai
+y5jiy5zc	Nun otru ordenador (apegas un códigu nél)
 y5xgpef4	Tomada
 y6di4t2k	El mou claru o escuru afítase una vegada pa toles aplicaciones, na cuenta d'OwnWing. El colloráu de Files ye iris, tamién nel iPhone.
 y6lfldno	¿Recibir alertes nesti teléfonu?

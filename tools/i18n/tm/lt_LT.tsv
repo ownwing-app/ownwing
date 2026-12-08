@@ -54,6 +54,7 @@
 2esarjre	Atkurta {count, plural, one {# elementas} few {# elementai} other {# elementų}}
 2eszh5e5	Kai programos turės ką jums pranešti, tai bus rodoma čia.
 2eugbqq6	Nuoroda nukopijuota
+2f2ov2jh	Jūsų agento kodas · OwnWing
 2f6s26gx	Modeliai
 2fr2qmnf	OwnWing nebesaugo jos. Pašalinkite jos fragmentą ir iš savo tarpinio serverio, kitaip niekas nepateks.
 2gjpy325	Perkelti į aplanką…
@@ -794,7 +795,9 @@
 7kalgn6g	{who} sukūrė failų prašymą {item}
 7l22ywat	Nėra prieigos prie Notes
 7l2bympu	Pašalinti visam laikui
+7lbbx5bw	Įklijuokite jį tik į agentą, kurį ką tik paleidote patys.
 7mit23oz	Siųsti failus {owner}
+7mpmfrrp	Čia kodo nėra. Pradėkite prisijungimą iš naujo iš agento.
 7nhxkc6n	Keisti OwnWing kodą
 7nvr5h43	Ištrinti
 7ojuutsq	Nuotraukų su vieta dar nėra
@@ -904,6 +907,7 @@ ah5p3y4c	Visoms programėlėms. Automatinis seka kiekvieną naršyklę ir telefo
 ah6ctvdw	{count, plural, one {# kadras} few {# kadrai} other {# kadrų}}
 ahadgglp	Paskutinį kartą naudota {date}
 ai6h3foh	Vieta pašalinta
+aicuyy43	Agentas neprisijungęs
 aifl7v2w	Klaida: {message}
 aijqjlo2	tik peržiūros
 aipasdvm	Įkelti iš Files
@@ -996,6 +1000,7 @@ b2iwcaix	Atnaujinti
 b2ntvico	Kalnai
 b32jxb6t	Atidaryti su…
 b32mw63u	{notes} pastabų, {attachments} paveikslėlių ir failų, {versions} versijų
+b3inqwbr	Įklijuokite šį kodą į savo agentą
 b3seg6c4	Jūsų OwnWing vaidmuo neapima bendrinamų failų.
 b45mwtu5	Sukurti paslaptį
 b4oaluf6	Perskaityti viską iš naujo
@@ -1357,6 +1362,7 @@ dr5k2uzs	Aplankas {folder} priklauso jo programėlei: jis išlaiko savo pavadini
 drbjbgdr	Ši nuoroda priima tik failus.
 drfgc3q4	Grąžinta versija iš {date}
 drn6jtk2	Naujas vaidmuo…
+drsvgl4o	Grįžkite į terminalą, kuriame laukia agentas, ir įklijuokite ten. Veikia vieną kartą, per artimiausias penkias minutes.
 ds5byqh5	Tai jau jūsų.
 dsc4i2ig	prieigos kodą
 dsdn5uc2	Programa {id} jau yra.
@@ -4075,6 +4081,7 @@ y4tdte2j	{host} · {n, plural, one {# asmuo} few {# asmenys} other {# asmenų}}
 y4xrhuhb	Reikalingas naujas prisijungimas.
 y5ebj6xb	Tiksli kopija
 y5hktxe4	Ką daro
+y5jiy5zc	Kitame kompiuteryje (įklijuojate jame kodą)
 y5xgpef4	Nufotografuota
 y6di4t2k	Šviesi arba tamsi tema nustatoma vieną kartą visoms programoms jūsų OwnWing paskyroje. Files akcento spalva – iris, taip pat iPhone.
 y6lfldno	Gauti pranešimus šiame telefone?

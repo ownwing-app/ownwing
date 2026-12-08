@@ -23,6 +23,7 @@
   "ios.agents.runs": "გაშვებები",
   "ios.agents.runs_app": "აპში {host}",
   "ios.agents.runs_loopback": "ამ კომპიუტერზე ({host})",
+  "ios.agents.runs_remote": "სხვა კომპიუტერზე (მასში კოდს ჩასვამთ)",
   "ios.agents.save": "შენახვა",
   "ios.agents.title": "დაკავშირებული აგენტები",
   "ios.agents.touched": "შეხებული",

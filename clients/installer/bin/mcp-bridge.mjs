@@ -1,6 +1,8 @@
 // npx ownwing mcp: a stdio MCP server for clients that can't speak remote MCP. It signs in to
 // OwnWing with the OAuth flow MCP asks for (protected-resource metadata, dynamic client
-// registration, authorization code + PKCE on a loopback address), keeps the tokens in the OS
+// registration, authorization code + PKCE on a loopback address, or OwnWing's code page when the
+// browser runs on another computer: `--login` over SSH prints an address, the page shows a code, the
+// person pastes it here), keeps the tokens in the OS
 // keychain (macOS `security`, Linux `secret-tool`) or else a 0600 file, and forwards every
 // JSON-RPC message to the gateway at https://mcp.<domain>/mcp (tools/agent/design/mcp.md, docs/mcp.md).
 // stdout is the MCP channel: everything meant for a person goes to stderr.
@@ -12,6 +14,7 @@ import http from "node:http";
 import { homedir, hostname } from "node:os";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
+import { createInterface as createPrompt } from "node:readline/promises";
 
 const SCOPE = "mcp";
 const KEYCHAIN = "ownwing-mcp";
@@ -125,6 +128,22 @@ export async function discover(gatewayUrl, fetchFn = fetch) {
   return { resource: resource.resource || origin, ...meta };
 }
 
+/** Whether a browser can open on this machine: not over SSH, and on Linux a display to draw on. */
+export function localBrowser(env = process.env, platform = process.platform) {
+  if (env.SSH_CONNECTION || env.SSH_CLIENT || env.SSH_TTY) return false;
+  if (platform === "darwin" || platform === "win32") return true;
+  return Boolean(env.DISPLAY || env.WAYLAND_DISPLAY);
+}
+
+/** `<code>#<state>` as OwnWing's code page shows it: the code, if the state is this sign-in's. */
+export function pastedCode(text, state) {
+  const [code, from] = String(text).trim().split("#");
+  return code && from === state ? code : null;
+}
+
+/** An error the agent shows as it is (not "the gateway is not reachable"). */
+const signInError = (message) => Object.assign(new Error(message), { signIn: true });
+
 function openBrowser(url) {
   const [cmd, args] = process.platform === "darwin" ? ["open", [url]] : process.platform === "win32" ? ["cmd", ["/c", "start", "", url.replace(/&/g, "^&")]] : ["xdg-open", [url]];
   try {
@@ -132,21 +151,31 @@ function openBrowser(url) {
   } catch {}
 }
 
-/** Signs in: registers this client, sends the person to OwnWing, takes the code on a loopback port. */
-export async function login({ gatewayUrl, fetchFn = fetch, open = openBrowser, log = (s) => console.error(s), timeoutMs = 300_000 }) {
+/**
+ * Signs in: registers this client, sends the person to OwnWing, takes the code on a loopback port.
+ * With `paste` (a terminal: `--login`), it also registers OwnWing's code page (`<issuer>/agent/code`)
+ * and prints the address that ends there, for a browser on another computer: the page shows
+ * `<code>#<state>` and the person pastes it here. Whichever comes first wins. Without a terminal and
+ * without a browser here (an agent started it over SSH), it says to run `--login`.
+ */
+export async function login({ gatewayUrl, fetchFn = fetch, open = openBrowser, log = (s) => console.error(s), timeoutMs = 600_000, browser = localBrowser(), paste = null }) {
+  if (!browser && !paste) throw signInError("Not signed in to OwnWing, and no browser can open on this machine. In a terminal here, run: npx ownwing mcp --login");
   const meta = await discover(gatewayUrl, fetchFn);
   const { verifier, challenge } = pkce();
   const state = randomBytes(16).toString("base64url");
   const server = http.createServer();
   await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
   const redirect = `http://127.0.0.1:${server.address().port}/callback`;
+  const codePage = `${(meta.issuer || new URL(meta.authorization_endpoint).origin).replace(/\/+$/, "")}/agent/code`;
+  const prompt = paste ? createPrompt({ input: paste.input, output: paste.output, terminal: false }) : null;
+  const stop = new AbortController();
   try {
     const client = await json(fetchFn, meta.registration_endpoint, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
         client_name: `OwnWing MCP bridge (${hostname()})`,
-        redirect_uris: [redirect],
+        redirect_uris: paste ? [redirect, codePage] : [redirect],
         grant_types: ["authorization_code", "refresh_token"],
         response_types: ["code"],
         token_endpoint_auth_method: "none",
@@ -154,7 +183,8 @@ export async function login({ gatewayUrl, fetchFn = fetch, open = openBrowser, l
       }),
     });
     const code = new Promise((ok, fail) => {
-      const t = setTimeout(() => fail(new Error("no sign-in within 5 minutes")), timeoutMs);
+      const t = setTimeout(() => fail(new Error(`no sign-in within ${Math.round(timeoutMs / 60_000)} minutes`)), timeoutMs);
+      stop.signal.addEventListener("abort", () => clearTimeout(t));
       server.on("request", (req, res) => {
         const u = new URL(req.url, redirect);
         if (u.pathname !== "/callback") return res.writeHead(404).end();
@@ -167,17 +197,39 @@ export async function login({ gatewayUrl, fetchFn = fetch, open = openBrowser, l
         }
         done(200, "Signed in. You can close this tab and go back to your agent.");
         clearTimeout(t);
-        ok(u.searchParams.get("code"));
+        ok({ code: u.searchParams.get("code"), redirect });
       });
     });
     code.catch(() => {});
-    const auth = new URL(meta.authorization_endpoint);
-    for (const [k, v] of Object.entries({ response_type: "code", client_id: client.client_id, redirect_uri: redirect, scope: SCOPE, state, code_challenge: challenge, code_challenge_method: "S256", resource: meta.resource })) auth.searchParams.set(k, v);
-    log(`Sign in to OwnWing to let this agent in: ${auth}`);
-    open(auth.toString());
-    const tokens = await tokenRequest(fetchFn, meta, { grant_type: "authorization_code", code: await code, redirect_uri: redirect, code_verifier: verifier, client_id: client.client_id, resource: meta.resource });
+    const authUrl = (to) => {
+      const auth = new URL(meta.authorization_endpoint);
+      for (const [k, v] of Object.entries({ response_type: "code", client_id: client.client_id, redirect_uri: to, scope: SCOPE, state, code_challenge: challenge, code_challenge_method: "S256", resource: meta.resource })) auth.searchParams.set(k, v);
+      return auth.toString();
+    };
+    const ways = [code];
+    if (prompt) {
+      log(browser
+        ? `Your browser opens to sign in to OwnWing. If it doesn't, or it runs on another device, open this address and paste the code it shows:\n\n  ${authUrl(codePage)}\n`
+        : `Open this address in a browser on any device to sign in to OwnWing, then paste the code it shows:\n\n  ${authUrl(codePage)}\n`);
+      ways.push((async () => {
+        for (;;) {
+          const answer = await prompt.question("Code: ", { signal: stop.signal });
+          const pasted = pastedCode(answer, state);
+          if (pasted) return { code: pasted, redirect: codePage };
+          log("That isn't this sign-in's code: paste the whole line the page shows (it has a # in it).");
+        }
+      })());
+    } else {
+      log(`Sign in to OwnWing to let this agent in: ${authUrl(redirect)}`);
+    }
+    if (browser) open(authUrl(redirect));
+    const got = await Promise.race(ways);
+    stop.abort();
+    const tokens = await tokenRequest(fetchFn, meta, { grant_type: "authorization_code", code: got.code, redirect_uri: got.redirect, code_verifier: verifier, client_id: client.client_id, resource: meta.resource });
     return { client_id: client.client_id, token_endpoint: meta.token_endpoint, resource: meta.resource, ...tokens };
   } finally {
+    stop.abort();
+    prompt?.close();
     server.close();
   }
 }
@@ -246,7 +298,7 @@ export class Bridge {
       r = await this.post(msg, await this.token({}));
       if (r.status === 401) r = await this.post(msg, await this.token({ force: true }));
     } catch (e) {
-      return this.fail(msg, `the OwnWing gateway is not reachable: ${e.message}`);
+      return this.fail(msg, e.signIn ? e.message : `the OwnWing gateway is not reachable: ${e.message}`);
     }
     const sid = r.headers.get("mcp-session-id");
     if (sid) this.session = sid;
@@ -315,7 +367,9 @@ export async function runMcp(o) {
   }
   const token = ({ force } = {}) => accessToken({ gatewayUrl, store, force });
   if (o.login) {
-    await accessToken({ gatewayUrl, store, force: true });
+    // a terminal: the code page too, for a browser on another computer
+    const paste = process.stdin.isTTY ? { input: process.stdin, output: process.stderr } : null;
+    await accessToken({ gatewayUrl, store, force: true, paste });
     console.error(`Signed in to ${gatewayUrl}.`);
     return;
   }

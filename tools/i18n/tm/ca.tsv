@@ -54,6 +54,7 @@
 2esarjre	S'han restaurat {count, plural, one {# element} other {# elements}}
 2eszh5e5	Quan les teves aplicacions tinguin alguna cosa a dir-te, apareixerà aquí.
 2eugbqq6	Enllaç copiat
+2f2ov2jh	El codi del teu agent · OwnWing
 2f6s26gx	Models
 2fr2qmnf	OwnWing deixa de protegir-lo. Treu també el seu fragment del proxy, o ningú hi podrà entrar.
 2gjpy325	Mou a una carpeta…
@@ -794,7 +795,9 @@
 7kalgn6g	{who} ha creat una sol·licitud de fitxers per a {item}
 7l22ywat	Sense accés a Notes
 7l2bympu	Suprimeix per sempre
+7lbbx5bw	Enganxa'l només en un agent que hagis iniciat tu mateix, just ara.
 7mit23oz	Envia fitxers a {owner}
+7mpmfrrp	Aquí no hi ha cap codi. Torna a iniciar la sessió des de l'agent.
 7nhxkc6n	Canvia el codi d'OwnWing
 7nvr5h43	Esborra
 7ojuutsq	Encara no hi ha fotos amb un lloc
@@ -904,6 +907,7 @@ ah5p3y4c	Per a totes les aplicacions. Automàtic segueix cada navegador i telèf
 ah6ctvdw	{count, plural, one {# foto} other {# fotos}}
 ahadgglp	Darrer ús: {date}
 ai6h3foh	Lloc eliminat
+aicuyy43	L'agent no estava connectat
 aifl7v2w	Error: {message}
 aijqjlo2	només vista prèvia
 aipasdvm	Puja des de Files
@@ -996,6 +1000,7 @@ b2iwcaix	Actualitza
 b2ntvico	Muntanyes
 b32jxb6t	Obre amb…
 b32mw63u	{notes} en notes, {attachments} en imatges i fitxers, {versions} en versions
+b3inqwbr	Enganxa aquest codi a l'agent
 b3seg6c4	El vostre rol d'OwnWing no inclou fitxers compartits.
 b45mwtu5	Dona-li un secret
 b4oaluf6	Torna a llegir-ho tot
@@ -1357,6 +1362,7 @@ dr5k2uzs	La carpeta {folder} pertany a la seva aplicació: conserva el seu nom i
 drbjbgdr	Aquest enllaç només rep fitxers.
 drfgc3q4	S'ha recuperat la versió de {date}
 drn6jtk2	Rol nou…
+drsvgl4o	Torna al terminal on l'agent està esperant i enganxa-l-hi. Funciona una sola vegada, en els propers cinc minuts.
 ds5byqh5	Ja és vostre.
 dsc4i2ig	un codi d'accés
 dsdn5uc2	Ja hi ha una aplicació {id}.
@@ -4075,6 +4081,7 @@ y4tdte2j	{host} · {n, plural, one {# persona} other {# persones}}
 y4xrhuhb	Cal tornar a iniciar la sessió.
 y5ebj6xb	Còpia exacta
 y5hktxe4	Què fa
+y5jiy5zc	En un altre ordinador (hi enganxes un codi)
 y5xgpef4	Presa
 y6di4t2k	El mode clar o fosc es defineix una sola vegada per a totes les apps, al vostre compte d'OwnWing. L'accent de Files és iris, també a l'iPhone.
 y6lfldno	Vols rebre avisos en aquest telèfon?

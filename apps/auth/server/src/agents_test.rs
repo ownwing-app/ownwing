@@ -383,3 +383,43 @@ async fn dump_fixtures_agents() {
     let fixture = json!({ "register": register, "consent": consent, "list": list, "edited": edited, "introspect": introspect, "exchange": { "issued_token_type": x["issued_token_type"], "token_type": x["token_type"], "expires_in": x["expires_in"], "scope": x["scope"] } });
     println!("FIXTURE agents.json {}", serde_json::to_string(&fixture).unwrap());
 }
+
+/// An agent on another computer than the browser (over SSH): it registers OwnWing's code page beside
+/// its loopback, and the code comes to the page for the person to copy, for five minutes.
+#[tokio::test]
+async fn code_page_for_an_agent_elsewhere() {
+    let t = T::new().await;
+    let page = "https://ownwing.example.com/agent/code";
+    // only OwnWing's own page, exactly
+    for bad in ["https://evil.example.com/agent/code", "https://ownwing.example.com/agent/code/x", "https://ownwing.example.com/agent/codes"] {
+        assert_eq!(t.register(json!({ "client_name": "x", "redirect_uris": [CB, bad] })).await.0, StatusCode::BAD_REQUEST, "{bad}");
+    }
+    let (s, reg) = t.register(json!({ "client_name": "OwnWing MCP bridge (server)", "redirect_uris": [CB, page] })).await;
+    assert_eq!(s, StatusCode::CREATED, "{reg}");
+    let id = reg["client_id"].as_str().unwrap().to_string();
+    let owner = t.owner_cookie().await;
+
+    // the consent page says it runs elsewhere, and the person approves that address
+    let (_, info) = t.get(&format!("/api/agents/consent?client={id}&redirect={}", urlencoding::encode(page)), Some(&owner)).await;
+    assert_eq!((info["data"]["agent"]["remote"].as_bool(), info["data"]["agent"]["loopback"].as_bool(), info["data"]["redirect"].as_str()), (Some(true), Some(false), Some(page)), "{info}");
+    let (s, v) = t.send(Method::POST, "/api/agents/consent", Some(&owner), Some(json!({ "client": id, "redirectUri": page, "apps": { "photos": "read" } }))).await;
+    assert_eq!(s, 200, "{v}");
+    assert_eq!(v["data"]["agent"]["remote"], true, "kept as the one address approved");
+
+    // the code goes to the page; the loopback is no longer its address
+    let loc = t.agent_authorize(Some(&owner), &id, page, RESOURCE).await;
+    assert!(loc.starts_with(&format!("{page}?code=")), "{loc}");
+    assert_eq!(param(&loc, "state").as_deref(), Some(STATE));
+    let code = param(&loc, "code").unwrap();
+    let loopback = t.agent_authorize(Some(&owner), &id, CB, RESOURCE).await;
+    assert!(param(&loopback, "code").is_none(), "{loopback}");
+    let (s, tok) = t.form("/oauth/token", &[("grant_type", "authorization_code"), ("client_id", &id), ("code", &code), ("redirect_uri", page), ("code_verifier", VERIFIER), ("resource", RESOURCE)]).await;
+    assert_eq!(s, 200, "{tok}");
+    assert_eq!(tok["scope"], "mcp photos:read");
+}
+
+#[test]
+fn a_code_for_the_page_lasts_five_minutes() {
+    assert_eq!(crate::agents::code_page("https://ownwing.example.com/"), "https://ownwing.example.com/agent/code");
+    assert!(crate::agents::CODE_PAGE_MS >= 5 * crate::oidc::CODE_MS);
+}

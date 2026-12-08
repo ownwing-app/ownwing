@@ -23,6 +23,7 @@
   "ios.agents.runs": "اجراها",
   "ios.agents.runs_app": "در برنامه {host}",
   "ios.agents.runs_loopback": "روی این رایانه ({host})",
+  "ios.agents.runs_remote": "روی رایانهٔ دیگری (کدی را در آن جای‌گذاری می‌کنید)",
   "ios.agents.save": "ذخیره",
   "ios.agents.title": "عامل‌های متصل",
   "ios.agents.touched": "آخرین دسترسی",

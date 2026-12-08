@@ -23,6 +23,7 @@
   "ios.agents.runs": "執行",
   "ios.agents.runs_app": "在 App {host}",
   "ios.agents.runs_loopback": "在此電腦（{host}）",
+  "ios.agents.runs_remote": "在另一台電腦上（在那台電腦中貼上代碼）",
   "ios.agents.save": "儲存",
   "ios.agents.title": "已連線的代理程式",
   "ios.agents.touched": "最後接觸",

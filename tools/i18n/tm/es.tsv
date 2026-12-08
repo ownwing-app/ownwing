@@ -54,6 +54,7 @@
 2esarjre	{count, plural, one {# elemento restaurado} other {# elementos restaurados}}
 2eszh5e5	Cuando tus apps tengan algo que decirte, aparecerá aquí.
 2eugbqq6	Enlace copiado
+2f2ov2jh	Código de tu agente · OwnWing
 2f6s26gx	Modelos
 2fr2qmnf	OwnWing deja de protegerlo. Quita también su fragmento de tu proxy, o nadie podrá entrar.
 2gjpy325	Mover a una carpeta…
@@ -794,7 +795,9 @@
 7kalgn6g	{who} pidió archivos para {item}
 7l22ywat	Sin acceso a Notas
 7l2bympu	Eliminar definitivamente
+7lbbx5bw	Pégalo solo en un agente que hayas iniciado tú mismo, justo ahora.
 7mit23oz	Enviar archivos a {owner}
+7mpmfrrp	Aquí no hay ningún código. Vuelve a iniciar sesión desde el agente.
 7nhxkc6n	Cambiar el código de OwnWing
 7nvr5h43	Eliminar
 7ojuutsq	Aún no hay fotos con lugar
@@ -904,6 +907,7 @@ ah5p3y4c	Para cada app. Automático sigue a cada navegador y teléfono.
 ah6ctvdw	{count, plural, one {# foto} other {# fotos}}
 ahadgglp	Último uso: {date}
 ai6h3foh	Lugar quitado
+aicuyy43	El agente no estaba conectado
 aifl7v2w	Error: {message}
 aijqjlo2	solo vistas previas
 aipasdvm	Subir desde Files
@@ -996,6 +1000,7 @@ b2iwcaix	Actualizar
 b2ntvico	Montañas
 b32jxb6t	Abrir con…
 b32mw63u	{notes} en notas, {attachments} en imágenes y archivos, {versions} en versiones
+b3inqwbr	Pega este código en tu agente
 b3seg6c4	Tu rol de OwnWing no incluye archivos compartidos.
 b45mwtu5	Dar un secreto
 b4oaluf6	Volver a leer todo
@@ -1357,6 +1362,7 @@ dr5k2uzs	La carpeta {folder} pertenece a su app: conserva su nombre y su lugar.
 drbjbgdr	Este enlace solo recibe archivos.
 drfgc3q4	Versión de {date} recuperada
 drn6jtk2	Nuevo rol…
+drsvgl4o	Vuelve a la terminal donde el agente está esperando y pégalo allí. Funciona una vez, durante los próximos cinco minutos.
 ds5byqh5	Ya es tuyo.
 dsc4i2ig	un código de acceso
 dsdn5uc2	Ya existe una app {id}.
@@ -4075,6 +4081,7 @@ y4tdte2j	{host} · {n, plural, one {# persona} other {# personas}}
 y4xrhuhb	Hace falta un nuevo inicio de sesión.
 y5ebj6xb	Copia exacta
 y5hktxe4	Qué hace
+y5jiy5zc	En otro ordenador (pegas un código en él)
 y5xgpef4	Tomada
 y6di4t2k	El modo claro u oscuro se elige una vez para todas las apps, en tu cuenta de OwnWing. El color de acento de Files es iris, también en el iPhone.
 y6lfldno	¿Recibir alertas en este teléfono?

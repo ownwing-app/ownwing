@@ -23,6 +23,7 @@
   "ios.agents.runs": "Kjøringer",
   "ios.agents.runs_app": "I appen {host}",
   "ios.agents.runs_loopback": "På denne datamaskinen ({host})",
+  "ios.agents.runs_remote": "På en annen datamaskin (du limer inn en kode i den)",
   "ios.agents.save": "Lagre",
   "ios.agents.title": "Tilkoblede agenter",
   "ios.agents.touched": "Sist brukt",

@@ -23,6 +23,7 @@
   "ios.agents.runs": "Exekuzioak",
   "ios.agents.runs_app": "{host} aplikazioan",
   "ios.agents.runs_loopback": "Ordenagailu honetan ({host})",
+  "ios.agents.runs_remote": "Beste ordenagailu batean (kode bat itsasten duzu bertan)",
   "ios.agents.save": "Gorde",
   "ios.agents.title": "Konektatutako agenteak",
   "ios.agents.touched": "Erabilia",

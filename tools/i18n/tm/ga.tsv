@@ -54,6 +54,7 @@
 2esarjre	Athchuireadh {count, plural, one {# mhír} two {# mhír} few {# mír} many {# mír} other {# mír}}
 2eszh5e5	Nuair a bhíonn rud le hinsint ag d'aipeanna, feicfidh tú anseo é.
 2eugbqq6	Cóipeáladh an nasc
+2f2ov2jh	Cód do ghníomhaire · OwnWing
 2f6s26gx	Samhlacha
 2fr2qmnf	Stopann OwnWing é a chosaint. Bain a mhír as do sheachfhreastalaí freisin, nó ní thiocfaidh aon duine isteach.
 2gjpy325	Bog go fillteán…
@@ -794,7 +795,9 @@
 7kalgn6g	Rinne {who} iarratas comhaid le haghaidh {item}
 7l22ywat	Gan rochtain ar Nótaí
 7l2bympu	Bain go Buan
+7lbbx5bw	Greamaigh é in aon ghníomhaire amháin a thosaigh tú féin, díreach anois.
 7mit23oz	Seol comhaid chuig {owner}
+7mpmfrrp	Níl aon chód anseo. Tosaigh an logáil isteach arís ón ngníomhaire.
 7nhxkc6n	Athraigh Pasfhocal OwnWing
 7nvr5h43	Scrios
 7ojuutsq	Gan grianghraif le háit fós
@@ -904,6 +907,7 @@ ah5p3y4c	Do gach aip. Leanann Uathoibríoch gach brabhsálaí agus fón.
 ah6ctvdw	{count, plural, one {# grianghraf} two {# ghrianghraf} few {# ghrianghraf} many {# ngrianghraf} other {# grianghraf}}
 ahadgglp	Úsáideadh go deireanach {date}
 ai6h3foh	Áit bainte
+aicuyy43	Ní raibh an gníomhaire ceangailte
 aifl7v2w	Earráid: {message}
 aijqjlo2	réamhamharc amháin
 aipasdvm	Uaslódáil ó Files
@@ -996,6 +1000,7 @@ b2iwcaix	Athnuaigh
 b2ntvico	Sléibhte
 b32jxb6t	Oscail le…
 b32mw63u	{notes} i nótaí, {attachments} i bpictiúir agus comhaid, {versions} i leaganacha
+b3inqwbr	Greamaigh an cód seo i do ghníomhaire
 b3seg6c4	Ní chuimsíonn do ról OwnWing comhaid roinnte.
 b45mwtu5	Tabhair rún dó
 b4oaluf6	Léigh gach rud arís
@@ -1357,6 +1362,7 @@ dr5k2uzs	Baineann fillteán {folder} lena aip: coimeádann sé a ainm agus a ái
 drbjbgdr	Glacann an nasc seo le comhaid amháin.
 drfgc3q4	Tugadh ar ais an leagan ó {date}
 drn6jtk2	Ról nua…
+drsvgl4o	Fill ar an teirminéal ina bhfuil an gníomhaire ag fanacht agus greamaigh ann é. Oibríonn sé uair amháin, sna cúig nóiméad atá romhainn.
 ds5byqh5	Tá sé agat cheana.
 dsc4i2ig	cód rochtana
 dsdn5uc2	Tá aip {id} ann cheana.
@@ -4075,6 +4081,7 @@ y4tdte2j	{host} · {n, plural, one {# duine} two {# duine} few {# duine} many {#
 y4xrhuhb	Teastaíonn logáil isteach nua uait.
 y5ebj6xb	Cóip chruinn
 y5hktxe4	Cad a dhéanann sé
+y5jiy5zc	Ar ríomhaire eile (greamaíonn tú cód isteach ann)
 y5xgpef4	Tógtha
 y6di4t2k	Socraítear an modh geal nó dorcha uair amháin do gach aip, i do chuntas OwnWing. Is é dath aibhléise Files ná iris, ar an iPhone freisin.
 y6lfldno	Fáil fógraí ar an bhfón seo?

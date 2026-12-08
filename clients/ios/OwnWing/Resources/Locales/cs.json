@@ -23,6 +23,7 @@
   "ios.agents.runs": "Spuštění",
   "ios.agents.runs_app": "V aplikaci {host}",
   "ios.agents.runs_loopback": "Na tomto počítači ({host})",
+  "ios.agents.runs_remote": "Na jiném počítači (vkládáte do něj kód)",
   "ios.agents.save": "Uložit",
   "ios.agents.title": "Připojení agenti",
   "ios.agents.touched": "Naposledy použito",

@@ -54,6 +54,7 @@
 2esarjre	已恢复 {count, plural, other {# 项}}
 2eszh5e5	应用有消息要告诉你时，会显示在这里。
 2eugbqq6	已复制链接
+2f2ov2jh	你的智能体代码 · OwnWing
 2f6s26gx	模型
 2fr2qmnf	OwnWing 将不再保护它。也请从你的代理中移除其代码片段，否则无人能进入。
 2gjpy325	移到文件夹…
@@ -794,7 +795,9 @@
 7kalgn6g	{who} 为 {item} 创建了文件请求
 7l22ywat	无法访问备忘
 7l2bympu	永久删除
+7lbbx5bw	只粘贴到你刚刚自己启动的智能体中。
 7mit23oz	向 {owner} 发送文件
+7mpmfrrp	这里没有代码。请从智能体重新开始登录。
 7nhxkc6n	更改 OwnWing 密码
 7nvr5h43	删除
 7ojuutsq	尚无带地点的照片
@@ -904,6 +907,7 @@ ah5p3y4c	适用于所有应用。“自动”会跟随每个浏览器和手机�
 ah6ctvdw	{count, plural, other {# 张}}
 ahadgglp	上次使用 {date}
 ai6h3foh	已移除地点
+aicuyy43	智能体未连接
 aifl7v2w	错误：{message}
 aijqjlo2	仅预览
 aipasdvm	从 Files 上传
@@ -996,6 +1000,7 @@ b2iwcaix	刷新
 b2ntvico	山峦
 b32jxb6t	用…打开…
 b32mw63u	备忘中有 {notes}，图片和文件中有 {attachments}，版本中有 {versions}
+b3inqwbr	把这段代码粘贴到你的智能体中
 b3seg6c4	你的 OwnWing 角色不包括共享文件。
 b45mwtu5	设置密钥
 b4oaluf6	重新读取全部
@@ -1357,6 +1362,7 @@ dr5k2uzs	{folder} 文件夹属于其应用：它保留其名称和位置。
 drbjbgdr	此链接仅接收文件。
 drfgc3q4	已恢复 {date} 的版本
 drn6jtk2	新建角色…
+drsvgl4o	回到智能体等待的终端，把代码粘贴到那里。它只能用一次，且在接下来的五分钟内有效。
 ds5byqh5	本来就是你的。
 dsc4i2ig	一个密码
 dsdn5uc2	已存在应用{id}。
@@ -4075,6 +4081,7 @@ y4tdte2j	{host} · {n, plural, other {# 人}}
 y4xrhuhb	需要重新登录。
 y5ebj6xb	完全相同的副本
 y5hktxe4	功能说明
+y5jiy5zc	在另一台电脑上（在其中粘贴代码）
 y5xgpef4	拍摄
 y6di4t2k	浅色或深色在 OwnWing 账户中为所有应用统一设置一次。Files 的强调色为 iris，iPhone 上也是如此。
 y6lfldno	在此手机上接收提醒？

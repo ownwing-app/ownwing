@@ -54,6 +54,7 @@
 2esarjre	Obnovené: {count, plural, one {# položka} few {# položky} other {# položiek}}
 2eszh5e5	Keď vám vaše aplikácie budú mať čo povedať, zobrazí sa to tu.
 2eugbqq6	Odkaz skopírovaný
+2f2ov2jh	Kód vášho agenta · OwnWing
 2f6s26gx	Modely
 2fr2qmnf	OwnWing ju prestane chrániť. Odstráňte aj jej snippet z proxy, inak sa nikto nedostane dnu.
 2gjpy325	Presunúť do priečinka…
@@ -794,7 +795,9 @@
 7kalgn6g	{who} vytvoril žiadosť o súbor pre {item}
 7l22ywat	Žiadny prístup k Poznámkam
 7l2bympu	Natrvalo odstrániť
+7lbbx5bw	Vložte ho len do agenta, ktorého ste práve sami spustili.
 7mit23oz	Poslať súbory používateľovi {owner}
+7mpmfrrp	Tu nie je žiadny kód. Spustite prihlásenie znova z agenta.
 7nhxkc6n	Zmeniť prístupový kód OwnWing
 7nvr5h43	Vymazať
 7ojuutsq	Zatiaľ žiadne fotky s miestom
@@ -904,6 +907,7 @@ ah5p3y4c	Pre všetky aplikácie. Automaticky sa riadi každým prehliadačom a t
 ah6ctvdw	{count, plural, one {# snímka} few {# snímky} other {# snímok}}
 ahadgglp	Naposledy použité {date}
 ai6h3foh	Miesto odstránené
+aicuyy43	Agent nebol pripojený
 aifl7v2w	Chyba: {message}
 aijqjlo2	iba náhľady
 aipasdvm	Nahrať zo Files
@@ -996,6 +1000,7 @@ b2iwcaix	Obnoviť
 b2ntvico	Hory
 b32jxb6t	Otvoriť v…
 b32mw63u	{notes} v poznámkach, {attachments} v obrázkoch a súboroch, {versions} vo verziách
+b3inqwbr	Vložte tento kód do svojho agenta
 b3seg6c4	Vaša rola v OwnWing nezahŕňa zdieľané súbory.
 b45mwtu5	Nastaviť tajný kľúč
 b4oaluf6	Prečítať všetko znova
@@ -1357,6 +1362,7 @@ dr5k2uzs	Priečinok {folder} patrí svojej aplikácii: zachová si názov a mies
 drbjbgdr	Tento odkaz prijíma iba súbory.
 drfgc3q4	Obnovená verzia z {date}
 drn6jtk2	Nová rola…
+drsvgl4o	Vráťte sa do terminálu, kde agent čaká, a vložte ho tam. Funguje raz, v nasledujúcich piatich minútach.
 ds5byqh5	Už je vaše.
 dsc4i2ig	prístupový kód
 dsdn5uc2	Aplikácia {id} už existuje.
@@ -4075,6 +4081,7 @@ y4tdte2j	{host} · {n, plural, one {# osoba} few {# osoby} other {# osôb}}
 y4xrhuhb	Vyžaduje nové prihlásenie.
 y5ebj6xb	Presná kópia
 y5hktxe4	Čo to robí
+y5jiy5zc	Na inom počítači (vkladáte doň kód)
 y5xgpef4	Dátum nasnímania
 y6di4t2k	Svetlý alebo tmavý režim sa nastaví raz pre každú aplikáciu vo vašom účte OwnWing. Farba zvýraznenia Files je iris, aj na iPhone.
 y6lfldno	Chcete dostávať upozornenia na tomto telefóne?

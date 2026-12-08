@@ -23,6 +23,7 @@
   "ios.agents.runs": "Pokreta",
   "ios.agents.runs_app": "U aplikaciji {host}",
   "ios.agents.runs_loopback": "Na ovom računalu ({host})",
+  "ios.agents.runs_remote": "Na drugom računalu (u njega zalijepite kod)",
   "ios.agents.save": "Spremi",
   "ios.agents.title": "Povezani agenti",
   "ios.agents.touched": "Dodirnuto",

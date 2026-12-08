@@ -54,6 +54,7 @@
 2esarjre	Przywrócono {count, plural, one {# element} few {# elementy} many {# elementów} other {# elementu}}
 2eszh5e5	Gdy twoje aplikacje będą miały ci coś do przekazania, pojawi się to tutaj.
 2eugbqq6	Skopiowano link
+2f2ov2jh	Kod twojego agenta · OwnWing
 2f6s26gx	Modele
 2fr2qmnf	OwnWing przestaje go chronić. Usuń też jego fragment z proxy, inaczej nikt się nie dostanie.
 2gjpy325	Przenieś do folderu…
@@ -794,7 +795,9 @@
 7kalgn6g	Prośba o plik dla {item}, utworzona przez {who}
 7l22ywat	Brak dostępu do Notatek
 7l2bympu	Usuń trwale
+7lbbx5bw	Wklej go tylko do agenta, którego sam przed chwilą uruchomiłeś.
 7mit23oz	Wyślij pliki do {owner}
+7mpmfrrp	Tu nie ma kodu. Rozpocznij logowanie ponownie od agenta.
 7nhxkc6n	Zmień kod dostępu OwnWing
 7nvr5h43	Usuń
 7ojuutsq	Brak zdjęć z miejscem
@@ -904,6 +907,7 @@ ah5p3y4c	Dla każdej aplikacji. Automatycznie zależy od każdej przeglądarki i
 ah6ctvdw	{count, plural, one {# ujęcie} few {# ujęcia} many {# ujęć} other {# ujęcia}}
 ahadgglp	Ostatnio używane {date}
 ai6h3foh	Usunięto miejsce
+aicuyy43	Agent nie był połączony
 aifl7v2w	Błąd: {message}
 aijqjlo2	tylko podglądy
 aipasdvm	Prześlij z Files
@@ -996,6 +1000,7 @@ b2iwcaix	Odśwież
 b2ntvico	Góry
 b32jxb6t	Otwórz w…
 b32mw63u	{notes} w notatkach, {attachments} w zdjęciach i plikach, {versions} w wersjach
+b3inqwbr	Wklej ten kod do swojego agenta
 b3seg6c4	Twoja rola w OwnWing nie obejmuje udostępnionych plików.
 b45mwtu5	Nadaj sekret
 b4oaluf6	Przeczytaj wszystko ponownie
@@ -1357,6 +1362,7 @@ dr5k2uzs	Folder {folder} należy do aplikacji: zachowuje nazwę i miejsce.
 drbjbgdr	Ten link przyjmuje tylko pliki.
 drfgc3q4	Przywrócono wersję z {date}
 drn6jtk2	Nowa rola…
+drsvgl4o	Wróć do terminala, w którym czeka agent, i wklej go tam. Działa raz, w ciągu najbliższych pięciu minut.
 ds5byqh5	To już jest twoje.
 dsc4i2ig	kod dostępu
 dsdn5uc2	Aplikacja {id} już istnieje.
@@ -4075,6 +4081,7 @@ y4tdte2j	{host} · {n, plural, one {# osoba} few {# osoby} many {# osób} other 
 y4xrhuhb	Potrzebne jest ponowne logowanie.
 y5ebj6xb	Dokładna kopia
 y5hktxe4	Co robi
+y5jiy5zc	Na innym komputerze (wklejasz w nim kod)
 y5xgpef4	Wykonane
 y6di4t2k	Jasny lub ciemny motyw ustawia się raz dla każdej aplikacji, na koncie OwnWing. Akcent Files to iris, także na iPhonie.
 y6lfldno	Włączyć powiadomienia na tym telefonie?

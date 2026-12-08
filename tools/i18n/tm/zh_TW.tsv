@@ -54,6 +54,7 @@
 2esarjre	已還原{count, plural, other {# 個項目}}
 2eszh5e5	當 App 有事要通知你，就會顯示在這裡。
 2eugbqq6	已複製連結
+2f2ov2jh	你的代理程式代碼 · OwnWing
 2f6s26gx	模型
 2fr2qmnf	OwnWing 將停止保護該網站。也請從你的代理伺服器中移除其設定片段，否則將無人可以進入。
 2gjpy325	移至資料夾…
@@ -794,7 +795,9 @@
 7kalgn6g	{who} 為 {item} 建立了檔案要求
 7l22ywat	無法存取「備忘錄」
 7l2bympu	永久移除
+7lbbx5bw	只貼到你剛才自己啟動的代理程式中。
 7mit23oz	傳送檔案給 {owner}
+7mpmfrrp	這裡沒有代碼。請從代理程式重新開始登入。
 7nhxkc6n	更改 OwnWing 密碼
 7nvr5h43	刪除
 7ojuutsq	暫時沒有帶地點的照片
@@ -904,6 +907,7 @@ ah5p3y4c	適用於所有應用程式。「自動」會跟隨各瀏覽器和手�
 ah6ctvdw	{count, plural, other {# 張}}
 ahadgglp	上次使用：{date}
 ai6h3foh	已移除位置
+aicuyy43	代理程式未連線
 aifl7v2w	錯誤：{message}
 aijqjlo2	僅預覽
 aipasdvm	從 Files 上傳
@@ -996,6 +1000,7 @@ b2iwcaix	重新整理
 b2ntvico	山巒
 b32jxb6t	以…開啟
 b32mw63u	筆記中有 {notes}，圖片與檔案中有 {attachments}，版本中有 {versions}
+b3inqwbr	把這段代碼貼到你的代理程式中
 b3seg6c4	你的 OwnWing 角色不包括共用檔案。
 b45mwtu5	設定密鑰
 b4oaluf6	重新讀取所有內容
@@ -1357,6 +1362,7 @@ dr5k2uzs	{folder} 資料夾屬於其應用程式：它會保留其名稱與位�
 drbjbgdr	此連結只接收檔案。
 drfgc3q4	已還原 {date} 的版本
 drn6jtk2	新增角色…
+drsvgl4o	回到代理程式等待中的終端機，把代碼貼在那裡。它只能使用一次，且在接下來五分鐘內有效。
 ds5byqh5	這已經是你的了。
 dsc4i2ig	一組密碼
 dsdn5uc2	已經有應用程式 {id}。
@@ -4075,6 +4081,7 @@ y4tdte2j	{host} · {n, plural, other {# 位人員}}
 y4xrhuhb	需要重新登入。
 y5ebj6xb	完全相同
 y5hktxe4	功能說明
+y5jiy5zc	在另一台電腦上（在那台電腦中貼上代碼）
 y5xgpef4	拍攝
 y6di4t2k	淺色或深色模式會在您的 OwnWing 帳號中為每個 App 設定一次。Files 的強調色為 iris，iPhone 上也一樣。
 y6lfldno	要在這部手機接收通知嗎？

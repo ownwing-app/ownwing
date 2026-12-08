@@ -42,6 +42,8 @@ data class Agent(
     val name: String,
     val host: String = "",
     val loopback: Boolean = false,
+    /** it signs in through OwnWing's code page: it runs on another computer than the browser */
+    val remote: Boolean = false,
     val clientUri: String? = null,
     val apps: Map<String, String> = emptyMap(),
     val admin: Boolean = false,

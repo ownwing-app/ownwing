@@ -54,6 +54,7 @@
 2esarjre	{count, plural, one {# item restaurado} other {# itens restaurados}}
 2eszh5e5	Quando seus apps tiverem algo para te avisar, aparecerá aqui.
 2eugbqq6	Link copiado
+2f2ov2jh	Código do seu agente · OwnWing
 2f6s26gx	Modelos
 2fr2qmnf	O OwnWing deixa de protegê-lo. Remova o trecho dele do seu proxy também, senão ninguém consegue entrar.
 2gjpy325	Mover para uma pasta…
@@ -794,7 +795,9 @@
 7kalgn6g	{who} criou um pedido de arquivos para {item}
 7l22ywat	Sem acesso às Notas
 7l2bympu	Remover definitivamente
+7lbbx5bw	Cole somente em um agente que você iniciou agora mesmo.
 7mit23oz	Enviar arquivos para {owner}
+7mpmfrrp	Não há código aqui. Inicie o login novamente pelo agente.
 7nhxkc6n	Alterar a senha do OwnWing
 7nvr5h43	Excluir
 7ojuutsq	Nenhuma foto com lugar ainda
@@ -904,6 +907,7 @@ ah5p3y4c	Para todos os apps. Automático segue cada navegador e telefone.
 ah6ctvdw	{count, plural, one {# foto} other {# fotos}}
 ahadgglp	Último uso em {date}
 ai6h3foh	Local removido
+aicuyy43	O agente não estava conectado
 aifl7v2w	Erro: {message}
 aijqjlo2	somente visualizações
 aipasdvm	Enviar do Files
@@ -996,6 +1000,7 @@ b2iwcaix	Atualizar
 b2ntvico	Montanhas
 b32jxb6t	Abrir com…
 b32mw63u	{notes} em notas, {attachments} em fotos e arquivos, {versions} em versões
+b3inqwbr	Cole este código no seu agente
 b3seg6c4	Sua função no OwnWing não inclui arquivos compartilhados.
 b45mwtu5	Dar um segredo
 b4oaluf6	Ler tudo de novo
@@ -1357,6 +1362,7 @@ dr5k2uzs	A pasta {folder} pertence ao app: ela mantém o nome e o lugar.
 drbjbgdr	Este link só recebe arquivos.
 drfgc3q4	Versão de {date} restaurada
 drn6jtk2	Nova função…
+drsvgl4o	Volte ao terminal onde o agente está esperando e cole ali. Funciona uma vez, nos próximos cinco minutos.
 ds5byqh5	Isto já é seu.
 dsc4i2ig	um código de acesso
 dsdn5uc2	Já existe um app {id}.
@@ -4075,6 +4081,7 @@ y4tdte2j	{host} · {n, plural, one {# pessoa} other {# pessoas}}
 y4xrhuhb	Isso exige uma nova entrada.
 y5ebj6xb	Cópia exata
 y5hktxe4	O que faz
+y5jiy5zc	Em outro computador (você cola um código nele)
 y5xgpef4	Tirada
 y6di4t2k	Claro ou escuro é definido uma vez para todos os apps, na sua conta OwnWing. O destaque do Files é íris, também no iPhone.
 y6lfldno	Receber alertas neste celular?

@@ -23,6 +23,7 @@
   "ios.agents.runs": "التشغيلات",
   "ios.agents.runs_app": "في التطبيق {host}",
   "ios.agents.runs_loopback": "على هذا الحاسوب ({host})",
+  "ios.agents.runs_remote": "على كمبيوتر آخر (تلصق فيه رمزًا)",
   "ios.agents.save": "حفظ",
   "ios.agents.title": "الوكلاء المتصلون",
   "ios.agents.touched": "آخر استخدام",

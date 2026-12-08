@@ -54,6 +54,7 @@
 2esarjre	Readus {count, plural, one {# element} few {# elemente} other {# de elemente}}
 2eszh5e5	Când aplicațiile au ceva de comunicat, apare aici.
 2eugbqq6	Link copiat
+2f2ov2jh	Codul agentului tău · OwnWing
 2f6s26gx	Modele
 2fr2qmnf	OwnWing încetează să-l protejeze. Scoate și fragmentul lui din proxy-ul tău, altfel nimeni nu mai intră.
 2gjpy325	Mută într-un dosar…
@@ -794,7 +795,9 @@
 7kalgn6g	{who} a făcut o cerere de fișiere pentru {item}
 7l22ywat	Fără acces la Notițe
 7l2bympu	Elimină definitiv
+7lbbx5bw	Lipește-l doar într-un agent pe care tocmai l-ai pornit tu.
 7mit23oz	Trimite fișiere către {owner}
+7mpmfrrp	Nu există cod aici. Pornește din nou autentificarea din agent.
 7nhxkc6n	Schimbă parola OwnWing
 7nvr5h43	Șterge
 7ojuutsq	Nicio fotografie cu loc încă
@@ -904,6 +907,7 @@ ah5p3y4c	Pentru fiecare aplicație. Automat urmează fiecare browser și telefon
 ah6ctvdw	{count, plural, one {# fotografie} few {# fotografii} other {# de fotografii}}
 ahadgglp	Ultima utilizare: {date}
 ai6h3foh	Loc eliminat
+aicuyy43	Agentul nu era conectat
 aifl7v2w	Eroare: {message}
 aijqjlo2	doar previzualizări
 aipasdvm	Încarcă din Files
@@ -996,6 +1000,7 @@ b2iwcaix	Reîmprospătează
 b2ntvico	Munți
 b32jxb6t	Deschide cu…
 b32mw63u	{notes} în notițe, {attachments} în imagini și fișiere, {versions} în versiuni
+b3inqwbr	Lipește acest cod în agentul tău
 b3seg6c4	Rolul tău OwnWing nu include fișiere partajate.
 b45mwtu5	Dă un secret
 b4oaluf6	Citește totul din nou
@@ -1357,6 +1362,7 @@ dr5k2uzs	Dosarul {folder} aparține aplicației: își păstrează numele și lo
 drbjbgdr	Acest link primește doar fișiere.
 drfgc3q4	Versiunea din {date} a fost readusă
 drn6jtk2	Rol nou…
+drsvgl4o	Revino la terminalul în care așteaptă agentul și lipește-l acolo. Funcționează o singură dată, în următoarele cinci minute.
 ds5byqh5	Este deja al tău.
 dsc4i2ig	un cod de acces
 dsdn5uc2	Există deja o aplicație {id}.
@@ -4075,6 +4081,7 @@ y4tdte2j	{host} · {n, plural, one {# persoană} few {# persoane} other {# de pe
 y4xrhuhb	Este nevoie de o conectare nouă.
 y5ebj6xb	Copie exactă
 y5hktxe4	Ce face
+y5jiy5zc	Pe alt calculator (lipești un cod în el)
 y5xgpef4	Realizată
 y6di4t2k	Modul luminos sau întunecat se setează o singură dată pentru fiecare aplicație, în contul tău OwnWing. Accentul Files este iris, și pe iPhone.
 y6lfldno	Primești alerte pe acest telefon?

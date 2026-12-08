@@ -54,6 +54,7 @@
 2esarjre	Vraćeno: {count, plural, one {# stavka} few {# stavke} other {# stavki}}
 2eszh5e5	Kad tvoje aplikacije imaju što reći, prikazat će se ovdje.
 2eugbqq6	Poveznica kopirana
+2f2ov2jh	Kod vašeg agenta · OwnWing
 2f6s26gx	Modeli
 2fr2qmnf	OwnWing ga više ne štiti. Uklonite i njegov isječak iz proxyja, inače nitko neće moći ući.
 2gjpy325	Premjesti u mapu…
@@ -794,7 +795,9 @@
 7kalgn6g	{who} je napravio zahtjev za datoteke za {item}
 7l22ywat	Nema pristupa Bilješkama
 7l2bympu	Trajno ukloni
+7lbbx5bw	Zalijepite ga samo u agenta kojeg ste upravo sami pokrenuli.
 7mit23oz	Pošalji datoteke za {owner}
+7mpmfrrp	Ovdje nema koda. Ponovno pokrenite prijavu iz agenta.
 7nhxkc6n	Promijeni OwnWing pristupni kod
 7nvr5h43	Izbriši
 7ojuutsq	Još nema fotografija s mjestom
@@ -904,6 +907,7 @@ ah5p3y4c	Za sve aplikacije. Automatski prati svaki preglednik i telefon.
 ah6ctvdw	{count, plural, one {# snimka} few {# snimke} other {# snimki}}
 ahadgglp	Posljednji put korišteno {date}
 ai6h3foh	Uklonjeno mjesto
+aicuyy43	Agent nije bio povezan
 aifl7v2w	Pogreška: {message}
 aijqjlo2	samo pregledi
 aipasdvm	Učitaj iz aplikacije Files
@@ -996,6 +1000,7 @@ b2iwcaix	Osvježi
 b2ntvico	Planine
 b32jxb6t	Otvori s…
 b32mw63u	{notes} u bilješkama, {attachments} u slikama i datotekama, {versions} u verzijama
+b3inqwbr	Zalijepite ovaj kod u svog agenta
 b3seg6c4	Vaša OwnWing uloga ne uključuje podijeljene datoteke.
 b45mwtu5	Dodijeli tajnu
 b4oaluf6	Ponovno pročitaj sve
@@ -1357,6 +1362,7 @@ dr5k2uzs	Mapa {folder} pripada njezinoj aplikaciji: zadržava svoj naziv i mjest
 drbjbgdr	Ova poveznica prihvaća samo datoteke.
 drfgc3q4	Vraćena verzija od {date}
 drn6jtk2	Nova uloga…
+drsvgl4o	Vratite se u terminal u kojem agent čeka i zalijepite ga tamo. Radi jednom, u sljedećih pet minuta.
 ds5byqh5	Već je vaše.
 dsc4i2ig	šifru
 dsdn5uc2	Aplikacija {id} već postoji.
@@ -4075,6 +4081,7 @@ y4tdte2j	{host} · {n, plural, one {# osoba} few {# osobe} other {# osoba}}
 y4xrhuhb	Potrebna je nova prijava.
 y5ebj6xb	Točna kopija
 y5hktxe4	Što radi
+y5jiy5zc	Na drugom računalu (u njega zalijepite kod)
 y5xgpef4	Snimljeno
 y6di4t2k	Svijetla ili tamna tema postavlja se jednom za sve aplikacije u tvom OwnWing računu. Naglasna boja aplikacije Files je iris, i na iPhoneu.
 y6lfldno	Želiš li obavijesti na ovom telefonu?

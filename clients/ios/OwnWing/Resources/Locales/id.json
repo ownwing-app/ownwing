@@ -23,6 +23,7 @@
   "ios.agents.runs": "Berjalan",
   "ios.agents.runs_app": "Di aplikasi {host}",
   "ios.agents.runs_loopback": "Di komputer ini ({host})",
+  "ios.agents.runs_remote": "Di komputer lain (Anda menempelkan kode ke sana)",
   "ios.agents.save": "Simpan",
   "ios.agents.title": "Agen terhubung",
   "ios.agents.touched": "Tersentuh",

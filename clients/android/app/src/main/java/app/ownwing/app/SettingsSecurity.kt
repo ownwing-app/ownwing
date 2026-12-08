@@ -255,6 +255,14 @@ fun AgentsPage(app: AppModel) {
     }
 }
 
+/** "On this computer (127.0.0.1)", "On another computer" or "In the app cursor:": where the agent runs (web `runsOn`). */
+private fun runsOn(a: Agent): String? = when {
+    a.remote -> t("android.agents.runs_remote", "On another computer (you paste a code into it)")
+    a.host.isEmpty() -> null
+    a.loopback -> t("android.agents.runs_loopback", "On this computer ({host})", mapOf("host" to a.host))
+    else -> t("android.agents.runs_app", "In the app {host}", mapOf("host" to a.host))
+}
+
 @Composable
 private fun AgentEditor(a: Agent, list: AgentList, onDismiss: () -> Unit, onSave: (Map<String, String>, Boolean) -> Unit, onDisconnect: () -> Unit) {
     val roles = remember { mutableStateListOf<Pair<String, String?>>().apply { addAll(list.apps.map { it.id to a.apps[it.id] }) } }
@@ -265,7 +273,7 @@ private fun AgentEditor(a: Agent, list: AgentList, onDismiss: () -> Unit, onSave
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 Text(
-                    listOfNotNull(a.host.ifEmpty { null }, a.lastUsedAt?.let { t("android.agents.last_used", "Last used {date}", mapOf("date" to day(it))) }).joinToString(" · "),
+                    listOfNotNull(runsOn(a), a.lastUsedAt?.let { t("android.agents.last_used", "Last used {date}", mapOf("date" to day(it))) }).joinToString(" · "),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 a.lastAction?.let { Text(t("android.agents.last_action", "Last: {tool} in {app}", mapOf("tool" to (it.tool ?: ""), "app" to appName(it.app ?: ""))), color = MaterialTheme.colorScheme.onSurfaceVariant) }

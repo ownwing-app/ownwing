@@ -23,6 +23,7 @@
   "ios.agents.runs": "Zažene",
   "ios.agents.runs_app": "V aplikaciji {host}",
   "ios.agents.runs_loopback": "Na tem računalniku ({host})",
+  "ios.agents.runs_remote": "Na drugem računalniku (vanj prilepite kodo)",
   "ios.agents.save": "Shrani",
   "ios.agents.title": "Povezani agenti",
   "ios.agents.touched": "Zadnja uporaba",

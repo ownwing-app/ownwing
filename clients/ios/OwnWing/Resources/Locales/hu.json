@@ -23,6 +23,7 @@
   "ios.agents.runs": "Futtatások",
   "ios.agents.runs_app": "Az alkalmazásban: {host}",
   "ios.agents.runs_loopback": "Ezen a számítógépen ({host})",
+  "ios.agents.runs_remote": "Egy másik számítógépen (ide illeszt be egy kódot)",
   "ios.agents.save": "Mentés",
   "ios.agents.title": "Csatlakoztatott ügynökök",
   "ios.agents.touched": "Érintett",

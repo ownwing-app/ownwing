@@ -54,6 +54,7 @@
 2esarjre	{count, plural, one {Restaurouse # elemento} other {Restauráronse # elementos}}
 2eszh5e5	Cando as túas aplicacións tean algo que dicirche, aparecerá aquí.
 2eugbqq6	Ligazón copiada
+2f2ov2jh	Código do teu axente · OwnWing
 2f6s26gx	Modelos
 2fr2qmnf	OwnWing deixa de protexelo. Quita tamén o seu fragmento do proxy, ou ninguén entrará.
 2gjpy325	Mover a unha carpeta…
@@ -794,7 +795,9 @@
 7kalgn6g	{who} creou unha petición de ficheiros para {item}
 7l22ywat	Sen acceso a Notas
 7l2bympu	Eliminar de xeito definitivo
+7lbbx5bw	Pégao só nun axente que iniciaches ti, agora mesmo.
 7mit23oz	Enviar ficheiros a {owner}
+7mpmfrrp	Aquí non hai código. Inicia de novo o acceso desde o axente.
 7nhxkc6n	Cambiar o código de acceso de OwnWing
 7nvr5h43	Eliminar
 7ojuutsq	Aínda non hai fotos cun lugar
@@ -904,6 +907,7 @@ ah5p3y4c	Para todas as aplicacións. Automático segue cada navegador e teléfon
 ah6ctvdw	{count, plural, one {# foto} other {# fotos}}
 ahadgglp	Último uso: {date}
 ai6h3foh	Lugar quitado
+aicuyy43	O axente non estaba conectado
 aifl7v2w	Erro: {message}
 aijqjlo2	só vistas previas
 aipasdvm	Subir desde Files
@@ -996,6 +1000,7 @@ b2iwcaix	Actualizar
 b2ntvico	Montañas
 b32jxb6t	Abrir con…
 b32mw63u	{notes} en notas, {attachments} en imaxes e ficheiros, {versions} en versións
+b3inqwbr	Pega este código no teu axente
 b3seg6c4	O teu rol de OwnWing non inclúe ficheiros compartidos.
 b45mwtu5	Dar un segredo
 b4oaluf6	Ler todo de novo
@@ -1357,6 +1362,7 @@ dr5k2uzs	O cartafol {folder} pertence á súa app: conserva o seu nome e o seu l
 drbjbgdr	Esta ligazón só admite ficheiros.
 drfgc3q4	Recuperouse a versión de {date}
 drn6jtk2	Nova función…
+drsvgl4o	Volve á terminal onde o axente está agardando e pégao alí. Funciona unha vez, nos próximos cinco minutos.
 ds5byqh5	Xa é teu.
 dsc4i2ig	un código de acceso
 dsdn5uc2	Xa existe unha aplicación {id}.
@@ -4075,6 +4081,7 @@ y4tdte2j	{host} · {n, plural, one {# persoa} other {# persoas}}
 y4xrhuhb	Isto necesita un inicio de sesión novo.
 y5ebj6xb	Copia exacta
 y5hktxe4	Para que serve
+y5jiy5zc	Noutro ordenador (pegas nel un código)
 y5xgpef4	Tomada
 y6di4t2k	O modo claro ou escuro defínese unha vez para todas as aplicacións, na túa conta OwnWing. A cor de acento de Files é iris, tamén no iPhone.
 y6lfldno	Recibir alertas neste teléfono?

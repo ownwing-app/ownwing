@@ -23,6 +23,7 @@
   "ios.agents.runs": "실행",
   "ios.agents.runs_app": "앱 {host}에서",
   "ios.agents.runs_loopback": "이 컴퓨터({host})에서",
+  "ios.agents.runs_remote": "다른 컴퓨터에서 (거기에 코드를 붙여 넣습니다)",
   "ios.agents.save": "저장",
   "ios.agents.title": "연결된 에이전트",
   "ios.agents.touched": "최근 접근",

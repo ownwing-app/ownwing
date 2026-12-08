@@ -54,6 +54,7 @@
 2esarjre	{count, plural, one {# element} other {# elementer}} gendannet
 2eszh5e5	Når dine apps har noget at fortælle dig, vises det her.
 2eugbqq6	Link kopieret
+2f2ov2jh	Din agents kode · OwnWing
 2f6s26gx	Modeller
 2fr2qmnf	OwnWing holder op med at beskytte det. Fjern også dets uddrag fra din proxy, ellers kan ingen komme ind.
 2gjpy325	Flyt til en mappe…
@@ -794,7 +795,9 @@
 7kalgn6g	{who} lavede en filanmodning for {item}
 7l22ywat	Ingen adgang til Notes
 7l2bympu	Fjern for altid
+7lbbx5bw	Indsæt det kun i en agent, du selv har startet, lige nu.
 7mit23oz	Send filer til {owner}
+7mpmfrrp	Der er ingen kode her. Start login igen fra agenten.
 7nhxkc6n	Skift OwnWing-adgangskode
 7nvr5h43	Slet
 7ojuutsq	Ingen fotos med et sted endnu
@@ -904,6 +907,7 @@ ah5p3y4c	For alle apps. Automatisk følger hver browser og telefon.
 ah6ctvdw	{count, plural, one {# billede} other {# billeder}}
 ahadgglp	Sidst brugt {date}
 ai6h3foh	Sted fjernet
+aicuyy43	Agenten var ikke forbundet
 aifl7v2w	Fejl: {message}
 aijqjlo2	kun forhåndsvisninger
 aipasdvm	Upload fra Files
@@ -996,6 +1000,7 @@ b2iwcaix	Opdater
 b2ntvico	Bjerge
 b32jxb6t	Åbn med…
 b32mw63u	{notes} i noter, {attachments} i billeder og filer, {versions} i versioner
+b3inqwbr	Indsæt denne kode i din agent
 b3seg6c4	Din OwnWing-rolle omfatter ikke delte filer.
 b45mwtu5	Giv den en hemmelighed
 b4oaluf6	Læs alt igen
@@ -1357,6 +1362,7 @@ dr5k2uzs	Mappen {folder} hører til sin app: den beholder sit navn og sted.
 drbjbgdr	Dette link modtager kun filer.
 drfgc3q4	Hentede versionen fra {date} tilbage
 drn6jtk2	Ny rolle…
+drsvgl4o	Gå tilbage til terminalen, hvor agenten venter, og indsæt det dér. Det virker én gang, i de næste fem minutter.
 ds5byqh5	Det er allerede dit.
 dsc4i2ig	en adgangskode
 dsdn5uc2	Der findes allerede en app {id}.
@@ -4075,6 +4081,7 @@ y4tdte2j	{host} · {n, plural, one {# person} other {# personer}}
 y4xrhuhb	Der kræves et nyt log-ind.
 y5ebj6xb	Nøjagtig kopi
 y5hktxe4	Hvad den gør
+y5jiy5zc	På en anden computer (du indsætter en kode i den)
 y5xgpef4	Taget
 y6di4t2k	Lyst eller mørkt sættes én gang for alle apps, på din OwnWing-konto. Files' accentfarve er iris, også på iPhone.
 y6lfldno	Vil du have notifikationer på denne telefon?

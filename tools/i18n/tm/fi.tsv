@@ -54,6 +54,7 @@
 2esarjre	Palautettiin {count, plural, one {# kohde} other {# kohdetta}}
 2eszh5e5	Kun sovelluksillasi on sinulle jotain kerrottavaa, se näkyy tässä.
 2eugbqq6	Linkki kopioitu
+2f2ov2jh	Agenttisi koodi · OwnWing
 2f6s26gx	Mallit
 2fr2qmnf	OwnWing lopettaa sen suojaamisen. Poista myös sen katkelma välityspalvelimestasi, tai kukaan ei pääse sisään.
 2gjpy325	Siirrä kansioon…
@@ -794,7 +795,9 @@
 7kalgn6g	{who} loi tiedostopyynnön kohteelle {item}
 7l22ywat	Ei pääsyä Notesiin
 7l2bympu	Poista lopullisesti
+7lbbx5bw	Liitä se vain agenttiin, jonka itse juuri käynnistit.
 7mit23oz	Lähetä tiedostoja henkilölle {owner}
+7mpmfrrp	Täällä ei ole koodia. Aloita kirjautuminen uudelleen agentista.
 7nhxkc6n	Vaihda OwnWing-pääsykoodi
 7nvr5h43	Poista
 7ojuutsq	Ei vielä kuvia paikoilla
@@ -904,6 +907,7 @@ ah5p3y4c	Jokaiselle sovellukselle. Automaattinen seuraa kunkin selaimen ja puhel
 ah6ctvdw	{count, plural, one {# kuva} other {# kuvaa}}
 ahadgglp	Viimeksi käytetty {date}
 ai6h3foh	Paikka poistettu
+aicuyy43	Agenttia ei ollut yhdistetty
 aifl7v2w	Virhe: {message}
 aijqjlo2	vain esikatselut
 aipasdvm	Lataa Filesistä
@@ -996,6 +1000,7 @@ b2iwcaix	Päivitä
 b2ntvico	Vuoret
 b32jxb6t	Avaa sovelluksella…
 b32mw63u	{notes} muistiinpanoissa, {attachments} kuvissa ja tiedostoissa, {versions} versioissa
+b3inqwbr	Liitä tämä koodi agenttiisi
 b3seg6c4	OwnWing-roolisi ei sisällä jaettuja tiedostoja.
 b45mwtu5	Anna salaisuus
 b4oaluf6	Lue kaikki uudelleen
@@ -1357,6 +1362,7 @@ dr5k2uzs	Kansio {folder} kuuluu sovellukselleen: se säilyttää nimensä ja pai
 drbjbgdr	Tämä linkki ottaa vain tiedostoja.
 drfgc3q4	Palautettiin versio päivältä {date}
 drn6jtk2	Uusi rooli…
+drsvgl4o	Palaa siihen terminaaliin, jossa agentti odottaa, ja liitä koodi siihen. Se toimii kerran seuraavien viiden minuutin aikana.
 ds5byqh5	Se on jo sinun.
 dsc4i2ig	pääsykoodi
 dsdn5uc2	Sovellus {id} on jo olemassa.
@@ -4075,6 +4081,7 @@ y4tdte2j	{host} · {n, plural, one {# henkilö} other {# henkilöä}}
 y4xrhuhb	Tämä vaatii uuden kirjautumisen.
 y5ebj6xb	Tarkka kopio
 y5hktxe4	Mitä se tekee
+y5jiy5zc	Toisella tietokoneella (liität siihen koodin)
 y5xgpef4	Otettu
 y6di4t2k	Vaalea tai tumma tila asetetaan kerran kaikille sovelluksille OwnWing-tililläsi. Filesin korostusväri on iiris, myös iPhonessa.
 y6lfldno	Otetaanko ilmoitukset käyttöön tässä puhelimessa?

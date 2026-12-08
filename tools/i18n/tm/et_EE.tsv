@@ -54,6 +54,7 @@
 2esarjre	{count, plural, one {# üksus taastatud} other {# üksust taastatud}}
 2eszh5e5	Kui sinu rakendustel on sulle midagi öelda, ilmub see siia.
 2eugbqq6	Link kopeeritud
+2f2ov2jh	Sinu agendi kood · OwnWing
 2f6s26gx	Mudelid
 2fr2qmnf	OwnWing lõpetab selle kaitsmise. Eemalda ka lõik oma proxy-st, muidu ei pääse keegi sisse.
 2gjpy325	Teisalda kausta…
@@ -794,7 +795,9 @@
 7kalgn6g	{who} tegi failipäringu: {item}
 7l22ywat	Märkmetele pole juurdepääsu
 7l2bympu	Kustuta jäädavalt
+7lbbx5bw	Kleebi see ainult agenti, mille just ise käivitasid.
 7mit23oz	Saada failid: {owner}
+7mpmfrrp	Siin koodi pole. Alusta sisselogimist uuesti agendist.
 7nhxkc6n	Muuda OwnWingi pääsukoodi
 7nvr5h43	Kustuta
 7ojuutsq	Kohaga fotosid pole veel
@@ -904,6 +907,7 @@ ah5p3y4c	Kõigi rakenduste jaoks. Automaatne järgib iga brauserit ja telefoni.
 ah6ctvdw	{count, plural, one {# pilt} other {# pilti}}
 ahadgglp	Viimati kasutatud {date}
 ai6h3foh	Koht eemaldatud
+aicuyy43	Agent ei olnud ühendatud
 aifl7v2w	Viga: {message}
 aijqjlo2	ainult eelvaated
 aipasdvm	Üleslaadimine rakendusest Files
@@ -996,6 +1000,7 @@ b2iwcaix	Värskenda
 b2ntvico	Mäed
 b32jxb6t	Ava rakendusega…
 b32mw63u	{notes} märkmetes, {attachments} piltides ja failides, {versions} versioonides
+b3inqwbr	Kleebi see kood oma agenti
 b3seg6c4	Sinu OwnWingi roll ei hõlma jagatud faile.
 b45mwtu5	Anna saladus
 b4oaluf6	Loe kõik uuesti
@@ -1357,6 +1362,7 @@ dr5k2uzs	Kaust {folder} kuulub oma rakendusele: ta säilitab oma nime ja asukoha
 drbjbgdr	See link võtab ainult faile.
 drfgc3q4	Versioon kuupäevast {date} tagasi toodud
 drn6jtk2	Uus roll…
+drsvgl4o	Mine tagasi terminali, kus agent ootab, ja kleebi kood sinna. See töötab üks kord järgmise viie minuti jooksul.
 ds5byqh5	See on juba sinu.
 dsc4i2ig	pääsukood
 dsdn5uc2	Rakendus {id} on juba olemas.
@@ -4075,6 +4081,7 @@ y4tdte2j	{host} · {n, plural, one {# inimene} other {# inimest}}
 y4xrhuhb	See nõuab uut sisselogimist.
 y5ebj6xb	Täpne koopia
 y5hktxe4	Mida see teeb
+y5jiy5zc	Teises arvutis (kleebid sinna koodi)
 y5xgpef4	Tehtud
 y6di4t2k	Hele või tume on OwnWingi kontos iga rakenduse jaoks korra määratud. Files'i rõhuvärv on iiris, ka iPhone'is.
 y6lfldno	Kas lubada teavitused sellel telefonis?

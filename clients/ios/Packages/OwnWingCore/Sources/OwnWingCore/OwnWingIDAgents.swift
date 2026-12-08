@@ -24,6 +24,8 @@ extension OwnWingID {
         /// where it runs: its loopback host ("127.0.0.1") or its own scheme ("cursor:")
         public let host: String
         public let loopback: Bool?
+        /// it signs in through OwnWing's code page: it runs on another computer than the browser
+        public let remote: Bool?
         public let clientUri: String?
         /// app id → "read" or "write"
         public let apps: [String: String]

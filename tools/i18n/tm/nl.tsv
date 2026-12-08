@@ -54,6 +54,7 @@
 2esarjre	{count, plural, one {# item} other {# items}} teruggezet
 2eszh5e5	Als je apps je iets te melden hebben, verschijnt het hier.
 2eugbqq6	Link gekopieerd
+2f2ov2jh	Code van je agent · OwnWing
 2f6s26gx	Modellen
 2fr2qmnf	OwnWing bewaakt hem niet meer. Haal ook het fragment ervan uit je proxy, anders komt er niemand meer binnen.
 2gjpy325	Verplaatsen naar een map…
@@ -794,7 +795,9 @@
 7kalgn6g	{who} heeft een bestandsverzoek voor {item} gemaakt
 7l22ywat	Geen toegang tot Notities
 7l2bympu	Definitief verwijderen
+7lbbx5bw	Plak hem alleen in een agent die je zelf zojuist hebt gestart.
 7mit23oz	Bestanden naar {owner} sturen
+7mpmfrrp	Er staat hier geen code. Start de aanmelding opnieuw vanuit de agent.
 7nhxkc6n	OwnWing-toegangscode wijzigen
 7nvr5h43	Verwijderen
 7ojuutsq	Nog geen foto's met een plaats
@@ -904,6 +907,7 @@ ah5p3y4c	Voor elke app. Automatisch volgt elke browser en telefoon.
 ah6ctvdw	{count, plural, one {# opname} other {# opnames}}
 ahadgglp	Laatst gebruikt op {date}
 ai6h3foh	Plek verwijderd
+aicuyy43	De agent was niet verbonden
 aifl7v2w	Fout: {message}
 aijqjlo2	alleen voorvertoningen
 aipasdvm	Uploaden uit Files
@@ -996,6 +1000,7 @@ b2iwcaix	Vernieuwen
 b2ntvico	Bergen
 b32jxb6t	Openen met…
 b32mw63u	{notes} in notities, {attachments} in foto's en bestanden, {versions} in versies
+b3inqwbr	Plak deze code in je agent
 b3seg6c4	Je OwnWing-rol omvat geen gedeelde bestanden.
 b45mwtu5	Geef het een geheim
 b4oaluf6	Alles opnieuw lezen
@@ -1357,6 +1362,7 @@ dr5k2uzs	De map {folder} hoort bij de app: hij houdt zijn naam en plek.
 drbjbgdr	Deze link neemt alleen bestanden aan.
 drfgc3q4	Versie van {date} teruggezet
 drn6jtk2	Nieuwe rol…
+drsvgl4o	Ga terug naar de terminal waar de agent wacht en plak hem daar. Hij werkt één keer, binnen vijf minuten.
 ds5byqh5	Het is al van jou.
 dsc4i2ig	een toegangscode
 dsdn5uc2	Er is al een app {id}.
@@ -4075,6 +4081,7 @@ y4tdte2j	{host} · {n, plural, one {# persoon} other {# personen}}
 y4xrhuhb	Hiervoor is een nieuwe aanmelding nodig.
 y5ebj6xb	Exacte kopie
 y5hktxe4	Wat het doet
+y5jiy5zc	Op een andere computer (je plakt er een code in)
 y5xgpef4	Genomen
 y6di4t2k	Licht of donker wordt één keer ingesteld voor elke app, in je OwnWing-account. De accentkleur van Files is iris, ook op de iPhone.
 y6lfldno	Meldingen ontvangen op deze telefoon?

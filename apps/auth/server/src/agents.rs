@@ -3,8 +3,9 @@
 //!
 //! - **Dynamic client registration** (RFC 7591, `POST /oauth/register`): an agent (Claude Code, any
 //!   MCP client) registers itself, a public client with PKCE, its redirect addresses on this
-//!   computer's loopback (`http://127.0.0.1:<port>`, `http://localhost:<port>`) or its own
-//!   reverse-domain scheme (`valid_redirect`). It
+//!   computer's loopback (`http://127.0.0.1:<port>`, `http://localhost:<port>`), its own
+//!   reverse-domain scheme (`valid_redirect`), or OwnWing's own code page (`CODE_PAGE`): for an agent
+//!   on another computer than the browser, the page shows the code and the person pastes it. It
 //!   stays **pending** until a person consents; registrations unused for 30 days are removed; the
 //!   registrations from one address are limited.
 //! - **Resource indicators** (RFC 8707): the authorization request names `resource=https://mcp.<domain>`
@@ -81,6 +82,17 @@ const REFRESH_MAX_DAYS: u32 = 180;
 pub const EXCHANGE_SECONDS: i64 = 120;
 /// How long after it was signed an app may still record an action with the agent's token.
 const AUDIT_LATE_S: i64 = 600;
+/// OwnWing's page that shows an agent its code to copy (`/agent/code` in the web app), the one https
+/// address an agent may register: for an agent whose loopback the browser can't reach (it runs over
+/// SSH, on a server). Exactly `<issuer>/agent/code`.
+pub const CODE_PAGE: &str = "/agent/code";
+/// A code sent to the code page lives this long: a person copies it by hand.
+pub const CODE_PAGE_MS: u64 = 5 * 60_000;
+
+pub fn code_page(issuer: &str) -> String {
+    format!("{}{CODE_PAGE}", issuer.trim_end_matches('/'))
+}
+
 /// A consent is a step-up: a sign-in this recent (the web asks again otherwise).
 pub const CONSENT_FRESH_S: i64 = 5 * 60;
 
@@ -162,6 +174,11 @@ impl Agent {
         place(self.redirect_uris.first().map(String::as_str).unwrap_or("")).1
     }
 
+    /// Whether it signs in through the code page (it runs on another computer than the browser).
+    pub fn remote(&self) -> bool {
+        self.redirect_uris.first().is_some_and(|u| is_code_page(u))
+    }
+
     fn last_seen(&self) -> u64 {
         [Some(self.created_at), self.connected_at, self.last_used_at, self.last_action.as_ref().map(|a| a.at)].into_iter().flatten().max().unwrap_or(0)
     }
@@ -169,7 +186,7 @@ impl Agent {
     /// What its person sees (web and iPhone, `packages/contracts/auth/agents.json`).
     pub fn public(&self) -> Value {
         json!({
-            "id": self.client_id, "name": self.name, "host": self.host(), "loopback": self.loopback(), "clientUri": self.client_uri,
+            "id": self.client_id, "name": self.name, "host": self.host(), "loopback": self.loopback(), "remote": self.remote(), "clientUri": self.client_uri,
             "apps": self.apps.iter().map(|(a, x)| (a.clone(), json!(x.as_str()))).collect::<serde_json::Map<_, _>>(),
             "admin": self.admin, "scopes": self.scopes(), "createdAt": self.created_at, "connectedAt": self.connected_at,
             "lastUsedAt": self.last_used_at, "lastAction": self.last_action,
@@ -199,9 +216,17 @@ fn loopback_key(uri: &str) -> Option<(String, String)> {
     Some((host.to_string(), path.to_string()))
 }
 
-/// Where a redirect address leads, as the consent screen says it: (the loopback host, true), or
-/// (its scheme with ":", false).
+/// The code page: the only https address `register` lets an agent have.
+fn is_code_page(uri: &str) -> bool {
+    uri.starts_with("https://") && uri.ends_with(CODE_PAGE)
+}
+
+/// Where a redirect address leads, as the consent screen says it: (the loopback host, true), (the
+/// code page's host, false), or (its scheme with ":", false).
 fn place(uri: &str) -> (String, bool) {
+    if let Some(rest) = uri.strip_prefix("https://") {
+        return (rest.split(['/', '?']).next().unwrap_or("").to_string(), false);
+    }
     match uri.strip_prefix("http://") {
         Some(rest) => {
             let h = rest.split(['/', '?']).next().unwrap_or("");
@@ -432,8 +457,9 @@ async fn register(State(st): St, headers: HeaderMap, body: Bytes) -> Response {
     }
     let strings = |k: &str| -> Option<Vec<String>> { b.get(k).map(|v| v.as_array().map(|a| a.iter().filter_map(Value::as_str).map(str::to_string).collect()).unwrap_or_default()) };
     let Some(redirects) = strings("redirect_uris").filter(|r| !r.is_empty() && r.len() <= 5) else { return reg_err("invalid_redirect_uri", "redirect_uris: one to five addresses.") };
-    if let Some(bad) = redirects.iter().find(|r| !valid_redirect(r)) {
-        return reg_err("invalid_redirect_uri", &format!("{bad} isn't a loopback address (http://127.0.0.1:<port>/…, http://localhost:<port>/…) or a scheme of the agent's own named as a reverse domain (com.example.agent:/callback)."));
+    let page = code_page(&st.env.issuer);
+    if let Some(bad) = redirects.iter().find(|r| !valid_redirect(r) && **r != page) {
+        return reg_err("invalid_redirect_uri", &format!("{bad} isn't a loopback address (http://127.0.0.1:<port>/…, http://localhost:<port>/…), a scheme of the agent's own named as a reverse domain (com.example.agent:/callback) or OwnWing's code page ({page})."));
     }
     if b.get("token_endpoint_auth_method").and_then(Value::as_str).is_some_and(|m| m != "none") {
         return reg_err("invalid_client_metadata", "An agent is a public client: token_endpoint_auth_method none, PKCE.");
@@ -521,7 +547,11 @@ pub fn authorize(st: &AppState, headers: &HeaderMap, q: &AuthQ) -> Response {
         }
         return Redirect::to(&format!("/agent?client={}&return={}", e(&agent.client_id), e(&q.again(None)))).into_response();
     }
-    let code = st.oidc.issue_code(Code::new(&agent.client_id, &redirect, q.code_challenge.as_deref().unwrap_or(""), &user.sub, &agent.sid(), sess.auth_time, &sess.amr, None, agent.scopes()));
+    let mut c = Code::new(&agent.client_id, &redirect, q.code_challenge.as_deref().unwrap_or(""), &user.sub, &agent.sid(), sess.auth_time, &sess.amr, None, agent.scopes());
+    if is_code_page(&redirect) {
+        c.exp_ms = now_ms() + CODE_PAGE_MS; // copied by hand
+    }
+    let code = st.oidc.issue_code(c);
     st.agents.touch(&agent.client_id);
     st.audit.log(Entry { event: "agent.signin", actor: Some(&user.sub), subject: None, ip: Some(&s::client_ip(headers)), detail: json!({ "agent": agent.client_id, "name": agent.name }) });
     Redirect::to(&with_query(&redirect, &[("code", &code), ("state", &state), ("iss", &st.env.issuer)])).into_response()
@@ -802,6 +832,7 @@ async fn consent_info(State(st): St, headers: HeaderMap, Query(q): Query<Consent
     let (host, loopback) = place(redirect);
     agent["host"] = json!(host);
     agent["loopback"] = json!(loopback);
+    agent["remote"] = json!(is_code_page(redirect));
     ok(json!({
         "agent": agent, "redirect": redirect, "software": a.software, "apps": grantable(&st, &user), "canAdmin": user.kind == Kind::Admin,
         "connected": a.sub.is_some(), "fresh": now_s() - sess.auth_time <= CONSENT_FRESH_S,

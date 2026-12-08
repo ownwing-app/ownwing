@@ -23,6 +23,7 @@
   "ios.agents.runs": "ئىجرالار",
   "ios.agents.runs_app": "ئەپتە {host}",
   "ios.agents.runs_loopback": "بۇ كومپيۇتېردا ({host})",
+  "ios.agents.runs_remote": "باشقا كومپيۇتېردا (ئۇنىڭغا كود چاپلايسىز)",
   "ios.agents.save": "ساقلاش",
   "ios.agents.title": "ئۇلانغان ئاجىزلار",
   "ios.agents.touched": "تېگىلگەن",

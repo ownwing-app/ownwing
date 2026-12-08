@@ -54,6 +54,7 @@
 2esarjre	Imerejesha {count, plural, one {# kipengee} other {# vipengee}}
 2eszh5e5	Programu zako zikiwa na kitu cha kukuambia, kitaonekana hapa.
 2eugbqq6	Kiungo kimenakiliwa
+2f2ov2jh	Msimbo wa wakala wako · OwnWing
 2f6s26gx	Miundo
 2fr2qmnf	OwnWing inaacha kuilinda. Ondoa kipande chake kwenye proksi yako pia, la sivyo hakuna atakayeingia.
 2gjpy325	Hamishia kwenye folda…
@@ -794,7 +795,9 @@
 7kalgn6g	{who} ameunda ombi la faili la {item}
 7l22ywat	Hakuna ufikiaji wa Madokezo
 7l2bympu	Ondoa kabisa
+7lbbx5bw	Ibandike tu kwa wakala uliyemwanzisha mwenyewe, sasa hivi.
 7mit23oz	Tuma faili kwa {owner}
+7mpmfrrp	Hakuna msimbo hapa. Anzisha tena kuingia kutoka kwa wakala.
 7nhxkc6n	Badilisha Nambari ya Siri ya OwnWing
 7nvr5h43	Futa
 7ojuutsq	Bado hakuna picha zenye eneo
@@ -904,6 +907,7 @@ ah5p3y4c	Kwa kila programu. Otomatiki hufuata kila kivinjari na simu.
 ah6ctvdw	{count, plural, one {# picha} other {# picha}}
 ahadgglp	Ilitumika mara ya mwisho {date}
 ai6h3foh	Mahali palipoondolewa
+aicuyy43	Wakala hakuunganishwa
 aifl7v2w	Hitilafu: {message}
 aijqjlo2	hakiki tu
 aipasdvm	Pakia kutoka Files
@@ -996,6 +1000,7 @@ b2iwcaix	Onyesha upya
 b2ntvico	Milima
 b32jxb6t	Fungua kwa…
 b32mw63u	{notes} kwenye madokezo, {attachments} kwenye picha na faili, {versions} kwenye matoleo
+b3inqwbr	Bandika msimbo huu kwa wakala wako
 b3seg6c4	Jukumu lako la OwnWing halijumuishi faili zilizoshirikiwa.
 b45mwtu5	Mpe siri
 b4oaluf6	Soma kila kitu upya
@@ -1357,6 +1362,7 @@ dr5k2uzs	Folda ya {folder} ni ya programu yake: inabaki na jina lake na mahali p
 drbjbgdr	Kiungo hiki kinapokea faili tu.
 drfgc3q4	Imerejesha toleo kutoka {date}
 drn6jtk2	Jukumu jipya…
+drsvgl4o	Rudi kwenye terminali ambapo wakala anasubiri, kisha ubandike hapo. Inafanya kazi mara moja, ndani ya dakika tano zijazo.
 ds5byqh5	Tayari ni yako.
 dsc4i2ig	nambari ya siri
 dsdn5uc2	Programu {id} ipo tayari.
@@ -4075,6 +4081,7 @@ y4tdte2j	{host} · {n, plural, one {# mtu} other {# watu}}
 y4xrhuhb	Hii inahitaji kuingia upya.
 y5ebj6xb	Nakala kamili
 y5hktxe4	Kazi yake
+y5jiy5zc	Kwenye kompyuta nyingine (unabandika msimbo ndani yake)
 y5xgpef4	Imepigwa
 y6di4t2k	Hali ya mwanga au giza imewekwa mara moja kwa kila programu, katika akaunti yako ya OwnWing. Rangi ya lafudhi ya Files ni iris, pia kwenye iPhone.
 y6lfldno	Pata arifa kwenye simu hii?

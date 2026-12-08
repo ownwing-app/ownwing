@@ -23,6 +23,7 @@
   "ios.agents.runs": "Käivitused",
   "ios.agents.runs_app": "Rakenduses {host}",
   "ios.agents.runs_loopback": "Selles arvutis ({host})",
+  "ios.agents.runs_remote": "Teises arvutis (kleebid sinna koodi)",
   "ios.agents.save": "Salvesta",
   "ios.agents.title": "Ühendatud agendid",
   "ios.agents.touched": "Kasutatud",

@@ -55,6 +55,14 @@ gateway from OwnWing's `.env` when started in its folder (or `~/ownwing`); elsew
 `--url https://mcp.<domain>/mcp` or set `OWNWING_MCP_URL`. `npx ownwing mcp --logout` forgets the
 sign-in on that machine. The local certificate above applies here too (`NODE_EXTRA_CA_CERTS`).
 
+**An agent on another computer** (a server you reach over SSH, a machine with no screen): the
+browser can't come back to its loopback address. Run `npx ownwing mcp --login` in a terminal there:
+it prints an address to open in a browser on any device. After you sign in and connect the agent,
+OwnWing's page shows a code (`…#…`): paste it into the terminal. The code works once, within five
+minutes. The agent then shows on the consent page and in Connected agents as "On another
+computer". An agent that starts the bridge itself, with no terminal and no browser on its machine,
+answers that you need to run `npx ownwing mcp --login` there first.
+
 ## What an agent can and can't reach
 
 Can: everything you granted it, as you, with no extra approval: read and write in the apps you ticked,

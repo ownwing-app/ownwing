@@ -23,6 +23,7 @@
   "ios.agents.runs": "Ishga tushirishlar",
   "ios.agents.runs_app": "{host} ilovasida",
   "ios.agents.runs_loopback": "Ushbu kompyuterda ({host})",
+  "ios.agents.runs_remote": "Boshqa kompyuterda (unga kod joylaysiz)",
   "ios.agents.save": "Saqlash",
   "ios.agents.title": "Ulangan agentlar",
   "ios.agents.touched": "Tegilgan",

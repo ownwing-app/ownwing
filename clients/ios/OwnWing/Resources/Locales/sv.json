@@ -23,6 +23,7 @@
   "ios.agents.runs": "Körs",
   "ios.agents.runs_app": "I appen {host}",
   "ios.agents.runs_loopback": "På den här datorn ({host})",
+  "ios.agents.runs_remote": "På en annan dator (du klistrar in en kod i den)",
   "ios.agents.save": "Spara",
   "ios.agents.title": "Anslutna agenter",
   "ios.agents.touched": "Använd",

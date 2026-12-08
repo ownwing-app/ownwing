@@ -23,6 +23,7 @@
   "ios.agents.runs": "Inaendesha",
   "ios.agents.runs_app": "Katika programu {host}",
   "ios.agents.runs_loopback": "Kwenye kompyuta hii ({host})",
+  "ios.agents.runs_remote": "Kwenye kompyuta nyingine (unabandika msimbo ndani yake)",
   "ios.agents.save": "Hifadhi",
   "ios.agents.title": "Mawakala Walioungana",
   "ios.agents.touched": "Imeguswa",

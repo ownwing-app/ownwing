@@ -23,6 +23,7 @@
   "ios.agents.runs": "ເຮັດວຽກ",
   "ios.agents.runs_app": "ໃນແອັບ {host}",
   "ios.agents.runs_loopback": "ໃນຄອມພິວເຕີນີ້ ({host})",
+  "ios.agents.runs_remote": "ຢູ່ຄອມພິວເຕີອື່ນ (ທ່ານວາງລະຫັດໃສ່ມັນ)",
   "ios.agents.save": "ບັນທຶກ",
   "ios.agents.title": "ເອເຈັນທີ່ເຊື່ອມຕໍ່ແລ້ວ",
   "ios.agents.touched": "ໃຊ້ຫຼ້າສຸດ",
