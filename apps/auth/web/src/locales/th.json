@@ -91,6 +91,8 @@
   "activity.you.object": "คุณ",
   "activity.your_account": "บัญชีของคุณ",
   "activity.your_account.cap": "บัญชีของคุณ",
+  "agents.access.all": "แอปทั้งหมด",
+  "agents.access.mixed": "ผสม",
   "agents.access.off": "ปิด",
   "agents.access.read": "อ่าน",
   "agents.access.write": "อ่านและเขียน",

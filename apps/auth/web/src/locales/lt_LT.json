@@ -91,6 +91,8 @@
   "activity.you.object": "jūs",
   "activity.your_account": "jūsų paskyra",
   "activity.your_account.cap": "Jūsų paskyra",
+  "agents.access.all": "Visos programos",
+  "agents.access.mixed": "Mišri",
   "agents.access.off": "Išjungta",
   "agents.access.read": "Skaitymas",
   "agents.access.write": "Skaitymas ir rašymas",

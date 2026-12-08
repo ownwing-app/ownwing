@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "Gemengd",
   "ios.agents.access_off": "Uit",
   "ios.agents.access_read": "Lezen",
   "ios.agents.access_write": "Lezen en schrijven",
   "ios.agents.admin": "OwnWing beheren",
   "ios.agents.admin_footer": "Personen, rollen, uitnodigingen en app-wachtwoorden. Laat dit uit, tenzij je de agent vraagt OwnWing te beheren.",
   "ios.agents.admin_short": "OwnWing-beheerder",
+  "ios.agents.all_apps": "Alle apps",
   "ios.agents.apps_footer": "Lezen laat hem kijken en zoeken; lezen en schrijven laat hem ook wijzigen en verwijderen, als jij. Hij ziet nooit de Kluis, vergrendelde notities of andermans dingen.",
   "ios.agents.confirm": "Wijzig wat {name} mag doen",
   "ios.agents.connected": "Verbonden",

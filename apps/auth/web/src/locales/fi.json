@@ -91,6 +91,8 @@
   "activity.you.object": "sinä",
   "activity.your_account": "tilisi",
   "activity.your_account.cap": "Tilisi",
+  "agents.access.all": "Kaikki sovellukset",
+  "agents.access.mixed": "Sekoitettu",
   "agents.access.off": "Pois",
   "agents.access.read": "Lukeminen",
   "agents.access.write": "Lukeminen ja kirjoittaminen",

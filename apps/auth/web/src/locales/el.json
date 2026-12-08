@@ -91,6 +91,8 @@
   "activity.you.object": "εσείς",
   "activity.your_account": "ο λογαριασμός σας",
   "activity.your_account.cap": "Ο λογαριασμός σας",
+  "agents.access.all": "Όλες οι εφαρμογές",
+  "agents.access.mixed": "Μικτό",
   "agents.access.off": "Ανενεργό",
   "agents.access.read": "Ανάγνωση",
   "agents.access.write": "Ανάγνωση και εγγραφή",

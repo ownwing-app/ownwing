@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "ئارىلاشما",
   "ios.agents.access_off": "ئۆچۈرۈلگەن",
   "ios.agents.access_read": "ئوقۇش",
   "ios.agents.access_write": "ئوقۇش ۋە يېزىش",
   "ios.agents.admin": "OwnWing نى باشقۇرۇش",
   "ios.agents.admin_footer": "ئادەملەر، روللار، تەكلىپلەر ۋە ئەپ پارولى. ئاگېنتقا OwnWing نى باشقۇرۇشنى بۇيرۇمىسىڭىز ئۇنى تاقاق قالدۇرۇڭ.",
   "ios.agents.admin_short": "OwnWing باشقۇرغۇچىسى",
+  "ios.agents.all_apps": "ھەممە ئەپلەر",
   "ios.agents.apps": "ئەپلەر",
   "ios.agents.apps_footer": "«ئوقۇش» ئىجازىتى ئۇنىڭغا كۆرۈش ۋە ئىزدەشكە يول قويىدۇ؛ «ئوقۇش ۋە يېزىش» ئۇنىڭغا ئۆزگەرتىش ۋە ئۆچۈرۈشكىمۇ يول قويىدۇ، سىزنىڭ نامىڭىزدا. ئۇ ساندۇقنى، قۇلۇپلانغان خاتىرىلەرنى ياكى باشقىلارنىڭ ھېچنېمىسىنى ھەرگىز كۆرمەيدۇ.",
   "ios.agents.confirm": "{name} نېمە قىلالايدۇ، ئۆزگەرت",

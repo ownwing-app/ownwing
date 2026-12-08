@@ -91,6 +91,8 @@
   "activity.you.object": "zu",
   "activity.your_account": "zure kontua",
   "activity.your_account.cap": "Zure kontua",
+  "agents.access.all": "Aplikazio guztiak",
+  "agents.access.mixed": "Nahasia",
   "agents.access.off": "Itzalita",
   "agents.access.read": "Irakurri",
   "agents.access.write": "Irakurri eta idatzi",

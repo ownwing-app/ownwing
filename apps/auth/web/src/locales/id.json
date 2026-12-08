@@ -91,6 +91,8 @@
   "activity.you.object": "Anda",
   "activity.your_account": "akun Anda",
   "activity.your_account.cap": "Akun Anda",
+  "agents.access.all": "Semua aplikasi",
+  "agents.access.mixed": "Campuran",
   "agents.access.off": "Mati",
   "agents.access.read": "Baca",
   "agents.access.write": "Baca dan tulis",

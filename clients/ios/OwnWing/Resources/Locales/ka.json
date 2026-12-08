@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "შერეული",
   "ios.agents.access_off": "გამორთული",
   "ios.agents.access_read": "კითხვა",
   "ios.agents.access_write": "წაკითხვა და ჩაწერა",
   "ios.agents.admin": "OwnWing-ის ადმინისტრირება",
   "ios.agents.admin_footer": "ადამიანები, როლები, მოსაწვევები და აპის პაროლები. გამორთულად დატოვეთ, თუ არ სთხოვთ აგენტს OwnWing-ის მართვას.",
   "ios.agents.admin_short": "OwnWing-ის ადმინისტრატორი",
+  "ios.agents.all_apps": "ყველა აპი",
   "ios.agents.apps": "აპები",
   "ios.agents.apps_footer": "კითხვა საშუალებას აძლევს მხოლოდ ნახოს და მოძებნოს; კითხვა და ჩაწერა ასევე საშუალებას აძლევს შეცვალოს და წაშალოს, შენი სახელით. ის არასდროს ხედავს სეიფს, ჩაკეტილ შენიშვნებს და სხვისთა ნივთებს.",
   "ios.agents.confirm": "შეცვალეთ, რა შეუძლია {name}-ს",

@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "Blandet",
   "ios.agents.access_off": "Fra",
   "ios.agents.access_read": "Læs",
   "ios.agents.access_write": "Læs og skriv",
   "ios.agents.admin": "Administrer OwnWing",
   "ios.agents.admin_footer": "Personer, roller, invitationer og app-adgangskoder. Lad den være slukket, medmindre du beder agenten om at administrere OwnWing.",
   "ios.agents.admin_short": "OwnWing-administrator",
+  "ios.agents.all_apps": "Alle apps",
   "ios.agents.apps_footer": "Læs lader den se og søge; læs og skriv lader den også ændre og slette, som dig. Den ser aldrig Hvælvingen, låste noter eller andres ting.",
   "ios.agents.confirm": "Skift, hvad {name} må",
   "ios.agents.connected": "Forbundet",

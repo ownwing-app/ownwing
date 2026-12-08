@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "Hỗn hợp",
   "ios.agents.access_off": "Tắt",
   "ios.agents.access_read": "Đọc",
   "ios.agents.access_write": "Đọc và ghi",
   "ios.agents.admin": "Quản trị OwnWing",
   "ios.agents.admin_footer": "Người dùng, vai trò, lời mời và mật khẩu ứng dụng. Hãy tắt quyền này trừ khi bạn yêu cầu tác nhân quản lý OwnWing.",
   "ios.agents.admin_short": "Quản trị viên OwnWing",
+  "ios.agents.all_apps": "Tất cả ứng dụng",
   "ios.agents.apps": "Ứng dụng",
   "ios.agents.apps_footer": "Quyền đọc cho phép tác nhân xem và tìm kiếm; quyền đọc và ghi cho phép nó thay đổi và xóa, như bạn. Nó không bao giờ thấy Kho bảo mật, ghi chú đã khóa hay thứ của người khác.",
   "ios.agents.confirm": "Thay đổi những gì {name} được làm",

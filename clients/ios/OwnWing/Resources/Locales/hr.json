@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "Mješovito",
   "ios.agents.access_off": "Isključeno",
   "ios.agents.access_read": "Čitanje",
   "ios.agents.access_write": "Čitanje i pisanje",
   "ios.agents.admin": "Upravljaj OwnWingom",
   "ios.agents.admin_footer": "Osobe, uloge, pozivnice i lozinke aplikacija. Ostavi isključeno osim ako agenta ne zamoliš da upravlja OwnWingom.",
   "ios.agents.admin_short": "OwnWing administrator",
+  "ios.agents.all_apps": "Sve aplikacije",
   "ios.agents.apps": "Aplikacije",
   "ios.agents.apps_footer": "Čitanje mu omogućuje pregledavanje i pretraživanje; čitanje i pisanje omogućuje i izmjene i brisanje, kao vi. Nikad ne vidi Trezor, zaključane bilješke ni tuđe stvari.",
   "ios.agents.confirm": "Promijeni što {name} smije raditi",

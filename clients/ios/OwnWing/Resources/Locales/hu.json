@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "Vegyes",
   "ios.agents.access_off": "Ki",
   "ios.agents.access_read": "Olvasás",
   "ios.agents.access_write": "Olvasás és írás",
   "ios.agents.admin": "OwnWing kezelése",
   "ios.agents.admin_footer": "Személyek, szerepkörök, meghívók és alkalmazásjelszavak. Hagyd kikapcsolva, hacsak nem kéred az ügynöktől, hogy kezelje az OwnWinget.",
   "ios.agents.admin_short": "OwnWing-rendszergazda",
+  "ios.agents.all_apps": "Minden alkalmazás",
   "ios.agents.apps": "Alkalmazások",
   "ios.agents.apps_footer": "Az olvasás engedi nézni és keresni; az olvasás és írás engedi módosítani és törölni is, az Ön nevében. Soha nem látja a Széfet, a zárolt jegyzeteket vagy mások dolgait.",
   "ios.agents.confirm": "{name} lehetőségeinek módosítása",

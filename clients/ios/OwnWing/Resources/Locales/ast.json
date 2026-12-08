@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "Mestu",
   "ios.agents.access_off": "Desactivada",
   "ios.agents.access_read": "Lleer",
   "ios.agents.access_write": "Lleer y escribir",
   "ios.agents.admin": "Alministrar OwnWing",
   "ios.agents.admin_footer": "Persones, perfiles, invitaciones y contraseñes d'aplicaciones. Déjalo desactiváu a menos que-y pidas al agente que xestione OwnWing.",
   "ios.agents.admin_short": "Alministrador de OwnWing",
+  "ios.agents.all_apps": "Toles aplicaciones",
   "ios.agents.apps": "Aplicaciones",
   "ios.agents.apps_footer": "Lleer permítei-y mirar y buscar; lleer y escribir permítei-y tamién cambiar y borrar, como tu. Nunca ve la Caxa fuerte, les notes bloquiaes nin les coses de los demás.",
   "ios.agents.confirm": "Cambia lo que {name} puede facer",

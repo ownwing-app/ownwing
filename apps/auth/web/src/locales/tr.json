@@ -91,6 +91,8 @@
   "activity.you.object": "siz",
   "activity.your_account": "hesabınız",
   "activity.your_account.cap": "Hesabınız",
+  "agents.access.all": "Tüm uygulamalar",
+  "agents.access.mixed": "Karışık",
   "agents.access.off": "Kapalı",
   "agents.access.read": "Oku",
   "agents.access.write": "Oku ve yaz",

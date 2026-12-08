@@ -91,6 +91,8 @@
   "activity.you.object": "вы",
   "activity.your_account": "ваш уліковы запіс",
   "activity.your_account.cap": "Ваш уліковы запіс",
+  "agents.access.all": "Усе праграмы",
+  "agents.access.mixed": "Змешаны",
   "agents.access.off": "Выключана",
   "agents.access.read": "Чытанне",
   "agents.access.write": "Чытанне і запіс",

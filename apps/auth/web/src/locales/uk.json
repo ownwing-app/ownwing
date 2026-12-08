@@ -91,6 +91,8 @@
   "activity.you.object": "ви",
   "activity.your_account": "ваш обліковий запис",
   "activity.your_account.cap": "Ваш обліковий запис",
+  "agents.access.all": "Усі застосунки",
+  "agents.access.mixed": "Змішано",
   "agents.access.off": "Вимкнено",
   "agents.access.read": "Читання",
   "agents.access.write": "Читання й запис",

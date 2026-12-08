@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "Mišri",
   "ios.agents.access_off": "Išjungta",
   "ios.agents.access_read": "Skaitymas",
   "ios.agents.access_write": "Skaityti ir rašyti",
   "ios.agents.admin": "Administruoti OwnWing",
   "ios.agents.admin_footer": "Žmonės, vaidmenys, kvietimai ir programų slaptažodžiai. Palikite išjungtą, nebent prašote agento tvarkyti OwnWing.",
   "ios.agents.admin_short": "OwnWing administratorius",
+  "ios.agents.all_apps": "Visos programos",
   "ios.agents.apps": "Programėlės",
   "ios.agents.apps_footer": "Skaitymas leidžia tik žiūrėti ir ieškoti; skaitymas ir rašymas leidžia ir keisti bei trinti jūsų vardu. Jis niekada nemato Saugyklos, užrakintų pastabų ar kitų asmenų daiktų.",
   "ios.agents.confirm": "Pakeisti, ką {name} gali daryti",

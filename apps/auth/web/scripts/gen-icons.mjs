@@ -16,6 +16,8 @@ const MAP = {
   MagnifyingGlass: "magnifer", SidebarCollapse: "panel-left-close", SidebarExpand: "panel-left-open",
   SignOut: "logout-2", ArrowUpRight: "arrow-right-up", X: "close", DotsThree: "menu-dots",
   CaretRight: "alt-arrow-right", CaretLeft: "alt-arrow-left",
+  // a code block's copy button (the agent's code page)
+  Copy: "copy", CopyDone: "check-circle",
 };
 // plain aliases point at another icon; aliases that flip or rotate are not used here
 const body = (n) => {

@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "Gemischt",
   "ios.agents.access_off": "Aus",
   "ios.agents.access_read": "Lesen",
   "ios.agents.access_write": "Lesen und schreiben",
   "ios.agents.admin": "OwnWing verwalten",
   "ios.agents.admin_footer": "Personen, Rollen, Einladungen und App-Passwörter. Lassen Sie das aus, außer Sie bitten den Agenten, OwnWing zu verwalten.",
   "ios.agents.admin_short": "OwnWing-Administrator",
+  "ios.agents.all_apps": "Alle Apps",
   "ios.agents.apps_footer": "„Lesen“ erlaubt ihm das Ansehen und Suchen; „Lesen und Schreiben“ erlaubt ihm auch das Ändern und Löschen, und zwar in Ihrem Namen. Er sieht nie den Tresor, gesperrte Notizen oder die Dinge anderer.",
   "ios.agents.confirm": "Ändere, was {name} darf",
   "ios.agents.connected": "Verbunden",

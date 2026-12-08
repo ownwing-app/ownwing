@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "Segatud",
   "ios.agents.access_off": "Väljas",
   "ios.agents.access_read": "Lugemine",
   "ios.agents.access_write": "Lugemine ja kirjutamine",
   "ios.agents.admin": "OwnWing haldamine",
   "ios.agents.admin_footer": "Inimesed, rollid, kutsed ja rakenduste paroolid. Jäta välja, kui just ei palu agendil OwnWingit hallata.",
   "ios.agents.admin_short": "OwnWingi administraator",
+  "ios.agents.all_apps": "Kõik rakendused",
   "ios.agents.apps": "Rakendused",
   "ios.agents.apps_footer": "Lugemisõigusega saab ta vaadata ja otsida; lugemis- ja kirjutamisõigusega ka muuta ja kustutada, sinu nimel. Ta ei näe kunagi seifi, lukustatud märkmeid ega kellegi teise asju.",
   "ios.agents.confirm": "Muuda, mida {name} tohib teha",

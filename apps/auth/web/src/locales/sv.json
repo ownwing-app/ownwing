@@ -91,6 +91,8 @@
   "activity.you.object": "du",
   "activity.your_account": "ditt konto",
   "activity.your_account.cap": "Ditt konto",
+  "agents.access.all": "Alla appar",
+  "agents.access.mixed": "Blandat",
   "agents.access.off": "Av",
   "agents.access.read": "Läsa",
   "agents.access.write": "Läsa och skriva",

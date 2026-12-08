@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "Misto",
   "ios.agents.access_off": "Disattivo",
   "ios.agents.access_read": "Lettura",
   "ios.agents.access_write": "Lettura e scrittura",
   "ios.agents.admin": "Amministra OwnWing",
   "ios.agents.admin_footer": "Persone, ruoli, inviti e password delle app. Lascialo disattivato a meno che non chieda all'agente di gestire OwnWing.",
   "ios.agents.admin_short": "Amministratore OwnWing",
+  "ios.agents.all_apps": "Tutte le app",
   "ios.agents.apps": "App",
   "ios.agents.apps_footer": "La sola lettura gli permette di consultare e cercare; lettura e scrittura gli permette anche di modificare ed eliminare, come te. Non vede mai la Cassaforte, le note bloccate né le cose di altri.",
   "ios.agents.confirm": "Cambia cosa può fare {name}",

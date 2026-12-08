@@ -91,6 +91,8 @@
   "activity.you.object": "du",
   "activity.your_account": "kontoen din",
   "activity.your_account.cap": "Kontoen din",
+  "agents.access.all": "Alle apper",
+  "agents.access.mixed": "Blandet",
   "agents.access.off": "Av",
   "agents.access.read": "Les",
   "agents.access.write": "Les og skriv",

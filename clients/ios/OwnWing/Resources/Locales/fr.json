@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "Mixte",
   "ios.agents.access_off": "Désactivée",
   "ios.agents.access_read": "Lecture",
   "ios.agents.access_write": "Lecture et écriture",
   "ios.agents.admin": "Administrer OwnWing",
   "ios.agents.admin_footer": "Personnes, rôles, invitations et mots de passe d’application. Laissez désactivé, sauf si vous demandez à l’agent de gérer OwnWing.",
   "ios.agents.admin_short": "Administrateur OwnWing",
+  "ios.agents.all_apps": "Toutes les apps",
   "ios.agents.apps": "Applications",
   "ios.agents.apps_footer": "La lecture lui permet de consulter et de rechercher ; la lecture et l'écriture lui permettent aussi de modifier et de supprimer, en votre nom. Il ne voit jamais le Coffre, les notes verrouillées ni les éléments d'autrui.",
   "ios.agents.confirm": "Modifier ce que {name} peut faire",

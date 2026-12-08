@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "혼합",
   "ios.agents.access_off": "끔",
   "ios.agents.access_read": "읽기",
   "ios.agents.access_write": "읽기 및 쓰기",
   "ios.agents.admin": "OwnWing 관리",
   "ios.agents.admin_footer": "사람, 역할, 초대, 앱 암호. 에이전트에게 OwnWing 관리를 요청하지 않는다면 끄세요.",
   "ios.agents.admin_short": "OwnWing 관리자",
+  "ios.agents.all_apps": "모든 앱",
   "ios.agents.apps": "앱",
   "ios.agents.apps_footer": "읽기는 보고 검색만 할 수 있게 합니다. 읽기 및 쓰기는 본인 대신 변경과 삭제도 할 수 있게 합니다. 보관함, 잠긴 메모, 다른 사람의 항목은 절대 볼 수 없습니다.",
   "ios.agents.confirm": "{name}이(가) 할 수 있는 작업 바꾸기",

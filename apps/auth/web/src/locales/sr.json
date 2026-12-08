@@ -91,6 +91,8 @@
   "activity.you.object": "ви",
   "activity.your_account": "ваш налог",
   "activity.your_account.cap": "Ваш налог",
+  "agents.access.all": "Све апликације",
+  "agents.access.mixed": "Мешовито",
   "agents.access.off": "Искључено",
   "agents.access.read": "Читање",
   "agents.access.write": "Читање и писање",

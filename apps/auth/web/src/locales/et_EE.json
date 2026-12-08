@@ -91,6 +91,8 @@
   "activity.you.object": "sina",
   "activity.your_account": "sinu konto",
   "activity.your_account.cap": "Sinu konto",
+  "agents.access.all": "Kõik rakendused",
+  "agents.access.mixed": "Segatud",
   "agents.access.off": "Väljas",
   "agents.access.read": "Lugemine",
   "agents.access.write": "Lugemine ja kirjutamine",

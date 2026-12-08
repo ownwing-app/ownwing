@@ -90,6 +90,8 @@
   "activity.you.object": "je",
   "activity.your_account": "je account",
   "activity.your_account.cap": "Je account",
+  "agents.access.all": "Alle apps",
+  "agents.access.mixed": "Gemengd",
   "agents.access.off": "Uit",
   "agents.access.read": "Lezen",
   "agents.access.write": "Lezen en schrijven",

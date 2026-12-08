@@ -91,6 +91,8 @@
   "activity.you.object": "вие",
   "activity.your_account": "вашия акаунт",
   "activity.your_account.cap": "Вашият акаунт",
+  "agents.access.all": "Всички приложения",
+  "agents.access.mixed": "Смесено",
   "agents.access.off": "Изключено",
   "agents.access.read": "Четене",
   "agents.access.write": "Четене и запис",

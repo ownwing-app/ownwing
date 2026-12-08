@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "Mešano",
   "ios.agents.access_off": "Izklop",
   "ios.agents.access_read": "Branje",
   "ios.agents.access_write": "Branje in pisanje",
   "ios.agents.admin": "Upravljajte OwnWing",
   "ios.agents.admin_footer": "Osebe, vloge, povabila in gesla za aplikacije. Pustite izključeno, razen če agenta prosite, naj upravlja OwnWing.",
   "ios.agents.admin_short": "Skrbnik OwnWing",
+  "ios.agents.all_apps": "Vse aplikacije",
   "ios.agents.apps": "Aplikacije",
   "ios.agents.apps_footer": "Branje mu omogoča ogled in iskanje; branje in pisanje mu omogoča tudi spreminjanje in brisanje, kot vam. Nikoli ne vidi Trezorja, zaklenjenih opomb ali tuje vsebine.",
   "ios.agents.confirm": "Spremeni, kaj sme {name} početi",

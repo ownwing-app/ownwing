@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "ترکیبی",
   "ios.agents.access_off": "خاموش",
   "ios.agents.access_read": "خواندن",
   "ios.agents.access_write": "خواندن و نوشتن",
   "ios.agents.admin": "مدیریت OwnWing",
   "ios.agents.admin_footer": "افراد، نقش‌ها، دعوت‌ها و رمزهای برنامه. اگر از عامل نخواسته‌اید OwnWing را مدیریت کند، خاموش بگذارید.",
   "ios.agents.admin_short": "مدیر OwnWing",
+  "ios.agents.all_apps": "همه برنامه‌ها",
   "ios.agents.apps": "برنامه‌ها",
   "ios.agents.apps_footer": "«خواندن» به آن اجازه می‌دهد نگاه کند و جست‌وجو کند؛ «خواندن و نوشتن» به آن اجازه می‌دهد به‌جای شما تغییر دهد و حذف کند. هرگز گاوصندوق، یادداشت‌های قفل‌شده یا چیزهای دیگران را نمی‌بیند.",
   "ios.agents.confirm": "تغییر آنچه {name} می‌تواند انجام دهد",

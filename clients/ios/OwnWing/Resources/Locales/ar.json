@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "مختلط",
   "ios.agents.access_off": "إيقاف",
   "ios.agents.access_read": "قراءة",
   "ios.agents.access_write": "قراءة وكتابة",
   "ios.agents.admin": "إدارة OwnWing",
   "ios.agents.admin_footer": "الأشخاص والأدوار والدعوات وكلمات مرور التطبيقات. اتركه معطّلاً ما لم تطلب من الوكيل إدارة OwnWing.",
   "ios.agents.admin_short": "مشرف OwnWing",
+  "ios.agents.all_apps": "كل التطبيقات",
   "ios.agents.apps": "التطبيقات",
   "ios.agents.apps_footer": "تتيح القراءة للوكيل أن يتصفح ويبحث؛ وتتيح القراءة والكتابة له أن يغيّر ويحذف أيضاً، بصفتك أنت. لا يرى أبداً الخزنة ولا الملاحظات المقفلة ولا أشياء غيرك.",
   "ios.agents.confirm": "غيّر ما يستطيع {name} فعله",

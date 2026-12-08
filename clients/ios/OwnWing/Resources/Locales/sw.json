@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "Mchanganyiko",
   "ios.agents.access_off": "Imezimwa",
   "ios.agents.access_read": "Soma",
   "ios.agents.access_write": "Soma na Andika",
   "ios.agents.admin": "Simamia OwnWing",
   "ios.agents.admin_footer": "Watu, majukumu, mialiko na nenosiri za programu. Iache imezimwa isipokuwa umemwomba wakala asimamie OwnWing.",
   "ios.agents.admin_short": "Msimamizi wa OwnWing",
+  "ios.agents.all_apps": "Programu zote",
   "ios.agents.apps": "Programu",
   "ios.agents.apps_footer": "Soma inamruhusu kutazama na kutafuta; soma na uandike inamruhusu kubadilisha na kufuta pia, kama wewe. Haioni kamwe Vault, madokezo yaliyofungwa wala vitu vya mtu mwingine.",
   "ios.agents.confirm": "Badilisha kile {name} anachoweza kufanya",

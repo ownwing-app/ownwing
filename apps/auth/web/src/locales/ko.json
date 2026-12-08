@@ -91,6 +91,8 @@
   "activity.you.object": "회원님",
   "activity.your_account": "회원님의 계정",
   "activity.your_account.cap": "내 계정",
+  "agents.access.all": "모든 앱",
+  "agents.access.mixed": "혼합",
   "agents.access.off": "끔",
   "agents.access.read": "읽기",
   "agents.access.write": "읽기 및 쓰기",

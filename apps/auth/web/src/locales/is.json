@@ -91,6 +91,8 @@
   "activity.you.object": "þú",
   "activity.your_account": "aðganginn þinn",
   "activity.your_account.cap": "Aðgangurinn þinn",
+  "agents.access.all": "Öll forrit",
+  "agents.access.mixed": "Blandað",
   "agents.access.off": "Slökkt",
   "agents.access.read": "Lesa",
   "agents.access.write": "Lesa og skrifa",

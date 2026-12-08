@@ -91,6 +91,8 @@
   "activity.you.object": "თქვენ",
   "activity.your_account": "თქვენი ანგარიში",
   "activity.your_account.cap": "თქვენი ანგარიში",
+  "agents.access.all": "ყველა აპი",
+  "agents.access.mixed": "შერეული",
   "agents.access.off": "გამორთული",
   "agents.access.read": "კითხვა",
   "agents.access.write": "კითხვა და ჩაწერა",

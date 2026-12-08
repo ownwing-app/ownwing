@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "ผสม",
   "ios.agents.access_off": "ปิด",
   "ios.agents.access_read": "อ่าน",
   "ios.agents.access_write": "อ่านและเขียน",
   "ios.agents.admin": "ดูแล OwnWing",
   "ios.agents.admin_footer": "บุคคล บทบาท คำเชิญ และรหัสผ่านของแอป ปล่อยให้ปิดไว้ เว้นแต่คุณจะขอให้เอเจนต์จัดการ OwnWing",
   "ios.agents.admin_short": "ผู้ดูแล OwnWing",
+  "ios.agents.all_apps": "แอปทั้งหมด",
   "ios.agents.apps": "แอป",
   "ios.agents.apps_footer": "อ่านทำให้เอเจนต์ดูและค้นหาได้; อ่านและเขียนทำให้เปลี่ยนและลบได้ด้วย ในฐานะคุณ เอเจนต์ไม่เห็น Vault โน้ตที่ล็อก หรือสิ่งของของคนอื่นเลย",
   "ios.agents.confirm": "เปลี่ยนสิ่งที่ {name} ทำได้",

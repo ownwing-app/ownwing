@@ -91,6 +91,8 @@
   "activity.you.object": "tu",
   "activity.your_account": "contul tău",
   "activity.your_account.cap": "Contul tău",
+  "agents.access.all": "Toate aplicațiile",
+  "agents.access.mixed": "Mixt",
   "agents.access.off": "Dezactivat",
   "agents.access.read": "Citire",
   "agents.access.write": "Citire și scriere",

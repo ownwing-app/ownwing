@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "Aralash",
   "ios.agents.access_off": "O'chiq",
   "ios.agents.access_read": "Ko‘rish",
   "ios.agents.access_write": "Oʻqish va yozish",
   "ios.agents.admin": "OwnWing ni boshqarish",
   "ios.agents.admin_footer": "Odamlar, rollar, takliflar va ilova parollari. Agentdan OwnWing ni boshqarishni so‘ramasangiz, buni o‘chirib qo‘ying.",
   "ios.agents.admin_short": "OwnWing administratori",
+  "ios.agents.all_apps": "Barcha ilovalar",
   "ios.agents.apps": "Ilovalar",
   "ios.agents.apps_footer": "Ko‘rish — qidirish va ko‘rishga imkon beradi; ko‘rish va yozish — siz kabi o‘zgartirish va o‘chirishga ham. U hech qachon Seyf, qulflangan eslatmalar yoki boshqalarning narsalarini ko‘rmaydi.",
   "ios.agents.confirm": "{name} nima qila olishini oʻzgartirish",

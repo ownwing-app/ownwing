@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "混合",
   "ios.agents.access_off": "關閉",
   "ios.agents.access_read": "讀取",
   "ios.agents.access_write": "讀取同寫入",
   "ios.agents.admin": "管理 OwnWing",
   "ios.agents.admin_footer": "人員、角色、邀請及應用程式密碼。除非你要求代理程式管理 OwnWing，否則請保持關閉。",
   "ios.agents.admin_short": "OwnWing 管理員",
+  "ios.agents.all_apps": "所有應用程式",
   "ios.agents.apps": "應用程式",
   "ios.agents.apps_footer": "「讀取」讓它可以查看及搜尋；「讀取及寫入」則同時允許它以你的身分更改及刪除。它永遠看不到保險庫、上鎖的備忘錄，或其他人的東西。",
   "ios.agents.confirm": "更改 {name} 可以做嘅嘢",

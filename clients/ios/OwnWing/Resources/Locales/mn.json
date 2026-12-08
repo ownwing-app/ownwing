@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "Холимог",
   "ios.agents.access_off": "Унтраалттай",
   "ios.agents.access_read": "Унших",
   "ios.agents.access_write": "Унших ба бичих",
   "ios.agents.admin": "OwnWing-ийг удирдах",
   "ios.agents.admin_footer": "Хүмүүс, эрх, урилга, аппын нууц үг. Агентаас OwnWing-ийг удирдахыг хүсэхгүй бол унтраалттай үлдээгээрэй.",
   "ios.agents.admin_short": "OwnWing админ",
+  "ios.agents.all_apps": "Бүх апп",
   "ios.agents.apps": "Аппууд",
   "ios.agents.apps_footer": "Унших нь хайж, харах боломжтой болгодог; унших ба бичих нь мөн таны нэрийн өмнөөс өөрчлөх, устгах боломж олгодог. Энэ нь Vault, түгжээтэй тэмдэглэл болон бусдын зүйлийг хэзээ ч харахгүй.",
   "ios.agents.confirm": "{name}-ийн юу хийж болохыг өөрчлөх",

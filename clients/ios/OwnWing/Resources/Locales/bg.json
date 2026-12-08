@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "Смесено",
   "ios.agents.access_off": "Изключено",
   "ios.agents.access_read": "Четене",
   "ios.agents.access_write": "Четене и запис",
   "ios.agents.admin": "Администриране на OwnWing",
   "ios.agents.admin_footer": "Хора, роли, покани и пароли за приложения. Оставете изключено, освен ако не искате агентът да управлява OwnWing.",
   "ios.agents.admin_short": "Администратор на OwnWing",
+  "ios.agents.all_apps": "Всички приложения",
   "ios.agents.apps": "Приложения",
   "ios.agents.apps_footer": "Четенето позволява да разглежда и търси; четенето и записът позволяват и да променя и изтрива, като вас. Никога не вижда Трезора, заключените бележки или нещата на другите.",
   "ios.agents.confirm": "Промени какво може да прави {name}",

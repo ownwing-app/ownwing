@@ -91,6 +91,8 @@
   "activity.you.object": "أنت",
   "activity.your_account": "حسابك",
   "activity.your_account.cap": "حسابك",
+  "agents.access.all": "كل التطبيقات",
+  "agents.access.mixed": "مختلط",
   "agents.access.off": "إيقاف",
   "agents.access.read": "قراءة",
   "agents.access.write": "قراءة وكتابة",

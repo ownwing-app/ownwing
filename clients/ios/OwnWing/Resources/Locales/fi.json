@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "Sekoitettu",
   "ios.agents.access_off": "Pois",
   "ios.agents.access_read": "Lukeminen",
   "ios.agents.access_write": "Lukeminen ja kirjoittaminen",
   "ios.agents.admin": "Hallinnoi OwnWingia",
   "ios.agents.admin_footer": "Ihmiset, roolit, kutsut ja sovellussalasanat. Jätä pois päältä, ellet pyydä agenttia hallinnoimaan OwnWingia.",
   "ios.agents.admin_short": "OwnWingin ylläpitäjä",
+  "ios.agents.all_apps": "Kaikki sovellukset",
   "ios.agents.apps": "Sovellukset",
   "ios.agents.apps_footer": "Lukeminen antaa katsella ja hakea; lukeminen ja kirjoittaminen antavat myös muuttaa ja poistaa sinun nimissäsi. Se ei koskaan näe Holvia, lukittuja muistiinpanoja eikä kenenkään muun asioita.",
   "ios.agents.confirm": "Muuta, mitä {name} saa tehdä",

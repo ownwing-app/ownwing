@@ -91,6 +91,8 @@
   "activity.you.object": "شما",
   "activity.your_account": "حساب شما",
   "activity.your_account.cap": "حساب شما",
+  "agents.access.all": "همه برنامه‌ها",
+  "agents.access.mixed": "ترکیبی",
   "agents.access.off": "خاموش",
   "agents.access.read": "خواندن",
   "agents.access.write": "خواندن و نوشتن",

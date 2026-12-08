@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "ປະສົມ",
   "ios.agents.access_off": "ປິດ",
   "ios.agents.access_read": "ອ່ານ",
   "ios.agents.access_write": "ອ່ານ ແລະ ຂຽນ",
   "ios.agents.admin": "ຈັດການ OwnWing",
   "ios.agents.admin_footer": "ຜູ້ຄົນ, ບົດບາດ, ການເຊີນ ແລະ ລະຫັດຜ່ານແອັບ. ປິດໄວ້ ຖ້າທ່ານບໍ່ໄດ້ຂໍໃຫ້ຕົວແທນຈັດການ OwnWing.",
   "ios.agents.admin_short": "ຜູ້ດູແລ OwnWing",
+  "ios.agents.all_apps": "ທຸກແອັບ",
   "ios.agents.apps": "ແອັບ",
   "ios.agents.apps_footer": "ອ່ານ ໃຫ້ມັນເບິ່ງ ແລະ ຄົ້ນຫາໄດ້; ອ່ານ ແລະ ຂຽນ ໃຫ້ມັນປ່ຽນ ແລະ ລຶບໄດ້ເຊັ່ນກັນ ໃນນາມຂອງທ່ານ. ມັນບໍ່ເຫັນ ຕູ້ເຊັບ, ບັນທຶກທີ່ລັອກ ຫຼື ສິ່ງຂອງຂອງຄົນອື່ນ.",
   "ios.agents.confirm": "ປ່ຽນສິ່ງທີ່ {name} ສາມາດເຮັດໄດ້",

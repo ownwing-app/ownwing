@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "Змішано",
   "ios.agents.access_off": "Вимкнено",
   "ios.agents.access_read": "Читання",
   "ios.agents.access_write": "Читання та запис",
   "ios.agents.admin": "Керування OwnWing",
   "ios.agents.admin_footer": "Люди, ролі, запрошення й паролі застосунків. Залиште вимкненим, якщо ви не просите агента керувати OwnWing.",
   "ios.agents.admin_short": "Адміністратор OwnWing",
+  "ios.agents.all_apps": "Усі застосунки",
   "ios.agents.apps": "Застосунки",
   "ios.agents.apps_footer": "«Читання» дозволяє переглядати й шукати; «читання й запис» дозволяє також змінювати і видаляти від вашого імені. Сховища, заблоковані нотатки та чужі речі він ніколи не бачить.",
   "ios.agents.confirm": "Змінити, що {name} може робити",

@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "Mixed",
   "ios.agents.access_off": "Off",
   "ios.agents.access_read": "Read",
   "ios.agents.access_write": "Read and Write",
   "ios.agents.admin": "Administer OwnWing",
   "ios.agents.admin_footer": "People, roles, invitations and app passwords. Leave it off unless you ask the agent to manage OwnWing.",
   "ios.agents.admin_short": "OwnWing admin",
+  "ios.agents.all_apps": "All Apps",
   "ios.agents.apps": "Apps",
   "ios.agents.apps_footer": "Read lets it look and search; read and write lets it change and delete too, as you. It never sees the Vault, locked notes or anyone else's things.",
   "ios.agents.confirm": "Change what {name} may do",

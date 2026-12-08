@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "Barrejat",
   "ios.agents.access_off": "Desactivat",
   "ios.agents.access_read": "Lectura",
   "ios.agents.access_write": "Lectura i escriptura",
   "ios.agents.admin": "Administrar OwnWing",
   "ios.agents.admin_footer": "Persones, rols, invitacions i contrasenyes d'aplicacions. Deixeu-ho desactivat tret que vulgueu que l'agent gestioni OwnWing.",
   "ios.agents.admin_short": "Administrador d'OwnWing",
+  "ios.agents.all_apps": "Totes les aplicacions",
   "ios.agents.apps": "Aplicacions",
   "ios.agents.apps_footer": "La lectura li permet mirar i cercar; la lectura i escriptura també li permeten canviar i suprimir, com a vosaltres. Mai no veu la Caixa forta, les notes bloquejades ni les coses d'altres persones.",
   "ios.agents.confirm": "Canvia què pot fer {name}",

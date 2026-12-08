@@ -91,6 +91,8 @@
   "activity.you.object": "vy",
   "activity.your_account": "váš účet",
   "activity.your_account.cap": "Váš účet",
+  "agents.access.all": "Všechny aplikace",
+  "agents.access.mixed": "Smíšené",
   "agents.access.off": "Vypnuto",
   "agents.access.read": "Čtení",
   "agents.access.write": "Čtení a zápis",

@@ -91,6 +91,8 @@
   "activity.you.object": "你",
   "activity.your_account": "你的帳戶",
   "activity.your_account.cap": "你的帳戶",
+  "agents.access.all": "所有應用程式",
+  "agents.access.mixed": "混合",
   "agents.access.off": "關閉",
   "agents.access.read": "讀取",
   "agents.access.write": "讀取及寫入",

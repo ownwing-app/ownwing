@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "Мешовито",
   "ios.agents.access_off": "Искључено",
   "ios.agents.access_read": "Читање",
   "ios.agents.access_write": "Читање и писање",
   "ios.agents.admin": "Управљајте OwnWing-ом",
   "ios.agents.admin_footer": "Особе, улоге, позивнице и лозинке за апликације. Оставите искључено осим ако агента не замолите да управља OwnWing.",
   "ios.agents.admin_short": "OwnWing администратор",
+  "ios.agents.all_apps": "Све апликације",
   "ios.agents.apps": "Апликације",
   "ios.agents.apps_footer": "Читање му омогућава да гледа и претражује; читање и писање му омогућавају и да мења и брише, као и вама. Никада не види Сеф, закључане белешке нити туђе ствари.",
   "ios.agents.confirm": "Промени шта {name} сме да ради",

@@ -5,6 +5,7 @@
 import { useEffect, useState } from "react";
 import { ago, call, safeReturn } from "./api";
 import { AppMark } from "./marks";
+import { Copy, CopyDone } from "./icons";
 import { Redirecting } from "./SignIn";
 import { BrandPage, Chip, Group, Loading, NavBar, Picker, Row, Sheet, Spinner, Toggle, WithOwnWing, useApi, useConfirm } from "./ui";
 import { t } from "./i18n";
@@ -70,10 +71,19 @@ function GrantGroups({ apps, canAdmin, grant, onChange, foot }: { apps: AgentApp
     else next[id] = v;
     onChange({ ...grant, apps: next });
   };
+  // "All apps": one choice for every app; "Mixed" while they differ
+  const each = apps.map((a) => grant.apps[a.id] ?? "off");
+  const common: Choice | "mixed" = each.every((x) => x === each[0]) ? (each[0] ?? "off") : "mixed";
+  const setAll = (v: Choice | "mixed") => {
+    if (v === "mixed") return;
+    onChange({ ...grant, apps: v === "off" ? {} : Object.fromEntries(apps.map((a) => [a.id, v])) });
+  };
+  const allOptions = (): { id: Choice | "mixed"; label: string }[] => [...options(), ...(common === "mixed" ? [{ id: "mixed" as const, label: t("agents.access.mixed", "Mixed") }] : [])];
   return (
     <>
       <Group head={t("agents.apps", "Apps")} foot={foot ?? t("agents.apps.foot", "Read lets it look and search; read and write lets it change and delete too, as you. It never sees the Vault, locked notes or anyone else's things.")} footTone={foot ? "error" : undefined}>
         {apps.length === 0 && <li><div className="row empty">{t("agents.no_apps", "You have no apps to give it.")}</div></li>}
+        {apps.length > 1 && <Row icon={<Chip glyph="apps" color="blue" />} title={t("agents.access.all", "All apps")} trailing={<Picker label={t("agents.access.all", "All apps")} value={common} options={allOptions()} onChange={setAll} />} />}
         {apps.map((a) => (
           <Row key={a.id} lead="mark" icon={<AppMark id={a.id} size={29} />} title={a.name} trailing={<Picker label={a.name} value={grant.apps[a.id] ?? "off"} options={options()} onChange={(v) => set(a.id, v)} />} />
         ))}
@@ -173,6 +183,12 @@ export function AgentCode() {
   }, []);
   const code = q.get("code");
   const value = code ? `${code}#${q.get("state") ?? ""}` : "";
+  const copy = () => {
+    void navigator.clipboard.writeText(value).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }, () => undefined);
+  };
   return (
     <BrandPage>
       <header className="brand-head">
@@ -186,16 +202,16 @@ export function AgentCode() {
         </p>
       </header>
       {code && (
-        <Group foot={t("agents.code.foot", "Only paste it into an agent you started yourself, just now.")}>
-          <li>
-            <div className="row block">
-              <div className="linkbox">
-                <code dir="ltr" style={{ fontSize: 15, color: "var(--ink)", wordBreak: "break-all" }}>{value}</code>
-                <button className="btn primary small" onClick={() => { void navigator.clipboard.writeText(value).then(() => setCopied(true), () => undefined); }}>{copied ? t("ui.copied", "Copied") : t("ui.copy", "Copy")}</button>
-              </div>
-            </div>
-          </li>
-        </Group>
+        <div className="brand-actions">
+          {/* a code block: the whole code, wrapped (it is one long word), its copy button in the corner */}
+          <div className="codeblock">
+            <code dir="ltr" className="cmd">{value}</code>
+            <button className="codeblock-copy" aria-label={copied ? t("ui.copied", "Copied") : t("ui.copy", "Copy")} title={copied ? t("ui.copied", "Copied") : t("ui.copy", "Copy")} onClick={copy}>
+              {copied ? <CopyDone size={18} /> : <Copy size={18} />}
+            </button>
+          </div>
+          <p className="footnote" style={{ textAlign: "center" }}>{t("agents.code.foot", "Only paste it into an agent you started yourself, just now.")}</p>
+        </div>
       )}
     </BrandPage>
   );

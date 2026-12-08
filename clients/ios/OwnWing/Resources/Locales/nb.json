@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "Blandet",
   "ios.agents.access_off": "Av",
   "ios.agents.access_read": "Les",
   "ios.agents.access_write": "Lese og skrive",
   "ios.agents.admin": "Administrer OwnWing",
   "ios.agents.admin_footer": "Personer, roller, invitasjoner og apppassord. La det være av med mindre du ber agenten administrere OwnWing.",
   "ios.agents.admin_short": "OwnWing-administrator",
+  "ios.agents.all_apps": "Alle apper",
   "ios.agents.apps": "Apper",
   "ios.agents.apps_footer": "Les lar den se på og søke; les og skriv lar den også endre og slette, som deg. Den ser aldri Hvelvet, låste notater eller andres ting.",
   "ios.agents.confirm": "Endre hva {name} kan gjøre",

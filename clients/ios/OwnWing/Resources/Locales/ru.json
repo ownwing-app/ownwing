@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "Смешанный",
   "ios.agents.access_off": "Выкл.",
   "ios.agents.access_read": "Чтение",
   "ios.agents.access_write": "Чтение и запись",
   "ios.agents.admin": "Управление OwnWing",
   "ios.agents.admin_footer": "Люди, роли, приглашения и пароли приложений. Оставьте выключенным, если не просите агента управлять OwnWing.",
   "ios.agents.admin_short": "Администратор OwnWing",
+  "ios.agents.all_apps": "Все приложения",
   "ios.agents.apps": "Приложения",
   "ios.agents.apps_footer": "Чтение позволяет просматривать и искать; чтение и запись позволяют также изменять и удалять — от вашего имени. Он никогда не видит Хранилище, заблокированные заметки и чужие данные.",
   "ios.agents.confirm": "Изменить права: {name}",

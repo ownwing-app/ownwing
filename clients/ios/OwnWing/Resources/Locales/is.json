@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "Blandað",
   "ios.agents.access_off": "Slökkt",
   "ios.agents.access_read": "Lesa",
   "ios.agents.access_write": "Lesa og skrifa",
   "ios.agents.admin": "Stjórna OwnWing",
   "ios.agents.admin_footer": "Fólk, hlutverk, boð og lykilorð forrita. Láttu þetta vera slökkt nema þú biðjir aðstoðarmanninn um að sjá um OwnWing.",
   "ios.agents.admin_short": "Stjórnandi OwnWing",
+  "ios.agents.all_apps": "Öll forrit",
   "ios.agents.apps": "Forrit",
   "ios.agents.apps_footer": "Lesa gerir honum kleift að skoða og leita; lesa og skrifa gerir honum líka kleift að breyta og eyða, í þínu nafni. Hann sér aldrei Hólfið, læstar glósur eða hluti annarra.",
   "ios.agents.confirm": "Breyta því sem {name} má gera",

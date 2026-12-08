@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "Zmiešané",
   "ios.agents.access_off": "Vypnuté",
   "ios.agents.access_read": "Čítanie",
   "ios.agents.access_write": "Čítanie a zápis",
   "ios.agents.admin": "Spravovať OwnWing",
   "ios.agents.admin_footer": "Ľudia, roly, pozvánky a heslá aplikácií. Nechajte vypnuté, pokiaľ agenta nepoverite správou OwnWing.",
   "ios.agents.admin_short": "Správca OwnWing",
+  "ios.agents.all_apps": "Všetky aplikácie",
   "ios.agents.apps": "Aplikácie",
   "ios.agents.apps_footer": "Čítanie mu umožní prezerať a hľadať; čítanie a zápis mu umožní aj meniť a mazať, ako vy. Nikdy neuvidí Trezor, zamknuté poznámky ani veci iných.",
   "ios.agents.confirm": "Zmeniť, čo smie {name} robiť",

@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "Karışık",
   "ios.agents.access_off": "Kapalı",
   "ios.agents.access_read": "Oku",
   "ios.agents.access_write": "Okuma ve yazma",
   "ios.agents.admin": "OwnWing'i yönet",
   "ios.agents.admin_footer": "Kişiler, roller, davetler ve uygulama parolaları. OwnWing'i yönetmesi için aracıya açıkça söylemediğiniz sürece kapalı bırakın.",
   "ios.agents.admin_short": "OwnWing yöneticisi",
+  "ios.agents.all_apps": "Tüm Uygulamalar",
   "ios.agents.apps": "Uygulamalar",
   "ios.agents.apps_footer": "Oku izni temsilcinin bakmasını ve aramasını sağlar; oku ve yaz izni ise sizin adınıza değiştirmesine ve silmesine de izin verir. Kasayı, kilitli notları ya da başkalarının hiçbir şeyini asla görmez.",
   "ios.agents.confirm": "{name} neler yapabilir, değiştir",

@@ -277,6 +277,16 @@ private fun AgentEditor(a: Agent, list: AgentList, onDismiss: () -> Unit, onSave
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 a.lastAction?.let { Text(t("android.agents.last_action", "Last: {tool} in {app}", mapOf("tool" to (it.tool ?: ""), "app" to appName(it.app ?: ""))), color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                if (roles.size > 1) {
+                    // one choice for every app; "Mixed" while they differ
+                    val kinds = roles.map { it.second }.distinct()
+                    val mixed = kinds.size > 1
+                    OwnWingRow(
+                        t("android.agents.all_apps", "All apps"),
+                        value = if (mixed) t("android.agents.mixed", "Mixed") else roleLabel(kinds.firstOrNull()),
+                        onClick = { val next = if (mixed) "read" else nextRole(kinds.firstOrNull()); roles.indices.forEach { roles[it] = roles[it].first to next } },
+                    )
+                }
                 roles.forEachIndexed { i, (id, role) ->
                     OwnWingRow(appName(id), value = roleLabel(role), onClick = { roles[i] = id to nextRole(role) })
                 }

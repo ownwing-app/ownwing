@@ -91,6 +91,8 @@
   "activity.you.object": "ön",
   "activity.your_account": "az Ön fiókja",
   "activity.your_account.cap": "Az Ön fiókja",
+  "agents.access.all": "Minden alkalmazás",
+  "agents.access.mixed": "Vegyes",
   "agents.access.off": "Ki",
   "agents.access.read": "Olvasás",
   "agents.access.write": "Olvasás és írás",

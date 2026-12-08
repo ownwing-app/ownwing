@@ -91,6 +91,8 @@
   "activity.you.object": "あなた",
   "activity.your_account": "あなたのアカウント",
   "activity.your_account.cap": "あなたのアカウント",
+  "agents.access.all": "すべてのアプリ",
+  "agents.access.mixed": "混合",
   "agents.access.off": "オフ",
   "agents.access.read": "読み取り",
   "agents.access.write": "読み取りと書き込み",

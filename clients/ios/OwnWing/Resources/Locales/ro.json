@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "Mixt",
   "ios.agents.access_off": "Dezactivat",
   "ios.agents.access_read": "Citire",
   "ios.agents.access_write": "Citire și scriere",
   "ios.agents.admin": "Administrează OwnWing",
   "ios.agents.admin_footer": "Persoane, roluri, invitații și parole pentru aplicații. Lasă-l dezactivat, decât dacă ceri agentului să administreze OwnWing.",
   "ios.agents.admin_short": "Administrator OwnWing",
+  "ios.agents.all_apps": "Toate aplicațiile",
   "ios.agents.apps": "Aplicații",
   "ios.agents.apps_footer": "Citirea îi permite să vadă și să caute; citirea și scrierea îi permit și să modifice și să șteargă, în numele tău. Nu vede niciodată Seiful, notițele blocate sau lucrurile altcuiva.",
   "ios.agents.confirm": "Schimbă ce poate face {name}",

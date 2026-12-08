@@ -91,6 +91,8 @@
   "activity.you.object": "bạn",
   "activity.your_account": "tài khoản của bạn",
   "activity.your_account.cap": "Tài khoản của bạn",
+  "agents.access.all": "Tất cả ứng dụng",
+  "agents.access.mixed": "Hỗn hợp",
   "agents.access.off": "Tắt",
   "agents.access.read": "Đọc",
   "agents.access.write": "Đọc và ghi",

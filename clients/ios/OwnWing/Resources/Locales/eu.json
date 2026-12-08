@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "Nahasia",
   "ios.agents.access_off": "Itzalita",
   "ios.agents.access_read": "Irakurri",
   "ios.agents.access_write": "Irakurri eta idatzi",
   "ios.agents.admin": "OwnWing administratu",
   "ios.agents.admin_footer": "Pertsonak, rolak, gonbidapenak eta aplikazio-pasahitzak. Utzi itzalita, agenteari OwnWing kudeatzeko eskatzen ez badiozu.",
   "ios.agents.admin_short": "OwnWingen administratzailea",
+  "ios.agents.all_apps": "Aplikazio guztiak",
   "ios.agents.apps": "Aplikazioak",
   "ios.agents.apps_footer": "Irakurtzeak ikusi eta bilatzea ematen dio; irakurtzeak eta idazteak aldatu eta ezabatu ere bai, zuk bezala. Ez ditu inoiz ikusten Kutxa gotorra, blokeatutako oharrak ez besteren gauzak.",
   "ios.agents.confirm": "Aldatu {name}-(e)k egin dezakeena",

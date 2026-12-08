@@ -90,6 +90,8 @@
   "activity.you.object": "Sie",
   "activity.your_account": "Ihr Konto",
   "activity.your_account.cap": "Ihr Konto",
+  "agents.access.all": "Alle Apps",
+  "agents.access.mixed": "Gemischt",
   "agents.access.off": "Aus",
   "agents.access.read": "Lesen",
   "agents.access.write": "Lesen und schreiben",

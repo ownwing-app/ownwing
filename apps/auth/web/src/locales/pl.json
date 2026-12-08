@@ -91,6 +91,8 @@
   "activity.you.object": "ty",
   "activity.your_account": "Twoje konto",
   "activity.your_account.cap": "Twoje konto",
+  "agents.access.all": "Wszystkie aplikacje",
+  "agents.access.mixed": "Mieszane",
   "agents.access.off": "Wył.",
   "agents.access.read": "Odczyt",
   "agents.access.write": "Odczyt i zapis",

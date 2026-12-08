@@ -91,6 +91,8 @@
   "activity.you.object": "vi",
   "activity.your_account": "vaš račun",
   "activity.your_account.cap": "Vaš račun",
+  "agents.access.all": "Sve aplikacije",
+  "agents.access.mixed": "Mješovito",
   "agents.access.off": "Isključeno",
   "agents.access.read": "Čitanje",
   "agents.access.write": "Čitanje i pisanje",

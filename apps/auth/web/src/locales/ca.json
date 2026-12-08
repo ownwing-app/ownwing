@@ -91,6 +91,8 @@
   "activity.you.object": "tu",
   "activity.your_account": "el teu compte",
   "activity.your_account.cap": "El teu compte",
+  "agents.access.all": "Totes les apps",
+  "agents.access.mixed": "Barrejat",
   "agents.access.off": "Desactivat",
   "agents.access.read": "Lectura",
   "agents.access.write": "Lectura i escriptura",

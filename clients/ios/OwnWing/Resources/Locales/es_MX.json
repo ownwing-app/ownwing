@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "Mixto",
   "ios.agents.access_off": "Desactivado",
   "ios.agents.access_read": "Leer",
   "ios.agents.access_write": "Leer y escribir",
   "ios.agents.admin": "Administrar OwnWing",
   "ios.agents.admin_footer": "Personas, roles, invitaciones y contraseñas de apps. Déjalo desactivado salvo que pidas al agente que gestione OwnWing.",
   "ios.agents.admin_short": "Administrador de OwnWing",
+  "ios.agents.all_apps": "Todas las apps",
   "ios.agents.apps_footer": "Leer le permite ver y buscar; leer y escribir le permite cambiar y borrar también, como tú. Nunca ve la Bóveda, las notas bloqueadas ni las cosas de otras personas.",
   "ios.agents.confirm": "Cambiar lo que {name} puede hacer",
   "ios.agents.connected": "Conectado",

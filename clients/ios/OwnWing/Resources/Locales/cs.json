@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "Smíšené",
   "ios.agents.access_off": "Vypnuto",
   "ios.agents.access_read": "Čtení",
   "ios.agents.access_write": "Čtení a zápis",
   "ios.agents.admin": "Správa OwnWing",
   "ios.agents.admin_footer": "Lidé, role, pozvánky a hesla k aplikacím. Nechte vypnuté, pokud agenta nechcete pověřit správou OwnWing.",
   "ios.agents.admin_short": "Správce OwnWingu",
+  "ios.agents.all_apps": "Všechny aplikace",
   "ios.agents.apps": "Aplikace",
   "ios.agents.apps_footer": "Čtení mu umožní prohlížet a hledat; čtení a zápis mu navíc umožní měnit a mazat, stejně jako vám. Nikdy nevidí Trezor, zamčené poznámky ani věci ostatních.",
   "ios.agents.confirm": "Změnit, co smí {name}",

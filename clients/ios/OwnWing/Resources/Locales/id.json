@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "Campuran",
   "ios.agents.access_off": "Mati",
   "ios.agents.access_read": "Baca",
   "ios.agents.access_write": "Baca dan Tulis",
   "ios.agents.admin": "Kelola OwnWing",
   "ios.agents.admin_footer": "Orang, peran, undangan, dan kata sandi aplikasi. Biarkan mati kecuali Anda meminta agen untuk mengelola OwnWing.",
   "ios.agents.admin_short": "Admin OwnWing",
+  "ios.agents.all_apps": "Semua Aplikasi",
   "ios.agents.apps": "Aplikasi",
   "ios.agents.apps_footer": "Baca memungkinkannya melihat dan mencari; baca dan tulis juga memungkinkannya mengubah dan menghapus, atas nama Anda. Ia tidak pernah melihat Brankas, catatan terkunci, atau milik orang lain.",
   "ios.agents.confirm": "Ubah apa yang boleh dilakukan {name}",

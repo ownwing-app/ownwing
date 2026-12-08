@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "Mieszane",
   "ios.agents.access_off": "Wył.",
   "ios.agents.access_read": "Odczyt",
   "ios.agents.access_write": "Odczyt i zapis",
   "ios.agents.admin": "Zarządzanie OwnWing",
   "ios.agents.admin_footer": "Osoby, role, zaproszenia i hasła aplikacji. Pozostaw wyłączone, chyba że poprosisz agenta o zarządzanie OwnWing.",
   "ios.agents.admin_short": "Administrator OwnWing",
+  "ios.agents.all_apps": "Wszystkie aplikacje",
   "ios.agents.apps": "Aplikacje",
   "ios.agents.apps_footer": "Odczyt pozwala mu przeglądać i szukać; odczyt i zapis pozwala mu też zmieniać i usuwać, jako ty. Nigdy nie widzi Sejfu, zablokowanych notatek ani cudzych rzeczy.",
   "ios.agents.confirm": "Zmień, co {name} może robić",

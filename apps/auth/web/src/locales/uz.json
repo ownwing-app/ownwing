@@ -91,6 +91,8 @@
   "activity.you.object": "siz",
   "activity.your_account": "hisobingiz",
   "activity.your_account.cap": "Sizning hisobingiz",
+  "agents.access.all": "Barcha ilovalar",
+  "agents.access.mixed": "Aralash",
   "agents.access.off": "O'chiq",
   "agents.access.read": "Ko‘rish",
   "agents.access.write": "Ko‘rish va yozish",

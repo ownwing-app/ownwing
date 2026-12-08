@@ -94,6 +94,11 @@ struct AgentPage: View {
     @State private var asking = false
 
     var dirty: Bool { chosen != agent.apps || admin != agent.admin }
+    /// what every app has, or "mixed"
+    var allApps: String {
+        let each = Set(apps.map { chosen[$0.id] ?? "off" })
+        return each.count == 1 ? each.first! : (each.isEmpty ? "off" : "mixed")
+    }
 
     var body: some View {
         GroupedList {
@@ -106,6 +111,20 @@ struct AgentPage: View {
                 }
             }
             Section {
+                if apps.count > 1 {
+                    // one choice for every app; "Mixed" while they differ
+                    Picker(selection: Binding(get: { allApps }, set: { v in
+                        guard v != "mixed" else { return }
+                        chosen = v == "off" ? [:] : Dictionary(uniqueKeysWithValues: apps.map { ($0.id, v) })
+                    })) {
+                        Text(t("ios.agents.access_off", "Off")).tag("off")
+                        Text(t("ios.agents.access_read", "Read")).tag("read")
+                        Text(t("ios.agents.access_write", "Read and Write")).tag("write")
+                        if allApps == "mixed" { Text(t("ios.agents.access_mixed", "Mixed")).tag("mixed") }
+                    } label: {
+                        SettingLabel(t("ios.agents.all_apps", "All Apps")) { IconChip("square.grid.2x2.fill", .blue) }
+                    }
+                }
                 ForEach(apps) { a in
                     Picker(selection: Binding(get: { chosen[a.id] ?? "off" }, set: { chosen[a.id] = $0 == "off" ? nil : $0 })) {
                         Text(t("ios.agents.access_off", "Off")).tag("off")

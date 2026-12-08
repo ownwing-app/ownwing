@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "Measctha",
   "ios.agents.access_off": "As",
   "ios.agents.access_read": "Léigh",
   "ios.agents.access_write": "Léigh agus Scríobh",
   "ios.agents.admin": "Riar OwnWing",
   "ios.agents.admin_footer": "Daoine, rólanna, cuirí agus pasfhocail aipe. Lig dó a bheith as mura n-iarrann tú ar an ngníomhaire OwnWing a bhainistiú.",
   "ios.agents.admin_short": "Riarthóir OwnWing",
+  "ios.agents.all_apps": "Gach aip",
   "ios.agents.apps": "Feidhmchláir",
   "ios.agents.apps_footer": "Ligeann Léigh dó breathnú agus cuardach a dhéanamh; ligeann léigh agus scríobh dó athrú agus scriosadh freisin, mar thusa. Ní fheiceann sé riamh an Stóras slán, nótaí faoi ghlas ná rudaí duine ar bith eile.",
   "ios.agents.confirm": "Athraigh cad is féidir le {name} a dhéanamh",

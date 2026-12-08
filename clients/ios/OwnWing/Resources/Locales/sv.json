@@ -1,10 +1,12 @@
 {
+  "ios.agents.access_mixed": "Blandat",
   "ios.agents.access_off": "Av",
   "ios.agents.access_read": "Läsa",
   "ios.agents.access_write": "Läsa och skriva",
   "ios.agents.admin": "Administrera OwnWing",
   "ios.agents.admin_footer": "Personer, roller, inbjudningar och appnycklar. Låt det vara avstängt om du inte ber agenten att hantera OwnWing.",
   "ios.agents.admin_short": "OwnWing-administratör",
+  "ios.agents.all_apps": "Alla appar",
   "ios.agents.apps": "Appar",
   "ios.agents.apps_footer": "Läsa låter den titta och söka; läsa och skriva låter den även ändra och ta bort, som du. Den ser aldrig Valvet, låsta anteckningar eller någon annans saker.",
   "ios.agents.confirm": "Ändra vad {name} får göra",
