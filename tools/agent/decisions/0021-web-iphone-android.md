@@ -1,6 +1,6 @@
 # 0021 · Three clients: the web, the iPhone and Android
 
-Date: 2026-12-08 · Status: accepted (owner's decision, 2026-12-08, for version 0.2.0) · Supersedes:
+Date: 2026-12-08 · Status: accepted (owner's decision, 2026-12-08, for version 0.2.1) · Supersedes:
 0018 (the Mac app), the Windows sync app of 0011 · Amends: 0004 (the Apple app has one target again),
 0011 (its Mac and Windows apps), 0014 (`clients/` holds ios, android and the installer), 0017 (its
 WinUI 3 renderer)

@@ -41,7 +41,7 @@ per release ([The public repository](#the-public-repository) below).
 - **One build number everywhere** (Android's `versionCode`, Apple's `CFBundleVersion`):
   major × 100,000,000 + minor × 100,000 + patch × 100, minus 100 plus N for a pre-release N. `python3 tools/scripts/release/feeds.py --tag v1.2.0 --repo x/y --dir . --version-code`
   prints it. Majors up to 20 fit Android's limit.
-- **Release notes**: `docs/launch/release-notes/<tag>.md` (for example `v0.2.0.md`) becomes the
+- **Release notes**: `docs/launch/release-notes/<tag>.md` (for example `v0.2.1.md`) becomes the
   release's text; every release has one, written for the people who run an install: what's new, what
   changed, and any step they take after updating. Without one, GitHub writes notes from the commits.
 - **A dry run**: Actions › Release › Run workflow, an existing tag, *publish* off. It builds and

@@ -16,7 +16,7 @@ The product's state. An install's own state (what's deployed where, its open ite
   what a computer uses (decision 0021, 2026-12-08); Files mounts on a computer over WebDAV
   (`docs/computers.md`). Not built yet: F-Droid, the in-app updaters.
 - **Launch prep:** Product Hunt on Monday 2026-12-07; Discord https://discord.gg/jek3qUzUzv. The
-  public repo is published from this private one; from 0.2.0 each release is a new commit and tag on top
+  public repo is published from this private one; from 0.2.1 each release is a new commit and tag on top
   of the public history (`local/release/publish.sh --append --tag vX.Y.Z`, the owner's process;
   `runbooks/release.md`); private stays the dev home.
 - **Checks:** run locally first (`tools/scripts/agent/checks.sh`); GitHub Actions runs after each push.
@@ -59,7 +59,7 @@ The product's state. An install's own state (what's deployed where, its open ite
 
 Newest first; git log has the detail.
 
-- **2026-12-08** · 0.2.0: OwnWing's clients are the web apps, the iPhone app and the Android app (decision 0021); the
+- **2026-12-08** · 0.2.1: OwnWing's clients are the web apps, the iPhone app and the Android app (decision 0021); the
   Mac app and the Windows sync app are gone, a computer uses the web and mounts Files over WebDAV (`docs/computers.md`).
 - **2026-12-06** · Pomodoro (`extensions/pomodoro`, a focus timer with tasks, stats, an idle screen, the
   accessory and a live activity) is the example extension and the template `./ownwing ext new` copies.

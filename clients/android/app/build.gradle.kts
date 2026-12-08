@@ -30,8 +30,8 @@ android {
         targetSdk = 35
         // the release workflow passes the tag's numbers; F-Droid reads these literals, which the
         // release commit sets to the tag's (docs/releasing.md)
-        versionCode = (findProperty("ownwingVersionCode") as String?)?.toInt() ?: 200000
-        versionName = (findProperty("ownwingVersionName") as String?) ?: "0.2.0"
+        versionCode = (findProperty("ownwingVersionCode") as String?)?.toInt() ?: 200100
+        versionName = (findProperty("ownwingVersionName") as String?) ?: "0.2.1"
     }
 
     signingConfigs {

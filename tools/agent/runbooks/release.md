@@ -7,7 +7,7 @@ why it skipped. The owner's side (secrets, cutting a tag, F-Droid, App Store Con
 
 ## How OwnWing releases
 
-A normal project's releases, from 0.2.0 on: each release is a new version, its notes and one new
+A normal project's releases, from 0.2.1 on: each release is a new version, its notes and one new
 commit with its tag on top of the public history. The owner publishes from the development repository
 with `local/release/publish.sh --tag vX.Y.Z` (git-ignored, the owner's: it runs
 `tools/scripts/release/fresh-history.sh` for the scanned tree, commits it on top of the public `main`,
@@ -18,7 +18,7 @@ in the next patch version. Agents prepare a release in the tree and never run th
 | Step | Where | Gotcha |
 |---|---|---|
 | The version | Android's `versionName`/`versionCode` literals (`clients/android/app/build.gradle.kts`), `MARKETING_VERSION` (`clients/ios/project.yml`), `clients/installer/package.json`, each app's `Cargo.toml` and web `package.json`, the F-Droid draft (`docs/launch/f-droid/app.ownwing.yml`) | `versionCode` is the tag's build number (`feeds.py --version-code`): F-Droid reads the literals at the tag |
-| The notes | `docs/launch/release-notes/<tag>.md` (`v0.2.0.md`), committed before the publish | the workflow uses the file as the GitHub release's text; for the people who run an install: what's new, what changed, any step after `./ownwing update` |
+| The notes | `docs/launch/release-notes/<tag>.md` (`v0.2.1.md`), committed before the publish | the workflow uses the file as the GitHub release's text; for the people who run an install: what's new, what changed, any step after `./ownwing update` |
 | A commit between releases | `publish.sh --message "…"` | no tag, no release workflow; installs get it with `./ownwing update` |
 
 ## What each platform's folder provides

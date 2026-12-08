@@ -197,9 +197,9 @@ The main repo's `AGENTS.md` and `tools/agent/MAP.md` say: an install's own notes
 - [x] The repo renamed to `ownwing` (or the new public one created), its address in
   `docs/site/src/lib/site.ts`, `docs/site/src/lib/remark-doc-links.mjs`, `clients/installer/package.json` and
   `docs/launch/f-droid/app.ownwing.yml`; the fresh history pushed there by the owner.
-- [x] The first tag, `v0.1.1` (2026-12-04). From `v0.2.0` (2026-12-08) each release is a new commit
+- [x] The first tag, `v0.1.1` (2026-12-04). From `v0.2.1` (2026-12-08) each release is a new commit
   and tag on top of the public history, never moved (`tools/agent/runbooks/release.md`).
-- [ ] The F-Droid merge request, on a fixed tag (`v0.2.0` or later); the Product Hunt launch, Monday
+- [ ] The F-Droid merge request, on a fixed tag (`v0.2.1` or later); the Product Hunt launch, Monday
   2026-12-07.
 
 ## Order of work

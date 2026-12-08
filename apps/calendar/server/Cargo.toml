@@ -1,6 +1,6 @@
 [package]
 name = "calendar"
-version = "0.2.0"
+version = "0.2.1"
 license = "MIT"
 edition = "2024"
 description = "Calendar and Reminders: OwnWing's calendars and to-dos on plain .ics files, with CalDAV"
