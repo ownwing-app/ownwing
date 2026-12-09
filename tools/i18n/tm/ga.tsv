@@ -138,6 +138,7 @@
 2xz2ivx4	{total} grianghraf agus físeán: {trash} sa bhruscar, {rest} scriosta
 2ycdccty	Ag taispeáint
 2yg3xidz	Tosaíocht
+2ynxb6ki	Do sheoladh OwnWing: an ceann a sínítear isteach ann, mar shampla https://ownwing.example.com.
 2ypwcc6f	Comhartha logála isteach
 2yqrfh7w	{n, plural, one {# grianghraf comhdaithe} two {# ghrianghraf comhdaithe} few {# grianghraf comhdaithe} many {# grianghraf comhdaithe} other {# grianghraf comhdaithe}}
 2z2gbofl	As líne · nuashonraithe {time}
@@ -292,6 +293,7 @@
 3zmkf3xw	Cuir ainm leis
 42porwll	{files} · {size}
 42r4jijf	Bain {name}
+43gt6f4w	Socruithe OwnWing Drive
 43r452yk	Deimhniú do fhreastalaí féin
 43roflqg	Gan albaim fós
 43roqols	Logáil amach as an mbrabhsálaí seo
@@ -429,6 +431,7 @@
 52yyi7ec	Ní tháinig a fhreagra ó do fhreastalaí OwnWing, mar sin rinne Photos neamhaird de. Tosaigh arís ón áit seo.
 532fsp2o	Shocraigh {actor} deimhniú méarloirg ar ghuthán
 53oe32xx	Ag scriosadh…
+54ftzxi4	Oscail ag logáil isteach
 54io4jtg	Chuig d'iarratas comhaid “{folder}”
 54xzetzi	Rinne {who} nasc go {item}
 5536nz7z	Easpórtáil Teagmháil
@@ -497,6 +500,7 @@
 5khfwtdj	Cuir seoladh an fhreastalaí seo leis sna Socruithe.
 5khkhgpq	Marcáil mar phríobháideach
 5ktyo6zz	Níl aon rud príobháideach fós. Marcálann Photos doiciméid aitheantais agus cártaí a léann sé; is féidir leat aon ghrianghraf a mharcáil ó a mhionsonraí.
+5l4ds46l	Dún an fhuinneog seo agus roghnaigh Sínigh isteach le OwnWing arís.
 5lezwsnu	D'athraigh {actor} cuntas {subject}
 5lfewmdj	ZIP
 5luw4av3	Deilbhíní
@@ -602,6 +606,7 @@
 6aiy3czv	Oscail Mo Dhiosca
 6ajxjq74	Cód 6 dhigit ó d'aip fíoraithe do OwnWing.
 6ak23s4d	sínigh isteach ar dtús
+6aog6xuu	{device} · OwnWing Drive
 6aqr5h44	Cuir {method} ar siúl
 6bagudt6	Ní cheadaítear
 6bakgdp5	{count, plural, one {Bogadh # grianghraf go leabharlann an teaghlaigh} two {Bogadh # grianghraf go leabharlann an teaghlaigh} few {Bogadh # grianghraf go leabharlann an teaghlaigh} many {Bogadh # grianghraf go leabharlann an teaghlaigh} other {Bogadh # grianghraf go leabharlann an teaghlaigh}}
@@ -685,6 +690,7 @@
 6td7ihas	Níl aon rud anseo
 6tgk4kpb	Ag rith
 6tlmjecq	Nílim ag teacht
+6tmhgnuf	Osclaíonn Windows comhaid suas le 4 GB ar an tiomáint seo.
 6tru3z2f	Déan iarracht arís ar gach ceann
 6tv7g7ji	Socraíonn Auto na pointí dubha agus bána agus na meántonaí ón ngrianghraf seo. Tapáil Auto arís chun é a mhúchadh.
 6twfzxpq	cuir breithlá leis
@@ -754,6 +760,7 @@
 7bd5v4yq	Níl an uaslódáil sin anseo a thuilleadh; tosaigh arís í.
 7bk74osm	Comhaid roinnte amháin
 7bp37i45	Má tá iCloud Photos ar siúl, bainfear as iCloud iad agus as do ghléasanna eile freisin.
+7byah6sq	Níor mheaitseáil an sínithe isteach; bain triail eile as.
 7cc6pdq5	Tabhair ainm don aip.
 7ckz4xsh	Mar an gcéanna le iPhone, leanann sé an teanga a shocraigh tú d'OwnWing i Socruithe iOS. Mar an gcéanna le mo chuntas OwnWing, labhraíonn sé an teanga a roghnaigh tú do do chuntas, ionas go n-aontaíonn an iPhone seo agus an gréasán.
 7cp6n2hi	Dearmad a dhéanamh den iPhone seo in OwnWing Photos
@@ -956,7 +963,9 @@ ar3czxzl	Doiciméad cánach
 arfsqp7n	Cuntais ar an iPhone seo
 aryhnehc	Tá OwnWing faoi ghlas
 asekzrr5	Conarthaí
+asep4vw3	Dún an fhuinneog seo agus roghnaigh Sínigh isteach arís ó dheilbhín OwnWing Drive.
 at7b2l7u	Socruithe · {app}
+atkmx74n	Níl Files air do do chuntas.
 atnii6zt	{title} · Files
 atrs2fta	An cuntas céanna i mbrabhsálaí ag {host}: do shuíomhanna, agus eochracha pas nua.
 atyrqlut	Iarr ar do riarthóir OwnWing {app} a thabhairt duit.
@@ -971,6 +980,7 @@ avehv47q	Athainmnithe
 averhosz	Gan príobháideach
 aveyufi2	Ní féidir le OwnWing a rá faoi láthair.
 avi3zxqv	An gcúltacaíocht grianghraif an iPhone seo?
+avjwjxzt	Tá an litir tiomána sin in úsáid cheana. Roghnaigh ceann eile i Socruithe.
 avynvijp	Athchóirigh an leagan seo
 aw4ld7i5	Na meaitseálacha is fearr
 aw7y3l5q	Cealaigh gach pasfhocal aipe?
@@ -984,7 +994,9 @@ axesnhgp	Ceadaigh rochtain ar do ghrianghraif chun iad a chúltacaíocht.
 axeuxpqd	ainm WhatsApp
 axubrg7b	Téann gach grianghraf chuig an bhfillteán dá bhliain (agus dá mhí do Cheamara), mar a chuirfeadh an sórtálaí ina áit é.
 axznvz7v	Atosaigh {name}
+ayarnnsd	Rithfidh OwnWing Drive for Windows ar Windows 10 nó níos déanaí.
 ayb55ssp	Na 7 lá seo caite
+ayd5hfp6	Ní féidir do thiomáint a bhaint amach
 aydk5hwb	Socraítear solas nó dorchadas agus do theanga uair amháin i do chuntas OwnWing, do gach aip.
 ays7obw4	Lá na Saoirse Náisiúnta
 az3uxoo3	Íoslódálann sé próifíl le pasfhocal aipe nua. Ar iPhone, oscail Socruithe › Próifíl Íoslódáilte; ar Mac, Socruithe Córais › Príobháideacht & Slándáil › Próifílí. Stopann an próifíl a bhaint an sioncronú.
@@ -1004,6 +1016,7 @@ b32mw63u	{notes} i nótaí, {attachments} i bpictiúir agus comhaid, {versions} 
 b3inqwbr	Greamaigh an cód seo i do ghníomhaire
 b3seg6c4	Ní chuimsíonn do ról OwnWing comhaid roinnte.
 b45mwtu5	Tabhair rún dó
+b4n4s5vk	Dhiúltaigh Files focal faire aipe an Mac seo. Logáil amach agus logáil isteach arís i Socruithe.
 b4oaluf6	Léigh gach rud arís
 b4v6ezws	Uasmhéid {n} carachtar
 b54tvlve	Gan cúltaca
@@ -1042,6 +1055,7 @@ ben3ibh3	Athchóiríodh {single, select, yes {"{name}" go {folder}} other {{coun
 beopdmfr	Níl aon ghrianghraf ann fós. Cas ar an gCúltaca ar do iPhone, nó cuir roinnt leis an bhfillteán leabharlainne, agus beidh siad le feiceáil anseo.
 bepcsxuu	Ag ullmhú an fhíseáin seo do do bhrabhsálaí…
 bfhzlanm	Feidhmchlár
+bfl27t4f	Oscail i dTaiscéadán Comhad
 bfvxgysl	Ag sábháil
 bfzj3d24	{files} i gcomhaid, {trash} sa bhruscar
 bgfrjmvw	Tráthnóna maith, {name}
@@ -1075,6 +1089,7 @@ bnphtz7j	Coigeartaigh neart
 bo3qwrnv	Taispeántar uair amháin é. Cuir isteach i .env na haipe é.
 bo4s3bvz	Cuir an rún cliant in ionad?
 bogyr3n6	aistriúchán, logánú, réigiún, Béarla, Fraincis, Araibis
+bp6nsml5	Tosaigh le Windows
 bp6utfqe	Logáil Isteach le {unlock}
 bpfcvur2	Fógraí, {count} gan léamh
 bpslsfdl	Nasc logála isteach nua
@@ -1131,6 +1146,7 @@ bzo4uot3	I do sheachfhreastalaí
 bztdop2f	Lipéad
 c23gndmy	Minicíocht
 c2emhtnb	{passkeys, plural, one {# eochair phasfhocail} two {# eochair phasfhocail} few {# eochair phasfhocail} many {# eochair phasfhocail} other {# eochair phasfhocail}} · {mfa, select, yes {cóid dhá chéim ar siúl} other {gan cóid dhá chéim}} · {devices, plural, one {# gléas logáilte isteach} two {# ghléas logáilte isteach} few {# gléas logáilte isteach} many {# gléas logáilte isteach} other {# gléas logáilte isteach}}{link, select, yes { · tá nasc logála isteach ag fanacht (go dtí {until})} other {}}
+c2sixymh	Ceangail nuair a thosaíonn OwnWing Drive
 c3a5map4	Moltaí
 c3ehpzsm	Cuir réalta le comhad nó le fillteán chun é a choinneáil anseo.
 c3gp63uv	Athbhreithniú ceann i ndiaidh a chéile · {count} lipéadaithe
@@ -1163,6 +1179,7 @@ cbimyy5b	Gach riarthóir
 cbmhk63r	{place}, {count}
 ccekdqh6	Rún nua
 cckwf2yz	Bain {name} go deo
+ccxzfbal	Sínítear OwnWing Drive isteach i Files lena fhocal faire aipe féin, ainmnithe don Mac seo. Cuireann logáil amach ar neamhní é.
 cd4pw2uv	Tháinig deireadh le do sheisiún le Photos. Logáil isteach arís chun cúltacaíocht a dhéanamh fós.
 cdr3qb7o	Tá a gcartlann sa fhillteán {folder}, i gcartlann OwnWing.
 cdtywjt5	Scarbhileoga
@@ -1180,6 +1197,7 @@ cfhecvrk	Níor fhreagair {apps} ar ball, mar sin fágtar as an iomlán é.
 cfkop6y4	Cas air
 cfl556wx	Roghnaigh comhaid
 cfmzu2te	Cosain {host}
+cfoomumv	Sínigh isteach le OwnWing chun do thiomáint Files a fheiceáil in Taiscéadán Comhad.
 cfzfhqrq	Roghnaigh aip amháin ar a laghad.
 cg2kydck	Sínithe amach ar an bhfón
 cgac7lzx	Cuir cuntas eile leis
@@ -1298,6 +1316,7 @@ dc7ftjh7	Dhearbhaigh {actor} le cód rochtana ar fhón
 dca3xqcq	Tá Cuardach & AI as
 dd65ksns	Nua
 ddma2mfc	Roimhe nó ina dhiaidh
+de33ho66	Osclaítear do chuid comhad thar an líonra in Finder, faoi Suíomhanna; ní choinnítear rud ar bith ar an Mac seo.
 deaovnwa	próifíl
 depyztmt	Lá Buíochais
 df3g5vwm	Cealaigh
@@ -1371,6 +1390,7 @@ dsjomn7m	Scrios go deo
 dsldk7lr	Doiciméad scanta
 dsnhb6v4	Scriosta
 dsrwvegd	Tóg grianghraf
+dss7bcqh	Nasctha mar {username}
 dsylues7	Eolas
 dt24u47n	Comhaid shimplí: feicfidh aon uirlis eile ar do fhreastalaí an rud céanna.
 dtmmgp4h	Ní féidir spás a shaoradh faoi láthair.
@@ -1414,6 +1434,7 @@ e7ax4poy	Téann grianghraif a sheolann do thacaíocht suas ón bhfón chuig leab
 e7darhbe	roghnaigh albam nó grianghraif le roinnt
 e7esejwe	Níl aon rud le hathrú.
 e7nuaihd	Leabhar Seoltaí
+e7xtyofe	Ní mór do sheoladh Files tosú le https://
 e7yvawwp	Ag seiceáil le do fhreastalaí
 ea4mztg4	Úsáidte ar {devices}
 ea6hqeyf	Ní féidir {host} a aimsiú. Seiceáil an seoladh, agus go bhfuil an iPhone seo in ann dul i dteagmháil le do fhreastalaí.
@@ -1422,7 +1443,9 @@ eabzl5if	Cuir duine leis
 eajwmcyq	Scriosfar gach rud sa bhruscar ó do fhreastalaí go deo. Ní féidir le Photos é a athchóiriú ina dhiaidh sin.
 eavpzeyj	Deich seoladh ar a mhéad.
 eax7fz6u	Roghnaigh rud amháin ar a laghad is féidir leis an ról seo a dhéanamh.
+eb6cuutx	Gach brabhsálaí, gach iPhone, iPad nó fón Android leis an aip OwnWing, agus gach ríomhaire le OwnWing Drive a bhfuil sínithe isteach mar thú féin.
 ebmj5bty	Bog go dtí an bruscar
+ec26juod	Sínigh isteach le OwnWing
 ec27agx3	Cruthaithe ar
 ec2znmac	Atosaigh an cúltacáil
 ec3fqx7h	Cuntas {name}
@@ -1538,6 +1561,7 @@ ewnkr34y	stair
 ewqkhrx6	Tagann cuimhní chun cinn de réir mar a líonann an leabharlann: éilíonn turais grianghraif le háit, éilíonn nóiméid an cuardach samhla.
 ewrrga6c	Grianghraif cosúil leis seo, an ceann is gaire ar dtús.
 exgeuunw	Ní chuimsíonn do ról OwnWing diosca dá chuid féin, agus tiocfaidh comhroinnt i leagan níos déanaí de Files. Iarr ar riarthóir an ról "Own drive".
+exolmf6g	An seoladh a sínítear isteach ann i mbrabhsálaí. Osclaíonn do bhrabhsálaí chun sínithe isteach; ansin cruthaíonn OwnWing Drive a fhocal faire aipe féin do Files.
 exr4lhe6	Téigh go mí
 exu4qcin	Dath téacs
 ey2bz3ne	{count, plural, one {# grianghraf cartlannaithe} two {# ghrianghraf cartlannaithe} few {# grianghraf cartlannaithe} many {# ngrianghraf cartlannaithe} other {# grianghraf cartlannaithe}}
@@ -1739,6 +1763,7 @@ gifowlle	Fágann siad an leabharlann agus a bhfillteáin ar do fhreastalaí. Coi
 gil7opaa	Roghnaigh duine ón liosta.
 git2vftg	Brabhsáil
 giutawnf	Feiceann gach duine sa teaghlach liosta teaghlaigh.
+gizechaw	Litir tiomána
 gj3hjt5f	Tá Uathoibríoch ar siúl
 gj4ue2xe	Íoslódáil (D)
 gjcvmb3n	{browser} ar {device}
@@ -1909,12 +1934,14 @@ htftprfu	Albaim roinnte
 hu754wv2	Níl aon ghníomhaire nasctha.
 huav65jt	Athraigh {app}
 huczwlds	Téann a nótaí agus a fhillteáin sa bhruscar.
+huf7afxv	Scoireann an tiomáint ó Finder agus cuirtear focal faire aipe an Mac seo ar neamhní.
 hugngxtc	Ar iarraidh anois
 hugt66fm	Cuir Cuntas Leis
 hukcfvgk	Cuardaigh gach nóta
 hulnfch6	Amharc gailearaí
 hulx4hb7	Coinnigh comhaid phríobháideacha taobh thiar de {biometry}
 huol7xna	Athchóirithe go dtí a fhillteán
+hut2qrx3	An aip OwnWing ar gach iPhone, iPad nó fón Android a bhfuil a ghlas (Face ID, Touch ID nó méarlorg) socraithe san aip, agus OwnWing Drive ar gach ríomhaire.
 hvegsqdf	An t-imeacht seo amháin
 hvsdo6bs	{photos} athchóirithe go dtí a bhfillteáin
 hvzbriyk	{n, plural, one {# focal} two {# focal} few {# focal} many {# focal} other {# focal}}
@@ -2096,6 +2123,7 @@ jdm6ndp3	Sioncrónaigh le hAipeanna Android
 jdynhu4x	Logáil amach
 je24e4f4	Níl gléas den sórt sin ann.
 je4vxfmu	Eochair shínithe
+jep4shgx	Gan sínithe isteach
 jf2f4k3r	Iúil 2019
 jfba7b4f	Feidhmchláir a thugann sé
 jfbzvrzb	Íoslódáil an fillteán seo (ZIP)
@@ -2114,6 +2142,7 @@ jgyzsdwr	cuntas OwnWing
 jhbgnovk	Cuardaigh
 jhitvpkb	Nasctha le {name}
 jhokmxzw	Stáit Aontaithe
+jiaeqct5	Tá tú logáilte amach. Logáil isteach arís i Socruithe.
 jicaallz	Ní féidir le OwnWing cur le do ghrianghraif. Ceadaigh é i Socruithe › OwnWing › Photos.
 jicf5dfo	Bain as Ceanáin
 jihoihlx	Cuir ar ais
@@ -2159,6 +2188,7 @@ jq4njc7v	An scriosfar “{name}” go buan?
 jq4wdnk7	Níl aon duine eile anseo fós.
 jqdi4qon	Comhaid ag barr Mo Thiomántán agus sna híoslódálacha, leis an bhfillteán ar dóigh leo go mbaineann siad leis.
 jqics2l6	úinéir
+jqkpjbt6	Osclaíonn Windows comhaid suas le 50 MB ar an tiomáint seo.
 jr3eznre	Scáth
 jrf6wkjs	Ag fanacht le nasc
 jrixc7kt	Tá an scáileán seo ró-mhór.
@@ -2168,6 +2198,7 @@ jsltwxtz	Fanann an cúltacáil go dtí go mbíonn spás ann. Saor roinnt ar do f
 jsvxb2jc	Sábháil mar PDF
 jtb3f4ha	Níor nasc {actor} {name}
 jtbkxvcz	Cá dtéann do spás
+jtimxuii	Ní OwnWing é an seoladh sin.
 jtvdn4mh	Ról anaithnid do {app}.
 ju2hvpvb	Do scamall phríobháideach gníomhach. Cruthaigh cuntas an úinéara ar dtús; cuirfidh tú an chuid eile de do theaghlach leis ó Dhaoine ina dhiaidh sin.
 julfizmi	Saor ar an bhfreastalaí
@@ -2231,6 +2262,7 @@ kak6ebwq	Níor oscail aon duine eile Files fós. Tagann daoine chun cinn anseo t
 kalykrpe	Do gach aip OwnWing, anseo agus ar d'iPhone. Leanann Uathoibríoch an gléas.
 karpuaft	{size} fágtha
 kasiw2vx	Níl aon nóta faoi ghlas
+kauoyxv2	Is féidir leat an fhuinneog seo a dhúnadh. Tá OwnWing Drive ag nascadh do chuid comhad.
 kavublct	Scríobh rud éigin ar dtús.
 kbfahnst	Ní raibh an rud sin ann a thuilleadh
 kby5dcuh	{n, plural, one {# uair an chloig roimh} two {# uair an chloig roimh} few {# uair an chloig roimh} many {# uair an chloig roimh} other {# uair an chloig roimh}}
@@ -2247,6 +2279,7 @@ kdvkheeh	Sábháil i Photos
 kezjkbco	Lá na Poblachta
 kf6furgt	Cartlann: {folder}
 kfcmnprb	de {quota}
+kfht5b5t	Oscail Files ar an ngréasán
 kfpgp7j2	An scriosfar gach rud sa bhruscar go deo?
 kfq4zzrb	Cad is féidir leo a dhéanamh
 kfqtocxk	An folmhófar an bruscar?
@@ -2260,6 +2293,7 @@ kh6c2jg7	Roinn…
 kh6vtanq	Níl aon fhocail sa chomhad seo le hachoimriú.
 khcqjupq	As: ní féidir le duine ar bith logáil isteach ann, agus logáiltear amach gach duine atá ann. Ar fáil do gach duine: coinníonn sé rudaí gach duine ar leith; as, ní féidir ach don úinéir é a úsáid.
 khri7v34	Stóras: {figures}
+khroi7h2	Seoladh OwnWing
 kijqg3tp	Evernote
 kiv3nvhb	Níl Féilire, Meabhrúcháin nó Teagmhálacha agat.
 kjeqau7x	Cuirfear cuntas {name} ar sos?
@@ -2451,6 +2485,7 @@ lwwzqptp	Aipeanna meabhrúchán eile
 lx3ulmnw	Réamhshocrú de {app}: tagann sé leis an aip, agus ní féidir é a athrú.
 lx4gc2um	doiciméad aitheantais (“{word}”)
 lx77p63f	cuardach
+lxtl77vq	Clóscríobh an seoladh a sínítear isteach ann i mbrabhsálaí, mar shampla ownwing.example.com.
 lxutp2q7	Meán sóisialta agus comhrá
 lxuycflq	Cad a léann aip chun daoine a logáil isteach le OwnWing, agus an eochair phoiblí a sheiceálann sí gach comhartha léi.
 ly7l7kid	OwnWing · príobháideach do do fhreastalaí
@@ -2536,6 +2571,7 @@ mm65qcvp	{kind} · {type}
 mm7xxkco	Ó {date} · gan úsáid fós
 mmao7aal	Riamh
 mmecrtru	Riarthóir OwnWing
+mmjljon2	Tiomáint
 mmt5tccd	Cuirtear an cúltaca ar sos leis féin nuair a bhíonn an freastalaí beagnach lán, nó nuair a bhíonn spás cúltaca na leabharlainne seo caite.
 mn35dota	Gníomhaíocht cé leis
 mnamdtl3	Cad is féidir leo a dhéanamh i ngach aip. Is féidir le grúpa níos mó a thabhairt.
@@ -2800,10 +2836,12 @@ ogylp75s	In ionad do phasfhocal OwnWing a chlóscríobh. Fanann sé ar an iPhone
 ohbzi5la	Ar an iPhone seo ó
 ohghfaz3	Dáta ón gceamara
 ohmeouas	Comhad mar
+ohwnzp6a	Is seisiún ar leith é gach fón, iPad nó ríomhaire, agus tá sé liostaithe ar leathanach cuntais a dhaoine.
 ohwozcgo	Gach nóta
 oi3yeand	Sórtáil na nua
 oiacfz2v	Gach grianghraf i línte, ina chruth féin
 oibb5nyo	Ag ceangal…
+oiehgd7x	Níor ghlac OwnWing le pasfhocal an PC seo. Logáil amach agus logáil isteach arís.
 oigpmktx	Níl an teagmháil sin anseo a thuilleadh.
 oih7ifqe	Cóipeáil cosán
 oje7dhe6	Athainmnigh fillteán
@@ -2828,6 +2866,7 @@ ondagbaa	Liosta seiceála
 onsohr3k	Curtha ar sos: ní féidir leo logáil isteach, agus logáiltear amach gach gléas acu. Fanann a sonraí.
 oo3ojcq3	Níos déanaí
 ooloohza	An limistéar seo
+oopansdg	Comhaid mhóra
 op4jhadu	Cánacha
 op5ju4rq	Folaigh na folaithe
 opkie4w3	Socraigh iPhone nó Mac
@@ -2835,6 +2874,7 @@ opldt5zq	“{query}”
 oprlhrcr	Ní UTF-8 an téacs.
 oqb7ch26	Bain an pasfhocal
 oqtttcnq	Athdhéan
+oqyfd4al	Níor ghlac OwnWing leis an sínithe isteach; bain triail eile as.
 oqypf5u3	Ainm, Sloinne
 or2yjgu6	Is cosúil go bhfuil roinnt teagmhálacha ar an duine céanna. Athbhreithnigh iad agus cumaisc an rud atá mar an gcéanna.
 or5i6omd	suíomh gréasáin
@@ -2911,6 +2951,7 @@ pbblmhfp	Tá sé ró-mhór.
 pblldsbf	Lá Náisiúnta na Spáinne
 pboyegxu	{photos} le háit
 pbpjh5e4	Liostáil le Féilire…
+pbrz6icl	Tosaíonn an seoladh le https://, mar shampla https://ownwing.example.com.
 pc56suw4	Seanshuiteálaithe
 pc5cydsf	Oscail cuimhne
 pcabdaz2	Fógraí
@@ -2941,6 +2982,7 @@ pgy2vspe	As: níor cheart d'aon duine dul isteach, fiú logáilte isteach.
 ph5hzowx	Logáil amach i ngach áit anois
 phng2f5p	Tugadh ar ais {restored, plural, one {# mhír} two {# mhír} few {# mír} many {# mír} other {# mír}}
 pi2invmw	Spás a úsáideann Photos
+picaqo5p	Socruithe…
 piokj33v	An Fhrainc
 pipsva5m	Ceanúlacha
 pj6bsogu	Tá an gníomhaire nasctha le cuntas duine eile. Nasc arís é ó do ríomhaire féin.
@@ -2964,6 +3006,7 @@ po5k3szn	Taispeáin nótaí mar
 pogxebr3	Ainmneacha agus focail i do thiomáint
 pooam5d4	Scriosadh {single, select, yes {"{name}"} other {{count, plural, one {# mhír} two {# mhír} few {# mír} many {# mír} other {# mír}}}}
 pophqwet	grianghraf fíor a bhfuil an t-eolas ceamara bainte as
+potm34kq	Níl nasc líonra ann.
 poxw6325	Féilirí cinn féin
 pp567566	Níorbh fhéidir sábháil. Tá do théacs fós anseo.
 ppcum5a7	Díliostáil ó “{name}”?
@@ -2973,6 +3016,7 @@ ppkjzxd5	Tá mé ag teacht
 pq4qbnbq	{count, plural, one {Níl # grianghraf príobháideach a thuilleadh} two {Níl # ghrianghraf phríobháideach a thuilleadh} few {Níl # grianghraf phríobháideach a thuilleadh} many {Níl # ngrianghraf phríobháideach a thuilleadh} other {Níl # grianghraf phríobháideach a thuilleadh}}
 pretkqrw	Logálann athrú amach iad as na haipeanna a bhfuil baint acu leo; logálann siad isteach arís leis an méid atá acu anois.
 prhfejhz	Cóipeáil an seoladh
+prq27ddf	Scoir OwnWing Drive
 ps4h3s4n	Tá an nasc seo imithe in éag
 ps4sgjgf	Ní chúltacaítear ach grianghraif sna halbaim roghnaithe.
 psafzwsi	Files · le OwnWing
@@ -3256,6 +3300,7 @@ rrivdwum	Is fillteán é sin; íoslódáil mar ZIP é.
 rrqbxz36	Coinníonn an chéad chárta gach réimse ó na cinn eile; scriosfar na cinn eile.
 rrr3qkkw	{n, plural, one {Níl físeán # Live Photo ar do fhreastalaí} two {Níl físeán # Live Photo ar do fhreastalaí} few {Níl físeáin # Live Photo ar do fhreastalaí} many {Níl físeán # Live Photo ar do fhreastalaí} other {Níl físeáin # Live Photo ar do fhreastalaí}}
 rs2mfax4	{count, plural, one {# grianghraf ar ais sa leabharlann} two {# ghrianghraf ar ais sa leabharlann} few {# ghrianghraf ar ais sa leabharlann} many {# ngrianghraf ar ais sa leabharlann} other {# grianghraf ar ais sa leabharlann}}
+rs3jdtgt	Tá tú logáilte amach ar an PC seo, ach níorbh fhéidir teagmháil a dhéanamh le OwnWing. Cealaigh focal faire aipe an PC seo in OwnWing › Sínithe isteach & slándáil › Focail fhaire aipe.
 rsdg3icm	Níl aon rud ag fanacht i Le hathbhreithniú.
 rt23undz	Logáladh an fón seo amach as OwnWing. Logáil isteach arís.
 rtar4n3a	Taispeáin ina fhillteán
@@ -3277,6 +3322,7 @@ rwub5az6	Athraigh cad is féidir le {name} a dhéanamh
 rx2u5owl	Cuir clib leis, ansin Enter
 rxft2p3p	Ligeann nasc aon úsáide do {name} cód rochtana nua a roghnú. Oibríonn an sean-chód go dtí sin, mura logálann tú amach iad.
 rxlk4cez	Físeán á hullmhú…
+rxnanuad	Tá tú sínithe isteach
 rxnik5zr	Gach a gceadaíonn tú amháin; tá tú freagrach as a logáil isteach.
 ry2hpigx	Gan feidhmchláir
 ry6gtv4e	Cuardach & AI
@@ -3300,6 +3346,7 @@ s57twjtw	Ar a laghad 8 gcarachtar
 s5pppcmk	Lipéadaíonn sé iad roimh ram agus oscailtear an liosta, ionas go seiceálann tú iad sula mbogtar aon rud
 s62refta	Níos mó le haghaidh {title}
 s65d2c4w	Nuair a bhíonn grianghraif anseo, is féidir leis an bhfón iad a scaoileadh: san aip OwnWing, Photos › Cúltaca › Saor spás scriosann ón iPhone a bhfuil sa leabharlann seo, tar éis gach comhad a sheiceáil leis. Fanann siad anseo; coimeádann an fón iad i Scriosta le déanaí ar feadh 30 lá.
+s6nb3lhw	Ní féidir {host} a bhaint amach.
 s6v5bk3w	Ní tháinig a fhreagra ó do fhreastalaí OwnWing, mar sin rinne Notes neamhaird de. Tosaigh arís ón áit seo.
 s6zaiq2x	Ceann amháin in aghaidh gléis. Taispeántar gach ceann uair amháin, nuair a dhéanann tú é; cealaigh ceann nuair a stopann tú den ghléas sin a úsáid.
 s7gm5fsp	Sórtáil uaslódálacha
@@ -3325,6 +3372,7 @@ sccq5nvk	Bhog {who} {item} chuig an mbruscar
 sci5als6	Níl an leagan sin ann a thuilleadh.
 sclyatbz	Ná cúltacáil na cinn seo
 scqgecn6	Tógtar comhaid nua agus athraithe leo féin; seiceálann scanadh iomlán gach rud faoi dhó.
+scqut55c	Tá nasc ag Windows leis an tiomáint seo cheana féin le teastaisí eile. Scoir é ar dtús.
 scrd7kzv	Scriosann sé ón iPhone seo na grianghraif agus físeáin atá sábháilte cheana ar do fhreastalaí.
 scuqushc	Maidin mhaith
 scveufno	Réidh do gach duine
@@ -3346,6 +3394,8 @@ sgc5o3k4	Duine éigin a bhfuil an nasc acu
 sgg53qug	{n, plural, one {# athrú ag fanacht ar do fhreastalaí} two {# athrú ag fanacht ar do fhreastalaí} few {# athrú ag fanacht ar do fhreastalaí} many {# athrú ag fanacht ar do fhreastalaí} other {# athrú ag fanacht ar do fhreastalaí}}
 sgqapnml	Scáileán glasála
 sgy5b3ok	{enter} {action} · {esc} cealaigh
+sh27uxw7	Níor sheol OwnWing cód.
+sh6utdlz	Oscail i Finder
 she6rogd	Níl aon fhillteán anseo.
 shl2vqxy	Ainm an albaim
 shp27geh	Roinn an nóta seo
@@ -3410,6 +3460,7 @@ swwvc3dt	Níor thosaigh Photos do sheisiún
 sx26iok3	Bainistíonn a aip an fillteán seo. Is féidir leat a chuid comhad a oscailt agus a íoslódáil anseo; athraigh iad san aip.
 sx5d5psg	Cuir le Réaltaí
 sxqviomk	Cuir ina ionad
+sxrdcyce	Ceadaigh comhaid suas le 4 GB…
 sxzxnr5b	Leabhair Seoltaí
 sylugw4g	Is féidir leat é seo a fheiceáil ach ní féidir leat é a athrú.
 synsubca	Dún (Esc)
@@ -3541,6 +3592,7 @@ u2ksbmqj	eochair phasfhocail
 u2oe33hb	Stóras
 u2r2bnl7	Tá siad seo ar do iPhone ach níl siad in OwnWing Photos a thuilleadh: i mbruscar OwnWing Photos, nó scriosta. Ní chuireann Saor-spás isteach orthu.
 u2rs3pcw	Nasc
+u2sxepk2	Sínigh isteach…
 u323bzms	Conradh
 u36c5nbg	Is féidir le {name} do chuid aipeanna a úsáid anois
 u3prdzyg	Stair leaganacha
@@ -3630,6 +3682,7 @@ uq2gzlyf	In Files ó
 uq3bt4zb	Gan torthaí
 uqaqjjdg	Níl Face ID, Touch ID nó Optic ID socraithe ar an iPhone seo.
 uqbpy7ny	Mura gcoinníonn do fhreastalaí pictiúir de leabharlann, b'fhéidir go bhfuil na comhaid seo fós ann iontu.
+uqmbv4ov	Críochnaigh an sínithe isteach i do bhrabhsálaí.
 uqonbdj6	Réamhshocrú de {app}: tagann sé leis an bhfeidhmchlár agus ní féidir é a athrú.
 uqsnbmba	Dún an athbhreithniú
 uqsogpmq	Faoi ghlas
@@ -3666,6 +3719,7 @@ uxgmxtvn	Ómra
 uxrhgzfz	Cártaí a bhfuil cosúlacht ar an duine céanna leo.
 uxu2e3qp	Iftar chez grand-mère, Rabat
 uxwkno5l	Cuir imeacht in eagar
+uy2hjoed	Logáil amach…
 uy6enykk	Ní bhogann moltaí comhaid isteach sa Stóras slán.
 uy6ucdxx	Bain an lipéad
 uyb7ack7	OwnWing i Safari
@@ -3756,6 +3810,7 @@ vohhet2j	Grianghraf · {size}
 voxbhrzd	Dhearbhaigh {actor} le logáil isteach thapa ar fhón
 voxsq6l3	Níl aon nóta leis na focail seo. Bain triail as níos lú, nó litriú eile.
 vpa57vxz	Roghnaigh grianghraif
+vpcq4m2l	Sínithe isteach mar
 vpd6tcji	Files
 vpe4gx6p	Téacs aimsithe ag OCR: aimsíonn cuardach a bhfocail.
 vq333tkk	Folaithe ón leabharlann
@@ -3893,7 +3948,9 @@ wofl64ef	Seol an nasc seo chucu chun a logáil isteach a shocrú. Oibríonn sé 
 woiyqtzt	Cláraíodh gníomhaire: {name}
 wozqixxy	{count, plural, one {Coinnítear grianghraif scriosta # lá} two {Coinnítear grianghraif scriosta # lá} few {Coinnítear grianghraif scriosta # lá} many {Coinnítear grianghraif scriosta # lá} other {Coinnítear grianghraif scriosta # lá}}
 wpg4mniy	Juneteenth
+wpnvdqw3	Níorbh fhéidir le Finder an tiomáint a nascadh ag {host} (earráid {code}). Má úsáideann do shuiteáil a teastas féin, ní mór don Mac seo muinín a bheith aige as ar dtús.
 wpqedyuh	Cód rochtana nua
+wpzhlvjn	Ní féidir le Windows an tiomáint a oscailt. B'fhéidir nach bhfuil a seirbhís WebClient ag rith, nó nach iontaobhaíonn Windows teastas an OwnWing seo. Míníonn treoir ríomhairí OwnWing conas (Teastas do shuiteála).
 wq3pwlmm	Níl fágtha ach {percent}% den spás.
 wq3xppmh	Atosaigh an cuntas ar dtús.
 wqcdwc4c	GB
@@ -3935,6 +3992,7 @@ x25p6gpw	Taispeántar nótaí agus fillteáin a roinneann daoine eile leat anseo
 x26w5mvr	Níorbh fhéidir an seo a oscailt
 x2a4vwkh	An duine céanna
 x2bzonn6	Críoch an athrá
+x2gfsubx	Socruithe OwnWing Drive
 x2i7367q	Sórtálaí
 x2pt7yi2	Teagmhálacha OwnWing
 x2um4rw2	Scrios Imeacht
@@ -4142,6 +4200,7 @@ ym4j4u42	Gan grúpaí
 ym6w7bdd	Níl aon rud le déanaí
 ymillfro	Múch a gcóid dhá chéim
 ymlshkzt	Ag cuardach…
+yn42zkeq	Sínigh isteach in OwnWing Drive
 ynilifrs	Sonraí a scriosadh…
 ynqtwfye	Rothlaigh
 yoas7rfm	Bain
@@ -4159,6 +4218,7 @@ yrmiyela	Coimeádtar nótaí nua a dhéantar anseo ann.
 yrqnr5mo	Tá an comhad seo ró-mhór le réamhamharc a dhéanamh; íoslódáil é.
 yryhoaan	Bainistigh Eochracha Pasa sa Bhrabhsálaí
 ysqhsdpu	Scrios meabhrúchán
+ysydywhq	Logáil amach as OwnWing Drive?
 ytbpkdlh	Ag oscailt an PDF…
 ytllwiap	Fillteáin
 ytscba4x	Oscail cuimhne →
@@ -4205,6 +4265,7 @@ z4y7hfib	Cur i láthair
 z52el5n3	{photos} scriosta go buan
 z54hrzkb	Thóg sé an iomarca ama, nó tosaíodh é i gcluaisín nó brabhsálaí eile. Tosaigh arís ón áit seo.
 z5uslvpn	Files {n, plural, one {# mhír} two {# mhír} few {# mír} many {# mír} other {# mír}}.zip
+z62jtj2d	Aipeanna OwnWing
 z6cs6obc	Athraíodh {what} ar an bhfreastalaí; athlódáil.
 z6gs3blj	Léigh agus Scríobh
 z6nqj3jo	Easpórtáil (.ics)

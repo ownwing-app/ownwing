@@ -138,6 +138,7 @@
 2xz2ivx4	写真と動画 {total} 件: ゴミ箱に {trash} 件、削除済み {rest} 件
 2ycdccty	表示中
 2yg3xidz	優先度
+2ynxb6ki	お使いの OwnWing のアドレス: サインインに使うもの（例: https://ownwing.example.com）。
 2ypwcc6f	サインイントークン
 2yqrfh7w	{n, plural, other {# 枚の写真を振り分け済み}}
 2z2gbofl	オフライン · {time} に更新
@@ -292,6 +293,7 @@
 3zmkf3xw	名前を追加
 42porwll	{files} · {size}
 42r4jijf	{name} を削除
+43gt6f4w	OwnWing Drive の設定
 43r452yk	サーバー独自の証明書
 43roflqg	アルバムはまだありません
 43roqols	このブラウザからサインアウト
@@ -429,6 +431,7 @@
 52yyi7ec	その応答は OwnWing サーバーからのものではなかったため、Photos は無視しました。ここから最初にやり直してください。
 532fsp2o	{actor} が電話で指紋確認を設定しました
 53oe32xx	消去中…
+54ftzxi4	ログイン時に開く
 54io4jtg	ファイルリクエスト「{folder}」へ
 54xzetzi	{who}が{item}へのリンクを作成しました
 5536nz7z	連絡先を書き出す
@@ -497,6 +500,7 @@
 5khfwtdj	設定でこのサーバーのアドレスを追加してください。
 5khkhgpq	非公開にする
 5ktyo6zz	非公開の項目はまだありません。フォトは、読み取ったIDや カードを非公開にします。写真の詳細から任意の写真を非公開にできます。
+5l4ds46l	このウィンドウを閉じて、もう一度「OwnWing でサインイン」を選んでください。
 5lezwsnu	{actor}が{subject}のアカウントを変更しました
 5lfewmdj	ZIP
 5luw4av3	アイコン
@@ -602,6 +606,7 @@
 6aiy3czv	マイドライブを開く
 6ajxjq74	OwnWingの認証アプリに表示される6桁のコード。
 6ak23s4d	先にサインインしてください
+6aog6xuu	{device} · OwnWing Drive
 6aqr5h44	{method}をオンにする
 6bagudt6	許可されていません
 6bakgdp5	{count, plural, other {#枚の写真を家族のライブラリに移動しました}}
@@ -685,6 +690,7 @@
 6td7ihas	ここには何もありません
 6tgk4kpb	実行中
 6tlmjecq	欠席
+6tmhgnuf	Windows では、このドライブ上で最大 4 GB のファイルを開けます。
 6tru3z2f	すべて再試行
 6tv7g7ji	「自動」は、この写真から黒点、白点、中間調を設定します。もう一度「自動」をタップするとオフになります。
 6twfzxpq	誕生日を追加
@@ -754,6 +760,7 @@
 7bd5v4yq	そのアップロードはもうありません。もう一度やり直してください。
 7bk74osm	共有されたファイルのみ
 7bp37i45	iCloud Photos がオンなら、iCloud と他のデバイスからも削除されます。
+7byah6sq	サインインが一致しませんでした。もう一度お試しください。
 7cc6pdq5	アプリの名前を入力してください。
 7ckz4xsh	iPhone と同様に、iOS の設定で OwnWing に設定した言語に従います。OwnWing アカウントも、アカウントで選んだ言語を使うため、この iPhone とウェブは一致します。
 7cp6n2hi	OwnWing PhotosでこのiPhoneを忘れる
@@ -956,7 +963,9 @@ ar3czxzl	税務書類
 arfsqp7n	このiPhoneのアカウント
 aryhnehc	OwnWing はロックされています
 asekzrr5	契約書
+asep4vw3	このウィンドウを閉じて、OwnWing Drive のアイコンから再度サインインを選んでください。
 at7b2l7u	設定 · {app}
+atkmx74n	お使いのアカウントでは Files がオンになっていません。
 atnii6zt	{title} · Files
 atrs2fta	{host}のブラウザーでも同じアカウント: あなたのサイトと新しいパスキー。
 atyrqlut	{app}を使えるように、OwnWingの管理者に依頼してください。
@@ -971,6 +980,7 @@ avehv47q	名前を変更しました
 averhosz	非公開ではありません
 aveyufi2	OwnWingは今は確認できません。
 avi3zxqv	この iPhone の写真をバックアップしますか?
+avjwjxzt	そのドライブ文字は使用中です。設定で別の文字を選んでください。
 avynvijp	このバージョンを復元
 aw4ld7i5	最も一致する結果
 aw7y3l5q	すべてのアプリパスワードを取り消しますか？
@@ -984,7 +994,9 @@ axesnhgp	バックアップするには、写真へのアクセスを許可し�
 axeuxpqd	WhatsApp の名前
 axubrg7b	各写真は、仕分けツールが振り分けるのと同じように、撮影年のフォルダ（カメラの場合は月も）に入ります。
 axznvz7v	{name}を再開
+ayarnnsd	Windows 向け OwnWing Drive は Windows 10 以降で動作します。
 ayb55ssp	過去7日
+ayd5hfp6	ドライブに接続できません
 aydk5hwb	ライト/ダークとお使いの言語は、OwnWingアカウントで一度設定すればすべてのアプリに適用されます。
 ays7obw4	独立記念日
 az3uxoo3	新しいアプリパスワードを含むプロファイルをダウンロードします。iPhoneでは「設定」› 「プロファイルがダウンロード済み」を開き、Macでは「システム設定」› 「プライバシーとセキュリティ」› 「プロファイル」を開いてください。プロファイルを削除すると同期が止まります。
@@ -1004,6 +1016,7 @@ b32mw63u	メモ{notes}件、画像とファイル{attachments}件、バージョ
 b3inqwbr	このコードをエージェントに貼り付けてください
 b3seg6c4	OwnWingのロールには共有ファイルが含まれていません。
 b45mwtu5	シークレットを発行
+b4n4s5vk	Files はこの Mac のアプリパスワードを拒否しました。設定でサインアウトしてから、もう一度サインインしてください。
 b4oaluf6	すべて再読み取り
 b4v6ezws	最大 {n} 文字
 b54tvlve	バックアップされていません
@@ -1042,6 +1055,7 @@ ben3ibh3	{single, select, yes {"{name}" を {folder} に復元しました} othe
 beopdmfr	まだ写真がありません。iPhoneでバックアップをオンにするか、ライブラリフォルダに写真を追加すると、ここに表示されます。
 bepcsxuu	このビデオをブラウザ用に準備しています…
 bfhzlanm	アプリ
+bfl27t4f	エクスプローラーで開く
 bfvxgysl	保存中
 bfzj3d24	ファイル {files} 件、ゴミ箱 {trash} 件
 bgfrjmvw	{name}さん、こんにちは
@@ -1075,6 +1089,7 @@ bnphtz7j	強さを調整
 bo3qwrnv	一度だけ表示されます。アプリの .env に設定してください。
 bo4s3bvz	クライアントシークレットを置き換えますか？
 bogyr3n6	翻訳, ロケール, 地域, 英語, フランス語, アラビア語
+bp6nsml5	Windows の起動時に開始
 bp6utfqe	{unlock}でサインイン
 bpfcvur2	通知、未読 {count} 件
 bpslsfdl	新しいサインインリンク
@@ -1131,6 +1146,7 @@ bzo4uot3	プロキシで
 bztdop2f	ラベル
 c23gndmy	頻度
 c2emhtnb	{passkeys, plural, other {パスキー#件}} · {mfa, select, yes {2段階認証コードオン} other {2段階認証コードなし}} · {devices, plural, other {サインイン中のデバイス#台}}{link, select, yes { · サインインリンク待機中（{until}まで）} other {}}
+c2sixymh	OwnWing Drive の起動時に接続
 c3a5map4	提案
 c3ehpzsm	ファイルまたはフォルダにスターを付けると、ここに表示されます。
 c3gp63uv	一つずつ確認 · ラベル付け済み {count} 件
@@ -1163,6 +1179,7 @@ cbimyy5b	すべての管理者
 cbmhk63r	{place}、{count}
 ccekdqh6	新しいシークレット
 cckwf2yz	{name}を完全に削除
+ccxzfbal	OwnWing Drive は、この Mac の名前が付いた専用のアプリパスワードで Files にサインインします。サインアウトすると、このパスワードは取り消されます。
 cd4pw2uv	Photos のセッションが終了しました。バックアップを続けるには、もう一度サインインしてください。
 cdr3qb7o	そのアーカイブは、OwnWing のアーカイブ内のフォルダー {folder} にあります。
 cdtywjt5	シート
@@ -1180,6 +1197,7 @@ cfhecvrk	{apps}が今は応答しなかったため、合計から除外して�
 cfkop6y4	オンにする
 cfl556wx	ファイルを選択
 cfmzu2te	{host}を保護
+cfoomumv	OwnWing でサインインすると、エクスプローラーで Files のドライブを表示できます。
 cfzfhqrq	アプリを少なくとも1つ選んでください。
 cg2kydck	スマートフォンでサインアウト済み
 cgac7lzx	アカウントを追加
@@ -1298,6 +1316,7 @@ dc7ftjh7	{actor}が電話でパスコードによる確認を行いました
 dca3xqcq	検索とAIはオフです
 dd65ksns	新しいパスコード
 ddma2mfc	前へ・次へ
+de33ho66	ファイルは Finder の「場所」の下にネットワーク経由で開かれ、この Mac には何も保存されません。
 deaovnwa	プロフィール
 depyztmt	感謝祭
 df3g5vwm	キャンセル
@@ -1371,6 +1390,7 @@ dsjomn7m	完全に削除
 dsldk7lr	スキャンした書類
 dsnhb6v4	削除済み
 dsrwvegd	写真を撮る
+dss7bcqh	{username} としてサインイン中
 dsylues7	情報
 dt24u47n	通常のファイルです。サーバー上の他のツールからも同じものが見えます。
 dtmmgp4h	今は空き容量を増やせません。
@@ -1414,6 +1434,7 @@ e7ax4poy	電話のバックアップが送る写真は、自宅で撮られた�
 e7darhbe	共有するアルバムか写真を選んでください
 e7esejwe	変更はありません。
 e7nuaihd	アドレス帳
+e7xtyofe	Files のアドレスは https:// で始まる必要があります
 e7yvawwp	サーバーに確認中
 ea4mztg4	{devices} で使用
 ea6hqeyf	{host} が見つかりません。アドレスと、この iPhone からサーバーに接続できるかを確認してください。
@@ -1422,7 +1443,9 @@ eabzl5if	人を追加
 eajwmcyq	ゴミ箱の中身はすべてサーバーから完全に削除されます。Photos ではその後復元できません。
 eavpzeyj	アドレスは最大10個までです。
 eax7fz6u	このロールができることを少なくとも1つ選んでください。
+eb6cuutx	ブラウザー、OwnWing アプリのある各 iPhone・iPad・Android スマートフォン、あなたとしてサインインした OwnWing Drive の各コンピューター。
 ebmj5bty	ゴミ箱へ移動
+ec26juod	OwnWing でサインイン
 ec27agx3	作成
 ec2znmac	バックアップを再開
 ec3fqx7h	{name}のアカウント
@@ -1538,6 +1561,7 @@ ewnkr34y	履歴
 ewqkhrx6	ライブラリが増えるにつれてメモリーが表示されます。旅行には場所付きの写真が、思い出には検索モデルが必要です。
 ewrrga6c	この写真に似た写真、最も近いものから。
 exgeuunw	あなたのOwnWingのロールには個人用ドライブが含まれておらず、共有は Files の今後のバージョンで提供されます。管理者に「Own drive」ロールを依頼してください。
+exolmf6g	ブラウザーでサインインするアドレス。ブラウザーが開いてサインインした後、OwnWing Drive が Files 用のアプリパスワードを作成します。
 exr4lhe6	月を指定して移動
 exu4qcin	文字色
 ey2bz3ne	{count, plural, other {# 枚の写真をアーカイブしました}}
@@ -1739,6 +1763,7 @@ gifowlle	サーバー上のライブラリとそのフォルダから削除さ�
 gil7opaa	一覧から選んでください。
 git2vftg	閲覧
 giutawnf	家族のリストは、家の中のすべての人が見られます。
+gizechaw	ドライブ文字
 gj3hjt5f	自動はオン
 gj4ue2xe	ダウンロード (D)
 gjcvmb3n	{device}の{browser}
@@ -1909,12 +1934,14 @@ htftprfu	共有アルバム
 hu754wv2	接続されたエージェントはありません。
 huav65jt	{app}を変更
 huczwlds	そのメモとフォルダはゴミ箱に入ります。
+huf7afxv	ドライブが Finder から切断され、この Mac のアプリパスワードは取り消されます。
 hugngxtc	現在ない
 hugt66fm	アカウントを追加
 hukcfvgk	すべてのメモを検索
 hulnfch6	ギャラリー表示
 hulx4hb7	非公開のファイルを {biometry} で保護
 huol7xna	フォルダーに戻しました
+hut2qrx3	アプリでロック（Face ID、Touch ID、指紋）を設定した各 iPhone・iPad・Android スマートフォンの OwnWing アプリと、各コンピューターの OwnWing Drive。
 hvegsqdf	このイベントのみ
 hvsdo6bs	{photos}をフォルダーに戻しました
 hvzbriyk	{n, plural, other {#語}}
@@ -2096,6 +2123,7 @@ jdm6ndp3	Android アプリと同期
 jdynhu4x	サインアウト
 je24e4f4	そのようなデバイスはありません。
 je4vxfmu	署名鍵
+jep4shgx	サインインしていません
 jf2f4k3r	2019年7月
 jfba7b4f	付与するアプリ
 jfbzvrzb	このフォルダをダウンロード（ZIP）
@@ -2114,6 +2142,7 @@ jgyzsdwr	OwnWingアカウント
 jhbgnovk	検索
 jhitvpkb	{name}と関連付け済み
 jhokmxzw	米国
+jiaeqct5	サインアウトしています。設定で再度サインインしてください。
 jicaallz	OwnWingは写真に追加できません。設定 › OwnWing › Photos で許可してください。
 jicf5dfo	お気に入りから外す
 jihoihlx	元に戻す
@@ -2159,6 +2188,7 @@ jq4njc7v	“{name}” を完全に削除しますか？
 jq4wdnk7	まだ他の人はいません。
 jqdi4qon	マイドライブ直下とダウンロードにあるファイルと、属すると思われるフォルダー。
 jqics2l6	オーナー
+jqkpjbt6	Windows では、このドライブ上で最大 50 MB のファイルを開けます。
 jr3eznre	シャドウ
 jrf6wkjs	接続を待機中
 jrixc7kt	この画面は大きすぎます。
@@ -2168,6 +2198,7 @@ jsltwxtz	空き容量ができるまでバックアップは待機します。�
 jsvxb2jc	PDF として保存
 jtb3f4ha	{actor}は{name}を接続しませんでした
 jtbkxvcz	容量の内訳
+jtimxuii	そのアドレスは OwnWing ではありません。
 jtvdn4mh	{app} の不明なロールです。
 ju2hvpvb	エージェント型プライベートクラウドです。まずオーナーのアカウントを作成してください。残りの家族は後で「人」から追加できます。
 julfizmi	サーバーの空き容量
@@ -2231,6 +2262,7 @@ kak6ebwq	まだ他の誰もFilesを開いていません。一度サインイン
 kalykrpe	すべてのOwnWingアプリに適用されます。ここでも、iPhoneでも。自動はデバイスの設定に従います。
 karpuaft	残り {size}
 kasiw2vx	ロックされたメモはありません
+kauoyxv2	このウィンドウは閉じて構いません。OwnWing Drive がファイルに接続しています。
 kavublct	先に何か入力してください。
 kbfahnst	項目はもうありません
 kby5dcuh	{n, plural, other {#時間前}}
@@ -2247,6 +2279,7 @@ kdvkheeh	Photos に保存
 kezjkbco	共和国記念日
 kf6furgt	アーカイブ: {folder}
 kfcmnprb	{quota} 中
+kfht5b5t	Web で Files を開く
 kfpgp7j2	ゴミ箱のすべてを完全に削除しますか？
 kfq4zzrb	できること
 kfqtocxk	ゴミ箱を空にしますか？
@@ -2260,6 +2293,7 @@ kh6c2jg7	共有…
 kh6vtanq	要約するテキストがこのファイルにありません。
 khcqjupq	オフ: 誰もサインインできず、中の全員がサインアウトされます。全員向けに準備完了: 各人のものを分けて管理します。オフの場合は、所有者だけが使えます。
 khri7v34	ストレージ: {figures}
+khroi7h2	OwnWing のアドレス
 kijqg3tp	Evernote
 kiv3nvhb	カレンダー、リマインダー、連絡先がありません。
 kjeqau7x	{name}のアカウントを一時停止しますか？
@@ -2451,6 +2485,7 @@ lwwzqptp	他のリマインダーアプリ
 lx3ulmnw	{app}のプリセット: アプリに付属しており、変更できません。
 lx4gc2um	身分証明書(「{word}」)
 lx77p63f	ポケベル
+lxtl77vq	ブラウザーでサインインするアドレスを入力します（例: ownwing.example.com）。
 lxutp2q7	SNS・チャット
 lxuycflq	アプリが OwnWing で人のサインインを行うために読む情報と、すべてのトークンを検証する公開鍵。
 ly7l7kid	OwnWing · あなたのサーバー内だけで管理
@@ -2536,6 +2571,7 @@ mm65qcvp	{kind} · {type}
 mm7xxkco	{date}から · まだ使用していません
 mmao7aal	なし
 mmecrtru	OwnWing 管理者
+mmjljon2	ドライブ
 mmt5tccd	サーバーの容量がいっぱいに近づいたとき、またはこのライブラリのバックアップ容量を使い切ったときに、バックアップは自動的に一時停止します。
 mn35dota	アクティビティの対象
 mnamdtl3	各アプリでできること。グループではさらに付与できます。
@@ -2800,10 +2836,12 @@ ogylp75s	OwnWingパスコードを入力する代わりに使います。このi
 ohbzi5la	このiPhoneで利用開始
 ohghfaz3	カメラの日付
 ohmeouas	次として分類
+ohwnzp6a	各スマートフォン・iPad・コンピューターは独立したセッションで、その持ち主のアカウントページに表示されます。
 ohwozcgo	すべてのメモ
 oi3yeand	新着を振り分け
 oiacfz2v	すべての写真を行ごとに、それぞれの形で表示
 oibb5nyo	接続中…
+oiehgd7x	OwnWing がこの PC のパスワードを受け付けませんでした。サインアウトして、もう一度サインインしてください。
 oigpmktx	その連絡先はもうここにありません。
 oih7ifqe	パスをコピー
 oje7dhe6	フォルダー名を変更
@@ -2828,6 +2866,7 @@ ondagbaa	チェックリスト
 onsohr3k	一時停止中: サインインはできず、その人のすべての端末はサインアウトされます。データは残ります。
 oo3ojcq3	あとで
 ooloohza	このエリア
+oopansdg	大きなファイル
 op4jhadu	税務
 op5ju4rq	非表示を解除
 opkie4w3	iPhoneまたはMacを設定
@@ -2835,6 +2874,7 @@ opldt5zq	“{query}”
 oprlhrcr	テキストがUTF-8ではありません。
 oqb7ch26	パスワードを削除
 oqtttcnq	やり直し
+oqyfd4al	OwnWing がサインインを受け付けませんでした。もう一度お試しください。
 oqypf5u3	名、姓
 or2yjgu6	同一人物と思われる連絡先があります。確認して、同じものを統合してください。
 or5i6omd	ウェブサイト
@@ -2911,6 +2951,7 @@ pbblmhfp	これは大きすぎます。
 pblldsbf	スペイン国民の日
 pboyegxu	場所のある{photos}
 pbpjh5e4	カレンダーを購読…
+pbrz6icl	アドレスは https:// で始まります（例: https://ownwing.example.com）。
 pc56suw4	古いインストーラー
 pc5cydsf	メモリーを開く
 pcabdaz2	通知
@@ -2941,6 +2982,7 @@ pgy2vspe	オフ：サインイン済みでも誰も入れません。
 ph5hzowx	今すぐすべての場所からサインアウト
 phng2f5p	{restored, plural, other {# 件の項目}} を戻しました
 pi2invmw	Photos が使用している容量
+picaqo5p	設定…
 piokj33v	フランス
 pipsva5m	お気に入り
 pj6bsogu	このエージェントは他の人のアカウントに接続されています。ご自身のコンピューターから再接続してください。
@@ -2964,6 +3006,7 @@ po5k3szn	メモの表示形式
 pogxebr3	ドライブ内の名前と文字
 pooam5d4	{single, select, yes {"{name}"} other {{count, plural, other {# 件の項目}}}} を削除しました
 pophqwet	カメラ情報が削除された実際の写真
+potm34kq	ネットワーク接続がありません。
 poxw6325	自分のカレンダー
 pp567566	保存できませんでした。テキストはまだここにあります。
 ppcum5a7	「{name}」の購読を解除しますか?
@@ -2973,6 +3016,7 @@ ppkjzxd5	出席
 pq4qbnbq	{count, plural, other {# 枚の写真の非公開を解除しました}}
 pretkqrw	変更すると、影響を受けるアプリから全員がサインアウトされます。今持っているもので再度サインインします。
 prhfejhz	アドレスをコピー
+prq27ddf	OwnWing Drive を終了
 ps4h3s4n	このリンクは期限切れです
 ps4sgjgf	選択したアルバムの写真のみバックアップされます。
 psafzwsi	Files · OwnWingとともに
@@ -3256,6 +3300,7 @@ rrivdwum	フォルダです。ZIP としてダウンロードしてください�
 rrqbxz36	最初のカードは他のすべての項目を保持し、他のカードは削除されます。
 rrr3qkkw	{n, plural, other {Live Photo の動画 # 件がサーバーにありません}}
 rs2mfax4	{count, plural, other {写真 # 枚をライブラリに戻しました}}
+rs3jdtgt	この PC ではサインアウトしていますが、OwnWing に接続できませんでした。OwnWing › サインインとセキュリティ › アプリパスワード で、この PC のパスワードを取り消してください。
 rsdg3icm	確認待ちの項目はありません。
 rt23undz	この電話は OwnWing からサインアウトされました。もう一度サインインしてください。
 rtar4n3a	フォルダ内で表示
@@ -3277,6 +3322,7 @@ rwub5az6	{name}ができることを変更
 rx2u5owl	タグを入力してEnter
 rxft2p3p	1回限りのリンクで、{name}は新しいパスコードを選べます。それまでは、サインアウトしない限り古いパスコードも使えます。
 rxlk4cez	動画を準備しています…
+rxnanuad	サインインしました
 rxnik5zr	許可したものだけ。サインインはあなたが管理します。
 ry2hpigx	アプリなし
 ry6gtv4e	検索とAI
@@ -3300,6 +3346,7 @@ s57twjtw	8文字以上
 s5pppcmk	事前にラベルを付けて一覧を開くので、何かを移動する前に確認できます
 s62refta	{title}のその他
 s65d2c4w	写真がここに保存されたら、スマートフォン側で削除できます。OwnWing アプリの Photos › バックアップ › 空き容量を増やす を使うと、このライブラリが保持する内容を各ファイルの確認後に iPhone から削除します。写真はここに残り、スマートフォンでは30日間「最近削除した項目」に保管されます。
+s6nb3lhw	{host} に接続できません。
 s6v5bk3w	その応答は OwnWing サーバーからのものではなかったため、Notes は無視しました。ここから最初にやり直してください。
 s6zaiq2x	デバイスごとに1つ。作成時に一度だけ表示されます。使わなくなったデバイスのものは取り消してください。
 s7gm5fsp	Filesのアップロード
@@ -3325,6 +3372,7 @@ sccq5nvk	{who}が{item}をゴミ箱に入れました
 sci5als6	そのバージョンはもうありません。
 sclyatbz	これらはバックアップしない
 scqgecn6	新規および変更されたファイルは自動的に取り込まれます。完全スキャンではすべてを再確認します。
+scqut55c	Windows には、別の資格情報でこのドライブへの接続が既にあります。先に切断してください。
 scrd7kzv	サーバーに保存済みの写真と動画を、このiPhoneから削除します。
 scuqushc	おはようございます
 scveufno	全員向けに準備完了
@@ -3346,6 +3394,8 @@ sgc5o3k4	リンクを持つ人
 sgg53qug	{n, plural, other {サーバーの応答を待っている変更#件}}
 sgqapnml	ロック画面
 sgy5b3ok	{enter} {action} · {esc} キャンセル
+sh27uxw7	OwnWing からコードが届きませんでした。
+sh6utdlz	Finder で開く
 she6rogd	ここにフォルダはありません。
 shl2vqxy	アルバム名
 shp27geh	このメモを共有
@@ -3410,6 +3460,7 @@ swwvc3dt	Photos でセッションを開始できませんでした
 sx26iok3	このフォルダはアプリが管理しています。ここでファイルを開いてダウンロードできますが、変更はアプリで行ってください。
 sx5d5psg	スター付きに追加
 sxqviomk	置き換え
+sxrdcyce	最大 4 GB のファイルを許可…
 sxzxnr5b	アドレス帳
 sylugw4g	閲覧はできますが、変更はできません。
 synsubca	閉じる (Esc)
@@ -3541,6 +3592,7 @@ u2ksbmqj	パスキー
 u2oe33hb	ストレージ
 u2r2bnl7	これらはこのiPhoneにありますが、OwnWing Photosにはもうありません。OwnWing Photosのゴミ箱にあるか、削除されています。空き容量を確保しても、これらはそのままです。
 u2rs3pcw	リンク
+u2sxepk2	サインイン…
 u323bzms	契約書
 u36c5nbg	{name} がアプリを使えるようになりました
 u3prdzyg	バージョン履歴
@@ -3630,6 +3682,7 @@ uq2gzlyf	Filesに入った日
 uq3bt4zb	結果がありません
 uqaqjjdg	この iPhone では Face ID、Touch ID、Optic ID が設定されていません。
 uqbpy7ny	サーバーがライブラリのスナップショットを保持している場合、これらのファイルがまだ残っている可能性があります。
+uqmbv4ov	ブラウザーでサインインを完了してください。
 uqonbdj6	{app}のプリセット。アプリに付属し、変更はできません。
 uqsnbmba	確認を閉じる
 uqsogpmq	ロック中
@@ -3666,6 +3719,7 @@ uxgmxtvn	アンバー
 uxrhgzfz	同じ人物らしいカード。
 uxu2e3qp	イフタール（祖母の家）、ラバト
 uxwkno5l	予定を編集
+uy2hjoed	サインアウト…
 uy6enykk	提案によって金庫にファイルが移動することはありません。
 uy6ucdxx	ラベルを削除
 uyb7ack7	SafariのOwnWing
@@ -3756,6 +3810,7 @@ vohhet2j	写真 · {size}
 voxbhrzd	{actor} がスマホのクイックサインインで確認しました
 voxsq6l3	これらの単語を含むメモはありません。単語を減らすか、別の表記を試してください。
 vpa57vxz	写真を選択
+vpcq4m2l	サインイン中のアカウント:
 vpd6tcji	Files
 vpe4gx6p	OCRで読み取ったテキスト：検索で単語が見つかります。
 vq333tkk	ライブラリから非表示
@@ -3893,7 +3948,9 @@ wofl64ef	このリンクを送ると、相手がサインインを設定でき�
 woiyqtzt	エージェントが登録されました：{name}
 wozqixxy	{count, plural, other {削除した写真は # 日間保持されます}}
 wpg4mniy	ジューンティーンス
+wpnvdqw3	Finder は {host} にドライブを接続できませんでした（エラー {code}）。インストールが独自の証明書を使っている場合は、この Mac がその証明書を先に信頼する必要があります。
 wpqedyuh	新しいパスコード
+wpzhlvjn	Windows でドライブを開けません。WebClient サービスが動いていないか、Windows がこの OwnWing の証明書を信頼していない可能性があります。OwnWing のコンピューターガイド（インストールの証明書）に方法が説明されています。
 wq3pwlmm	空き容量は {percent}% のみです。
 wq3xppmh	先にアカウントを再開してください。
 wqcdwc4c	GB
@@ -3935,6 +3992,7 @@ x25p6gpw	他の人があなたと共有しているメモとフォルダがこ�
 x26w5mvr	開けませんでした
 x2a4vwkh	同一人物
 x2bzonn6	繰り返しを終了
+x2gfsubx	OwnWing Drive の設定
 x2i7367q	振り分け機能
 x2pt7yi2	OwnWing 連絡先
 x2um4rw2	イベントを削除
@@ -4142,6 +4200,7 @@ ym4j4u42	グループはありません
 ym6w7bdd	最近のものはありません
 ymillfro	2段階認証コードをオフ
 ymlshkzt	検索中…
+yn42zkeq	OwnWing Drive にサインイン
 ynilifrs	データを消去中…
 ynqtwfye	回転
 yoas7rfm	削除
@@ -4159,6 +4218,7 @@ yrmiyela	ここで作成した新しいメモはこのフォルダーに残り�
 yrqnr5mo	このファイルはプレビューするには大きすぎます。ダウンロードしてください。
 yryhoaan	ブラウザーでパスキーを管理
 ysqhsdpu	リマインダーを削除
+ysydywhq	OwnWing Drive からサインアウトしますか？
 ytbpkdlh	PDFを開いています…
 ytllwiap	フォルダ
 ytscba4x	思い出を開く →
@@ -4205,6 +4265,7 @@ z4y7hfib	プレゼンテーション
 z52el5n3	{photos}を完全に削除しました
 z54hrzkb	時間がかかりすぎたか、別のタブやブラウザーで開始されました。ここから最初からやり直してください。
 z5uslvpn	Files {n, plural, other {# 件}}.zip
+z62jtj2d	OwnWing のアプリ
 z6cs6obc	{what} がサーバー上で変更されました。再読み込みしてください。
 z6gs3blj	読み取りと書き込み
 z6nqj3jo	書き出す (.ics)

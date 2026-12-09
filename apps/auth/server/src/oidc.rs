@@ -158,6 +158,14 @@ impl Oidc {
         self.access.lock().unwrap().get(&sha256_hex(token)).filter(|a| a.exp_ms > now).cloned()
     }
 
+    /// Tests: this access token's sign-in as if it were `secs` older.
+    #[cfg(test)]
+    pub fn age(&self, token: &str, secs: i64) {
+        if let Some(a) = self.access.lock().unwrap().get_mut(&sha256_hex(token)) {
+            a.auth_time -= secs;
+        }
+    }
+
     fn drop_where(&self, pick: impl Fn(&Access) -> bool) {
         self.access.lock().unwrap().retain(|_, a| !pick(a));
     }
@@ -551,6 +559,21 @@ fn code_grant(st: &AppState, headers: &HeaderMap, app: &Application, p: &HashMap
         Err(why) => return oauth_err(StatusCode::BAD_REQUEST, "invalid_grant", why),
     };
     let offline = app.refresh() && c.scope.iter().any(|s| s == "offline_access");
+    // a native app signed in through the browser (OwnWing Drive): its own device session, so it
+    // outlives the browser's and is listed and revoked like the phone (`device_name`, `device_kind`)
+    let mut c = c;
+    if offline && app.kind == AppKind::Native && c.sid.starts_with("b_") {
+        let name = p.get("device_name").map(|n| n.trim()).filter(|n| !n.is_empty()).unwrap_or(app.name.as_str());
+        let expires = now_ms() + u64::from(app.refresh_max_days.max(1)) * 86_400_000;
+        match st.devices.create_session(&user.sub, name, p.get("device_kind").map(String::as_str), expires) {
+            Ok(d) => {
+                st.audit.log(Entry { event: "signin.device", actor: Some(&user.sub), subject: None, ip: Some(&s::client_ip(headers)), detail: json!({ "id": d, "name": name, "flow": "code", "client": app.id }) });
+                crate::notifications::new_device(st, &user, &d, name);
+                c.sid = format!("d_{d}");
+            }
+            Err(e) => return oauth_err(StatusCode::INTERNAL_SERVER_ERROR, "server_error", &e.to_string()),
+        }
+    }
     let family = if offline {
         match st.grants.create(&app.id, &user.sub, &c.sid, c.auth_time, &c.amr, &c.scope, app.refresh_idle_days, app.refresh_max_days) {
             Ok(f) => Some(f),

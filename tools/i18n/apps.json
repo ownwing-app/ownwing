@@ -121,6 +121,18 @@
       "name": "OwnWing for Android (core modules)",
       "catalog": "clients/android/app/src/main/assets/locales",
       "code": ["clients/android/app/src/main/java"]
+    },
+    {
+      "id": "drive-mac",
+      "name": "OwnWing Drive for Mac (the menu-bar app that puts Files in Finder)",
+      "catalog": "clients/drive/mac/Resources/Locales",
+      "code": ["clients/drive/mac/Sources"]
+    },
+    {
+      "id": "drive-windows",
+      "name": "OwnWing Drive for Windows (the tray app that puts Files in File Explorer)",
+      "catalog": "clients/drive/windows/locales",
+      "code": ["clients/drive/windows/src"]
     }
   ]
 }

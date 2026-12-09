@@ -138,6 +138,7 @@
 2xz2ivx4	Jami {total} ta foto va video: axlat qutisida {trash} ta, o‘chirilgan {rest} ta
 2ycdccty	Ko'rsatilmoqda
 2yg3xidz	Ustuvorlik
+2ynxb6ki	OwnWing manzilingiz: tizimga kiradigan manzil, masalan https://ownwing.example.com.
 2ypwcc6f	Kirish tokeni
 2yqrfh7w	{n, plural, one {# surat saralandi} other {# ta surat saralandi}}
 2z2gbofl	Oflayn · {time} da yangilangan
@@ -292,6 +293,7 @@
 3zmkf3xw	Nom qo‘shish
 42porwll	{files} · {size}
 42r4jijf	{name} ni olib tashlash
+43gt6f4w	OwnWing Drive sozlamalari
 43r452yk	Serveringizning o'z sertifikati
 43roflqg	Hali albomlar yo'q
 43roqols	Bu brauzerdan chiqish
@@ -429,6 +431,7 @@
 52yyi7ec	Uning javobi sizning OwnWing serveringizdan kelmagan, shuning uchun Photos uni e'tiborsiz qoldirdi. Bu yerdan qaytadan boshlang.
 532fsp2o	{actor} telefonida barmoq izi bilan tasdiqlashni sozladi
 53oe32xx	O‘chirilmoqda…
+54ftzxi4	Tizimga kirganda ochish
 54io4jtg	“{folder}” fayl so'roviga
 54xzetzi	{who} {item} ga havola yaratdi
 5536nz7z	Kontaktni eksport qilish
@@ -497,6 +500,7 @@
 5khfwtdj	Sozlamalarda bu serverning manzilini qo‘shing.
 5khkhgpq	Maxfiy deb belgilash
 5ktyo6zz	Hali maxfiy narsa yo‘q. Photos o‘qigan shaxsiy hujjat va kartalarni belgilaydi; istalgan fotosuratni tafsilotlaridan belgilash mumkin.
+5l4ds46l	Bu oynani yoping va OwnWing bilan kirish ni qayta tanlang.
 5lezwsnu	{actor} {subject} hisobini o'zgartirdi
 5lfewmdj	ZIP
 5luw4av3	Belgilar
@@ -602,6 +606,7 @@
 6aiy3czv	Mening diskimni ochish
 6ajxjq74	OwnWing uchun autentifikator ilovasidagi 6 xonali kod.
 6ak23s4d	avval tizimga kiring
+6aog6xuu	{device} · OwnWing Drive
 6aqr5h44	{method} yoqish
 6bagudt6	Ruxsat etilmagan
 6bakgdp5	{count, plural, one {# ta surat oilaviy kutubxonaga koʻchirildi} other {# ta surat oilaviy kutubxonaga koʻchirildi}}
@@ -685,6 +690,7 @@
 6td7ihas	Bu yerda hech narsa yo'q
 6tgk4kpb	Ishlamoqda
 6tlmjecq	Bormayman
+6tmhgnuf	Windows bu diskda 4 GB gacha fayllarni ochadi.
 6tru3z2f	Hammasini qayta urinish
 6tv7g7ji	«Avto» bu fotosuratdan qora va oq nuqtalarni hamda o‘rta tonlarni belgilaydi. Uni o‘chirish uchun «Avto»ni yana bosing.
 6twfzxpq	tugʻilgan kunni qoʻshish
@@ -754,6 +760,7 @@
 7bd5v4yq	Bu yuklash endi bu yerda emas; qaytadan boshlang.
 7bk74osm	Faqat ulashilgan fayllar
 7bp37i45	Agar iCloud Photos yoqilgan boʻlsa, ular iCloud va boshqa qurilmalaringizdan ham oʻchiriladi.
+7byah6sq	Kirish mos kelmadi; qayta urinib ko‘ring.
 7cc6pdq5	Ilovaga nom bering.
 7ckz4xsh	iPhone iOS Sozlamalarida OwnWing uchun tanlagan tilga ergashadi. Xuddi shunday, mening OwnWing hisobim hisobingiz uchun tanlagan tilda gaplashadi, shuning uchun bu iPhone va veb bir xil tilda bo'ladi.
 7cp6n2hi	OwnWing Photos da bu iPhone ni unutish
@@ -956,7 +963,9 @@ ar3czxzl	Soliq hujjati
 arfsqp7n	Bu iPhone'dagi hisoblar
 aryhnehc	OwnWing qulflangan
 asekzrr5	Shartnomalar
+asep4vw3	Bu oynani yoping va OwnWing Drive belgisidan qayta kirishni tanlang.
 at7b2l7u	Sozlamalar · {app}
+atkmx74n	Hisobingizda Files yoqilmagan.
 atnii6zt	{title} · Files
 atrs2fta	{host} manzilidagi brauzerda xuddi shu hisob: sizning saytlaringiz va yangi kirish kalitlari.
 atyrqlut	OwnWing administratoringizdan sizga {app} berishni so'rang.
@@ -971,6 +980,7 @@ avehv47q	Nomi o‘zgartirildi
 averhosz	Shaxsiy emas
 aveyufi2	OwnWing hozir ayta olmaydi.
 avi3zxqv	Bu iPhone suratlarining zaxira nusxasi olinsinmi?
+avjwjxzt	Bu disk harfi allaqachon band. Sozlamalarda boshqasini tanlang.
 avynvijp	Bu versiyani tiklash
 aw4ld7i5	Eng yaxshi mosliklar
 aw7y3l5q	Barcha ilova parollari bekor qilinsinmi?
@@ -984,7 +994,9 @@ axesnhgp	Zaxira nusxasini olish uchun suratlaringizga kirishga ruxsat bering.
 axeuxpqd	WhatsApp nomi
 axubrg7b	Har bir fotosurat o'z yili papkasiga (Kamera uchun oyi bilan), sortirovka qiluvchi fayllagandek, tushadi.
 axznvz7v	{name} ni davom ettirish
+ayarnnsd	Windows uchun OwnWing Drive Windows 10 yoki undan yangi versiyada ishlaydi.
 ayb55ssp	So'nggi 7 kun
+ayd5hfp6	Diskingizga ulanib bo‘lmadi
 aydk5hwb	Yorugʻ yoki qorongʻi rejim va tilingiz OwnWing hisobingizda bir marta sozlanadi, barcha ilovalar uchun.
 ays7obw4	Mustaqillik kuni
 az3uxoo3	Yangi ilova paroli bilan profil yuklab olinadi. iPhone'da Sozlamalar › Profil yuklab olindi bo‘limini oching; Mac'da Tizim sozlamalari › Maxfiylik va xavfsizlik › Profillar. Profilni o‘chirish sinxronlashni to‘xtatadi.
@@ -1004,6 +1016,7 @@ b32mw63u	Eslatmalarda {notes}, rasmlar va fayllarda {attachments}, versiyalarda 
 b3inqwbr	Bu kodni agentingizga joylang
 b3seg6c4	OwnWing rolingizga ulashilgan fayllar kirmaydi.
 b45mwtu5	Sir berish
+b4n4s5vk	Files bu Mac ilova parolini rad etdi. Sozlamalarda chiqib, qayta kiring.
 b4oaluf6	Hammasini qayta o‘qish
 b4v6ezws	Eng ko'pi {n} ta belgi
 b54tvlve	Zaxiralanmagan
@@ -1042,6 +1055,7 @@ ben3ibh3	{single, select, yes {«{name}» {folder} ga qaytarildi} other {{count,
 beopdmfr	Hali fotosuratlar yo‘q. iPhone’da zaxiralashni yoqing yoki kutubxona papkangizga qo‘shing, ular shu yerda paydo bo‘ladi.
 bepcsxuu	Bu videoni brauzeringiz uchun tayyorlanmoqda…
 bfhzlanm	Ilova
+bfl27t4f	File Explorer’da ochish
 bfvxgysl	Saqlanmoqda
 bfzj3d24	fayllarda {files}, savatda {trash}
 bgfrjmvw	Xayrli tush, {name}
@@ -1075,6 +1089,7 @@ bnphtz7j	Kuchni sozlash
 bo3qwrnv	U bir marta ko‘rsatiladi. Uni ilovaning .env fayliga joylang.
 bo4s3bvz	Mijoz sirini almashtirilsinmi?
 bogyr3n6	tarjima, lokal, hudud, ingliz, fransuz, arab
+bp6nsml5	Windows bilan boshlash
 bp6utfqe	{unlock} bilan kirish
 bpfcvur2	Bildirishnomalar, o'qilmagan: {count}
 bpslsfdl	Yangi kirish havolasi
@@ -1131,6 +1146,7 @@ bzo4uot3	Proksingizda
 bztdop2f	Belgi
 c23gndmy	Chastota
 c2emhtnb	{passkeys, plural, one {# kirish kaliti} other {# kirish kaliti}} · {mfa, select, yes {ikki bosqichli kodlar yoqilgan} other {ikki bosqichli kodlar yo'q}} · {devices, plural, one {# kirilgan qurilma} other {# kirilgan qurilma}}{link, select, yes { · kirish havolasi kutilmoqda (to {until} gacha)} other {}}
+c2sixymh	OwnWing Drive ishga tushganda ulanish
 c3a5map4	Takliflar
 c3ehpzsm	Fayl yoki papkani yulduzcha bilan belgilang, shunda u shu yerda saqlanadi.
 c3gp63uv	Birma-bir ko‘rib chiqish · {count} ta belgilangan
@@ -1163,6 +1179,7 @@ cbimyy5b	Har bir administrator
 cbmhk63r	{place}, {count}
 ccekdqh6	Yangi sir
 cckwf2yz	{name} ni abadiy olib tashlash
+ccxzfbal	OwnWing Drive Files’ga o‘zining ilova paroli bilan kiradi, u shu Mac uchun nomlanadi. Chiqish uni bekor qiladi.
 cd4pw2uv	Photos bilan seansingiz tugadi. Zaxira nusxasini davom ettirish uchun qayta kiring.
 cdr3qb7o	Ularning arxivi {folder} papkasida, OwnWing arxivida.
 cdtywjt5	Jadvallar
@@ -1180,6 +1197,7 @@ cfhecvrk	{apps} hozir javob bermadi, shuning uchun jami undan chiqarib tashlandi
 cfkop6y4	Yoqish
 cfl556wx	Fayllarni tanlang
 cfmzu2te	{host} ni himoyalash
+cfoomumv	File Explorer’da Files diskingizni ko‘rish uchun OwnWing bilan kiring.
 cfzfhqrq	Kamida bitta ilova tanlang.
 cg2kydck	Telefonda hisobdan chiqilgan
 cgac7lzx	Boshqa hisob qoʻshish
@@ -1298,6 +1316,7 @@ dc7ftjh7	{actor} telefonda kod-parol bilan tasdiqladi
 dca3xqcq	Qidiruv va AI o‘chirilgan
 dd65ksns	Yangi
 ddma2mfc	Oldingi yoki keyingi
+de33ho66	Fayllaringiz Finderda tarmoq orqali Joylashuvlar ostida ochiladi; bu Mac’da hech narsa saqlanmaydi.
 deaovnwa	profil
 depyztmt	Shukrona kuni
 df3g5vwm	Bekor qilish
@@ -1371,6 +1390,7 @@ dsjomn7m	Butunlay o'chirish
 dsldk7lr	Skanerlangan hujjat
 dsnhb6v4	O‘chirilgan
 dsrwvegd	Rasm olish
+dss7bcqh	{username} sifatida ulangan
 dsylues7	Ma'lumot
 dt24u47n	Oddiy fayllar: serveringizdagi boshqa har qanday vosita ham xuddi shuni ko‘radi.
 dtmmgp4h	Hozir hech narsani bo'shatib bo'lmaydi.
@@ -1414,6 +1434,7 @@ e7ax4poy	Telefon zaxirasi yuboradigan suratlar uyda olingan bo'lsa oilaviy kutub
 e7darhbe	ulashish uchun albom yoki bir nechta fotosurat tanlang
 e7esejwe	O'zgartirish uchun hech narsa yo'q.
 e7nuaihd	Manzillar kitobi
+e7xtyofe	Files manzili https:// bilan boshlanishi kerak
 e7yvawwp	Serveringiz bilan tekshirilmoqda
 ea4mztg4	{devices} da ishlatilgan
 ea6hqeyf	{host} topilmadi. Manzilni va bu iPhone serveringizga yetib borishini tekshiring.
@@ -1422,7 +1443,9 @@ eabzl5if	Odam qo'shish
 eajwmcyq	Chiqindidagi hamma narsa serveringizdan butunlay o'chiriladi. Keyinchalik Photos uni tiklay olmaydi.
 eavpzeyj	Ko'pi bilan o'nta manzil.
 eax7fz6u	Bu rol qila oladigan kamida bitta amalni tanlang.
+eb6cuutx	Har bir brauzer, har bir iPhone, iPad yoki OwnWing ilovasi bor Android telefon, va siz nomingizga kirgan har bir OwnWing Drive bor kompyuter.
 ebmj5bty	Savatga o'tkazish
+ec26juod	OwnWing bilan kirish
 ec27agx3	Yaratilgan
 ec2znmac	Zaxiralashni davom ettirish
 ec3fqx7h	{name} hisobi
@@ -1538,6 +1561,7 @@ ewnkr34y	tarix
 ewqkhrx6	Kutubxona to‘lgani sari xotiralar paydo bo‘ladi: sayohatlar uchun joyli fotosuratlar, lahzalar uchun qidiruv modeli kerak.
 ewrrga6c	Bunga o'xshash suratlar, eng yaqinlari birinchi.
 exgeuunw	OwnWing rolingizga shaxsiy disk kirmaydi, ulashish esa Files'ning keyingi versiyasida chiqadi. Administratordan «Shaxsiy disk» rolini so'rang.
+exolmf6g	Brauzerda kiradigan manzilingiz. Kirish uchun brauzer ochiladi; keyin OwnWing Drive Files uchun o‘z ilova parolini yaratadi.
 exr4lhe6	Oyga o‘tish
 exu4qcin	Matn rangi
 ey2bz3ne	{count, plural, one {# ta fotosurat arxivlandi} other {# ta fotosurat arxivlandi}}
@@ -1739,6 +1763,7 @@ gifowlle	Ular kutubxonadan va serverdagi papkalaridan chiqadi. Fayllar Photos ax
 gil7opaa	Roʻyxatdan kimnidir tanlang.
 git2vftg	Ko‘rish
 giutawnf	Oilaviy ro'yxatni xonadondagi hamma ko'radi.
+gizechaw	Disk harfi
 gj3hjt5f	Avto yoqilgan
 gj4ue2xe	Yuklab olish (D)
 gjcvmb3n	{device}dagi {browser}
@@ -1909,12 +1934,14 @@ htftprfu	Umumiy albomlar
 hu754wv2	Hech qanday agent ulanmagan.
 huav65jt	{app} ilovasini oʻzgartirish
 huczwlds	Uning yozuvlari va jildlari axlat qutisiga tushadi.
+huf7afxv	Disk Finderdan uziladi va bu Mac’ning ilova paroli bekor qilinadi.
 hugngxtc	Hozir yo'q
 hugt66fm	Hisob qo'shish
 hukcfvgk	Barcha eslatmalardan qidirish
 hulnfch6	Galereya ko'rinishi
 hulx4hb7	Shaxsiy fayllarni {biometry} ortida saqlang
 huol7xna	Jildiga tiklandi
+hut2qrx3	Har bir iPhone, iPad yoki Android telefondagi OwnWing ilovasi, unda qulf (Face ID, Touch ID yoki barmoq izi) ilova ichida sozlangan, va har bir kompyuterdagi OwnWing Drive.
 hvegsqdf	Faqat bu tadbir
 hvsdo6bs	{photos} jildlariga tiklandi
 hvzbriyk	{n, plural, one {# ta soʻz} other {# ta soʻz}}
@@ -2096,6 +2123,7 @@ jdm6ndp3	Android ilovalari bilan sinxronlash
 jdynhu4x	Chiqish
 je24e4f4	Bunday qurilma yo'q.
 je4vxfmu	Imzo kaliti
+jep4shgx	Tizimga kirilmagan
 jf2f4k3r	2019 yil iyul
 jfba7b4f	Beradigan ilovalar
 jfbzvrzb	Bu papkani yuklab olish (ZIP)
@@ -2114,6 +2142,7 @@ jgyzsdwr	OwnWing hisobi
 jhbgnovk	Qidiruv
 jhitvpkb	{name} bilan bogʻlangan
 jhokmxzw	Amerika Qoʻshma Shtatlari
+jiaeqct5	Siz tizimdan chiqdingiz. Sozlamalarda qayta kiring.
 jicaallz	OwnWing fotosuratlaringizga qo‘sha olmaydi. Sozlamalar › OwnWing › Photos da ruxsat bering.
 jicf5dfo	Sevimlilardan olib tashlash
 jihoihlx	Qaytarish
@@ -2159,6 +2188,7 @@ jq4njc7v	“{name}” butunlay o‘chirilsinmi?
 jq4wdnk7	Bu yerda hali boshqa hech kim yo'q.
 jqdi4qon	Mening Drive’imning yuqorisidagi va Yuklamalardagi fayllar, ular tegishli bo‘lishi mumkin bo‘lgan papka bilan.
 jqics2l6	egasi
+jqkpjbt6	Windows bu diskda 50 MB gacha fayllarni ochadi.
 jr3eznre	Soya rejimi
 jrf6wkjs	Ulanish kutilmoqda
 jrixc7kt	Bu ekran juda katta.
@@ -2168,6 +2198,7 @@ jsltwxtz	Zaxiralash joy paydo bo‘lguncha kutadi. Serveringizda joy bo‘shatin
 jsvxb2jc	PDF sifatida saqlash
 jtb3f4ha	{actor} {name} ni ulamadi
 jtbkxvcz	Joyingiz qayerga ketadi
+jtimxuii	Bu manzil OwnWing emas.
 jtvdn4mh	{app} uchun noma'lum rol.
 ju2hvpvb	Sizning agentik shaxsiy bulutingiz. Avval egasining hisobini yarating; qolgan oila a'zolarini keyinroq Odamlar bo'limidan qo'shasiz.
 julfizmi	Serverda bo'sh
@@ -2231,6 +2262,7 @@ kak6ebwq	Hali hech kim Files ni ochmagan. Odamlar bir marta kirgandan keyin shu 
 kalykrpe	Har bir OwnWing ilovasi uchun, bu yerda va iPhone'ingizda. Avtomatik qurilmaga moslashadi.
 karpuaft	{size} qoldi
 kasiw2vx	Qulflangan eslatmalar yo‘q
+kauoyxv2	Bu oynani yopishingiz mumkin. OwnWing Drive fayllaringizni ulamoqda.
 kavublct	Avval biror narsa yozing.
 kbfahnst	Narsa endi mavjud emas
 kby5dcuh	{n, plural, one {# soat} other {# soat}} oldin
@@ -2247,6 +2279,7 @@ kdvkheeh	Photos-ga saqlash
 kezjkbco	Respublika kuni
 kf6furgt	Arxiv: {folder}
 kfcmnprb	{quota} dan
+kfht5b5t	Files’ni veb-da ochish
 kfpgp7j2	Axlat qutisidagi hammasini butunlay o‘chirilsinmi?
 kfq4zzrb	Ular nima qila oladi
 kfqtocxk	Savat bo'shatilsinmi?
@@ -2260,6 +2293,7 @@ kh6c2jg7	Ulashish…
 kh6vtanq	Bu faylda xulosa qilish uchun matn yo‘q.
 khcqjupq	O‘chirilgan: unga hech kim kira olmaydi va undagilarning hammasi chiqariladi. Hamma uchun tayyor: har kimning narsalarini alohida saqlaydi; o‘chirilgan holatda faqat egasi ishlata oladi.
 khri7v34	Xotira: {figures}
+khroi7h2	OwnWing manzili
 kijqg3tp	Evernote
 kiv3nvhb	Sizda Taqvim, Eslatmalar yoki Kontaktlar yo‘q.
 kjeqau7x	{name} hisobi to'xtatilsinmi?
@@ -2451,6 +2485,7 @@ lwwzqptp	Boshqa eslatma ilovalari
 lx3ulmnw	{app} tayyor sozlamasi: u ilova bilan keladi va oʻzgartirilmaydi.
 lx4gc2um	shaxsni tasdiqlovchi hujjat (“{word}”)
 lx77p63f	peyjer
+lxtl77vq	Brauzerda tizimga kiradigan manzilingizni kiriting, masalan ownwing.example.com.
 lxutp2q7	Ijtimoiy tarmoq va chat
 lxuycflq	Ilova OwnWing orqali odamlarni kiritish uchun nimani o'qiydi va har bir tokenni tekshirish uchun ochiq kalit.
 ly7l7kid	OwnWing · serveringiz uchun shaxsiy
@@ -2536,6 +2571,7 @@ mm65qcvp	{kind} · {type}
 mm7xxkco	{date} dan beri · hali ishlatilmagan
 mmao7aal	Hech qachon
 mmecrtru	OwnWing administratori
+mmjljon2	Drive
 mmt5tccd	Server to‘lib qolganda yoki bu kutubxonaning zaxira joyi tugaganda, zaxiralash o‘zi to‘xtaydi.
 mn35dota	Kimning faolligi
 mnamdtl3	Ular har bir ilovada nima qila olishi. Guruh ko‘proq berishi mumkin.
@@ -2800,10 +2836,12 @@ ogylp75s	OwnWing parol kodingizni yozish o'rniga. U shu iPhone'da {unlock} ortid
 ohbzi5la	Bu iPhone'da beri
 ohghfaz3	Kameradan olingan sana
 ohmeouas	Quyidagicha saqlash
+ohwnzp6a	Har bir telefon, iPad yoki kompyuter alohida seans bo‘lib, uning egasi hisob sahifasida ko‘rsatiladi.
 ohwozcgo	Barcha eslatmalar
 oi3yeand	Yangisini saralash
 oiacfz2v	Har bir fotosurat qatorlarda, o‘z shaklida
 oibb5nyo	Ulanmoqda…
+oiehgd7x	OwnWing bu PC parolini qabul qilmadi. Chiqib, qayta kiring.
 oigpmktx	Bu kontakt endi bu yerda yoʻq.
 oih7ifqe	Yo‘lni nusxalash
 oje7dhe6	Papkaning nomini o‘zgartirish
@@ -2828,6 +2866,7 @@ ondagbaa	Vazifalar ro‘yxati
 onsohr3k	To'xtatilgan: ular kira olmaydi va barcha qurilmalari chiqarilgan. Ularning ma'lumotlari saqlanadi.
 oo3ojcq3	Keyinroq
 ooloohza	Bu soha
+oopansdg	Katta fayllar
 op4jhadu	Soliq hujjatlari
 op5ju4rq	Yashiringanlarni yashirish
 opkie4w3	iPhone yoki Mac ni sozlash
@@ -2835,6 +2874,7 @@ opldt5zq	“{query}”
 oprlhrcr	Matn UTF-8 emas.
 oqb7ch26	Parolni olib tashlash
 oqtttcnq	Qayta bajarish
+oqyfd4al	OwnWing kirishni qabul qilmadi; qayta urinib ko‘ring.
 oqypf5u3	Familiya, ism
 or2yjgu6	Ayrim kontaktlar bir kishiga o'xshaydi. Ularni ko'rib chiqing va bir xil bo'lganlarini birlashtiring.
 or5i6omd	veb-sayt
@@ -2911,6 +2951,7 @@ pbblmhfp	Bu juda katta.
 pblldsbf	Ispaniya milliy kuni
 pboyegxu	Joyi bor {photos}
 pbpjh5e4	Taqvimga obuna bo'lish…
+pbrz6icl	Manzil https:// bilan boshlanadi, masalan https://ownwing.example.com.
 pc56suw4	Eski oʻrnatuvchilar
 pc5cydsf	Xotirani ochish
 pcabdaz2	Bildirishnomalar
@@ -2941,6 +2982,7 @@ pgy2vspe	O'chiq: hech kim kira olmaydi, hatto kirilgan bo'lsa ham.
 ph5hzowx	Hozir hamma joydan chiqish
 phng2f5p	{restored, plural, one {# ta element} other {# ta element}} qaytarildi
 pi2invmw	Photos egallagan joy
+picaqo5p	Sozlamalar…
 piokj33v	Fransiya
 pipsva5m	Sevimlilar
 pj6bsogu	Bu agent boshqa birovning hisobiga ulangan. Uni o‘z kompyuteringizdan qayta ulang.
@@ -2964,6 +3006,7 @@ po5k3szn	Eslatmalar ko‘rinishi
 pogxebr3	Diskingizdagi ismlar va soʻzlar
 pooam5d4	{single, select, yes {«{name}»} other {{count, plural, one {# ta element} other {# ta element}}}} o'chirildi
 pophqwet	kamera ma'lumoti olib tashlangan haqiqiy fotosurat
+potm34kq	Tarmoq ulanishi yo‘q.
 poxw6325	O‘z taqvimlari
 pp567566	Saqlab bo‘lmadi. Matningiz hali shu yerda.
 ppcum5a7	“{name}” obunasini bekor qilasizmi?
@@ -2973,6 +3016,7 @@ ppkjzxd5	Boraman
 pq4qbnbq	{count, plural, one {# ta fotosurat endi maxfiy emas} other {# ta fotosurat endi maxfiy emas}}
 pretkqrw	O'zgarish ularni ta'sirlangan ilovalardan chiqaradi; ular endi bor narsalari bilan qayta kiradi.
 prhfejhz	Manzilni nusxalash
+prq27ddf	OwnWing Drive’dan chiqish
 ps4h3s4n	Bu havolaning muddati tugagan
 ps4sgjgf	Faqat tanlangan albomlardagi suratlar zaxiralanadi.
 psafzwsi	Files · OwnWing bilan
@@ -3256,6 +3300,7 @@ rrivdwum	Bu papka; uni ZIP sifatida yuklab oling.
 rrqbxz36	Birinchi kartochka boshqalarning har bir maydonini saqlaydi; boshqalari oʻchiriladi.
 rrr3qkkw	{n, plural, one {# ta Live Photo videosi serveringizda yo''q} other {# ta Live Photo videosi serveringizda yo''q}}
 rs2mfax4	{count, plural, one {# ta fotosurat yana kutubxonada} other {# ta fotosurat yana kutubxonada}}
+rs3jdtgt	Bu PC’da tizimdan chiqdingiz, lekin OwnWing bilan bog‘lanib bo‘lmadi. Bu PC parolini OwnWing › Kirish va xavfsizlik › Ilova parollari bo‘limida bekor qiling.
 rsdg3icm	Ko‘rib chiqish uchun kutayotgan hech narsa yo‘q.
 rt23undz	Bu telefon OwnWing dan chiqarildi. Qayta kiring.
 rtar4n3a	Papkasida ko‘rsatish
@@ -3277,6 +3322,7 @@ rwub5az6	{name} nima qila olishini oʻzgartirish
 rx2u5owl	Teg qo‘shing, so‘ng Enter
 rxft2p3p	Bir martalik havola {name}ga yangi kod-parol tanlash imkonini beradi. Eski kod-parol shu vaqtgacha ishlaydi, agar siz ularni chiqarib yubormasangiz.
 rxlk4cez	Videoni tayyorlamoqda…
+rxnanuad	Siz tizimga kirdingiz
 rxnik5zr	Faqat siz ruxsat bergan narsalar; ularning kirishini siz boshqarasiz.
 ry2hpigx	Ilovalar yo'q
 ry6gtv4e	Qidiruv va AI
@@ -3300,6 +3346,7 @@ s57twjtw	Kamida 8 belgi
 s5pppcmk	Ularni oldindan belgilaydi va ro‘yxatni ochadi, shunda hech narsa ko‘chmasidan oldin tekshirasiz
 s62refta	{title} uchun yana
 s65d2c4w	Fotosuratlar bu yerga kelgandan keyin telefon ularni bo‘shatishi mumkin: OwnWing ilovasida, Photos › Backup › Joyni bo‘shatish har bir faylni tekshirgandan so‘ng, iPhone’dan shu kutubxonada bor narsani o‘chiradi. Ular bu yerda qoladi; telefon ularni 30 kun davomida «Yaqinda o‘chirilganlar»da saqlaydi.
+s6nb3lhw	{host} ga ulanib bo‘lmadi.
 s6v5bk3w	Uning javobi sizning OwnWing serveringizdan kelmagan, shuning uchun Notes uni e'tiborsiz qoldirdi. Bu yerdan qaytadan boshlang.
 s6zaiq2x	Har bir qurilma uchun bittadan. Har biri yaratilganda bir marta ko‘rsatiladi; qurilmadan foydalanishni to‘xtatganingizda uni bekor qiling.
 s7gm5fsp	Files yuklashlari
@@ -3325,6 +3372,7 @@ sccq5nvk	{who} {item} ni axlat savatiga tashladi
 sci5als6	Bu versiya endi bu yerda emas.
 sclyatbz	Bularni zaxiralamaslik
 scqgecn6	Yangi va o‘zgargan fayllar o‘zi topiladi; to‘liq skanerlash hammasini qayta tekshiradi.
+scqut55c	Windows bu diskka boshqa ma’lumotlar bilan allaqachon ulangan. Avval uni uzing.
 scrd7kzv	Bu iPhone dan serveringizda allaqachon xavfsiz saqlangan fotosurat va videolarni o‘chiradi.
 scuqushc	Xayrli tong
 scveufno	Hamma uchun tayyor
@@ -3346,6 +3394,8 @@ sgc5o3k4	Havolasi bor odam
 sgg53qug	Serveringiz kutayotgan {n, plural, one {# ta oʻzgarish} other {# ta oʻzgarish}}
 sgqapnml	Qulflangan ekran
 sgy5b3ok	{enter} {action} · {esc} bekor qilish
+sh27uxw7	OwnWing kod yubormadi.
+sh6utdlz	Finderda ochish
 she6rogd	Bu yerda papkalar yo'q.
 shl2vqxy	Albom nomi
 shp27geh	Bu eslatmani ulashish
@@ -3410,6 +3460,7 @@ swwvc3dt	Photos seansingizni boshlay olmadi
 sx26iok3	Bu jild ilova tomonidan boshqariladi. Uning fayllarini shu yerda ochishingiz va yuklab olishingiz mumkin; ularni ilovada oʻzgartiring.
 sx5d5psg	Yulduzlilarga qo'shish
 sxqviomk	Almashtirish
+sxrdcyce	4 GB gacha fayllarga ruxsat berish…
 sxzxnr5b	Manzillar kitoblari
 sylugw4g	Buni ko‘rishingiz mumkin, lekin o‘zgartira olmaysiz.
 synsubca	Yopish (Esc)
@@ -3541,6 +3592,7 @@ u2ksbmqj	kirish kaliti
 u2oe33hb	Xotira
 u2r2bnl7	Bular shu iPhone'da, lekin endi OwnWing Photos'da emas: OwnWing Photos savatida yoki o'chirilgan. Joyni bo'shatish ularga tegmaydi.
 u2rs3pcw	Havola
+u2sxepk2	Kirish…
 u323bzms	Shartnoma
 u36c5nbg	{name} endi ilovalaringizdan foydalana oladi
 u3prdzyg	Versiyalar tarixi
@@ -3630,6 +3682,7 @@ uq2gzlyf	Files'da beri
 uq3bt4zb	Natija yo‘q
 uqaqjjdg	Bu iPhone’da Face ID, Touch ID yoki Optic ID sozlanmagan.
 uqbpy7ny	Agar serveringiz kutubxonaning suratlarini saqlasa, bu fayllar hali ham u yerda bo'lishi mumkin.
+uqmbv4ov	Brauzeringizda kirishni yakunlang.
 uqonbdj6	{app}ning tayyor roli: u ilova bilan keladi va o'zgartirib bo'lmaydi.
 uqsnbmba	Ko‘rib chiqishni yopish
 uqsogpmq	Qulflangan
@@ -3666,6 +3719,7 @@ uxgmxtvn	Kahrabo
 uxrhgzfz	Bir xil odamga oʻxshagan kartochkalar.
 uxu2e3qp	Iftor buvimnikida, Rabat
 uxwkno5l	Tadbirni tahrirlash
+uy2hjoed	Chiqish…
 uy6enykk	Tavsiyalar fayllarni Seyfga ko‘chirmaydi.
 uy6ucdxx	Belgini olib tashlash
 uyb7ack7	Safari'da OwnWing
@@ -3756,6 +3810,7 @@ vohhet2j	Surat · {size}
 voxbhrzd	{actor} telefonida tezkor kirish orqali tasdiqladi
 voxsq6l3	Bu so‘zlarga ega eslatma yo‘q. Kamroq so‘z yoki boshqa yozuv sinab ko‘ring.
 vpa57vxz	Suratlarni tanlang
+vpcq4m2l	Quyidagi nom bilan kirilgan
 vpd6tcji	Files
 vpe4gx6p	OCR bilan topilgan matn: qidiruv uning so‘zlarini topadi.
 vq333tkk	Kutubxonadan yashirilgan
@@ -3893,7 +3948,9 @@ wofl64ef	Kirishni sozlash uchun ularga bu havolani yuboring. U bir necha kun dav
 woiyqtzt	Agent ro‘yxatdan o‘tdi: {name}
 wozqixxy	{count, plural, one {O‘chirilgan fotosuratlar # kun saqlanadi} other {O‘chirilgan fotosuratlar # kun saqlanadi}}
 wpg4mniy	Juneteenth
+wpnvdqw3	Finder {host} manziliga diskni ulay olmadi (xato {code}). Agar o‘rnatishda o‘z sertifikatingiz bo‘lsa, bu Mac avval unga ishonishi kerak.
 wpqedyuh	Yangi kod-parol
+wpzhlvjn	Windows diskni ocha olmaydi. Uning WebClient xizmati ishlamayotgan bo‘lishi yoki Windows bu OwnWing sertifikatiga ishonmayotgan bo‘lishi mumkin. OwnWing kompyuterlar qo‘llanmasi buni qanday hal qilishni tushuntiradi (O‘rnatishning sertifikati).
 wq3pwlmm	Atigi {percent}% joy qoldi.
 wq3xppmh	Avval hisobni tiklang.
 wqcdwc4c	GB
@@ -3935,6 +3992,7 @@ x25p6gpw	Boshqalar siz bilan ulashgan yozuvlar va jildlar shu yerda koʻrinadi.
 x26w5mvr	Buni ochib bo‘lmadi
 x2a4vwkh	Bir xil odam
 x2bzonn6	Takrorlashni tugatish
+x2gfsubx	OwnWing Drive sozlamalari
 x2i7367q	Saralagich
 x2pt7yi2	OwnWing Kontaktlar
 x2um4rw2	Tadbirni oʻchirish
@@ -4142,6 +4200,7 @@ ym4j4u42	Guruhlar yoʻq
 ym6w7bdd	Yaqinda hech narsa yo‘q
 ymillfro	Ikki bosqichli kodlarini o'chirish
 ymlshkzt	Qidirilmoqda…
+yn42zkeq	OwnWing Drive’ga kirish
 ynilifrs	Maʼlumotlari oʻchirilmoqda…
 ynqtwfye	Aylantirish
 yoas7rfm	Olib tashlash
@@ -4159,6 +4218,7 @@ yrmiyela	Bu yerda yaratilgan yangi eslatmalar shu yerda qoladi.
 yrqnr5mo	Bu fayl oldindan ko‘rish uchun juda katta; uni yuklab oling.
 yryhoaan	Kirish kalitlarini brauzerda boshqarish
 ysqhsdpu	Eslatmani oʻchirish
+ysydywhq	OwnWing Drive’dan chiqilsinmi?
 ytbpkdlh	PDF ochilmoqda…
 ytllwiap	Papkalar
 ytscba4x	Xotirani ochish →
@@ -4205,6 +4265,7 @@ z4y7hfib	Taqdimotlar
 z52el5n3	{photos} butunlay o'chirildi
 z54hrzkb	Juda uzoq davom etdi yoki kirish boshqa yorliqda yoki brauzerda boshlangan. Bu yerdan qaytadan boshlang.
 z5uslvpn	Files {n, plural, one {# ta element} other {# ta element}}.zip
+z62jtj2d	OwnWing ilovalari
 z6cs6obc	{what} serverda o'zgardi; qayta yuklang.
 z6gs3blj	Oʻqish va yozish
 z6nqj3jo	Eksport (.ics)

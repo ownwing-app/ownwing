@@ -138,6 +138,7 @@
 2xz2ivx4	{total} myndir og myndbönd: {trash} í ruslinu, {rest} eytt
 2ycdccty	Sýni
 2yg3xidz	Forgangur
+2ynxb6ki	OwnWing-vistfangið þitt: það sem þú skráir þig inn á, eins og https://ownwing.example.com.
 2ypwcc6f	Innskráningartákn
 2yqrfh7w	{n, plural, one {# mynd flokkuð} other {# myndir flokkaðar}}
 2z2gbofl	Án nettengingar · uppfært {time}
@@ -292,6 +293,7 @@
 3zmkf3xw	Bæta við nafni
 42porwll	{files} · {size}
 42r4jijf	Fjarlægja {name}
+43gt6f4w	Stillingar OwnWing Drive
 43r452yk	Eigið skírteini þjónsins þíns
 43roflqg	Engin albúm enn
 43roqols	Skrá þennan vafra út
@@ -429,6 +431,7 @@
 52yyi7ec	Svarið kom ekki frá OwnWing-þjóninum þínum, þannig að Photos hunsaði það. Byrjaðu aftur héðan.
 532fsp2o	{actor} setti upp fingrafarsstaðfestingu í síma
 53oe32xx	Eyði…
+54ftzxi4	Opna við innskráningu
 54io4jtg	Í skráarbeiðni þinni „{folder}“
 54xzetzi	{who} bjó til tengil á {item}
 5536nz7z	Flytja út tengilið
@@ -497,6 +500,7 @@
 5khfwtdj	Bættu vistfangi þessa netþjóns við í Stillingum.
 5khkhgpq	Merkja sem einkamál
 5ktyo6zz	Ekkert einkamál ennþá. Photos merkir skilríki og kort sem það les; þú getur merkt hvaða mynd sem er úr upplýsingum hennar.
+5l4ds46l	Lokaðu þessum glugga og veldu Skrá inn með OwnWing aftur.
 5lezwsnu	{actor} breytti aðgangi {subject}
 5lfewmdj	ZIP
 5luw4av3	Tákn
@@ -602,6 +606,7 @@
 6aiy3czv	Opna My Drive
 6ajxjq74	6 stafa kóðinn úr auðkenningarforritinu þínu fyrir OwnWing.
 6ak23s4d	skráðu þig inn fyrst
+6aog6xuu	{device} · OwnWing Drive
 6aqr5h44	Kveikja á {method}
 6bagudt6	Ekki leyft
 6bakgdp5	{count, plural, one {# mynd færð í fjölskyldubókasafnið} other {# myndir færðar í fjölskyldubókasafnið}}
@@ -685,6 +690,7 @@
 6td7ihas	Ekkert hér
 6tgk4kpb	Í gangi
 6tlmjecq	Mæti ekki
+6tmhgnuf	Windows opnar skrár allt að 4 GB á þessu drifi.
 6tru3z2f	Reyna allt aftur
 6tv7g7ji	Sjálfvirkt stillir svart- og hvítpunkta og miðtóna út frá þessari mynd. Ýttu aftur á Sjálfvirkt til að slökkva á því.
 6twfzxpq	bæta við afmæli
@@ -754,6 +760,7 @@
 7bd5v4yq	Upphleðslan er ekki lengur hér; byrjaðu hana aftur.
 7bk74osm	Aðeins deildar skrár
 7bp37i45	Ef iCloud Photos er kveikt, eru þær einnig fjarlægðar úr iCloud og af hinum tækjunum þínum.
+7byah6sq	Innskráningin passaði ekki; reyndu aftur.
 7cc6pdq5	Gefðu forritinu nafn.
 7ckz4xsh	Eins og iPhone fylgir tungumálinu sem þú stillir fyrir OwnWing í stillingum iOS. Eins og OwnWing-reikningurinn minn talar tungumálið sem þú valdir fyrir reikninginn þinn, svo þessi iPhone og vefurinn séu sammála.
 7cp6n2hi	Gleyma þessum iPhone í OwnWing Photos
@@ -956,7 +963,9 @@ ar3czxzl	Skattskjal
 arfsqp7n	Aðgangar í þessum iPhone
 aryhnehc	OwnWing er læst
 asekzrr5	Samningar
+asep4vw3	Lokaðu þessum glugga og veldu Skrá inn aftur af tákni OwnWing Drive.
 at7b2l7u	Stillingar · {app}
+atkmx74n	Files er ekki virkt fyrir aðganginn þinn.
 atnii6zt	{title} · Files
 atrs2fta	Sami aðgangur í vafra á {host}: vefsvæðin þín og nýir aðgangslyklar.
 atyrqlut	Biddu OwnWing-stjórnandann þinn um að veita þér {app}.
@@ -971,6 +980,7 @@ avehv47q	Endurnefnt
 averhosz	Ekki einkamál
 aveyufi2	OwnWing getur ekki sagt til um það núna.
 avi3zxqv	Afrita myndir þessa iPhone?
+avjwjxzt	Þessi drifstafur er þegar í notkun. Veldu annan í Stillingum.
 avynvijp	Endurheimta þessa útgáfu
 aw4ld7i5	Bestu samsvörun
 aw7y3l5q	Afturkalla öll forritalykilorð?
@@ -984,7 +994,9 @@ axesnhgp	Leyfðu aðgang að myndunum þínum til að taka afrit af þeim.
 axeuxpqd	nafn úr WhatsApp
 axubrg7b	Hver mynd fer í möppuna fyrir sitt ár (og mánuð fyrir myndavél), eins og flokkarinn myndi raða henni.
 axznvz7v	Halda áfram með {name}
+ayarnnsd	OwnWing Drive fyrir Windows keyrir á Windows 10 eða nýrra.
 ayb55ssp	Síðustu 7 daga
+ayd5hfp6	Næ ekki sambandi við drifið þitt
 aydk5hwb	Ljóst eða dökkt og tungumálið þitt er stillt einu sinni í OwnWing-aðgangnum þínum, fyrir öll forrit.
 ays7obw4	Sjálfstæðisdagurinn
 az3uxoo3	Hleður niður uppsetningarsniði með nýju forritalykilorði. Á iPhone, opnaðu Stillingar › Sniði sótt; á Mac, Kerfisstillingar › Persónuvernd og öryggi › Snið. Ef sniðið er fjarlægt hættir samstillingin.
@@ -1004,6 +1016,7 @@ b32mw63u	{notes} í glósum, {attachments} í myndum og skrám, {versions} í ú
 b3inqwbr	Límdu þennan kóða inn í agentinn þinn
 b3seg6c4	OwnWing-hlutverkið þitt nær ekki yfir deildar skrár.
 b45mwtu5	Búa til leyndarlykil
+b4n4s5vk	Files hafnaði lykilorði forrits fyrir þessa Mac-tölvu. Skráðu þig út og inn aftur í Stillingum.
 b4oaluf6	Lesa allt aftur
 b4v6ezws	Mest {n} stafir
 b54tvlve	Ekki afritað
@@ -1042,6 +1055,7 @@ ben3ibh3	Endurheimti {single, select, yes {"{name}" í {folder}} other {{count, 
 beopdmfr	Engar myndir ennþá. Kveiktu á Afritun í iPhone-símanum þínum, eða settu nokkrar í möppu safnsins, og þær birtast hér.
 bepcsxuu	Undirbý þetta myndskeið fyrir vafrann þinn…
 bfhzlanm	Forrit
+bfl27t4f	Opna í File Explorer
 bfvxgysl	Vista
 bfzj3d24	{files} í skrám, {trash} í ruslinu
 bgfrjmvw	Góðan dag, {name}
@@ -1075,6 +1089,7 @@ bnphtz7j	Stilla styrk
 bo3qwrnv	Það er sýnt einu sinni. Settu það í .env skrá forritsins.
 bo4s3bvz	Skipta út leyndarlykli biðlara?
 bogyr3n6	þýðing, staðfærsla, svæði, enska, franska, arabíska
+bp6nsml5	Ræsa með Windows
 bp6utfqe	Skrá inn með {unlock}
 bpfcvur2	Tilkynningar, {count} ólesnar
 bpslsfdl	Nýr innskráningartengill
@@ -1131,6 +1146,7 @@ bzo4uot3	Í proxy-inum þínum
 bztdop2f	Merkja
 c23gndmy	Tíðni
 c2emhtnb	{passkeys, plural, one {# aðgangslykill} other {# aðgangslyklar}} · {mfa, select, yes {tveggja þrepa kóðar á} other {engir tveggja þrepa kóðar}} · {devices, plural, one {# innskráð tæki} other {# innskráð tæki}}{link, select, yes { · innskráningarhlekkur bíður (til {until})} other {}}
+c2sixymh	Tengjast þegar OwnWing Drive ræsist
 c3a5map4	Tillögur
 c3ehpzsm	Stjörnumerktu skrá eða möppu til að geyma hana hér.
 c3gp63uv	Yfirfara eina í einu · {count} merkt
@@ -1163,6 +1179,7 @@ cbimyy5b	Allir stjórnendur
 cbmhk63r	{place}, {count}
 ccekdqh6	Nýr leyndarlykill
 cckwf2yz	Fjarlægja {name} að eilífu
+ccxzfbal	OwnWing Drive skráir sig inn í Files með eigin lykilorði forrits sem er nefnt eftir þessari Mac-tölvu. Með útskráningu er það afturkallað.
 cd4pw2uv	Setunni þinni í Photos lauk. Skráðu þig inn aftur til að halda áfram afritun.
 cdr3qb7o	Skjalasafn þeirra er í möppunni {folder}, í skjalasafni OwnWing.
 cdtywjt5	Töflureiknar
@@ -1180,6 +1197,7 @@ cfhecvrk	{apps} svaraði ekki rétt í þessu, svo heildartalan sleppir því.
 cfkop6y4	Kveikja
 cfl556wx	Velja skrár
 cfmzu2te	Vernda {host}
+cfoomumv	Skráðu þig inn með OwnWing til að sjá Files-drifið þitt í File Explorer.
 cfzfhqrq	Veldu að minnsta kosti eitt forrit.
 cg2kydck	Skráð út í símanum
 cgac7lzx	Bæta við öðrum aðgangi
@@ -1298,6 +1316,7 @@ dc7ftjh7	{actor} staðfesti með aðgangskóða í síma
 dca3xqcq	Leit og gervigreind er slökkt
 dd65ksns	Nýtt
 ddma2mfc	Fyrri eða næsta
+de33ho66	Skrárnar þínar opnast yfir netið í Finder, undir Staðsetningar; ekkert er geymt á þessari Mac-tölvu.
 deaovnwa	prófíll
 depyztmt	Þakkargjörðardagurinn
 df3g5vwm	Hætta við
@@ -1371,6 +1390,7 @@ dsjomn7m	Eyða að fullu
 dsldk7lr	Skannað skjal
 dsnhb6v4	Eytt
 dsrwvegd	Taka mynd
+dss7bcqh	Tengt sem {username}
 dsylues7	Upplýsingar
 dt24u47n	Venjulegar skrár: sérhvert annað tól á netþjóninum sér það sama.
 dtmmgp4h	Ekki er hægt að losa pláss núna.
@@ -1414,6 +1434,7 @@ e7ax4poy	Myndir sem afrit símans sendir fara í fjölskyldusafnið ef þær vor
 e7darhbe	veldu albúm eða nokkrar myndir til að deila
 e7esejwe	Engu að breyta.
 e7nuaihd	Nafnaskrá
+e7xtyofe	Vistfang Files verður að byrja á https://
 e7yvawwp	Athuga með þjóninn þinn
 ea4mztg4	Notað á {devices}
 ea6hqeyf	Finn ekki {host}. Athugaðu vistfangið og að þessi iPhone geti náð í netþjóninn þinn.
@@ -1422,7 +1443,9 @@ eabzl5if	Bæta við einstaklingi
 eajwmcyq	Öllu í ruslinu er eytt varanlega af þjóninum. Photos getur ekki endurheimt það eftir á.
 eavpzeyj	Mest tíu vistföng.
 eax7fz6u	Veldu að minnsta kosti eitt atriði sem þetta hlutverk getur gert.
+eb6cuutx	Hver vafri, hver iPhone, iPad eða Android-sími með OwnWing-appinu og hver tölva með OwnWing Drive sem er skráð inn sem þú.
 ebmj5bty	Færa í ruslið
+ec26juod	Skrá inn með OwnWing
 ec27agx3	Búinn til í
 ec2znmac	Halda áfram öryggisafriti
 ec3fqx7h	Aðgangur {name}
@@ -1538,6 +1561,7 @@ ewnkr34y	saga
 ewqkhrx6	Minningar birtast eftir því sem safnið fyllist: ferðir þurfa myndir með stað, augnablik þurfa leitarlíkanið.
 ewrrga6c	Myndir sem líkjast þessari, þær nánustu fyrst.
 exgeuunw	Hlutverkið þitt í OwnWing inniheldur ekki eigið drif og deiling kemur í síðari útgáfu af Files. Biddu stjórnanda um hlutverkið „Own drive“.
+exolmf6g	Vistfangið sem þú skráir þig inn á í vafra. Vafrinn opnast til innskráningar; OwnWing Drive býr síðan til eigið lykilorð forrits fyrir Files.
 exr4lhe6	Fara í mánuð
 exu4qcin	Litur texta
 ey2bz3ne	{count, plural, one {# mynd sett í geymslu} other {# myndir settar í geymslu}}
@@ -1739,6 +1763,7 @@ gifowlle	Þær fara úr safninu og möppum sínum á þjóninum þínum. Skrárn
 gil7opaa	Veldu einhvern af listanum.
 git2vftg	Skoða
 giutawnf	Allir á heimilinu sjá fjölskyldulista.
+gizechaw	Drifstafur
 gj3hjt5f	Sjálfvirkt er kveikt
 gj4ue2xe	Sækja (D)
 gjcvmb3n	{browser} á {device}
@@ -1909,12 +1934,14 @@ htftprfu	Sameiginlegar plötur
 hu754wv2	Engir gervigreindarmiðlar tengdir.
 huav65jt	Breyta {app}
 huczwlds	Minnispunktar og möppur hans fara í ruslið.
+huf7afxv	Drifið aftengist frá Finder og lykilorð forrits fyrir þessa Mac-tölvu er afturkallað.
 hugngxtc	Vantar núna
 hugt66fm	Bæta við reikningi
 hukcfvgk	Leita í öllum glósum
 hulnfch6	Myndasafnsyfirlit
 hulx4hb7	Haltu einkaskrám á bak við {biometry}
 huol7xna	Sett aftur í möppuna sína
+hut2qrx3	OwnWing-appið í hverjum iPhone, iPad eða Android-síma þar sem læsingin (Face ID, Touch ID eða fingrafar) er stillt í appinu, og OwnWing Drive á hverri tölvu.
 hvegsqdf	Aðeins þessi viðburður
 hvsdo6bs	{photos} settar aftur í möppur sínar
 hvzbriyk	{n, plural, one {# orð} other {# orð}}
@@ -2096,6 +2123,7 @@ jdm6ndp3	Samstilla við Android-forrit
 jdynhu4x	Skrá út
 je24e4f4	Ekkert slíkt tæki.
 je4vxfmu	Undirritunarlykill
+jep4shgx	Ekki skráð(ur) inn
 jf2f4k3r	Júlí 2019
 jfba7b4f	Forrit sem það veitir
 jfbzvrzb	Sækja þessa möppu (ZIP)
@@ -2114,6 +2142,7 @@ jgyzsdwr	OwnWing-aðgangur
 jhbgnovk	Leit
 jhitvpkb	Tengt við {name}
 jhokmxzw	Bandaríkin
+jiaeqct5	Þú ert skráð(ur) út. Skráðu þig inn aftur í Stillingum.
 jicaallz	OwnWing getur ekki bætt við myndirnar þínar. Leyfðu það í Stillingar › OwnWing › Photos.
 jicf5dfo	Fjarlægja úr eftirlætum
 jihoihlx	Skila aftur
@@ -2159,6 +2188,7 @@ jq4njc7v	Eyða “{name}” fyrir fullt og allt?
 jq4wdnk7	Enginn annar er hér enn.
 jqdi4qon	Skrár efst í Drifinu mínu og í Niðurhölum, ásamt möppunni sem þær virðast tilheyra.
 jqics2l6	eigandi
+jqkpjbt6	Windows opnar skrár allt að 50 MB á þessu drifi.
 jr3eznre	Skuggi
 jrf6wkjs	Bíð eftir tengingu
 jrixc7kt	Þessi skjár er of stór.
@@ -2168,6 +2198,7 @@ jsltwxtz	Öryggisafritið bíður þar til pláss er laust. Losaðu um pláss á
 jsvxb2jc	Vista sem PDF
 jtb3f4ha	{actor} tengdi ekki {name}
 jtbkxvcz	Hvert plássið þitt fer
+jtimxuii	Þetta vistfang er ekki OwnWing.
 jtvdn4mh	Óþekkt hlutverk fyrir {app}.
 ju2hvpvb	Þitt eigið gervigreindarknúna einkaský. Stofnaðu aðgang eigandans fyrst; þú bætir restinni af fjölskyldunni við síðar úr Fólk.
 julfizmi	Laust á þjóninum
@@ -2231,6 +2262,7 @@ kak6ebwq	Enginn annar hefur opnað Files enn. Fólk birtist hér eftir að það
 kalykrpe	Fyrir öll OwnWing-forrit, hér og í iPhone-inum þínum. Sjálfvirkt fylgir tækinu.
 karpuaft	{size} eftir
 kasiw2vx	Engar læstar glósur
+kauoyxv2	Þú getur lokað þessum glugga. OwnWing Drive er að tengja skrárnar þínar.
 kavublct	Skrifaðu eitthvað fyrst.
 kbfahnst	Atriðið er ekki lengur til
 kby5dcuh	{n, plural, one {# klukkustund} other {# klukkustundir}} áður
@@ -2247,6 +2279,7 @@ kdvkheeh	Vista í Photos
 kezjkbco	Lýðveldisdagurinn
 kf6furgt	Safn: {folder}
 kfcmnprb	af {quota}
+kfht5b5t	Opna Files á vefnum
 kfpgp7j2	Eyða öllu í ruslinu fyrir fullt og allt?
 kfq4zzrb	Hvað þau geta gert
 kfqtocxk	Tæma ruslið?
@@ -2260,6 +2293,7 @@ kh6c2jg7	Deila…
 kh6vtanq	Það eru engin orð í þessari skrá til að taka saman.
 khcqjupq	Slökkt: enginn getur skráð sig inn í það og öllum í því er skráð út. Tilbúið fyrir alla: það heldur hlutum hvers og eins aðskildum; slökkt, aðeins eigandinn getur notað það.
 khri7v34	Geymsla: {figures}
+khroi7h2	OwnWing-vistfang
 kijqg3tp	Evernote
 kiv3nvhb	Þú hefur ekki Dagatal, Áminningar eða Tengiliði.
 kjeqau7x	Setja aðgang {name} í bið?
@@ -2451,6 +2485,7 @@ lwwzqptp	Önnur áminningaforrit
 lx3ulmnw	Forstilling fyrir {app}: hún fylgir forritinu og er ekki hægt að breyta henni.
 lx4gc2um	skilríki (“{word}”)
 lx77p63f	boðtæki
+lxtl77vq	Sláðu inn vistfangið sem þú skráir þig inn á í vafra, eins og ownwing.example.com.
 lxutp2q7	Samfélagsmiðlar og spjall
 lxuycflq	Það sem forrit les til að skrá fólk inn með OwnWing, og opinberi lykillinn sem það athugar hvert auðkenni með.
 ly7l7kid	OwnWing · einkamál á þínum þjóni
@@ -2536,6 +2571,7 @@ mm65qcvp	{kind} · {type}
 mm7xxkco	Síðan {date} · ekki notað enn
 mmao7aal	Aldrei
 mmecrtru	Stjórnandi OwnWing
+mmjljon2	Drif
 mmt5tccd	Afritun gerir hlé af sjálfu sér þegar netþjónninn nálgast fullt, eða þegar afritunarpláss þessa safns er uppurið.
 mn35dota	Virkni hverra
 mnamdtl3	Hvað þau geta gert í hverju forriti. Hópur getur veitt meira.
@@ -2800,10 +2836,12 @@ ogylp75s	Í stað þess að slá inn OwnWing lykilorðið þitt. Það helst á 
 ohbzi5la	Á þessum iPhone síðan
 ohghfaz3	Dagsetning úr myndavélinni
 ohmeouas	Skrá sem
+ohwnzp6a	Hver sími, iPad eða tölva er sér seta og birtist á aðgangssíðu eiganda hennar.
 ohwozcgo	Allar glósur
 oi3yeand	Raða því sem er nýtt
 oiacfz2v	Hver mynd í röðum, í sinni eigin lögun
 oibb5nyo	Tengist…
+oiehgd7x	OwnWing samþykkti ekki lykilorð þessarar tölvu. Skráðu þig út og inn aftur.
 oigpmktx	Þessi tengiliður er ekki hér lengur.
 oih7ifqe	Afrita slóð
 oje7dhe6	Endurnefna möppu
@@ -2828,6 +2866,7 @@ ondagbaa	Gátlisti
 onsohr3k	Í hléi: þau geta ekki skráð sig inn, og öllum tækjum þeirra er skráð út. Gögnin þeirra haldast.
 oo3ojcq3	Síðar
 ooloohza	Þetta svæði
+oopansdg	Stórar skrár
 op4jhadu	Skattar
 op5ju4rq	Fela falda
 opkie4w3	Setja upp iPhone eða Mac
@@ -2835,6 +2874,7 @@ opldt5zq	“{query}”
 oprlhrcr	Textinn er ekki UTF-8.
 oqb7ch26	Fjarlægja lykilorðið
 oqtttcnq	Endurtaka
+oqyfd4al	OwnWing samþykkti ekki innskráninguna; reyndu aftur.
 oqypf5u3	Eftirnafn, fornafn
 or2yjgu6	Sum tengiliðir líta út eins og sama manneskjan. Farðu yfir þá og sameinaðu það sem er eins.
 or5i6omd	vefsíða
@@ -2911,6 +2951,7 @@ pbblmhfp	Þetta er of stórt.
 pblldsbf	Þjóðhátíðardagur Spánar
 pboyegxu	{photos} með stað
 pbpjh5e4	Gerast áskrifandi að dagatali…
+pbrz6icl	Vistfangið byrjar á https://, eins og https://ownwing.example.com.
 pc56suw4	Gömul uppsetningarforrit
 pc5cydsf	Opna minningu
 pcabdaz2	Tilkynningar
@@ -2941,6 +2982,7 @@ pgy2vspe	Slökkt: enginn kemst inn, jafnvel innskráður.
 ph5hzowx	Skrá út alls staðar núna
 phng2f5p	Sótti til baka {restored, plural, one {# atriði} other {# atriði}}
 pi2invmw	Pláss sem Photos notar
+picaqo5p	Stillingar…
 piokj33v	Frakkland
 pipsva5m	Eftirlæti
 pj6bsogu	Þessi gervigreindarmiðill er tengdur við reikning einhvers annars. Tengdu hann aftur úr þinni eigin tölvu.
@@ -2964,6 +3006,7 @@ po5k3szn	Glósur birtast sem
 pogxebr3	Nöfn og orð á drifinu þínu
 pooam5d4	Eytt {single, select, yes {"{name}"} other {{count, plural, one {# atriði} other {# atriði}}}}
 pophqwet	raunveruleg mynd þar sem upplýsingar um myndavél voru fjarlægðar
+potm34kq	Engin nettenging.
 poxw6325	Eigin dagatöl
 pp567566	Gat ekki vistað. Textinn þinn er enn hér.
 ppcum5a7	Hætta í áskrift að „{name}“?
@@ -2973,6 +3016,7 @@ ppkjzxd5	Mæti
 pq4qbnbq	{count, plural, one {# mynd ekki lengur einkamál} other {# myndir ekki lengur einkamál}}
 pretkqrw	Breyting skráir þau út úr forritunum sem hún snertir; þau skrá sig inn aftur með því sem þau hafa núna.
 prhfejhz	Afrita vistfang
+prq27ddf	Hætta í OwnWing Drive
 ps4h3s4n	Þessi tengill er útrunninn
 ps4sgjgf	Aðeins myndir í völdum albúmum eru afritaðar.
 psafzwsi	Files · með OwnWing
@@ -3256,6 +3300,7 @@ rrivdwum	Þetta er mappa; sæktu hana sem ZIP.
 rrqbxz36	Fyrsta spjaldið heldur öllum reitum hinna; hinum er eytt.
 rrr3qkkw	{n, plural, one {Myndskeiðið í # Live Photo er ekki á þjóninum þínum} other {Myndskeiðin í # Live Photos eru ekki á þjóninum þínum}}
 rs2mfax4	{count, plural, one {# mynd aftur í safnið} other {# myndir aftur í safnið}}
+rs3jdtgt	Þú ert skráð(ur) út á þessari tölvu, en ekki náðist samband við OwnWing. Afturkallaðu lykilorð þessarar tölvu í OwnWing › Innskráning og öryggi › Lykilorð forrita.
 rsdg3icm	Ekkert bíður í Til yfirferðar.
 rt23undz	Þessi sími var skráður út af OwnWing. Skráðu þig inn aftur.
 rtar4n3a	Sýna í möppunni
@@ -3277,6 +3322,7 @@ rwub5az6	Breyta því sem {name} má gera
 rx2u5owl	Bættu við merki, síðan Enter
 rxft2p3p	Hlekkur sem nota má einu sinni gerir {name} kleift að velja nýjan aðgangskóða. Gamli kóðinn virkar þangað til, nema þú skráir viðkomandi út.
 rxlk4cez	Undirbý myndskeiðið…
+rxnanuad	Þú ert skráð(ur) inn
 rxnik5zr	Aðeins það sem þú leyfir; þú sérð um innskráninguna þeirra.
 ry2hpigx	Engin forrit
 ry6gtv4e	Leit og gervigreind
@@ -3300,6 +3346,7 @@ s57twjtw	Að minnsta kosti 8 stafir
 s5pppcmk	Merkir þær fyrirfram og opnar listann, svo þú yfirfarir þær áður en nokkuð er fært
 s62refta	Fleira fyrir {title}
 s65d2c4w	Þegar myndir eru hér getur síminn sleppt þeim: í OwnWing-forritinu, Photos › Afrit › Losa pláss eyðir úr iPhone því sem þetta safn geymir, eftir að hafa athugað hverja skrá með því. Þær eru áfram hér; síminn geymir þær í Nýlega eytt í 30 daga.
+s6nb3lhw	Næ ekki sambandi við {host}.
 s6v5bk3w	Svarið kom ekki frá OwnWing-þjóninum þínum, þannig að Notes hunsaði það. Byrjaðu aftur héðan.
 s6zaiq2x	Eitt á hvert tæki. Hvert er sýnt einu sinni, þegar þú býrð það til; afturkallaðu það þegar þú hættir að nota tækið.
 s7gm5fsp	Upphleðslur í Files
@@ -3325,6 +3372,7 @@ sccq5nvk	{who} færði {item} í ruslið
 sci5als6	Sú útgáfa er ekki lengur hér.
 sclyatbz	Ekki taka öryggisafrit af þessum
 scqgecn6	Nýjar og breyttar skrár eru sóttar sjálfkrafa; full skönnun yfirfer allt.
+scqut55c	Windows er þegar tengt við þetta drif með öðrum innskráningargögnum. Aftengdu það fyrst.
 scrd7kzv	Eyðir úr þessum iPhone myndum og myndskeiðum sem þegar eru örugg á þjóninum þínum.
 scuqushc	Góðan daginn
 scveufno	Tilbúið fyrir alla
@@ -3346,6 +3394,8 @@ sgc5o3k4	Hver sem er með tengilinn
 sgg53qug	{n, plural, one {# breyting} other {# breytingar}} bíða eftir netþjóninum þínum
 sgqapnml	Læsiskjár
 sgy5b3ok	{enter} {action} · {esc} hætta við
+sh27uxw7	OwnWing sendi engan kóða.
+sh6utdlz	Opna í Finder
 she6rogd	Engar möppur hér.
 shl2vqxy	Heiti albúms
 shp27geh	Deila þessari glósu
@@ -3410,6 +3460,7 @@ swwvc3dt	Photos tókst ekki að ræsa setuna þína
 sx26iok3	Þessi mappa er stýrð af forritinu. Þú getur opnað og sótt skrárnar hér; breyttu þeim í forritinu.
 sx5d5psg	Bæta við stjörnumerkt
 sxqviomk	Skipta út
+sxrdcyce	Leyfa skrár allt að 4 GB…
 sxzxnr5b	Nafnaskrár
 sylugw4g	Þú getur skoðað þetta en ekki breytt því.
 synsubca	Loka (Esc)
@@ -3541,6 +3592,7 @@ u2ksbmqj	aðgangslykil
 u2oe33hb	Geymsla
 u2r2bnl7	Þessar eru á iPhone-inum þínum en ekki lengur í OwnWing Photos: í ruslinu í OwnWing Photos, eða eyddar. Losa um pláss skilur þær eftir.
 u2rs3pcw	Tengill
+u2sxepk2	Skrá inn…
 u323bzms	Samningur
 u36c5nbg	{name} getur nú notað forritin þín
 u3prdzyg	Breytingasaga
@@ -3630,6 +3682,7 @@ uq2gzlyf	Í Files síðan
 uq3bt4zb	Engar niðurstöður
 uqaqjjdg	Face ID, Touch ID eða Optic ID er ekki uppsett í þessum iPhone.
 uqbpy7ny	Ef þjónninn geymir afrit af safninu gætu þau enn geymt þessar skrár.
+uqmbv4ov	Ljúktu innskráningunni í vafranum.
 uqonbdj6	Forstilling í {app}: hún fylgir forritinu og er ekki hægt að breyta henni.
 uqsnbmba	Loka yfirferðinni
 uqsogpmq	Læst
@@ -3666,6 +3719,7 @@ uxgmxtvn	Gulbrúnt
 uxrhgzfz	Spjöld sem virðast vera sama manneskjan.
 uxu2e3qp	Iftar hjá ömmu, Rabat
 uxwkno5l	Breyta viðburði
+uy2hjoed	Skrá út…
 uy6enykk	Tillögur færa ekki skrár í Hólfið.
 uy6ucdxx	Fjarlægja merkinguna
 uyb7ack7	OwnWing í Safari
@@ -3756,6 +3810,7 @@ vohhet2j	Mynd · {size}
 voxbhrzd	{actor} staðfesti með hraðinnskráningu í síma
 voxsq6l3	Engin glósa hefur þessi orð. Prófaðu færri, eða aðra stafsetningu.
 vpa57vxz	Veldu myndir
+vpcq4m2l	Skráð inn sem
 vpd6tcji	Files
 vpe4gx6p	Texti greindur með OCR: leit finnur orðin.
 vq333tkk	Falið í safninu
@@ -3893,7 +3948,9 @@ wofl64ef	Sendu þeim þennan tengil til að setja upp innskráninguna. Hann virk
 woiyqtzt	Gervigreindarmiðill skráður: {name}
 wozqixxy	{count, plural, one {Eyddar myndir eru geymdar í # dag} other {Eyddar myndir eru geymdar í # daga}}
 wpg4mniy	Juneteenth
+wpnvdqw3	Finder gat ekki tengt drifið við {host} (villa {code}). Ef uppsetningin notar eigið skírteini þarf þessi Mac fyrst að treysta því.
 wpqedyuh	Nýr aðgangskóði
+wpzhlvjn	Windows getur ekki opnað drifið. WebClient-þjónustan gæti verið óvirk, eða Windows treystir ekki skírteini þessa OwnWing. Tölvuhandbók OwnWing útskýrir hvernig (Skírteini uppsetningarinnar þinnar).
 wq3pwlmm	Aðeins {percent}% af plássinu er eftir.
 wq3xppmh	Haltu aðganginum fyrst áfram.
 wqcdwc4c	GB
@@ -3935,6 +3992,7 @@ x25p6gpw	Minnispunktar og möppur sem aðrir deila með þér birtast hér.
 x26w5mvr	Ekki tókst að opna þetta
 x2a4vwkh	Sama manneskja
 x2bzonn6	Ljúka endurtekningu
+x2gfsubx	Stillingar OwnWing Drive
 x2i7367q	Flokkari
 x2pt7yi2	OwnWing Tengiliðir
 x2um4rw2	Eyða viðburði
@@ -4142,6 +4200,7 @@ ym4j4u42	Engir hópar
 ym6w7bdd	Ekkert nýlegt
 ymillfro	Slökkva á tveggja þrepa kóðum þeirra
 ymlshkzt	Leita…
+yn42zkeq	Skrá inn í OwnWing Drive
 ynilifrs	Eyði gögnum…
 ynqtwfye	Snúa
 yoas7rfm	Fjarlægja
@@ -4159,6 +4218,7 @@ yrmiyela	Nýjar glósur sem eru búnar til hér verða hér.
 yrqnr5mo	Þessi skrá er of stór fyrir forskoðun; halaðu henni niður.
 yryhoaan	Stjórna aðgangslyklum í vafranum
 ysqhsdpu	Eyða áminningu
+ysydywhq	Skrá út úr OwnWing Drive?
 ytbpkdlh	Opna PDF-skjalið…
 ytllwiap	Möppur
 ytscba4x	Opna minningu →
@@ -4205,6 +4265,7 @@ z4y7hfib	Kynningar
 z52el5n3	{photos} eytt fyrir fullt og allt
 z54hrzkb	Það tók of langan tíma, eða var ræst í öðrum flipa eða vafra. Byrjaðu aftur héðan.
 z5uslvpn	Files {n, plural, one {# atriði} other {# atriði}}.zip
+z62jtj2d	Forrit OwnWing
 z6cs6obc	{what} breyttist á þjóninum; endurhlaððu.
 z6gs3blj	Lesa og skrifa
 z6nqj3jo	Flytja út (.ics)

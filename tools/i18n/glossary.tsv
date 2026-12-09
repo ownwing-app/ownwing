@@ -3,6 +3,7 @@
 # A locale with a translation: the fixed word for that term in that language (only where it matters).
 # "@style": how to address the reader in that language (sent with every batch for it).
 OwnWing	*	
+OwnWing Drive	*	
 Photos	*	
 Files	*	
 Face ID	*	

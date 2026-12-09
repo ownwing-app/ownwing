@@ -5,12 +5,40 @@ On a Mac, a Windows PC or a Linux desktop, OwnWing is its web apps: open your Ow
 reach the computer's own apps, with the open standards and an **app password**
 ([sync-clients.md](sync-clients.md) § App passwords):
 
-- **Files as a drive**, over WebDAV, in Finder, File Explorer or your Linux file manager (below).
+- **Files as a drive**, over WebDAV, in Finder, File Explorer or your Linux file manager: on a Mac
+  or a Windows PC with **OwnWing Drive** (below), or by hand.
 - **Calendar, Reminders and Contacts** in the computer's own calendar and contacts apps, over CalDAV
   and CardDAV ([sync-clients.md](sync-clients.md)). On a Mac, OwnWing › Sign-in & security › App
   passwords › **Set up this Mac** adds them in one go; Thunderbird, GNOME and KDE take the addresses.
 
-## Files as a drive
+## OwnWing Drive (Mac and Windows)
+
+OwnWing Drive puts your Files drive in Finder or File Explorer and keeps OwnWing's mark in the menu
+bar (Mac) or beside the clock (Windows). Download it from the
+[latest release](https://github.com/ownwing-app/ownwing/releases/latest): `OwnWing-Drive-<version>.zip`
+for a Mac (macOS 14 or later; unzip it and move OwnWing Drive to Applications) or
+`OwnWing-Drive-<version>.exe` for Windows 10 or 11.
+
+1. Open it: OwnWing's mark appears in the menu bar, and Settings opens.
+2. Type your OwnWing address, the one you sign in at in a browser (`ownwing.example.com`), and
+   choose **Sign in with OwnWing**. Your browser opens OwnWing's sign-in; sign in (it asks even if
+   you're signed in already, because OwnWing Drive makes an app password next).
+3. Back in OwnWing Drive, the drive connects: it's under Locations in Finder's sidebar (named
+   `dav`, macOS names it after its address) or a drive letter in File Explorer, labelled OwnWing.
+
+OwnWing Drive makes its own app password for Files, named for the computer ("Alex's Mac ·
+OwnWing Drive"), and keeps it in the Keychain or Windows' Credential Manager; the computer appears
+in OwnWing › Sign-in & security › Devices. Its menu: Open in Finder (or File Explorer), Connect or
+Disconnect, Settings…, Quit. Settings: sign out (which revokes its app password and its sign-in),
+connect when it starts, open at login (Start with Windows), and on Windows the drive letter and
+**Allow files up to 4 GB…** (Windows' own limit is 50 MB; raising it asks for an administrator).
+Your install's certificate must be trusted first if it uses OwnWing's own authority (below).
+
+Neither build is signed by Apple or Microsoft yet: the first time, macOS says it can't check the
+app (System Settings › Privacy & Security › **Open Anyway**), and Windows SmartScreen asks (**More
+info › Run anyway**).
+
+## Files as a drive, by hand
 
 Your Files drive is at **`https://files.example.com/dav/`**, with your domain in place of
 `example.com` (and `:<port>` after the name if HTTPS isn't on 443). Sign in with your OwnWing

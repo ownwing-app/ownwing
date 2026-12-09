@@ -138,6 +138,7 @@
 2xz2ivx4	Tổng {total} ảnh và video: {trash} trong thùng rác, {rest} đã xóa
 2ycdccty	Đang hiển thị
 2yg3xidz	Mức ưu tiên
+2ynxb6ki	Địa chỉ OwnWing của bạn: địa chỉ bạn đăng nhập, như https://ownwing.example.com.
 2ypwcc6f	Mã đăng nhập
 2yqrfh7w	{n, plural, other {# ảnh đã được phân loại}}
 2z2gbofl	Ngoại tuyến · cập nhật {time}
@@ -292,6 +293,7 @@
 3zmkf3xw	Thêm tên
 42porwll	{files} · {size}
 42r4jijf	Xóa {name}
+43gt6f4w	Cài đặt OwnWing Drive
 43r452yk	Chứng chỉ riêng của máy chủ bạn
 43roflqg	Chưa có album nào
 43roqols	Đăng xuất khỏi trình duyệt này
@@ -429,6 +431,7 @@
 52yyi7ec	Phản hồi của nó không đến từ máy chủ OwnWing của bạn, nên Photos đã bỏ qua. Hãy bắt đầu lại từ đây.
 532fsp2o	{actor} đã thiết lập xác nhận bằng vân tay trên điện thoại
 53oe32xx	Đang xóa…
+54ftzxi4	Mở khi đăng nhập
 54io4jtg	Đến yêu cầu tệp “{folder}” của bạn
 54xzetzi	{who} đã tạo liên kết tới {item}
 5536nz7z	Xuất liên hệ
@@ -497,6 +500,7 @@
 5khfwtdj	Thêm địa chỉ của máy chủ này trong Cài đặt.
 5khkhgpq	Đánh dấu riêng tư
 5ktyo6zz	Chưa có gì riêng tư. Photos đánh dấu giấy tờ tùy thân và thẻ mà nó nhận dạng được; bạn có thể đánh dấu bất kỳ ảnh nào từ phần chi tiết.
+5l4ds46l	Đóng cửa sổ này và chọn Đăng nhập bằng OwnWing lại.
 5lezwsnu	{actor} đã thay đổi tài khoản của {subject}
 5lfewmdj	ZIP
 5luw4av3	Biểu tượng
@@ -602,6 +606,7 @@
 6aiy3czv	Mở Ổ đĩa của tôi
 6ajxjq74	Mã 6 chữ số từ ứng dụng xác thực của bạn cho OwnWing.
 6ak23s4d	hãy đăng nhập trước
+6aog6xuu	{device} · OwnWing Drive
 6aqr5h44	Bật {method}
 6bagudt6	Không được phép
 6bakgdp5	{count, plural, other {Đã chuyển # ảnh vào thư viện gia đình}}
@@ -685,6 +690,7 @@
 6td7ihas	Không có gì ở đây
 6tgk4kpb	Đang chạy
 6tlmjecq	Không đi
+6tmhgnuf	Windows mở các tệp tối đa 4 GB trên ổ đĩa này.
 6tru3z2f	Thử lại tất cả
 6tv7g7ji	Tự động đặt điểm đen, điểm trắng và tông giữa từ ảnh này. Chạm Tự động lần nữa để tắt.
 6twfzxpq	thêm sinh nhật
@@ -754,6 +760,7 @@
 7bd5v4yq	Tải lên đó không còn ở đây nữa; hãy bắt đầu lại.
 7bk74osm	Chỉ tệp được chia sẻ
 7bp37i45	Nếu iCloud Photos đang bật, chúng cũng bị xóa khỏi iCloud và các thiết bị khác của bạn.
+7byah6sq	Thông tin đăng nhập không khớp; hãy thử lại.
 7cc6pdq5	Đặt tên cho ứng dụng.
 7ckz4xsh	Giống như iPhone theo ngôn ngữ bạn đặt cho OwnWing trong Cài đặt iOS. Giống như tài khoản OwnWing của tôi dùng ngôn ngữ bạn đã chọn cho tài khoản, nên iPhone này và web luôn khớp nhau.
 7cp6n2hi	Quên iPhone này trên OwnWing Photos
@@ -956,7 +963,9 @@ ar3czxzl	Tài liệu thuế
 arfsqp7n	Tài khoản trên iPhone này
 aryhnehc	OwnWing đã bị khóa
 asekzrr5	Hợp đồng
+asep4vw3	Đóng cửa sổ này và chọn Đăng nhập lại từ biểu tượng OwnWing Drive.
 at7b2l7u	Cài đặt · {app}
+atkmx74n	Files chưa được bật cho tài khoản của bạn.
 atnii6zt	{title} · Files
 atrs2fta	Cùng một tài khoản trong trình duyệt tại {host}: các trang của bạn và khóa truy cập mới.
 atyrqlut	Hãy nhờ quản trị viên OwnWing cấp {app} cho bạn.
@@ -971,6 +980,7 @@ avehv47q	Đã đổi tên
 averhosz	Không riêng tư
 aveyufi2	OwnWing chưa thể cho biết lúc này.
 avi3zxqv	Sao lưu ảnh của iPhone này?
+avjwjxzt	Ký tự ổ đĩa này đã được dùng. Hãy chọn ký tự khác trong Cài đặt.
 avynvijp	Khôi phục phiên bản này
 aw4ld7i5	Kết quả khớp nhất
 aw7y3l5q	Thu hồi mọi mật khẩu ứng dụng?
@@ -984,7 +994,9 @@ axesnhgp	Cho phép truy cập ảnh của bạn để sao lưu.
 axeuxpqd	Tên WhatsApp
 axubrg7b	Mỗi ảnh được đưa vào thư mục của năm (và tháng với Máy ảnh), giống cách bộ phân loại sẽ xếp.
 axznvz7v	Tiếp tục {name}
+ayarnnsd	OwnWing Drive cho Windows chạy trên Windows 10 trở lên.
 ayb55ssp	7 ngày qua
+ayd5hfp6	Không kết nối được tới ổ đĩa của bạn
 aydk5hwb	Sáng hoặc tối và ngôn ngữ của bạn được đặt một lần trong tài khoản OwnWing, cho mọi ứng dụng.
 ays7obw4	Ngày Độc lập
 az3uxoo3	Tải về một hồ sơ với mật khẩu ứng dụng mới. Trên iPhone, mở Cài đặt › Đã tải hồ sơ; trên Mac, mở Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Hồ sơ. Xóa hồ sơ sẽ dừng đồng bộ.
@@ -1004,6 +1016,7 @@ b32mw63u	{notes} trong ghi chú, {attachments} trong ảnh và tệp, {versions}
 b3inqwbr	Dán mã này vào tác nhân của bạn
 b3seg6c4	Vai trò OwnWing của bạn không bao gồm tệp được chia sẻ.
 b45mwtu5	Tạo bí mật
+b4n4s5vk	Files từ chối mật khẩu ứng dụng của Mac này. Hãy đăng xuất rồi đăng nhập lại trong Cài đặt.
 b4oaluf6	Đọc lại tất cả
 b4v6ezws	Tối đa {n} ký tự
 b54tvlve	Chưa sao lưu
@@ -1042,6 +1055,7 @@ ben3ibh3	Đã khôi phục {single, select, yes {"{name}" vào {folder}} other {
 beopdmfr	Chưa có ảnh nào. Bật Sao lưu trên iPhone, hoặc thêm ảnh vào thư mục thư viện, và chúng sẽ hiện ở đây.
 bepcsxuu	Đang chuẩn bị video này cho trình duyệt của bạn…
 bfhzlanm	Một ứng dụng
+bfl27t4f	Mở trong File Explorer
 bfvxgysl	Đang lưu
 bfzj3d24	{files} trong tệp, {trash} trong thùng rác
 bgfrjmvw	Chào buổi chiều, {name}
@@ -1075,6 +1089,7 @@ bnphtz7j	Điều chỉnh độ mạnh
 bo3qwrnv	Chỉ hiển thị một lần. Hãy đặt vào tệp .env của ứng dụng.
 bo4s3bvz	Thay bí mật máy khách?
 bogyr3n6	bản dịch, ngôn ngữ vùng, khu vực, tiếng Anh, tiếng Pháp, tiếng Ả Rập
+bp6nsml5	Khởi động cùng Windows
 bp6utfqe	Đăng nhập bằng {unlock}
 bpfcvur2	Thông báo, {count} chưa đọc
 bpslsfdl	Liên kết đăng nhập mới
@@ -1131,6 +1146,7 @@ bzo4uot3	Trong proxy của bạn
 bztdop2f	Nhãn
 c23gndmy	Tần suất
 c2emhtnb	{passkeys, plural, other {# khóa truy cập}} · {mfa, select, yes {mã hai bước đang bật} other {không có mã hai bước}} · {devices, plural, other {# thiết bị đã đăng nhập}}{link, select, yes { · đang chờ liên kết đăng nhập (đến {until})} other {}}
+c2sixymh	Kết nối khi OwnWing Drive khởi động
 c3a5map4	Gợi ý
 c3ehpzsm	Gắn sao một tệp hoặc thư mục để giữ nó ở đây.
 c3gp63uv	Xem từng ảnh · {count} đã gán nhãn
@@ -1163,6 +1179,7 @@ cbimyy5b	Mọi quản trị viên
 cbmhk63r	{place}, {count}
 ccekdqh6	Bí mật mới
 cckwf2yz	Xóa vĩnh viễn {name}
+ccxzfbal	OwnWing Drive đăng nhập vào Files bằng mật khẩu ứng dụng riêng, được đặt tên theo Mac này. Đăng xuất sẽ thu hồi mật khẩu đó.
 cd4pw2uv	Phiên làm việc của bạn với Photos đã kết thúc. Đăng nhập lại để tiếp tục sao lưu.
 cdr3qb7o	Lưu trữ của họ nằm trong thư mục {folder}, trong kho lưu trữ của OwnWing.
 cdtywjt5	Bảng tính
@@ -1180,6 +1197,7 @@ cfhecvrk	{apps} chưa phản hồi lúc này, nên tổng không bao gồm ứng
 cfkop6y4	Bật
 cfl556wx	Chọn tệp
 cfmzu2te	Bảo vệ {host}
+cfoomumv	Đăng nhập bằng OwnWing để xem ổ Files của bạn trong File Explorer.
 cfzfhqrq	Chọn ít nhất một ứng dụng.
 cg2kydck	Đã đăng xuất trên điện thoại
 cgac7lzx	Thêm tài khoản khác
@@ -1298,6 +1316,7 @@ dc7ftjh7	{actor} đã xác nhận bằng mã truy cập trên điện thoại
 dca3xqcq	Tìm kiếm & AI đang tắt
 dd65ksns	Mới
 ddma2mfc	Trước hoặc sau
+de33ho66	Tệp của bạn mở qua mạng trong Finder, dưới mục Vị trí; không có gì được lưu trên Mac này.
 deaovnwa	hồ sơ
 depyztmt	Lễ Tạ ơn
 df3g5vwm	Hủy
@@ -1371,6 +1390,7 @@ dsjomn7m	Xóa vĩnh viễn
 dsldk7lr	Tài liệu đã quét
 dsnhb6v4	Đã xóa
 dsrwvegd	Chụp ảnh
+dss7bcqh	Đã kết nối với {username}
 dsylues7	Thông tin
 dt24u47n	Tệp thuần: mọi công cụ khác trên máy chủ của bạn cũng thấy y hệt.
 dtmmgp4h	Hiện chưa thể giải phóng dung lượng.
@@ -1414,6 +1434,7 @@ e7ax4poy	Ảnh mà bản sao lưu của điện thoại gửi đi sẽ vào thư
 e7darhbe	chọn một album hoặc một vài ảnh để chia sẻ
 e7esejwe	Không có gì để thay đổi.
 e7nuaihd	Sổ địa chỉ
+e7xtyofe	Địa chỉ của Files phải bắt đầu bằng https://
 e7yvawwp	Đang kiểm tra với máy chủ của bạn
 ea4mztg4	Dùng trên {devices}
 ea6hqeyf	Không tìm thấy {host}. Hãy kiểm tra địa chỉ và xem iPhone này có kết nối được tới máy chủ của bạn không.
@@ -1422,7 +1443,9 @@ eabzl5if	Thêm người
 eajwmcyq	Mọi thứ trong thùng rác sẽ bị xóa vĩnh viễn khỏi máy chủ của bạn. Sau đó Photos không thể khôi phục.
 eavpzeyj	Tối đa mười địa chỉ.
 eax7fz6u	Chọn ít nhất một việc mà vai trò này có thể làm.
+eb6cuutx	Mỗi trình duyệt, mỗi iPhone, iPad hoặc điện thoại Android có ứng dụng OwnWing, và mỗi máy tính có OwnWing Drive đã đăng nhập dưới tên bạn.
 ebmj5bty	Chuyển vào thùng rác
+ec26juod	Đăng nhập bằng OwnWing
 ec27agx3	Tạo trên
 ec2znmac	Tiếp tục sao lưu
 ec3fqx7h	Tài khoản của {name}
@@ -1538,6 +1561,7 @@ ewnkr34y	lịch sử
 ewqkhrx6	Kỷ niệm xuất hiện khi thư viện đầy dần: chuyến đi cần ảnh có địa điểm, khoảnh khắc cần mô hình tìm kiếm.
 ewrrga6c	Ảnh giống tấm này, giống nhất đứng đầu.
 exgeuunw	Vai trò OwnWing của bạn không bao gồm ổ đĩa riêng, và chia sẻ sẽ có trong phiên bản Files sau. Hãy nhờ quản trị viên cấp vai trò «Ổ đĩa riêng».
+exolmf6g	Địa chỉ bạn đăng nhập trên trình duyệt. Trình duyệt sẽ mở để bạn đăng nhập; sau đó OwnWing Drive tạo mật khẩu ứng dụng riêng cho Files.
 exr4lhe6	Đến một tháng
 exu4qcin	Màu chữ
 ey2bz3ne	{count, plural, other {Đã lưu trữ # ảnh}}
@@ -1739,6 +1763,7 @@ gifowlle	Chúng rời khỏi thư viện và thư mục trên máy chủ. Tệp 
 gil7opaa	Chọn một người từ danh sách.
 git2vftg	Duyệt
 giutawnf	Danh sách gia đình được mọi người trong hộ gia đình xem.
+gizechaw	Ký tự ổ đĩa
 gj3hjt5f	Tự động đang bật
 gj4ue2xe	Tải xuống (D)
 gjcvmb3n	{browser} trên {device}
@@ -1909,12 +1934,14 @@ htftprfu	Album chia sẻ
 hu754wv2	Chưa có tác nhân nào được kết nối.
 huav65jt	Đổi {app}
 huczwlds	Các ghi chú và thư mục của nó sẽ chuyển vào thùng rác.
+huf7afxv	Ổ đĩa sẽ ngắt khỏi Finder và mật khẩu ứng dụng của Mac này sẽ bị thu hồi.
 hugngxtc	Hiện đã mất
 hugt66fm	Thêm tài khoản
 hukcfvgk	Tìm trong mọi ghi chú
 hulnfch6	Chế độ thư viện ảnh
 hulx4hb7	Giữ tệp riêng tư sau {biometry}
 huol7xna	Đã khôi phục về thư mục
+hut2qrx3	Ứng dụng OwnWing trên mỗi iPhone, iPad hoặc điện thoại Android, có khóa (Face ID, Touch ID hoặc vân tay) được đặt trong ứng dụng, và OwnWing Drive trên mỗi máy tính.
 hvegsqdf	Chỉ sự kiện này
 hvsdo6bs	Đã khôi phục {photos} về thư mục của chúng
 hvzbriyk	{n, plural, other {# từ}}
@@ -2096,6 +2123,7 @@ jdm6ndp3	Đồng bộ với ứng dụng Android
 jdynhu4x	Đăng xuất
 je24e4f4	Không có thiết bị này.
 je4vxfmu	Khóa ký
+jep4shgx	Chưa đăng nhập
 jf2f4k3r	Tháng 7 năm 2019
 jfba7b4f	Các ứng dụng được cấp
 jfbzvrzb	Tải thư mục này xuống (ZIP)
@@ -2114,6 +2142,7 @@ jgyzsdwr	Tài khoản OwnWing
 jhbgnovk	Tìm kiếm
 jhitvpkb	Được liên kết với {name}
 jhokmxzw	Hoa Kỳ
+jiaeqct5	Bạn đã đăng xuất. Hãy đăng nhập lại trong Cài đặt.
 jicaallz	OwnWing không thể thêm vào ảnh của bạn. Cho phép trong Cài đặt › OwnWing › Photos.
 jicf5dfo	Bỏ yêu thích
 jihoihlx	Đưa trở lại
@@ -2159,6 +2188,7 @@ jq4njc7v	Xóa vĩnh viễn “{name}”?
 jq4wdnk7	Chưa có ai khác ở đây.
 jqdi4qon	Các tệp ở đầu Drive của tôi và trong Tải xuống, cùng thư mục mà chúng có vẻ thuộc về.
 jqics2l6	chủ sở hữu
+jqkpjbt6	Windows mở các tệp tối đa 50 MB trên ổ đĩa này.
 jr3eznre	Chế độ bóng
 jrf6wkjs	Đang chờ kết nối
 jrixc7kt	Màn hình này quá lớn.
@@ -2168,6 +2198,7 @@ jsltwxtz	Sao lưu chờ cho đến khi có chỗ trống. Hãy giải phóng b�
 jsvxb2jc	Lưu dưới dạng PDF
 jtb3f4ha	{actor} đã không kết nối {name}
 jtbkxvcz	Dung lượng của bạn đi đâu
+jtimxuii	Địa chỉ đó không phải OwnWing.
 jtvdn4mh	Vai trò không xác định cho {app}.
 ju2hvpvb	Đám mây riêng agentic của bạn. Hãy tạo tài khoản chủ sở hữu trước; sau đó bạn sẽ thêm các thành viên còn lại trong gia đình từ mục Mọi người.
 julfizmi	Còn trống trên máy chủ
@@ -2231,6 +2262,7 @@ kak6ebwq	Chưa ai khác mở Files. Mọi người sẽ hiện ở đây sau khi
 kalykrpe	Cho mọi ứng dụng OwnWing, ở đây và trên iPhone. Tự động theo thiết bị.
 karpuaft	Còn {size}
 kasiw2vx	Không có ghi chú bị khóa
+kauoyxv2	Bạn có thể đóng cửa sổ này. OwnWing Drive đang kết nối các tệp của bạn.
 kavublct	Hãy viết gì đó trước.
 kbfahnst	Mục không còn tồn tại
 kby5dcuh	{n, plural, other {trước # giờ}}
@@ -2247,6 +2279,7 @@ kdvkheeh	Lưu vào Photos
 kezjkbco	Ngày Cộng hòa
 kf6furgt	Lưu trữ: {folder}
 kfcmnprb	trên {quota}
+kfht5b5t	Mở Files trên web
 kfpgp7j2	Xóa vĩnh viễn mọi thứ trong thùng rác?
 kfq4zzrb	Họ có thể làm gì
 kfqtocxk	Làm trống thùng rác?
@@ -2260,6 +2293,7 @@ kh6c2jg7	Chia sẻ…
 kh6vtanq	Không có chữ nào trong tệp này để tóm tắt.
 khcqjupq	Tắt: không ai đăng nhập được vào đó, và mọi người trong đó đều bị đăng xuất. Sẵn sàng cho mọi người: ứng dụng giữ đồ của mỗi người tách biệt; khi tắt, chỉ chủ sở hữu được dùng.
 khri7v34	Dung lượng: {figures}
+khroi7h2	Địa chỉ OwnWing
 kijqg3tp	Evernote
 kiv3nvhb	Bạn không có Lịch, Lời nhắc hoặc Danh bạ.
 kjeqau7x	Tạm dừng tài khoản của {name}?
@@ -2451,6 +2485,7 @@ lwwzqptp	Ứng dụng lời nhắc khác
 lx3ulmnw	Cấu hình sẵn của {app}: đi kèm ứng dụng và không thể thay đổi.
 lx4gc2um	giấy tờ tùy thân (“{word}”)
 lx77p63f	máy nhắn tin
+lxtl77vq	Nhập địa chỉ bạn dùng để đăng nhập trên trình duyệt, như ownwing.example.com.
 lxutp2q7	Mạng xã hội và trò chuyện
 lxuycflq	Thứ ứng dụng đọc để đăng nhập người dùng qua OwnWing, và khóa công khai để kiểm tra mọi token.
 ly7l7kid	OwnWing · riêng tư trên máy chủ của bạn
@@ -2536,6 +2571,7 @@ mm65qcvp	{kind} · {type}
 mm7xxkco	Từ {date} · chưa dùng
 mmao7aal	Không bao giờ
 mmecrtru	Quản trị viên OwnWing
+mmjljon2	Drive
 mmt5tccd	Sao lưu tự tạm dừng khi máy chủ gần đầy, hoặc khi dung lượng sao lưu của thư viện này đã hết.
 mn35dota	Hoạt động của ai
 mnamdtl3	Họ có thể làm gì trong từng ứng dụng. Nhóm có thể cấp thêm quyền.
@@ -2800,10 +2836,12 @@ ogylp75s	Thay vì gõ mật mã OwnWing. Nó được giữ trên iPhone này sa
 ohbzi5la	Trên iPhone này từ
 ohghfaz3	Ngày từ máy ảnh
 ohmeouas	Lưu dưới dạng
+ohwnzp6a	Mỗi điện thoại, iPad hoặc máy tính là một phiên riêng, được liệt kê trên trang tài khoản của người sở hữu.
 ohwozcgo	Tất cả ghi chú
 oi3yeand	Sắp xếp mục mới
 oiacfz2v	Mọi ảnh theo hàng, với hình dạng riêng
 oibb5nyo	Đang kết nối…
+oiehgd7x	OwnWing không chấp nhận mật khẩu của PC này. Hãy đăng xuất rồi đăng nhập lại.
 oigpmktx	Liên hệ này không còn ở đây nữa.
 oih7ifqe	Sao chép đường dẫn
 oje7dhe6	Đổi tên thư mục
@@ -2828,6 +2866,7 @@ ondagbaa	Danh sách kiểm tra
 onsohr3k	Đã tạm dừng: họ không thể đăng nhập, và mọi thiết bị của họ bị đăng xuất. Dữ liệu của họ vẫn được giữ.
 oo3ojcq3	Để sau
 ooloohza	Khu vực này
+oopansdg	Tệp lớn
 op4jhadu	Thuế
 op5ju4rq	Ẩn những người đã ẩn
 opkie4w3	Thiết lập iPhone hoặc Mac
@@ -2835,6 +2874,7 @@ opldt5zq	“{query}”
 oprlhrcr	Văn bản không phải UTF-8.
 oqb7ch26	Xóa mật khẩu
 oqtttcnq	Làm lại
+oqyfd4al	OwnWing không chấp nhận đăng nhập; hãy thử lại.
 oqypf5u3	Họ, Tên
 or2yjgu6	Một số liên hệ có vẻ là cùng một người. Hãy xem lại và gộp những liên hệ trùng nhau.
 or5i6omd	trang web
@@ -2911,6 +2951,7 @@ pbblmhfp	Quá lớn.
 pblldsbf	Ngày Quốc khánh Tây Ban Nha
 pboyegxu	{photos} có địa điểm
 pbpjh5e4	Đăng ký lịch…
+pbrz6icl	Địa chỉ bắt đầu bằng https://, như https://ownwing.example.com.
 pc56suw4	Trình cài đặt cũ
 pc5cydsf	Mở kỷ niệm
 pcabdaz2	Thông báo
@@ -2941,6 +2982,7 @@ pgy2vspe	Tắt: không ai vào được, kể cả đã đăng nhập.
 ph5hzowx	Đăng xuất ở mọi nơi ngay
 phng2f5p	Đã khôi phục {restored, plural, other {# mục}}
 pi2invmw	Dung lượng Photos đang dùng
+picaqo5p	Cài đặt…
 piokj33v	Pháp
 pipsva5m	Yêu thích
 pj6bsogu	Tác nhân này đang kết nối với tài khoản của người khác. Hãy kết nối lại từ máy tính của bạn.
@@ -2964,6 +3006,7 @@ po5k3szn	Ghi chú hiển thị dưới dạng
 pogxebr3	Tên và từ trong Drive của bạn
 pooam5d4	Đã xóa {single, select, yes {"{name}"} other {{count, plural, other {# mục}}}}
 pophqwet	một ảnh thật đã bị xóa thông tin máy ảnh
+potm34kq	Không có kết nối mạng.
 poxw6325	Lịch riêng
 pp567566	Không lưu được. Nội dung của bạn vẫn còn đây.
 ppcum5a7	Hủy đăng ký “{name}”?
@@ -2973,6 +3016,7 @@ ppkjzxd5	Sẽ đi
 pq4qbnbq	{count, plural, other {# ảnh không còn riêng tư}}
 pretkqrw	Thay đổi sẽ đăng xuất họ khỏi các ứng dụng liên quan; họ đăng nhập lại bằng những gì họ đang có.
 prhfejhz	Sao chép địa chỉ
+prq27ddf	Thoát OwnWing Drive
 ps4h3s4n	Liên kết này đã hết hạn
 ps4sgjgf	Chỉ ảnh trong các album đã chọn được sao lưu.
 psafzwsi	Files · cùng OwnWing
@@ -3256,6 +3300,7 @@ rrivdwum	Đó là thư mục; hãy tải xuống dưới dạng ZIP.
 rrqbxz36	Thẻ đầu tiên giữ mọi trường của các thẻ khác; các thẻ khác sẽ bị xóa.
 rrr3qkkw	{n, plural, other {# video của Live Photo không có trên máy chủ của bạn}}
 rs2mfax4	{count, plural, other {Đã đưa # ảnh trở lại thư viện}}
+rs3jdtgt	Bạn đã đăng xuất trên PC này, nhưng không kết nối được tới OwnWing. Hãy thu hồi mật khẩu của PC này trong OwnWing › Đăng nhập & bảo mật › Mật khẩu ứng dụng.
 rsdg3icm	Không có gì đang chờ trong Cần xem.
 rt23undz	Điện thoại này đã đăng xuất khỏi OwnWing. Hãy đăng nhập lại.
 rtar4n3a	Hiển thị trong thư mục của ảnh
@@ -3277,6 +3322,7 @@ rwub5az6	Thay đổi những gì {name} được làm
 rx2u5owl	Thêm thẻ, rồi nhấn Enter
 rxft2p3p	Liên kết dùng một lần cho phép {name} chọn mã truy cập mới. Mã cũ vẫn dùng được cho đến lúc đó, trừ khi bạn đăng xuất họ.
 rxlk4cez	Đang chuẩn bị video…
+rxnanuad	Bạn đã đăng nhập
 rxnik5zr	Chỉ những gì bạn cho phép; bạn quản lý đăng nhập của họ.
 ry2hpigx	Không có ứng dụng
 ry6gtv4e	Tìm kiếm & AI
@@ -3300,6 +3346,7 @@ s57twjtw	Ít nhất 8 ký tự
 s5pppcmk	Gán nhãn trước và mở danh sách để bạn kiểm tra trước khi có gì được di chuyển
 s62refta	Thêm cho {title}
 s65d2c4w	Khi ảnh đã có ở đây, điện thoại có thể giải phóng chúng: trong ứng dụng OwnWing, Photos › Backup › Giải phóng dung lượng sẽ xóa khỏi iPhone những gì thư viện này giữ, sau khi kiểm tra từng tệp. Ảnh vẫn ở đây; điện thoại giữ chúng trong Đã xóa gần đây 30 ngày.
+s6nb3lhw	Không kết nối được tới {host}.
 s6v5bk3w	Phản hồi của nó không đến từ máy chủ OwnWing của bạn, nên Notes đã bỏ qua. Hãy bắt đầu lại từ đây.
 s6zaiq2x	Mỗi thiết bị một mật khẩu. Mỗi mật khẩu chỉ hiện một lần khi tạo; hãy thu hồi khi bạn ngừng dùng thiết bị đó.
 s7gm5fsp	Tải lên Files
@@ -3325,6 +3372,7 @@ sccq5nvk	{who} đã chuyển {item} vào thùng rác
 sci5als6	Phiên bản đó không còn ở đây.
 sclyatbz	Không sao lưu các mục này
 scqgecn6	Tệp mới và tệp đã thay đổi được tự động nhận; lần quét đầy đủ kiểm tra lại tất cả.
+scqut55c	Windows đã có một kết nối tới ổ đĩa này với thông tin đăng nhập khác. Hãy ngắt kết nối đó trước.
 scrd7kzv	Xóa khỏi iPhone này các ảnh và video đã an toàn trên máy chủ của bạn.
 scuqushc	Chào buổi sáng
 scveufno	Sẵn sàng cho mọi người
@@ -3346,6 +3394,8 @@ sgc5o3k4	Người có liên kết
 sgg53qug	{n, plural, other {# thay đổi} } đang chờ máy chủ của bạn
 sgqapnml	Màn hình khóa
 sgy5b3ok	{enter} {action} · {esc} hủy
+sh27uxw7	OwnWing không gửi mã.
+sh6utdlz	Mở trong Finder
 she6rogd	Không có thư mục nào ở đây.
 shl2vqxy	Tên album
 shp27geh	Chia sẻ ghi chú này
@@ -3410,6 +3460,7 @@ swwvc3dt	Photos không thể bắt đầu phiên của bạn
 sx26iok3	Thư mục này do ứng dụng quản lý. Bạn có thể mở và tải các tệp của nó tại đây; hãy thay đổi chúng trong ứng dụng.
 sx5d5psg	Thêm vào Đã gắn sao
 sxqviomk	Thay thế
+sxrdcyce	Cho phép tệp tối đa 4 GB…
 sxzxnr5b	Các sổ địa chỉ
 sylugw4g	Bạn có thể xem mục này nhưng không thể thay đổi.
 synsubca	Đóng (Esc)
@@ -3541,6 +3592,7 @@ u2ksbmqj	một khóa truy cập
 u2oe33hb	Dung lượng
 u2r2bnl7	Những mục này vẫn có trên iPhone nhưng không còn trong OwnWing Photos: trong thùng rác OwnWing Photos, hoặc đã xóa. Giải phóng dung lượng không ảnh hưởng đến chúng.
 u2rs3pcw	Liên kết
+u2sxepk2	Đăng nhập…
 u323bzms	Hợp đồng
 u36c5nbg	{name} giờ có thể dùng ứng dụng của bạn
 u3prdzyg	Lịch sử phiên bản
@@ -3630,6 +3682,7 @@ uq2gzlyf	Trong Files từ
 uq3bt4zb	Không có kết quả
 uqaqjjdg	Face ID, Touch ID hoặc Optic ID chưa được thiết lập trên iPhone này.
 uqbpy7ny	Nếu máy chủ của bạn lưu bản chụp thư viện, các tệp này vẫn có thể còn trong đó.
+uqmbv4ov	Hoàn tất đăng nhập trong trình duyệt của bạn.
 uqonbdj6	Vai trò mẫu của {app}: đi kèm ứng dụng và không thể thay đổi.
 uqsnbmba	Đóng bước xem xét
 uqsogpmq	Đã khóa
@@ -3666,6 +3719,7 @@ uxgmxtvn	Hổ phách
 uxrhgzfz	Các thẻ trông giống cùng một người.
 uxu2e3qp	Bữa iftar ở nhà bà, Rabat
 uxwkno5l	Sửa sự kiện
+uy2hjoed	Đăng xuất…
 uy6enykk	Gợi ý không chuyển tệp vào Kho bảo mật.
 uy6ucdxx	Gỡ nhãn
 uyb7ack7	OwnWing trong Safari
@@ -3756,6 +3810,7 @@ vohhet2j	Ảnh · {size}
 voxbhrzd	{actor} đã xác nhận bằng đăng nhập nhanh trên điện thoại
 voxsq6l3	Không có ghi chú nào chứa những từ này. Hãy thử ít từ hơn hoặc cách viết khác.
 vpa57vxz	Chọn ảnh
+vpcq4m2l	Đã đăng nhập với
 vpd6tcji	Files
 vpe4gx6p	Chữ được nhận qua OCR: tìm kiếm có thể tìm theo từ.
 vq333tkk	Ẩn khỏi thư viện
@@ -3893,7 +3948,9 @@ wofl64ef	Gửi liên kết này cho họ để thiết lập đăng nhập. Liê
 woiyqtzt	Một tác nhân đã đăng ký: {name}
 wozqixxy	{count, plural, other {Ảnh đã xóa được giữ # ngày}}
 wpg4mniy	Juneteenth
+wpnvdqw3	Finder không kết nối được ổ đĩa tại {host} (lỗi {code}). Nếu cài đặt của bạn dùng chứng chỉ riêng, Mac này phải tin cậy chứng chỉ đó trước.
 wpqedyuh	Mã truy cập mới
+wpzhlvjn	Windows không mở được ổ đĩa. Dịch vụ WebClient của Windows có thể chưa chạy, hoặc Windows không tin cậy chứng chỉ của OwnWing này. Hướng dẫn máy tính của OwnWing giải thích cách làm (Chứng chỉ của cài đặt).
 wq3pwlmm	Chỉ còn {percent}% dung lượng.
 wq3xppmh	Hãy khôi phục tài khoản trước.
 wqcdwc4c	GB
@@ -3935,6 +3992,7 @@ x25p6gpw	Ghi chú và thư mục người khác chia sẻ với bạn sẽ hiệ
 x26w5mvr	Không mở được mục này
 x2a4vwkh	Cùng một người
 x2bzonn6	Kết thúc lặp
+x2gfsubx	Cài đặt OwnWing Drive
 x2i7367q	Bộ phân loại
 x2pt7yi2	Danh bạ OwnWing
 x2um4rw2	Xóa sự kiện
@@ -4142,6 +4200,7 @@ ym4j4u42	Không có nhóm
 ym6w7bdd	Không có gì gần đây
 ymillfro	Tắt mã hai bước của họ
 ymlshkzt	Đang tìm…
+yn42zkeq	Đăng nhập OwnWing Drive
 ynilifrs	Đang xóa dữ liệu…
 ynqtwfye	Xoay
 yoas7rfm	Xóa
@@ -4159,6 +4218,7 @@ yrmiyela	Ghi chú mới tạo ở đây sẽ nằm trong này.
 yrqnr5mo	Tệp này quá lớn để xem trước; hãy tải về.
 yryhoaan	Quản lý khóa truy cập trong trình duyệt
 ysqhsdpu	Xóa lời nhắc
+ysydywhq	Đăng xuất khỏi OwnWing Drive?
 ytbpkdlh	Đang mở PDF…
 ytllwiap	Thư mục
 ytscba4x	Mở kỷ niệm →
@@ -4205,6 +4265,7 @@ z4y7hfib	Bản trình bày
 z52el5n3	Đã xóa vĩnh viễn {photos}
 z54hrzkb	Quá lâu, hoặc đăng nhập đã được bắt đầu ở thẻ hoặc trình duyệt khác. Hãy bắt đầu lại từ đây.
 z5uslvpn	Files {n, plural, other {# mục}}.zip
+z62jtj2d	Các ứng dụng của OwnWing
 z6cs6obc	{what} đã thay đổi trên máy chủ; hãy tải lại.
 z6gs3blj	Đọc và ghi
 z6nqj3jo	Xuất (.ics)

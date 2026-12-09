@@ -12,7 +12,7 @@ set -u
 # runs each (`<it> <area>`, from any folder); otherwise a Node extension (a package.json: Pomodoro, and
 # what `./ownwing ext new` makes) is one area named after its folder: npm ci, tests, build.
 ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
-ALL=(auth photos files notes calendar contacts dav mcp swift android sdk ui-web stack i18n ext-new website)
+ALL=(auth photos files notes calendar contacts dav mcp swift android drive sdk ui-web stack i18n ext-new website)
 EXT=(); EXT_RUN=(); EXT_WHAT=()   # per extension area, in step: the script that runs it ("" = npm), what it covers
 for d in "$ROOT"/extensions/*/; do
   d=${d%/}; f=$(basename "$d")
@@ -44,6 +44,7 @@ dav        the DAV layer (packages/crates/dav): its tests with iOS-style request
 mcp        the MCP gateway (apps/mcp): server tests against fake apps and a fake OwnWing
 swift      the Swift Core packages (clients/ios/Packages, extensions/*/ios), on Linux in Docker
 android    the Android app (clients/android/): the APK, the JVM tests (packages/contracts/ fixtures included) and lint, in Docker
+drive      OwnWing Drive (clients/drive/): the Windows app's tests, its .exe cross-compiled (MinGW, Docker) and clippy; the Mac app's tests on a Mac (tools/scripts/agent/mac.sh drive)
 sdk        packages/sdk/typescript, packages/sdk/rust, packages/sdk/swift (and packages/contracts/auth/vectors.json; packages/contracts/ui: schema, vectors, examples)
 ui-web     the adaptive UI's web renderer (packages/sdk/react): lint, vitest (the shared vectors, blocks, actions, gestures, preview), build, and the browser tests against a fake extension (Chromium)
 stack      the stack's trust crate's tests (packages/crates/stack: X-Real-IP from the proxy only, the internal keys), ./ownwing parses, its Community apps commands (a fake index and git source: test-community-apps.sh), the npx installer's tests (and its MCP bridge's), docs/configuration.md, the core names no extension, extensions' agent material, compose configs (each extension's too), the Caddyfile
@@ -79,6 +80,9 @@ for s in "${SEL[@]}"; do
     dav)       run dav "$A/cargo.sh" packages/crates/dav test & ;;
     swift)     run swift "$A/swift.sh" test & ;;
     android)   run android "$A/android.sh" assembleDebug testDebugUnitTest lintDebug & ;;
+    drive)     run drive-tests "$A/cargo.sh" clients/drive/windows test &
+               run drive-windows "$REPO/clients/drive/scripts/windows.sh" &
+               run drive-clippy "$REPO/clients/drive/scripts/windows.sh" clippy -- -D warnings & ;;
     sdk)       run sdk-typescript flock "$CACHE/sdk-typescript.lock" sh -c 'python3 packages/contracts/ui/schema.py --check && cd packages/sdk/typescript && npm ci --silent && npm test' &
                run sdk-rust "$A/cargo.sh" packages/sdk/rust test --all-features &
                run sdk-swift "$A/swift.sh" --package packages/sdk/swift test & ;;

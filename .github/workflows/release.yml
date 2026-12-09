@@ -186,8 +186,47 @@ jobs:
       - if: always()
         run: tools/scripts/release/apple.sh cleanup
 
+  # OwnWing Drive (decision 0022): the Windows app, cross-compiled with MinGW in Docker (unsigned)
+  drive-windows:
+    needs: [prepare, test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ env.TAG }}" }
+      - name: Build OwnWingDrive.exe
+        run: |
+          clients/drive/scripts/windows.sh
+          mkdir -p dist
+          cp "$(find "$HOME/.cache/ownwing-agent" -path '*drive-windows/x86_64-pc-windows-gnu/release/OwnWingDrive.exe' | head -1)" "dist/OwnWing-Drive-$VERSION.exe"
+      - uses: actions/upload-artifact@v4
+        with: { name: release-drive-windows, path: dist/, if-no-files-found: error }
+
+  # OwnWing Drive for Mac: the app bundle, universal, signed ad hoc (no Developer ID yet), zipped
+  drive-mac:
+    needs: [prepare, test]
+    runs-on: macos-15
+    timeout-minutes: 45
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+      BUILD: ${{ needs.prepare.outputs.build_number }}
+      DRIVE_SIGN_IDENTITY: "-"
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ env.TAG }}" }
+      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)"
+      - run: clients/drive/scripts/mac.sh test
+      - name: OwnWing-Drive-<version>.zip
+        run: |
+          clients/drive/scripts/mac.sh zip
+          mkdir -p dist && cp "clients/drive/mac/.build/app/OwnWing-Drive-$VERSION.zip" dist/
+      - uses: actions/upload-artifact@v4
+        with: { name: release-drive-mac, path: dist/, if-no-files-found: error }
+
   release:
-    needs: [prepare, test, images, android, ios]
+    needs: [prepare, test, images, android, ios, drive-windows, drive-mac]
     # every job that ran passed; the ones that skipped are fine
     if: >-
       always() && needs.prepare.result == 'success' && needs.test.result == 'success' && needs.images.result == 'success'

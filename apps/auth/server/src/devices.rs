@@ -48,7 +48,7 @@ fn owner() -> String {
 }
 
 /// The kinds a native app may report.
-pub const KINDS: [&str; 3] = ["iphone", "ipad", "android"];
+pub const KINDS: [&str; 5] = ["iphone", "ipad", "android", "mac", "windows"];
 
 impl Device {
     pub fn kind(&self) -> &str {

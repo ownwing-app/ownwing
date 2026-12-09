@@ -1,0 +1,10 @@
+{
+  "drive.menu.connect": "ئۇلاش",
+  "drive.menu.disconnect": "ئۈزۈش",
+  "drive.settings.account": "ھېسابات",
+  "drive.settings.signout": "چىقىش",
+  "drive.signin.continue": "داۋاملاشتۇرۇش",
+  "drive.signin.failed": "كىرىش تاماملانمىدى",
+  "drive.status.connecting": "ئۇلىنىۋاتىدۇ…",
+  "drive.status.notconnected": "ئۇلانمىغان"
+}

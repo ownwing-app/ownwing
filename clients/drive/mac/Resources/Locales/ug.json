@@ -1,0 +1,12 @@
+{
+  "drive.error.not_ownwing": "{host} OwnWing مۇلازىمېتىرىغا ئوخشىمайدۇ. تور كۆرگۈچتە كىرىدىغان ئادرېسنى ئىشلىتىڭ، مەسىلەن ownwing.example.com.",
+  "drive.menu.connect": "ئۇلاش",
+  "drive.menu.connecting": "ئۇلىنىۋاتىدۇ…",
+  "drive.menu.disconnect": "ئۈزۈش",
+  "drive.menu.disconnected": "ئۇلانمىغان",
+  "drive.settings.account": "ھېسابات",
+  "drive.settings.cancel": "بىكار قىلىش",
+  "drive.settings.signout.confirm": "چىقىش",
+  "drive.settings.version": "نەشرى",
+  "drive.signin.failed": "كىرىش تاماملانمىدى"
+}

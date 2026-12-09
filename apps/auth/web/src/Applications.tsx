@@ -208,7 +208,7 @@ function AppForm({ app, catalog, onChanged }: { app: Application; catalog: Catal
         <NumberRow label={t("sso.token.max", "Signed out after at most")} unit={t("sso.unit.days", "days")} value={max} min={0} max={365} onChange={setMax} />
       </Group>
 
-      <Group head={t("sso.sessions", "Sessions")} foot={web ? t("sso.sessions.foot.web", "It understands the logout event, so signing one device out leaves the others signed in.") : t("sso.sessions.foot", "Each phone or iPad is its own session, listed on its person's account page.")}>
+      <Group head={t("sso.sessions", "Sessions")} foot={web ? t("sso.sessions.foot.web", "It understands the logout event, so signing one device out leaves the others signed in.") : t("sso.sessions.foot", "Each phone, iPad or computer is its own session, listed on its person's account page.")}>
         {web ? <Row title={t("sso.session_logout", "Drops one session at a time")} trailing={<Toggle label={t("sso.session_logout", "Drops one session at a time")} checked={flags.sessionLogout} onChange={(v) => setFlags({ ...flags, sessionLogout: v })} />} /> : <Row title={t("sso.per_device", "One session per device")} value={t("sso.always", "Always")} />}
       </Group>
 

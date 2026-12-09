@@ -196,6 +196,7 @@ for a in AREAS:
 
 # 4. skill names: a doc that sends an agent to a skill that doesn't exist wastes its turn
 NOT_SKILLS = {"ownwing-sdk",  # the Rust SDK crate (packages/sdk/rust)
+              "ownwing-drive",  # OwnWing Drive's sign-in client (apps/auth, decision 0022)
               "ownwing-simulator-screens"}  # the iOS workflow's screenshot artifact; a memory (tools/agent/memory/<name>.md) is not a skill either
 skill_bad = 0
 in_ticks = re.compile(r"`(ownwing-[a-z]+(?:-[a-z]+)*)`")

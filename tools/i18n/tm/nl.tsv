@@ -138,6 +138,7 @@
 2xz2ivx4	{total} foto's en video's: {trash} in de prullenbak, {rest} verwijderd
 2ycdccty	Weergeven
 2yg3xidz	Prioriteit
+2ynxb6ki	Je OwnWing-adres: het adres waarmee je aanmeldt, zoals https://ownwing.example.com.
 2ypwcc6f	Aanmeldtoken
 2yqrfh7w	{n, plural, one {# foto gesorteerd} other {# foto's gesorteerd}}
 2z2gbofl	Offline · bijgewerkt {time}
@@ -292,6 +293,7 @@
 3zmkf3xw	Voeg een naam toe
 42porwll	{files} · {size}
 42r4jijf	{name} verwijderen
+43gt6f4w	Instellingen van OwnWing Drive
 43r452yk	Het eigen certificaat van je server
 43roflqg	Nog geen albums
 43roqols	Deze browser afmelden
@@ -429,6 +431,7 @@
 52yyi7ec	Het antwoord kwam niet van je OwnWing-server, dus Photos heeft het genegeerd. Begin hier opnieuw.
 532fsp2o	{actor} heeft vingerafdrukbevestiging op een telefoon ingesteld
 53oe32xx	Wissen…
+54ftzxi4	Openen bij inloggen
 54io4jtg	Naar je bestandsverzoek “{folder}”
 54xzetzi	{who} heeft een link naar {item} gemaakt
 5536nz7z	Contactpersoon exporteren
@@ -497,6 +500,7 @@
 5khfwtdj	Voeg het adres van deze server toe in Instellingen.
 5khkhgpq	Markeren als privé
 5ktyo6zz	Nog niets privé. Photos markeert ID-documenten en kaarten die het herkent; je kunt elke foto markeren via de details.
+5l4ds46l	Sluit dit venster en kies opnieuw Aanmelden met OwnWing.
 5lezwsnu	{actor} heeft het account van {subject} gewijzigd
 5lfewmdj	ZIP
 5luw4av3	Pictogrammen
@@ -602,6 +606,7 @@
 6aiy3czv	Mijn schijf openen
 6ajxjq74	De code van 6 cijfers uit je authenticator-app voor OwnWing.
 6ak23s4d	meld je eerst aan
+6aog6xuu	{device} · OwnWing Drive
 6aqr5h44	{method} inschakelen
 6bagudt6	Niet toegestaan
 6bakgdp5	{count, plural, one {# foto naar de familiebibliotheek verplaatst} other {# foto's naar de familiebibliotheek verplaatst}}
@@ -685,6 +690,7 @@
 6td7ihas	Hier is niets
 6tgk4kpb	Actief
 6tlmjecq	Ga niet
+6tmhgnuf	Windows opent bestanden tot 4 GB op deze schijf.
 6tru3z2f	Alles opnieuw proberen
 6tv7g7ji	Auto stelt de zwart- en witpunten en de middentonen in op basis van deze foto. Tik nogmaals op Auto om het uit te zetten.
 6twfzxpq	verjaardag toevoegen
@@ -754,6 +760,7 @@
 7bd5v4yq	Die upload is er niet meer; begin opnieuw.
 7bk74osm	Alleen gedeelde bestanden
 7bp37i45	Als iCloud Photos aan staat, worden ze ook uit iCloud en je andere apparaten verwijderd.
+7byah6sq	De aanmelding kwam niet overeen; probeer het opnieuw.
 7cc6pdq5	Geef de app een naam.
 7ckz4xsh	Net als iPhone volgt de taal die je voor OwnWing instelt in de iOS-instellingen. Net als mijn OwnWing-account de taal spreekt die je voor je account hebt gekozen, zodat deze iPhone en het web overeenkomen.
 7cp6n2hi	Deze iPhone vergeten in OwnWing Photos
@@ -956,7 +963,9 @@ ar3czxzl	Belastingdocument
 arfsqp7n	Accounts op deze iPhone
 aryhnehc	OwnWing is vergrendeld
 asekzrr5	Contracten
+asep4vw3	Sluit dit venster en kies Opnieuw aanmelden via het pictogram van OwnWing Drive.
 at7b2l7u	Instellingen · {app}
+atkmx74n	Files staat niet aan voor je account.
 atnii6zt	{title} · Files
 atrs2fta	Hetzelfde account in een browser op {host}: je sites en nieuwe passkeys.
 atyrqlut	Vraag je OwnWing-beheerder om {app} voor je in te schakelen.
@@ -971,6 +980,7 @@ avehv47q	Hernoemd
 averhosz	Niet privé
 aveyufi2	OwnWing kan dat nu niet zeggen.
 avi3zxqv	Foto's van deze iPhone back-uppen?
+avjwjxzt	Die stationsletter is al in gebruik. Kies een andere in Instellingen.
 avynvijp	Deze versie herstellen
 aw4ld7i5	Beste resultaten
 aw7y3l5q	Alle app-wachtwoorden intrekken?
@@ -984,7 +994,9 @@ axesnhgp	Geef toegang tot je foto's om ze te back-uppen.
 axeuxpqd	WhatsApp-naam
 axubrg7b	Elke foto gaat naar de map voor zijn jaar (en maand voor Camera), zoals de sorteerder hem zou indelen.
 axznvz7v	{name} hervatten
+ayarnnsd	OwnWing Drive voor Windows werkt op Windows 10 of later.
 ayb55ssp	Afgelopen 7 dagen
+ayd5hfp6	Je schijf is niet bereikbaar
 aydk5hwb	Licht of donker en je taal stel je één keer in je OwnWing-account in, voor elke app.
 ays7obw4	Onafhankelijkheidsdag
 az3uxoo3	Downloadt een profiel met een nieuw app-wachtwoord. Open op een iPhone Instellingen › Profiel gedownload; op een Mac Systeeminstellingen › Privacy en beveiliging › Profielen. Het profiel verwijderen stopt de synchronisatie.
@@ -1004,6 +1016,7 @@ b32mw63u	{notes} in notities, {attachments} in foto's en bestanden, {versions} i
 b3inqwbr	Plak deze code in je agent
 b3seg6c4	Je OwnWing-rol omvat geen gedeelde bestanden.
 b45mwtu5	Geef het een geheim
+b4n4s5vk	Files heeft het app-wachtwoord van deze Mac geweigerd. Meld je af en weer aan in Instellingen.
 b4oaluf6	Alles opnieuw lezen
 b4v6ezws	Maximaal {n} tekens
 b54tvlve	Niet geback-upt
@@ -1042,6 +1055,7 @@ ben3ibh3	{single, select, yes {"{name}" hersteld naar {folder}} other {{count, p
 beopdmfr	Nog geen foto's. Schakel Back-up op uw iPhone in, of voeg er enkele toe aan uw bibliotheekmap, dan verschijnen ze hier.
 bepcsxuu	Deze video wordt voorbereid voor je browser…
 bfhzlanm	Een app
+bfl27t4f	Openen in Verkenner
 bfvxgysl	Opslaan
 bfzj3d24	{files} in bestanden, {trash} in de prullenbak
 bgfrjmvw	Goedemiddag, {name}
@@ -1075,6 +1089,7 @@ bnphtz7j	Sterkte aanpassen
 bo3qwrnv	Het wordt één keer getoond. Zet het in het .env-bestand van de app.
 bo4s3bvz	Het clientgeheim vervangen?
 bogyr3n6	vertaling, landinstelling, regio, Engels, Frans, Arabisch
+bp6nsml5	Starten met Windows
 bp6utfqe	Meld aan met {unlock}
 bpfcvur2	Meldingen, {count} ongelezen
 bpslsfdl	Nieuwe aanmeldlink
@@ -1131,6 +1146,7 @@ bzo4uot3	In je proxy
 bztdop2f	Label
 c23gndmy	Frequentie
 c2emhtnb	{passkeys, plural, one {# passkey} other {# passkeys}} · {mfa, select, yes {tweestapscodes aan} other {geen tweestapscodes}} · {devices, plural, one {# aangemeld apparaat} other {# aangemelde apparaten}}{link, select, yes { · een aanmeldlink wacht (tot {until})} other {}}
+c2sixymh	Verbinden wanneer OwnWing Drive start
 c3a5map4	Suggesties
 c3ehpzsm	Markeer een bestand of map met een ster om het hier te houden.
 c3gp63uv	Één voor één beoordelen · {count} gelabeld
@@ -1163,6 +1179,7 @@ cbimyy5b	Elke beheerder
 cbmhk63r	{place}, {count}
 ccekdqh6	Nieuw geheim
 cckwf2yz	{name} definitief verwijderen
+ccxzfbal	OwnWing Drive meldt zich bij Files aan met een eigen app-wachtwoord, genoemd naar deze Mac. Afmelden trekt het in.
 cd4pw2uv	Je sessie met Photos is beëindigd. Meld je opnieuw aan om back-ups te blijven maken.
 cdr3qb7o	Hun archief staat in de map {folder}, in het archief van OwnWing.
 cdtywjt5	Bladen
@@ -1180,6 +1197,7 @@ cfhecvrk	{apps} reageerde zojuist niet, dus het totaal laat het weg.
 cfkop6y4	Aanzetten
 cfl556wx	Bestanden kiezen
 cfmzu2te	{host} beschermen
+cfoomumv	Meld je aan met OwnWing om je Files-schijf in Verkenner te zien.
 cfzfhqrq	Kies minstens één app.
 cg2kydck	Afgemeld op de telefoon
 cgac7lzx	Nog een account toevoegen
@@ -1298,6 +1316,7 @@ dc7ftjh7	{actor} heeft bevestigd met een toegangscode op een telefoon
 dca3xqcq	Zoeken & AI staat uit
 dd65ksns	Nieuw
 ddma2mfc	Vorige of volgende
+de33ho66	Je bestanden openen via het netwerk in Finder, onder Locaties; er wordt niets op deze Mac bewaard.
 deaovnwa	profiel
 depyztmt	Thanksgiving
 df3g5vwm	Annuleren
@@ -1371,6 +1390,7 @@ dsjomn7m	Definitief verwijderen
 dsldk7lr	Gescand document
 dsnhb6v4	Gewist
 dsrwvegd	Foto maken
+dss7bcqh	Verbonden als {username}
 dsylues7	Informatie
 dt24u47n	Gewone bestanden: elk ander hulpmiddel op je server ziet hetzelfde.
 dtmmgp4h	Er kan nu niets vrijgemaakt worden.
@@ -1414,6 +1434,7 @@ e7ax4poy	Foto's die de back-up van je telefoon verstuurt, gaan naar de gezinsbib
 e7darhbe	kies een album of enkele foto's om te delen
 e7esejwe	Niets om te wijzigen.
 e7nuaihd	Adresboek
+e7xtyofe	Het adres van Files moet beginnen met https://
 e7yvawwp	Controleren met je server
 ea4mztg4	Gebruikt op {devices}
 ea6hqeyf	{host} niet gevonden. Controleer het adres en of deze iPhone je server kan bereiken.
@@ -1422,7 +1443,9 @@ eabzl5if	Een persoon toevoegen
 eajwmcyq	Alles in de prullenbak wordt definitief van je server verwijderd. Photos kan het daarna niet herstellen.
 eavpzeyj	Maximaal tien adressen.
 eax7fz6u	Kies minstens één ding dat deze rol mag doen.
+eb6cuutx	Elke browser, elke iPhone, iPad of Android-telefoon met de OwnWing-app, en elke computer met OwnWing Drive die als jou is aangemeld.
 ebmj5bty	Naar de prullenbak verplaatsen
+ec26juod	Aanmelden met OwnWing
 ec27agx3	Gemaakt op
 ec2znmac	Back-up hervatten
 ec3fqx7h	Het account van {name}
@@ -1538,6 +1561,7 @@ ewnkr34y	geschiedenis
 ewqkhrx6	Herinneringen verschijnen naarmate de bibliotheek vol raakt: reizen hebben foto's met een plaats nodig, momenten hebben het zoekmodel nodig.
 ewrrga6c	Foto's die op deze lijken, de dichtstbijzijnde eerst.
 exgeuunw	Je OwnWing-rol bevat geen eigen schijf, en delen komt in een latere versie van Files. Vraag een beheerder om de rol “Eigen schijf”.
+exolmf6g	Het adres waarmee je in een browser aanmeldt. Je browser opent om aan te melden; daarna maakt OwnWing Drive een eigen app-wachtwoord voor Files.
 exr4lhe6	Naar een maand gaan
 exu4qcin	Tekstkleur
 ey2bz3ne	{count, plural, one {# foto gearchiveerd} other {# foto's gearchiveerd}}
@@ -1739,6 +1763,7 @@ gifowlle	Ze verlaten de bibliotheek en hun mappen op je server. De bestanden bli
 gil7opaa	Kies iemand uit de lijst.
 git2vftg	Bladeren
 giutawnf	Een gezinslijst is zichtbaar voor iedereen in het huishouden.
+gizechaw	Stationsletter
 gj3hjt5f	Auto staat aan
 gj4ue2xe	Downloaden (D)
 gjcvmb3n	{browser} op {device}
@@ -1909,12 +1934,14 @@ htftprfu	Gedeelde albums
 hu754wv2	Geen agents verbonden.
 huav65jt	{app} wijzigen
 huczwlds	De notities en mappen ervan gaan naar de prullenbak.
+huf7afxv	De schijf wordt losgekoppeld van Finder en het app-wachtwoord van deze Mac wordt ingetrokken.
 hugngxtc	Nu ontbrekend
 hugt66fm	Account toevoegen
 hukcfvgk	Zoek in elke notitie
 hulnfch6	Galerijweergave
 hulx4hb7	Houd privébestanden achter {biometry}
 huol7xna	Hersteld naar zijn map
+hut2qrx3	De OwnWing-app op elke iPhone, iPad of Android-telefoon, waarvan de vergrendeling (Face ID, Touch ID of vingerafdruk) in de app is ingesteld, en OwnWing Drive op elke computer.
 hvegsqdf	Alleen deze gebeurtenis
 hvsdo6bs	{photos} hersteld naar hun mappen
 hvzbriyk	{n, plural, one {# woord} other {# woorden}}
@@ -2096,6 +2123,7 @@ jdm6ndp3	Synchroniseren met Android-apps
 jdynhu4x	Afmelden
 je24e4f4	Onbekend apparaat.
 je4vxfmu	Ondertekeningssleutel
+jep4shgx	Niet aangemeld
 jf2f4k3r	Juli 2019
 jfba7b4f	Apps die het geeft
 jfbzvrzb	Deze map downloaden (ZIP)
@@ -2114,6 +2142,7 @@ jgyzsdwr	OwnWing-account
 jhbgnovk	Zoeken
 jhitvpkb	Gekoppeld aan {name}
 jhokmxzw	Verenigde Staten
+jiaeqct5	Je bent afgemeld. Meld je opnieuw aan in Instellingen.
 jicaallz	OwnWing kan niet aan je foto’s toevoegen. Sta het toe via Instellingen › OwnWing › Photos.
 jicf5dfo	Uit favorieten
 jihoihlx	Terugzetten
@@ -2159,6 +2188,7 @@ jq4njc7v	“{name}” definitief verwijderen?
 jq4wdnk7	Er is nog niemand anders hier.
 jqdi4qon	Bestanden bovenaan Mijn Drive en in Downloads, met de map waar ze bij lijken te horen.
 jqics2l6	eigenaar
+jqkpjbt6	Windows opent bestanden tot 50 MB op deze schijf.
 jr3eznre	Schaduw
 jrf6wkjs	Wachten op verbinding
 jrixc7kt	Dit scherm is te groot.
@@ -2168,6 +2198,7 @@ jsltwxtz	Back-up wacht tot er ruimte is. Maak er wat vrij op je server, of vraag
 jsvxb2jc	Opslaan als PDF
 jtb3f4ha	{actor} heeft {name} niet verbonden
 jtbkxvcz	Waar je ruimte naartoe gaat
+jtimxuii	Dat adres is geen OwnWing.
 jtvdn4mh	Onbekende rol voor {app}.
 ju2hvpvb	Jouw agentische privécloud. Maak eerst het account van de eigenaar; de rest van je gezin voeg je daarna toe via Personen.
 julfizmi	Vrij op de server
@@ -2231,6 +2262,7 @@ kak6ebwq	Nog niemand heeft Files geopend. Mensen verschijnen hier zodra ze één
 kalykrpe	Voor elke OwnWing-app, hier en op uw iPhone. Automatisch volgt het apparaat.
 karpuaft	{size} te gaan
 kasiw2vx	Geen vergrendelde notities
+kauoyxv2	Je kunt dit venster sluiten. OwnWing Drive verbindt je bestanden.
 kavublct	Schrijf eerst iets.
 kbfahnst	Een item dat er niet meer is
 kby5dcuh	{n, plural, one {# uur} other {# uur}} ervoor
@@ -2247,6 +2279,7 @@ kdvkheeh	Opslaan in Photos
 kezjkbco	Dag van de Republiek
 kf6furgt	Archief: {folder}
 kfcmnprb	van {quota}
+kfht5b5t	Files openen op het web
 kfpgp7j2	Alles in de prullenbak definitief verwijderen?
 kfq4zzrb	Wat ze kunnen doen
 kfqtocxk	De prullenbak leegmaken?
@@ -2260,6 +2293,7 @@ kh6c2jg7	Delen…
 kh6vtanq	Er zijn geen woorden in dit bestand om samen te vatten.
 khcqjupq	Uit: niemand kan erop aanmelden, en iedereen erin wordt afgemeld. Klaar voor iedereen: het houdt de dingen van elke persoon apart; uit, dan mag alleen de eigenaar het gebruiken.
 khri7v34	Opslag: {figures}
+khroi7h2	OwnWing-adres
 kijqg3tp	Evernote
 kiv3nvhb	Je hebt geen Agenda, Herinneringen of Contactpersonen.
 kjeqau7x	Account van {name} pauzeren?
@@ -2451,6 +2485,7 @@ lwwzqptp	Andere herinneringen-apps
 lx3ulmnw	Een voorinstelling van {app}: die komt bij de app en kan niet worden gewijzigd.
 lx4gc2um	een identiteitsbewijs ("{word}")
 lx77p63f	pager
+lxtl77vq	Typ het adres waarmee je in een browser aanmeldt, zoals ownwing.example.com.
 lxutp2q7	Sociaal en chat
 lxuycflq	Wat een app leest om mensen met OwnWing aan te melden, en de publieke sleutel waarmee elk token wordt gecontroleerd.
 ly7l7kid	OwnWing · privé voor je server
@@ -2536,6 +2571,7 @@ mm65qcvp	{kind} · {type}
 mm7xxkco	Sinds {date} · nog niet gebruikt
 mmao7aal	Nooit
 mmecrtru	OwnWing-beheerder
+mmjljon2	Drive
 mmt5tccd	De back-up pauzeert vanzelf wanneer de server bijna vol is, of wanneer de back-upruimte van deze bibliotheek op is.
 mn35dota	Wiens activiteit
 mnamdtl3	Wat ze in elke app mogen doen. Een groep kan meer geven.
@@ -2800,10 +2836,12 @@ ogylp75s	In plaats van je OwnWing-toegangscode te typen. Hij blijft op deze iPho
 ohbzi5la	Op deze iPhone sinds
 ohghfaz3	Datum van de camera
 ohmeouas	Opslaan als
+ohwnzp6a	Elke telefoon, iPad of computer is een eigen sessie en staat op de accountpagina van de persoon.
 ohwozcgo	Alle notities
 oi3yeand	Sorteer wat nieuw is
 oiacfz2v	Elke foto in rijen, in zijn eigen vorm
 oibb5nyo	Verbinden…
+oiehgd7x	OwnWing heeft het wachtwoord van deze pc niet geaccepteerd. Meld je af en weer aan.
 oigpmktx	Dat contact is hier niet meer.
 oih7ifqe	Pad kopiëren
 oje7dhe6	Map hernoemen
@@ -2828,6 +2866,7 @@ ondagbaa	Checklist
 onsohr3k	Gepauzeerd: ze kunnen niet aanmelden, en elk van hun apparaten is uitgelogd. Hun gegevens blijven.
 oo3ojcq3	Later
 ooloohza	Dit gebied
+oopansdg	Grote bestanden
 op4jhadu	Belastingen
 op5ju4rq	Verborgenen verbergen
 opkie4w3	Een iPhone of Mac instellen
@@ -2835,6 +2874,7 @@ opldt5zq	“{query}”
 oprlhrcr	De tekst is geen UTF-8.
 oqb7ch26	Het wachtwoord verwijderen
 oqtttcnq	Opnieuw
+oqyfd4al	OwnWing heeft de aanmelding niet geaccepteerd; probeer het opnieuw.
 oqypf5u3	Voornaam, achternaam
 or2yjgu6	Sommige contacten lijken dezelfde persoon te zijn. Bekijk ze en voeg samen wat gelijk is.
 or5i6omd	website
@@ -2911,6 +2951,7 @@ pbblmhfp	Dit is te groot.
 pblldsbf	Nationale feestdag van Spanje
 pboyegxu	{photos} met een plaats
 pbpjh5e4	Agenda abonneren…
+pbrz6icl	Het adres begint met https://, zoals https://ownwing.example.com.
 pc56suw4	Oude installers
 pc5cydsf	Herinnering openen
 pcabdaz2	Meldingen
@@ -2941,6 +2982,7 @@ pgy2vspe	Uit: niemand komt erin, ook niet als aangemeld.
 ph5hzowx	Nu overal afmelden
 phng2f5p	{restored, plural, one {# item} other {# items}} teruggezet
 pi2invmw	Ruimte gebruikt door Photos
+picaqo5p	Instellingen…
 piokj33v	Frankrijk
 pipsva5m	Favorieten
 pj6bsogu	Deze agent is verbonden met het account van iemand anders. Verbind hem opnieuw vanaf je eigen computer.
@@ -2964,6 +3006,7 @@ po5k3szn	Notities tonen als
 pogxebr3	Namen en woorden in je schijf
 pooam5d4	{single, select, yes {"{name}"} other {{count, plural, one {# item} other {# items}}}} verwijderd
 pophqwet	een echte foto waarvan de cameragegevens zijn verwijderd
+potm34kq	Er is geen netwerkverbinding.
 poxw6325	Eigen agenda's
 pp567566	Kon niet opslaan. Je tekst staat er nog.
 ppcum5a7	Abonnement op “{name}” opzeggen?
@@ -2973,6 +3016,7 @@ ppkjzxd5	Ga
 pq4qbnbq	{count, plural, one {# foto is niet langer privé} other {# foto's zijn niet langer privé}}
 pretkqrw	Een wijziging logt hen uit van de apps die erdoor geraakt worden; ze melden zich opnieuw aan met wat ze nu hebben.
 prhfejhz	Adres kopiëren
+prq27ddf	OwnWing Drive afsluiten
 ps4h3s4n	Deze link is verlopen
 ps4sgjgf	Alleen foto's in de gekozen albums worden geback-upt.
 psafzwsi	Files · met OwnWing
@@ -3256,6 +3300,7 @@ rrivdwum	Dat is een map; download hem als ZIP.
 rrqbxz36	De eerste kaart behoudt alle velden van de andere; de andere worden verwijderd.
 rrr3qkkw	{n, plural, one {De video van # Live Photo staat niet op je server} other {De video’s van # Live Photos staan niet op je server}}
 rs2mfax4	{count, plural, one {# foto weer in de bibliotheek} other {# foto's weer in de bibliotheek}}
+rs3jdtgt	Je bent op deze pc afgemeld, maar OwnWing kon niet worden bereikt. Trek het wachtwoord van deze pc in via OwnWing › Aanmelding & beveiliging › App-wachtwoorden.
 rsdg3icm	Niets wacht in Te beoordelen.
 rt23undz	Deze telefoon is afgemeld bij OwnWing. Meld je opnieuw aan.
 rtar4n3a	Tonen in de map
@@ -3277,6 +3322,7 @@ rwub5az6	Wijzig wat {name} mag doen
 rx2u5owl	Voeg een tag toe, dan Enter
 rxft2p3p	Een link die maar één keer werkt, laat {name} een nieuwe toegangscode kiezen. Hun oude blijft werken tot dan, tenzij je ze afmeldt.
 rxlk4cez	Video wordt voorbereid…
+rxnanuad	Je bent aangemeld
 rxnik5zr	Alleen wat jij toestaat; jij zorgt voor hun aanmelding.
 ry2hpigx	Geen apps
 ry6gtv4e	Zoeken & AI
@@ -3300,6 +3346,7 @@ s57twjtw	Minstens 8 tekens
 s5pppcmk	Labelt ze vooraf en opent de lijst, zodat je ze controleert voordat er iets verplaatst wordt
 s62refta	Meer voor {title}
 s65d2c4w	Zodra foto's hier staan, kan de telefoon ze loslaten: in de OwnWing-app, Photos › Back-up › Ruimte vrijmaken verwijdert van de iPhone wat deze bibliotheek bewaart, na controle van elk bestand. Ze blijven hier; de telefoon bewaart ze 30 dagen in Recent verwijderd.
+s6nb3lhw	{host} is niet bereikbaar.
 s6v5bk3w	Het antwoord kwam niet van je OwnWing-server, dus Notes heeft het genegeerd. Begin hier opnieuw.
 s6zaiq2x	Eén per apparaat. Elk wordt één keer getoond, wanneer je het maakt; trek er een in als je dat apparaat niet meer gebruikt.
 s7gm5fsp	Uploads naar Files
@@ -3325,6 +3372,7 @@ sccq5nvk	{who} heeft {item} naar de prullenbak verplaatst
 sci5als6	Die versie is hier niet meer.
 sclyatbz	Deze niet back-uppen
 scqgecn6	Nieuwe en gewijzigde bestanden worden vanzelf opgepikt; een volledige scan controleert alles nog eens.
+scqut55c	Windows heeft al een verbinding met deze schijf met andere gegevens. Verbreek die eerst.
 scrd7kzv	Verwijdert van deze iPhone de foto’s en video’s die al veilig op je server staan.
 scuqushc	Goedemorgen
 scveufno	Klaar voor iedereen
@@ -3346,6 +3394,8 @@ sgc5o3k4	Iemand met de link
 sgg53qug	{n, plural, one {# wijziging} other {# wijzigingen}} wacht op je server
 sgqapnml	Vergrendelscherm
 sgy5b3ok	{enter} {action} · {esc} annuleren
+sh27uxw7	OwnWing heeft geen code gestuurd.
+sh6utdlz	Openen in Finder
 she6rogd	Hier staan geen mappen.
 shl2vqxy	Albumnaam
 shp27geh	Deze notitie delen
@@ -3410,6 +3460,7 @@ swwvc3dt	Photos kon je sessie niet starten
 sx26iok3	Deze map wordt beheerd door de app. Je kunt de bestanden hier openen en downloaden; wijzig ze in de app.
 sx5d5psg	Toevoegen aan Favorieten
 sxqviomk	Vervangen
+sxrdcyce	Bestanden tot 4 GB toestaan…
 sxzxnr5b	Adresboeken
 sylugw4g	Je kunt dit bekijken maar niet wijzigen.
 synsubca	Sluiten (Esc)
@@ -3541,6 +3592,7 @@ u2ksbmqj	een passkey
 u2oe33hb	Opslag
 u2r2bnl7	Deze staan op je iPhone maar niet meer in OwnWing Photos: in de prullenbak van OwnWing Photos, of verwijderd. Vrijmaken van ruimte laat ze met rust.
 u2rs3pcw	Link
+u2sxepk2	Aanmelden…
 u323bzms	Contract
 u36c5nbg	{name} kan nu je apps gebruiken
 u3prdzyg	Versiegeschiedenis
@@ -3630,6 +3682,7 @@ uq2gzlyf	In Files sinds
 uq3bt4zb	Geen resultaten
 uqaqjjdg	Face ID, Touch ID of Optic ID is niet ingesteld op deze iPhone.
 uqbpy7ny	Als je server snapshots van de bibliotheek bewaart, kunnen die deze bestanden nog bevatten.
+uqmbv4ov	Rond het aanmelden af in je browser.
 uqonbdj6	Een voorinstelling van {app}: hij hoort bij de app en kan niet worden gewijzigd.
 uqsnbmba	Beoordeling sluiten
 uqsogpmq	Vergrendeld
@@ -3666,6 +3719,7 @@ uxgmxtvn	Barnsteen
 uxrhgzfz	Kaarten die op dezelfde persoon lijken.
 uxu2e3qp	Iftar bij oma, Rabat
 uxwkno5l	Gebeurtenis bewerken
+uy2hjoed	Afmelden…
 uy6enykk	Suggesties verplaatsen geen bestanden naar de Kluis.
 uy6ucdxx	Label verwijderen
 uyb7ack7	OwnWing in Safari
@@ -3756,6 +3810,7 @@ vohhet2j	Foto · {size}
 voxbhrzd	{actor} heeft bevestigd met snelle aanmelding op een telefoon
 voxsq6l3	Geen notitie heeft deze woorden. Probeer er minder, of een andere spelling.
 vpa57vxz	Kies foto's
+vpcq4m2l	Aangemeld als
 vpd6tcji	Files
 vpe4gx6p	Tekst gevonden met OCR: zoeken vindt de woorden ervan.
 vq333tkk	Verborgen in de bibliotheek
@@ -3893,7 +3948,9 @@ wofl64ef	Stuur hen deze link om hun inlog in te stellen. Hij werkt één keer, e
 woiyqtzt	Er is een agent geregistreerd: {name}
 wozqixxy	{count, plural, one {Verwijderde foto's worden # dag bewaard} other {Verwijderde foto's worden # dagen bewaard}}
 wpg4mniy	Juneteenth
+wpnvdqw3	Finder kon de schijf op {host} niet verbinden (fout {code}). Als je installatie een eigen certificaat gebruikt, moet deze Mac dat eerst vertrouwen.
 wpqedyuh	Nieuwe toegangscode
+wpzhlvjn	Windows kan de schijf niet openen. De WebClient-service draait misschien niet, of Windows vertrouwt het certificaat van deze OwnWing niet. De computergids van OwnWing legt uit hoe (Het certificaat van je installatie).
 wq3pwlmm	Er is nog maar {percent}% ruimte over.
 wq3xppmh	Hervat eerst het account.
 wqcdwc4c	GB
@@ -3935,6 +3992,7 @@ x25p6gpw	Notities en mappen die anderen met je delen, staan hier.
 x26w5mvr	Dit kon niet worden geopend
 x2a4vwkh	Dezelfde persoon
 x2bzonn6	Einde herhaling
+x2gfsubx	Instellingen van OwnWing Drive
 x2i7367q	Sorteerder
 x2pt7yi2	OwnWing Contacts
 x2um4rw2	Gebeurtenis verwijderen
@@ -4142,6 +4200,7 @@ ym4j4u42	Geen groepen
 ym6w7bdd	Niets recents
 ymillfro	Hun tweestapscodes uitzetten
 ymlshkzt	Zoeken…
+yn42zkeq	Aanmelden bij OwnWing Drive
 ynilifrs	Hun gegevens wissen…
 ynqtwfye	Draaien
 yoas7rfm	Verwijderen
@@ -4159,6 +4218,7 @@ yrmiyela	Nieuwe notities die hier gemaakt worden, blijven erin.
 yrqnr5mo	Dit bestand is te groot om te bekijken; download het.
 yryhoaan	Passkeys beheren in de browser
 ysqhsdpu	Herinnering verwijderen
+ysydywhq	OwnWing Drive afmelden?
 ytbpkdlh	De pdf wordt geopend…
 ytllwiap	Mappen
 ytscba4x	Open herinnering →
@@ -4205,6 +4265,7 @@ z4y7hfib	Presentaties
 z52el5n3	{photos} definitief verwijderd
 z54hrzkb	Het duurde te lang, of het is in een ander tabblad of een andere browser gestart. Begin hier opnieuw.
 z5uslvpn	Files {n, plural, one {# item} other {# items}}.zip
+z62jtj2d	De apps van OwnWing
 z6cs6obc	{what} is op de server gewijzigd; laad opnieuw.
 z6gs3blj	Lezen en schrijven
 z6nqj3jo	Exporteren (.ics)

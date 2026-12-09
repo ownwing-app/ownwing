@@ -138,6 +138,7 @@
 2xz2ivx4	{total} fotografij in videov: {trash} v košu, {rest} izbrisanih
 2ycdccty	Prikazano
 2yg3xidz	Prednost
+2ynxb6ki	Vaš naslov OwnWing: tisti, na katerem se prijavljate, na primer https://ownwing.example.com.
 2ypwcc6f	Prijavni žeton
 2yqrfh7w	{n, plural, one {# fotografija razvrščena} two {# fotografiji razvrščeni} few {# fotografije razvrščene} other {# fotografij razvrščenih}}
 2z2gbofl	Brez povezave · posodobljeno {time}
@@ -292,6 +293,7 @@
 3zmkf3xw	Dodaj ime
 42porwll	{files} · {size}
 42r4jijf	Odstrani {name}
+43gt6f4w	Nastavitve OwnWing Drive
 43r452yk	Lastni certifikat vašega strežnika
 43roflqg	Še ni albumov
 43roqols	Odjavi ta brskalnik
@@ -429,6 +431,7 @@
 52yyi7ec	Odgovor ni prišel z vašega strežnika OwnWing, zato ga je Photos prezrl. Začnite znova tukaj.
 532fsp2o	{actor} je nastavil potrditev s prstnim odtisom na telefonu
 53oe32xx	Brisanje …
+54ftzxi4	Odpri ob prijavi
 54io4jtg	Za vašo zahtevo za datoteke „{folder}“
 54xzetzi	{who} je ustvaril(a) povezavo do {item}
 5536nz7z	Izvozi stik
@@ -497,6 +500,7 @@
 5khfwtdj	Dodajte naslov tega strežnika v Nastavitvah.
 5khkhgpq	Označi kot zasebno
 5ktyo6zz	Še nič zasebnega. Photos označi osebne dokumente in kartice, ki jih prebere; katerokoli fotografijo lahko označite iz njenih podrobnosti.
+5l4ds46l	Zaprite to okno in znova izberite Prijava z OwnWing.
 5lezwsnu	{actor} je spremenil račun: {subject}
 5lfewmdj	ZIP
 5luw4av3	Ikone
@@ -602,6 +606,7 @@
 6aiy3czv	Odpri Moj disk
 6ajxjq74	6-mestna koda iz vaše aplikacije za overjanje za OwnWing.
 6ak23s4d	najprej se prijavite
+6aog6xuu	{device} · OwnWing Drive
 6aqr5h44	Vklopi {method}
 6bagudt6	Ni dovoljeno
 6bakgdp5	{count, plural, one {# fotografija premaknjena v družinsko knjižnico} two {# fotografiji premaknjeni v družinsko knjižnico} few {# fotografije premaknjene v družinsko knjižnico} other {# fotografij premaknjenih v družinsko knjižnico}}
@@ -685,6 +690,7 @@
 6td7ihas	Tukaj ni ničesar
 6tgk4kpb	Deluje
 6tlmjecq	Ne pridem
+6tmhgnuf	Windows na tem disku odpre datoteke do 4 GB.
 6tru3z2f	Ponovi vse
 6tv7g7ji	Samodejno nastavi črno in belo točko ter srednje tone po tej fotografiji. Ponovno tapnite Samodejno, da izklopite.
 6twfzxpq	dodaj rojstni dan
@@ -754,6 +760,7 @@
 7bd5v4yq	Te naložitve tu ni več; začnite znova.
 7bk74osm	Samo deljene datoteke
 7bp37i45	Če je iCloud Photos vklopljen, se odstranijo tudi iz storitve iCloud in iz vaših drugih naprav.
+7byah6sq	Prijava se ni ujemala; poskusite znova.
 7cc6pdq5	Vnesite ime aplikacije.
 7ckz4xsh	Enako kot iPhone sledi jeziku, ki ste ga nastavili za OwnWing v Nastavitvah iOS. Enako kot moj račun OwnWing govori v jeziku, ki ste ga izbrali za svoj račun, zato se ta iPhone in spletna stran ujemata.
 7cp6n2hi	Pozabi ta iPhone v OwnWing Photos
@@ -956,7 +963,9 @@ ar3czxzl	Davčni dokument
 arfsqp7n	Računi na tem iPhonu
 aryhnehc	OwnWing je zaklenjen
 asekzrr5	Pogodbe
+asep4vw3	Zaprite to okno in znova izberite Prijava iz ikone OwnWing Drive.
 at7b2l7u	Nastavitve · {app}
+atkmx74n	Datoteke za vaš račun niso vklopljene.
 atnii6zt	{title} · Files
 atrs2fta	Isti račun v brskalniku na {host}: vaša spletna mesta in novi ključi za dostop.
 atyrqlut	Prosite skrbnika OwnWing, naj vam da dostop do {app}.
@@ -971,6 +980,7 @@ avehv47q	Preimenovano
 averhosz	Ni zasebno
 aveyufi2	OwnWing trenutno tega ne more povedati.
 avi3zxqv	Naj se varnostno kopirajo fotografije s tega iPhona?
+avjwjxzt	Ta črka pogona je že v uporabi. Izberite drugo v Nastavitvah.
 avynvijp	Obnovi to različico
 aw4ld7i5	Najboljša ujemanja
 aw7y3l5q	Prekličem vsa gesla aplikacij?
@@ -984,7 +994,9 @@ axesnhgp	Dovolite dostop do fotografij, da jih lahko varnostno kopiramo.
 axeuxpqd	ime WhatsApp
 axubrg7b	Vsaka fotografija gre v mapo za svoje leto (za fotoaparat tudi mesec), kot bi jo razvrstil razvrščevalnik.
 axznvz7v	Nadaljuj {name}
+ayarnnsd	OwnWing Drive za Windows deluje v sistemu Windows 10 ali novejšem.
 ayb55ssp	Zadnjih 7 dni
+ayd5hfp6	Vašega diska ni mogoče doseči
 aydk5hwb	Svetel ali temen način in jezik nastavite enkrat v računu OwnWing, za vse aplikacije.
 ays7obw4	Dan neodvisnosti
 az3uxoo3	Prenese profil z novim geslom aplikacije. Na iPhoneu odprite Nastavitve › Prenesen profil; na Macu Sistemske nastavitve › Zasebnost in varnost › Profili. Odstranitev profila ustavi sinhronizacijo.
@@ -1004,6 +1016,7 @@ b32mw63u	{notes} v opombah, {attachments} v slikah in datotekah, {versions} v ra
 b3inqwbr	Prilepite to kodo v svojega agenta
 b3seg6c4	Vaša vloga v OwnWing ne vključuje deljenih datotek.
 b45mwtu5	Nastavi skrivnost
+b4n4s5vk	Files je zavrnil geslo aplikacije tega Maca. Odjavite se in se znova prijavite v Nastavitvah.
 b4oaluf6	Ponovno preberi vse
 b4v6ezws	Največ {n} znakov
 b54tvlve	Ni varnostno kopirano
@@ -1042,6 +1055,7 @@ ben3ibh3	Obnovljeno {single, select, yes {»{name}« v {folder}} other {{count, 
 beopdmfr	Fotografij še ni. Vklopite varnostno kopiranje na iPhonu ali dodajte nekaj v mapo knjižnice, pa se bodo prikazale tukaj.
 bepcsxuu	Pripravljamo ta video za vaš brskalnik…
 bfhzlanm	Aplikacija
+bfl27t4f	Odpri v Raziskovalcu
 bfvxgysl	Shranjevanje
 bfzj3d24	{files} v datotekah, {trash} v košu
 bgfrjmvw	Dober dan, {name}
@@ -1075,6 +1089,7 @@ bnphtz7j	Prilagodi moč
 bo3qwrnv	Prikaže se enkrat. Vstavite ga v .env aplikacije.
 bo4s3bvz	Zamenjati skrivnost odjemalca?
 bogyr3n6	prevod, jezik in regija, regija, angleščina, francoščina, arabščina
+bp6nsml5	Zaženi z Windows
 bp6utfqe	Prijava z {unlock}
 bpfcvur2	Neprebrana obvestila: {count}
 bpslsfdl	Nova prijavna povezava
@@ -1131,6 +1146,7 @@ bzo4uot3	V vašem proxyju
 bztdop2f	Oznaka
 c23gndmy	Pogostost
 c2emhtnb	{passkeys, plural, one {# ključ za dostop} two {# ključa za dostop} few {# ključi za dostop} other {# ključev za dostop}} · {mfa, select, yes {dvostopenjske kode vklopljene} other {brez dvostopenjskih kod}} · {devices, plural, one {# prijavljena naprava} two {# prijavljeni napravi} few {# prijavljene naprave} other {# prijavljenih naprav}}{link, select, yes { · čaka povezava za prijavo (do {until})} other {}}
+c2sixymh	Poveži ob zagonu OwnWing Drive
 c3a5map4	Predlogi
 c3ehpzsm	Označite datoteko ali mapo z zvezdico, da ostane tukaj.
 c3gp63uv	Pregled posamezno · označeno: {count}
@@ -1163,6 +1179,7 @@ cbimyy5b	Vsi skrbniki
 cbmhk63r	{place}, {count}
 ccekdqh6	Nova skrivnost
 cckwf2yz	Trajno odstrani {name}
+ccxzfbal	OwnWing Drive se v Files prijavi s svojim geslom aplikacije, poimenovanim za ta Mac. Odjava ga prekliče.
 cd4pw2uv	Vaša seja v Photos se je končala. Znova se prijavite, če želite nadaljevati varnostno kopiranje.
 cdr3qb7o	Njihov arhiv je v mapi {folder} v arhivu OwnWing.
 cdtywjt5	Preglednice
@@ -1180,6 +1197,7 @@ cfhecvrk	{apps} trenutno ne odgovarja, zato seštevek to izpušča.
 cfkop6y4	Vklopi
 cfl556wx	Izberi datoteke
 cfmzu2te	Zaščiti {host}
+cfoomumv	Prijavite se z OwnWing, da boste v Raziskovalcu videli svoj disk Files.
 cfzfhqrq	Izberite vsaj eno aplikacijo.
 cg2kydck	Na telefonu odjavljeno
 cgac7lzx	Dodaj drug račun
@@ -1298,6 +1316,7 @@ dc7ftjh7	{actor} je potrdil z geslom na telefonu
 dca3xqcq	Iskanje in AI je izklopljeno
 dd65ksns	Novo
 ddma2mfc	Prejšnji ali naslednji
+de33ho66	Vaše datoteke se v Finderju odprejo prek omrežja, pod Lokacije; na tem Macu se nič ne shrani.
 deaovnwa	profil
 depyztmt	Dan zahvalnosti
 df3g5vwm	Prekliči
@@ -1371,6 +1390,7 @@ dsjomn7m	Trajno izbriši
 dsldk7lr	Skeniran dokument
 dsnhb6v4	Izbrisano
 dsrwvegd	Posnemi fotografijo
+dss7bcqh	Povezan kot {username}
 dsylues7	Podatki
 dt24u47n	Navadne datoteke: vsako drugo orodje na vašem strežniku vidi enako.
 dtmmgp4h	Trenutno ni mogoče sprostiti ničesar.
@@ -1414,6 +1434,7 @@ e7ax4poy	Fotografije, ki jih pošlje varnostna kopija telefona, gredo v družins
 e7darhbe	izberite album ali nekaj fotografij za skupno rabo
 e7esejwe	Ni kaj spreminjati.
 e7nuaihd	Imenik
+e7xtyofe	Naslov Files se mora začeti s https://
 e7yvawwp	Preverjanje na vašem strežniku
 ea4mztg4	Uporabljeno na {devices}
 ea6hqeyf	Ni mogoče najti {host}. Preverite naslov in ali ta iPhone lahko doseže vaš strežnik.
@@ -1422,7 +1443,9 @@ eabzl5if	Dodaj osebo
 eajwmcyq	Vse v smeteh bo na vašem strežniku trajno izbrisano. Photos tega kasneje ne bo mogel obnoviti.
 eavpzeyj	Največ deset naslovov.
 eax7fz6u	Izberite vsaj eno dejanje, ki ga ta vloga lahko opravi.
+eb6cuutx	Vsak brskalnik, vsak iPhone, iPad ali telefon Android z aplikacijo OwnWing in vsak računalnik z OwnWing Drive, prijavljen kot vi.
 ebmj5bty	Premakni v koš
+ec26juod	Prijava z OwnWing
 ec27agx3	Ustvarjeno
 ec2znmac	Nadaljuj varnostno kopiranje
 ec3fqx7h	Račun: {name}
@@ -1538,6 +1561,7 @@ ewnkr34y	zgodovina
 ewqkhrx6	Spomini se prikažejo, ko se knjižnica napolni: potovanja potrebujejo fotografije s krajem, trenutki pa iskalni model.
 ewrrga6c	Fotografije, podobne tej, najbližje najprej.
 exgeuunw	Vaša vloga v OwnWing ne vključuje lastnega diska, deljenje pa bo na voljo v kasnejši različici Files. Prosite skrbnika za vlogo »Own drive«.
+exolmf6g	Naslov, na katerem se prijavljate v brskalniku. Brskalnik se odpre za prijavo; OwnWing Drive nato ustvari lastno geslo aplikacije za Files.
 exr4lhe6	Pojdi na mesec
 exu4qcin	Barva besedila
 ey2bz3ne	{count, plural, one {# fotografija arhivirana} two {# fotografiji arhivirani} few {# fotografije arhivirane} other {# fotografij arhiviranih}}
@@ -1739,6 +1763,7 @@ gifowlle	Zapustijo knjižnico in svoje mape na strežniku. Datoteke se hranijo v
 gil7opaa	Izberite nekoga s seznama.
 git2vftg	Brskaj
 giutawnf	Družinski seznam vidijo vsi v gospodinjstvu.
+gizechaw	Črka pogona
 gj3hjt5f	Samodejno je vklopljeno
 gj4ue2xe	Prenesi (D)
 gjcvmb3n	{browser} na {device}
@@ -1909,12 +1934,14 @@ htftprfu	Skupni albumi
 hu754wv2	Ni povezanih agentov.
 huav65jt	Spremeni {app}
 huczwlds	Njene opombe in mape gredo v koš.
+huf7afxv	Disk se odklopi iz Finderja, geslo aplikacije tega Maca pa se prekliče.
 hugngxtc	Zdaj manjka
 hugt66fm	Dodaj račun
 hukcfvgk	Išči v vseh opombah
 hulnfch6	Prikaz galerije
 hulx4hb7	Zasebne datoteke zaščitite z {biometry}
 huol7xna	Obnovljeno v svojo mapo
+hut2qrx3	Aplikacija OwnWing na vsakem iPhoneu, iPadu ali telefonu Android, kjer je zaklep (Face ID, Touch ID ali prstni odtis) nastavljen v aplikaciji, in OwnWing Drive na vsakem računalniku.
 hvegsqdf	Samo ta dogodek
 hvsdo6bs	{photos} obnovljene v svoje mape
 hvzbriyk	{n, plural, one {# beseda} two {# besedi} few {# besede} other {# besed}}
@@ -2096,6 +2123,7 @@ jdm6ndp3	Sinhroniziraj z aplikacijami Android
 jdynhu4x	Odjava
 je24e4f4	Take naprave ni.
 je4vxfmu	Podpisni ključ
+jep4shgx	Niste prijavljeni
 jf2f4k3r	Julij 2019
 jfba7b4f	Dodeljene aplikacije
 jfbzvrzb	Prenesi to mapo (ZIP)
@@ -2114,6 +2142,7 @@ jgyzsdwr	računu OwnWing
 jhbgnovk	Iskanje
 jhitvpkb	Povezano z {name}
 jhokmxzw	Združene države
+jiaeqct5	Odjavljeni ste. Znova se prijavite v Nastavitvah.
 jicaallz	OwnWing ne more dodajati v vaše fotografije. Dovolite to v Nastavitve › OwnWing › Photos.
 jicf5dfo	Odstrani iz priljubljenih
 jihoihlx	Vrni nazaj
@@ -2159,6 +2188,7 @@ jq4njc7v	Dokončno izbrišem »{name}«?
 jq4wdnk7	Tukaj še ni nikogar drugega.
 jqdi4qon	Datoteke na vrhu Mojega diska in v Prenosih, z mapo, v katero zrejo sodijo.
 jqics2l6	lastnik
+jqkpjbt6	Windows na tem disku odpre datoteke do 50 MB.
 jr3eznre	Senca
 jrf6wkjs	Čaka na povezavo
 jrixc7kt	Ta zaslon je prevelik.
@@ -2168,6 +2198,7 @@ jsltwxtz	Varnostno kopiranje čaka, dokler ni prostora. Sprostite nekaj na stre�
 jsvxb2jc	Shrani kot PDF
 jtb3f4ha	{actor} ni mogel(a) povezati {name}
 jtbkxvcz	Kam gre vaš prostor
+jtimxuii	Ta naslov ni OwnWing.
 jtvdn4mh	Neznana vloga za {app}.
 ju2hvpvb	Vaš agentni zasebni oblak. Najprej ustvarite račun lastnika; ostale družinske člane boste dodali pozneje v razdelku Osebe.
 julfizmi	Prosto na strežniku
@@ -2231,6 +2262,7 @@ kak6ebwq	Nihče drug še ni odprl Files. Osebe se tu prikažejo, ko se enkrat pr
 kalykrpe	Za vsako aplikacijo OwnWing, tukaj in na iPhonu. Samodejno sledi napravi.
 karpuaft	{size} še ostane
 kasiw2vx	Ni zaklenjenih opomb
+kauoyxv2	To okno lahko zaprete. OwnWing Drive povezuje vaše datoteke.
 kavublct	Najprej nekaj napišite.
 kbfahnst	Element ni več tukaj
 kby5dcuh	{n, plural, one {# ura} two {# uri} few {# ure} other {# ur}} prej
@@ -2247,6 +2279,7 @@ kdvkheeh	Shrani v Photos
 kezjkbco	Dan republike
 kf6furgt	Arhiv: {folder}
 kfcmnprb	od {quota}
+kfht5b5t	Odpri Files v spletu
 kfpgp7j2	Trajno izbrišem vse v smeteh?
 kfq4zzrb	Kaj lahko počnejo
 kfqtocxk	Izprazniti koš?
@@ -2260,6 +2293,7 @@ kh6c2jg7	Deli…
 kh6vtanq	V tej datoteki ni besed za povzetek.
 khcqjupq	Izklopljeno: vanj se ne more prijaviti nihče, vsi v njem pa so odjavljeni. Za vse: vsak ima svoje podatke ločeno; izklopljeno – uporablja ga lahko samo lastnik.
 khri7v34	Shramba: {figures}
+khroi7h2	Naslov OwnWing
 kijqg3tp	Evernote
 kiv3nvhb	Nimate Koledarja, Opomnikov ali Stikov.
 kjeqau7x	Začasno ustaviti račun {name}?
@@ -2451,6 +2485,7 @@ lwwzqptp	Druge aplikacije za opomnike
 lx3ulmnw	Prednastavitev za {app}: pride z aplikacijo in je ni mogoče spremeniti.
 lx4gc2um	osebni dokument („{word}“)
 lx77p63f	pager
+lxtl77vq	Vnesite naslov, na katerem se prijavljate v brskalniku, na primer ownwing.example.com.
 lxutp2q7	Družabna omrežja in klepet
 lxuycflq	Kar aplikacija prebere, da prijavi ljudi z OwnWing, in javni ključ, s katerim preverja vsak žeton.
 ly7l7kid	OwnWing · zasebno za vaš strežnik
@@ -2536,6 +2571,7 @@ mm65qcvp	{kind} · {type}
 mm7xxkco	Od {date} · še ni uporabljeno
 mmao7aal	Nikoli
 mmecrtru	Skrbnik OwnWing
+mmjljon2	Disk
 mmt5tccd	Varnostno kopiranje se samo ustavi, ko se strežnik skoraj napolni ali ko je porabljen prostor za varnostne kopije te knjižnice.
 mn35dota	Čigava dejavnost
 mnamdtl3	Kaj lahko počnejo v vsaki aplikaciji. Skupina lahko da več.
@@ -2800,10 +2836,12 @@ ogylp75s	Namesto vtipkanja gesla OwnWing. Ostane na tem iPhonu za {unlock}.
 ohbzi5la	Na tem iPhonu od
 ohghfaz3	Datum iz fotoaparata
 ohmeouas	Shrani kot
+ohwnzp6a	Vsak telefon, iPad ali računalnik je ločena seja, navedena na strani računa njegove osebe.
 ohwozcgo	Vse opombe
 oi3yeand	Razvrsti novo
 oiacfz2v	Vsaka fotografija v vrstah, v svoji obliki
 oibb5nyo	Povezovanje…
+oiehgd7x	OwnWing ni sprejel gesla tega PC-ja. Odjavite se in se znova prijavite.
 oigpmktx	Ta stik tukaj ni več.
 oih7ifqe	Kopiraj pot
 oje7dhe6	Preimenuj mapo
@@ -2828,6 +2866,7 @@ ondagbaa	Kontrolni seznam
 onsohr3k	Začasno ustavljeno: ne morejo se prijaviti, vse njihove naprave so odjavljene. Njihovi podatki ostanejo.
 oo3ojcq3	Pozneje
 ooloohza	To območje
+oopansdg	Velike datoteke
 op4jhadu	Davki
 op5ju4rq	Pokaži skrite
 opkie4w3	Nastavi iPhone ali Mac
@@ -2835,6 +2874,7 @@ opldt5zq	»{query}«
 oprlhrcr	Besedilo ni v UTF-8.
 oqb7ch26	Odstrani geslo
 oqtttcnq	Ponovi
+oqyfd4al	OwnWing prijave ni sprejel; poskusite znova.
 oqypf5u3	Ime, priimek
 or2yjgu6	Nekateri stiki so videti kot ista oseba. Preglejte jih in združite tiste, ki so enaki.
 or5i6omd	spletna stran
@@ -2911,6 +2951,7 @@ pbblmhfp	To je preveliko.
 pblldsbf	Nacionalni dan Španije
 pboyegxu	{photos} s krajem
 pbpjh5e4	Naroči se na koledar…
+pbrz6icl	Naslov se mora začeti s https://, na primer https://ownwing.example.com.
 pc56suw4	Stari namestitveni programi
 pc5cydsf	Odpri spomin
 pcabdaz2	Obvestila
@@ -2941,6 +2982,7 @@ pgy2vspe	Izklopljeno: nihče ne vstopi, tudi če je prijavljen.
 ph5hzowx	Odjavi povsod zdaj
 phng2f5p	Vrnjeno: {restored, plural, one {# element} two {# elementa} few {# elementi} other {# elementov}}
 pi2invmw	Prostor, ki ga uporablja Photos
+picaqo5p	Nastavitve…
 piokj33v	Francija
 pipsva5m	Priljubljene
 pj6bsogu	Ta agent je povezan z računom nekoga drugega. Povežite ga znova iz svojega računalnika.
@@ -2964,6 +3006,7 @@ po5k3szn	Opombe so prikazane kot
 pogxebr3	Imena in besede na disku
 pooam5d4	Izbrisano {single, select, yes {»{name}«} other {{count, plural, one {# element} two {# elementa} few {# elemente} other {# elementov}}}}
 pophqwet	prava fotografija, ki so ji bili podatki o fotoaparatu odstranjeni
+potm34kq	Ni povezave z omrežjem.
 poxw6325	Lastni koledarji
 pp567566	Shranjevanje ni uspelo. Vaše besedilo je še vedno tukaj.
 ppcum5a7	Odjavim se od „{name}“?
@@ -2973,6 +3016,7 @@ ppkjzxd5	Pridem
 pq4qbnbq	{count, plural, one {# fotografija ni več zasebna} two {# fotografiji nista več zasebni} few {# fotografije niso več zasebne} other {# fotografij ni več zasebnih}}
 pretkqrw	Sprememba jih odjavi iz aplikacij, ki se jih dotika; ponovno se prijavijo s tem, kar imajo zdaj.
 prhfejhz	Kopiraj naslov
+prq27ddf	Zapri OwnWing Drive
 ps4h3s4n	Ta povezava je potekla
 ps4sgjgf	Varnostno kopirajo se samo fotografije iz izbranih albumov.
 psafzwsi	Files · z OwnWing
@@ -3256,6 +3300,7 @@ rrivdwum	To je mapa; prenesite jo kot ZIP.
 rrqbxz36	Prva kartica ohrani vsa polja drugih; ostale se izbrišejo.
 rrr3qkkw	{n, plural, one {Video za # Live Photo ni na vašem strežniku} two {Videoposnetka za # Live Photo nista na vašem strežniku} few {Videoposnetki za # Live Photos niso na vašem strežniku} other {Videoposnetki za # Live Photos niso na vašem strežniku}}
 rs2mfax4	{count, plural, one {# fotografija je spet v knjižnici} two {# fotografiji sta spet v knjižnici} few {# fotografije so spet v knjižnici} other {# fotografij je spet v knjižnici}}
+rs3jdtgt	Na tem PC-ju ste odjavljeni, OwnWing pa ni dosegljiv. Prekličite geslo tega PC-ja v OwnWing › Prijava in varnost › Gesla aplikacij.
 rsdg3icm	V Za pregled ni ničesar, kar čaka.
 rt23undz	Ta telefon je bil odjavljen iz OwnWing. Prijavite se znova.
 rtar4n3a	Prikaži v mapi
@@ -3277,6 +3322,7 @@ rwub5az6	Spremeni, kaj sme {name} početi
 rx2u5owl	Dodajte oznako in pritisnite Enter
 rxft2p3p	Enkratna povezava omogoča {name}, da izbere novo geslo. Staro geslo deluje do takrat, razen če ga odjavite.
 rxlk4cez	Pripravljam videoposnetek…
+rxnanuad	Prijavljeni ste
 rxnik5zr	Samo to, kar dovolite; skrbite za njegovo prijavo.
 ry2hpigx	Brez aplikacij
 ry6gtv4e	Iskanje in AI
@@ -3300,6 +3346,7 @@ s57twjtw	Vsaj 8 znakov
 s5pppcmk	Označi jih vnaprej in odpre seznam, da jih preverite, preden se karkoli premakne
 s62refta	Več za {title}
 s65d2c4w	Ko so fotografije tukaj, jih lahko telefon sprosti: v aplikaciji OwnWing odprite Photos › Varnostna kopija › Sprosti prostor. Iz iPhona se izbrišejo tisto, kar ta knjižnica hrani, po preverjanju vsake datoteke. Ostanejo tukaj; telefon jih 30 dni hrani v Nedavno izbrisanih.
+s6nb3lhw	Ni mogoče doseči {host}.
 s6v5bk3w	Odgovor ni prišel z vašega strežnika OwnWing, zato ga je Notes prezrl. Začnite znova tukaj.
 s6zaiq2x	Eno na napravo. Vsako je prikazano samo enkrat, ob ustvarjanju; ko napravo nehate uporabljati, ga prekličite.
 s7gm5fsp	Nalaganja datotek
@@ -3325,6 +3372,7 @@ sccq5nvk	{who} je premaknil(a) {item} v koš
 sci5als6	Te različice tu ni več.
 sclyatbz	Ne varnostno kopiraj teh
 scqgecn6	Nove in spremenjene datoteke se zaznajo samodejno; polno preiskovanje vse še enkrat preveri.
+scqut55c	Windows že ima povezavo s tem diskom z drugimi poverilnicami. Najprej jo prekinite.
 scrd7kzv	Izbriše s tega iPhona fotografije in videoposnetke, ki so že varno na vašem strežniku.
 scuqushc	Dobro jutro
 scveufno	Pripravljeno za vse
@@ -3346,6 +3394,8 @@ sgc5o3k4	Kdorkoli s povezavo
 sgg53qug	{n, plural, one {# sprememba čaka} two {# spremembi čakata} few {# spremembe čakajo} other {# sprememb čaka}} na vaš strežnik
 sgqapnml	Zaklenjen zaslon
 sgy5b3ok	{enter} {action} · {esc} prekliči
+sh27uxw7	OwnWing ni poslal kode.
+sh6utdlz	Odpri v Finderju
 she6rogd	Tukaj ni map.
 shl2vqxy	Ime albuma
 shp27geh	Deli to opombo
@@ -3410,6 +3460,7 @@ swwvc3dt	Photos ni mogel zagnati vaše seje
 sx26iok3	To mapo upravlja njena aplikacija. Njene datoteke tukaj lahko odprete in prenesete; spreminjajte jih v aplikaciji.
 sx5d5psg	Dodaj med priljubljene
 sxqviomk	Zamenjaj
+sxrdcyce	Dovoli datoteke do 4 GB…
 sxzxnr5b	Imeniki
 sylugw4g	To lahko vidite, ne morete pa spreminjati.
 synsubca	Zapri (Esc)
@@ -3541,6 +3592,7 @@ u2ksbmqj	ključ za dostop
 u2oe33hb	Shramba
 u2r2bnl7	Te so na vašem iPhonu, vendar ne več v OwnWing Photos: v košu OwnWing Photos ali izbrisane. Sprostitev prostora jih pusti pri miru.
 u2rs3pcw	Povezava
+u2sxepk2	Prijava…
 u323bzms	Pogodba
 u36c5nbg	{name} zdaj lahko uporablja vaše aplikacije
 u3prdzyg	Zgodovina različic
@@ -3630,6 +3682,7 @@ uq2gzlyf	V Files od
 uq3bt4zb	Ni rezultatov
 uqaqjjdg	Face ID, Touch ID ali Optic ID na tem iPhonu ni nastavljen.
 uqbpy7ny	Če vaš strežnik hrani posnetke knjižnice, so lahko te datoteke v njih še vedno.
+uqmbv4ov	Dokončajte prijavo v brskalniku.
 uqonbdj6	Vnaprejšnja vloga za {app}: pride z aplikacijo in je ni mogoče spremeniti.
 uqsnbmba	Zapri pregled
 uqsogpmq	Zaklenjeno
@@ -3666,6 +3719,7 @@ uxgmxtvn	Jantarna
 uxrhgzfz	Kartice, ki so videti kot ista oseba.
 uxu2e3qp	Iftar pri babici, Rabat
 uxwkno5l	Uredi dogodek
+uy2hjoed	Odjava…
 uy6enykk	Predlogi ne premikajo datotek v Trezor.
 uy6ucdxx	Odstrani oznako
 uyb7ack7	OwnWing v Safariju
@@ -3756,6 +3810,7 @@ vohhet2j	Fotografija · {size}
 voxbhrzd	{actor} je potrdil hitro prijavo na telefonu
 voxsq6l3	Nobena opomba nima teh besed. Poskusite z manj besedami ali drugim črkovanjem.
 vpa57vxz	Izberite fotografije
+vpcq4m2l	Prijavljeni ste kot
 vpd6tcji	Files
 vpe4gx6p	Besedilo, najdeno z OCR: iskanje najde njegove besede.
 vq333tkk	Skrito iz knjižnice
@@ -3893,7 +3948,9 @@ wofl64ef	Pošljite jim to povezavo za nastavitev prijave. Deluje enkrat, nekaj d
 woiyqtzt	Registriran agent: {name}
 wozqixxy	{count, plural, one {Izbrisane fotografije se hranijo # dan} two {Izbrisane fotografije se hranijo # dni} few {Izbrisane fotografije se hranijo # dni} other {Izbrisane fotografije se hranijo # dni}}
 wpg4mniy	Juneteenth
+wpnvdqw3	Finder ni mogel povezati diska na {host} (napaka {code}). Če vaša namestitev uporablja svoje potrdilo, mu ta Mac najprej mora zaupati.
 wpqedyuh	Novo geslo
+wpzhlvjn	Windows ne more odpreti diska. Morda storitev WebClient ne teče ali Windows ne zaupa potrdilu namestitve OwnWing. Navodila so v vodniku za računalnike (Potrdilo vaše namestitve).
 wq3pwlmm	Ostane le še {percent}% prostora.
 wq3xppmh	Najprej nadaljujte račun.
 wqcdwc4c	GB
@@ -3935,6 +3992,7 @@ x25p6gpw	Opombe in mape, ki jih z vami delijo drugi, so prikazane tukaj.
 x26w5mvr	Tega ni bilo mogoče odpreti
 x2a4vwkh	Ista oseba
 x2bzonn6	Konec ponavljanja
+x2gfsubx	Nastavitve OwnWing Drive
 x2i7367q	Sortirnik
 x2pt7yi2	OwnWing Stiki
 x2um4rw2	Izbriši dogodek
@@ -4142,6 +4200,7 @@ ym4j4u42	Ni skupin
 ym6w7bdd	Nič nedavnega
 ymillfro	Izklopi njihove dvostopenjske kode
 ymlshkzt	Iščem…
+yn42zkeq	Prijava v OwnWing Drive
 ynilifrs	Brisanje njihovih podatkov…
 ynqtwfye	Zavrti
 yoas7rfm	Odstrani
@@ -4159,6 +4218,7 @@ yrmiyela	Nove opombe, ustvarjene tukaj, ostanejo v njej.
 yrqnr5mo	Ta datoteka je prevelika za predogled; prenesite jo.
 yryhoaan	Upravljanje ključev za dostop v brskalniku
 ysqhsdpu	Izbriši opomnik
+ysydywhq	Odjava iz OwnWing Drive?
 ytbpkdlh	Odpiranje PDF…
 ytllwiap	Mape
 ytscba4x	Odpri spomin →
@@ -4205,6 +4265,7 @@ z4y7hfib	Predstavitve
 z52el5n3	{photos} dokončno izbrisane
 z54hrzkb	Trajalo je predolgo ali pa je bilo začeto v drugem zavihku ali brskalniku. Začnite znova tukaj.
 z5uslvpn	Files {n, plural, one {# element} two {# elementa} few {# elementi} other {# elementov}}.zip
+z62jtj2d	Aplikacije OwnWing
 z6cs6obc	{what} se je na strežniku spremenil; ponovno naložite.
 z6gs3blj	Branje in pisanje
 z6nqj3jo	Izvozi (.ics)

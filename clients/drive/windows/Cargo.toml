@@ -1,0 +1,49 @@
+# OwnWing Drive for Windows: a tray app that signs in with OwnWing and maps Files as a network drive
+# over WebDAV (README.md). Standalone: its own workspace, so no other crate pulls it in.
+[package]
+name = "ownwing-drive-windows"
+description = "OwnWing Drive for Windows: your OwnWing Files drive in File Explorer, over WebDAV"
+version = "0.2.1"
+edition = "2024"
+license = "MIT"
+
+[workspace]
+
+[[bin]]
+name = "OwnWingDrive"
+path = "src/main.rs"
+
+[dependencies]
+base64 = "0.22"
+getrandom = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+ureq = { version = "3", default-features = false, features = ["rustls", "platform-verifier"] }
+url = "2"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.61", features = [
+  "Win32_Foundation",
+  "Win32_Globalization",
+  "Win32_Graphics_Gdi",
+  "Win32_NetworkManagement_WNet",
+  "Win32_Security_Credentials",
+  "Win32_Storage_FileSystem",
+  "Win32_System_LibraryLoader",
+  "Win32_System_Registry",
+  "Win32_System_SystemInformation",
+  "Win32_System_Threading",
+  "Win32_UI_Controls",
+  "Win32_UI_HiDpi",
+  "Win32_UI_Shell",
+  "Win32_UI_WindowsAndMessaging",
+] }
+
+[build-dependencies]
+embed-resource = "3"
+
+[profile.release]
+lto = "thin"
+strip = true
+opt-level = "s"

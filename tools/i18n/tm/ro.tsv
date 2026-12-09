@@ -138,6 +138,7 @@
 2xz2ivx4	{total} fotografii și videoclipuri: {trash} în coșul de gunoi, {rest} șterse
 2ycdccty	Se afișează
 2yg3xidz	Prioritate
+2ynxb6ki	Adresa ta OwnWing: cea la care te conectezi, de exemplu https://ownwing.example.com.
 2ypwcc6f	Token de conectare
 2yqrfh7w	{n, plural, one {# fotografie arhivată} few {# fotografii arhivate} other {# de fotografii arhivate}}
 2z2gbofl	Offline · actualizat {time}
@@ -292,6 +293,7 @@
 3zmkf3xw	Adaugă un nume
 42porwll	{files} · {size}
 42r4jijf	Scoate {name}
+43gt6f4w	Setările OwnWing Drive
 43r452yk	Certificatul propriu al serverului tău
 43roflqg	Niciun album încă
 43roqols	Deconectează acest browser
@@ -429,6 +431,7 @@
 52yyi7ec	Răspunsul nu a venit de la serverul tău OwnWing, așa că Photos l-a ignorat. Începe din nou de aici.
 532fsp2o	{actor} a configurat confirmarea cu amprenta digitală pe un telefon
 53oe32xx	Se șterge…
+54ftzxi4	Deschide la autentificare
 54io4jtg	Către solicitarea de fișiere „{folder}”
 54xzetzi	{who} a creat un link către {item}
 5536nz7z	Exportă contactul
@@ -497,6 +500,7 @@
 5khfwtdj	Adăugați adresa acestui server în Setări.
 5khkhgpq	Marchează ca privată
 5ktyo6zz	Nimic privat încă. Photos marchează documentele de identitate și cardurile pe care le citește; poți marca orice fotografie din detalii.
+5l4ds46l	Închide această fereastră și alege din nou Conectează-te cu OwnWing.
 5lezwsnu	{actor} a schimbat contul lui {subject}
 5lfewmdj	ZIP
 5luw4av3	Pictograme
@@ -602,6 +606,7 @@
 6aiy3czv	Deschide Drive-ul meu
 6ajxjq74	Codul de 6 cifre din aplicația ta de autentificare pentru OwnWing.
 6ak23s4d	autentifică-te mai întâi
+6aog6xuu	{device} · OwnWing Drive
 6aqr5h44	Activează {method}
 6bagudt6	Nepermis
 6bakgdp5	{count, plural, one {# fotografie mutată în biblioteca familiei} few {# fotografii mutate în biblioteca familiei} other {# de fotografii mutate în biblioteca familiei}}
@@ -685,6 +690,7 @@
 6td7ihas	Nimic aici
 6tgk4kpb	Rulează
 6tlmjecq	Nu particip
+6tmhgnuf	Windows deschide fișiere de până la 4 GB pe acest disc.
 6tru3z2f	Reîncearcă toate
 6tv7g7ji	Auto stabilește punctele de negru și alb și tonurile medii din această fotografie. Atinge Auto din nou pentru a-l dezactiva.
 6twfzxpq	adaugă zi de naștere
@@ -754,6 +760,7 @@
 7bd5v4yq	Încărcarea nu mai este aici; pornește-o din nou.
 7bk74osm	Doar fișierele partajate
 7bp37i45	Dacă iCloud Photos este activat, sunt șterse și din iCloud și de pe celelalte dispozitive.
+7byah6sq	Conectarea nu a corespuns; încearcă din nou.
 7cc6pdq5	Dă aplicației un nume.
 7ckz4xsh	La fel cum iPhone urmează limba setată pentru OwnWing în Setările iOS. La fel cum contul meu OwnWing vorbește limba aleasă pentru cont, astfel încât acest iPhone și web-ul să se potrivească.
 7cp6n2hi	Uită acest iPhone în OwnWing Photos
@@ -956,7 +963,9 @@ ar3czxzl	Document fiscal
 arfsqp7n	Conturi pe acest iPhone
 aryhnehc	OwnWing este blocat
 asekzrr5	Contracte
+asep4vw3	Închide această fereastră și alege Conectează-te din nou din pictograma OwnWing Drive.
 at7b2l7u	Setări · {app}
+atkmx74n	Files nu este activat pentru contul tău.
 atnii6zt	{title} · Files
 atrs2fta	Același cont într-un browser la {host}: site-urile tale și chei de acces noi.
 atyrqlut	Cere administratorului OwnWing să îți acorde {app}.
@@ -971,6 +980,7 @@ avehv47q	Redenumit
 averhosz	Nu e privat
 aveyufi2	OwnWing nu poate spune acum.
 avi3zxqv	Salvezi în backup fotografiile de pe acest iPhone?
+avjwjxzt	Această literă de unitate este deja folosită. Alege alta în Setări.
 avynvijp	Restabilește această versiune
 aw4ld7i5	Cele mai bune potriviri
 aw7y3l5q	Revoci toate parolele de aplicații?
@@ -984,7 +994,9 @@ axesnhgp	Permite accesul la fotografii ca să le salvezi în backup.
 axeuxpqd	nume WhatsApp
 axubrg7b	Fiecare fotografie merge în dosarul anului ei (și al lunii, pentru Cameră), așa cum l-ar pune sortatorul.
 axznvz7v	Reia pe {name}
+ayarnnsd	OwnWing Drive pentru Windows rulează pe Windows 10 sau mai nou.
 ayb55ssp	Ultimele 7 zile
+ayd5hfp6	Nu se poate ajunge la discul tău
 aydk5hwb	Tema luminoasă sau întunecată și limba se setează o singură dată în contul tău OwnWing, pentru toate aplicațiile.
 ays7obw4	Ziua Independenței
 az3uxoo3	Descarcă un profil cu o parolă nouă de aplicație. Pe iPhone, deschide Setări › Profil descărcat; pe Mac, Setări sistem › Confidențialitate și securitate › Profiluri. Eliminarea profilului oprește sincronizarea.
@@ -1004,6 +1016,7 @@ b32mw63u	{notes} în notițe, {attachments} în imagini și fișiere, {versions}
 b3inqwbr	Lipește acest cod în agentul tău
 b3seg6c4	Rolul tău OwnWing nu include fișiere partajate.
 b45mwtu5	Dă un secret
+b4n4s5vk	Files a refuzat parola de aplicație a acestui Mac. Deconectează-te și conectează-te din nou în Setări.
 b4oaluf6	Citește totul din nou
 b4v6ezws	Cel mult {n} caractere
 b54tvlve	Fără copie de rezervă
@@ -1042,6 +1055,7 @@ ben3ibh3	{single, select, yes {"{name}" restaurat în {folder}} other {{count, p
 beopdmfr	Încă nu există fotografii. Activează Copia de rezervă pe iPhone sau adaugă câteva în dosarul bibliotecii și vor apărea aici.
 bepcsxuu	Se pregătește videoclipul pentru browserul tău…
 bfhzlanm	O aplicație
+bfl27t4f	Deschide în Explorator de fișiere
 bfvxgysl	Se salvează
 bfzj3d24	{files} în fișiere, {trash} în coș
 bgfrjmvw	Bună ziua, {name}
@@ -1075,6 +1089,7 @@ bnphtz7j	Reglează intensitatea
 bo3qwrnv	Se afișează o singură dată. Pune-o în .env-ul aplicației.
 bo4s3bvz	Înlocuiești secretul de client?
 bogyr3n6	traducere, limbă, regiune, engleză, franceză, arabă
+bp6nsml5	Pornește odată cu Windows
 bp6utfqe	Autentifică-te cu {unlock}
 bpfcvur2	Notificări, {count} necitite
 bpslsfdl	Link nou de autentificare
@@ -1131,6 +1146,7 @@ bzo4uot3	În proxy-ul tău
 bztdop2f	Etichetă
 c23gndmy	Frecvență
 c2emhtnb	{passkeys, plural, one {# cheie de acces} few {# chei de acces} other {# de chei de acces}} · {mfa, select, yes {coduri în doi pași active} other {fără coduri în doi pași}} · {devices, plural, one {# dispozitiv conectat} few {# dispozitive conectate} other {# de dispozitive conectate}}{link, select, yes { · un link de conectare așteaptă (până la {until})} other {}}
+c2sixymh	Conectează-te când pornește OwnWing Drive
 c3a5map4	Sugestii
 c3ehpzsm	Marcați un fișier sau un dosar cu steluță ca să rămână aici.
 c3gp63uv	Revizuiește una câte una · {count} etichetate
@@ -1163,6 +1179,7 @@ cbimyy5b	Fiecare administrator
 cbmhk63r	{place}, {count}
 ccekdqh6	Secret nou
 cckwf2yz	Șterge definitiv {name}
+ccxzfbal	OwnWing Drive se conectează la Files cu propria parolă de aplicație, numită după acest Mac. Deconectarea o revocă.
 cd4pw2uv	Sesiunea ta cu Photos s-a încheiat. Conectează-te din nou ca să continui backup-ul.
 cdr3qb7o	Arhiva lor se află în folderul {folder}, în arhiva OwnWing.
 cdtywjt5	Foi de calcul
@@ -1180,6 +1197,7 @@ cfhecvrk	{apps} nu a răspuns chiar acum, deci totalul o lasă afară.
 cfkop6y4	Activează
 cfl556wx	Alege fișiere
 cfmzu2te	Protejează {host}
+cfoomumv	Conectează-te cu OwnWing ca să vezi discul Files în Explorator de fișiere.
 cfzfhqrq	Alege cel puțin o aplicație.
 cg2kydck	Deconectat de pe telefon
 cgac7lzx	Adaugă alt cont
@@ -1298,6 +1316,7 @@ dc7ftjh7	{actor} a confirmat cu un cod de acces pe un telefon
 dca3xqcq	Căutarea și IA sunt dezactivate
 dd65ksns	Nou
 ddma2mfc	Anterior sau următor
+de33ho66	Fișierele tale se deschid prin rețea în Finder, sub Locații; nimic nu se păstrează pe acest Mac.
 deaovnwa	profil
 depyztmt	Ziua Recunoștinței
 df3g5vwm	Anulează
@@ -1371,6 +1390,7 @@ dsjomn7m	Șterge definitiv
 dsldk7lr	Document scanat
 dsnhb6v4	Șters
 dsrwvegd	Fă o fotografie
+dss7bcqh	Conectat ca {username}
 dsylues7	Informații
 dt24u47n	Fișiere simple: orice alt instrument de pe serverul dumneavoastră vede aceleași fișiere.
 dtmmgp4h	Chiar acum nu se poate elibera nimic.
@@ -1414,6 +1434,7 @@ e7ax4poy	Fotografiile trimise de copia de siguranță a telefonului ajung în bi
 e7darhbe	alege un album sau câteva fotografii de trimis
 e7esejwe	Nimic de schimbat.
 e7nuaihd	Agendă
+e7xtyofe	Adresa Files trebuie să înceapă cu https://
 e7yvawwp	Se verifică cu serverul dumneavoastră
 ea4mztg4	Folosită pe {devices}
 ea6hqeyf	Nu găsim {host}. Verificați adresa și că acest iPhone poate ajunge la server.
@@ -1422,7 +1443,9 @@ eabzl5if	Adaugă o persoană
 eajwmcyq	Tot ce este în coș este șters definitiv de pe serverul tău. Photos nu mai poate restaura după aceea.
 eavpzeyj	Cel mult zece adrese.
 eax7fz6u	Alege cel puțin un lucru pe care acest rol îl poate face.
+eb6cuutx	Fiecare browser, fiecare iPhone, iPad sau telefon Android cu aplicația OwnWing și fiecare computer cu OwnWing Drive conectat ca tine.
 ebmj5bty	Mută în coș
+ec26juod	Conectează-te cu OwnWing
 ec27agx3	Creată pe
 ec2znmac	Reia backupul
 ec3fqx7h	Contul lui {name}
@@ -1538,6 +1561,7 @@ ewnkr34y	istoric
 ewqkhrx6	Amintirile apar pe măsură ce biblioteca se umple: călătoriile au nevoie de fotografii cu un loc, momentele au nevoie de modelul de căutare.
 ewrrga6c	Fotografii care seamănă cu aceasta, cele mai apropiate primele.
 exgeuunw	Rolul tău OwnWing nu include un drive propriu, iar partajarea vine într-o versiune viitoare a Files. Cere unui administrator rolul „Drive propriu”.
+exolmf6g	Adresa la care te conectezi într-un browser. Browserul se deschide pentru conectare; apoi OwnWing Drive creează o parolă de aplicație proprie pentru Files.
 exr4lhe6	Mergi la o lună
 exu4qcin	Culoarea textului
 ey2bz3ne	{count, plural, one {# fotografie arhivată} few {# fotografii arhivate} other {# de fotografii arhivate}}
@@ -1739,6 +1763,7 @@ gifowlle	Ies din bibliotecă și din dosarele lor de pe server. Fișierele sunt 
 gil7opaa	Alege pe cineva din listă.
 git2vftg	Răsfoiește
 giutawnf	O listă de familie este văzută de toți din gospodărie.
+gizechaw	Literă de unitate
 gj3hjt5f	Automat activat
 gj4ue2xe	Descarcă (D)
 gjcvmb3n	{browser} pe {device}
@@ -1909,12 +1934,14 @@ htftprfu	Albume partajate
 hu754wv2	Niciun agent conectat.
 huav65jt	Modifică {app}
 huczwlds	Notițele și dosarele ei merg la coș.
+huf7afxv	Discul se deconectează din Finder, iar parola de aplicație a acestui Mac este revocată.
 hugngxtc	Lipsește acum
 hugt66fm	Adaugă cont
 hukcfvgk	Caută în toate notițele
 hulnfch6	Vedere galerie
 hulx4hb7	Ține fișierele private în spatele {biometry}
 huol7xna	Restaurată în dosarul ei
+hut2qrx3	Aplicația OwnWing de pe fiecare iPhone, iPad sau telefon Android, al cărei blocaj (Face ID, Touch ID sau amprentă) este setat în aplicație, și OwnWing Drive de pe fiecare computer.
 hvegsqdf	Doar acest eveniment
 hvsdo6bs	{photos} restaurate în dosarele lor
 hvzbriyk	{n, plural, one {# cuvânt} few {# cuvinte} other {# de cuvinte}}
@@ -2096,6 +2123,7 @@ jdm6ndp3	Sincronizare cu aplicațiile Android
 jdynhu4x	Deconectează-te
 je24e4f4	Dispozitiv inexistent.
 je4vxfmu	Cheie de semnare
+jep4shgx	Neconectat
 jf2f4k3r	Iulie 2019
 jfba7b4f	Aplicații pe care le oferă
 jfbzvrzb	Descarcă acest dosar (ZIP)
@@ -2114,6 +2142,7 @@ jgyzsdwr	Contul OwnWing
 jhbgnovk	Caută
 jhitvpkb	Legat de {name}
 jhokmxzw	Statele Unite
+jiaeqct5	Ești deconectat. Conectează-te din nou în Setări.
 jicaallz	OwnWing nu poate adăuga la fotografiile dumneavoastră. Permiteți-o în Setări › OwnWing › Photos.
 jicf5dfo	Scoate din favorite
 jihoihlx	Readu
@@ -2159,6 +2188,7 @@ jq4njc7v	Ștergeți definitiv „{name}”?
 jq4wdnk7	Nimeni altcineva nu e aici încă.
 jqdi4qon	Fișiere din vârful Drive-ului meu și din Descărcări, cu dosarul în care par să aparțină.
 jqics2l6	proprietar
+jqkpjbt6	Windows deschide fișiere de până la 50 MB pe acest disc.
 jr3eznre	Umbră
 jrf6wkjs	Se așteaptă o conexiune
 jrixc7kt	Acest ecran este prea mare.
@@ -2168,6 +2198,7 @@ jsltwxtz	Backupul așteaptă până există spațiu. Eliberați din spațiul ser
 jsvxb2jc	Salvează ca PDF
 jtb3f4ha	{actor} nu a conectat {name}
 jtbkxvcz	Unde ajunge spațiul tău
+jtimxuii	Adresa aceasta nu este un OwnWing.
 jtvdn4mh	Rol necunoscut pentru {app}.
 ju2hvpvb	Cloudul tău privat agentic. Creează mai întâi contul proprietarului; restul familiei le vei adăuga apoi din Persoane.
 julfizmi	Liber pe server
@@ -2231,6 +2262,7 @@ kak6ebwq	Nimeni altcineva nu a deschis încă Files. Persoanele apar aici după 
 kalykrpe	Pentru fiecare aplicație OwnWing, aici și pe iPhone. Automat urmează dispozitivul.
 karpuaft	{size} de trimis
 kasiw2vx	Nicio notiță blocată
+kauoyxv2	Poți închide această fereastră. OwnWing Drive îți conectează fișierele.
 kavublct	Scrie ceva mai întâi.
 kbfahnst	Un element care nu mai există
 kby5dcuh	{n, plural, one {cu # oră înainte} few {cu # ore înainte} other {cu # de ore înainte}}
@@ -2247,6 +2279,7 @@ kdvkheeh	Salvează în Photos
 kezjkbco	Ziua Republicii
 kf6furgt	Arhivă: {folder}
 kfcmnprb	din {quota}
+kfht5b5t	Deschide Files pe web
 kfpgp7j2	Ștergeți definitiv tot ce este în coș?
 kfq4zzrb	Ce pot face
 kfqtocxk	Golești coșul?
@@ -2260,6 +2293,7 @@ kh6c2jg7	Partajează…
 kh6vtanq	Nu sunt cuvinte în acest fișier de rezumat.
 khcqjupq	Dezactivat: nimeni nu se poate conecta la el, iar toți cei din el sunt deconectați. Gata pentru toți: păstrează lucrurile fiecărei persoane separat; dezactivat, doar proprietarul îl poate folosi.
 khri7v34	Spațiu de stocare: {figures}
+khroi7h2	Adresa OwnWing
 kijqg3tp	Evernote
 kiv3nvhb	Nu ai Calendar, Mementouri sau Contacte.
 kjeqau7x	Suspendi contul lui {name}?
@@ -2451,6 +2485,7 @@ lwwzqptp	Alte aplicații de mementouri
 lx3ulmnw	O presetare a {app}: vine cu aplicația și nu poate fi modificată.
 lx4gc2um	un document de identitate („{word}”)
 lx77p63f	pager
+lxtl77vq	Scrie adresa la care te conectezi într-un browser, de exemplu ownwing.example.com.
 lxutp2q7	Rețele sociale și chat
 lxuycflq	Ce citește o aplicație ca să conecteze persoane cu OwnWing și cheia publică cu care verifică fiecare token.
 ly7l7kid	OwnWing · privat pe serverul tău
@@ -2536,6 +2571,7 @@ mm65qcvp	{kind} · {type}
 mm7xxkco	Din {date} · nefolosit încă
 mmao7aal	Niciodată
 mmecrtru	Administrator OwnWing
+mmjljon2	Drive
 mmt5tccd	Copia de rezervă se oprește singură când serverul se apropie de plin sau când spațiul de copii de rezervă al acestei biblioteci se epuizează.
 mn35dota	Activitatea cui
 mnamdtl3	Ce pot face în fiecare aplicație. Un grup poate da mai mult.
@@ -2800,10 +2836,12 @@ ogylp75s	În loc să scrii parola OwnWing. Rămâne pe acest iPhone, protejată 
 ohbzi5la	Pe acest iPhone din
 ohghfaz3	Data din cameră
 ohmeouas	Arhivează ca
+ohwnzp6a	Fiecare telefon, iPad sau computer este o sesiune separată, listată pe pagina de cont a persoanei respective.
 ohwozcgo	Toate notițele
 oi3yeand	Sortează ce e nou
 oiacfz2v	Fiecare fotografie pe rânduri, la forma ei
 oibb5nyo	Se conectează…
+oiehgd7x	OwnWing nu a acceptat parola acestui PC. Deconectează-te și conectează-te din nou.
 oigpmktx	Acest contact nu mai este aici.
 oih7ifqe	Copiați calea
 oje7dhe6	Redenumește dosarul
@@ -2828,6 +2866,7 @@ ondagbaa	Listă de verificare
 onsohr3k	În pauză: nu se poate autentifica, iar toate dispozitivele lui sunt deconectate. Datele rămân.
 oo3ojcq3	Mai târziu
 ooloohza	Această zonă
+oopansdg	Fișiere mari
 op4jhadu	Taxe
 op5ju4rq	Ascunde cele ascunse
 opkie4w3	Configurează un iPhone sau un Mac
@@ -2835,6 +2874,7 @@ opldt5zq	„{query}”
 oprlhrcr	Textul nu este UTF-8.
 oqb7ch26	Elimină parola
 oqtttcnq	Refă
+oqyfd4al	OwnWing nu a acceptat conectarea; încearcă din nou.
 oqypf5u3	Prenume, Nume
 or2yjgu6	Unele persoane de contact par a fi aceeași persoană. Verifică-le și unește ce este la fel.
 or5i6omd	site web
@@ -2911,6 +2951,7 @@ pbblmhfp	Este prea mare.
 pblldsbf	Ziua Națională a Spaniei
 pboyegxu	{photos} cu loc
 pbpjh5e4	Abonează-te la calendar…
+pbrz6icl	Adresa începe cu https://, de exemplu https://ownwing.example.com.
 pc56suw4	Instalatoare vechi
 pc5cydsf	Deschide amintirea
 pcabdaz2	Notificări
@@ -2941,6 +2982,7 @@ pgy2vspe	Dezactivat: nimeni nu intră, nici chiar conectat.
 ph5hzowx	Deconectează-l de peste tot acum
 phng2f5p	Readus {restored, plural, one {# element} few {# elemente} other {# de elemente}}
 pi2invmw	Spațiu folosit de Photos
+picaqo5p	Setări…
 piokj33v	Franța
 pipsva5m	Favorite
 pj6bsogu	Acest agent este conectat la contul altcuiva. Conectează-l din nou de pe propriul computer.
@@ -2964,6 +3006,7 @@ po5k3szn	Notițele apar ca
 pogxebr3	Nume și cuvinte din Drive
 pooam5d4	{single, select, yes {"{name}"} other {{count, plural, one {# element} few {# elemente} other {# de elemente}}}} șters
 pophqwet	o fotografie reală ale cărei informații de cameră au fost șterse
+potm34kq	Nu există conexiune la rețea.
 poxw6325	Calendare proprii
 pp567566	Nu s-a putut salva. Textul tău este încă aici.
 ppcum5a7	Te dezabonezi de la „{name}”?
@@ -2973,6 +3016,7 @@ ppkjzxd5	Particip
 pq4qbnbq	{count, plural, one {# fotografie nu mai este privată} few {# fotografii nu mai sunt private} other {# de fotografii nu mai sunt private}}
 pretkqrw	O schimbare îi deconectează din aplicațiile pe care le atinge; se autentifică din nou cu ce au acum.
 prhfejhz	Copiază adresa
+prq27ddf	Ieși din OwnWing Drive
 ps4h3s4n	Acest link a expirat
 ps4sgjgf	Sunt copiate de rezervă doar fotografiile din albumele alese.
 psafzwsi	Files · cu OwnWing
@@ -3256,6 +3300,7 @@ rrivdwum	Este un dosar; descarcă-l ca ZIP.
 rrqbxz36	Prima cartelă păstrează toate câmpurile celorlalte; celelalte se șterg.
 rrr3qkkw	{n, plural, one {Videoclipul de la # Live Photo nu este pe serverul dumneavoastră} few {Videoclipurile de la # Live Photos nu sunt pe serverul dumneavoastră} other {Videoclipurile de la # de Live Photos nu sunt pe serverul dumneavoastră}}
 rs2mfax4	{count, plural, one {# fotografie înapoi în bibliotecă} few {# fotografii înapoi în bibliotecă} other {# de fotografii înapoi în bibliotecă}}
+rs3jdtgt	Ești deconectat pe acest PC, dar OwnWing nu a putut fi contactat. Revocă parola acestui PC în OwnWing › Conectare și securitate › Parole de aplicații.
 rsdg3icm	Nimic în așteptare în De revizuit.
 rt23undz	Acest telefon a fost deconectat din OwnWing. Conectează-te din nou.
 rtar4n3a	Arată în dosarul său
@@ -3277,6 +3322,7 @@ rwub5az6	Schimbă ce poate face {name}
 rx2u5owl	Adaugă o etichetă, apoi Enter
 rxft2p3p	Un link de unică folosință îi permite lui {name} să aleagă un cod de acces nou. Cel vechi rămâne valabil până atunci, dacă nu îl deconectezi.
 rxlk4cez	Se pregătește videoclipul…
+rxnanuad	Ești conectat
 rxnik5zr	Doar ce permiți; tu îi ajuți cu conectarea.
 ry2hpigx	Nicio aplicație
 ry6gtv4e	Căutare și IA
@@ -3300,6 +3346,7 @@ s57twjtw	Cel puțin 8 caractere
 s5pppcmk	Le etichetează dinainte și deschide lista, ca să le verifici înainte ca ceva să se mute
 s62refta	Mai multe pentru {title}
 s65d2c4w	Odată ce fotografiile sunt aici, telefonul le poate elibera: în aplicația OwnWing, Photos › Copie de rezervă › Eliberează spațiu șterge de pe iPhone ce conține această bibliotecă, după verificarea fiecărui fișier cu ea. Ele rămân aici; telefonul le păstrează în Șterse recent timp de 30 de zile.
+s6nb3lhw	Nu se poate ajunge la {host}.
 s6v5bk3w	Răspunsul nu a venit de la serverul tău OwnWing, așa că Notes l-a ignorat. Începe din nou de aici.
 s6zaiq2x	Una pentru fiecare dispozitiv. Fiecare se arată o singură dată, când o creezi; revocă-o când nu mai folosești dispozitivul.
 s7gm5fsp	Încărcările din Files
@@ -3325,6 +3372,7 @@ sccq5nvk	{who} a mutat {item} în coș
 sci5als6	Versiunea aceea nu mai este aici.
 sclyatbz	Nu face backup acestora
 scqgecn6	Fișierele noi și modificate sunt preluate singure; o scanare completă verifică totul din nou.
+scqut55c	Windows are deja o conexiune la acest disc cu alte date de autentificare. Deconecteaz-o mai întâi.
 scrd7kzv	Șterge de pe acest iPhone fotografiile și videoclipurile deja în siguranță pe serverul dumneavoastră.
 scuqushc	Bună dimineața
 scveufno	Gata pentru toți
@@ -3346,6 +3394,8 @@ sgc5o3k4	Cineva cu linkul
 sgg53qug	{n, plural, one {# modificare} few {# modificări} other {# de modificări}} în așteptarea serverului tău
 sgqapnml	Ecranul de blocare
 sgy5b3ok	{enter} {action} · {esc} anulează
+sh27uxw7	OwnWing nu a trimis un cod.
+sh6utdlz	Deschide în Finder
 she6rogd	Nu există dosare aici.
 shl2vqxy	Numele albumului
 shp27geh	Partajează această notiță
@@ -3410,6 +3460,7 @@ swwvc3dt	Photos nu și-a putut porni sesiunea
 sx26iok3	Acest dosar este gestionat de aplicație. Poți deschide și descărca fișierele de aici; modifică-le în aplicație.
 sx5d5psg	Adaugă în Cu stea
 sxqviomk	Înlocuiește
+sxrdcyce	Permite fișiere de până la 4 GB…
 sxzxnr5b	Agende
 sylugw4g	Poți vedea asta, dar nu o poți modifica.
 synsubca	Închide (Esc)
@@ -3541,6 +3592,7 @@ u2ksbmqj	o cheie de acces
 u2oe33hb	Spațiu de stocare
 u2r2bnl7	Acestea sunt pe iPhone, dar nu mai sunt în OwnWing Photos: în coșul OwnWing Photos sau șterse. Eliberarea spațiului nu le atinge.
 u2rs3pcw	Link
+u2sxepk2	Conectare…
 u323bzms	Contract
 u36c5nbg	{name} poate folosi acum aplicațiile tale.
 u3prdzyg	Istoric versiuni
@@ -3630,6 +3682,7 @@ uq2gzlyf	În Files de la
 uq3bt4zb	Niciun rezultat
 uqaqjjdg	Face ID, Touch ID sau Optic ID nu este configurat pe acest iPhone.
 uqbpy7ny	Dacă serverul tău păstrează instantanee ale bibliotecii, acestea pot conține încă aceste fișiere.
+uqmbv4ov	Finalizează conectarea în browser.
 uqonbdj6	O presetare a {app}: vine cu aplicația și nu poate fi schimbată.
 uqsnbmba	Închide revizuirea
 uqsogpmq	Blocată
@@ -3666,6 +3719,7 @@ uxgmxtvn	Chihlimbar
 uxrhgzfz	Cartele care par să fie aceeași persoană.
 uxu2e3qp	Iftar chez grand-mère, Rabat
 uxwkno5l	Editează evenimentul
+uy2hjoed	Deconectare…
 uy6enykk	Sugestiile nu mută fișiere în Seif.
 uy6ucdxx	Elimină eticheta
 uyb7ack7	OwnWing în Safari
@@ -3756,6 +3810,7 @@ vohhet2j	Fotografie · {size}
 voxbhrzd	{actor} a confirmat cu conectare rapidă pe un telefon
 voxsq6l3	Nicio notiță nu are aceste cuvinte. Încearcă mai puține sau altă scriere.
 vpa57vxz	Alege fotografii
+vpcq4m2l	Conectat ca
 vpd6tcji	Files
 vpe4gx6p	Text găsit prin OCR: căutarea găsește cuvintele lui.
 vq333tkk	Ascunse din bibliotecă
@@ -3893,7 +3948,9 @@ wofl64ef	Trimite-le acest link ca să-și configureze conectarea. Funcționează
 woiyqtzt	Un agent a fost înregistrat: {name}
 wozqixxy	{count, plural, one {Fotografiile șterse sunt păstrate # zi} few {Fotografiile șterse sunt păstrate # zile} other {Fotografiile șterse sunt păstrate # de zile}}
 wpg4mniy	Juneteenth
+wpnvdqw3	Finder nu a putut conecta discul la {host} (eroarea {code}). Dacă instalarea ta folosește certificat propriu, acest Mac trebuie mai întâi să aibă încredere în el.
 wpqedyuh	Cod de acces nou
+wpzhlvjn	Windows nu poate deschide discul. Serviciul WebClient s-ar putea să nu ruleze sau Windows nu are încredere în certificatul acestui OwnWing. Ghidul OwnWing pentru computere explică cum (Certificatul instalării tale).
 wq3pwlmm	Mai este liber doar {percent}% din spațiu.
 wq3xppmh	Reia mai întâi contul.
 wqcdwc4c	GB
@@ -3935,6 +3992,7 @@ x25p6gpw	Notițele și dosarele pe care alții le partajează cu tine apar aici.
 x26w5mvr	Nu s-a putut deschide
 x2a4vwkh	Aceeași persoană
 x2bzonn6	Sfârșitul repetării
+x2gfsubx	Setările OwnWing Drive
 x2i7367q	Organizator
 x2pt7yi2	OwnWing Contacts
 x2um4rw2	Șterge evenimentul
@@ -4142,6 +4200,7 @@ ym4j4u42	Niciun grup
 ym6w7bdd	Nimic recent
 ymillfro	Dezactivează codurile în doi pași
 ymlshkzt	Se caută…
+yn42zkeq	Conectare la OwnWing Drive
 ynilifrs	Se șterg datele…
 ynqtwfye	Rotește
 yoas7rfm	Elimină
@@ -4159,6 +4218,7 @@ yrmiyela	Notițele noi create aici rămân în ea.
 yrqnr5mo	Fișierul este prea mare pentru previzualizare; descarcă-l.
 yryhoaan	Gestionează cheile de acces în browser
 ysqhsdpu	Șterge memento
+ysydywhq	Ieși din OwnWing Drive?
 ytbpkdlh	Se deschide PDF-ul…
 ytllwiap	Dosare
 ytscba4x	Deschide amintirea →
@@ -4205,6 +4265,7 @@ z4y7hfib	Prezentări
 z52el5n3	{photos} șterse definitiv
 z54hrzkb	A durat prea mult sau a fost pornită într-un alt tab ori browser. Începe din nou de aici.
 z5uslvpn	Files {n, plural, one {# element} few {# elemente} other {# de elemente}}.zip
+z62jtj2d	Aplicațiile OwnWing
 z6cs6obc	{what} s-a schimbat pe server; reîncarcă.
 z6gs3blj	Citire și scriere
 z6nqj3jo	Exportă (.ics)

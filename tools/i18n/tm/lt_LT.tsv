@@ -138,6 +138,7 @@
 2xz2ivx4	Nuotraukų ir vaizdo įrašų: {total}: šiukšlinėje {trash}, ištrinta {rest}
 2ycdccty	Rodoma
 2yg3xidz	Prioritetas
+2ynxb6ki	Jūsų OwnWing adresas: tas, kuriuo prisijungiate, pvz., https://ownwing.example.com.
 2ypwcc6f	Prisijungimo žetonas
 2yqrfh7w	{n, plural, one {# nuotrauka surūšiuota} few {# nuotraukos surūšiuotos} other {# nuotraukų surūšiuota}}
 2z2gbofl	Nėra ryšio · atnaujinta {time}
@@ -292,6 +293,7 @@
 3zmkf3xw	Pridėti pavadinimą
 42porwll	{files} · {size}
 42r4jijf	Pašalinti {name}
+43gt6f4w	OwnWing Drive nustatymai
 43r452yk	Jūsų serverio paties sertifikatas
 43roflqg	Albumų dar nėra
 43roqols	Atjungti šią naršyklę
@@ -429,6 +431,7 @@
 52yyi7ec	Jo atsakymas nebuvo iš jūsų OwnWing serverio, todėl Photos jį ignoravo. Pradėkite iš naujo čia.
 532fsp2o	{actor} telefone nustatė piršto atspaudo patvirtinimą
 53oe32xx	Trinama…
+54ftzxi4	Atidaryti prisijungiant
 54io4jtg	Jūsų failų prašymui „{folder}“
 54xzetzi	{who} sukūrė nuorodą į {item}
 5536nz7z	Eksportuoti kontaktą
@@ -497,6 +500,7 @@
 5khfwtdj	Pridėkite šio serverio adresą nustatymuose.
 5khkhgpq	Pažymėti kaip privatų
 5ktyo6zz	Privačių dar nėra. Photos pažymi tapatybės dokumentus ir kortelės, kurias perskaito; bet kurią nuotrauką galite pažymėti iš jos informacijos.
+5l4ds46l	Uždarykite šį langą ir vėl pasirinkite Prisijungti su OwnWing.
 5lezwsnu	{actor} pakeitė {subject} paskyrą
 5lfewmdj	ZIP
 5luw4av3	Piktogramos
@@ -602,6 +606,7 @@
 6aiy3czv	Atidaryti Mano diską
 6ajxjq74	6 skaitmenų kodas iš jūsų OwnWing autentifikatoriaus programėlės.
 6ak23s4d	pirmiausia prisijunkite
+6aog6xuu	{device} · OwnWing Drive
 6aqr5h44	Įjungti {method}
 6bagudt6	Neleidžiama
 6bakgdp5	{count, plural, one {# nuotrauka perkelta į šeimos biblioteką} few {# nuotraukos perkeltos į šeimos biblioteką} other {# nuotraukų perkelta į šeimos biblioteką}}
@@ -685,6 +690,7 @@
 6td7ihas	Čia nieko nėra
 6tgk4kpb	Veikia
 6tlmjecq	Nedalyvausiu
+6tmhgnuf	Windows šiame diske atidaro failus iki 4 GB.
 6tru3z2f	Bandyti visus iš naujo
 6tv7g7ji	Auto nustato šios nuotraukos juodųjų ir baltųjų taškus bei vidutinius tonus. Bakstelėkite Auto dar kartą, kad išjungtumėte.
 6twfzxpq	pridėti gimtadienį
@@ -754,6 +760,7 @@
 7bd5v4yq	Šio įkėlimo nebėra; pradėkite iš naujo.
 7bk74osm	Tik bendrinami failai
 7bp37i45	Jei įjungta iCloud Photos, jos taip pat pašalinamos iš iCloud ir jūsų kitų įrenginių.
+7byah6sq	Prisijungimas nesutapo; bandykite dar kartą.
 7cc6pdq5	Suteikite programai pavadinimą.
 7ckz4xsh	Kalba sutampa su iPhone kalba, kurią nustatėte OwnWing iOS nustatymuose. Kalba sutampa su mano OwnWing paskyros kalba, kurią pasirinkote paskyrai, todėl šis iPhone ir žiniatinklis sutampa.
 7cp6n2hi	Pamiršti šį iPhone OwnWing Photos
@@ -956,7 +963,9 @@ ar3czxzl	Mokesčių dokumentas
 arfsqp7n	Paskyros šiame iPhone
 aryhnehc	OwnWing užrakintas
 asekzrr5	Sutartys
+asep4vw3	Uždarykite šį langą ir pasirinkite Prisijungti iš naujo iš OwnWing Drive piktogramos.
 at7b2l7u	Nustatymai · {app}
+atkmx74n	Files jūsų paskyrai neįjungtas.
 atnii6zt	{title} · Files
 atrs2fta	Ta pati paskyra naršyklėje adresu {host}: jūsų svetainės ir nauji prieigos raktai.
 atyrqlut	Paprašykite OwnWing administratoriaus suteikti jums {app}.
@@ -971,6 +980,7 @@ avehv47q	Pervadinta
 averhosz	Ne privatu
 aveyufi2	OwnWing dabar negali pasakyti.
 avi3zxqv	Kurti šio iPhone nuotraukų atsarginę kopiją?
+avjwjxzt	Šios disko raidės jau naudojamos. Pasirinkite kitą Nustatymuose.
 avynvijp	Atkurti šią versiją
 aw4ld7i5	Geriausios atitiktys
 aw7y3l5q	Panaikinti visus programos slaptažodžius?
@@ -984,7 +994,9 @@ axesnhgp	Suteikite prieigą prie nuotraukų, kad galėtume sukurti jų atsargin�
 axeuxpqd	WhatsApp pavadinimas
 axubrg7b	Kiekviena nuotrauka patenka į savo metų aplanką (o Camera – ir į mėnesio), kaip ją surūšiuotų rūšiuoklė.
 axznvz7v	Tęsti {name}
+ayarnnsd	OwnWing Drive for Windows veikia Windows 10 ar naujesnėje versijoje.
 ayb55ssp	Paskutinės 7 dienos
+ayd5hfp6	Nepavyksta pasiekti jūsų disko
 aydk5hwb	Šviesi ar tamsi tema ir jūsų kalba nustatomos vieną kartą OwnWing paskyroje, visoms programoms.
 ays7obw4	Nepriklausomybės diena
 az3uxoo3	Atsisiunčia profilį su nauju programos slaptažodžiu. iPhone: Nustatymai › Atsisiųstas profilis; Mac: Sistemos nustatymai › Privatumas ir saugumas › Profiliai. Pašalinus profilį, sinchronizavimas sustoja.
@@ -1004,6 +1016,7 @@ b32mw63u	{notes} pastabų, {attachments} paveikslėlių ir failų, {versions} ve
 b3inqwbr	Įklijuokite šį kodą į savo agentą
 b3seg6c4	Jūsų OwnWing vaidmuo neapima bendrinamų failų.
 b45mwtu5	Sukurti paslaptį
+b4n4s5vk	Files atmetė šio Mac programos slaptažodį. Atsijunkite ir prisijunkite iš naujo Nustatymuose.
 b4oaluf6	Perskaityti viską iš naujo
 b4v6ezws	Ne daugiau kaip {n} simbolių
 b54tvlve	Nėra atsarginės kopijos
@@ -1042,6 +1055,7 @@ ben3ibh3	Atkurta {single, select, yes {"{name}" į {folder}} other {{count, plur
 beopdmfr	Nuotraukų dar nėra. Įjunkite atsarginę kopiją savo iPhone arba įdėkite jų į bibliotekos aplanką – jos pasirodys čia.
 bepcsxuu	Ruošiamas šis vaizdo įrašas jūsų naršyklei…
 bfhzlanm	Programa
+bfl27t4f	Atidaryti File Explorer
 bfvxgysl	Saugoma
 bfzj3d24	{files} failuose, {trash} šiukšlinėje
 bgfrjmvw	Labas popiet, {name}
@@ -1075,6 +1089,7 @@ bnphtz7j	Reguliuoti stiprumą
 bo3qwrnv	Rodoma vieną kartą. Įdėkite į programėlės .env.
 bo4s3bvz	Pakeisti kliento paslaptį?
 bogyr3n6	vertimas, lokalė, regionas, anglų, prancūzų, arabų
+bp6nsml5	Paleisti kartu su Windows
 bp6utfqe	Prisijungti su {unlock}
 bpfcvur2	Pranešimai, neperskaitytų: {count}
 bpslsfdl	Nauja prisijungimo nuoroda
@@ -1131,6 +1146,7 @@ bzo4uot3	Jūsų tarpiniame serveryje
 bztdop2f	Žyma
 c23gndmy	Dažnumas
 c2emhtnb	{passkeys, plural, one {# prieigos raktas} few {# prieigos raktai} other {# prieigos raktų}} · {mfa, select, yes {dviejų žingsnių kodai įjungti} other {be dviejų žingsnių kodų}} · {devices, plural, one {# prisijungęs įrenginys} few {# prisijungę įrenginiai} other {# prisijungusių įrenginių}}{link, select, yes { · laukia prisijungimo nuoroda (iki {until})} other {}}
+c2sixymh	Prisijungti, kai paleidžiamas OwnWing Drive
 c3a5map4	Pasiūlymai
 c3ehpzsm	Pažymėkite failą ar aplanką žvaigždute, kad jis liktų čia.
 c3gp63uv	Peržiūrėti po vieną · {count} pažymėta
@@ -1163,6 +1179,7 @@ cbimyy5b	Visi administratoriai
 cbmhk63r	{place}, {count}
 ccekdqh6	Nauja paslaptis
 cckwf2yz	Pašalinti {name} visam laikui
+ccxzfbal	OwnWing Drive prisijungia prie Files su savo programos slaptažodžiu, pavadintu pagal šį Mac. Atsijungus jis panaikinamas.
 cd4pw2uv	Jūsų sesija su Photos baigėsi. Prisijunkite iš naujo, kad tęstumėte atsarginį kopijavimą.
 cdr3qb7o	Jų archyvas yra aplanke {folder}, OwnWing archyve.
 cdtywjt5	Lentelės
@@ -1180,6 +1197,7 @@ cfhecvrk	{apps} šiuo metu neatsakė, todėl bendroje sumoje jis neįskaičiuota
 cfkop6y4	Įjungti
 cfl556wx	Pasirinkti failus
 cfmzu2te	Apsaugoti {host}
+cfoomumv	Prisijunkite su OwnWing, kad matytumėte savo Files diską File Explorer.
 cfzfhqrq	Pasirinkite bent vieną programą.
 cg2kydck	Telefone atsijungta
 cgac7lzx	Pridėti kitą paskyrą
@@ -1298,6 +1316,7 @@ dc7ftjh7	{actor} patvirtino prieigos kodu telefone
 dca3xqcq	Paieška ir DI išjungta
 dd65ksns	Naujas
 ddma2mfc	Ankstesnis arba kitas
+de33ho66	Jūsų failai atidaromi tinkle Finder, skiltyje Locations; šiame Mac nieko nesaugoma.
 deaovnwa	profilis
 depyztmt	Padėkos diena
 df3g5vwm	Atšaukti
@@ -1371,6 +1390,7 @@ dsjomn7m	Ištrinti visam laikui
 dsldk7lr	Nuskaitytas dokumentas
 dsnhb6v4	Ištrinta
 dsrwvegd	Fotografuoti
+dss7bcqh	Prisijungta kaip {username}
 dsylues7	Informacija
 dt24u47n	Paprasti failai: bet kuris kitas įrankis jūsų serveryje mato tuos pačius.
 dtmmgp4h	Šiuo metu vietos atlaisvinti negalima.
@@ -1414,6 +1434,7 @@ e7ax4poy	Nuotraukos, kurias siunčia telefono atsarginės kopijos, patenka į š
 e7darhbe	pasirinkite albumą arba kelias nuotraukas bendrinimui
 e7esejwe	Nėra ko keisti.
 e7nuaihd	Adresų knyga
+e7xtyofe	Files adresas turi prasidėti https://
 e7yvawwp	Tikrinama su jūsų serveriu
 ea4mztg4	Naudojama: {devices}
 ea6hqeyf	Nepavyksta rasti {host}. Patikrinkite adresą ir ar šis iPhone gali pasiekti jūsų serverį.
@@ -1422,7 +1443,9 @@ eabzl5if	Pridėti asmenį
 eajwmcyq	Viskas šiukšlinėje visam laikui ištrinama iš jūsų serverio. Vėliau Photos to atkurti negali.
 eavpzeyj	Daugiausia dešimt adresų.
 eax7fz6u	Pasirinkite bent vieną veiksmą, kurį gali atlikti šis vaidmuo.
+eb6cuutx	Kiekviena naršyklė, kiekvienas iPhone, iPad ar Android telefonas su OwnWing programėle ir kiekvienas kompiuteris su OwnWing Drive, prisijungęs kaip jūs.
 ebmj5bty	Perkelti į šiukšlinę
+ec26juod	Prisijungti su OwnWing
 ec27agx3	Sukurta
 ec2znmac	Tęsti atsarginę kopiją
 ec3fqx7h	{name} paskyra
@@ -1538,6 +1561,7 @@ ewnkr34y	istorija
 ewqkhrx6	Prisiminimai atsiranda, kai biblioteka pildosi: kelionėms reikia nuotraukų su vieta, akimirkoms – paieškos modelio.
 ewrrga6c	Nuotraukos, panašios į šią, pirmiausia artimiausios.
 exgeuunw	Jūsų OwnWing vaidmuo neapima jūsų paties disko, o bendrinimas bus kitoje Files versijoje. Paprašykite administratoriaus „Own drive“ vaidmens.
+exolmf6g	Adresas, kuriuo prisijungiate naršyklėje. Naršyklė atsidaro prisijungimui; tada OwnWing Drive sukuria savo programos slaptažodį Files.
 exr4lhe6	Eiti į mėnesį
 exu4qcin	Teksto spalva
 ey2bz3ne	{count, plural, one {# nuotrauka archyvuota} few {# nuotraukos archyvuotos} other {# nuotraukų archyvuota}}
@@ -1739,6 +1763,7 @@ gifowlle	Jos išeina iš bibliotekos ir savo aplankų serveryje. Failai laikomi 
 gil7opaa	Pasirinkite asmenį iš sąrašo.
 git2vftg	Naršyti
 giutawnf	Šeimos sąrašą mato visi namų ūkio nariai.
+gizechaw	Disko raidė
 gj3hjt5f	Automatinis įjungtas
 gj4ue2xe	Atsisiųsti (D)
 gjcvmb3n	{browser} įrenginyje {device}
@@ -1909,12 +1934,14 @@ htftprfu	Bendri albumai
 hu754wv2	Prijungtų agentų nėra.
 huav65jt	Keisti {app}
 huczwlds	Jos pastabos ir aplankai bus perkelti į šiukšlinę.
+huf7afxv	Diskas atjungiamas nuo Finder, o šio Mac programos slaptažodis panaikinamas.
 hugngxtc	Dabar nėra
 hugt66fm	Pridėti paskyrą
 hukcfvgk	Ieškoti visose pastabose
 hulnfch6	Galerijos rodinys
 hulx4hb7	Privačius failus laikykite už {biometry}
 huol7xna	Grąžinta į savo aplanką
+hut2qrx3	OwnWing programėlė kiekviename iPhone, iPad ar Android telefone, kurioje užraktas (Face ID, Touch ID arba piršto atspaudas) nustatytas programėlėje, ir OwnWing Drive kiekviename kompiuteryje.
 hvegsqdf	Tik šį renginį
 hvsdo6bs	{photos} grąžinta į savo aplankus
 hvzbriyk	{n, plural, one {# žodis} few {# žodžiai} other {# žodžių}}
@@ -2096,6 +2123,7 @@ jdm6ndp3	Sinchronizuoti su Android programomis
 jdynhu4x	Atsijungti
 je24e4f4	Tokio įrenginio nėra.
 je4vxfmu	Parašo raktas
+jep4shgx	Neprisijungta
 jf2f4k3r	2019 m. liepa
 jfba7b4f	Suteikiamos programėlės
 jfbzvrzb	Atsisiųsti šį aplanką (ZIP)
@@ -2114,6 +2142,7 @@ jgyzsdwr	OwnWing paskyra
 jhbgnovk	Ieškoti
 jhitvpkb	Susieta su {name}
 jhokmxzw	Jungtinės Valstijos
+jiaeqct5	Esate atsijungę. Prisijunkite iš naujo Nustatymuose.
 jicaallz	OwnWing negali pridėti prie jūsų nuotraukų. Leiskite tai nustatymuose: Nustatymai › OwnWing › Photos.
 jicf5dfo	Pašalinti iš mėgstamiausių
 jihoihlx	Atkurti
@@ -2159,6 +2188,7 @@ jq4njc7v	Ištrinti „{name}“ visam laikui?
 jq4wdnk7	Kol kas čia daugiau niekas nėra.
 jqdi4qon	Failai My Drive viršuje ir atsisiuntimuose, su aplanku, kuriame, atrodo, jie turėtų būti.
 jqics2l6	savininkas
+jqkpjbt6	Windows šiame diske atidaro failus iki 50 MB.
 jr3eznre	Šešėlis
 jrf6wkjs	Laukiama ryšio
 jrixc7kt	Šis ekranas per didelis.
@@ -2168,6 +2198,7 @@ jsltwxtz	Atsarginė kopija laukia, kol atsiras vietos. Atlaisvinkite dalį vieto
 jsvxb2jc	Įrašyti kaip PDF
 jtb3f4ha	{actor} neprijungė {name}
 jtbkxvcz	Kur dingsta jūsų vieta
+jtimxuii	Šis adresas nėra OwnWing.
 jtvdn4mh	Nežinomas vaidmuo programai {app}.
 ju2hvpvb	Jūsų agentinis privatus debesis. Pirmiausia sukurkite savininko paskyrą; likusius šeimos narius vėliau pridėsite skiltyje Asmenys.
 julfizmi	Laisva serveryje
@@ -2231,6 +2262,7 @@ kak6ebwq	Kiti dar neatidarė Files. Žmonės čia atsiranda, kai kartą prisijun
 kalykrpe	Visoms OwnWing programėlėms, čia ir jūsų iPhone. Automatinis seka įrenginį.
 karpuaft	Liko {size}
 kasiw2vx	Užrakintų pastabų nėra
+kauoyxv2	Galite uždaryti šį langą. OwnWing Drive jungia jūsų failus.
 kavublct	Pirmiausia ką nors parašykite.
 kbfahnst	Elementas nebeegzistuoja
 kby5dcuh	{n, plural, one {prieš # valandą} few {prieš # valandas} other {prieš # valandų}}
@@ -2247,6 +2279,7 @@ kdvkheeh	Įrašyti į Photos
 kezjkbco	Respublikos diena
 kf6furgt	Archyvas: {folder}
 kfcmnprb	iš {quota}
+kfht5b5t	Atidaryti Files naršyklėje
 kfpgp7j2	Ištrinti viską iš šiukšlinės visam laikui?
 kfq4zzrb	Ką jie gali daryti
 kfqtocxk	Ištuštinti šiukšlinę?
@@ -2260,6 +2293,7 @@ kh6c2jg7	Bendrinti…
 kh6vtanq	Šiame faile nėra žodžių, kuriuos būtų galima apibendrinti.
 khcqjupq	Išjungta: niekas negali prisijungti, o visi jos nariai atjungiami. Paruošta visiems: ji atskiria kiekvieno asmens duomenis; išjungta – ją gali naudoti tik savininkas.
 khri7v34	Saugykla: {figures}
+khroi7h2	OwnWing adresas
 kijqg3tp	Evernote
 kiv3nvhb	Neturite Kalendoriaus, Priminimų ar Kontaktų.
 kjeqau7x	Sustabdyti {name} paskyrą?
@@ -2451,6 +2485,7 @@ lwwzqptp	Kitos priminimų programos
 lx3ulmnw	{app} išankstinis nustatymas: jis pateikiamas kartu su programa ir negali būti keičiamas.
 lx4gc2um	asmens dokumentas („{word}“)
 lx77p63f	pranešimų gaviklis
+lxtl77vq	Įveskite adresą, kuriuo prisijungiate naršyklėje, pvz., ownwing.example.com.
 lxutp2q7	Socialiniai tinklai ir pokalbiai
 lxuycflq	Ką programa skaito, kad prisijungtų prie OwnWing, ir viešasis raktas, kuriuo ji tikrina kiekvieną prieigos žetoną.
 ly7l7kid	OwnWing · privatu jūsų serveryje
@@ -2536,6 +2571,7 @@ mm65qcvp	{kind} · {type}
 mm7xxkco	Nuo {date} · dar nenaudota
 mmao7aal	Niekada
 mmecrtru	OwnWing administratorius
+mmjljon2	Drive
 mmt5tccd	Atsarginė kopija savaime sustoja, kai serveris beveik užsipildo arba kai šios bibliotekos atsarginių kopijų vieta išnaudojama.
 mn35dota	Kieno veikla
 mnamdtl3	Ką jie gali daryti kiekvienoje programėlėje. Grupė gali suteikti daugiau.
@@ -2800,10 +2836,12 @@ ogylp75s	Vietoj OwnWing kodo rašymo. Jis lieka šiame iPhone, už {unlock}.
 ohbzi5la	Šiame iPhone nuo
 ohghfaz3	Data iš fotoaparato
 ohmeouas	Įrašyti kaip
+ohwnzp6a	Kiekvienas telefonas, iPad ar kompiuteris yra atskira sesija, išvardyta jo asmens paskyros puslapyje.
 ohwozcgo	Visos pastabos
 oi3yeand	Rūšiuoti, kas naujo
 oiacfz2v	Kiekviena nuotrauka eilėmis, savo forma
 oibb5nyo	Jungiamasi…
+oiehgd7x	OwnWing nepriėmė šio PC slaptažodžio. Atsijunkite ir prisijunkite iš naujo.
 oigpmktx	Šio kontakto čia nebėra.
 oih7ifqe	Kopijuoti kelią
 oje7dhe6	Pervadinti aplanką
@@ -2828,6 +2866,7 @@ ondagbaa	Kontroliniai langeliai
 onsohr3k	Sustabdyta: jie negali prisijungti, o visi jų įrenginiai atjungti. Jų duomenys lieka.
 oo3ojcq3	Vėliau
 ooloohza	Ši sritis
+oopansdg	Dideli failai
 op4jhadu	Mokesčiai
 op5ju4rq	Slėpti paslėptus
 opkie4w3	Nustatyti iPhone ar Mac
@@ -2835,6 +2874,7 @@ opldt5zq	“{query}”
 oprlhrcr	Tekstas nėra UTF-8.
 oqb7ch26	Pašalinti slaptažodį
 oqtttcnq	Pakartoti
+oqyfd4al	OwnWing neprisijungimo nepriėmė; bandykite dar kartą.
 oqypf5u3	Vardas, pavardė
 or2yjgu6	Kai kurie kontaktai atrodo kaip tas pats asmuo. Peržiūrėkite juos ir sujunkite tuos, kurie sutampa.
 or5i6omd	svetainė
@@ -2911,6 +2951,7 @@ pbblmhfp	Tai per didelis.
 pblldsbf	Ispanijos nacionalinė diena
 pboyegxu	{photos} su vieta
 pbpjh5e4	Prenumeruoti kalendorių…
+pbrz6icl	Adresas turi prasidėti https://, pvz., https://ownwing.example.com.
 pc56suw4	Seni diegimo failai
 pc5cydsf	Atidaryti prisiminimą
 pcabdaz2	Pranešimai
@@ -2941,6 +2982,7 @@ pgy2vspe	Išjungta: niekas neįeina, net prisijungęs.
 ph5hzowx	Atjungti visur dabar
 phng2f5p	Grąžinta {restored, plural, one {# elementas} few {# elementai} other {# elementų}}
 pi2invmw	Photos naudojama vieta
+picaqo5p	Nustatymai…
 piokj33v	Prancūzija
 pipsva5m	Mėgstamiausi
 pj6bsogu	Šis agentas prijungtas prie kito asmens paskyros. Prijunkite jį iš naujo iš savo kompiuterio.
@@ -2964,6 +3006,7 @@ po5k3szn	Pastabos rodomos kaip
 pogxebr3	Vardai ir žodžiai jūsų diske
 pooam5d4	Ištrinta {single, select, yes {"{name}"} other {{count, plural, one {# elementas} few {# elementai} other {# elementų}}}}
 pophqwet	tikra nuotrauka, iš kurios pašalinta fotoaparato informacija
+potm34kq	Nėra tinklo ryšio.
 poxw6325	Savi kalendoriai
 pp567566	Nepavyko išsaugoti. Jūsų tekstas vis dar čia.
 ppcum5a7	Atsisakyti „{name}“ prenumeratos?
@@ -2973,6 +3016,7 @@ ppkjzxd5	Dalyvausiu
 pq4qbnbq	{count, plural, one {# nuotrauka nebėra privati} few {# nuotraukos nebėra privačios} other {# nuotraukų nebėra privačių}}
 pretkqrw	Pakeitimas juos atjungia iš programų, kurių jis liečia; jie vėl prisijungia su tuo, ką dabar turi.
 prhfejhz	Kopijuoti adresą
+prq27ddf	Išeiti iš OwnWing Drive
 ps4h3s4n	Ši nuoroda nebegalioja
 ps4sgjgf	Atsarginėje kopijoje saugomos tik pasirinktų albumų nuotraukos.
 psafzwsi	Files · su OwnWing
@@ -3256,6 +3300,7 @@ rrivdwum	Tai aplankas; atsisiųskite jį kaip ZIP.
 rrqbxz36	Pirmoji kortelė išlaiko visus kitų laukus; kitos ištrinamos.
 rrr3qkkw	{n, plural, one {# Live Photo vaizdo įrašo nėra jūsų serveryje} few {# Live Photos vaizdo įrašų nėra jūsų serveryje} other {# Live Photos vaizdo įrašų nėra jūsų serveryje}}
 rs2mfax4	{count, plural, one {# nuotrauka vėl bibliotekoje} few {# nuotraukos vėl bibliotekoje} other {# nuotraukų vėl bibliotekoje}}
+rs3jdtgt	Šiame PC esate atsijungę, bet OwnWing nepavyko pasiekti. Panaikinkite šio PC slaptažodį OwnWing › Sign-in & security › App passwords.
 rsdg3icm	Peržiūroje nieko nelaukia.
 rt23undz	Iš šio telefono atsijungta nuo OwnWing. Prisijunkite dar kartą.
 rtar4n3a	Rodyti jos aplanke
@@ -3277,6 +3322,7 @@ rwub5az6	Pakeisti, ką {name} gali daryti
 rx2u5owl	Pridėkite žymą, tada Enter
 rxft2p3p	Vienkartinė nuoroda leidžia {name} pasirinkti naują prieigos kodą. Senasis veikia iki tol, nebent jį atjungsite.
 rxlk4cez	Ruošiamas vaizdo įrašas…
+rxnanuad	Esate prisijungę
 rxnik5zr	Tik tai, ką leidžiate; jų prisijungimą prižiūrite jūs.
 ry2hpigx	Be programėlių
 ry6gtv4e	Paieška ir DI
@@ -3300,6 +3346,7 @@ s57twjtw	Bent 8 simboliai
 s5pppcmk	Iš anksto juos pažymi ir atveria sąrašą, kad patikrintumėte prieš bet kokį perkėlimą
 s62refta	Daugiau {title}
 s65d2c4w	Kai nuotraukos jau čia, telefonas gali jas paleisti: OwnWing programėlėje Photos › Atsarginė kopija › Atlaisvinti vietą ištrina iš iPhone tai, ką laiko ši biblioteka, prieš tai patikrinęs kiekvieną failą. Jos lieka čia; telefonas jas saugo Neseniai ištrintuose 30 dienų.
+s6nb3lhw	Nepavyksta pasiekti {host}.
 s6v5bk3w	Jo atsakymas nebuvo iš jūsų OwnWing serverio, todėl Notes jį ignoravo. Pradėkite iš naujo čia.
 s6zaiq2x	Po vieną kiekvienam įrenginiui. Kiekvienas rodomas tik kartą, kai sukuriate; panaikinkite vieną, kai nebenaudojate to įrenginio.
 s7gm5fsp	Failų įkėlimai
@@ -3325,6 +3372,7 @@ sccq5nvk	{who} perkėlė {item} į šiukšlinę
 sci5als6	Ta versija čia nebėra.
 sclyatbz	Nekurti šių atsarginių kopijų
 scqgecn6	Nauji ir pakeisti failai aptinkami automatiškai; visas nuskaitymas viską patikrina dar kartą.
+scqut55c	Windows jau turi šio disko ryšį su kitais prisijungimo duomenimis. Pirmiausia jį atjunkite.
 scrd7kzv	Ištrina iš šio iPhone nuotraukas ir vaizdo įrašus, jau saugiai laikomus jūsų serveryje.
 scuqushc	Labas rytas
 scveufno	Paruošta visiems
@@ -3346,6 +3394,8 @@ sgc5o3k4	Kas nors su nuoroda
 sgg53qug	{n, plural, one {# pakeitimas laukia} few {# pakeitimai laukia} other {# pakeitimų laukia}} jūsų serverio
 sgqapnml	Užrakinimo ekranas
 sgy5b3ok	{enter} {action} · {esc} atšaukti
+sh27uxw7	OwnWing nenusiuntė kodo.
+sh6utdlz	Atidaryti Finder
 she6rogd	Čia aplankų nėra.
 shl2vqxy	Albumo pavadinimas
 shp27geh	Bendrinti šią pastabą
@@ -3410,6 +3460,7 @@ swwvc3dt	Photos nepavyko pradėti jūsų sesijos
 sx26iok3	Šį aplanką tvarko jo programėlė. Čia galite atidaryti ir atsisiųsti failus; keiskite juos programėlėje.
 sx5d5psg	Pridėti prie pažymėtų
 sxqviomk	Pakeisti
+sxrdcyce	Leisti failus iki 4 GB…
 sxzxnr5b	Adresų knygos
 sylugw4g	Galite tai peržiūrėti, bet negalite pakeisti.
 synsubca	Uždaryti (Esc)
@@ -3541,6 +3592,7 @@ u2ksbmqj	prieigos raktas
 u2oe33hb	Saugykla
 u2r2bnl7	Tai yra jūsų iPhone, bet nebėra OwnWing Photos: OwnWing Photos šiukšlinėje arba ištrinta. Atlaisvinant vietą jų neliečia.
 u2rs3pcw	Nuoroda
+u2sxepk2	Prisijungti…
 u323bzms	Sutartis
 u36c5nbg	{name} dabar gali naudotis jūsų programomis
 u3prdzyg	Versijų istorija
@@ -3630,6 +3682,7 @@ uq2gzlyf	Files nuo
 uq3bt4zb	Rezultatų nėra
 uqaqjjdg	Face ID, Touch ID ar Optic ID šiame iPhone nenustatytas.
 uqbpy7ny	Jei jūsų serveryje laikomos bibliotekos kopijos, jose gali būti šių failų.
+uqmbv4ov	Baikite prisijungimą naršyklėje.
 uqonbdj6	{app} nustatytas vaidmuo: jis pateikiamas su programėle ir negali būti keičiamas.
 uqsnbmba	Uždaryti peržiūrą
 uqsogpmq	Užrakinta
@@ -3666,6 +3719,7 @@ uxgmxtvn	Gintarinė
 uxrhgzfz	Kortelės, panašios į tą patį asmenį.
 uxu2e3qp	Iftaras pas močiutę, Rabatas
 uxwkno5l	Redaguoti įvykį
+uy2hjoed	Atsijungti…
 uy6enykk	Pasiūlymai nekelia failų į Saugyklą.
 uy6ucdxx	Pašalinti žymą
 uyb7ack7	OwnWing Safari
@@ -3756,6 +3810,7 @@ vohhet2j	Nuotrauka · {size}
 voxbhrzd	{actor} patvirtino greitu prisijungimu telefone
 voxsq6l3	Jokioje pastaboje nėra šių žodžių. Bandykite mažiau žodžių arba kitokią rašybą.
 vpa57vxz	Pasirinkti nuotraukas
+vpcq4m2l	Prisijungta kaip
 vpd6tcji	Files
 vpe4gx6p	Tekstas rastas OCR: paieška randa jo žodžius.
 vq333tkk	Paslėpta iš bibliotekos
@@ -3893,7 +3948,9 @@ wofl64ef	Nusiųskite jiems šią nuorodą, kad nustatytų prisijungimą. Ji veik
 woiyqtzt	Užregistruotas agentas: {name}
 wozqixxy	{count, plural, one {Ištrintos nuotraukos saugomos # dieną} few {Ištrintos nuotraukos saugomos # dienas} other {Ištrintos nuotraukos saugomos # dienų}}
 wpg4mniy	Juneteenth
+wpnvdqw3	Finder negalėjo prisijungti prie disko {host} (klaida {code}). Jei jūsų diegimas naudoja savo sertifikatą, šis Mac pirmiausia turi jam pasitikėti.
 wpqedyuh	Naujas prieigos kodas
+wpzhlvjn	Windows negali atidaryti disko. Jo WebClient paslauga gali neveikti arba Windows nepasitiki šio OwnWing sertifikatu. OwnWing kompiuterių vadove paaiškinta, kaip (Jūsų diegimo sertifikatas).
 wq3pwlmm	Liko tik {percent} % vietos.
 wq3xppmh	Pirmiausia atnaujinkite paskyrą.
 wqcdwc4c	GB
@@ -3935,6 +3992,7 @@ x25p6gpw	Čia rodomos pastabos ir aplankai, kuriais su jumis dalijosi kiti.
 x26w5mvr	Nepavyko atidaryti šio
 x2a4vwkh	Tas pats asmuo
 x2bzonn6	Kartojimo pabaiga
+x2gfsubx	OwnWing Drive nustatymai
 x2i7367q	Rūšiuotojas
 x2pt7yi2	OwnWing Kontaktai
 x2um4rw2	Ištrinti renginį
@@ -4142,6 +4200,7 @@ ym4j4u42	Grupių nėra
 ym6w7bdd	Naujausių nėra
 ymillfro	Išjungti jų dviejų žingsnių kodus
 ymlshkzt	Ieškoma…
+yn42zkeq	Prisijungti prie OwnWing Drive
 ynilifrs	Trinami jų duomenys…
 ynqtwfye	Pasukti
 yoas7rfm	Pašalinti
@@ -4159,6 +4218,7 @@ yrmiyela	Čia sukurtos naujos pastabos liks čia.
 yrqnr5mo	Šis failas per didelis peržiūrai; atsisiųskite jį.
 yryhoaan	Tvarkyti prieigos raktus naršyklėje
 ysqhsdpu	Ištrinti priminimą
+ysydywhq	Atsijungti iš OwnWing Drive?
 ytbpkdlh	Atidaromas PDF…
 ytllwiap	Aplankai
 ytscba4x	Atidaryti prisiminimą →
@@ -4205,6 +4265,7 @@ z4y7hfib	Pateiktys
 z52el5n3	{photos} ištrinta visam laikui
 z54hrzkb	Užtruko per ilgai arba buvo pradėta kitame skirtuke ar naršyklėje. Pradėkite iš naujo čia.
 z5uslvpn	Files {n, plural, one {# elementas} few {# elementai} other {# elementų}}.zip
+z62jtj2d	OwnWing programėlės
 z6cs6obc	{what} serveryje pasikeitė; įkelkite iš naujo.
 z6gs3blj	Skaityti ir rašyti
 z6nqj3jo	Eksportuoti (.ics)

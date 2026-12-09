@@ -138,6 +138,7 @@
 2xz2ivx4	Picha na video {total}: {trash} kwenye tupio, {rest} zimefutwa
 2ycdccty	Inaonyesha
 2yg3xidz	Kipaumbele
+2ynxb6ki	Anwani yako ya OwnWing: ile unayoingia nayo, kama https://ownwing.example.com.
 2ypwcc6f	Tokeni ya kuingia
 2yqrfh7w	{n, plural, one {Picha # imepangwa} other {Picha # zimepangwa}}
 2z2gbofl	Nje ya mtandao · imesasishwa {time}
@@ -292,6 +293,7 @@
 3zmkf3xw	Ongeza jina
 42porwll	{files} · {size}
 42r4jijf	Ondoa {name}
+43gt6f4w	Mipangilio ya OwnWing Drive
 43r452yk	Cheti cha seva yako mwenyewe
 43roflqg	Bado hakuna albamu
 43roqols	Toka kwenye kivinjari hiki
@@ -429,6 +431,7 @@
 52yyi7ec	Jibu lake halikutoka kwenye seva yako ya OwnWing, kwa hivyo Photos kiliipuuza. Anza tena kuanzia hapa.
 532fsp2o	{actor} ameweka uthibitisho wa alama ya kidole kwenye simu
 53oe32xx	Inafuta…
+54ftzxi4	Fungua unapoingia
 54io4jtg	Kwa ombi lako la faili “{folder}”
 54xzetzi	{who} ameunda kiungo kwa {item}
 5536nz7z	Safirisha Anwani
@@ -497,6 +500,7 @@
 5khfwtdj	Ongeza anwani ya seva hii katika Mipangilio.
 5khkhgpq	Weka alama ya faragha
 5ktyo6zz	Hakuna cha faragha bado. Photos huweka alama kwenye hati za utambulisho na kadi inazozisoma; unaweza kuweka alama kwenye picha yoyote kutoka maelezo yake.
+5l4ds46l	Funga dirisha hili kisha uchague Ingia kwa OwnWing tena.
 5lezwsnu	{actor} amebadilisha akaunti ya {subject}
 5lfewmdj	ZIP
 5luw4av3	Aikoni
@@ -602,6 +606,7 @@
 6aiy3czv	Fungua Diski Yangu
 6ajxjq74	Msimbo wa tarakimu 6 kutoka kwenye programu yako ya uthibitishaji ya OwnWing.
 6ak23s4d	ingia kwanza
+6aog6xuu	{device} · OwnWing Drive
 6aqr5h44	Washa {method}
 6bagudt6	Hairuhusiwi
 6bakgdp5	{count, plural, one {Picha # imehamishiwa kwenye maktaba ya familia} other {Picha # zimehamishiwa kwenye maktaba ya familia}}
@@ -685,6 +690,7 @@
 6td7ihas	Hakuna kitu hapa
 6tgk4kpb	Inaendesha
 6tlmjecq	Sitakuwepo
+6tmhgnuf	Windows hufungua faili hadi 4 GB kwenye diski hii.
 6tru3z2f	Jaribu tena zote
 6tv7g7ji	Auto huweka nukta nyeusi na nyeupe pamoja na tani za kati kutoka picha hii. Gusa Auto tena kuizima.
 6twfzxpq	ongeza siku ya kuzaliwa
@@ -754,6 +760,7 @@
 7bd5v4yq	Upakiaji huo si hapa tena; uanze upya.
 7bk74osm	Faili zilizoshirikiwa pekee
 7bp37i45	Iwapo iCloud Photos imewashwa, huondolewa pia kwenye iCloud na vifaa vyako vingine.
+7byah6sq	Kuingia hakukulingana; jaribu tena.
 7cc6pdq5	Mpe programu jina.
 7ckz4xsh	Sawa na iPhone inavyofuata lugha uliyoweka kwa OwnWing katika Mipangilio ya iOS. Sawa na akaunti yangu ya OwnWing inavyozungumza lugha uliyochagua kwa akaunti yako, ili iPhone hii na wavuti zikubaliane.
 7cp6n2hi	Sahau iPhone hii kwenye OwnWing Photos
@@ -956,7 +963,9 @@ ar3czxzl	Hati ya kodi
 arfsqp7n	Akaunti kwenye iPhone hii
 aryhnehc	OwnWing imefungwa
 asekzrr5	Mikataba
+asep4vw3	Funga dirisha hili kisha uchague Ingia tena kutoka kwenye ikoni ya OwnWing Drive.
 at7b2l7u	Mipangilio · {app}
+atkmx74n	Files haijawashwa kwa akaunti yako.
 atnii6zt	{title} · Files
 atrs2fta	Akaunti hiyo hiyo kwenye kivinjari katika {host}: tovuti zako, na funguo mpya za nenosiri.
 atyrqlut	Muulize msimamizi wako wa OwnWing akupe {app}.
@@ -971,6 +980,7 @@ avehv47q	Imebadilishwa jina
 averhosz	Si ya faragha
 aveyufi2	OwnWing haiwezi kusema kwa sasa.
 avi3zxqv	Ungependa kuhifadhi nakala ya picha za iPhone hii?
+avjwjxzt	Herufi hiyo ya diski tayari inatumika. Chagua nyingine kwenye Mipangilio.
 avynvijp	Rejesha toleo hili
 aw4ld7i5	Vinavyolingana zaidi
 aw7y3l5q	Batilisha manenosiri yote ya programu?
@@ -984,7 +994,9 @@ axesnhgp	Ruhusu ufikiaji wa picha zako ili ziweze kuhifadhiwa nakala.
 axeuxpqd	jina la WhatsApp
 axubrg7b	Kila picha huenda kwenye folda ya mwaka wake (na mwezi kwa Kamera), kama kipanga kingeiweka.
 axznvz7v	Endelea na {name}
+ayarnnsd	OwnWing Drive ya Windows hufanya kazi kwenye Windows 10 au mpya zaidi.
 ayb55ssp	Siku 7 zilizopita
+ayd5hfp6	Haiwezi kufikia diski yako
 aydk5hwb	Mwanga au giza na lugha yako huwekwa mara moja katika akaunti yako ya OwnWing, kwa kila programu.
 ays7obw4	Siku ya Uhuru
 az3uxoo3	Inapakua wasifu wenye nenosiri jipya la programu. Kwenye iPhone, fungua Mipangilio › Wasifu Umepakuliwa; kwenye Mac, Mipangilio ya Mfumo › Faragha na Usalama › Wasifu. Kuondoa wasifu kunasimamisha usawazishaji.
@@ -1004,6 +1016,7 @@ b32mw63u	{notes} kwenye madokezo, {attachments} kwenye picha na faili, {versions
 b3inqwbr	Bandika msimbo huu kwa wakala wako
 b3seg6c4	Jukumu lako la OwnWing halijumuishi faili zilizoshirikiwa.
 b45mwtu5	Mpe siri
+b4n4s5vk	Files imekataa nenosiri la programu la Mac hii. Toka kisha uingie tena kwenye Mipangilio.
 b4oaluf6	Soma kila kitu upya
 b4v6ezws	Upeo wa herufi {n}
 b54tvlve	Haijahifadhiwa nakala rudufu
@@ -1042,6 +1055,7 @@ ben3ibh3	Imerejeshwa {single, select, yes {"{name}" kwenda {folder}} other {{cou
 beopdmfr	Hakuna picha bado. Washa Nakala rudufu kwenye iPhone yako, au ongeza baadhi kwenye folda ya maktaba yako, nazo zitaonekana hapa.
 bepcsxuu	Inaandaa video hii kwa kivinjari chako…
 bfhzlanm	Programu
+bfl27t4f	Fungua kwenye File Explorer
 bfvxgysl	Inahifadhi
 bfzj3d24	{files} kwenye faili, {trash} kwenye tupio
 bgfrjmvw	Mchana mwema, {name}
@@ -1075,6 +1089,7 @@ bnphtz7j	Rekebisha nguvu
 bo3qwrnv	Inaonyeshwa mara moja. Iweke kwenye .env ya programu.
 bo4s3bvz	Badilisha siri ya mteja?
 bogyr3n6	tafsiri, eneo, mkoa, Kiingereza, Kifaransa, Kiarabu
+bp6nsml5	Anza na Windows
 bp6utfqe	Ingia kwa {unlock}
 bpfcvur2	Arifa, {count} ambazo hujasoma
 bpslsfdl	Kiungo kipya cha kuingia
@@ -1131,6 +1146,7 @@ bzo4uot3	Kwenye proksi yako
 bztdop2f	Lebo
 c23gndmy	Marudio
 c2emhtnb	{passkeys, plural, one {# ufunguo wa kupita} other {# funguo za kupita}} · {mfa, select, yes {misimbo ya hatua mbili imewashwa} other {hakuna misimbo ya hatua mbili}} · {devices, plural, one {# kifaa kilichoingia} other {# vifaa vilivyoingia}}{link, select, yes { · kiungo cha kuingia kinasubiri (hadi {until})} other {}}
+c2sixymh	Unganisha OwnWing Drive inapoanza
 c3a5map4	Mapendekezo
 c3ehpzsm	Weka nyota kwenye faili au folda ili ibaki hapa.
 c3gp63uv	Kagua moja moja · {count} zimewekewa lebo
@@ -1163,6 +1179,7 @@ cbimyy5b	Wasimamizi wote
 cbmhk63r	{place}, {count}
 ccekdqh6	Siri mpya
 cckwf2yz	Ondoa {name} kabisa
+ccxzfbal	OwnWing Drive huingia kwenye Files kwa nenosiri lake la programu, lenye jina la Mac hii. Kutoka huliondoa.
 cd4pw2uv	Kipindi chako cha Photos kimeisha. Ingia tena ili uendelee kuhifadhi nakala.
 cdr3qb7o	Kumbukumbu yao iko kwenye folda {folder}, ndani ya kumbukumbu ya OwnWing.
 cdtywjt5	Laha
@@ -1180,6 +1197,7 @@ cfhecvrk	{apps} haikujibu sasa hivi, kwa hiyo jumla haijumuishi.
 cfkop6y4	Washa
 cfl556wx	Chagua faili
 cfmzu2te	Linda {host}
+cfoomumv	Ingia kwa OwnWing ili kuona diski yako ya Files kwenye File Explorer.
 cfzfhqrq	Chagua angalau programu moja.
 cg2kydck	Imetoka kwenye simu
 cgac7lzx	Ongeza akaunti nyingine
@@ -1298,6 +1316,7 @@ dc7ftjh7	{actor} amethibitisha kwa nambari ya siri kwenye simu
 dca3xqcq	Utafutaji na AI umezimwa
 dd65ksns	Mpya
 ddma2mfc	Iliyotangulia au inayofuata
+de33ho66	Faili zako hufunguka kupitia mtandao kwenye Finder, chini ya Maeneo; hakuna kinachohifadhiwa kwenye Mac hii.
 deaovnwa	wasifu
 depyztmt	Thanksgiving
 df3g5vwm	Ghairi
@@ -1371,6 +1390,7 @@ dsjomn7m	Futa kabisa
 dsldk7lr	Hati iliyoskaniwa
 dsnhb6v4	Imefutwa
 dsrwvegd	Piga Picha
+dss7bcqh	Imeunganishwa kama {username}
 dsylues7	Taarifa
 dt24u47n	Faili za kawaida: zana nyingine yoyote kwenye seva yako inaziona vilevile.
 dtmmgp4h	Hakuna kinachoweza kuachiliwa sasa hivi.
@@ -1414,6 +1434,7 @@ e7ax4poy	Picha ambazo nakala ya simu yako inatuma huenda kwenye maktaba ya famil
 e7darhbe	chagua albamu au picha kadhaa za kushiriki
 e7esejwe	Hakuna cha kubadilisha.
 e7nuaihd	Kitabu cha Anwani
+e7xtyofe	Anwani ya Files lazima ianze na https://
 e7yvawwp	Inakagua na seva yako
 ea4mztg4	Inatumika kwenye {devices}
 ea6hqeyf	Siwezi kupata {host}. Angalia anwani, na kama iPhone hii inaweza kufikia seva yako.
@@ -1422,7 +1443,9 @@ eabzl5if	Ongeza mtu
 eajwmcyq	Kila kitu kwenye tupio kinafutwa kabisa kutoka kwenye seva yako. Photos haiwezi kuvirejesha baadaye.
 eavpzeyj	Anwani zisizozidi kumi.
 eax7fz6u	Chagua angalau kitu kimoja ambacho jukumu hili linaweza kufanya.
+eb6cuutx	Kila kivinjari, kila iPhone, iPad au simu ya Android yenye programu ya OwnWing, na kila kompyuta yenye OwnWing Drive iliyoingia kama wewe.
 ebmj5bty	Hamisha kwenye tupio
+ec26juod	Ingia kwa OwnWing
 ec27agx3	Ulitengenezwa
 ec2znmac	Endelea na hifadhi nakala
 ec3fqx7h	Akaunti ya {name}
@@ -1538,6 +1561,7 @@ ewnkr34y	historia
 ewqkhrx6	Kumbukumbu huonekana maktaba inavyojaa: safari zinahitaji picha zenye mahali, matukio yanahitaji modeli ya utafutaji.
 ewrrga6c	Picha zinazofanana na hii, ya karibu zaidi kwanza.
 exgeuunw	Jukumu lako la OwnWing halijumuishi diski yako mwenyewe, na kushiriki kunakuja katika toleo lijalo la Files. Muulize msimamizi akupe jukumu la “Own drive”.
+exolmf6g	Anwani unayoingia nayo kwenye kivinjari. Kivinjari chako kitafunguka ili uingie; kisha OwnWing Drive itatengeneza nenosiri lake la programu kwa Files.
 exr4lhe6	Nenda kwa mwezi
 exu4qcin	Rangi ya maandishi
 ey2bz3ne	{count, plural, one {# picha imehifadhiwa kumbukumbu} other {# picha zimehifadhiwa kumbukumbu}}
@@ -1739,6 +1763,7 @@ gifowlle	Zinaondoka kwenye maktaba na folda zao kwenye seva yako. Faili huhifadh
 gil7opaa	Chagua mtu kutoka orodha.
 git2vftg	Vinjari
 giutawnf	Orodha ya familia inaonekana kwa kila mtu nyumbani.
+gizechaw	Herufi ya diski
 gj3hjt5f	Otomatiki imewashwa
 gj4ue2xe	Pakua (D)
 gjcvmb3n	{browser} kwenye {device}
@@ -1909,12 +1934,14 @@ htftprfu	Albamu zilizoshirikiwa
 hu754wv2	Hakuna mawakala waliounganishwa.
 huav65jt	Badilisha {app}
 huczwlds	Madokezo na folda zake zinaenda kwenye tupio.
+huf7afxv	Diski itaondolewa kutoka Finder na nenosiri la programu la Mac hii litafutwa.
 hugngxtc	Imepotea sasa
 hugt66fm	Ongeza Akaunti
 hukcfvgk	Tafuta madokezo yote
 hulnfch6	Mwonekano wa picha
 hulx4hb7	Weka faili za faragha nyuma ya {biometry}
 huol7xna	Imerejeshwa kwenye folda yake
+hut2qrx3	Programu ya OwnWing kwenye kila iPhone, iPad au simu ya Android ambayo kufuli yake (Face ID, Touch ID au alama ya kidole) imewekwa kwenye programu, na OwnWing Drive kwenye kila kompyuta.
 hvegsqdf	Tukio hili tu
 hvsdo6bs	{photos} zimerejeshwa kwenye folda zao
 hvzbriyk	{n, plural, one {Neno #} other {Maneno #}}
@@ -2096,6 +2123,7 @@ jdm6ndp3	Sawazisha na Programu za Android
 jdynhu4x	Toka
 je24e4f4	Hakuna kifaa kama hicho.
 je4vxfmu	Ufunguo wa kusaini
+jep4shgx	Hujaingia
 jf2f4k3r	Julai 2019
 jfba7b4f	Programu inazotoa
 jfbzvrzb	Pakua folda hii (ZIP)
@@ -2114,6 +2142,7 @@ jgyzsdwr	Akaunti ya OwnWing
 jhbgnovk	Tafuta
 jhitvpkb	Imeunganishwa na {name}
 jhokmxzw	Marekani
+jiaeqct5	Umetoka. Ingia tena kwenye Mipangilio.
 jicaallz	OwnWing haiwezi kuongeza kwenye picha zako. Iruhusu kwenye Mipangilio › OwnWing › Photos.
 jicf5dfo	Ondoa kwenye Vipendwa
 jihoihlx	Rejesha
@@ -2159,6 +2188,7 @@ jq4njc7v	Ufute “{name}” kabisa?
 jq4wdnk7	Hakuna mtu mwingine hapa bado.
 jqdi4qon	Faili zilizo juu ya My Drive na kwenye Vipakuliwa, pamoja na folda zinazoonekana kuwa zao.
 jqics2l6	mmiliki
+jqkpjbt6	Windows hufungua faili hadi 50 MB kwenye diski hii.
 jr3eznre	Kivuli
 jrf6wkjs	Inasubiri muunganisho
 jrixc7kt	Skrini hii ni kubwa mno.
@@ -2168,6 +2198,7 @@ jsltwxtz	Nakala rudufu inasubiri hadi kuwe na nafasi. Fungua nafasi kwenye seva 
 jsvxb2jc	Hifadhi kama PDF
 jtb3f4ha	{actor} hakuunganisha {name}
 jtbkxvcz	Nafasi yako inakwenda wapi
+jtimxuii	Anwani hiyo si OwnWing.
 jtvdn4mh	Jukumu lisilojulikana kwa {app}.
 ju2hvpvb	Wingu lako binafsi linalojiendesha. Tengeneza akaunti ya mmiliki kwanza; utawaongeza wanafamilia wengine baadaye kutoka Watu.
 julfizmi	Bure kwenye seva
@@ -2231,6 +2262,7 @@ kak6ebwq	Hakuna mtu mwingine aliyefungua Files bado. Watu huonekana hapa mara tu
 kalykrpe	Kwa kila programu ya OwnWing, hapa na kwenye iPhone yako. Otomatiki hufuata kifaa.
 karpuaft	{size} zimebaki
 kasiw2vx	Hakuna madokezo yaliyofungwa
+kauoyxv2	Unaweza kufunga dirisha hili. OwnWing Drive inaunganisha faili zako.
 kavublct	Andika kitu kwanza.
 kbfahnst	Kipengee hakipo tena hapa
 kby5dcuh	{n, plural, one {Saa # kabla} other {Saa # kabla}}
@@ -2247,6 +2279,7 @@ kdvkheeh	Hifadhi kwenye Photos
 kezjkbco	Siku ya Jamhuri
 kf6furgt	Kumbukumbu: {folder}
 kfcmnprb	ya {quota}
+kfht5b5t	Fungua Files kwenye wavuti
 kfpgp7j2	Ufute kila kilichomo kwenye tupio kabisa?
 kfq4zzrb	Wanachoweza kufanya
 kfqtocxk	Utupe tupio?
@@ -2260,6 +2293,7 @@ kh6c2jg7	Shiriki…
 kh6vtanq	Hakuna maneno kwenye faili hii ya kufupisha.
 khcqjupq	Imezimwa: hakuna anayeweza kuingia ndani yake, na kila mtu ndani yake anatolewa. Tayari kwa kila mtu: inaweka vitu vya kila mtu tofauti; ikiwa imezimwa, mmiliki pekee ndiye anayeweza kuitumia.
 khri7v34	Hifadhi: {figures}
+khroi7h2	Anwani ya OwnWing
 kijqg3tp	Evernote
 kiv3nvhb	Huna Kalenda, Vikumbusho wala Anwani.
 kjeqau7x	Usitishe akaunti ya {name}?
@@ -2451,6 +2485,7 @@ lwwzqptp	Programu nyingine za vikumbusho
 lx3ulmnw	Mpangilio uliowekwa wa {app}: unakuja na programu na hauwezi kubadilishwa.
 lx4gc2um	hati ya utambulisho (“{word}”)
 lx77p63f	pejja
+lxtl77vq	Andika anwani unayoingia nayo kwenye kivinjari, kama ownwing.example.com.
 lxutp2q7	Mitandao ya kijamii na gumzo
 lxuycflq	Kile programu inachosoma ili kuingiza watu kwa OwnWing, na ufunguo wa umma inaokagua nao kila tokeni.
 ly7l7kid	OwnWing · ya faragha kwa seva yako
@@ -2536,6 +2571,7 @@ mm65qcvp	{kind} · {type}
 mm7xxkco	Tangu {date} · bado haijatumika
 mmao7aal	Kamwe
 mmecrtru	Msimamizi wa OwnWing
+mmjljon2	Diski
 mmt5tccd	Nakala rudufu husimama yenyewe seva inapokaribia kujaa, au nafasi ya nakala rudufu ya maktaba hii inapomalizika.
 mn35dota	Shughuli ya nani
 mnamdtl3	Wanaweza kufanya nini katika kila programu. Kikundi kinaweza kutoa zaidi.
@@ -2800,10 +2836,12 @@ ogylp75s	Badala ya kuandika nambari yako ya siri ya OwnWing. Inabaki kwenye iPho
 ohbzi5la	Kwenye iPhone hii tangu
 ohghfaz3	Tarehe kutoka kamera
 ohmeouas	Hifadhi kama
+ohwnzp6a	Kila simu, iPad au kompyuta ni kipindi chake, kinachoorodheshwa kwenye ukurasa wa akaunti ya mtu husika.
 ohwozcgo	Madokezo yote
 oi3yeand	Panga zilizo mpya
 oiacfz2v	Kila picha kwenye safu, katika umbo lake
 oibb5nyo	Inaunganisha…
+oiehgd7x	OwnWing haikukubali nenosiri la PC hii. Toka kisha uingie tena.
 oigpmktx	Mwasiliani huyo hayupo hapa tena.
 oih7ifqe	Nakili njia
 oje7dhe6	Badilisha jina la folda
@@ -2828,6 +2866,7 @@ ondagbaa	Orodha ya kukagua
 onsohr3k	Imesimamishwa: hawawezi kuingia, na kila kifaa chao kimetolewa. Data yao inabaki.
 oo3ojcq3	Baadaye
 ooloohza	Eneo hili
+oopansdg	Faili kubwa
 op4jhadu	Kodi
 op5ju4rq	Onyesha zilizofichwa
 opkie4w3	Weka iPhone au Mac
@@ -2835,6 +2874,7 @@ opldt5zq	“{query}”
 oprlhrcr	Maandishi si UTF-8.
 oqb7ch26	Ondoa nenosiri
 oqtttcnq	Rudia
+oqyfd4al	OwnWing haikukubali kuingia; jaribu tena.
 oqypf5u3	Kwanza, Mwisho
 or2yjgu6	Baadhi ya anwani zinaonekana kuwa mtu mmoja. Zipitie na uunganishe zinazofanana.
 or5i6omd	tovuti
@@ -2911,6 +2951,7 @@ pbblmhfp	Hii ni kubwa mno.
 pblldsbf	Siku ya Taifa ya Uhispania
 pboyegxu	{photos} zenye eneo
 pbpjh5e4	Jiandikishe kwenye Kalenda…
+pbrz6icl	Anwani huanza na https://, kama https://ownwing.example.com.
 pc56suw4	Visakinishi vya zamani
 pc5cydsf	Fungua kumbukumbu
 pcabdaz2	Arifa
@@ -2941,6 +2982,7 @@ pgy2vspe	Imezimwa: hakuna anayeingia, hata akiwa ameingia.
 ph5hzowx	Toka kila mahali sasa
 phng2f5p	Imerejesha {restored, plural, one {# kipengee} other {# vipengee}}
 pi2invmw	Nafasi inayotumiwa na Photos
+picaqo5p	Mipangilio…
 piokj33v	Ufaransa
 pipsva5m	Vipendwa
 pj6bsogu	Wakala huyu ameunganishwa kwenye akaunti ya mtu mwingine. Mwunganishe tena kutoka kwenye kompyuta yako mwenyewe.
@@ -2964,6 +3006,7 @@ po5k3szn	Madokezo yanaonyeshwa kama
 pogxebr3	Majina na maneno kwenye hifadhi yako
 pooam5d4	Imefutwa {single, select, yes {"{name}"} other {{count, plural, one {# kipengee} other {# vipengee}}}}
 pophqwet	picha halisi ambayo taarifa zake za kamera ziliondolewa
+potm34kq	Hakuna muunganisho wa mtandao.
 poxw6325	Kalenda zangu
 pp567566	Imeshindwa kuhifadhi. Maandishi yako bado yapo hapa.
 ppcum5a7	Acha kufuatilia “{name}”?
@@ -2973,6 +3016,7 @@ ppkjzxd5	Nitakuwepo
 pq4qbnbq	{count, plural, one {Picha # haiko faragha tena} other {Picha # hazi faragha tena}}
 pretkqrw	Mabadiliko yanawatoa kwenye programu yanazogusa; wanaingia tena kwa kile walicho nacho sasa.
 prhfejhz	Nakili anwani
+prq27ddf	Ondoka kwenye OwnWing Drive
 ps4h3s4n	Kiungo hiki kimeisha muda
 ps4sgjgf	Picha katika albamu zilizochaguliwa pekee ndizo huhifadhiwa nakala rudufu.
 psafzwsi	Files · pamoja na OwnWing
@@ -3256,6 +3300,7 @@ rrivdwum	Hiyo ni folda; ipakue kama ZIP.
 rrqbxz36	Kadi ya kwanza itabaki na kila sehemu ya nyingine; nyingine zitafutwa.
 rrr3qkkw	{n, plural, one {Video ya Live Photo # haipo kwenye seva yako} other {Video za Live Photos # hazipo kwenye seva yako}}
 rs2mfax4	{count, plural, one {Picha # imerudi maktabani} other {Picha # zimerudi maktabani}}
+rs3jdtgt	Umetoka kwenye PC hii, lakini OwnWing haikuweza kufikiwa. Futa nenosiri la PC hii katika OwnWing › Kuingia na usalama › Manenosiri ya programu.
 rsdg3icm	Hakuna kinachosubiri kwenye Za kukagua.
 rt23undz	Simu hii imetoka kwenye OwnWing. Ingia tena.
 rtar4n3a	Onyesha kwenye folda yake
@@ -3277,6 +3322,7 @@ rwub5az6	Badilisha kile {name} anachoweza kufanya
 rx2u5owl	Ongeza lebo, kisha Enter
 rxft2p3p	Kiungo cha matumizi moja kinamruhusu {name} kuchagua nambari mpya ya siri. Ile ya zamani inaendelea kufanya kazi hadi wakati huo, isipokuwa ukiwatoa nje.
 rxlk4cez	Inaandaa video…
+rxnanuad	Umeingia
 rxnik5zr	Kile unachoruhusu pekee; wewe unasimamia kuingia kwao.
 ry2hpigx	Hakuna programu
 ry6gtv4e	Utafutaji na AI
@@ -3300,6 +3346,7 @@ s57twjtw	Angalau herufi 8
 s5pppcmk	Huziwekea lebo mapema na kufungua orodha, ili uzikague kabla ya chochote kuhamishwa
 s62refta	Zaidi kwa {title}
 s65d2c4w	Picha zikishakuwa hapa, simu inaweza kuziachilia: kwenye programu ya OwnWing, Photos › Nakala rudufu › Fungua nafasi hufuta kwenye iPhone kile maktaba hii inachohifadhi, baada ya kukagua kila faili nayo. Zinabaki hapa; simu huziweka kwenye Iliyofutwa Hivi Karibuni kwa siku 30.
+s6nb3lhw	Haiwezi kufikia {host}.
 s6v5bk3w	Jibu lake halikutoka kwenye seva yako ya OwnWing, kwa hivyo Notes kiliipuuza. Anza tena kuanzia hapa.
 s6zaiq2x	Moja kwa kila kifaa. Kila moja huonyeshwa mara moja tu, unapolitengeneza; batilisha moja unapoacha kutumia kifaa hicho.
 s7gm5fsp	Upakiaji wa Files
@@ -3325,6 +3372,7 @@ sccq5nvk	{who} ameweka {item} kwenye tupio
 sci5als6	Toleo hilo halipo tena hapa.
 sclyatbz	Usihifadhi nakala ya hizi
 scqgecn6	Faili mpya na zilizobadilishwa hukusanywa zenyewe; uchanganuzi kamili huthibitisha kila kitu tena.
+scqut55c	Windows tayari ina muunganisho wa diski hii na vitambulisho vingine. Kwanza iondoe.
 scrd7kzv	Inafuta kutoka iPhone hii picha na video ambazo tayari ziko salama kwenye seva yako.
 scuqushc	Habari ya asubuhi
 scveufno	Tayari kwa kila mtu
@@ -3346,6 +3394,8 @@ sgc5o3k4	Mtu mwenye kiungo
 sgg53qug	{n, plural, one {Badiliko #} other {Mabadiliko #}} yanasubiri seva yako
 sgqapnml	Skrini ya Kufunga
 sgy5b3ok	{enter} {action} · {esc} ghairi
+sh27uxw7	OwnWing haikutuma msimbo.
+sh6utdlz	Fungua kwenye Finder
 she6rogd	Hakuna folda hapa.
 shl2vqxy	Jina la albamu
 shp27geh	Shiriki dokezo hili
@@ -3410,6 +3460,7 @@ swwvc3dt	Photos haikuweza kuanzisha kipindi chako
 sx26iok3	Folda hii inasimamiwa na programu yake. Unaweza kufungua na kupakua faili zake hapa; zibadilishe kwenye programu.
 sx5d5psg	Ongeza kwenye Zilizo na nyota
 sxqviomk	Badilisha
+sxrdcyce	Ruhusu faili hadi 4 GB…
 sxzxnr5b	Vitabu vya Anwani
 sylugw4g	Unaweza kuona hiki lakini si kubadilisha.
 synsubca	Funga (Esc)
@@ -3541,6 +3592,7 @@ u2ksbmqj	ufunguo wa kufikia
 u2oe33hb	Hifadhi
 u2r2bnl7	Hivi viko kwenye iPhone yako lakini havimo tena kwenye OwnWing Photos: viko kwenye pipa la taka la OwnWing Photos, au vimefutwa. Kufungua nafasi hakuvigusi.
 u2rs3pcw	Kiungo
+u2sxepk2	Ingia…
 u323bzms	Mkataba
 u36c5nbg	{name} sasa anaweza kutumia programu zako
 u3prdzyg	Historia ya matoleo
@@ -3630,6 +3682,7 @@ uq2gzlyf	Katika Files tangu
 uq3bt4zb	Hakuna matokeo
 uqaqjjdg	Face ID, Touch ID au Optic ID haijawekwa kwenye iPhone hii.
 uqbpy7ny	Ikiwa seva yako huhifadhi nakala za maktaba, bado zinaweza kuwa na faili hizi.
+uqmbv4ov	Maliza kuingia kwenye kivinjari chako.
 uqonbdj6	Chaguo lililowekwa awali la {app}: linakuja na programu na haliwezi kubadilishwa.
 uqsnbmba	Funga ukaguzi
 uqsogpmq	Imefungwa
@@ -3666,6 +3719,7 @@ uxgmxtvn	Kahawia
 uxrhgzfz	Kadi zinazofanana na mtu yuleyule.
 uxu2e3qp	Iftar kwa bibi, Rabat
 uxwkno5l	Hariri tukio
+uy2hjoed	Toka…
 uy6enykk	Mapendekezo hayahamishi faili kwenye Vault.
 uy6ucdxx	Ondoa lebo
 uyb7ack7	OwnWing kwenye Safari
@@ -3756,6 +3810,7 @@ vohhet2j	Picha · {size}
 voxbhrzd	{actor} amethibitisha kwa kuingia kwa haraka kwenye simu
 voxsq6l3	Hakuna dokezo lenye maneno haya. Jaribu machache, au tahajia nyingine.
 vpa57vxz	Chagua picha
+vpcq4m2l	Umeingia kama
 vpd6tcji	Files
 vpe4gx6p	Maandishi yaliyopatikana kwa OCR: utafutaji unapata maneno yake.
 vq333tkk	Imefichwa kutoka maktaba
@@ -3893,7 +3948,9 @@ wofl64ef	Mtumie kiungo hiki ili aweke kuingia kwake. Kinafanya kazi mara moja, k
 woiyqtzt	Wakala amesajiliwa: {name}
 wozqixxy	{count, plural, one {Picha zilizofutwa huhifadhiwa siku #} other {Picha zilizofutwa huhifadhiwa siku #}}
 wpg4mniy	Juneteenth
+wpnvdqw3	Finder haikuweza kuunganisha diski kwenye {host} (hitilafu {code}). Ikiwa usakinishaji wako unatumia cheti chake, Mac hii lazima kwanza iamini cheti hicho.
 wpqedyuh	Nambari mpya ya siri
+wpzhlvjn	Windows haiwezi kufungua diski. Huenda huduma ya WebClient haifanyi kazi, au Windows haiamini cheti cha OwnWing hii. Mwongozo wa kompyuta wa OwnWing unaeleza jinsi (Cheti cha usakinishaji wako).
 wq3pwlmm	Nafasi iliyobaki ni {percent}% tu.
 wq3xppmh	Endeleza akaunti kwanza.
 wqcdwc4c	GB
@@ -3935,6 +3992,7 @@ x25p6gpw	Madokezo na folda ambazo wengine wanashiriki nawe zinaonekana hapa.
 x26w5mvr	Imeshindwa kufungua hii
 x2a4vwkh	Mtu yule yule
 x2bzonn6	Maliza Kurudia
+x2gfsubx	Mipangilio ya OwnWing Drive
 x2i7367q	Kipanga
 x2pt7yi2	Anwani za OwnWing
 x2um4rw2	Futa Tukio
@@ -4142,6 +4200,7 @@ ym4j4u42	Hakuna vikundi
 ym6w7bdd	Hakuna cha hivi karibuni
 ymillfro	Zima misimbo yao ya hatua mbili
 ymlshkzt	Inatafuta…
+yn42zkeq	Ingia kwenye OwnWing Drive
 ynilifrs	Inafuta data yao…
 ynqtwfye	Zungusha
 yoas7rfm	Ondoa
@@ -4159,6 +4218,7 @@ yrmiyela	Madokezo mapya yaliyotengenezwa hapa yanabaki humu.
 yrqnr5mo	Faili ni kubwa mno kuhakikiwa; ipakue.
 yryhoaan	Dhibiti Passkeys kwenye Kivinjari
 ysqhsdpu	Futa kikumbusho
+ysydywhq	Ungependa kutoka kwenye OwnWing Drive?
 ytbpkdlh	Inafungua PDF…
 ytllwiap	Folda
 ytscba4x	Fungua kumbukumbu →
@@ -4205,6 +4265,7 @@ z4y7hfib	Mawasilisho
 z52el5n3	{photos} zimefutwa kabisa
 z54hrzkb	Ilichukua muda mrefu, au ilianzishwa kwenye kichupo au kivinjari kingine. Anza upya kutoka hapa.
 z5uslvpn	Files {n, plural, one {# kipengee} other {# vipengee}}.zip
+z62jtj2d	Programu za OwnWing
 z6cs6obc	{what} kwenye seva kimebadilika; pakia upya.
 z6gs3blj	Soma na Andika
 z6nqj3jo	Hamisha (.ics)

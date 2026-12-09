@@ -59,9 +59,10 @@ pub fn session(st: &AppState, headers: &HeaderMap) -> Option<(Session, User)> {
     Some((sess, user))
 }
 
-/// Who is calling an account or admin route: a browser session, or the phone (`Authorization:
-/// Bearer <access token>`). `fresh`: they proved who they are in the last half hour (a browser), or
-/// the phone sent a step-up token of its own session (`X-OwnWing-Step-Up`, Face ID with its key).
+/// Who is calling an account or admin route: a browser session, or a native app (`Authorization:
+/// Bearer <access token>`). `fresh`: they proved who they are in the last half hour (a browser) or
+/// signed OwnWing Drive in during the last two minutes, or the phone sent a step-up token of its
+/// own session (`X-OwnWing-Step-Up`, Face ID with its key).
 pub struct Caller {
     pub user: User,
     pub fresh: bool,
@@ -89,7 +90,10 @@ pub fn caller(st: &AppState, headers: &HeaderMap) -> Option<Caller> {
         let a = st.oidc.access(tok).filter(|a| st.apps.get(&a.client).is_some_and(|x| x.kind == AppKind::Native))?;
         let dev = st.devices.alive(a.sid.strip_prefix("d_")?).filter(|d| d.sub == a.sub)?;
         let user = st.users.get(&dev.sub).filter(User::active)?;
-        let fresh = headers.get("x-ownwing-step-up").and_then(|v| v.to_str().ok()).is_some_and(|t| crate::flows::step_up_ok(st, t, crate::flows::OWNWING_ID_AUDIENCE, &a.sid, &user.sub, FRESH_STEP_UP_S));
+        // fresh: a step-up of its own session (the phone's Face ID key); OwnWing Drive, which has no
+        // step-up, a sign-in moments ago (it asks for one, `max_age=0`, to make its app password)
+        let fresh = (a.client == crate::applications::DRIVE && now_s() - a.auth_time <= FRESH_STEP_UP_S)
+            || headers.get("x-ownwing-step-up").and_then(|v| v.to_str().ok()).is_some_and(|t| crate::flows::step_up_ok(st, t, crate::flows::OWNWING_ID_AUDIENCE, &a.sid, &user.sub, FRESH_STEP_UP_S));
         return Some(Caller { user, fresh, sid: Some(a.sid), auth_time: a.auth_time });
     }
     let (sess, user) = session(st, headers)?;

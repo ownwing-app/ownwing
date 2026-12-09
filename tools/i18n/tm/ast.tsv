@@ -138,6 +138,7 @@
 2xz2ivx4	{total} fotos y vídeos: {trash} na papelera, {rest} borraes
 2ycdccty	Amosando
 2yg3xidz	Prioridá
+2ynxb6ki	La to direición d'OwnWing: la que usas pa aniciar sesión, como https://ownwing.example.com.
 2ypwcc6f	Token d'aniciu de sesión
 2yqrfh7w	{n, plural, one {# foto archivada} other {# fotos archivaes}}
 2z2gbofl	Desconeutáu · anovao {time}
@@ -292,6 +293,7 @@
 3zmkf3xw	Amestar un nome
 42porwll	{files} · {size}
 42r4jijf	Quitar {name}
+43gt6f4w	Configuración de OwnWing Drive
 43r452yk	El certificáu propiu del to sirvidor
 43roflqg	Entá nun hai álbumes
 43roqols	Cerrar sesión nesti navegador
@@ -429,6 +431,7 @@
 52yyi7ec	La so respuesta nun vieno del to sirvidor d'OwnWing, asina que Photos la ignoró. Comienza de nuevo desde equí.
 532fsp2o	{actor} configuró la confirmación con buella dixital nun teléfonu
 53oe32xx	Borrando…
+54ftzxi4	Abrir al aniciar sesión
 54io4jtg	A la to solicitú de ficheros «{folder}»
 54xzetzi	{who} creó un enllaz a {item}
 5536nz7z	Esportar contautu
@@ -497,6 +500,7 @@
 5khfwtdj	Amiesta la direción d'esti servidor en Configuración.
 5khkhgpq	Marcar como privada
 5ktyo6zz	Entá nada privao. Photos marca los documentos d''identidá y les tarxetes que llee; pue marcar cualquier semeya dende los sos detalles.
+5l4ds46l	Zarra esta ventana y escoyi Aniciar sesión con OwnWing otra vez.
 5lezwsnu	{actor} cambió la cuenta de {subject}
 5lfewmdj	ZIP
 5luw4av3	Iconos
@@ -602,6 +606,7 @@
 6aiy3czv	Abrir Mi unidá
 6ajxjq74	El códigu de 6 díxitos de la to aplicación autenticadora pa OwnWing.
 6ak23s4d	anicia sesión primero
+6aog6xuu	{device} · OwnWing Drive
 6aqr5h44	Activar {method}
 6bagudt6	Nun se permite
 6bakgdp5	{count, plural, one {# foto movida a la biblioteca familiar} other {# fotos movidas a la biblioteca familiar}}
@@ -685,6 +690,7 @@
 6td7ihas	Nada equí
 6tgk4kpb	Executando
 6tlmjecq	Nun asisto
+6tmhgnuf	Windows abre ficheros de hasta 4 GB nesta unidá.
 6tru3z2f	Reintentar too
 6tv7g7ji	Auto afita los puntos negru y blancu y los medios tonos d''esta foto. Calca Auto otra vez pa desactivalo.
 6twfzxpq	amestar cumpleaños
@@ -754,6 +760,7 @@
 7bd5v4yq	Esa xuba yá nun ta equí; empiézala de nuevu.
 7bk74osm	Solo ficheros compartíos
 7bp37i45	Si iCloud Photos ta activáu, tamién se quiten d’iCloud y de los tos otros preseos.
+7byah6sq	L'anicio de sesión nun coincidió; inténtalo otra vez.
 7cc6pdq5	Ponle nome a la aplicación.
 7ckz4xsh	Igual que iPhone sigue la llingua que configuraste pa OwnWing en Configuración d'iOS. Igual que la mio cuenta d'OwnWing fala la llingua que escoyiste pa la cuenta, asina que esti iPhone y la web coincidin.
 7cp6n2hi	Escaecer esti iPhone en OwnWing Photos
@@ -956,7 +963,9 @@ ar3czxzl	Documentu fiscal
 arfsqp7n	Cuentes nesti iPhone
 aryhnehc	OwnWing ta bloquiáu
 asekzrr5	Contratos
+asep4vw3	Zarra esta ventana y escoyi Aniciar sesión otra vez dende'l iconu de OwnWing Drive.
 at7b2l7u	Axustes · {app}
+atkmx74n	Files nun ta activu pa la to cuenta.
 atnii6zt	{title} · Files
 atrs2fta	La mesma cuenta nun restolador en {host}: los sos sitios y les claves de pasu nueves.
 atyrqlut	Pidi al to alministrador d'OwnWing que te dea {app}.
@@ -971,6 +980,7 @@ avehv47q	Renomáu
 averhosz	Nun ye privada
 aveyufi2	OwnWing nun puede dicir agora mesmo.
 avi3zxqv	¿Facer copia de seguridá de les fotos d'esti iPhone?
+avjwjxzt	Esa lletra d'unidá yá ta en usu. Escoyi otra en Configuración.
 avynvijp	Restaurar esta versión
 aw4ld7i5	Les coincidencies más bones
 aw7y3l5q	¿Revocar toles contraseñes d'aplicaciones?
@@ -984,7 +994,9 @@ axesnhgp	Permite l'accesu a les tos fotos pa faer copies de seguridá.
 axeuxpqd	nome de WhatsApp
 axubrg7b	Cada semeya va a la carpeta del so añu (y del mes, en Cámara), como la clasificaría'l clasificador.
 axznvz7v	Reanudar a {name}
+ayarnnsd	OwnWing Drive pa Windows funciona en Windows 10 o más nuevu.
 ayb55ssp	Últimos 7 díes
+ayd5hfp6	Nun se pue acceder a la to unidá
 aydk5hwb	El tema claru o escuru y el to idioma se configuren una sola vez na cuenta de OwnWing, pa toes les aplicaciones.
 ays7obw4	Día de la Independencia
 az3uxoo3	Descarga un perfil con una contraseña d'aplicación nueva. En un iPhone, abre Configuración › Perfil descargáu; nun Mac, Configuración del sistema › Privacidá y seguridá › Perfiles. Quitar el perfil para la sincronización.
@@ -1004,6 +1016,7 @@ b32mw63u	{notes} en notes, {attachments} en imaxes y ficheros, {versions} en ver
 b3inqwbr	Apega esti códigu nel to agente
 b3seg6c4	El to rol en OwnWing nun incluye ficheros compartíos.
 b45mwtu5	Dar un secretu
+b4n4s5vk	Files refugó la contraseña d'aplicación d'esti Mac. Zarra la sesión y vuelvi a aniciala en Configuración.
 b4oaluf6	Volver a lleelo too
 b4v6ezws	Como muncho {n} caracteres
 b54tvlve	Ensin copia de seguridá
@@ -1042,6 +1055,7 @@ ben3ibh3	Restaurao {single, select, yes {"{name}" a {folder}} other {{count, plu
 beopdmfr	Entá nun hai semeyes. Activa la copia nel to iPhone, o amiesta delles na carpeta de la biblioteca, y apaecen equí.
 bepcsxuu	Preparando esti vídeu pa'l to navegador…
 bfhzlanm	Una aplicación
+bfl27t4f	Abrir en Explorador de ficheros
 bfvxgysl	Guardando
 bfzj3d24	{files} en ficheros, {trash} na papelera
 bgfrjmvw	Bona tarde, {name}
@@ -1075,6 +1089,7 @@ bnphtz7j	Axustar la intensidá
 bo3qwrnv	Amuésase una sola vez. Mételo nel .env de la aplicación.
 bo4s3bvz	¿Sustituir el secretu de cliente?
 bogyr3n6	traducción, configuración rexonal, rexón, inglés, francés, árabe
+bp6nsml5	Aniciar con Windows
 bp6utfqe	Inicia sesión con {unlock}
 bpfcvur2	Notificaciones, {count} sin lleer
 bpslsfdl	Enllaz nuevu d'inicio de sesión
@@ -1131,6 +1146,7 @@ bzo4uot3	En el to proxy
 bztdop2f	Etiqueta
 c23gndmy	Frecuencia
 c2emhtnb	{passkeys, plural, one {# clave d'accesu} other {# claves d'accesu}} · {mfa, select, yes {códigos de dos pasos activos} other {ensin códigos de dos pasos}} · {devices, plural, one {# preséu con sesión} other {# preseos con sesión}}{link, select, yes { · hai un enllaz d'aniciu de sesión esperando (hasta {until})} other {}}
+c2sixymh	Conectar al aniciar OwnWing Drive
 c3a5map4	Suxerencies
 c3ehpzsm	Marca con estrella un ficheru o carpeta pa caltenelos equí.
 c3gp63uv	Revisar una a una · {count} etiquetaes
@@ -1163,6 +1179,7 @@ cbimyy5b	Tolos alministradores
 cbmhk63r	{place}, {count}
 ccekdqh6	Secretu nuevu
 cckwf2yz	Quitar a {name} pa siempre
+ccxzfbal	OwnWing Drive inicia sesión en Files cola so propia contraseña d'aplicación, col nome d'esti Mac. Zarrar sesión la revoca.
 cd4pw2uv	La sesión con Photos terminó. Volvi a iniciar sesión pa siguir faciendo copies de seguridá.
 cdr3qb7o	El so archivu ta na carpeta {folder}, dientro del archivu de OwnWing.
 cdtywjt5	Fueyes de cálculu
@@ -1180,6 +1197,7 @@ cfhecvrk	{apps} nun respondió agora mesmo, asina que'l total lo dexa fuera.
 cfkop6y4	Activar
 cfl556wx	Escoyer ficheros
 cfmzu2te	Protexer {host}
+cfoomumv	Anicia sesión con OwnWing pa ver l'unidá Files en Explorador de ficheros.
 cfzfhqrq	Escoyi polo menos una aplicación.
 cg2kydck	Sesión zarrada nel teléfonu
 cgac7lzx	Amestar otra cuenta
@@ -1298,6 +1316,7 @@ dc7ftjh7	{actor} confirmó con una contraseña nun teléfonu
 dca3xqcq	La búsqueda y la IA tán desactivaes
 dd65ksns	Nueva
 ddma2mfc	Anterior o siguiente
+de33ho66	Los tos ficheros s'abrin pola rede en Finder, en Ubicaciones; nun se guarda nada n'esti Mac.
 deaovnwa	perfil
 depyztmt	Día d'Acción de Gracies
 df3g5vwm	Cancelar
@@ -1371,6 +1390,7 @@ dsjomn7m	Borrar pa siempre
 dsldk7lr	Documentu escaneáu
 dsnhb6v4	Borrao
 dsrwvegd	Facer una semeya
+dss7bcqh	Conectáu como {username}
 dsylues7	Información
 dt24u47n	Ficheros planos: cualquier otra ferramienta del to servidor ve lo mesmo.
 dtmmgp4h	Agora mesmo nun se pue liberar espaciu.
@@ -1414,6 +1434,7 @@ e7ax4poy	Les fotos que la copia de seguridá del teléfonu manda a la biblioteca
 e7darhbe	escoyi un álbum o delles fotos pa compartir
 e7esejwe	Nun hai nada que cambiar.
 e7nuaihd	Llibreta de direiciones
+e7xtyofe	La direición de Files tien de dir por https://
 e7yvawwp	Comprobando col to servidor
 ea4mztg4	Usada en {devices}
 ea6hqeyf	Nun se pue atopar {host}. Comprueba la direción y que esti iPhone pueda algamar el to servidor.
@@ -1422,7 +1443,9 @@ eabzl5if	Amestar una persona
 eajwmcyq	Too lo que hai na papelera bórrase del to sirvidor pa siempres. Les fotos nun se puen recuperar dempués.
 eavpzeyj	Como muncho diez direiciones.
 eax7fz6u	Escoyi polo menos una cosa que pueda faer esti rol.
+eb6cuutx	Cada restolador, cada iPhone, iPad o teléfonu Android cola app d'OwnWing, y cada ordenador con OwnWing Drive que tea aniciada la sesión como tu.
 ebmj5bty	Mover a la papelera
+ec26juod	Aniciar sesión con OwnWing
 ec27agx3	Creada en
 ec2znmac	Reanudar la copia
 ec3fqx7h	La cuenta de {name}
@@ -1538,6 +1561,7 @@ ewnkr34y	historial
 ewqkhrx6	Los recuerdos aparecen según se llena la biblioteca: los viaxes precisen semeyes con sitiu, los momentos precisen el modelu de búsqueda.
 ewrrga6c	Fotos que paecen a esta, primero les más paecíes.
 exgeuunw	El to rol d'OwnWing nun incluye una unidá propia, y compartir llegará nuna versión posterior de Files. Pidi-y a un alministrador el rol «Unidá propia».
+exolmf6g	La direición na que tas aniciando sesión nun restolador. El restolador s'abre pa aniciar sesión; dempués OwnWing Drive crea la so propia contraseña d'aplicación pa Files.
 exr4lhe6	Dir a un mes
 exu4qcin	Color del testu
 ey2bz3ne	{count, plural, one {# semeya archivada} other {# semeyes archivaes}}
@@ -1739,6 +1763,7 @@ gifowlle	Salen de la biblioteca y de les sos carpetes nel sirvidor. Los ficheros
 gil7opaa	Esbilla a daquién de la llista.
 git2vftg	Esplorar
 giutawnf	Una llista familiar la ve toa la familia.
+gizechaw	Lletra d'unidá
 gj3hjt5f	Auto activáu
 gj4ue2xe	Descargar (D)
 gjcvmb3n	{browser} en {device}
@@ -1909,12 +1934,14 @@ htftprfu	Álbumes compartíos
 hu754wv2	Nun hai agentes conectaos.
 huav65jt	Cambiar {app}
 huczwlds	Les sos notes y carpetes van a la papelera.
+huf7afxv	La unidá desconectar de Finder y revocar la contraseña d'aplicación d'esti Mac.
 hugngxtc	Falta agora
 hugt66fm	Amestar cuenta
 hukcfvgk	Busca en toles notes
 hulnfch6	Vista de galería
 hulx4hb7	Caltién los ficheros privaos tres {biometry}
 huol7xna	Restaurada a'l so cartafueyu
+hut2qrx3	L'app d'OwnWing de cada iPhone, iPad o teléfonu Android, que tenga'l bloquéu (Face ID, Touch ID o buella) configuráu nel app, y OwnWing Drive de cada ordenador.
 hvegsqdf	Solo esti evento
 hvsdo6bs	{photos} restauraes a los sos cartafueyos
 hvzbriyk	{n, plural, one {# palabra} other {# pallabres}}
@@ -2096,6 +2123,7 @@ jdm6ndp3	Sincronizar con apps d'Android
 jdynhu4x	Cerrar sesión
 je24e4f4	Nun hai esi preséu.
 je4vxfmu	Clave de firma
+jep4shgx	Sesión non iniciada
 jf2f4k3r	xunetu 2019
 jfba7b4f	Aplicaciones que da
 jfbzvrzb	Descargar esta carpeta (ZIP)
@@ -2114,6 +2142,7 @@ jgyzsdwr	Cuenta de OwnWing
 jhbgnovk	Buscar
 jhitvpkb	Enllazáu con {name}
 jhokmxzw	Estaos Xuníos
+jiaeqct5	Tas con sesión zarrada. Vuelvi a aniciar sesión en Configuración.
 jicaallz	OwnWing nun puede añadir a les tos semeyes. Permítelo en Axustes › OwnWing › Photos.
 jicf5dfo	Quitar de favoritos
 jihoihlx	Devolver
@@ -2159,6 +2188,7 @@ jq4njc7v	¿Borrar “{name}” definitivamente?
 jq4wdnk7	Entá nun hai nadie más equí.
 jqdi4qon	Ficheros en lo más alto de Mi Drive y en Descargues, cola carpeta a la que paecen pertenecer.
 jqics2l6	propietariu
+jqkpjbt6	Windows abre ficheros de hasta 50 MB nesta unidá.
 jr3eznre	Sombra
 jrf6wkjs	Esperando una conexión
 jrixc7kt	Esta pantalla ye demasiao grande.
@@ -2168,6 +2198,7 @@ jsltwxtz	La copia espera hasta que haya espaciu. Libera algo nel to servidor o p
 jsvxb2jc	Guardar como PDF
 jtb3f4ha	{actor} nun conectó {name}
 jtbkxvcz	Adónde va'l to espaciu
+jtimxuii	Esa direición nun ye la d'un OwnWing.
 jtvdn4mh	Rol desconocíu pa {app}.
 ju2hvpvb	La to nube privada agentica. Crea primero la cuenta del dueñu; darréis d'anicio añadir el restu de la family dende Persones.
 julfizmi	Llibre nel sirvidor
@@ -2231,6 +2262,7 @@ kak6ebwq	Nadie más abrió Files entá. La xente aparez equí cuando inicie sesi
 kalykrpe	Pa toles aplicaciones OwnWing, equí y nel to iPhone. Automáticu sigue al preséu.
 karpuaft	Quedan {size}
 kasiw2vx	Nun hai notes bloquiaes
+kauoyxv2	Pues zarrar esta ventana. OwnWing Drive ta conectando los tos ficheros.
 kavublct	Primero escribi daqué.
 kbfahnst	Un elementu que yá nun ta
 kby5dcuh	{n, plural, one {# hora} other {# hores}} antes
@@ -2247,6 +2279,7 @@ kdvkheeh	Guardar en Photos
 kezjkbco	Día de la República
 kf6furgt	Archivu: {folder}
 kfcmnprb	de {quota}
+kfht5b5t	Abrir Files na web
 kfpgp7j2	¿Borrar de forma definitiva too lo de la papelera?
 kfq4zzrb	Qué puen faer
 kfqtocxk	¿Vaciar la papelera?
@@ -2260,6 +2293,7 @@ kh6c2jg7	Compartir…
 kh6vtanq	Nun hai pallabres nesti fichero pa resumir.
 khcqjupq	Desactivada: naide pue aniciar sesión nella, y toos los de dientro salen. Lista pa toos: mantién les cosas de cada persona separaes; desactivada, solo el dueñu pue usala.
 khri7v34	Almacenamientu: {figures}
+khroi7h2	Direición d'OwnWing
 kijqg3tp	Evernote
 kiv3nvhb	Nun tienes Calendariu, Recordatorios nin Contautos.
 kjeqau7x	¿Pausar la cuenta de {name}?
@@ -2451,6 +2485,7 @@ lwwzqptp	Otres aplicaciones de recordatorios
 lx3ulmnw	Un axuste preestablecíu de {app}: vien cola aplicación y nun se puede cambiar.
 lx4gc2um	un documentu d'identidá («{word}»)
 lx77p63f	busca
+lxtl77vq	Escribi la direición na que tas aniciando sesión nun restolador, como ownwing.example.com.
 lxutp2q7	Redes sociales y chat
 lxuycflq	Lo que lee una aplicación pa iniciar sesión a la xente con OwnWing, y la clave pública con que comprueba cada token.
 ly7l7kid	OwnWing · privada pal to sirvidor
@@ -2536,6 +2571,7 @@ mm65qcvp	{kind} · {type}
 mm7xxkco	Dende {date} · entá ensin usar
 mmao7aal	Nunca
 mmecrtru	Alministrador de OwnWing
+mmjljon2	Drive
 mmt5tccd	La copia pausa sola cuando el sirvidor ta casi llenu, o cuando s''acaba el espaciu de copia d''esta biblioteca.
 mn35dota	Actividá de quién
 mnamdtl3	Lo que pueden facer en cada aplicación. Un grupu puede dar más.
@@ -2800,10 +2836,12 @@ ogylp75s	En cuenta d'escribir el to códigu d'OwnWing. Caltiénse n'esti iPhone,
 ohbzi5la	N'esti iPhone dende
 ohghfaz3	Data de la cámara
 ohmeouas	Guardar como
+ohwnzp6a	Cada teléfonu, iPad u ordenador ye una sesión independiente, que s'amuesa na páxina de cuenta de la so persona.
 ohwozcgo	Toles notes
 oi3yeand	Ordenar lo nuevo
 oiacfz2v	Toles semeyes en filas, cada una col so formatu
 oibb5nyo	Conectando…
+oiehgd7x	OwnWing nun aceptó la contraseña d'esti PC. Zarra la sesión y vuelvi a aniciar.
 oigpmktx	Esi contautu yá nun ta equí.
 oih7ifqe	Copiar la ruta
 oje7dhe6	Renombrar carpeta
@@ -2828,6 +2866,7 @@ ondagbaa	Llista de comprobación
 onsohr3k	Pausáu: nun pueden iniciar sesión, y cierren la sesión en tolos sos preseos. Los sos datos quédense.
 oo3ojcq3	Más tarde
 ooloohza	Esta área
+oopansdg	Ficheros grandes
 op4jhadu	Impuestos
 op5ju4rq	Mostrar anubríes
 opkie4w3	Configurar un iPhone o un Mac
@@ -2835,6 +2874,7 @@ opldt5zq	“{query}”
 oprlhrcr	El testu nun ta en UTF-8.
 oqb7ch26	Quitar la contraseña
 oqtttcnq	Refacer
+oqyfd4al	OwnWing nun aceptó l'anicio de sesión; inténtalo otra vez.
 oqypf5u3	Nome, Apellíu
 or2yjgu6	Dellos contactos paecen la mesma persona. Revísalos y xunta lo que sía igual.
 or5i6omd	web
@@ -2911,6 +2951,7 @@ pbblmhfp	Esto ye demasiao grande.
 pblldsbf	Día Nacional d'España
 pboyegxu	{photos} con llugar
 pbpjh5e4	Suscribise a un calendariu…
+pbrz6icl	La direición empieza por https://, como https://ownwing.example.com.
 pc56suw4	Instaladores vieyos
 pc5cydsf	Abrir recuerdu
 pcabdaz2	Avisos
@@ -2941,6 +2982,7 @@ pgy2vspe	Desactivada: naide entra, ni siquiera con sesión iniciada.
 ph5hzowx	Cerrar sesión en too agora
 phng2f5p	Recuperaos {restored, plural, one {# elementu} other {# elementos}}
 pi2invmw	Espaciu que usa Photos
+picaqo5p	Configuración…
 piokj33v	Francia
 pipsva5m	Favoritos
 pj6bsogu	Esti agente ta conectáu a la cuenta d'otra persona. Conéctalo otra vez dende'l to ordenador.
@@ -2964,6 +3006,7 @@ po5k3szn	Les notes apaecen como
 pogxebr3	Nomes y pallabres na to unidá
 pooam5d4	Borráu {single, select, yes {"{name}"} other {{count, plural, one {# elementu} other {# elementos}}}}
 pophqwet	una semeya real a la que-y quitaron la información de la cámara
+potm34kq	Nun hai conexón a la rede.
 poxw6325	Calendarios propios
 pp567566	Nun se pudo guardar. El to testu sigue equí.
 ppcum5a7	¿Dar de baxa de “{name}”?
@@ -2973,6 +3016,7 @@ ppkjzxd5	Asisto
 pq4qbnbq	{count, plural, one {# semeya yá nun ye privada} other {# semeyes yá nun son privaes}}
 pretkqrw	Un cambiu cierra-yos la sesión de les aplicaciones que toca; inicien sesión de nuevu col que tengan agora.
 prhfejhz	Copiar la dirección
+prq27ddf	Colar OwnWing Drive
 ps4h3s4n	Esti enllaz caducó
 ps4sgjgf	Solo se fai copia de seguridá de les fotos de los álbumes escoyíos.
 psafzwsi	Files · con OwnWing
@@ -3256,6 +3300,7 @@ rrivdwum	Ye una carpeta; descárgala como ZIP.
 rrqbxz36	La primer tarxeta caltién los campos de les otres; les otres bórrense.
 rrr3qkkw	{n, plural, one {El vídeu de # Live Photo nun ta nel sirvidor} other {Los vídeos de # Live Photos nun tán nel sirvidor}}
 rs2mfax4	{count, plural, one {# semeya de vuelta na biblioteca} other {# semeyes de vuelta na biblioteca}}
+rs3jdtgt	Tas con sesión zarrada nesti PC, pero nun se pudo contactar con OwnWing. Revoca la contraseña d'esti PC en OwnWing › Inicio de sesión y seguridá › Contraseñes d'aplicación.
 rsdg3icm	Nada esperando en Pa revisar.
 rt23undz	Esti teléfonu sal de sesión de OwnWing. Entra de nuevu.
 rtar4n3a	Amosar nel so cartafueyu
@@ -3277,6 +3322,7 @@ rwub5az6	Cambia lo que {name} puede facer
 rx2u5owl	Amesta una etiqueta, y dempués Intro
 rxft2p3p	Un enllaz de un solu usu deja a {name} escoyer una contraseña nueva. La vieja sigue valiendo hasta entós, a menos que-y cierres la sesión.
 rxlk4cez	Preparando el vídeu…
+rxnanuad	Tas con sesión iniciada
 rxnik5zr	Solo lo que permitas; tú llevas el so aniciu de sesión.
 ry2hpigx	Ensin aplicaciones
 ry6gtv4e	Búsqueda y IA
@@ -3300,6 +3346,7 @@ s57twjtw	Al menos 8 caráuteres
 s5pppcmk	Etiquétales d''antemano y abre la llista, pa que les revises enantes de mover nada
 s62refta	Más pa {title}
 s65d2c4w	Dempués de que les semeyes tean equí, el teléfonu pue dexales ir: na aplicación OwnWing, Photos › Copia › Liberar espaciu borra del iPhone lo que la biblioteca tien, tres comprobar cada ficheru con ella. Quédense equí; el teléfonu guárdales en Borrado recientemente 30 díes.
+s6nb3lhw	Nun se pue acceder a {host}.
 s6v5bk3w	La so respuesta nun vieno del to sirvidor d'OwnWing, asina que Notas la ignoró. Comienza de nuevo desde equí.
 s6zaiq2x	Una por preséu. Cada una amuésase namái una vez, al crala; revoca una cuando dexes d'usar esi preséu.
 s7gm5fsp	Clasificar subíes de ficheros
@@ -3325,6 +3372,7 @@ sccq5nvk	{who} movió {item} a la papelera
 sci5als6	Esa versión yá nun ta equí.
 sclyatbz	Non copies estes
 scqgecn6	Los ficheros nuevos y cambiaos recoyen por sí mesmos; un escaneu completu comprueba too.
+scqut55c	Windows ya tien una conexón a esta unidá con otres credenciales. Desconéctala primero.
 scrd7kzv	Desanicia d'esti iPhone les fotos y los vídeos yá seguros nel to sirvidor.
 scuqushc	Buenos díes
 scveufno	Listo pa toos
@@ -3346,6 +3394,8 @@ sgc5o3k4	Alguien col enllaz
 sgg53qug	{n, plural, one {# cambiu} other {# cambios}} esperando al to sirvidor
 sgqapnml	Pantalla de bloquéu
 sgy5b3ok	{enter} {action} · {esc} cancelar
+sh27uxw7	OwnWing nun unvió un códigu.
+sh6utdlz	Abrir en Finder
 she6rogd	Nun hai carpetes equí.
 shl2vqxy	Nome del álbum
 shp27geh	Compartir esta nota
@@ -3410,6 +3460,7 @@ swwvc3dt	Photos nun pudo aniciar la to sesión
 sx26iok3	Esta carpeta la xestiona la so aplicación. Equí puedes abrir y descargar los sos ficheros; cámbialos na aplicación.
 sx5d5psg	Amestar a Destacaos
 sxqviomk	Sustituir
+sxrdcyce	Permitir ficheros de hasta 4 GB…
 sxzxnr5b	Llibretes de direiciones
 sylugw4g	Pues ver esto pero non cambialo.
 synsubca	Zarrar (Esc)
@@ -3541,6 +3592,7 @@ u2ksbmqj	una clave d'accesu
 u2oe33hb	Almacenamientu
 u2r2bnl7	Estos tan nel iPhone pero yá nun tán en OwnWing Photos: na papelera d'OwnWing Photos, o desaniciaos. Liberar espaciu nun los toca.
 u2rs3pcw	Enllaz
+u2sxepk2	Aniciar sesión…
 u323bzms	Contratu
 u36c5nbg	{name} yá puede usar les tos aplicaciones
 u3prdzyg	Historial de versiones
@@ -3630,6 +3682,7 @@ uq2gzlyf	En Files dende
 uq3bt4zb	Nun hai resultados
 uqaqjjdg	Face ID, Touch ID o Optic ID nun ta configuráu nesti iPhone.
 uqbpy7ny	Si'l sirvidor caltién copies de seguridá de la biblioteca, ye posible que tovía tengan estos ficheros.
+uqmbv4ov	Completa l'anicio de sesión nel restolador.
 uqonbdj6	Un preseti de {app}: va cola aplicación y nun se pue cambiar.
 uqsnbmba	Zarrar la revisión
 uqsogpmq	Bloquiada
@@ -3666,6 +3719,7 @@ uxgmxtvn	Ámbar
 uxrhgzfz	Tarxetes que paecen de la mesma persona.
 uxu2e3qp	Iftar en casa de la güela, Rabat
 uxwkno5l	Editar evento
+uy2hjoed	Zarrar sesión…
 uy6enykk	Les suxerencies nun mueven ficheros a la Caxa fuerte.
 uy6ucdxx	Quitar la etiqueta
 uyb7ack7	OwnWing en Safari
@@ -3756,6 +3810,7 @@ vohhet2j	Foto · {size}
 voxbhrzd	{actor} confirmó con aniciu de sesión rápidu nun teléfonu
 voxsq6l3	Nun hai nenguna nota con estes pallabres. Prueba con menos, o con otra ortografía.
 vpa57vxz	Escoyer semeyes
+vpcq4m2l	Sesión iniciada como
 vpd6tcji	Files
 vpe4gx6p	Testu alcontráu por OCR: la búsqueda atopa les sos pallabres.
 vq333tkk	Anubrío de la biblioteca
@@ -3893,7 +3948,9 @@ wofl64ef	Mándales esti enllaz pa configurar el so accesu. Funciona una vez, dur
 woiyqtzt	Rexistróse un agente: {name}
 wozqixxy	{count, plural, one {Semeyes borraes caltiénense # día} other {Semeyes borraes caltiénense # díes}}
 wpg4mniy	Juneteenth
+wpnvdqw3	Finder nun pudo conectar l'unidá en {host} (error {code}). Si la to instalación usa'l so propiu certificáu, esti Mac tien de confiar nél primero.
 wpqedyuh	Contraseña nueva
+wpzhlvjn	Windows nun pue abrir la unidá. Pue que'l so serviciu WebClient nun se tea executando, o que Windows nun confíe nel certificáu d'esti OwnWing. La guía de equipos d'OwnWing esplica cómo (El certificáu de la to instalación).
 wq3pwlmm	Namái queda'l {percent} % del espaciu.
 wq3xppmh	Primero reanuda la cuenta.
 wqcdwc4c	GB
@@ -3935,6 +3992,7 @@ x25p6gpw	Equí apaecen les notes y carpetes que otros comparten contigo.
 x26w5mvr	Nun se pudo abrir esto
 x2a4vwkh	La mesma persona
 x2bzonn6	Fin de la repetición
+x2gfsubx	Configuración de OwnWing Drive
 x2i7367q	Clasificador
 x2pt7yi2	Contautos de OwnWing
 x2um4rw2	Borrar evento
@@ -4142,6 +4200,7 @@ ym4j4u42	Nun hai grupos
 ym6w7bdd	Nada recién
 ymillfro	Desactivar los códigos de dos pasos
 ymlshkzt	Buscando…
+yn42zkeq	Aniciar sesión en OwnWing Drive
 ynilifrs	Borrando los sos datos…
 ynqtwfye	Rotar
 yoas7rfm	Quitar
@@ -4159,6 +4218,7 @@ yrmiyela	Les notes nueves que se crien equí quédense nella.
 yrqnr5mo	Esti fichero ye demasiao grande pa la vista previa; descárgalu.
 yryhoaan	Xestionar les claves d'accesu nel navegador
 ysqhsdpu	Borrar recordatoriu
+ysydywhq	¿Zarrar sesión en OwnWing Drive?
 ytbpkdlh	Abriendo el PDF…
 ytllwiap	Carpetes
 ytscba4x	Abrir recuerdu →
@@ -4205,6 +4265,7 @@ z4y7hfib	Presentaciones
 z52el5n3	{photos} borraes pa siempre
 z54hrzkb	Tardó demasiao, o se empezó n'otra pestaña o navegador. Empieza de nuevo equí.
 z5uslvpn	Files {n, plural, one {# elementu} other {# elementos}}.zip
+z62jtj2d	Les aplicaciones d'OwnWing
 z6cs6obc	{what} camudó nel sirvidor; recarga.
 z6gs3blj	Lleer y escribir
 z6nqj3jo	Esportar (.ics)

@@ -6,6 +6,8 @@
 #                                                   # simulator, screenshot each route
 #   tools/scripts/agent/mac.sh install                    # pull main on the Mac, build, sign, install on
 #                                                   # the iPhone, wait for the result
+#   tools/scripts/agent/mac.sh drive [install]            # sync clients/drive/ and OwnWingCore, test OwnWing Drive for
+#                                                   # Mac; install: build, sign (in Terminal) and open it from /Applications
 #   tools/scripts/agent/mac.sh run '<command>'            # anything else, in ~/Developer/ownwing
 #   tools/scripts/agent/mac.sh tunnels                    # the ports sim tunnels, each extension's variables
 # Every step holds ~/.cache/ownwing-agent/mac.lock: parallel sessions share one Mac and simulator.
@@ -104,6 +106,23 @@ case $cmd in
   tunnels)
     echo "core: ${CORE_TUNNELS[*]}"
     ext_dev | while read -r f ports env; do echo "extensions/$f: ports ${ports//,/ }; variables ${env//,/ }"; done ;;
+  drive)
+    M=$(host) || exit 1; lock
+    sync_tree "$M" || exit 1
+    rsync -az --delete -e "ssh ${KEY[*]}" --exclude .build "$REPO/clients/drive/" "$M:Developer/ownwing/clients/drive/" || exit 1
+    if [ "${1:-}" != install ]; then
+      ssh "${KEY[@]}" "$M" "cd ~/Developer/ownwing && clients/drive/scripts/mac.sh test"
+      exit $?
+    fi
+    # signing needs the login keychain: build in a Terminal window on the Mac, follow its log
+    ssh "${KEY[@]}" "$M" 'cd ~/Developer/ownwing && rm -f clients/drive/mac/.build/install.log && open -a Terminal clients/drive/scripts/install-on-mac.sh' || exit 1
+    for _ in $(seq 1 60); do
+      sleep 10
+      out=$(ssh "${KEY[@]}" "$M" 'grep -E "^·|error:|errSec" ~/Developer/ownwing/clients/drive/mac/.build/install.log 2>/dev/null | tail -n 4')
+      echo "$out" | grep -qE "· done|· failed" && break
+    done
+    echo "$out"
+    echo "$out" | grep -q "· done" ;;
   run)
     M=$(host) || exit 1; lock
     ssh "${KEY[@]}" "$M" "cd ~/Developer/ownwing && $*" ;;

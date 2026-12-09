@@ -156,7 +156,7 @@ export function Security({ me, reload }: PaneProps) {
           <Row tone="action" icon={<span className="chip" style={{ background: "none", color: "var(--accent)" }}>{adding ? <Spinner /> : <Glyph kind="plus" size={22} weight={2.2} />}</span>} title={t("passkeys.add", "Add {method} on this {device}", { method, device: deviceName() })} onClick={addPasskey} disabled={adding} />
         )}
       </Group>
-      <Group foot={t("devices.foot", "Each browser and each iPhone, iPad or Android phone with the OwnWing app that is signed in as you.")}>
+      <Group foot={t("devices.foot", "Each browser, each iPhone, iPad or Android phone with the OwnWing app, and each computer with OwnWing Drive that is signed in as you.")}>
         <Row icon={<Chip glyph="laptop" color="gray" />} title={t("devices.title", "Devices and sessions")} value={count === null ? undefined : tr().number(count)} href="/security/devices" />
       </Group>
       <Group foot={t("apppw.row.foot", "For the iPhone's and the Mac's own Calendar, Reminders and Contacts, and other apps that ask for a password.")}>
@@ -213,7 +213,7 @@ export function PasskeyDetail({ me, id }: PaneProps & { id: string }) {
   );
 }
 
-/** One list for everything signed in: the OwnWing app on each iPhone, iPad or Android phone, and each browser. */
+/** One list for everything signed in: the OwnWing app on each iPhone, iPad or Android phone, OwnWing Drive on each computer, and each browser. */
 type Signed = { id: string; kind: Kind; title: string; badge: string; how?: string; detail: string | null; since: number; lastUsedAt?: number | null; secure?: string | null; current: boolean; app: boolean };
 
 function signedIn(devices: Device[], browsers: Browser[], current: string | null): Signed[] {
@@ -283,7 +283,7 @@ export function Devices({ me }: PaneProps) {
     <>
       <NavBar back={security()} title={t("devices.title", "Devices and sessions")} />
       {here.length > 0 && <Group head={t("device.this_browser", "This browser")}>{here.map(deviceRow)}</Group>}
-      {apps.length > 0 && <Group head={t("devices.app.head", "The OwnWing app")} foot={t("devices.app.foot", "The app on each iPhone, iPad or Android phone; its lock (Face ID, Touch ID or fingerprint) is set in the app.")}>{apps.map(deviceRow)}</Group>}
+      {apps.length > 0 && <Group head={t("devices.app.head", "OwnWing's apps")} foot={t("devices.app.foot", "The OwnWing app on each iPhone, iPad or Android phone, whose lock (Face ID, Touch ID or fingerprint) is set in the app, and OwnWing Drive on each computer.")}>{apps.map(deviceRow)}</Group>}
       {others.length > 0 && <Group head={t("devices.others.head", "Other browsers")}>{others.map(deviceRow)}</Group>}
       {!child && signed.length > 1 && (
         <Group foot={error ?? t("devices.signout.foot", "Signing a device out ends its OwnWing sign-in, so it needs {method} or your passcode again. In a browser, an app already open keeps its own session until it runs out.", { method })} footTone={error ? "error" : undefined}>

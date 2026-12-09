@@ -57,7 +57,8 @@ products += [
 
 let package = Package(
     name: "OwnWingCore",
-    platforms: [.iOS(.v26)],
+    // macOS: OwnWing Drive (clients/drive/mac) uses OwnWingCore, its t() and languages; nothing else here is built for the Mac
+    platforms: [.iOS(.v26), .macOS(.v14)],
     products: products,
     targets: coreTargets + uiTargets,
     // Swift 5 mode for now (ADR 0004); Swift 6 mode once the app settles

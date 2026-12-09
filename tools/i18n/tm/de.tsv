@@ -138,6 +138,7 @@
 2xz2ivx4	{total} Fotos und Videos: {trash} im Papierkorb, {rest} gelöscht
 2ycdccty	Angezeigt
 2yg3xidz	Priorität
+2ynxb6ki	Deine OwnWing-Adresse: die, unter der du dich anmeldest, z. B. https://ownwing.example.com.
 2ypwcc6f	Anmelde-Token
 2yqrfh7w	{n, plural, one {# Foto sortiert} other {# Fotos sortiert}}
 2z2gbofl	Offline · aktualisiert {time}
@@ -292,6 +293,7 @@
 3zmkf3xw	Namen hinzufügen
 42porwll	{files} · {size}
 42r4jijf	{name} entfernen
+43gt6f4w	OwnWing Drive-Einstellungen
 43r452yk	Das eigene Zertifikat deines Servers
 43roflqg	Noch keine Alben
 43roqols	Diesen Browser abmelden
@@ -429,6 +431,7 @@
 52yyi7ec	Die Antwort kam nicht von deinem OwnWing-Server, daher hat Photos sie ignoriert. Starte hier neu.
 532fsp2o	{actor} hat die Bestätigung per Fingerabdruck auf einem Telefon eingerichtet
 53oe32xx	Wird gelöscht…
+54ftzxi4	Bei der Anmeldung öffnen
 54io4jtg	Zu deiner Dateianfrage „{folder}“
 54xzetzi	{who} hat einen Link zu {item} erstellt
 5536nz7z	Kontakt exportieren
@@ -497,6 +500,7 @@
 5khfwtdj	Trage die Adresse dieses Servers in den Einstellungen ein.
 5khkhgpq	Als privat markieren
 5ktyo6zz	Noch nichts Privates. Photos markiert Ausweisdokumente und Karten, die es erkennt; jedes Foto kannst du über seine Details markieren.
+5l4ds46l	Schließe dieses Fenster und wähle erneut Mit OwnWing anmelden.
 5lezwsnu	{actor} hat das Konto von {subject} geändert
 5lfewmdj	ZIP
 5luw4av3	Symbole
@@ -602,6 +606,7 @@
 6aiy3czv	Mein Laufwerk öffnen
 6ajxjq74	Der 6-stellige Code aus deiner Authenticator-App für OwnWing.
 6ak23s4d	melde dich zuerst an
+6aog6xuu	{device} · OwnWing Drive
 6aqr5h44	{method} einschalten
 6bagudt6	Nicht erlaubt
 6bakgdp5	{count, plural, one {# Foto in die Familienbibliothek verschoben} other {# Fotos in die Familienbibliothek verschoben}}
@@ -685,6 +690,7 @@
 6td7ihas	Hier nichts
 6tgk4kpb	Läuft
 6tlmjecq	Absage
+6tmhgnuf	Windows öffnet auf diesem Laufwerk Dateien mit bis zu 4 GB.
 6tru3z2f	Alle erneut versuchen
 6tv7g7ji	Auto setzt Schwarz- und Weißpunkt sowie die Mitteltöne anhand dieses Fotos. Tippe erneut auf Auto, um es auszuschalten.
 6twfzxpq	Geburtstag hinzufügen
@@ -754,6 +760,7 @@
 7bd5v4yq	Dieser Upload ist nicht mehr vorhanden; starte ihn neu.
 7bk74osm	Nur geteilte Dateien
 7bp37i45	Wenn iCloud Photos aktiv ist, werden sie auch aus iCloud und von deinen anderen Geräten entfernt.
+7byah6sq	Die Anmeldung stimmte nicht überein; versuche es erneut.
 7cc6pdq5	Gib der App einen Namen.
 7ckz4xsh	Wie das iPhone richtet es sich nach der Sprache, die du in den iOS-Einstellungen für OwnWing gewählt hast. Wie mein OwnWing-Konto die Sprache nutzt, die du für dein Konto gewählt hast, stimmen so dieses iPhone und das Web überein.
 7cp6n2hi	Dieses iPhone in OwnWing Photos vergessen
@@ -956,7 +963,9 @@ ar3czxzl	Steuerdokument
 arfsqp7n	Konten auf diesem iPhone
 aryhnehc	OwnWing ist gesperrt
 asekzrr5	Verträge
+asep4vw3	Schließe dieses Fenster und wähle Erneut anmelden über das Symbol von OwnWing Drive.
 at7b2l7u	Einstellungen · {app}
+atkmx74n	Dateien ist für dein Konto nicht aktiviert.
 atnii6zt	{title} · Files
 atrs2fta	Dasselbe Konto in einem Browser unter {host}: deine Seiten und neue Passkeys.
 atyrqlut	Bitte deinen OwnWing-Admin, dir {app} zu geben.
@@ -971,6 +980,7 @@ avehv47q	Umbenannt
 averhosz	Nicht privat
 aveyufi2	OwnWing kann es gerade nicht sagen.
 avi3zxqv	Fotos dieses iPhones sichern?
+avjwjxzt	Dieser Laufwerksbuchstabe ist bereits belegt. Wähle in den Einstellungen einen anderen.
 avynvijp	Diese Version wiederherstellen
 aw4ld7i5	Beste Treffer
 aw7y3l5q	Alle App-Passwörter widerrufen?
@@ -984,7 +994,9 @@ axesnhgp	Erlaube den Zugriff auf deine Fotos, damit sie gesichert werden können
 axeuxpqd	WhatsApp-Name
 axubrg7b	Jedes Foto landet im Ordner für sein Jahr (und für Kamera zusätzlich im Monat), so wie der Sortierer es ablegen würde.
 axznvz7v	{name} fortsetzen
+ayarnnsd	OwnWing Drive für Windows läuft unter Windows 10 oder neuer.
 ayb55ssp	Letzte 7 Tage
+ayd5hfp6	Dein Laufwerk ist nicht erreichbar
 aydk5hwb	Hell oder dunkel und deine Sprache stellst du einmal in deinem OwnWing-Konto ein, für jede App.
 ays7obw4	Unabhängigkeitstag
 az3uxoo3	Lädt ein Profil mit einem neuen App-Passwort herunter. Auf dem iPhone öffnest du Einstellungen › Profil heruntergeladen; auf dem Mac Systemeinstellungen › Datenschutz & Sicherheit › Profile. Wenn du das Profil entfernst, endet die Synchronisierung.
@@ -1004,6 +1016,7 @@ b32mw63u	{notes} in Notizen, {attachments} in Bildern und Dateien, {versions} in
 b3inqwbr	Füge diesen Code in deinen Agenten ein
 b3seg6c4	Deine OwnWing-Rolle umfasst keine geteilten Dateien.
 b45mwtu5	Secret vergeben
+b4n4s5vk	Dateien hat das App-Passwort dieses Macs abgelehnt. Melde dich in den Einstellungen ab und wieder an.
 b4oaluf6	Alles noch einmal lesen
 b4v6ezws	Höchstens {n} Zeichen
 b54tvlve	Nicht gesichert
@@ -1042,6 +1055,7 @@ ben3ibh3	Wiederhergestellt {single, select, yes {"{name}" nach {folder}} other {
 beopdmfr	Noch keine Fotos. Schalte auf deinem iPhone die Sicherung ein oder füge einige deinem Mediathek-Ordner hinzu, dann erscheinen sie hier.
 bepcsxuu	Dieses Video wird für deinen Browser vorbereitet…
 bfhzlanm	Eine App
+bfl27t4f	Im Explorer öffnen
 bfvxgysl	Wird gespeichert
 bfzj3d24	{files} in Dateien, {trash} im Papierkorb
 bgfrjmvw	Guten Nachmittag, {name}
@@ -1075,6 +1089,7 @@ bnphtz7j	Stärke anpassen
 bo3qwrnv	Er wird nur einmal angezeigt. Lege ihn in die .env der App.
 bo4s3bvz	Client-Secret ersetzen?
 bogyr3n6	Übersetzung, Sprache und Region, Englisch, Französisch, Arabisch
+bp6nsml5	Mit Windows starten
 bp6utfqe	Mit {unlock} anmelden
 bpfcvur2	Benachrichtigungen, {count} ungelesen
 bpslsfdl	Neuer Anmeldelink
@@ -1131,6 +1146,7 @@ bzo4uot3	In deinem Proxy
 bztdop2f	Beschriftung
 c23gndmy	Häufigkeit
 c2emhtnb	{passkeys, plural, one {# Passkey} other {# Passkeys}} · {mfa, select, yes {Zwei-Schritt-Codes an} other {keine Zwei-Schritt-Codes}} · {devices, plural, one {# angemeldetes Gerät} other {# angemeldete Geräte}}{link, select, yes { · ein Anmeldelink wartet (bis {until})} other {}}
+c2sixymh	Verbinden, wenn OwnWing Drive startet
 c3a5map4	Vorschläge
 c3ehpzsm	Markiere eine Datei oder einen Ordner mit einem Stern, um sie hier zu behalten.
 c3gp63uv	Einzeln prüfen · {count} beschriftet
@@ -1298,6 +1314,7 @@ dc7ftjh7	{actor} hat auf einem Telefon mit einem Passcode bestätigt
 dca3xqcq	Suche & KI ist aus
 dd65ksns	Neu
 ddma2mfc	Vorheriger oder nächster
+de33ho66	Deine Dateien werden im Finder über das Netzwerk unter Orte geöffnet; auf diesem Mac wird nichts gespeichert.
 deaovnwa	Profil
 depyztmt	Thanksgiving
 df3g5vwm	Abbrechen
@@ -1371,6 +1388,7 @@ dsjomn7m	Endgültig löschen
 dsldk7lr	Gescanntes Dokument
 dsnhb6v4	Gelöscht
 dsrwvegd	Foto aufnehmen
+dss7bcqh	Verbunden als {username}
 dsylues7	Informationen
 dt24u47n	Einfache Dateien: Jedes andere Tool auf deinem Server sieht dasselbe.
 dtmmgp4h	Im Moment kann nichts freigegeben werden.
@@ -1414,6 +1432,7 @@ e7ax4poy	Fotos, die die Sicherung deines Telefons sendet, gehen in die Familienm
 e7darhbe	wähle ein Album oder einige Fotos zum Teilen
 e7esejwe	Nichts zu ändern.
 e7nuaihd	Adressbuch
+e7xtyofe	Die Adresse von Dateien muss mit https:// beginnen
 e7yvawwp	Abgleich mit deinem Server
 ea4mztg4	Genutzt auf {devices}
 ea6hqeyf	{host} nicht gefunden. Prüfe die Adresse und ob dieses iPhone deinen Server erreichen kann.
@@ -1422,7 +1441,9 @@ eabzl5if	Person hinzufügen
 eajwmcyq	Alles im Papierkorb wird endgültig von deinem Server gelöscht. Fotos kann es danach nicht wiederherstellen.
 eavpzeyj	Höchstens zehn Adressen.
 eax7fz6u	Wähle mindestens eine Funktion, die diese Rolle darf.
+eb6cuutx	Jeder Browser, jedes iPhone, iPad oder Android-Telefon mit der OwnWing-App und jeder Computer mit OwnWing Drive, der mit deinem Konto angemeldet ist.
 ebmj5bty	In den Papierkorb verschieben
+ec26juod	Mit OwnWing anmelden
 ec27agx3	Erstellt auf
 ec2znmac	Sicherung fortsetzen
 ec3fqx7h	Konto von {name}
@@ -1739,6 +1760,7 @@ gifowlle	Sie verlassen die Mediathek und ihre Ordner auf deinem Server. Die Date
 gil7opaa	Wähle jemanden aus der Liste.
 git2vftg	Durchsuchen
 giutawnf	Eine Familienliste wird von allen im Haushalt gesehen.
+gizechaw	Laufwerksbuchstabe
 gj3hjt5f	Automatisch ist an
 gj4ue2xe	Laden (D)
 gjcvmb3n	{browser} auf {device}
@@ -1909,12 +1931,14 @@ htftprfu	Geteilte Alben
 hu754wv2	Keine Agenten verbunden.
 huav65jt	{app} ändern
 huczwlds	Ihre Notizen und Ordner gehen in den Papierkorb.
+huf7afxv	Das Laufwerk wird im Finder getrennt, und das App-Passwort dieses Macs wird widerrufen.
 hugngxtc	Jetzt fehlend
 hugt66fm	Konto hinzufügen
 hukcfvgk	Alle Notizen durchsuchen
 hulnfch6	Galerieansicht
 hulx4hb7	Private Dateien mit {biometry} schützen
 huol7xna	In seinen Ordner wiederhergestellt
+hut2qrx3	Die OwnWing-App auf jedem iPhone, iPad oder Android-Telefon, deren Sperre (Face ID, Touch ID oder Fingerabdruck) in der App eingerichtet ist, und OwnWing Drive auf jedem Computer.
 hvegsqdf	Nur dieser Termin
 hvsdo6bs	{photos} in ihre Ordner wiederhergestellt
 hvzbriyk	{n, plural, one {# Wort} other {# Wörter}}
@@ -2096,6 +2120,7 @@ jdm6ndp3	Mit Android-Apps synchronisieren
 jdynhu4x	Abmelden
 je24e4f4	Das Gerät gibt es nicht.
 je4vxfmu	Signierschlüssel
+jep4shgx	Nicht angemeldet
 jf2f4k3r	Juli 2019
 jfba7b4f	Gegebene Apps
 jfbzvrzb	Diesen Ordner als ZIP laden
@@ -2114,6 +2139,7 @@ jgyzsdwr	OwnWing-Konto
 jhbgnovk	Suche
 jhitvpkb	Mit {name} verknüpft
 jhokmxzw	Vereinigte Staaten
+jiaeqct5	Du bist abgemeldet. Melde dich in den Einstellungen erneut an.
 jicaallz	OwnWing kann nicht zu deinen Fotos hinzufügen. Erlaube es unter Einstellungen › OwnWing › Photos.
 jicf5dfo	Aus Favoriten entfernen
 jihoihlx	Wiederherstellen
@@ -2159,6 +2185,7 @@ jq4njc7v	„{name}“ endgültig löschen?
 jq4wdnk7	Hier ist noch niemand sonst.
 jqdi4qon	Files oben in Mein Drive und in Downloads, mit dem Ordner, zu dem sie wohl gehören.
 jqics2l6	Eigentümer
+jqkpjbt6	Windows öffnet auf diesem Laufwerk Dateien mit bis zu 50 MB.
 jr3eznre	Schatten
 jrf6wkjs	Warte auf eine Verbindung
 jrixc7kt	Dieser Bildschirm ist zu groß.
@@ -2168,6 +2195,7 @@ jsltwxtz	Die Sicherung wartet, bis Platz ist. Gib auf deinem Server Platz frei o
 jsvxb2jc	Als PDF speichern
 jtb3f4ha	{actor} hat {name} nicht verbunden
 jtbkxvcz	Wo dein Speicher hingeht
+jtimxuii	Diese Adresse ist kein OwnWing.
 jtvdn4mh	Unbekannte Rolle für {app}.
 ju2hvpvb	Deine agentische private Cloud. Richte zuerst das Konto des Besitzers ein; den Rest deiner Familie fügst du danach unter Personen hinzu.
 julfizmi	Frei auf dem Server
@@ -2231,6 +2259,7 @@ kak6ebwq	Noch niemand anderes hat Files geöffnet. Personen erscheinen hier, sob
 kalykrpe	Für jede OwnWing-App, hier und auf deinem iPhone. Automatisch folgt dem Gerät.
 karpuaft	{size} übrig
 kasiw2vx	Keine gesperrten Notizen
+kauoyxv2	Du kannst dieses Fenster schließen. OwnWing Drive verbindet deine Dateien.
 kavublct	Schreib zuerst etwas.
 kbfahnst	Ein Element, das nicht mehr da ist
 kby5dcuh	{n, plural, one {# Stunde} other {# Stunden}} vorher
@@ -2260,6 +2289,7 @@ kh6c2jg7	Teilen…
 kh6vtanq	Diese Datei enthält keine Wörter zum Zusammenfassen.
 khcqjupq	Aus: Niemand kann sich daran anmelden, und alle darin werden abgemeldet. Bereit für alle: Jede Person hat ihre Sachen getrennt; ausgeschaltet darf nur der Besitzer es nutzen.
 khri7v34	Speicher: {figures}
+khroi7h2	OwnWing-Adresse
 kijqg3tp	Evernote
 kiv3nvhb	Du hast keine Berechtigung für Kalender, Erinnerungen oder Kontakte.
 kjeqau7x	Konto von {name} pausieren?
@@ -2451,6 +2481,7 @@ lwwzqptp	Andere Erinnerungen-Apps
 lx3ulmnw	Eine Vorlage von {app}: Sie kommt mit der App und lässt sich nicht ändern.
 lx4gc2um	ein Ausweisdokument („{word}“)
 lx77p63f	Pager
+lxtl77vq	Gib die Adresse ein, unter der du dich im Browser anmeldest, z. B. ownwing.example.com.
 lxutp2q7	Soziale Netzwerke und Chat
 lxuycflq	Was eine App liest, um Personen mit OwnWing anzumelden, und der öffentliche Schlüssel, mit dem sie jedes Token prüft.
 ly7l7kid	OwnWing · nur für deinen Server
@@ -2536,6 +2567,7 @@ mm65qcvp	{kind} · {type}
 mm7xxkco	Seit {date} · noch nicht genutzt
 mmao7aal	Nie
 mmecrtru	OwnWing-Administrator
+mmjljon2	Laufwerk
 mmt5tccd	Die Sicherung pausiert von selbst, wenn der Server fast voll ist oder der Sicherungsspeicher dieser Mediathek aufgebraucht ist.
 mn35dota	Wessen Aktivität
 mnamdtl3	Was sie in jeder App dürfen. Eine Gruppe kann mehr geben.
@@ -2800,10 +2832,12 @@ ogylp75s	Statt deinen OwnWing-Code einzugeben. Er bleibt auf diesem iPhone, hint
 ohbzi5la	Auf diesem iPhone seit
 ohghfaz3	Datum von der Kamera
 ohmeouas	Ablegen als
+ohwnzp6a	Jedes Telefon, iPad und jeder Computer ist eine eigene Sitzung und wird auf der Kontoseite der jeweiligen Person aufgeführt.
 ohwozcgo	Alle Notizen
 oi3yeand	Neues sortieren
 oiacfz2v	Jedes Foto in Zeilen, in seiner eigenen Form
 oibb5nyo	Verbinde…
+oiehgd7x	OwnWing hat das Passwort dieses PCs nicht akzeptiert. Melde dich ab und wieder an.
 oigpmktx	Dieser Kontakt ist hier nicht mehr vorhanden.
 oih7ifqe	Pfad kopieren
 oje7dhe6	Ordner umbenennen
@@ -2828,6 +2862,7 @@ ondagbaa	Checkliste
 onsohr3k	Pausiert: Sie können sich nicht anmelden, und jedes ihrer Geräte ist abgemeldet. Ihre Daten bleiben.
 oo3ojcq3	Später
 ooloohza	Dieser Bereich
+oopansdg	Große Dateien
 op4jhadu	Steuern
 op5ju4rq	Ausgeblendete einblenden
 opkie4w3	iPhone oder Mac einrichten
@@ -2835,6 +2870,7 @@ opldt5zq	“{query}”
 oprlhrcr	Der Text ist nicht UTF-8.
 oqb7ch26	Passwort entfernen
 oqtttcnq	Wiederholen
+oqyfd4al	OwnWing hat die Anmeldung nicht angenommen; versuche es erneut.
 oqypf5u3	Nachname, Vorname
 or2yjgu6	Einige Kontakte sehen aus wie dieselbe Person. Prüfe sie und führe zusammen, was gleich ist.
 or5i6omd	Webseite
@@ -2911,6 +2947,7 @@ pbblmhfp	Das ist zu groß.
 pblldsbf	Nationalfeiertag Spaniens
 pboyegxu	{photos} mit einem Ort
 pbpjh5e4	Kalender abonnieren…
+pbrz6icl	Die Adresse beginnt mit https://, z. B. https://ownwing.example.com.
 pc56suw4	Alte Installationsprogramme
 pc5cydsf	Erinnerung öffnen
 pcabdaz2	Mitteilungen
@@ -2941,6 +2978,7 @@ pgy2vspe	Aus: niemand kommt rein, auch nicht angemeldet.
 ph5hzowx	Jetzt überall abmelden
 phng2f5p	{restored, plural, one {# Element} other {# Elemente}} zurückgeholt
 pi2invmw	Von Photos belegter Speicher
+picaqo5p	Einstellungen…
 piokj33v	Frankreich
 pipsva5m	Favoriten
 pj6bsogu	Dieser Agent ist mit dem Konto einer anderen Person verbunden. Verbinde ihn erneut von deinem eigenen Computer aus.
@@ -2964,6 +3002,7 @@ po5k3szn	Notizen zeigen als
 pogxebr3	Namen und Wörter in deinem Laufwerk
 pooam5d4	Gelöscht {single, select, yes {"{name}"} other {{count, plural, one {# Objekt} other {# Objekte}}}}
 pophqwet	ein echtes Foto, dem die Kamerainfos entfernt wurden
+potm34kq	Keine Netzwerkverbindung.
 poxw6325	Eigene Kalender
 pp567566	Konnte nicht speichern. Dein Text ist noch da.
 ppcum5a7	Abonnement von “{name}” beenden?
@@ -2973,6 +3012,7 @@ ppkjzxd5	Zusage
 pq4qbnbq	{count, plural, one {# Foto ist nicht mehr privat} other {# Fotos sind nicht mehr privat}}
 pretkqrw	Eine Änderung meldet sie aus den betroffenen Apps ab; sie melden sich wieder mit dem an, was sie jetzt haben.
 prhfejhz	Adresse kopieren
+prq27ddf	OwnWing Drive beenden
 ps4h3s4n	Dieser Link ist abgelaufen
 ps4sgjgf	Nur Fotos in den ausgewählten Alben werden gesichert.
 psafzwsi	Files · mit OwnWing
@@ -3256,6 +3296,7 @@ rrivdwum	Das ist ein Ordner; lade ihn als ZIP herunter.
 rrqbxz36	Die erste Karte behält alle Felder der anderen; die anderen werden gelöscht.
 rrr3qkkw	{n, plural, one {Das Video von # Live Photo ist nicht auf deinem Server.} other {Die Videos von # Live Photos sind nicht auf deinem Server.}}
 rs2mfax4	{count, plural, one {# Foto zurück in der Mediathek} other {# Fotos zurück in der Mediathek}}
+rs3jdtgt	Du bist auf diesem PC abgemeldet, aber OwnWing war nicht erreichbar. Widerrufe das Passwort dieses PCs unter OwnWing › Anmeldung & Sicherheit › App-Passwörter.
 rsdg3icm	Nichts wartet in „Zu prüfen“.
 rt23undz	Dieses Telefon wurde von OwnWing abgemeldet. Melde dich erneut an.
 rtar4n3a	Im Ordner anzeigen
@@ -3277,6 +3318,7 @@ rwub5az6	Ändere, was {name} darf
 rx2u5owl	Tag hinzufügen, dann Enter
 rxft2p3p	Ein einmaliger Link lässt {name} einen neuen Passcode wählen. Der alte funktioniert bis dahin weiter, sofern du sie nicht abmeldest.
 rxlk4cez	Video wird vorbereitet…
+rxnanuad	Du bist angemeldet
 rxnik5zr	Nur, was du erlaubst; du kümmerst dich um die Anmeldung.
 ry2hpigx	Keine Apps
 ry6gtv4e	Suche & KI
@@ -3300,6 +3342,7 @@ s57twjtw	Mindestens 8 Zeichen
 s5pppcmk	Beschriftet sie vorab und öffnet die Liste, damit du sie prüfst, bevor etwas verschoben wird
 s62refta	Mehr für {title}
 s65d2c4w	Sobald Fotos hier sind, kann das Telefon sie freigeben: In der OwnWing-App löscht Photos › Backup › Speicher freigeben auf dem iPhone, was diese Mediathek enthält, nachdem jede Datei geprüft wurde. Sie bleiben hier; das Telefon behält sie 30 Tage lang unter „Zuletzt gelöscht“.
+s6nb3lhw	{host} ist nicht erreichbar.
 s6v5bk3w	Die Antwort kam nicht von deinem OwnWing-Server, daher hat Notes sie ignoriert. Starte hier neu.
 s6zaiq2x	Eines pro Gerät. Jedes wird nur einmal angezeigt, wenn du es erstellst; widerrufe eines, wenn du das Gerät nicht mehr nutzt.
 s7gm5fsp	Datei-Uploads
@@ -3325,6 +3368,7 @@ sccq5nvk	{who} hat {item} in den Papierkorb verschoben
 sci5als6	Diese Version ist nicht mehr da.
 sclyatbz	Diese nicht sichern
 scqgecn6	Neue und geänderte Dateien werden automatisch übernommen; ein vollständiger Scan prüft alles noch einmal.
+scqut55c	Windows hat bereits eine Verbindung zu diesem Laufwerk mit anderen Anmeldedaten. Trenne sie zuerst.
 scrd7kzv	Löscht auf diesem iPhone die Fotos und Videos, die bereits sicher auf deinem Server liegen.
 scuqushc	Guten Morgen
 scveufno	Für alle bereit
@@ -3346,6 +3390,8 @@ sgc5o3k4	Jemand mit dem Link
 sgg53qug	{n, plural, one {# Änderung} other {# Änderungen}} wartet auf deinen Server
 sgqapnml	Sperrbildschirm
 sgy5b3ok	{enter} {action} · {esc} abbrechen
+sh27uxw7	OwnWing hat keinen Code gesendet.
+sh6utdlz	In Finder öffnen
 she6rogd	Hier sind keine Ordner.
 shl2vqxy	Albumname
 shp27geh	Diese Notiz teilen
@@ -3410,6 +3456,7 @@ swwvc3dt	Photos konnte deine Sitzung nicht starten
 sx26iok3	Dieser Ordner wird von der App verwaltet. Du kannst seine Dateien hier öffnen und herunterladen; ändere sie in der App.
 sx5d5psg	Zu Markiert hinzufügen
 sxqviomk	Ersetzen
+sxrdcyce	Dateien bis 4 GB zulassen…
 sxzxnr5b	Adressbücher
 sylugw4g	Du kannst das ansehen, aber nicht ändern.
 synsubca	Schließen (Esc)
@@ -3541,6 +3588,7 @@ u2ksbmqj	ein Passkey
 u2oe33hb	Speicher
 u2r2bnl7	Diese sind auf deinem iPhone, aber nicht mehr in OwnWing Photos: im Papierkorb von OwnWing Photos oder gelöscht. Speicher freigeben lässt sie in Ruhe.
 u2rs3pcw	Link
+u2sxepk2	Anmelden…
 u323bzms	Vertrag
 u36c5nbg	{name} kann jetzt deine Apps verwenden
 u3prdzyg	Versionsverlauf
@@ -3630,6 +3678,7 @@ uq2gzlyf	In Files seit
 uq3bt4zb	Keine Ergebnisse
 uqaqjjdg	Face ID, Touch ID oder Optic ID ist auf diesem iPhone nicht eingerichtet.
 uqbpy7ny	Wenn dein Server Snapshots der Mediathek speichert, könnten diese Dateien darin noch enthalten sein.
+uqmbv4ov	Schließe die Anmeldung in deinem Browser ab.
 uqonbdj6	Eine Vorlage von {app}: Sie kommt mit der App und kann nicht geändert werden.
 uqsnbmba	Prüfung schließen
 uqsogpmq	Gesperrt
@@ -3666,6 +3715,7 @@ uxgmxtvn	Bernstein
 uxrhgzfz	Karten, die nach derselben Person aussehen.
 uxu2e3qp	Iftar bei Oma, Rabat
 uxwkno5l	Termin bearbeiten
+uy2hjoed	Abmelden…
 uy6enykk	Vorschläge verschieben keine Dateien in den Tresor.
 uy6ucdxx	Beschriftung entfernen
 uyb7ack7	OwnWing in Safari
@@ -3756,6 +3806,7 @@ vohhet2j	Foto · {size}
 voxbhrzd	{actor} hat mit der Schnellanmeldung auf einem Telefon bestätigt
 voxsq6l3	Keine Notiz hat diese Wörter. Probier weniger oder eine andere Schreibweise.
 vpa57vxz	Fotos auswählen
+vpcq4m2l	Angemeldet als
 vpd6tcji	Files
 vpe4gx6p	Per OCR gefundener Text: Die Suche findet seine Wörter.
 vq333tkk	In der Mediathek ausgeblendet
@@ -3893,7 +3944,9 @@ wofl64ef	Schick ihnen diesen Link, um ihre Anmeldung einzurichten. Er funktionie
 woiyqtzt	Ein Agent wurde registriert: {name}
 wozqixxy	{count, plural, one {Gelöschte Fotos bleiben # Tag erhalten} other {Gelöschte Fotos bleiben # Tage erhalten}}
 wpg4mniy	Juneteenth
+wpnvdqw3	Der Finder konnte das Laufwerk unter {host} nicht verbinden (Fehler {code}). Nutzt deine Installation ein eigenes Zertifikat, muss dieser Mac ihm zuerst vertrauen.
 wpqedyuh	Neuer Passcode
+wpzhlvjn	Windows kann das Laufwerk nicht öffnen. Der WebClient-Dienst läuft möglicherweise nicht, oder Windows vertraut dem Zertifikat dieses OwnWing nicht. Der Computer-Leitfaden von OwnWing erklärt, wie es geht (Das Zertifikat deiner Installation).
 wq3pwlmm	Nur noch {percent} % des Speicherplatzes sind frei.
 wq3xppmh	Setze zuerst das Konto fort.
 wqcdwc4c	GB
@@ -3935,6 +3988,7 @@ x25p6gpw	Notizen und Ordner, die andere mit dir teilen, erscheinen hier.
 x26w5mvr	Das konnte nicht geöffnet werden
 x2a4vwkh	Dieselbe Person
 x2bzonn6	Wiederholung beenden
+x2gfsubx	OwnWing Drive-Einstellungen
 x2i7367q	Sortierer
 x2pt7yi2	OwnWing Kontakte
 x2um4rw2	Termin löschen
@@ -4142,6 +4196,7 @@ ym4j4u42	Keine Gruppen
 ym6w7bdd	Nichts Neues
 ymillfro	Zwei-Schritt-Codes ausschalten
 ymlshkzt	Suche läuft…
+yn42zkeq	Bei OwnWing Drive anmelden
 ynilifrs	Daten werden gelöscht…
 ynqtwfye	Drehen
 yoas7rfm	Entfernen
@@ -4159,6 +4214,7 @@ yrmiyela	Hier neu erstellte Notizen bleiben darin.
 yrqnr5mo	Diese Datei ist zu groß für eine Vorschau; lade sie herunter.
 yryhoaan	Passkeys im Browser verwalten
 ysqhsdpu	Erinnerung löschen
+ysydywhq	OwnWing Drive abmelden?
 ytbpkdlh	PDF wird geöffnet…
 ytllwiap	Ordner
 ytscba4x	Erinnerung öffnen →
@@ -4205,6 +4261,7 @@ z4y7hfib	Präsentationen
 z52el5n3	{photos} endgültig gelöscht
 z54hrzkb	Es hat zu lange gedauert, oder es wurde in einem anderen Tab oder Browser gestartet. Fang hier noch einmal an.
 z5uslvpn	Files {n, plural, one {# Element} other {# Elemente}}.zip
+z62jtj2d	Die Apps von OwnWing
 z6cs6obc	{what} wurde auf dem Server geändert; lade neu.
 z6gs3blj	Lesen und schreiben
 z6nqj3jo	Exportieren (.ics)

@@ -138,6 +138,7 @@
 2xz2ivx4	{total} argazki eta bideo: {trash} zakarrontzian, {rest} ezabatuta
 2ycdccty	Erakusten
 2yg3xidz	Lehentasuna
+2ynxb6ki	Zure OwnWing helbidea: nabigatzailean saioa hasten duzuna, adibidez https://ownwing.example.com.
 2ypwcc6f	Saio-hasiera tokena
 2yqrfh7w	{n, plural, one {# argazki fitxategiratuta} other {# argazki fitxategiratuta}}
 2z2gbofl	Lineaz kanpo · {time}-n eguneratua
@@ -292,6 +293,7 @@
 3zmkf3xw	Gehitu izena
 42porwll	{files} · {size}
 42r4jijf	Kendu {name}
+43gt6f4w	OwnWing Drive-ren ezarpenak
 43r452yk	Zure zerbitzariaren ziurtagiri propioa
 43roflqg	Oraindik albumik ez
 43roqols	Atera arakatzaile hau
@@ -429,6 +431,7 @@
 52yyi7ec	Erantzuna ez zetorren zure OwnWing zerbitzaritik, beraz Photos-ek alde batera utzi du. Hasi berriro hemendik.
 532fsp2o	{actor}-k hatz-markaren berrespena ezarri du telefono batean
 53oe32xx	Ezabatzen…
+54ftzxi4	Ireki saioa hastean
 54io4jtg	Zure fitxategi-eskaerari “{folder}”
 54xzetzi	{who}-k {item}-rako esteka sortu du
 5536nz7z	Esportatu kontaktua
@@ -497,6 +500,7 @@
 5khfwtdj	Gehitu zerbitzari honen helbidea Ezarpenetan.
 5khkhgpq	Markatu pribatu gisa
 5ktyo6zz	Oraindik ez dago pribaturik. Photos-ek irakurtzen dituen ID agiriak eta txartelak markatzen ditu; edozein argazki markatu dezakezu xehetasunetatik.
+5l4ds46l	Itxi leiho hau eta aukeratu berriro Hasi saioa OwnWingekin.
 5lezwsnu	{actor}-ek {subject}-ren kontua aldatu du
 5lfewmdj	ZIP
 5luw4av3	Ikonoak
@@ -602,6 +606,7 @@
 6aiy3czv	Ireki Nire unitatea
 6ajxjq74	OwnWingerako autentifikazio-aplikazioko 6 digituko kodea.
 6ak23s4d	hasi saioa lehenik
+6aog6xuu	{device} · OwnWing Drive
 6aqr5h44	Piztu {method}
 6bagudt6	Ez dago baimenik
 6bakgdp5	{count, plural, one {Argazki # eraman da familiaren liburutegira} other {# argazki eraman dira familiaren liburutegira}}
@@ -685,6 +690,7 @@
 6td7ihas	Ez dago ezer hemen
 6tgk4kpb	Martxan
 6tlmjecq	Ez naiz joango
+6tmhgnuf	Windowsek 4 GB-ra arteko fitxategiak irekitzen ditu disko honetan.
 6tru3z2f	Berriro saiatu guztiak
 6tv7g7ji	Automatikoak argazki honetako puntu beltz eta zuria eta erdiko tonuak ezartzen ditu. Sakatu Automatikoa berriro hura itzaltzeko.
 6twfzxpq	gehitu urtebetetzea
@@ -754,6 +760,7 @@
 7bd5v4yq	Igo hori ez dago hemen jada; hasi berriro.
 7bk74osm	Partekatutako fitxategiak bakarrik
 7bp37i45	iCloud Photos aktibo badago, iCloud-etik eta zure beste gailuetatik ere kendu egiten dira.
+7byah6sq	Saio-hasierak ez du bat egin; saiatu berriro.
 7cc6pdq5	Eman izena aplikazioari.
 7ckz4xsh	Berdin iPhone-k iOS-eko ezarpenetan OwnWingerako ezarri duzun hizkuntza jarraitzen du. Berdin nire OwnWing kontuak zure kontuarentzat aukeratu duzun hizkuntzan hitz egiten du, beraz iPhone honek eta webak bat egiten dute.
 7cp6n2hi	Ahaztu iPhone hau OwnWing Photos-en
@@ -956,7 +963,9 @@ ar3czxzl	Zerga-agiria
 arfsqp7n	Kontuak iPhone honetan
 aryhnehc	OwnWing blokeatuta dago
 asekzrr5	Kontratuak
+asep4vw3	Itxi leiho hau eta aukeratu berriro Hasi saioa OwnWing Drive-ren ikonotik.
 at7b2l7u	Ezarpenak · {app}
+atkmx74n	Fitxategiak ez daude aktibatuta zure kontuan.
 atnii6zt	{title} · Files
 atrs2fta	Kontu bera nabigatzailean {host} helbidean: zure guneak eta pasakaka berriak.
 atyrqlut	Eskatu zure OwnWing administratzaileari {app} emateko.
@@ -971,6 +980,7 @@ avehv47q	Berrizendatua
 averhosz	Ez da pribatua
 aveyufi2	OwnWingek ezin du orain esan.
 avi3zxqv	Babestu iPhone honetako argazkiak?
+avjwjxzt	Disko-letra hori jada erabiltzen ari da. Aukeratu beste bat Ezarpenetan.
 avynvijp	Berreskuratu bertsio hau
 aw4ld7i5	Bat-etorrera onenak
 aw7y3l5q	Aplikazio-pasahitz guztiak ezeztatu?
@@ -984,7 +994,9 @@ axesnhgp	Eman sarbidea zure argazkietara, babeskopia egin ahal izateko.
 axeuxpqd	WhatsApp izena
 axubrg7b	Argazki bakoitza bere urteko karpetara joaten da (eta Kamera argazkiak hilabetekoara), sailkatzaileak lukeen bezala.
 axznvz7v	Berrekin {name}
+ayarnnsd	OwnWing Drive Windowsentzat Windows 10 edo berriagoan funtzionatzen du.
 ayb55ssp	Azken 7 egunak
+ayd5hfp6	Ezin da zure diskora sartu
 aydk5hwb	Argi edo ilun modua eta zure hizkuntza behin bakarrik ezartzen dira zure OwnWing kontuan, aplikazio guztientzat.
 ays7obw4	Independentzia eguna
 az3uxoo3	Aplikazio-pasahitz berriarekin profil bat deskargatzen du. iPhone-an, ireki Ezarpenak › Deskargatutako profila; Mac-ean, Sistemaren ezarpenak › Pribatutasuna eta segurtasuna › Profilak. Profila kentzeak sinkronizazioa geldiarazten du.
@@ -1004,6 +1016,7 @@ b32mw63u	{notes} oharretan, {attachments} irudi eta fitxategietan, {versions} be
 b3inqwbr	Itsatsi kode hau zure agentean
 b3seg6c4	Zure OwnWing rolak ez du partekatutako fitxategirik barne hartzen.
 b45mwtu5	Eman sekretu bat
+b4n4s5vk	Fitxategiek Mac honen aplikazio-pasahitza baztertu dute. Itxi saioa eta hasi berriro Ezarpenetan.
 b4oaluf6	Berriro irakurri dena
 b4v6ezws	Gehienez {n} karaktere
 b54tvlve	Ez dago babestuta
@@ -1042,6 +1055,7 @@ ben3ibh3	Berreskuratuta: {single, select, yes {"{name}" {folder} karpetara} othe
 beopdmfr	Oraindik ez dago argazkirik. Aktibatu babeskopia zure iPhone-ean, edo gehitu batzuk liburutegiko karpetara, eta hemen agertuko dira.
 bepcsxuu	Bideo hau zure nabigatzailerako prestatzen…
 bfhzlanm	Aplikazio bat
+bfl27t4f	Ireki Fitxategi-arakatzailean
 bfvxgysl	Gordetzen
 bfzj3d24	{files} fitxategi, {trash} zakarrontzian
 bgfrjmvw	Arratsalde on, {name}
@@ -1075,6 +1089,7 @@ bnphtz7j	Doitu indarra
 bo3qwrnv	Behin bakarrik erakusten da. Jarri aplikazioaren .env fitxategian.
 bo4s3bvz	Bezero-sekretua ordeztu?
 bogyr3n6	itzulpena, hizkuntza eta eskualdea, ingelesa, frantsesa, arabiera
+bp6nsml5	Hasi Windows-ekin batera
 bp6utfqe	Hasi saioa {unlock}-rekin
 bpfcvur2	Jakinarazpenak, irakurri gabe: {count}
 bpslsfdl	Saioa hasteko esteka berria
@@ -1131,6 +1146,7 @@ bzo4uot3	Zure proxyan
 bztdop2f	Etiketa
 c23gndmy	Maiztasuna
 c2emhtnb	{passkeys, plural, one {pasa-gako #} other {# pasa-gako}} · {mfa, select, yes {bi urratseko kodeak piztuta} other {bi urratseko koderik ez}} · {devices, plural, one {# gailu saioa hasita} other {# gailu saioa hasita}}{link, select, yes { · saio-hasierako esteka zain dago ({until} arte)} other {}}
+c2sixymh	Konektatu OwnWing Drive hasten denean
 c3a5map4	Iradokizunak
 c3ehpzsm	Jarri izarra fitxategi edo karpeta bati hemen gordetzeko.
 c3gp63uv	Berrikusi banan-banan · {count} etiketatuta
@@ -1298,6 +1314,7 @@ dc7ftjh7	{actor}-ek pasakodearekin berretsi du telefono batean
 dca3xqcq	Bilaketa eta AI desaktibatuta daude
 dd65ksns	Berria
 ddma2mfc	Aurrekoa edo hurrengoa
+de33ho66	Zure fitxategiak sarean irekitzen dira Finderren, Kokapenak atalean; ez da ezer gordetzen Mac honetan.
 deaovnwa	profila
 depyztmt	Eskerrak emateko eguna
 df3g5vwm	Utzi
@@ -1371,6 +1388,7 @@ dsjomn7m	Ezabatu betiko
 dsldk7lr	Eskaneatutako dokumentua
 dsnhb6v4	Ezabatua
 dsrwvegd	Atera argazkia
+dss7bcqh	{username} gisa konektatuta
 dsylues7	Informazioa
 dt24u47n	Fitxategi arruntak: zure zerbitzariko beste edozein tresnak berdin ikusten ditu.
 dtmmgp4h	Ezin da ezer askatu une honetan.
@@ -1414,6 +1432,7 @@ e7ax4poy	Telefonoaren babeskopiak bidaltzen dituen argazkiak familia-liburutegir
 e7darhbe	aukeratu album bat edo argazki batzuk partekatzeko
 e7esejwe	Ez dago aldatzeko ezer.
 e7nuaihd	Helbide-liburua
+e7xtyofe	Fitxategien helbideak https:// hasi behar du
 e7yvawwp	Zure zerbitzariarekin egiaztatzen
 ea4mztg4	{devices}-n erabilia
 ea6hqeyf	Ezin da {host} aurkitu. Egiaztatu helbidea eta iPhone honek zure zerbitzaria atzitu dezakeela.
@@ -1422,7 +1441,9 @@ eabzl5if	Gehitu pertsona bat
 eajwmcyq	Zakarrontziko guztia betiko ezabatuko da zerbitzaritik. Argazkiek ezin dute gero berreskuratu.
 eavpzeyj	Gehienez hamar helbide.
 eax7fz6u	Aukeratu rol honek egin dezakeen gutxienez gauza bat.
+eb6cuutx	Nabigatzaile bakoitza, OwnWing aplikazioa duen iPhone, iPad edo Android telefono bakoitza, eta zurekin saioa hasita duen OwnWing Drive duen ordenagailu bakoitza.
 ebmj5bty	Mugitu zakarrontzira
+ec26juod	Hasi saioa OwnWingekin
 ec27agx3	Sortua
 ec2znmac	Jarraitu babeskopiatzen
 ec3fqx7h	{name}-ren kontua
@@ -1739,6 +1760,7 @@ gifowlle	Liburutegitik eta zure zerbitzariko karpetetatik irteten dira. Fitxateg
 gil7opaa	Hautatu zerrendatik norbait.
 git2vftg	Arakatu
 giutawnf	Familia-zerrenda etxeko kide guztiek ikusten dute.
+gizechaw	Disko-letra
 gj3hjt5f	Automatikoa martxan dago
 gj4ue2xe	Deskargatu (D)
 gjcvmb3n	{browser} {device} gailuan
@@ -1909,12 +1931,14 @@ htftprfu	Partekatutako albumak
 hu754wv2	Ez dago konektatutako agenterik.
 huav65jt	Aldatu {app}
 huczwlds	Bere oharrak eta karpetak zakarrontzira joango dira.
+huf7afxv	Diskoa Finderretik deskonektatuko da eta Mac honen aplikazio-pasahitza baliogabetuko da.
 hugngxtc	Orain falta da
 hugt66fm	Gehitu kontua
 hukcfvgk	Bilatu ohar guztietan
 hulnfch6	Galeria ikuspegia
 hulx4hb7	Gorde fitxategi pribatuak {biometry} babesean
 huol7xna	Karpetara berreskuratuta
+hut2qrx3	Iga iPhone, iPad edo Android telefonoko OwnWing aplikazioa, zeinean blokeoa (Face ID, Touch ID edo hatz-marka) aplikazioan ezarri den, eta iga ordenagailuko OwnWing Drive.
 hvegsqdf	Gertaera hau bakarrik
 hvsdo6bs	{photos} berreskuratuta haien karpetetara
 hvzbriyk	{n, plural, one {Hitz #} other {# hitz}}
@@ -2096,6 +2120,7 @@ jdm6ndp3	Sinkronizatu Android aplikazioekin
 jdynhu4x	Amaitu saioa
 je24e4f4	Ez dago horrelako gailurik.
 je4vxfmu	Sinadura-gakoa
+jep4shgx	Saioa hasi gabe
 jf2f4k3r	2019ko uztaila
 jfba7b4f	Emandako aplikazioak
 jfbzvrzb	Deskargatu karpeta hau (ZIP)
@@ -2114,6 +2139,7 @@ jgyzsdwr	OwnWing kontua
 jhbgnovk	Bilatu
 jhitvpkb	{name} lotuta
 jhokmxzw	Estatu Batuak
+jiaeqct5	Saioa itxi duzu. Hasi berriro saioa Ezarpenetan.
 jicaallz	OwnWing ezin du argazkiak gehitu. Baimendu ezarpenetan › OwnWing › Photos.
 jicf5dfo	Kendu gogokoetatik
 jihoihlx	Berreskuratu
@@ -2159,6 +2185,7 @@ jq4njc7v	“{name}” betiko ezabatu?
 jq4wdnk7	Oraindik ez dago beste inor hemen.
 jqdi4qon	Nire Drive-ren goialdeko eta Deskargetako fitxategiak, dagozkien karpetarekin.
 jqics2l6	jabea
+jqkpjbt6	Windowsek 50 MB-ra arteko fitxategiak irekitzen ditu disko honetan.
 jr3eznre	Itzala
 jrf6wkjs	Konexioaren zain
 jrixc7kt	Pantaila hau handiegia da.
@@ -2168,6 +2195,7 @@ jsltwxtz	Babeskopiak tokia egon arte itxaroten du. Libratu leku zerbitzarian, ed
 jsvxb2jc	Gorde PDF gisa
 jtb3f4ha	{actor}-k ez du {name} konektatu
 jtbkxvcz	Non doan zure tokia
+jtimxuii	Helbide hori ez da OwnWing bat.
 jtvdn4mh	{app}-rako rol ezezaguna.
 ju2hvpvb	Zure hodei pribatu agentikoa. Sortu lehenik jabearen kontua; gainerako familia Pertsonak atalean gehituko duzu geroago.
 julfizmi	Libre zerbitzarian
@@ -2231,6 +2259,7 @@ kak6ebwq	Oraindik ez du beste inork Files ireki. Pertsonak hemen agertzen dira b
 kalykrpe	OwnWing aplikazio guztientzat, hemen eta iPhone-ean. Automatikoak gailua jarraitzen du.
 karpuaft	{size} falta da
 kasiw2vx	Ez dago blokeatutako oharrik
+kauoyxv2	Leiho hau itxi dezakezu. OwnWing Drive zure fitxategiak konektatzen ari da.
 kavublct	Lehenik idatzi zerbait.
 kbfahnst	Elementua ez dago
 kby5dcuh	{n, plural, one {Ordu # lehenago} other {# ordu lehenago}}
@@ -2260,6 +2289,7 @@ kh6c2jg7	Partekatu…
 kh6vtanq	Fitxategi honek ez du laburbiltzeko hitzik.
 khcqjupq	Itzalita: inork ezin du saioa hasi, eta bertan dagoen guztia saioa ixten da. Guztientzat prest: pertsona bakoitzaren gauzak bereizten ditu; itzalita, jabeak bakarrik erabil dezake.
 khri7v34	Biltegiratzea: {figures}
+khroi7h2	OwnWingen helbidea
 kijqg3tp	Evernote
 kiv3nvhb	Ez duzu Egutegirik, Gogorarazpenik edo Kontakturik.
 kjeqau7x	{name}-ren kontua eten?
@@ -2451,6 +2481,7 @@ lwwzqptp	Beste oroigarri-aplikazio batzuk
 lx3ulmnw	{app} aurrez ezarritakoa: aplikazioarekin dator eta ezin da aldatu.
 lx4gc2um	nortasun-agiri bat (“{word}”)
 lx77p63f	pager
+lxtl77vq	Idatzi nabigatzailean sartzen zaren helbidea, adibidez ownwing.example.com.
 lxutp2q7	Sare sozialak eta txata
 lxuycflq	Aplikazio batek pertsonak OwnWingekin sartzeko irakurtzen duena, eta token bakoitza egiaztatzeko gako publikoa.
 ly7l7kid	OwnWing · zure zerbitzarirako pribatua
@@ -2536,6 +2567,7 @@ mm65qcvp	{kind} · {type}
 mm7xxkco	{date}-tik · oraindik erabili gabe
 mmao7aal	Inoiz ez
 mmecrtru	OwnWingen administratzailea
+mmjljon2	Diskoa
 mmt5tccd	Babeskopia automatikoki geldituko da zerbitzaria betetzen hurbiltzen denean, edo liburutegi honen babeskopia-espazioa agortzen denean.
 mn35dota	Nork duen jarduera
 mnamdtl3	Aplikazio bakoitzean zer egin dezaketen. Talde batek gehiago eman dezake.
@@ -2800,10 +2832,12 @@ ogylp75s	OwnWing pasakodea idaztearen ordez. iPhone honetan geratzen da, {unlock
 ohbzi5la	iPhone honetan, noiztik
 ohghfaz3	Data kameratik
 ohmeouas	Gorde fitxategi gisa
+ohwnzp6a	Telefono, iPad edo ordenagailu bakoitza saio propioa da, eta bere pertsonaren kontu-orrian zerrendatzen da.
 ohwozcgo	Ohar guztiak
 oi3yeand	Antolatu berriak
 oiacfz2v	Argazki guztiak lerroetan, beren forman
 oibb5nyo	Konektatzen…
+oiehgd7x	OwnWingek ez du onartu PC honen pasahitza. Itxi saioa eta hasi berriro.
 oigpmktx	Kontaktu hori ez dago hemen jada.
 oih7ifqe	Kopiatu bidea
 oje7dhe6	Aldatu karpetaren izena
@@ -2828,6 +2862,7 @@ ondagbaa	Egiaztapen-zerrenda
 onsohr3k	Etenda: ezin dute saioa hasi, eta haien gailu guztiak irten dira. Haien datuak geratzen dira.
 oo3ojcq3	Geroago
 ooloohza	Eremu hau
+oopansdg	Fitxategi handiak
 op4jhadu	Zergak
 op5ju4rq	Ezkutatu ezkutatuak
 opkie4w3	Konfiguratu iPhone bat edo Mac bat
@@ -2835,6 +2870,7 @@ opldt5zq	“{query}”
 oprlhrcr	Testua ez dago UTF-8an.
 oqb7ch26	Kendu pasahitza
 oqtttcnq	Berregin
+oqyfd4al	OwnWingek ez du saio-hasiera onartu; saiatu berriro.
 oqypf5u3	Izena, abizena
 or2yjgu6	Kontaktu batzuk pertsona berdina dirudite. Berrikusi eta batu berdinak direnak.
 or5i6omd	webgunea
@@ -2911,6 +2947,7 @@ pbblmhfp	Hau handiegia da.
 pblldsbf	Espainiako eguna
 pboyegxu	{photos} lekuarekin
 pbpjh5e4	Harpidetu egutegi batera…
+pbrz6icl	Helbideak https:// hasi behar du, adibidez https://ownwing.example.com.
 pc56suw4	Instalatzaile zaharrak
 pc5cydsf	Ireki oroitzapena
 pcabdaz2	Jakinarazpenak
@@ -2941,6 +2978,7 @@ pgy2vspe	Itzalita: inork ez du sartzen, saioa hasita dagoenean ere.
 ph5hzowx	Atera orain leku guztietatik
 phng2f5p	{restored, plural, one {elementu # berreskuratuta} other {# elementu berreskuratuta}}
 pi2invmw	Photos-ek erabilitako espazioa
+picaqo5p	Ezarpenak…
 piokj33v	Frantzia
 pipsva5m	Gogokoak
 pj6bsogu	Agente hau beste norbaiten kontuarekin konektatuta dago. Konektatu berriro zure ordenagailutik.
@@ -2964,6 +3002,7 @@ po5k3szn	Oharrak honela erakutsi
 pogxebr3	Izenak eta hitzak zure diskoan
 pooam5d4	Ezabatu da {single, select, yes {"{name}"} other {{count, plural, one {# elementu} other {# elementu}}}}
 pophqwet	benetako argazki bat, kamera-informazioa kendu zaiona
+potm34kq	Ez dago sare-konexiorik.
 poxw6325	Egutegi propioak
 pp567566	Ezin izan da gorde. Zure testua hemen dago oraindik.
 ppcum5a7	„{name}“ egutegiko harpidetza utzi nahi duzu?
@@ -2973,6 +3012,7 @@ ppkjzxd5	Joango naiz
 pq4qbnbq	{count, plural, one {# argazkia ez da pribatua} other {# argazkiak ez dira pribatuak}}
 pretkqrw	Aldaketak ukitzen dituen aplikazioetatik aterako ditu; orain dutenarekin hasiko dira berriro saioa.
 prhfejhz	Kopiatu helbidea
+prq27ddf	Irten OwnWing Drive-tik
 ps4h3s4n	Esteka iraungi da
 ps4sgjgf	Aukeratutako albumetako argazkiak bakarrik babesten dira.
 psafzwsi	Files · OwnWingekin
@@ -3256,6 +3296,7 @@ rrivdwum	Karpeta bat da; deskargatu ZIP gisa.
 rrqbxz36	Lehen txartelak beste guztien eremu guztiak mantentzen ditu; besteak ezabatuko dira.
 rrr3qkkw	{n, plural, one {# Live Photo-ren bideoa ez dago zure zerbitzarian.} other {# Live Photos-en bideoak ez daude zure zerbitzarian.}}
 rs2mfax4	{count, plural, one {Argazki # liburutegira itzuli da} other {# argazki liburutegira itzuli dira}}
+rs3jdtgt	Saioa itxita duzu PC honetan, baina ezin izan da OwnWingera konektatu. Baliogabetu PC honen pasahitza OwnWing › Saio-hasiera eta segurtasuna › Aplikazio-pasahitzak atalean.
 rsdg3icm	Ez dago ezer Berrikusteko zain.
 rt23undz	Telefono hau OwnWingetik atera zen. Hasi saioa berriro.
 rtar4n3a	Erakutsi bere karpetan
@@ -3277,6 +3318,7 @@ rwub5az6	Aldatu {name}-(e)k egin dezakeena
 rx2u5owl	Gehitu etiketa bat, eta gero Sartu
 rxft2p3p	Behin erabiltzeko esteka batek {name}-ri pasakode berria aukeratzen utziko dio. Zaharrak lan egiten jarraituko du harik eta atera ez baduzu.
 rxlk4cez	Bideoa prestatzen…
+rxnanuad	Saioa hasita duzu
 rxnik5zr	Baimentzen duzuna bakarrik; haien saio-hasiera zuk zaintzen duzu.
 ry2hpigx	Aplikaziorik ez
 ry6gtv4e	Bilaketa eta AI
@@ -3300,6 +3342,7 @@ s57twjtw	Gutxienez 8 karaktere
 s5pppcmk	Aurrez etiketatzen ditu eta zerrenda irekitzen du, ezer mugitu aurretik egiaztatu ahal izateko
 s62refta	Aukera gehiago {title}-(r)entzat
 s65d2c4w	Argazkiak hemen daudenean, telefonoak utz ditzake: iPhone-eko OwnWing aplikazioan, Photos › Babeskopia › Espazioa askatu iPhone-tik ezabatzen du kopia honek gordetzen dituenak, fitxategi bakoitza egiaztatu ondoren. Hemen geratzen dira; telefonoak 30 egunez gordetzen ditu Azkenean ezabatuak karpetan.
+s6nb3lhw	Ezin da {host} atzitu.
 s6v5bk3w	Erantzuna ez zetorren zure OwnWing zerbitzaritik, beraz Notes-ek alde batera utzi du. Hasi berriro hemendik.
 s6zaiq2x	Gailu bakoitzeko bat. Sortzean behin bakarrik erakusten da; utzi gailu hori erabiltzeari uzten diozunean.
 s7gm5fsp	Igoerak fitxategiratzen ditu
@@ -3325,6 +3368,7 @@ sccq5nvk	{who}-k {item} zakarrontzira mugitu du
 sci5als6	Bertsio hori ez dago hemen jada.
 sclyatbz	Ez babeskopiatu hauek
 scqgecn6	Fitxategi berriak eta aldatuak automatikoki hartzen dira; eskaneatze osoak dena berriro egiaztatzen du.
+scqut55c	Windowsek jada badu konexio bat disko honetara beste kredentzial batzuekin. Deskonektatu lehenik.
 scrd7kzv	Ezabatu egiten ditu iPhone honetatik zerbitzarian jada seguru dauden argazkiak eta bideoak.
 scuqushc	Goiza on
 scveufno	Denentzat prest
@@ -3346,6 +3390,8 @@ sgc5o3k4	Estekarekin norbait
 sgg53qug	{n, plural, one {Aldaketa #} other {# aldaketa}} zure zerbitzariaren zain
 sgqapnml	Blokeo-pantaila
 sgy5b3ok	{enter} {action} · {esc} utzi
+sh27uxw7	OwnWingek ez du kodea bidali.
+sh6utdlz	Ireki Finderren
 she6rogd	Ez dago karpetarik hemen.
 shl2vqxy	Albumaren izena
 shp27geh	Partekatu ohar hau
@@ -3410,6 +3456,7 @@ swwvc3dt	Photos-ek ezin izan du zure saioa hasi
 sx26iok3	Karpeta hau bere aplikazioak kudeatzen du. Hemen fitxategiak ireki eta deskarga ditzakezu; aldatu aplikazioan.
 sx5d5psg	Gehitu izarrekoen artean
 sxqviomk	Ordeztu
+sxrdcyce	Baimendu 4 GB-ra arteko fitxategiak…
 sxzxnr5b	Helbide-liburuak
 sylugw4g	Hau ikus dezakezu, baina ezin duzu aldatu.
 synsubca	Itxi (Esc)
@@ -3541,6 +3588,7 @@ u2ksbmqj	pasa-gako bat
 u2oe33hb	Biltegiratzea
 u2r2bnl7	iPhone-n daude, baina OwnWing Photos-en ez: OwnWing Photos-en zakarrontzian daude, edo ezabatuta. Lekua askatzeak ez ditu ukitzen.
 u2rs3pcw	Esteka
+u2sxepk2	Hasi saioa…
 u323bzms	Kontratua
 u36c5nbg	{name}-k orain zure aplikazioak erabil ditzake
 u3prdzyg	Bertsioen historia
@@ -3630,6 +3678,7 @@ uq2gzlyf	Files-en noiztik
 uq3bt4zb	Emaitzarik ez
 uqaqjjdg	Face ID, Touch ID edo Optic ID ez dago konfiguratuta iPhone honetan.
 uqbpy7ny	Zerbitzariak liburutegiaren argazki-kopiak gordetzen baditu, fitxategi hauek oraindik bertan egon daitezke.
+uqmbv4ov	Amaitu saioa hasten nabigatzailean.
 uqonbdj6	{app}-ren aurrez ezarria: aplikazioarekin dator eta ezin da aldatu.
 uqsnbmba	Itxi berrikuspena
 uqsogpmq	Blokeatuta
@@ -3666,6 +3715,7 @@ uxgmxtvn	Anbarra
 uxrhgzfz	Pertsona bera dirudien txartelak.
 uxu2e3qp	Iftar amonaren etxean, Rabat
 uxwkno5l	Editatu gertaera
+uy2hjoed	Itxi saioa…
 uy6enykk	Iradokizunek ez dituzte fitxategiak Kutxa gotorrera mugitzen.
 uy6ucdxx	Kendu etiketa
 uyb7ack7	OwnWing Safari-n
@@ -3756,6 +3806,7 @@ vohhet2j	Argazkia · {size}
 voxbhrzd	{actor}-k saio-hasiera azkarrarekin berretsi zuen telefono batean
 voxsq6l3	Ez dago ohar bat hitz horiek dituenik. Saiatu gutxiago, edo beste idazkera bat.
 vpa57vxz	Aukeratu argazkiak
+vpcq4m2l	Saioa hasita honela:
 vpd6tcji	Files
 vpe4gx6p	OCRak aurkitutako testua: bilaketak hitzak aurkitzen ditu.
 vq333tkk	Liburutegitik ezkutatuta
@@ -3893,7 +3944,9 @@ wofl64ef	Bidali esteka hau haiek saioa hasteko konfiguratzeko. Behin funtzionatz
 woiyqtzt	Agente bat erregistratu da: {name}
 wozqixxy	{count, plural, one {Ezabatutako argazkiak # egunez gordetzen dira} other {Ezabatutako argazkiak # egunez gordetzen dira}}
 wpg4mniy	Juneteenth
+wpnvdqw3	Finderrek ezin izan du {host} helbideko diskoa konektatu (errorea {code}). Zure instalazioak bere ziurtagiria erabiltzen badu, Mac honek lehenik fidatu behar du hartaz.
 wpqedyuh	Pasakode berria
+wpzhlvjn	Windowsek ezin du diskoa ireki. Baliteke WebClient zerbitzua ez funtzionatzea, edo Windowsek ez fidatzea OwnWingen ziurtagiriarekin. OwnWingen ordenagailuen gidak nola azaltzen du (Zure instalazioaren ziurtagiria).
 wq3pwlmm	Espazioaren {percent}% baino ez da geratzen.
 wq3xppmh	Berrabiarazi kontua lehenik.
 wqcdwc4c	GB
@@ -3935,6 +3988,7 @@ x25p6gpw	Besteek zurekin partekatzen dituzten oharrak eta karpetak hemen agertze
 x26w5mvr	Ezin izan da hau ireki
 x2a4vwkh	Pertsona bera
 x2bzonn6	Errepikapena amaitu
+x2gfsubx	OwnWing Drive-ren ezarpenak
 x2i7367q	Antolatzailea
 x2pt7yi2	OwnWing Kontaktuak
 x2um4rw2	Ezabatu gertaera
@@ -4142,6 +4196,7 @@ ym4j4u42	Talderik ez
 ym6w7bdd	Ez dago berriena
 ymillfro	Itzali haien bi urratseko kodeak
 ymlshkzt	Bilatzen…
+yn42zkeq	Hasi saioa OwnWing Drive-n
 ynilifrs	Haren datuak ezabatzen…
 ynqtwfye	Biratu
 yoas7rfm	Kendu
@@ -4159,6 +4214,7 @@ yrmiyela	Hemen sortutako ohar berriak hemen geratzen dira.
 yrqnr5mo	Fitxategi hau handiegia da aurrebistarako; deskargatu.
 yryhoaan	Kudeatu sarbide-gakoak nabigatzailean
 ysqhsdpu	Ezabatu oroigarria
+ysydywhq	OwnWing Drive-tik irten nahi duzu?
 ytbpkdlh	PDF irekitzen…
 ytllwiap	Karpetak
 ytscba4x	Ireki oroitzapena →
@@ -4205,6 +4261,7 @@ z4y7hfib	Aurkezpenak
 z52el5n3	{photos} betirako ezabatuta
 z54hrzkb	Denbora gehiegi hartu du, edo beste fitxa edo arakatzaile batean hasi da. Hasi berriro hemendik.
 z5uslvpn	Files {n, plural, one {# elementu} other {# elementu}}.zip
+z62jtj2d	OwnWingen aplikazioak
 z6cs6obc	{what} aldatu da zerbitzarian; kargatu berriro.
 z6gs3blj	Irakurri eta idatzi
 z6nqj3jo	Esportatu (.ics)

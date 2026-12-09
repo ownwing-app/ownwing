@@ -1,0 +1,12 @@
+{
+  "drive.error.not_ownwing": "{host} не схожий на сервер OwnWing. Використайте адресу, за якою входите в браузері, наприклад ownwing.example.com.",
+  "drive.menu.connect": "Під'єднати",
+  "drive.menu.connecting": "Підключення…",
+  "drive.menu.disconnect": "Від'єднати",
+  "drive.menu.disconnected": "Не під’єднано",
+  "drive.settings.account": "Обліковий запис",
+  "drive.settings.cancel": "Скасувати",
+  "drive.settings.signout.confirm": "Вийти",
+  "drive.settings.version": "Версія",
+  "drive.signin.failed": "Вхід не завершено"
+}

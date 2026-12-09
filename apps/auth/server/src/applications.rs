@@ -26,9 +26,14 @@ pub const PHONE: &str = "ownwing-ios";
 pub const ANDROID: &str = "ownwing-android";
 /// Where the native apps' codes are bound (never opened: they get their code from the native flow).
 pub const PHONE_REDIRECT: &str = "ownwing://auth/callback";
+/// OwnWing Drive (`clients/drive/`), the menu-bar app that puts Files in Finder or File Explorer
+/// over WebDAV: a native, public client that signs in through the system browser (code + PKCE) at a
+/// loopback address on any port (RFC 8252 § 7.3).
+pub const DRIVE: &str = "ownwing-drive";
+pub const DRIVE_REDIRECT: &str = "http://127.0.0.1/auth/callback";
 /// Every native OwnWing app's client id, in the order a new install lists them; no extension may
 /// take one (`extensions::RESERVED`).
-pub const NATIVE: [&str; 2] = [PHONE, ANDROID];
+pub const NATIVE: [&str; 3] = [PHONE, ANDROID, DRIVE];
 
 #[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
 #[serde(rename_all = "lowercase")]
@@ -296,9 +301,17 @@ pub fn valid_uri(uri: &str, kind: AppKind) -> bool {
     kind == AppKind::Native && scheme != "http" && scheme.starts_with(|c: char| c.is_ascii_lowercase()) && scheme.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || "+.-".contains(c))
 }
 
+/// RFC 8252 § 7.3: a native app's registered `http://127.0.0.1/<path>` matches the same address
+/// on any port (the app listens where it can); everything else stays exact.
+fn loopback_port_free(registered: &str, uri: &str) -> bool {
+    let Some(path) = registered.strip_prefix("http://127.0.0.1/") else { return false };
+    let Some((port, rest)) = uri.strip_prefix("http://127.0.0.1:").and_then(|r| r.split_once('/')) else { return false };
+    !port.is_empty() && port.len() <= 5 && port.bytes().all(|b| b.is_ascii_digit()) && rest == path
+}
+
 impl Application {
     pub fn redirect_ok(&self, uri: &str) -> bool {
-        self.redirect_uris.iter().any(|r| r == uri)
+        self.redirect_uris.iter().any(|r| r == uri || (self.kind == AppKind::Native && loopback_port_free(r, uri)))
     }
 
     /// The app's home page, for links (its first redirect's origin).
@@ -576,7 +589,11 @@ fn android() -> Application {
     native(ANDROID, "OwnWing for Android")
 }
 
-/// A native OwnWing app (`NATIVE`): the native flow,
+fn drive() -> Application {
+    Application { redirect_uris: vec![DRIVE_REDIRECT.into()], ..native(DRIVE, "OwnWing Drive") }
+}
+
+/// A native OwnWing app (`NATIVE`): the native flow (OwnWing Drive: the system browser instead),
 /// a rotating refresh token, token exchange.
 fn native(id: &str, name: &str) -> Application {
     Application {
@@ -620,9 +637,9 @@ pub fn gateway(seed: &Seed) -> Application {
     a
 }
 
-/// The native apps every install has (`NATIVE`): the iPhone's and Android's.
-fn natives() -> [Application; 2] {
-    [phone(), android()]
+/// The native apps every install has (`NATIVE`): the iPhone's, Android's and OwnWing Drive's.
+fn natives() -> [Application; 3] {
+    [phone(), android(), drive()]
 }
 
 /// What a new install starts with, from the configured hosts: the core apps and the extensions at their public
@@ -890,7 +907,7 @@ mod tests {
         let apps = Applications::open(&d, seed(&[])).unwrap();
         assert_eq!(apps.get("files").unwrap().home_url(), "https://files.ownwing.localhost");
         assert_eq!(apps.all().iter().filter(|a| a.kind == AppKind::Proxy).count(), 0);
-        assert_eq!(apps.all().len(), 9, "six core apps, the two native apps (iPhone, Android) and the MCP gateway; no extensions without manifests");
+        assert_eq!(apps.all().len(), 10, "six core apps, the three native apps (iPhone, Android, Drive) and the MCP gateway; no extensions without manifests");
         let _ = std::fs::remove_dir_all(d);
     }
 

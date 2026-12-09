@@ -1,0 +1,10 @@
+{
+  "drive.menu.connect": "Під'єднати",
+  "drive.menu.disconnect": "Від'єднати",
+  "drive.settings.account": "Обліковий запис",
+  "drive.settings.signout": "Вийти",
+  "drive.signin.continue": "Продовжити",
+  "drive.signin.failed": "Вхід не завершено",
+  "drive.status.connecting": "Підключення…",
+  "drive.status.notconnected": "Не під’єднано"
+}
