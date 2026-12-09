@@ -257,7 +257,7 @@ POST   /api/nodes/{id}/summary                     {summary, cached}            
 ## Phase 5: WebDAV and earlier days
 
 **WebDAV** (`apps/files/server/src/webdav.rs`, the protocol in `packages/crates/dav`) is not a JSON contract:
-`https://files.<domain>/dav/` is the person's drive for Finder, Windows Explorer, rclone and Linux file
+`https://files.<domain>/OwnWing/` is the person's drive for Finder, Windows Explorer, rclone and Linux file
 managers, Class 1 and 2 (`PROPFIND` depth 0 and 1, `GET` with ranges, `PUT` streamed up to 50 GB,
 `MKCOL`, `DELETE` to the trash, `COPY`, `MOVE`, `LOCK`/`UNLOCK` with timeouts and tokens, `PROPPATCH` of
 the modified time: `getlastmodified`, Windows' `Win32LastModifiedTime`, and `X-OC-Mtime` on `PUT`).

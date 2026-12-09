@@ -26,7 +26,7 @@ mod sharing;
 mod p3;
 // MCP: Files' own server at /mcp, driven by a real client
 mod mcp;
-// WebDAV at /dav/: Finder, Windows Explorer and rclone's requests
+// WebDAV at /OwnWing/: Finder, Windows Explorer and rclone's requests
 mod webdav;
 // earlier days of a folder, from the filesystem's snapshots
 mod snapshots;

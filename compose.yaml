@@ -152,7 +152,7 @@ services:
     profiles: [core]
     build:
       context: apps/files
-      # the DAV layer (WebDAV at /dav/) lives outside the app's folder
+      # the DAV layer (WebDAV at /OwnWing/) lives outside the app's folder
       additional_contexts:
         crates: packages/crates
     user: "${OWNWING_UID:-1000}:${OWNWING_GID:-1000}"

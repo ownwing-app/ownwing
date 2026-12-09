@@ -36,7 +36,7 @@ pub struct App {
     pub shares: crate::share::Shares,
     /// short-lived download links handed to coding agents (mcp/)
     pub downloads: crate::mcp::Downloads,
-    /// WebDAV at /dav/ (webdav.rs)
+    /// WebDAV at /OwnWing/ (webdav.rs)
     pub dav: crate::webdav::Mount,
     /// the models and the indexing passes (P4, ai/)
     pub ai: crate::ai::Ai,

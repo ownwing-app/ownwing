@@ -7,7 +7,7 @@ at login; on Windows the drive letter and the 4 GB file limit). It signs in with
 browser (client `ownwing-drive`, a loopback redirect on any port), makes its own Files app password
 right after (`POST /api/account/app-passwords`; an `ownwing-drive` token counts as fresh for two
 minutes after its sign-in, `apps/auth/server/src/api.rs` `caller`), and mounts
-`https://files.<domain>/dav/` with the system's own WebDAV. Not a client: no app's screens, no
+`https://files.<domain>/OwnWing/` with the system's own WebDAV. Not a client: no app's screens, no
 parity column.
 
 ## Common changes
@@ -16,7 +16,7 @@ parity column.
 |---|---|---|
 | A menu item or a Settings row | Mac `mac/Sources/OwnWingDrive/App.swift` (`DriveMenu`, `SettingsScreen`), state in `Drive.swift`; Windows `windows/src/tray.rs`, `settings.rs`, state in `app.rs` | Both systems, the same words (`drive.*` ids); then `tools/scripts/i18n/i18n extract` and translate |
 | A server call (sign-in, app password, sign-out) | Mac `mac/Sources/DriveCore/Server.swift` + `mac/Tests/DriveCoreTests/`; Windows `windows/src/account.rs`, `logic.rs` (+ their tests) | The server's side is `apps/auth` (`applications.rs` `DRIVE`, `oidc.rs` `code_grant`'s device session, `oidc_test.rs` `the_drive_app_…`) |
-| How the drive mounts | Mac `mac/Sources/OwnWingDrive/Mount.swift` (NetFS); Windows `windows/src/drive.rs` (`WNetAddConnection2W`), `reg.rs` (its label and icon) | macOS names a WebDAV volume after its address (`dav`); there is no option for it |
+| How the drive mounts | Mac `mac/Sources/OwnWingDrive/Mount.swift` (NetFS); Windows `windows/src/drive.rs` (`WNetAddConnection2W`), `reg.rs` (its label and icon) | macOS names a WebDAV volume after the last part of its address, which is why Files' WebDAV is at `/OwnWing/`; there is no option for it |
 | The icons | `docs/brand/tools/drive-icons.py` writes `mac/Resources/AppIcon.icns`, `MenuBar*.png`, `windows/assets/OwnWing.ico` | Never edit them by hand |
 | The version | `mac/Resources/Info.plist`, `windows/Cargo.toml` (+ `Cargo.lock`) | A release passes VERSION/BUILD to the Mac build |
 

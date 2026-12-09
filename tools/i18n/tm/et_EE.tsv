@@ -138,7 +138,7 @@
 2xz2ivx4	{total} fotot ja videot: {trash} prügikastis, {rest} kustutatud
 2ycdccty	Näidatakse
 2yg3xidz	Prioriteet
-2ynxb6ki	Sinu OwnWingi aadress: see, kuhu sisse logid, näiteks https://ownwing.example.com.
+2ynxb6ki	Sinu OwnWingi aadress: see, millele sisse logid, näiteks https://ownwing.example.com.
 2ypwcc6f	Sisselogimistoken
 2yqrfh7w	{n, plural, one {# foto liigitatud} other {# fotot liigitatud}}
 2z2gbofl	Võrguühenduseta · uuendatud {time}
@@ -690,7 +690,7 @@
 6td7ihas	Siin pole midagi
 6tgk4kpb	Töötab
 6tlmjecq	Ei tule
-6tmhgnuf	Windows avab sellel kettal faile kuni 4 GB.
+6tmhgnuf	Windows avab sellel draivil kuni 4 GB suuruseid faile.
 6tru3z2f	Proovi kõiki uuesti
 6tv7g7ji	Automaatne määrab sellest fotost musta ja valge punkti ning keskmised toonid. Puuduta Automaatne uuesti, et see välja lülitada.
 6twfzxpq	lisa sünnipäev
@@ -760,7 +760,7 @@
 7bd5v4yq	Seda üleslaadimist siin enam pole; alusta uuesti.
 7bk74osm	Ainult jagatud failid
 7bp37i45	Kui iCloud Photos on sisse lülitatud, eemaldatakse need ka iCloudist ja sinu teistest seadmetest.
-7byah6sq	Sisselogimine ei sobinud; proovi uuesti.
+7byah6sq	Sisselogimine ei klappinud; proovi uuesti.
 7cc6pdq5	Anna rakendusele nimi.
 7ckz4xsh	Sama, mis iPhone järgib keelt, mille määrasid OwnWingi jaoks iOS-i seadetes. Sama, mis minu OwnWingi konto räägib keeles, mille valisid oma kontole, nii et see iPhone ja veeb ühtivad.
 7cp6n2hi	Unusta see iPhone rakenduses OwnWing Photos
@@ -965,7 +965,7 @@ aryhnehc	OwnWing on lukus
 asekzrr5	Lepingud
 asep4vw3	Sulge see aken ja vali OwnWing Drive'i ikoonilt uuesti Logi sisse.
 at7b2l7u	Seaded · {app}
-atkmx74n	Failid ei ole sinu kontol sisse lülitatud.
+atkmx74n	Files pole sinu konto jaoks sisse lülitatud.
 atnii6zt	{title} · Files
 atrs2fta	Sama konto brauseris aadressil {host}: teie saidid ja uued pääsuvõtmed.
 atyrqlut	Palu OwnWingi administraatoril anda sulle {app}.
@@ -996,7 +996,7 @@ axubrg7b	Iga foto läheb oma aasta kausta (kaamerafotodel ka kuu kausta), nii na
 axznvz7v	Jätka {name}
 ayarnnsd	OwnWing Drive Windowsile töötab Windows 10 või uuemal.
 ayb55ssp	Viimased 7 päeva
-ayd5hfp6	Sinu kettale ei pääse ligi
+ayd5hfp6	Sinu draiviga ei saa ühendust
 aydk5hwb	Hele või tume režiim ning keel seatakse ühe korra sinu OwnWingi kontos, kõigi rakenduste jaoks.
 ays7obw4	Iseseisvuspäev
 az3uxoo3	Laadib alla profiili uue rakenduse parooliga. iPhone'is ava Seaded › Profiil allalaaditud; Macis Süsteemiseaded › Privaatsus ja turvalisus › Profiilid. Profiili eemaldamine peatab sünkroonimise.
@@ -1016,7 +1016,7 @@ b32mw63u	{notes} märkmetes, {attachments} piltides ja failides, {versions} vers
 b3inqwbr	Kleebi see kood oma agenti
 b3seg6c4	Sinu OwnWingi roll ei hõlma jagatud faile.
 b45mwtu5	Anna saladus
-b4n4s5vk	Failid ei aktsepteerinud selle Maci rakenduse parooli. Logi välja ja logi seadetes uuesti sisse.
+b4n4s5vk	Files lükkas selle Maci rakenduse parooli tagasi. Logi Seadetes välja ja uuesti sisse.
 b4oaluf6	Loe kõik uuesti
 b4v6ezws	Kuni {n} tähemärki
 b54tvlve	Pole varundatud
@@ -1089,7 +1089,7 @@ bnphtz7j	Reguleeri tugevust
 bo3qwrnv	Seda näidatakse ainult üks kord. Pane see rakenduse .env-faili.
 bo4s3bvz	Kas asendada kliendisaladus?
 bogyr3n6	tõlge, keel ja piirkond, inglise, prantsuse, araabia
-bp6nsml5	Käivitu koos Windowsiga
+bp6nsml5	Käivita koos Windowsiga
 bp6utfqe	Logi sisse: {unlock}
 bpfcvur2	Teavitused, lugemata {count}
 bpslsfdl	Uus sisselogimislink
@@ -1146,7 +1146,7 @@ bzo4uot3	Sinu proxy's
 bztdop2f	Silt
 c23gndmy	Sagedus
 c2emhtnb	{passkeys, plural, one {# pääsuvõti} other {# pääsuvõtit}} · {mfa, select, yes {kaheastmelised koodid sees} other {kaheastmelisi koode pole}} · {devices, plural, one {# sisselogitud seade} other {# sisselogitud seadet}}{link, select, yes { · sisselogimislink ootab (kuni {until})} other {}}
-c2sixymh	Ühenda OwnWing Drive'i käivitumisel
+c2sixymh	Ühenda OwnWing Drive'i käivitamisel
 c3a5map4	Soovitused
 c3ehpzsm	Tähista fail või kaust, et see siia jääks.
 c3gp63uv	Vaata ükshaaval üle · {count} märgitud
@@ -1179,6 +1179,7 @@ cbimyy5b	Kõik administraatorid
 cbmhk63r	{place}, {count}
 ccekdqh6	Uus saladus
 cckwf2yz	Eemalda {name} igaveseks
+ccxzfbal	OwnWing Drive logib Files-i sisse oma rakenduse parooliga, mis on selle Maci järgi nimetatud. Väljalogimine tühistab selle.
 cd4pw2uv	Sinu seanss rakenduses Photos lõppes. Varundamise jätkamiseks logi uuesti sisse.
 cdr3qb7o	Nende arhiiv on kaustas {folder}, OwnWingi arhiivis.
 cdtywjt5	Lehed
@@ -1196,6 +1197,7 @@ cfhecvrk	{apps} ei vastanud äsja, seega kogusumma seda ei arvesta.
 cfkop6y4	Lülita sisse
 cfl556wx	Vali failid
 cfmzu2te	Kaitse {host}
+cfoomumv	Logi OwnWingiga sisse, et näha oma Files-i draivi Failihalduris.
 cfzfhqrq	Vali vähemalt üks rakendus.
 cg2kydck	Telefonis välja logitud
 cgac7lzx	Lisa veel konto
@@ -1314,7 +1316,7 @@ dc7ftjh7	{actor} kinnitas pääsukoodiga telefonis
 dca3xqcq	Otsing ja AI on välja lülitatud
 dd65ksns	Uus
 ddma2mfc	Eelmine või järgmine
-de33ho66	Sinu failid avanevad võrgu kaudu Finderis jaotises Asukohad; midagi ei hoita selles Macis.
+de33ho66	Su failid avanevad võrgu kaudu Finderis jaotises Asukohad; midagi ei salvestata sellesse Maci.
 deaovnwa	profiil
 depyztmt	Tänupüha
 df3g5vwm	Tühista
@@ -1432,7 +1434,7 @@ e7ax4poy	Fotod, mida telefoni varundus saadab, lähevad pereraamatukokku, kui ne
 e7darhbe	vali album või mõned fotod, mida jagada
 e7esejwe	Muuta pole midagi.
 e7nuaihd	Aadressiraamat
-e7xtyofe	Failide aadress peab algama https://-ga
+e7xtyofe	Files'i aadress peab algama https://-ga
 e7yvawwp	Kontrollin teie serveriga
 ea4mztg4	Kasutusel seadmes {devices}
 ea6hqeyf	Ei leia {host}. Kontrolli aadressi ja seda, kas see iPhone pääseb sinu serverisse.
@@ -1441,7 +1443,7 @@ eabzl5if	Lisa inimene
 eajwmcyq	Prügikastis olev kustub su serverist jäädavalt. Fotosid ei saa seda hiljem taastada.
 eavpzeyj	Kuni kümme aadressi.
 eax7fz6u	Vali vähemalt üks asi, mida see roll saab teha.
-eb6cuutx	Iga brauser, iga iPhone, iPad või Androidi telefon, millel on OwnWingi rakendus, ja iga arvuti, millel on OwnWing Drive ja kus oled sisse logitud sinu kontoga.
+eb6cuutx	Iga brauser, iga iPhone, iPad või Androidi telefon OwnWingi rakendusega ning iga arvuti OwnWing Drive'iga, mis on sinu nimel sisse logitud.
 ebmj5bty	Teisalda prügikasti
 ec26juod	Logi sisse OwnWingiga
 ec27agx3	Tehtud
@@ -1559,6 +1561,7 @@ ewnkr34y	ajalugu
 ewqkhrx6	Mälestused ilmuvad, kui fotokogu täitub: reisid vajavad kohtadega fotosid, hetked vajavad otsingumudelit.
 ewrrga6c	Fotod, mis on sellega sarnased, lähimad enne.
 exgeuunw	Sinu OwnWingi rollis ei ole isiklikku draivi ning jagamine tuleb Filesi hilisemas versioonis. Küsi administraatorilt rolli „Oma draiv”.
+exolmf6g	Aadress, millele brauseris sisse logid. Brauser avaneb sisselogimiseks; seejärel loob OwnWing Drive Files-i jaoks oma rakenduse parooli.
 exr4lhe6	Mine kuule
 exu4qcin	Teksti värv
 ey2bz3ne	{count, plural, one {# foto arhiveeritud} other {# fotot arhiveeritud}}
@@ -1931,14 +1934,14 @@ htftprfu	Jagatud albumid
 hu754wv2	Ühendatud agente pole.
 huav65jt	Muuda rakendust {app}
 huczwlds	Selle märkmed ja kaustad lähevad prügikasti.
-huf7afxv	Ketas katkestab ühenduse Finderiga ja selle Maci rakenduse parool tühistatakse.
+huf7afxv	Draiv eemaldub Finderist ja selle Maci rakenduse parool tühistatakse.
 hugngxtc	Praegu puudu
 hugt66fm	Lisa konto
 hukcfvgk	Otsi kõigist märkmetest
 hulnfch6	Galerii vaade
 hulx4hb7	Hoia privaatsed failid {biometry} taga
 huol7xna	Taastati oma kausta
-hut2qrx3	Iga iPhone'i, iPadi või Androidi telefoni OwnWingi rakendus, kus lukk (Face ID, Touch ID või sõrmejälg) on rakenduses seadistatud, ja OwnWing Drive igas arvutis.
+hut2qrx3	OwnWingi rakendus igas iPhone'is, iPadis või Androidi telefonis, mille lukk (Face ID, Touch ID või sõrmejälg) on rakenduses seadistatud, ja OwnWing Drive igas arvutis.
 hvegsqdf	Ainult see sündmus
 hvsdo6bs	{photos} taastati nende kaustadesse
 hvzbriyk	{n, plural, one {# sõna} other {# sõna}}
@@ -2139,7 +2142,7 @@ jgyzsdwr	OwnWingi konto
 jhbgnovk	Otsi
 jhitvpkb	Seotud: {name}
 jhokmxzw	Ameerika Ühendriigid
-jiaeqct5	Oled välja logitud. Logi seadetes uuesti sisse.
+jiaeqct5	Oled välja logitud. Logi Seadetes uuesti sisse.
 jicaallz	OwnWing ei saa lisada teie fotosid. Luba see seadetes › OwnWing › Photos.
 jicf5dfo	Eemalda lemmikutest
 jihoihlx	Pane tagasi
@@ -2185,7 +2188,7 @@ jq4njc7v	Kustutada “{name}” jäädavalt?
 jq4wdnk7	Siia pole veel kedagi teist.
 jqdi4qon	Failid Minu draivi ülaosas ja allalaadimistes koos kaustaga, kuhu nad näivad kuuluvat.
 jqics2l6	omanik
-jqkpjbt6	Windows avab sellel kettal faile kuni 50 MB.
+jqkpjbt6	Windows avab sellel draivil kuni 50 MB suuruseid faile.
 jr3eznre	Vari
 jrf6wkjs	Ootan ühendust
 jrixc7kt	See ekraan on liiga suur.
@@ -2195,7 +2198,7 @@ jsltwxtz	Varundus ootab, kuni ruumi tekib. Vabasta serveris ruumi või taotle ro
 jsvxb2jc	Salvesta PDF-ina
 jtb3f4ha	{actor} ei ühendanud {name}
 jtbkxvcz	Kuhu su ruum läheb
-jtimxuii	See aadress ei ole OwnWing.
+jtimxuii	See aadress pole OwnWing.
 jtvdn4mh	Rakendusele {app} tundmatu roll.
 ju2hvpvb	Sinu agentne isiklik pilv. Loo kõigepealt omaniku konto; ülejäänud pere lisad hiljem jaotisest Inimesed.
 julfizmi	Serveris vaba
@@ -2259,7 +2262,7 @@ kak6ebwq	Keegi teine pole veel Files-i avanud. Inimesed ilmuvad siia pärast esi
 kalykrpe	Iga OwnWing rakenduse jaoks, siin ja teie iPhone'is. Automaatne järgib seadet.
 karpuaft	{size} minna
 kasiw2vx	Lukus märkmeid pole
-kauoyxv2	Võid selle akna sulgeda. OwnWing Drive ühendab sinu faile.
+kauoyxv2	Võid selle akna sulgeda. OwnWing Drive ühendab sinu failid.
 kavublct	Kirjuta kõigepealt midagi.
 kbfahnst	Üksust pole enam
 kby5dcuh	{n, plural, one {# tund} other {# tundi}} enne
@@ -2276,6 +2279,7 @@ kdvkheeh	Salvesta Photos'i
 kezjkbco	Vabariigi päev
 kf6furgt	Arhiiv: {folder}
 kfcmnprb	{quota}-st
+kfht5b5t	Ava Files veebis
 kfpgp7j2	Kustuta prügikastis olev kõik lõplikult?
 kfq4zzrb	Mida nad saavad teha
 kfqtocxk	Kas tühjendada prügikast?
@@ -2481,7 +2485,7 @@ lwwzqptp	Muud meeldetuletuste rakendused
 lx3ulmnw	Rakenduse {app} eelseade: see tuleb rakendusega ja seda ei saa muuta.
 lx4gc2um	isikut tõendav dokument (“{word}”)
 lx77p63f	piiksuja
-lxtl77vq	Sisesta brauserisse aadress, kuhu sisse logid, näiteks ownwing.example.com.
+lxtl77vq	Sisesta aadress, millele brauseris sisse logid, näiteks ownwing.example.com.
 lxutp2q7	Sotsiaalvõrgustikud ja vestlus
 lxuycflq	Mida rakendus loeb, et inimesi OwnWingiga sisse logida, ja avalik võti, millega ta iga žetooni kontrollib.
 ly7l7kid	OwnWing · privaatne sinu serveris
@@ -2567,7 +2571,7 @@ mm65qcvp	{kind} · {type}
 mm7xxkco	Alates {date} · pole veel kasutatud
 mmao7aal	Mitte kunagi
 mmecrtru	OwnWingi administraator
-mmjljon2	Ketas
+mmjljon2	Draiv
 mmt5tccd	Varundus peatub ise, kui server hakkab täis saama või kui selle fotokogu varundusruum on otsas.
 mn35dota	Kelle tegevus
 mnamdtl3	Mida nad igas rakenduses teha saavad. Grupp võib anda rohkem.
@@ -2832,12 +2836,12 @@ ogylp75s	OwnWingi pääsukoodi sisestamise asemel. See jääb sellele iPhone-ile
 ohbzi5la	Sellel iPhone-il alates
 ohghfaz3	Kuupäev kaamerast
 ohmeouas	Salvesta failina
-ohwnzp6a	Iga telefon, iPad ja arvuti on eraldi seanss, mis on loetletud selle inimese konto lehel.
+ohwnzp6a	Iga telefon, iPad või arvuti on oma seanss, mis on loetletud selle isiku konto lehel.
 ohwozcgo	Kõik märkmed
 oi3yeand	Liigita uus
 oiacfz2v	Iga foto ridadena, oma kujul
 oibb5nyo	Ühendamine…
-oiehgd7x	OwnWing ei aktsepteerinud selle arvuti parooli. Logi välja ja logi uuesti sisse.
+oiehgd7x	OwnWing ei aktsepteerinud selle arvuti parooli. Logi välja ja uuesti sisse.
 oigpmktx	Seda kontakti siin enam pole.
 oih7ifqe	Kopeeri tee
 oje7dhe6	Nimeta kaust ümber
@@ -3012,7 +3016,7 @@ ppkjzxd5	Tulen
 pq4qbnbq	{count, plural, one {# foto ei ole enam privaatne} other {# fotot ei ole enam privaatsed}}
 pretkqrw	Muudatus logib nad välja rakendustest, mida see puudutab; nad logivad uuesti sisse sellega, mis neil nüüd on.
 prhfejhz	Kopeeri aadress
-prq27ddf	Sulge OwnWing Drive
+prq27ddf	Välju OwnWing Drive'ist
 ps4h3s4n	See link on aegunud
 ps4sgjgf	Varundatakse ainult valitud albumite fotod.
 psafzwsi	Files · OwnWingiga
@@ -3296,7 +3300,7 @@ rrivdwum	See on kaust; laadi see alla ZIP-failina.
 rrqbxz36	Esimene kaart säilitab teiste kõik väljad; teised kustutatakse.
 rrr3qkkw	{n, plural, one {# Live Photo video ei ole sinu serveris.} other {# Live Photos videod ei ole sinu serveris.}}
 rs2mfax4	{count, plural, one {# foto on tagasi fotokogus} other {# fotot on tagasi fotokogus}}
-rs3jdtgt	Oled sellel arvutil välja logitud, kuid OwnWingiga ei saanud ühendust. Tühista selle arvuti parool OwnWingis › Sisselogimine ja turvalisus › Rakenduste paroolid.
+rs3jdtgt	Oled sellest arvutist välja logitud, kuid OwnWingiga ei saanud ühendust. Tühista selle arvuti parool jaotises OwnWing › Sisselogimine ja turvalisus › Rakenduste paroolid.
 rsdg3icm	Vaatamist ootamas pole midagi.
 rt23undz	Sellelt telefonilt logiti OwnWingist välja. Logi uuesti sisse.
 rtar4n3a	Näita kaustas
@@ -3342,7 +3346,7 @@ s57twjtw	Vähemalt 8 märki
 s5pppcmk	Märgib need ette ja avab loendi, et saaksid need enne midagi liigutamist üle vaadata
 s62refta	Veel valikuid: {title}
 s65d2c4w	Kui fotod on siin, võib telefon need lahti lasta: OwnWing rakenduses Photos › Varundamine › Vabasta ruum kustutab iPhone'ist need, mida see kogu hoiab, pärast iga faili kontrollimist. Need jäävad siia; telefon hoiab neid 30 päeva kaustas Hiljuti kustutatud.
-s6nb3lhw	Aadressile {host} ei pääse ligi.
+s6nb3lhw	Aadressiga {host} ei saa ühendust.
 s6v5bk3w	Vastus ei tulnud sinu OwnWingi serverist, seega Notes jättis selle tähelepanuta. Alusta siit uuesti.
 s6zaiq2x	Üks seadme kohta. Iga parool näidatakse ainult üks kord, kui see luuakse; tühista see, kui seade pole enam kasutusel.
 s7gm5fsp	Failib üleslaadimisi
@@ -3368,7 +3372,7 @@ sccq5nvk	{who} viskas {item} prügikasti
 sci5als6	See versioon pole enam siin.
 sclyatbz	Ära varunda neid
 scqgecn6	Uued ja muudetud failid võetakse automaatselt; täielik skannimine kontrollib kõike uuesti.
-scqut55c	Windowsil on sellega juba ühendus sellele kettale teiste volitustega. Katkesta see esmalt.
+scqut55c	Windows on sellele draivile juba ühenduse teiste mandaatidega loonud. Katkesta see esmalt.
 scrd7kzv	Kustutab sellelt iPhone-ilt fotod ja videod, mis on juba serveris kindlalt alles.
 scuqushc	Tere hommikust
 scveufno	Valmis kõigile
@@ -3456,7 +3460,7 @@ swwvc3dt	Fotod ei saanud su seanssi alustada
 sx26iok3	Seda kausta haldab rakendus. Siit saad selle faile avada ja alla laadida; muuda neid rakenduses.
 sx5d5psg	Lisa tähistatute hulka
 sxqviomk	Asenda
-sxrdcyce	Luba failid kuni 4 GB…
+sxrdcyce	Luba kuni 4 GB failid…
 sxzxnr5b	Aadressiraamatud
 sylugw4g	Sa võid seda vaadata, kuid mitte muuta.
 synsubca	Sulge (Esc)
@@ -3944,9 +3948,9 @@ wofl64ef	Saada neile see link, et nad seadistaksid oma sisselogimise. See tööt
 woiyqtzt	Registreeriti agent: {name}
 wozqixxy	{count, plural, one {Kustutatud fotosid hoitakse # päev} other {Kustutatud fotosid hoitakse # päeva}}
 wpg4mniy	Juneteenth
-wpnvdqw3	Finder ei saanud ketast ühendada aadressil {host} (viga {code}). Kui sinu paigaldus kasutab oma sertifikaati, peab see Mac sellele enne usaldama.
+wpnvdqw3	Finder ei saanud draivi aadressil {host} ühendada (viga {code}). Kui sinu installatsioon kasutab oma sertifikaati, peab see Mac sellele enne usaldama.
 wpqedyuh	Uus pääsukood
-wpzhlvjn	Windows ei saa ketast avada. Selle WebClient-teenus ei pruugi töötada või Windows ei usalda selle OwnWingi sertifikaati. OwnWingi arvutijuhend selgitab, kuidas (Sinu paigalduse sertifikaat).
+wpzhlvjn	Windows ei saa draivi avada. WebClient-teenus ei pruugi töötada või Windows ei usalda selle OwnWingi sertifikaati. OwnWingi arvutijuhend selgitab, kuidas (Sinu installatsiooni sertifikaat).
 wq3pwlmm	Ruumi on alles ainult {percent}%.
 wq3xppmh	Taasaktiveeri konto kõigepealt.
 wqcdwc4c	GB

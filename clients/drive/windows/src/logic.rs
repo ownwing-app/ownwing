@@ -78,18 +78,18 @@ fn https_host(files_url: &str) -> Option<(String, Option<u16>)> {
     Some((host.to_string(), u.port()))
 }
 
-/// The UNC name of Files' WebDAV for `WNetAddConnection2W`: `\\files.example.com@SSL\dav`, with a
-/// port `\\files.example.com@SSL@8443\dav`.
+/// The UNC name of Files' WebDAV for `WNetAddConnection2W`: `\\files.example.com@SSL\OwnWing`, with a
+/// port `\\files.example.com@SSL@8443\OwnWing`.
 pub fn remote_name(files_url: &str) -> Option<String> {
     let (host, port) = https_host(files_url)?;
     Some(match port {
-        Some(p) => format!(r"\\{host}@SSL@{p}\dav"),
-        None => format!(r"\\{host}@SSL\dav"),
+        Some(p) => format!(r"\\{host}@SSL@{p}\OwnWing"),
+        None => format!(r"\\{host}@SSL\OwnWing"),
     })
 }
 
 /// The key under `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\MountPoints2` Explorer
-/// keeps for that drive: the path WebClient really connects to (`\\host@SSL\DavWWWRoot\dav`) with
+/// keeps for that drive: the path WebClient really connects to (`\\host@SSL\DavWWWRoot\OwnWing`) with
 /// its backslashes as `#`.
 pub fn mount_point_key(files_url: &str) -> Option<String> {
     let (host, port) = https_host(files_url)?;
@@ -97,7 +97,7 @@ pub fn mount_point_key(files_url: &str) -> Option<String> {
         Some(p) => format!("{host}@SSL@{p}"),
         None => format!("{host}@SSL"),
     };
-    Some(format!("##{server}#DavWWWRoot#dav"))
+    Some(format!("##{server}#DavWWWRoot#OwnWing"))
 }
 
 pub const MOUNT_POINTS: &str = r"Software\Microsoft\Windows\CurrentVersion\Explorer\MountPoints2";
@@ -276,13 +276,13 @@ mod tests {
 
     #[test]
     fn remote_names() {
-        assert_eq!(remote_name("https://files.example.com").as_deref(), Some(r"\\files.example.com@SSL\dav"));
-        assert_eq!(remote_name("https://files.example.com/").as_deref(), Some(r"\\files.example.com@SSL\dav"));
-        assert_eq!(remote_name("https://files.example.com:8443").as_deref(), Some(r"\\files.example.com@SSL@8443\dav"));
-        assert_eq!(remote_name("https://files.example.com:443").as_deref(), Some(r"\\files.example.com@SSL\dav"));
+        assert_eq!(remote_name("https://files.example.com").as_deref(), Some(r"\\files.example.com@SSL\OwnWing"));
+        assert_eq!(remote_name("https://files.example.com/").as_deref(), Some(r"\\files.example.com@SSL\OwnWing"));
+        assert_eq!(remote_name("https://files.example.com:8443").as_deref(), Some(r"\\files.example.com@SSL@8443\OwnWing"));
+        assert_eq!(remote_name("https://files.example.com:443").as_deref(), Some(r"\\files.example.com@SSL\OwnWing"));
         assert_eq!(remote_name("http://files.example.com"), None);
-        assert_eq!(mount_point_key("https://files.example.com").as_deref(), Some("##files.example.com@SSL#DavWWWRoot#dav"));
-        assert_eq!(mount_point_key("https://files.example.com:8443").as_deref(), Some("##files.example.com@SSL@8443#DavWWWRoot#dav"));
+        assert_eq!(mount_point_key("https://files.example.com").as_deref(), Some("##files.example.com@SSL#DavWWWRoot#OwnWing"));
+        assert_eq!(mount_point_key("https://files.example.com:8443").as_deref(), Some("##files.example.com@SSL@8443#DavWWWRoot#OwnWing"));
         assert_eq!(drive_style_key('z'), r"Software\Classes\Applications\Explorer.exe\Drives\Z");
         assert_eq!(local_name('z'), "Z:");
     }

@@ -368,7 +368,7 @@ spoken words (P4b); the natural-language chips parser.
 - **App tokens for WebDAV (P5):** made in Settings after an OwnWing step-up, shown once, stored
   hashed, each named and revocable, and ended by revoke events.
   Built 2026-12-03 on OwnWing's **app passwords** (`packages/contracts/auth/README.md` § App passwords, made in
-  OwnWing, not in Files' Settings): `/dav/` checks them at OwnWing (cached a minute), read passwords can't
+  OwnWing, not in Files' Settings): `/OwnWing/` checks them at OwnWing (cached a minute), read passwords can't
   write, activity names the password. Earlier days (Rewind) read the snapshots the owner shows Files
   (`FILES_SNAPSHOTS_DIR`) and are off without them.
 - **Private folder (P3):** opening it needs an OwnWing re-confirmation (`prompt=login`, as for
@@ -429,7 +429,7 @@ GET    /api/events (SSE)
 P2: /api/grants, /api/shared, /api/links, /api/public/{token}/…, /api/activity/{id}
 P3: /api/nodes/{id}/versions, /comments, PUT /api/files/{id} (text save, makes a version)
 P4: /api/ask, /api/nodes/{id}/summary, /api/desk, /api/insights
-P5: /dav/…  (WebDAV, app tokens)
+P5: /OwnWing/…  (WebDAV, app tokens)
 ```
 
 ## 10. Phases

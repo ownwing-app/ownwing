@@ -11,8 +11,8 @@ import Testing
     for bad in ["", "http://ownwing.example.com", "https://ownwing.example.com/signin", "https://x.example.com/?a=1", "ftp://x", "own wing", "https://alice@ownwing.example.com"] {
         #expect(Address.normalize(bad) == nil, "\(bad)")
     }
-    #expect(Address.dav(URL(string: "https://files.example.com")!).absoluteString == "https://files.example.com/dav/")
-    #expect(Address.label(URL(string: "https://files.example.com:8443/dav/")!) == "files.example.com:8443")
+    #expect(Address.dav(URL(string: "https://files.example.com")!).absoluteString == "https://files.example.com/OwnWing/")
+    #expect(Address.label(URL(string: "https://files.example.com:8443/OwnWing/")!) == "files.example.com:8443")
 }
 
 /// A server that answers from a table and remembers what it was asked.
@@ -50,6 +50,10 @@ final class Fake: @unchecked Sendable {
     #expect(q.first { $0.name == "client_id" }?.value == "ownwing-drive")
     #expect(q.first { $0.name == "max_age" }?.value == "0")
     #expect(url.absoluteString.hasPrefix("https://ownwing.example.com/oauth/authorize?"))
+    // a proxy blocks `=http://` in a query: the loopback address goes fully encoded
+    #expect(!url.absoluteString.contains("=http://"))
+    #expect(url.absoluteString.contains("redirect_uri=http%3A%2F%2F127.0.0.1%3A53682%2Fauth%2Fcallback"))
+    #expect(q.first { $0.name == "redirect_uri" }?.value == "http://127.0.0.1:53682/auth/callback")
     // the browser's return: our state and issuer only
     let back = { (s2: String) in URL(string: "http://127.0.0.1:53682/auth/callback?code=c1&state=\(s2)&iss=https%3A%2F%2Fownwing.example.com")! }
     #expect(s.code(from: back("st"), attempt: attempt) == "c1")

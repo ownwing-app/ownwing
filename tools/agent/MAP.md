@@ -22,7 +22,7 @@ published port: `trees/stack.md`. The stack is the only way they run; each app r
 settings from variables (`design/ownwing.md` § The configuration contract).
 
 The clients are the web apps, the iPhone app and the Android app (decision 0021); a computer uses the
-web apps and mounts Files over WebDAV at `files.<domain>/dav/` (`docs/computers.md`). The iPhone app is `clients/ios/` (XcodeGen `project.yml`, core modules in `clients/ios/Packages/OwnWingCore`, each
+web apps and mounts Files over WebDAV at `files.<domain>/OwnWing/` (`docs/computers.md`). The iPhone app is `clients/ios/` (XcodeGen `project.yml`, core modules in `clients/ios/Packages/OwnWingCore`, each
 extension's module in its own `extensions/<id>/ios` package). Response shapes shared by web and
 iPhone live in `packages/contracts/<app>/` (an extension's in `extensions/<id>/contract/`); the Swift tests
 decode them. One name per thing, in code, wire and data alike: `design/names.md` maps the old ones.

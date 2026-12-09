@@ -431,7 +431,7 @@
 52yyi7ec	Odpověď nepřišla z vašeho serveru OwnWing, takže ji aplikace Photos ignorovala. Začněte znovu odsud.
 532fsp2o	{actor} nastavil potvrzení otiskem prstu v telefonu
 53oe32xx	Mazání…
-54ftzxi4	Otevírat při přihlášení
+54ftzxi4	Otevřít při přihlášení
 54io4jtg	K vaší žádosti o soubory „{folder}“
 54xzetzi	{who} vytvořil(a) odkaz na {item}
 5536nz7z	Exportovat kontakt
@@ -690,7 +690,7 @@
 6td7ihas	Nic tu není
 6tgk4kpb	Běží
 6tlmjecq	Nepůjdu
-6tmhgnuf	Windows na tomto disku otevírají soubory až do 4 GB.
+6tmhgnuf	Windows na tomto disku otevírají soubory do 4 GB.
 6tru3z2f	Zkusit vše znovu
 6tv7g7ji	Auto nastaví body černé a bílé a středové tóny podle této fotky. Klepnutím na Auto znovu to vypnete.
 6twfzxpq	přidat narozeniny
@@ -963,9 +963,9 @@ ar3czxzl	Daňový doklad
 arfsqp7n	Účty na tomto iPhonu
 aryhnehc	OwnWing je zamčený
 asekzrr5	Smlouvy
-asep4vw3	Zavřete toto okno a znovu se přihlaste přes ikonu OwnWing Drive.
+asep4vw3	Zavřete toto okno a zvolte Přihlásit se znovu z ikony OwnWing Drive.
 at7b2l7u	Nastavení · {app}
-atkmx74n	Soubory nejsou u vašeho účtu zapnuté.
+atkmx74n	Files pro váš účet není zapnutý.
 atnii6zt	{title} · Files
 atrs2fta	Stejný účet v prohlížeči na {host}: vaše weby a nové přístupové klíče.
 atyrqlut	Požádejte svého správce OwnWing, aby vám dal {app}.
@@ -980,7 +980,7 @@ avehv47q	Přejmenováno
 averhosz	Není soukromé
 aveyufi2	OwnWing to teď nedokáže říct.
 avi3zxqv	Zálohovat fotky z tohoto iPhonu?
-avjwjxzt	Toto písmeno jednotky je již použito. Vyberte jiné v Nastavení.
+avjwjxzt	Toto písmeno jednotky už se používá. Vyberte jiné v Nastavení.
 avynvijp	Obnovit tuto verzi
 aw4ld7i5	Nejlepší shody
 aw7y3l5q	Zrušit všechna hesla k aplikacím?
@@ -996,7 +996,7 @@ axubrg7b	Každá fotka se uloží do složky pro svůj rok (a u fotoaparátu i m
 axznvz7v	Obnovit {name}
 ayarnnsd	OwnWing Drive pro Windows běží na Windows 10 nebo novějších.
 ayb55ssp	Posledních 7 dní
-ayd5hfp6	K vašemu disku se nelze připojit
+ayd5hfp6	Nelze se připojit k vašemu disku
 aydk5hwb	Světlý nebo tmavý režim a jazyk se nastavují jednou ve vašem účtu OwnWing, pro všechny aplikace.
 ays7obw4	Den nezávislosti
 az3uxoo3	Stáhne profil s novým heslem k aplikaci. Na iPhonu otevřete Nastavení › Stažený profil; na Macu Nastavení systému › Soukromí a zabezpečení › Profily. Odstraněním profilu se synchronizace zastaví.
@@ -1016,7 +1016,7 @@ b32mw63u	{notes} v poznámkách, {attachments} v obrázcích a souborech, {versi
 b3inqwbr	Vložte tento kód do svého agenta
 b3seg6c4	Vaše role v OwnWing nezahrnuje sdílené soubory.
 b45mwtu5	Vytvořit tajný klíč
-b4n4s5vk	Soubory odmítly heslo aplikace tohoto Macu. Odhlaste se a přihlaste znovu v Nastavení.
+b4n4s5vk	Files odmítl heslo aplikace tohoto Macu. Odhlaste se a znovu přihlaste v Nastavení.
 b4oaluf6	Přečíst vše znovu
 b4v6ezws	Nejvýše {n} znaků
 b54tvlve	Bez zálohy
@@ -1089,7 +1089,7 @@ bnphtz7j	Upravit sílu
 bo3qwrnv	Zobrazí se jednou. Vložte jej do souboru .env aplikace.
 bo4s3bvz	Nahradit klientský tajný klíč?
 bogyr3n6	překlad, jazyk, oblast, angličtina, francouzština, arabština
-bp6nsml5	Spouštět s Windows
+bp6nsml5	Spustit s Windows
 bp6utfqe	Přihlásit se pomocí {unlock}
 bpfcvur2	Upozornění, nepřečtených: {count}
 bpslsfdl	Nový přihlašovací odkaz
@@ -1179,6 +1179,7 @@ cbimyy5b	Všichni správci
 cbmhk63r	{place}, {count}
 ccekdqh6	Nový tajný klíč
 cckwf2yz	Trvale odstranit {name}
+ccxzfbal	OwnWing Drive se přihlásí do Files vlastním heslem aplikace pojmenovaným podle tohoto Macu. Odhlášení ho zruší.
 cd4pw2uv	Vaše relace s Photos skončila. Přihlaste se znovu, aby záloha mohla pokračovat.
 cdr3qb7o	Jejich archiv je ve složce {folder} v archivu OwnWingu.
 cdtywjt5	Tabulky
@@ -1196,6 +1197,7 @@ cfhecvrk	{apps} teď neodpověděl, takže součet ho vynechává.
 cfkop6y4	Zapnout
 cfl556wx	Vybrat soubory
 cfmzu2te	Chránit {host}
+cfoomumv	Přihlaste se přes OwnWing a uvidíte svůj disk Files v Průzkumníku souborů.
 cfzfhqrq	Vyberte alespoň jednu aplikaci.
 cg2kydck	V telefonu odhlášeno
 cgac7lzx	Přidat další účet
@@ -1432,7 +1434,7 @@ e7ax4poy	Fotky, které posílá záloha telefonu, jdou do rodinné knihovny, pok
 e7darhbe	vyberte album nebo několik fotek ke sdílení
 e7esejwe	Není co měnit.
 e7nuaihd	Adresář
-e7xtyofe	Adresa Souborů musí začínat na https://
+e7xtyofe	Adresa Files musí začínat na https://
 e7yvawwp	Kontrola se serverem
 ea4mztg4	Používáno na {devices}
 ea6hqeyf	Nelze najít {host}. Zkontrolujte adresu a zda tento iPhone může dosáhnout na váš server.
@@ -1441,7 +1443,7 @@ eabzl5if	Přidat osobu
 eajwmcyq	Vše v koši se trvale smaže z vašeho serveru. Photos to poté nebude moci obnovit.
 eavpzeyj	Nejvýše deset adres.
 eax7fz6u	Vyberte alespoň jednu věc, kterou může tato role dělat.
-eb6cuutx	Každý prohlížeč, každý iPhone, iPad nebo telefon s Androidem s aplikací OwnWing a každý počítač s OwnWing Drive přihlášený k vašemu účtu.
+eb6cuutx	Každý prohlížeč, každý iPhone, iPad nebo telefon s Androidem s aplikací OwnWing a každý počítač s OwnWing Drive přihlášený jako vy.
 ebmj5bty	Přesunout do koše
 ec26juod	Přihlásit se přes OwnWing
 ec27agx3	Vytvořeno
@@ -1559,6 +1561,7 @@ ewnkr34y	historie
 ewqkhrx6	Vzpomínky se objeví s tím, jak se knihovna plní: výlety potřebují fotky s místem, okamžiky potřebují vyhledávací model.
 ewrrga6c	Fotky podobné této, nejbližší první.
 exgeuunw	Vaše role OwnWing nezahrnuje vlastní disk a sdílení přijde v pozdější verzi Files. Požádejte správce o roli „Vlastní disk“.
+exolmf6g	Adresa, na které se přihlašujete v prohlížeči. Prohlížeč se kvůli přihlášení otevře; OwnWing Drive pak vytvoří vlastní heslo aplikace pro Files.
 exr4lhe6	Přejít na měsíc
 exu4qcin	Barva textu
 ey2bz3ne	{count, plural, one {# fotka archivována} few {# fotky archivovány} other {# fotek archivováno}}
@@ -1931,14 +1934,14 @@ htftprfu	Sdílená alba
 hu754wv2	Nejsou připojeni žádní agenti.
 huav65jt	Změnit {app}
 huczwlds	Její poznámky a složky jdou do koše.
-huf7afxv	Disk se odpojí od Finderu a heslo aplikace tohoto Macu se zruší.
+huf7afxv	Disk se odpojí od Finderu a heslo aplikace pro tento Mac se zruší.
 hugngxtc	Nyní chybí
 hugt66fm	Přidat účet
 hukcfvgk	Hledat ve všech poznámkách
 hulnfch6	Zobrazení galerie
 hulx4hb7	Soukromé soubory chraňte pomocí {biometry}
 huol7xna	Obnoveno do složky
-hut2qrx3	Aplikace OwnWing na každém iPhonu, iPadu nebo telefonu s Androidem, kde je zámek (Face ID, Touch ID nebo otisk prstu) nastaven v aplikaci, a OwnWing Drive na každém počítači.
+hut2qrx3	Aplikace OwnWing na každém iPhonu, iPadu nebo telefonu s Androidem, jejíž zámek (Face ID, Touch ID nebo otisk prstu) se nastavuje v aplikaci, a OwnWing Drive na každém počítači.
 hvegsqdf	Pouze tuto událost
 hvsdo6bs	{photos} obnoveno do složek
 hvzbriyk	{n, plural, one {# slovo} few {# slova} other {# slov}}
@@ -2120,7 +2123,7 @@ jdm6ndp3	Synchronizace s aplikacemi Androidu
 jdynhu4x	Odhlásit se
 je24e4f4	Takové zařízení neexistuje.
 je4vxfmu	Podpisový klíč
-jep4shgx	Nepřihlášeno
+jep4shgx	Nepřihlášen
 jf2f4k3r	Červenec 2019
 jfba7b4f	Aplikace, které poskytuje
 jfbzvrzb	Stáhnout tuto složku (ZIP)
@@ -2139,7 +2142,7 @@ jgyzsdwr	účtu OwnWing
 jhbgnovk	Hledat
 jhitvpkb	Propojeno s {name}
 jhokmxzw	Spojené státy
-jiaeqct5	Jste odhlášeni. Přihlaste se znovu v Nastavení.
+jiaeqct5	Jste odhlášeni. Znovu se přihlaste v Nastavení.
 jicaallz	OwnWing nemůže přidávat do vašich fotek. Povolte to v Nastavení › OwnWing › Photos.
 jicf5dfo	Odebrat z oblíbených
 jihoihlx	Vrátit zpět
@@ -2185,7 +2188,7 @@ jq4njc7v	Navždy smazat „{name}“?
 jq4wdnk7	Zatím tu nikdo jiný není.
 jqdi4qon	Soubory nahoře v Můj disk a ve Stahování, se složkou, do které podle všeho patří.
 jqics2l6	vlastník
-jqkpjbt6	Windows na tomto disku otevírají soubory až do 50 MB.
+jqkpjbt6	Windows na tomto disku otevírají soubory do 50 MB.
 jr3eznre	Stín
 jrf6wkjs	Čeká na připojení
 jrixc7kt	Tato obrazovka je příliš velká.
@@ -2276,6 +2279,7 @@ kdvkheeh	Uložit do Photos
 kezjkbco	Den republiky
 kf6furgt	Archiv: {folder}
 kfcmnprb	z {quota}
+kfht5b5t	Otevřít Files na webu
 kfpgp7j2	Smazat navždy vše v koši?
 kfq4zzrb	Co mohou dělat
 kfqtocxk	Vysypat koš?
@@ -2832,12 +2836,12 @@ ogylp75s	Místo psaní přístupového kódu OwnWing. Zůstává na tomto iPhonu
 ohbzi5la	Na tomto iPhonu od
 ohghfaz3	Datum z fotoaparátu
 ohmeouas	Uložit jako
-ohwnzp6a	Každý telefon, iPad nebo počítač je samostatná relace a je uvedený na stránce účtu jeho osoby.
+ohwnzp6a	Každý telefon, iPad nebo počítač je samostatná relace, uvedená na stránce účtu jeho uživatele.
 ohwozcgo	Všechny poznámky
 oi3yeand	Roztřídit nové
 oiacfz2v	Každá fotka v řadách, ve svém vlastním tvaru
 oibb5nyo	Připojování…
-oiehgd7x	OwnWing nepřijal heslo tohoto PC. Odhlaste se a přihlaste znovu.
+oiehgd7x	OwnWing nepřijal heslo tohoto PC. Odhlaste se a znovu přihlaste.
 oigpmktx	Tento kontakt tu už není.
 oih7ifqe	Kopírovat cestu
 oje7dhe6	Přejmenovat složku
@@ -3002,7 +3006,7 @@ po5k3szn	Poznámky se zobrazují jako
 pogxebr3	Jména a slova na vašem disku
 pooam5d4	Smazáno: {single, select, yes {„{name}“} other {{count, plural, one {# položka} few {# položky} other {# položek}}}}
 pophqwet	skutečná fotka, ze které byly údaje o fotoaparátu odstraněny
-potm34kq	Chybí síťové připojení.
+potm34kq	Není připojení k síti.
 poxw6325	Vlastní kalendáře
 pp567566	Nepodařilo se uložit. Váš text tu zůstal.
 ppcum5a7	Odhlásit odběr “{name}”?
@@ -3342,7 +3346,7 @@ s57twjtw	Alespoň 8 znaků
 s5pppcmk	Označí je předem a otevře seznam, abyste je zkontrolovali, než se cokoli přesune
 s62refta	Více pro {title}
 s65d2c4w	Jakmile jsou fotky tady, telefon je může uvolnit: v aplikaci OwnWing Photos › Záloha › Uvolnit místo smaže z iPhonu to, co tato knihovna obsahuje, po kontrole každého souboru. Zůstanou tady; telefon je 30 dní ponechá v Nedávno smazané.
-s6nb3lhw	K {host} se nelze připojit.
+s6nb3lhw	Nelze se připojit k {host}.
 s6v5bk3w	Odpověď nepřišla z vašeho serveru OwnWing, takže ji aplikace Poznámky ignorovala. Začněte znovu odsud.
 s6zaiq2x	Jedno na zařízení. Každé se zobrazí jen jednou, když ho vytvoříte; zrušte ho, až přestanete zařízení používat.
 s7gm5fsp	Třídit nahrání
@@ -3368,7 +3372,7 @@ sccq5nvk	{who} přesunul(a) {item} do koše
 sci5als6	Tato verze tu už není.
 sclyatbz	Nezálohovat tyto
 scqgecn6	Nové a změněné soubory se zachytí samy; úplné prohledání všechno zkontroluje znovu.
-scqut55c	Windows už má k tomuto disku připojení s jinými přihlašovacími údaji. Nejprve ho odpojte.
+scqut55c	Windows už má k tomuto disku připojení s jinými přihlašovacími údaji. Nejdřív ho odpojte.
 scrd7kzv	Smaže z tohoto iPhonu fotky a videa, která už jsou bezpečně na vašem serveru.
 scuqushc	Dobré ráno
 scveufno	Připraveno pro všechny
@@ -3456,7 +3460,7 @@ swwvc3dt	Photos nemohlo spustit vaši relaci
 sx26iok3	Tuto složku spravuje její aplikace. Její soubory tu můžete otevřít a stáhnout; měňte je v aplikaci.
 sx5d5psg	Přidat do oblíbených
 sxqviomk	Nahradit
-sxrdcyce	Povolit soubory až do 4 GB…
+sxrdcyce	Povolit soubory do 4 GB…
 sxzxnr5b	Adresáře
 sylugw4g	Můžete to prohlížet, ale neměnit.
 synsubca	Zavřít (Esc)
@@ -3944,9 +3948,9 @@ wofl64ef	Pošlete jim tento odkaz pro nastavení přihlášení. Funguje jednou,
 woiyqtzt	Zaregistrován agent: {name}
 wozqixxy	{count, plural, one {Smazané fotky se ponechají # den} few {Smazané fotky se ponechají # dny} other {Smazané fotky se ponechají # dní}}
 wpg4mniy	Juneteenth
-wpnvdqw3	Finder se nemohl připojit k disku na {host} (chyba {code}). Pokud vaše instalace používá vlastní certifikát, musí jim tento Mac nejprve důvěřovat.
+wpnvdqw3	Finder se nepodařilo připojit k disku na {host} (chyba {code}). Pokud vaše instalace používá vlastní certifikát, tento Mac mu musí nejdřív důvěřovat.
 wpqedyuh	Nový přístupový kód
-wpzhlvjn	Windows nemůže otevřít disk. Možná neběží jeho služba WebClient, nebo Windows nedůvěřuje certifikátu tohoto OwnWing. Průvodce počítači v OwnWing vysvětluje, jak na to (Certifikát vaší instalace).
+wpzhlvjn	Windows nemůže disk otevřít. Možná neběží služba WebClient, nebo Windows nedůvěřuje certifikátu tohoto OwnWingu. Postup popisuje průvodce pro počítače v OwnWingu (Certifikát vaší instalace).
 wq3pwlmm	Zbývá jen {percent} % volného místa.
 wq3xppmh	Nejdřív obnovte účet.
 wqcdwc4c	GB
@@ -4214,7 +4218,7 @@ yrmiyela	Nové poznámky vytvořené zde v ní zůstanou.
 yrqnr5mo	Tento soubor je příliš velký na náhled; stáhněte ho.
 yryhoaan	Spravovat přístupové klíče v prohlížeči
 ysqhsdpu	Smazat připomínku
-ysydywhq	Odhlásit se z OwnWing Drive?
+ysydywhq	Odhlásit OwnWing Drive?
 ytbpkdlh	Otevírání PDF…
 ytllwiap	Složky
 ytscba4x	Otevřít vzpomínku →

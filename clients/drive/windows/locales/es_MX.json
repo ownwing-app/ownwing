@@ -1,7 +1,7 @@
 {
   "drive.error.coderefused": "OwnWing no aceptó el inicio de sesión; inténtalo de nuevo.",
   "drive.error.nocode": "OwnWing no envió un código.",
-  "drive.error.nofiles": "Archivos no está activado para tu cuenta.",
+  "drive.error.nofiles": "Files no está activado en tu cuenta.",
   "drive.error.notownwing": "Esa dirección no es de OwnWing.",
   "drive.error.state": "El inicio de sesión no coincidió; inténtalo de nuevo.",
   "drive.large.allowed": "Windows abre archivos de hasta 4 GB en esta unidad.",
@@ -14,8 +14,8 @@
   "drive.menu.signin": "Iniciar sesión…",
   "drive.problem.assigned": "Esa letra de unidad ya está en uso. Elige otra en Ajustes.",
   "drive.problem.conflict": "Windows ya tiene una conexión con esta unidad con otras credenciales. Desconéctala primero.",
-  "drive.problem.https": "La dirección de Archivos debe empezar por https://",
-  "drive.problem.netname": "Windows no puede abrir la unidad. Puede que su servicio WebClient no esté en ejecución, o que Windows no confíe en el certificado de este OwnWing. La guía de equipos de OwnWing explica cómo (El certificado de tu instalación).",
+  "drive.problem.https": "La dirección de Files debe empezar por https://",
+  "drive.problem.netname": "Windows no puede abrir la unidad. Puede que el servicio WebClient no esté en ejecución o que Windows no confíe en el certificado de este OwnWing. La guía de equipos de OwnWing explica cómo (El certificado de tu instalación).",
   "drive.problem.offline": "No hay conexión de red.",
   "drive.problem.password": "OwnWing no aceptó la contraseña de este PC. Cierra sesión e inicia sesión de nuevo.",
   "drive.settings.account": "Cuenta",
@@ -24,6 +24,7 @@
   "drive.settings.drive": "Unidad",
   "drive.settings.large": "Archivos grandes",
   "drive.settings.letter": "Letra de unidad",
+  "drive.settings.signedout": "Inicia sesión con OwnWing para ver tu unidad Files en el Explorador de archivos.",
   "drive.settings.signin": "Iniciar sesión con OwnWing",
   "drive.settings.signout": "Cerrar sesión",
   "drive.settings.startwithwindows": "Iniciar con Windows",
@@ -40,7 +41,7 @@
   "drive.signout.untold": "Has cerrado sesión en este PC, pero no se pudo contactar con OwnWing. Revoca la contraseña de este PC en OwnWing › Inicio de sesión y seguridad › Contraseñas de aplicación.",
   "drive.status.connecting": "Conectando…",
   "drive.status.notconnected": "No conectado",
-  "drive.status.signedout": "Sin sesión iniciada",
+  "drive.status.signedout": "No has iniciado sesión",
   "drive.status.unreachable": "No se puede acceder a tu unidad",
-  "drive.windows.only": "OwnWing Drive para Windows requiere Windows 10 o posterior."
+  "drive.windows.only": "OwnWing Drive para Windows funciona en Windows 10 o posterior."
 }

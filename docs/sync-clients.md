@@ -30,7 +30,7 @@ With your domain in place of `example.com`, and `:<port>` after each name if HTT
 |---|---|---|
 | Calendar and Reminders | `https://calendar.example.com` (clients find the rest from `/.well-known/caldav`) | CalDAV |
 | Contacts | `https://contacts.example.com` (`/.well-known/carddav`) | CardDAV |
-| Files | `https://files.example.com/dav/` | WebDAV |
+| Files | `https://files.example.com/OwnWing/` | WebDAV |
 
 A client that asks for a "server" and nothing else wants the first column's name only.
 
@@ -69,12 +69,12 @@ Address Book › CardDAV, with `https://contacts.example.com`. Use an app passwo
 ## Linux desktops
 
 GNOME: Settings › Online Accounts › **Calendar, Contacts and Files** (WebDAV), with the server
-`https://calendar.example.com` or `contacts.example.com`; Files with `https://files.example.com/dav/`.
+`https://calendar.example.com` or `contacts.example.com`; Files with `https://files.example.com/OwnWing/`.
 KDE: System Settings › Online Accounts, or Kontact's DAV groupware resource.
 
 ## Files over WebDAV
 
-Your whole drive, at `https://files.example.com/dav/` (with `:<port>` if HTTPS isn't on 443), as it
+Your whole drive, at `https://files.example.com/OwnWing/` (with `:<port>` if HTTPS isn't on 443), as it
 is on the web: the Vault, the server's hidden folders and macOS's and Windows' `._` and
 `Thumbs.db` leftovers never show, and folders an app manages for you are read-only. Sign in with
 your username and an app password for **Files** (read-only passwords list and download, nothing
@@ -84,7 +84,7 @@ WebDAV (Alice's laptop)", with the app password's name.
 
 - **Finder, File Explorer, GNOME Files, KDE, davfs2**: the drive on a computer, step by step for
   each system and its certificate, is in [computers.md](computers.md).
-- **rclone**: `rclone config` › new remote › `webdav`, URL `https://files.example.com/dav/`, vendor
+- **rclone**: `rclone config` › new remote › `webdav`, URL `https://files.example.com/OwnWing/`, vendor
   `other`, your username and the app password. Then `rclone sync`, `rclone copy`, `rclone mount`.
 
 These see your files as they are, with locking while someone edits; they open files over the

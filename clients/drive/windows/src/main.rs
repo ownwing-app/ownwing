@@ -1,6 +1,6 @@
 //! OwnWing Drive for Windows: your OwnWing Files drive in File Explorer, over WebDAV. A tray icon
 //! (status, open, connect or disconnect, settings, quit) and a small Settings window; the drive is
-//! a Windows network drive (`WNetAddConnection2W` on `\\files.example.com@SSL\dav`), so there is no
+//! a Windows network drive (`WNetAddConnection2W` on `\\files.example.com@SSL\OwnWing`), so there is no
 //! sync engine and no copy of the files on this PC (README.md).
 //!
 //! Pure, tested on Linux: `logic` (addresses, names, settings, menus), `account` (OwnWing's

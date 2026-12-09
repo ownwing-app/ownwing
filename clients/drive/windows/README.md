@@ -2,7 +2,7 @@
 
 A small tray app (Rust, no installer, one `OwnWingDrive.exe`) that signs in with OwnWing and shows your
 OwnWing Files drive in File Explorer as a network drive, named "OwnWing" with the OwnWing icon.
-It maps Files' WebDAV (`https://files.example.com/dav/`) with `WNetAddConnection2W`: nothing is synced
+It maps Files' WebDAV (`https://files.example.com/OwnWing/`) with `WNetAddConnection2W`: nothing is synced
 or copied, Windows opens files on demand. Sign-in is OwnWing's OpenID Connect (client `ownwing-drive`,
 code + PKCE through the browser and a loopback address); the app asks OwnWing for an app password for Files,
 named "<this PC> · OwnWing Drive", which you can revoke in OwnWing › Sign-in & security › App passwords.

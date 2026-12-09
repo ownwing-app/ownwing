@@ -31,9 +31,10 @@ public enum Address {
         return c.url
     }
 
-    /// Files' WebDAV address, `https://files.example.com/dav/`.
+    /// Files' WebDAV address, `https://files.example.com/OwnWing/`: macOS names the drive after its last
+    /// part, so Finder shows "OwnWing".
     public static func dav(_ files: URL) -> URL {
-        files.appendingPathComponent("dav", isDirectory: true)
+        files.appendingPathComponent("OwnWing", isDirectory: true)
     }
 
     /// `files.example.com`, with `:port` when it isn't the scheme's own.
@@ -108,18 +109,21 @@ public struct Server: Sendable {
     /// Where the browser goes: a fresh sign-in (`max_age=0`; the app password needs one), the
     /// code sent back to `redirect` (`http://127.0.0.1:<port>/auth/callback`).
     public func authorizeURL(redirect: String, attempt: Attempt) -> URL {
-        var c = URLComponents(url: url("/oauth/authorize"), resolvingAgainstBaseURL: false)!
-        c.queryItems = [
-            .init(name: "response_type", value: "code"),
-            .init(name: "client_id", value: Self.clientID),
-            .init(name: "redirect_uri", value: redirect),
-            .init(name: "scope", value: "openid offline_access"),
-            .init(name: "state", value: attempt.state),
-            .init(name: "code_challenge", value: attempt.pkce.challenge),
-            .init(name: "code_challenge_method", value: "S256"),
-            .init(name: "max_age", value: "0"),
+        let pairs = [
+            ("response_type", "code"), ("client_id", Self.clientID), ("redirect_uri", redirect),
+            ("scope", "openid offline_access"), ("state", attempt.state),
+            ("code_challenge", attempt.pkce.challenge), ("code_challenge_method", "S256"), ("max_age", "0"),
         ]
-        return c.url!
+        // every value fully encoded: a proxy's "block common exploits" rule (Nginx Proxy Manager)
+        // refuses a query with `=http://` in it, which is what the loopback redirect would be
+        return URL(string: url("/oauth/authorize").absoluteString + "?" + pairs.map { "\($0.0)=\(Self.encode($0.1))" }.joined(separator: "&"))!
+    }
+
+    /// A query or form value, percent-encoded but for RFC 3986's unreserved characters.
+    static func encode(_ v: String) -> String {
+        var allowed = CharacterSet(charactersIn: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789")
+        allowed.insert(charactersIn: "-._~")
+        return v.addingPercentEncoding(withAllowedCharacters: allowed) ?? v
     }
 
     /// The code from the browser's return (`?code&state&iss`), its state and issuer checked; nil
@@ -136,9 +140,7 @@ public struct Server: Sendable {
         var req = URLRequest(url: url(path))
         req.httpMethod = "POST"
         req.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
-        var allowed = CharacterSet.alphanumerics
-        allowed.insert(charactersIn: "-._~")
-        req.httpBody = pairs.map { "\($0.0)=\($0.1.addingPercentEncoding(withAllowedCharacters: allowed) ?? "")" }.joined(separator: "&").data(using: .utf8)
+        req.httpBody = pairs.map { "\($0.0)=\(Self.encode($0.1))" }.joined(separator: "&").data(using: .utf8)
         return req
     }
 

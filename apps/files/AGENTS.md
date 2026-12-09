@@ -54,7 +54,7 @@ map of this app is `../../tools/agent/trees/files.md` (its **Common changes** ta
   `jti` not spent). Agents act as the person through the same `Space`, `ops`, `versions`, `share` and `links`
   functions; the Vault is never listed and answers "not found"; writes name "<person>, through <agent>". The tool
   list is snapshotted in `../../packages/contracts/mcp/files.json` (Common changes: "A new MCP tool").
-- **WebDAV** (`server/src/webdav.rs`, protocol in `../../packages/crates/dav`): `/dav/` with Basic and an OwnWing app password for `files`
+- **WebDAV** (`server/src/webdav.rs`, protocol in `../../packages/crates/dav`): `/OwnWing/` (Finder names the drive after it) with Basic and an OwnWing app password for `files`
   (never a cookie; `OWNWING_ID_APP_PASSWORDS_URL`), through the person's `Space` like the web: the Vault, `.files/` and
   hidden top-level names are never reachable, `:ro` app folders refuse changes, a `PUT` over a file keeps a version, a
   `DELETE` goes to the trash. `packages/crates/dav` is a path dependency (`/crates` in the dev image and the Dockerfile).

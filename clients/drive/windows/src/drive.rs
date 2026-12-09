@@ -25,7 +25,7 @@ fn remote_of(letter: char) -> Option<String> {
     (r == WIN32_ERROR(0)).then(|| String::from_utf16_lossy(&buf[..buf.iter().position(|c| *c == 0).unwrap_or(buf.len())]))
 }
 
-/// Whether `letter` is mapped to this Files (WebClient reports it as `\\host@SSL\DavWWWRoot\dav`).
+/// Whether `letter` is mapped to this Files (WebClient reports it as `\\host@SSL\DavWWWRoot\OwnWing`).
 pub fn is_ours(letter: char, files_url: &str) -> bool {
     let Some(want) = logic::remote_name(files_url) else { return false };
     let host = want.trim_start_matches('\\').split('\\').next().unwrap_or("").to_ascii_lowercase();
@@ -69,7 +69,7 @@ pub fn disconnect(letter: char, files_url: &str) {
     unstyle(letter, files_url);
 }
 
-/// "OwnWing" and the OwnWing icon instead of "dav (\\files.example.com@SSL)": the label Explorer
+/// "OwnWing" and the OwnWing icon instead of "OwnWing (\\files.example.com@SSL)": the label Explorer
 /// keeps for the mount point, and the per-drive icon and label.
 pub fn style(letter: char, files_url: &str) {
     if let Some(key) = logic::mount_point_key(files_url) {

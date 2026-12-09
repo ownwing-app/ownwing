@@ -44,7 +44,7 @@ pdf-extract = "0.12"
 regex = "1.13"
 # the official Rust MCP SDK: Files' own MCP server at /mcp (src/mcp/, tools/agent/design/mcp.md)
 rmcp = { version = "3.12.1", features = ["server", "transport-streamable-http-server"] }
-# WebDAV at /dav/ (P5): the DAV layer every OwnWing DAV server shares, by path (the dev image mounts
+# WebDAV at /OwnWing/ (P5): the DAV layer every OwnWing DAV server shares, by path (the dev image mounts
 # packages/crates/ at /crates, the Dockerfile copies it there)
 ownwing-dav = { path = "../../../packages/crates/dav" }
 # the sign-in's code → ID token, server to server over the Docker network (plain HTTP: no TLS stack)

@@ -1,4 +1,4 @@
-//! WebDAV at `/dav/` (P5, `tools/agent/design/drive.md` § 2): Finder, Windows Explorer, rclone and Linux
+//! WebDAV at `/OwnWing/` (P5, `tools/agent/design/drive.md` § 2): Finder, Windows Explorer, rclone and Linux
 //! file managers see a person's drive as a share. The protocol is `packages/crates/dav` (`dav::WebDav`); this
 //! is Files' side of it:
 //!
@@ -41,7 +41,7 @@ use crate::session::Person;
 use crate::space::{NODE_COLS, Node, ROOT, Refusal, Space, node_of, refuse};
 use crate::{upload, vault, versions};
 
-/// What `/dav/` runs on: the protocol, and who is let in.
+/// What `/OwnWing/` runs on: the protocol, and who is let in.
 pub struct Mount {
     pub wd: WebDav,
     pub auth: Box<dyn dav::Authenticator>,
@@ -49,16 +49,16 @@ pub struct Mount {
 
 impl Mount {
     pub fn new(auth: Box<dyn dav::Authenticator>) -> Self {
-        Mount { wd: WebDav::new("/dav"), auth }
+        Mount { wd: WebDav::new("/OwnWing"), auth }
     }
 }
 
 pub fn routes() -> Router<Arc<App>> {
-    Router::new().route("/dav", any(handle)).route("/dav/", any(handle)).route("/dav/{*rest}", any(handle))
+    Router::new().route("/OwnWing", any(handle)).route("/OwnWing/", any(handle)).route("/OwnWing/{*rest}", any(handle))
 }
 
 /// Windows' WebClient asks `OPTIONS /` before anything (and never signs in for it): the same answer
-/// as under `/dav/`. Every other request for `/` goes on to the web app.
+/// as under `/OwnWing/`. Every other request for `/` goes on to the web app.
 pub async fn root_options(State(app): State<Arc<App>>, req: Request, next: Next) -> Response {
     if req.method() == Method::OPTIONS && req.uri().path() == "/" {
         return app.dav.wd.options().map(Body::from);

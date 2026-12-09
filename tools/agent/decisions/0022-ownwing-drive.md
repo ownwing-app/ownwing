@@ -31,7 +31,7 @@ limit in the registry), and nothing says the drive is OwnWing's.
   their step-up) it makes its own **app password** for Files, read and write, named for the
   computer, and keeps it with the refresh token in the Keychain or Credential Manager. Signing out
   revokes both.
-- **The drive is the system's own WebDAV** at `https://files.<domain>/dav/` (NetFS on the Mac,
+- **The drive is the system's own WebDAV** at `https://files.<domain>/OwnWing/` (NetFS on the Mac,
   `WNetAddConnection2` on Windows): the same mount as by hand (`docs/computers.md`), nothing kept on
   the computer, nothing new on the server.
 - **Built here:** the Mac app is a Swift package (`DriveCore` on OwnWingCore for `t()` and PKCE,
@@ -52,5 +52,6 @@ leaves the server unchanged.
 Files on demand and offline copies (a WebDAV mount opens files over the network; `rclone bisync`
 keeps a folder, `docs/sync-clients.md`), Calendar and Contacts (CalDAV and CardDAV, set up as
 before), or a custom icon on the mounted volume: macOS names a WebDAV volume after the last part of
-its address (Finder shows `dav`) and has no option to change it or its icon; Windows' label and icon
-for the mapped drive are set in the person's registry.
+its address and has no option to change it or its icon, so Files' WebDAV is at `/OwnWing/` (it was
+`/dav/` until 2026-12-09, when Finder showed the drive as `dav`); Windows' label and icon for the
+mapped drive are set in the person's registry.

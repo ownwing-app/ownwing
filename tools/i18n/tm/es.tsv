@@ -965,7 +965,7 @@ aryhnehc	OwnWing está bloqueado
 asekzrr5	Contratos
 asep4vw3	Cierra esta ventana y elige Iniciar sesión de nuevo desde el icono de OwnWing Drive.
 at7b2l7u	Ajustes · {app}
-atkmx74n	Archivos no está activado para tu cuenta.
+atkmx74n	Files no está activado en tu cuenta.
 atnii6zt	{title} · Files
 atrs2fta	La misma cuenta en un navegador en {host}: tus sitios y nuevas llaves de acceso.
 atyrqlut	Pide a tu administrador de OwnWing que te dé {app}.
@@ -994,7 +994,7 @@ axesnhgp	Permite el acceso a tus fotos para hacer una copia de seguridad.
 axeuxpqd	nombre de WhatsApp
 axubrg7b	Cada foto va a la carpeta de su año (y de su mes, en Cámara), como la guardaría el organizador.
 axznvz7v	Reanudar a {name}
-ayarnnsd	OwnWing Drive para Windows requiere Windows 10 o posterior.
+ayarnnsd	OwnWing Drive para Windows funciona en Windows 10 o posterior.
 ayb55ssp	Últimos 7 días
 ayd5hfp6	No se puede acceder a tu unidad
 aydk5hwb	El modo claro u oscuro y tu idioma se configuran una vez en tu cuenta de OwnWing, para todas las apps.
@@ -1016,7 +1016,7 @@ b32mw63u	{notes} en notas, {attachments} en imágenes y archivos, {versions} en 
 b3inqwbr	Pega este código en tu agente
 b3seg6c4	Tu rol de OwnWing no incluye archivos compartidos.
 b45mwtu5	Dar un secreto
-b4n4s5vk	Archivos rechazó la contraseña de aplicación de este Mac. Cierra sesión e inicia sesión de nuevo en Ajustes.
+b4n4s5vk	Files rechazó la contraseña de aplicación de este Mac. Cierra sesión e inicia sesión de nuevo en Ajustes.
 b4oaluf6	Volver a leer todo
 b4v6ezws	Como máximo {n} caracteres
 b54tvlve	Sin copia de seguridad
@@ -1179,6 +1179,7 @@ cbimyy5b	Todos los administradores
 cbmhk63r	{place}, {count}
 ccekdqh6	Nuevo secreto
 cckwf2yz	Eliminar a {name} para siempre
+ccxzfbal	OwnWing Drive inicia sesión en Files con su propia contraseña de aplicación, con el nombre de este Mac. Al cerrar sesión, se revoca.
 cd4pw2uv	Tu sesión en Photos ha terminado. Vuelve a iniciar sesión para seguir haciendo copias de seguridad.
 cdr3qb7o	Su archivo está en la carpeta {folder}, en el archivo de OwnWing.
 cdtywjt5	Hojas
@@ -1196,6 +1197,7 @@ cfhecvrk	{apps} no ha respondido hace un momento, así que el total no lo incluy
 cfkop6y4	Activar
 cfl556wx	Elegir archivos
 cfmzu2te	Proteger {host}
+cfoomumv	Inicia sesión con OwnWing para ver tu unidad Files en el Explorador de archivos.
 cfzfhqrq	Elige al menos una app.
 cg2kydck	Sesión cerrada en el teléfono
 cgac7lzx	Añadir otra cuenta
@@ -1432,7 +1434,7 @@ e7ax4poy	Las fotos que envía la copia de seguridad del teléfono van a la bibli
 e7darhbe	elige un álbum o algunas fotos para compartir
 e7esejwe	Nada que cambiar.
 e7nuaihd	Libreta de direcciones
-e7xtyofe	La dirección de Archivos debe empezar por https://
+e7xtyofe	La dirección de Files debe empezar por https://
 e7yvawwp	Comprobando con tu servidor
 ea4mztg4	Usada en {devices}
 ea6hqeyf	No se encuentra {host}. Comprueba la dirección y que este iPhone pueda llegar a tu servidor.
@@ -1441,7 +1443,7 @@ eabzl5if	Añadir una persona
 eajwmcyq	Todo lo de la papelera se borra de tu servidor para siempre. Photos no podrá restaurarlo después.
 eavpzeyj	Como máximo diez direcciones.
 eax7fz6u	Elige al menos una cosa que este rol pueda hacer.
-eb6cuutx	Cada navegador, cada iPhone, iPad o teléfono Android con la app de OwnWing, y cada ordenador con OwnWing Drive que tenga sesión iniciada con tu cuenta.
+eb6cuutx	Cada navegador, cada iPhone, iPad o teléfono Android con la app de OwnWing, y cada ordenador con OwnWing Drive que tenga la sesión iniciada como tú.
 ebmj5bty	Mover a la papelera
 ec26juod	Iniciar sesión con OwnWing
 ec27agx3	Creada en
@@ -1559,6 +1561,7 @@ ewnkr34y	historial
 ewqkhrx6	Los recuerdos aparecen a medida que se llena la biblioteca: los viajes necesitan fotos con lugar, los momentos necesitan el modelo de búsqueda.
 ewrrga6c	Fotos que se parecen a esta, las más cercanas primero.
 exgeuunw	Tu rol de OwnWing no incluye una unidad propia, y compartir llegará en una versión posterior de Files. Pide a un administrador el rol «Unidad propia».
+exolmf6g	La dirección en la que inicias sesión en un navegador. Tu navegador se abre para iniciar sesión; después, OwnWing Drive crea su propia contraseña de aplicación para Files.
 exr4lhe6	Ir a un mes
 exu4qcin	Color del texto
 ey2bz3ne	{count, plural, one {# foto archivada} other {# fotos archivadas}}
@@ -1931,14 +1934,14 @@ htftprfu	Álbumes compartidos
 hu754wv2	No hay agentes conectados.
 huav65jt	Cambiar {app}
 huczwlds	Sus notas y carpetas van a la papelera.
-huf7afxv	La unidad se desconecta de Finder y la contraseña de aplicación de este Mac se revoca.
+huf7afxv	La unidad se desconecta de Finder y se revoca la contraseña de aplicación de este Mac.
 hugngxtc	Falta ahora
 hugt66fm	Añadir cuenta
 hukcfvgk	Buscar en todas las notas
 hulnfch6	Vista de galería
 hulx4hb7	Mantén los archivos privados protegidos con {biometry}
 huol7xna	Restaurada a su carpeta
-hut2qrx3	La app de OwnWing en cada iPhone, iPad o teléfono Android cuyo bloqueo (Face ID, Touch ID o huella) esté activado en la app, y OwnWing Drive en cada ordenador.
+hut2qrx3	La app de OwnWing en cada iPhone, iPad o teléfono Android, cuyo bloqueo (Face ID, Touch ID o huella) se configura en la app, y OwnWing Drive en cada ordenador.
 hvegsqdf	Solo este evento
 hvsdo6bs	{photos} restauradas a sus carpetas
 hvzbriyk	{n, plural, one {# palabra} other {# palabras}}
@@ -2120,7 +2123,7 @@ jdm6ndp3	Sincronizar con apps de Android
 jdynhu4x	Cerrar sesión
 je24e4f4	No existe ese dispositivo.
 je4vxfmu	Clave de firma
-jep4shgx	Sin sesión iniciada
+jep4shgx	No has iniciado sesión
 jf2f4k3r	Julio de 2019
 jfba7b4f	Aplicaciones que da
 jfbzvrzb	Descargar esta carpeta (ZIP)
@@ -2139,7 +2142,7 @@ jgyzsdwr	cuenta OwnWing
 jhbgnovk	Buscar
 jhitvpkb	Vinculado a {name}
 jhokmxzw	Estados Unidos
-jiaeqct5	Has cerrado sesión. Inicia sesión de nuevo en Ajustes.
+jiaeqct5	Has cerrado sesión. Vuelve a iniciar sesión en Ajustes.
 jicaallz	OwnWing no puede añadir a tus fotos. Permítelo en Ajustes › OwnWing › Photos.
 jicf5dfo	Quitar de favoritos
 jihoihlx	Restaurar
@@ -2276,6 +2279,7 @@ kdvkheeh	Guardar en Photos
 kezjkbco	Día de la República
 kf6furgt	Archivo: {folder}
 kfcmnprb	de {quota}
+kfht5b5t	Abrir Files en la web
 kfpgp7j2	¿Vaciar para siempre todo lo de la papelera?
 kfq4zzrb	Qué pueden hacer
 kfqtocxk	¿Vaciar la papelera?
@@ -2832,7 +2836,7 @@ ogylp75s	En lugar de escribir tu código de OwnWing. Se queda en este iPhone, pr
 ohbzi5la	En este iPhone desde
 ohghfaz3	Fecha de la cámara
 ohmeouas	Archivar como
-ohwnzp6a	Cada teléfono, iPad u ordenador es una sesión propia y aparece en la página de cuenta de la persona a la que pertenece.
+ohwnzp6a	Cada teléfono, iPad u ordenador es su propia sesión y aparece en la página de cuenta de su persona.
 ohwozcgo	Todas las notas
 oi3yeand	Ordenar lo nuevo
 oiacfz2v	Cada foto en filas, con su propia forma
@@ -3946,7 +3950,7 @@ wozqixxy	{count, plural, one {Las fotos eliminadas se conservan # día} other {L
 wpg4mniy	Juneteenth
 wpnvdqw3	Finder no pudo conectar la unidad en {host} (error {code}). Si tu instalación usa su propio certificado, este Mac debe confiar primero en él.
 wpqedyuh	Nuevo código de acceso
-wpzhlvjn	Windows no puede abrir la unidad. Puede que su servicio WebClient no esté en ejecución, o que Windows no confíe en el certificado de este OwnWing. La guía de equipos de OwnWing explica cómo (El certificado de tu instalación).
+wpzhlvjn	Windows no puede abrir la unidad. Puede que el servicio WebClient no esté en ejecución o que Windows no confíe en el certificado de este OwnWing. La guía de equipos de OwnWing explica cómo (El certificado de tu instalación).
 wq3pwlmm	Solo queda el {percent} % del espacio.
 wq3xppmh	Reanuda primero la cuenta.
 wqcdwc4c	GB
@@ -4261,7 +4265,7 @@ z4y7hfib	Presentaciones
 z52el5n3	{photos} eliminadas para siempre
 z54hrzkb	Tardó demasiado, o se inició en otra pestaña o navegador. Empieza de nuevo desde aquí.
 z5uslvpn	Files {n, plural, one {# elemento} other {# elementos}}.zip
-z62jtj2d	Las apps de OwnWing
+z62jtj2d	Apps de OwnWing
 z6cs6obc	{what} ha cambiado en el servidor; recarga.
 z6gs3blj	Leer y escribir
 z6nqj3jo	Exportar (.ics)

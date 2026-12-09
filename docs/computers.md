@@ -23,8 +23,8 @@ for a Mac (macOS 14 or later; unzip it and move OwnWing Drive to Applications) o
 2. Type your OwnWing address, the one you sign in at in a browser (`ownwing.example.com`), and
    choose **Sign in with OwnWing**. Your browser opens OwnWing's sign-in; sign in (it asks even if
    you're signed in already, because OwnWing Drive makes an app password next).
-3. Back in OwnWing Drive, the drive connects: it's under Locations in Finder's sidebar (named
-   `dav`, macOS names it after its address) or a drive letter in File Explorer, labelled OwnWing.
+3. Back in OwnWing Drive, the drive connects: it's **OwnWing** under Locations in Finder's
+   sidebar, or a drive letter labelled OwnWing in File Explorer.
 
 OwnWing Drive makes its own app password for Files, named for the computer ("Alex's Mac ·
 OwnWing Drive"), and keeps it in the Keychain or Windows' Credential Manager; the computer appears
@@ -40,7 +40,7 @@ info › Run anyway**).
 
 ## Files as a drive, by hand
 
-Your Files drive is at **`https://files.example.com/dav/`**, with your domain in place of
+Your Files drive is at **`https://files.example.com/OwnWing/`**, with your domain in place of
 `example.com` (and `:<port>` after the name if HTTPS isn't on 443). Sign in with your OwnWing
 username (not your email) and an app password for **Files**: make one named for the computer in
 OwnWing › Sign-in & security › App passwords, read and write (a read-only one lists and downloads,
@@ -69,7 +69,7 @@ the command for each system:
 ### macOS: Finder
 
 1. Finder › Go › **Connect to Server** (⌘K).
-2. `https://files.example.com/dav/` › Connect.
+2. `https://files.example.com/OwnWing/` › Connect.
 3. Registered User: your username and the app password (Keychain can remember it).
 
 The drive appears under Locations in Finder's sidebar. Finder locks a file while an app has it open;
@@ -79,10 +79,10 @@ mounted drive into System Settings › General › Login Items.
 ### Windows: a network drive
 
 1. File Explorer › This PC › **Map network drive**.
-2. Folder: `https://files.example.com/dav/`; tick **Connect using different credentials**.
+2. Folder: `https://files.example.com/OwnWing/`; tick **Connect using different credentials**.
 3. Your username and the app password.
 
-Or in a terminal: `net use Z: https://files.example.com/dav/ /user:alice *` (it asks for the app
+Or in a terminal: `net use Z: https://files.example.com/OwnWing/ /user:alice *` (it asks for the app
 password). Windows only accepts WebDAV over HTTPS with a certificate it trusts (above), and its
 WebClient service refuses files over 50 MB until you raise `FileSizeLimitInBytes` under
 `HKLM\SYSTEM\CurrentControlSet\Services\WebClient\Parameters` (to `4294967295`), then restart the
@@ -91,20 +91,20 @@ without either limit.
 
 ### Linux: GNOME Files, KDE, davfs2
 
-- **GNOME Files**: Other Locations › Connect to Server › `davs://files.example.com/dav/`, then your
+- **GNOME Files**: Other Locations › Connect to Server › `davs://files.example.com/OwnWing/`, then your
   username and the app password. Or Settings › Online Accounts › Calendar, Contacts and Files, with
-  Files at `https://files.example.com/dav/`.
-- **KDE Dolphin**: `webdavs://files.example.com/dav/` in the address bar.
+  Files at `https://files.example.com/OwnWing/`.
+- **KDE Dolphin**: `webdavs://files.example.com/OwnWing/` in the address bar.
 - **davfs2**, a mount every program sees, at login or by hand:
 
   ```sh
   sudo apt install davfs2                 # or dnf, pacman; let users mount it when asked
   sudo usermod -aG davfs2 "$USER"         # then sign out and in again
   mkdir -p ~/OwnWing ~/.davfs2
-  echo 'https://files.example.com/dav/ alice <app password>' >> ~/.davfs2/secrets
+  echo 'https://files.example.com/OwnWing/ alice <app password>' >> ~/.davfs2/secrets
   chmod 600 ~/.davfs2/secrets
   # /etc/fstab, one line:
-  # https://files.example.com/dav/ /home/alice/OwnWing davfs user,noauto,_netdev 0 0
+  # https://files.example.com/OwnWing/ /home/alice/OwnWing davfs user,noauto,_netdev 0 0
   mount ~/OwnWing
   ```
 
