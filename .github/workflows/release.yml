@@ -212,11 +212,13 @@ jobs:
     env:
       VERSION: ${{ needs.prepare.outputs.version }}
       BUILD: ${{ needs.prepare.outputs.build_number }}
-      DRIVE_SIGN_IDENTITY: "-"
+      # no Apple team here yet: the app runs, but its Finder extension can't get the session (decision 0022)
+      UNSIGNED: "1"
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ env.TAG }}" }
       - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)"
+      - run: brew install xcodegen
       - run: clients/drive/scripts/mac.sh test
       - name: OwnWing-Drive-<version>.zip
         run: |

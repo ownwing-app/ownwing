@@ -10,6 +10,7 @@
 23vp5arv	下載
 23xlmc5j	暫時沒有群組。群組會讓其中所有人獲得相同的應用程式，例如「家庭」群組可獲得 Photos 和 Files。
 23y3xc3n	來自 {ip}
+243iifyg	此 Mac 已列於你在 OwnWing 的裝置中。登出後，OwnWing 會連同已下載的檔案一併從 Finder 移除。
 24b32j42	登入 {app}
 24qpmhem	暱稱
 24twuwqm	已歸檔 {count}
@@ -25,6 +26,7 @@
 27htytfb	已永久刪除{what}
 2aizasbu	往年今日
 2atgkypq	諸聖節
+2avbaon5	暫停同步
 2axu4ebl	在項目間移動（按住 Shift 可延伸選取）
 2b3gw6j5	編輯表格
 2b66s4gq	OwnWing 未能讓你登入
@@ -206,6 +208,7 @@
 3gkdy7pd	{n} 個時刻拍了多於一張。照片為每個時刻圈出最佳者：先是最愛，其次是最清晰的。輕按另一張照片即可改為保留它。
 3heaozpa	Takeout ZIP（只需 Keep 即可），或一則筆記的 .json。
 3hhj4jc3	如果不是你本人，請在「登入與安全」中登出。
+3hhx64l7	恢復同步
 3hraxwpl	相簿會對所有成員消失。成員加入嘅相片仍然保留喺佢哋自己嘅圖庫入面。
 3hwjec7i	每個 App 都會將 {name} 嘅資料匯出去你伺服器上嘅一個資料夾。
 3iguoln2	{count, plural, other {# 年前的今日}}
@@ -352,6 +355,7 @@
 4ff7smfo	{lock} 和密碼可保障此 iPhone 上的 OwnWing 安全。通行密鑰、兩步驟驗證碼及裝置在所有地方都由你的 OwnWing 帳戶管理。
 4fm3aymh	已暫停
 4frjykgd	已於 {when} 取代
+4fyls6l5	以 {username} 身分顯示於 Finder
 4gmgfubm	同網頁版行事曆嘅設定一樣。
 4gojy3ts	通行密鑰需在瀏覽器中建立，位於 {host}。
 4hlzarcs	新增行事曆
@@ -485,6 +489,7 @@
 5h5nyxxn	我嘅清單
 5hhbb5v2	此資料夾由其應用管理：在此開啟和下載檔案，更改請在應用中進行。
 5htwk27l	資料夾不能放進它自己裡面。
+5hw67b3u	部分變更未能上傳，因此 OwnWing 資料夾會保留在這部電腦上。
 5hxluthc	全部完成
 5i36tqsb	更改群組 {name}
 5io7auqq	檔案類型
@@ -578,6 +583,7 @@
 62jtr4do	淺色或深色只需設定一次，會套用於所有應用程式，設定於你的 OwnWing 帳戶中。筆記的強調色為橙色，在 iPhone 上也一樣。
 62nfdcfv	手機應用程式無法保存機密資料，只使用 PKCE。
 62vks6ce	開啟至 {time}。會自動上鎖。
+62vpusxl	用 Windows 開啟
 632grd7s	傳送
 63b3quai	生日蛋糕
 63dy4biq	搜尋雲端硬碟入面嘅所有名稱，同埋文件內嘅字。
@@ -589,6 +595,7 @@
 64wt5y6j	此登入已過期
 654p5jia	顯示側欄
 6576bbvr	{n, plural, other {# 個分享}}
+657xroh4	此版本的 OwnWing Drive 無法將 OwnWing 加入 Finder：它在建置時缺少 app group。請以你的 Apple 團隊簽署後再建置。
 65hzt7yx	已複製{single, select, yes {「{name}」} other {{count, plural, other {# 個項目}}}}：開啟資料夾後按 ⌘V 貼上
 65ksxyyt	{n} 個已暫停
 662lndea	傳送時已損壞
@@ -780,6 +787,7 @@
 7fa3kn4u	開啟 {minutes} 分鐘
 7fagtnrk	暫停 {name}
 7faozcjz	你伺服器上的所有人、每人擁有的應用程式，以及 OwnWing 上發生的事。每項更改均需先要求 {unlock}。
+7fpykesg	你在瀏覽器登入時使用的網址。瀏覽器會開啟登入頁面；登入後，OwnWing 便會出現在 Finder 側邊欄。
 7g5lrbyv	色溫
 7git52xx	此試算表是空的。
 7gj3ivih	已停止。之後冇再刪除任何嘢。
@@ -1557,6 +1565,7 @@ euxvwhvu	{time} · {photos}
 evhlkfho	已刪除 {n} 項
 ew3zrmqr	這部 iPhone 還沒有 OwnWing 金鑰。請先使用密碼登入一次。
 ew6ktdc3	合併 {n}
+ewmfs2l2	部分項目未能同步
 ewnkr34y	紀錄
 ewqkhrx6	回憶會隨圖庫內容增加而出現：旅程需要附有地點的相片，時刻則需要搜尋模型。
 ewrrga6c	與此照片相似的照片，最相似者排在最前。
@@ -1607,6 +1616,7 @@ fco3ytrl	沒有待處理項目。分類器對所有項目都很有把握。
 fd2n2u6t	正在摘要…
 fd7rnjsz	你建立嘅群組會顯示喺呢度。
 fda6jmrb	預覽只顯示開頭。下載檔案以查看全部內容。
+fddyny4v	待你的變更全部上傳後，OwnWing 資料夾會從這部電腦移除，此電腦亦會登出 OwnWing。
 fdidlfws	略過
 fdjaaajt	新增
 fdtdl4cf	{place}, {year}
@@ -1856,6 +1866,7 @@ h6oge3ez	將於 {when} 再次嘗試
 h6wztnjb	冇
 h7nyaypl	還原為原始版本嗎？
 h7rggu4n	新增聯絡人
+hae76opa	OwnWing 會連同已下載的檔案一併從 Finder 移除，此 Mac 也會登出 OwnWing。
 haq5p45k	移至 {folder}
 hascp335	{count, plural, other {# 個上傳已完成}}
 hauny26l	此 iPhone 上的 {items} 已安全存放於你的伺服器。
@@ -2217,6 +2228,7 @@ jybh3o3q	其他裝置
 jyo7b3iv	超過 64 層嘅巢狀資料夾已略過。
 jypmp4un	全日
 jyputkoi	活動
+jysq2xdy	登出會從這部電腦移除 OwnWing 資料夾，你的檔案會保留在 OwnWing 中。
 jyt5oom4	已從首頁、回憶及分享連結中隱藏。輕按即可撤銷。
 jzj4f6df	要在 OwnWing Photos 中忘記此 iPhone 嗎？
 jzkfsyhr	單位
@@ -3260,6 +3272,7 @@ rhptrmxk	{cut, select, yes {{single, select, yes {將「{name}」移動到此處
 ri3bkyhm	{name} 嘅生日（{age} 歲）
 ri5vkf6w	使用 {unlock} 登入
 ri6ppk7k	未有回應：{apps}
+ricgzsik	同步中…
 ril22hce	你家中的人與你分享的檔案及資料夾。
 rj2slmkj	筆記
 rj6iwz76	帳戶
@@ -3448,6 +3461,7 @@ suw2joio	{reason}（實況照片 {id}）
 suwspqjd	Files 無法開啟
 sva2dlt5	冇呢個項目。
 sva55qv5	移除密碼金鑰
+sviguk2z	{name} ({device})
 svkxjsey	以 {how} 登入
 svqvjtsc	兩步驟驗證碼已開啟。密碼登入現在會要求輸入驗證碼。
 svwmrc3x	複製、剪下並貼上到另一個資料夾
@@ -3619,6 +3633,7 @@ u75rpstb	呢個文件夾唔屬於資料庫
 u7jvlmtl	墨西哥
 u7qqjzt6	顯示已完成
 u7r4ykja	偵測格式
+u7ugb6le	OwnWing 會出現在 Finder 側邊欄的「位置」下。檔案會在你開啟時下載，而 Finder 可能會為釋出空間而移除已下載的內容。OwnWing Drive 開啟時會持續更新 Finder。
 u7vpgrdg	{n, plural, other {# 個鐘頭前}}
 ua457olc	權杖
 uabbnhwh	{name} 有新的登入
@@ -3813,6 +3828,7 @@ vpa57vxz	選擇相片
 vpcq4m2l	登入身份
 vpd6tcji	Files
 vpe4gx6p	經 OCR 找到的文字：搜尋可找到其中的字詞。
+vpelba3o	此 Mac 的 OwnWing 登入已結束。請重新登入，以便在 Finder 中看到 OwnWing。
 vq333tkk	已從資料庫隱藏
 vqcwfo5e	RAW
 vqf2jz3e	移除時間
@@ -3848,6 +3864,7 @@ vxt4wfei	顯示更早的紀錄
 vyc3lfc3	加入地點
 vydrnwve	{n, plural, other {# 個項目}}
 vyiufhh4	展開
+vyor3ial	你已在這部電腦登出，但無法連線至 OwnWing。請在 OwnWing › 登入與安全 › 裝置與工作階段中移除這部電腦。
 vyqylkaz	手機備份
 vyt5epio	冇連線時所做嘅編輯會保留喺呢部手機，等伺服器回應時再傳送。
 vz33yik2	移動「{title}」：拖曳它，或按住 Alt 再按上方向鍵或下方向鍵

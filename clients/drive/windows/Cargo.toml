@@ -1,8 +1,9 @@
-# OwnWing Drive for Windows: a tray app that signs in with OwnWing and maps Files as a network drive
-# over WebDAV (README.md). Standalone: its own workspace, so no other crate pulls it in.
+# OwnWing Drive for Windows: a tray app that signs in with OwnWing and shows Files in File Explorer
+# as a Cloud Files sync root, like OneDrive (README.md). Standalone: its own workspace, so no other
+# crate pulls it in.
 [package]
 name = "ownwing-drive-windows"
-description = "OwnWing Drive for Windows: your OwnWing Files drive in File Explorer, over WebDAV"
+description = "OwnWing Drive for Windows: your OwnWing Files drive in File Explorer, on the Cloud Files API"
 version = "0.2.1"
 edition = "2024"
 license = "MIT"
@@ -16,6 +17,7 @@ path = "src/main.rs"
 [dependencies]
 base64 = "0.22"
 getrandom = "0.3"
+rusqlite = { version = "0.37", features = ["bundled"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha2 = "0.10"
@@ -27,18 +29,24 @@ windows = { version = "0.61", features = [
   "Win32_Foundation",
   "Win32_Globalization",
   "Win32_Graphics_Gdi",
-  "Win32_NetworkManagement_WNet",
   "Win32_Security_Credentials",
+  "Win32_Storage_CloudFilters",
   "Win32_Storage_FileSystem",
+  "Win32_System_CorrelationVector",
+  "Win32_System_IO",
   "Win32_System_LibraryLoader",
   "Win32_System_Registry",
   "Win32_System_SystemInformation",
   "Win32_System_Threading",
   "Win32_UI_Controls",
   "Win32_UI_HiDpi",
+  "Win32_UI_Input_KeyboardAndMouse",
   "Win32_UI_Shell",
   "Win32_UI_WindowsAndMessaging",
 ] }
+
+[dev-dependencies]
+tempfile = "3"
 
 [build-dependencies]
 embed-resource = "3"

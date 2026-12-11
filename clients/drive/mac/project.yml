@@ -1,0 +1,131 @@
+# OwnWing Drive for Mac (decision 0022): the menu-bar app and OwnWing in Finder, the iPhone's File Provider
+# (clients/ios/FileProvider) built for the Mac. Generate the Xcode project with `xcodegen` (brew install
+# xcodegen); OwnWingDrive.xcodeproj is not committed. clients/drive/scripts/mac.sh does both.
+#
+# Your bundle id prefix and Apple team: the iPhone's clients/ios/Config.xcconfig, or Config.xcconfig here
+# (git-ignored; Base.xcconfig says how). The app and its extension share a keychain group and an app
+# group, which only a build signed with a team (a provisioning profile) has.
+name: OwnWingDrive
+configFiles:
+  Debug: Base.xcconfig
+  Release: Base.xcconfig
+options:
+  deploymentTarget:
+    macOS: "14.0"
+  # false: sources outside this folder (the iPhone's File Provider, OwnWing's tile) keep their own paths
+  createIntermediateGroups: false
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.2.1"
+    CURRENT_PROJECT_VERSION: "200100"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    ENABLE_HARDENED_RUNTIME: YES
+    CODE_SIGN_STYLE: Automatic
+    GENERATE_INFOPLIST_FILE: NO
+    # the app and OwnWing in Finder meet in these two: the keychain (Files' session) and a folder (what
+    # the File Provider knows). On a Mac an app group starts with the team id.
+    OWNWING_KEYCHAIN_GROUP: $(AppIdentifierPrefix)$(DRIVE_BUNDLE_ID)
+    OWNWING_APP_GROUP: $(TeamIdentifierPrefix)$(DRIVE_BUNDLE_ID)
+packages:
+  OwnWingDrive:
+    path: .
+  OwnWingCore:
+    path: ../../ios/Packages/OwnWingCore
+targets:
+  OwnWingDrive:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+      - path: Resources/AppIcon.icns
+      - path: Resources/MenuBar.png
+      - path: Resources/MenuBar@2x.png
+      - path: Resources/Locales
+        type: folder
+      # the browser's page during sign-in, with OwnWing's tile
+      - path: ../page.html
+        buildPhase: resources
+      - path: ../../../docs/brand/ownwing-icon.svg
+        buildPhase: resources
+    dependencies:
+      - package: OwnWingDrive
+        product: DriveCore
+      - package: OwnWingCore
+        product: OwnWingCore
+      - package: OwnWingCore
+        product: FilesCore
+      - target: OwnWingDriveFiles
+        embed: true
+      - sdk: ServiceManagement.framework
+    info:
+      path: Resources/Info.plist
+      properties:
+        CFBundleDisplayName: OwnWing Drive
+        CFBundleName: OwnWing Drive
+        CFBundleIconFile: AppIcon
+        # the languages macOS may pick for it: Resources/Locales (pt_BR.json → pt-BR)
+        CFBundleLocalizations: [ar, ast, be, bg, ca, cs, da, de-DE, de, el, en, es, es-MX, et-EE, eu, fa, fi, fr, ga, gl, hr, hu, id, is, it, ja, ka, ko, lo, lt-LT, mk, mn, nb, nl, pl, pt-BR, pt-PT, ro, ru, sk, sl, sr, sv, sw, th, tr, ug, uk, uz, vi, zh-CN, zh-HK, zh-TW]
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.productivity
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        LSUIElement: true
+        NSHumanReadableCopyright: OwnWing, MIT licence
+        OwnWingAppBundleID: $(DRIVE_BUNDLE_ID)
+        OwnWingKeychainGroup: $(OWNWING_KEYCHAIN_GROUP)
+        OwnWingAppGroup: $(OWNWING_APP_GROUP)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(DRIVE_BUNDLE_ID)
+        PRODUCT_NAME: OwnWing Drive
+        PRODUCT_MODULE_NAME: OwnWingDrive
+        CODE_SIGN_ENTITLEMENTS: Entitlements/OwnWingDrive.entitlements
+  # OwnWing in Finder: the iPhone's replicated File Provider on the session the app holds
+  OwnWingDriveFiles:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: ../../ios/FileProvider
+        excludes:
+          - Info.plist
+      - path: Resources/Locales
+        type: folder
+      # OwnWing's symbol under Locations in Finder's sidebar (CFBundleSymbolName)
+      - path: Resources/Symbols.xcassets
+    dependencies:
+      - package: OwnWingCore
+        product: OwnWingCore
+      - package: OwnWingCore
+        product: FilesCore
+    info:
+      path: Resources/FileProvider-Info.plist
+      properties:
+        CFBundleDisplayName: OwnWing
+        CFBundleIcons:
+          CFBundlePrimaryIcon:
+            CFBundleSymbolName: FileProviderDomainSymbol
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        OwnWingAppBundleID: $(DRIVE_BUNDLE_ID)
+        OwnWingKeychainGroup: $(OWNWING_KEYCHAIN_GROUP)
+        OwnWingAppGroup: $(OWNWING_APP_GROUP)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.fileprovider-nonui
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).FileProviderExtension
+          NSExtensionFileProviderSupportsEnumeration: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(DRIVE_BUNDLE_ID).files
+        PRODUCT_NAME: OwnWingDriveFiles
+        CODE_SIGN_ENTITLEMENTS: Entitlements/OwnWingDriveFiles.entitlements
+        SKIP_INSTALL: YES
+        # the iPhone's sources, Swift 5 mode as in the iPhone app
+        SWIFT_VERSION: "5.0"
+schemes:
+  OwnWingDrive:
+    build:
+      targets:
+        OwnWingDrive: all

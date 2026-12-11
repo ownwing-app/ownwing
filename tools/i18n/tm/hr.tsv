@@ -10,6 +10,7 @@
 23vp5arv	Preuzmi
 23xlmc5j	Još nema grupa. Grupa svima u njoj daje iste aplikacije, na primjer „Obitelj“ s aplikacijama Photos i Files.
 23y3xc3n	s {ip}
+243iifyg	Ovaj Mac naveden je s vašim uređajima u OwnWingu. Odjava uklanja OwnWing iz Findera zajedno s datotekama koje je preuzeo.
 24b32j42	Prijava u {app}
 24qpmhem	Nadimak
 24twuwqm	{count} razvrstano
@@ -25,6 +26,7 @@
 27htytfb	Trajno izbrisano: {what}
 2aizasbu	Na današnji dan
 2atgkypq	Dan svih svetih
+2avbaon5	Pauziraj sinkronizaciju
 2axu4ebl	Kretanje kroz stavke (Shift proširuje)
 2b3gw6j5	Uredi tablicu
 2b66s4gq	OwnWing vas nije prijavio
@@ -206,6 +208,7 @@
 3gkdy7pd	{n} trenutaka snimljeno više puta. Photos je označio najbolju fotografiju iz svakog: prvo omiljenu, zatim najoštriju. Dodirnite drugu fotografiju da biste umjesto nje zadržali tu.
 3heaozpa	ZIP iz Takeouta (dovoljan je samo Keep), ili .json jedne bilješke.
 3hhj4jc3	Ako to nisi ti, odjavi je u Prijava i sigurnost.
+3hhx64l7	Nastavi sinkronizaciju
 3hraxwpl	Nestaje kod svih u njemu. Fotografije koje su dodali ostaju u njihovim knjižnicama.
 3hwjec7i	Svaka aplikacija izvozi podatke osobe {name} u mapu na tvom poslužitelju.
 3iguoln2	{count, plural, one {Prije godinu dana danas} few {Prije # godine danas} other {Prije # godina danas}}
@@ -352,6 +355,7 @@
 4ff7smfo	{lock} i pristupni kod štite OwnWing na ovom iPhoneu. Pristupni ključevi, kodovi u dva koraka i uređaji tvoj su OwnWing račun svuda.
 4fm3aymh	Pauziran
 4frjykgd	Zamijenjeno {when}
+4fyls6l5	U Finderu kao {username}
 4gmgfubm	Iste postavke kao Kalendar na webu.
 4gojy3ts	Pristupni ključevi izrađuju se u pregledniku, na {host}.
 4hlzarcs	Novi kalendar
@@ -485,6 +489,7 @@
 5h5nyxxn	Moji popisi
 5hhbb5v2	Ovu mapu upravlja njezina aplikacija: ovdje otvorite i preuzmite njezine datoteke, a mijenjajte ih u aplikaciji.
 5htwk27l	Mapa ne može biti unutar same sebe.
+5hw67b3u	Neke promjene nije bilo moguće prenijeti, pa mapa OwnWing ostaje na ovom računalu.
 5hxluthc	Sve je gotovo
 5i36tqsb	Promijeni grupu {name}
 5io7auqq	Vrsta datoteke
@@ -578,6 +583,7 @@
 62jtr4do	Svjetlo ili tamno postavlja se jednom za svaku aplikaciju, u vašem OwnWing računu. Naglasna boja Bilješki je narančasta, i na iPhoneu.
 62nfdcfv	Aplikacija za telefon ne može čuvati tajnu; koristi samo PKCE.
 62vks6ce	Otvoreno do {time}. Samo se zaključava.
+62vpusxl	Otvori u sustavu Windows
 632grd7s	Pošalji
 63b3quai	Rođendanska torta
 63dy4biq	Pretraži sva imena na disku i riječi unutar dokumenata.
@@ -589,6 +595,7 @@
 64wt5y6j	Ova prijava je istekla
 654p5jia	Prikaži bočnu traku
 6576bbvr	{n, plural, one {# dijeljenje} few {# dijeljenja} other {# dijeljenja}}
+657xroh4	Ova kopija programa OwnWing Drive ne može staviti OwnWing u Finder: izrađena je bez svoje grupe aplikacija. Izgradite je potpisanu timom za Apple.
 65hzt7yx	Kopirano {single, select, yes {„{name}“} other {{count, plural, one {# stavku} few {# stavke} other {# stavki}}}}: otvorite mapu i pritisnite ⌘V za lijepljenje
 65ksxyyt	{n} pauziranih
 662lndea	Stigla oštećena
@@ -780,6 +787,7 @@
 7fa3kn4u	Otvoreno {minutes} min
 7fagtnrk	Pauziraj {name}
 7faozcjz	Svi na tvom poslužitelju, aplikacije koje svatko ima i što se dogodilo u OwnWingu. Svaka promjena najprije traži {unlock}.
+7fpykesg	Adresa na koju se prijavljujete u pregledniku. Preglednik se otvara za prijavu; zatim se OwnWing pojavljuje u bočnoj traci Findera.
 7g5lrbyv	Toplina
 7git52xx	Ova tablica je prazna.
 7gj3ivih	Zaustavljeno. Ništa više nije izbrisano.
@@ -1557,6 +1565,7 @@ euxvwhvu	{time} · {photos}
 evhlkfho	{n} izbrisano
 ew3zrmqr	Ovaj iPhone još nema OwnWing ključ. Jednom se prijavite šifrom.
 ew6ktdc3	Spoji {n}
+ewmfs2l2	Neke stavke nije bilo moguće sinkronizirati
 ewnkr34y	povijest
 ewqkhrx6	Uspomene se pojavljuju kako se biblioteka puni: putovanja trebaju fotografije s mjestom, trenuci trebaju model pretrage.
 ewrrga6c	Fotografije koje izgledaju kao ova, najbliže prve.
@@ -1607,6 +1616,7 @@ fco3ytrl	Ništa ne čeka. Razvrstavač je bio siguran u sve.
 fd2n2u6t	Sažimanje…
 fd7rnjsz	Grupe koje napraviš prikazuju se ovdje.
 fda6jmrb	Pregled prikazuje samo početak. Preuzmite datoteku za sve.
+fddyny4v	Mapa OwnWing uklonit će se s ovog računala nakon prijenosa vaših promjena, a ovo računalo bit će odjavljeno iz OwnWinga.
 fdidlfws	Preskoči
 fdjaaajt	Novo
 fdtdl4cf	{place}, {year}
@@ -1856,6 +1866,7 @@ h6oge3ez	Pokušava ponovno {when}
 h6wztnjb	Nitko
 h7nyaypl	Vratiti na izvornik?
 h7rggu4n	Novi kontakt
+hae76opa	OwnWing nestaje iz Findera zajedno s datotekama koje je preuzeo, a ovaj Mac se odjavljuje iz OwnWinga.
 haq5p45k	Premjesti u {folder}
 hascp335	{count, plural, one {# prijenos dovršen} few {# prijenosa dovršena} other {# prijenosa dovršeno}}
 hauny26l	{items} na ovom iPhoneu sigurno su na vašem poslužitelju.
@@ -2217,6 +2228,7 @@ jybh3o3q	Drugi uređaji
 jyo7b3iv	Mape ugniježđene dublje od 64 razine nisu uključene.
 jypmp4un	Cijeli dan
 jyputkoi	Događaj
+jysq2xdy	Odjava uklanja mapu OwnWing s ovog računala. Vaše datoteke ostaju u OwnWingu.
 jyt5oom4	Izvan Početne, Uspomena i poveznica za dijeljenje. Dodirni za poništavanje.
 jzj4f6df	Zaboraviti ovaj iPhone u OwnWing Photos?
 jzkfsyhr	Jedinica
@@ -3260,6 +3272,7 @@ rhptrmxk	{cut, select, yes {{single, select, yes {Premjesti „{name}“ ovdje} 
 ri3bkyhm	Rođendan osobe {name} ({age})
 ri5vkf6w	Prijavi se pomoću {unlock}
 ri6ppk7k	Ne odgovaraju: {apps}
+ricgzsik	Sinkronizacija…
 ril22hce	Datoteke i mape koje su vam podijelili ljudi u vašem domu.
 rj2slmkj	Bilješke
 rj6iwz76	Računi
@@ -3448,6 +3461,7 @@ suw2joio	{reason} (Live Photo {id})
 suwspqjd	Files se ne može otvoriti
 sva2dlt5	Nema takve stavke.
 sva55qv5	Ukloni pristupni ključ
+sviguk2z	{name} ({device})
 svkxjsey	Prijava s {how}
 svqvjtsc	Dvostupanjski kodovi su uključeni. Prijava šifrom sada traži jedan.
 svwmrc3x	Kopiranje, izrezivanje i lijepljenje u drugu mapu
@@ -3619,6 +3633,7 @@ u75rpstb	ta mapa nije dio knjižnice
 u7jvlmtl	Meksiko
 u7qqjzt6	Prikaži dovršene
 u7r4ykja	Otkrij
+u7ugb6le	OwnWing je u bočnoj traci Findera, u odjeljku Lokacije. Datoteka se preuzima kad je otvorite, a Finder može ukloniti preuzimanja da oslobodi prostor. OwnWing Drive drži Finder ažurnim dok je otvoren.
 u7vpgrdg	{n, plural, one {# sat prije} few {# sata prije} other {# sati prije}}
 ua457olc	Tokeni
 uabbnhwh	Nova prijava na {name}
@@ -3813,6 +3828,7 @@ vpa57vxz	Odaberi fotografije
 vpcq4m2l	Prijavljeni ste kao
 vpd6tcji	Files
 vpe4gx6p	Tekst pronađen OCR-om: pretraga pronalazi njegove riječi.
+vpelba3o	Prijava ovog Maca u OwnWing je istekla. Prijavite se ponovno da biste vidjeli OwnWing u Finderu.
 vq333tkk	Skriveno u knjižnici
 vqcwfo5e	RAW
 vqf2jz3e	Ukloni vrijeme
@@ -3848,6 +3864,7 @@ vxt4wfei	Prikaži starije
 vyc3lfc3	Dodaj mjesto
 vydrnwve	{n, plural, one {# stavka} few {# stavke} other {# stavki}}
 vyiufhh4	Proširi
+vyor3ial	Na ovom računalu ste odjavljeni, ali OwnWing se nije mogao kontaktirati. Uklonite ovo računalo u OwnWingu › Prijava i sigurnost › Uređaji i sesije.
 vyqylkaz	Sigurnosna kopija telefona
 vyt5epio	Izmjene napravljene bez veze čuvaju se na ovom telefonu i šalju se kad poslužitelj odgovori.
 vz33yik2	Premjesti “{title}”: povucite ga ili pritisnite Alt i strelicu gore ili dolje

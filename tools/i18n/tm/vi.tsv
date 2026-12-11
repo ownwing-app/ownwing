@@ -10,6 +10,7 @@
 23vp5arv	Tải xuống
 23xlmc5j	Chưa có nhóm nào. Nhóm cấp cùng một bộ ứng dụng cho mọi thành viên, chẳng hạn “Gia đình” với Photos và Files.
 23y3xc3n	từ {ip}
+243iifyg	Mac này được liệt kê cùng thiết bị của bạn trong OwnWing. Đăng xuất sẽ đưa OwnWing ra khỏi Finder, cùng các tệp đã tải về.
 24b32j42	Đăng nhập {app}
 24qpmhem	Biệt danh
 24twuwqm	Đã sắp xếp {count}
@@ -25,6 +26,7 @@
 27htytfb	Đã xóa vĩnh viễn {what}
 2aizasbu	Ngày này
 2atgkypq	Lễ Các Thánh
+2avbaon5	Tạm dừng đồng bộ
 2axu4ebl	Di chuyển qua các mục (Shift để mở rộng)
 2b3gw6j5	Chỉnh sửa bảng
 2b66s4gq	OwnWing không đăng nhập được cho bạn
@@ -206,6 +208,7 @@
 3gkdy7pd	{n} khoảnh khắc được chụp nhiều hơn một lần. Photos đánh dấu tấm tốt nhất của mỗi khoảnh khắc: mục yêu thích trước, rồi đến tấm sắc nét nhất. Chạm vào ảnh khác để giữ ảnh đó thay thế.
 3heaozpa	ZIP Takeout (chỉ cần Keep), hoặc tệp .json của một ghi chú.
 3hhj4jc3	Nếu không phải bạn, hãy đăng xuất trong Đăng nhập & bảo mật.
+3hhx64l7	Tiếp tục đồng bộ
 3hraxwpl	Album sẽ biến mất với tất cả mọi người trong đó. Các ảnh mọi người đã thêm vẫn nằm trong thư viện riêng của họ.
 3hwjec7i	Mỗi ứng dụng xuất dữ liệu của {name} vào một thư mục trên máy chủ của bạn.
 3iguoln2	{count, plural, other {# năm trước vào ngày này}}
@@ -352,6 +355,7 @@
 4ff7smfo	{lock} và mật mã giữ OwnWing an toàn trên iPhone này. Khóa truy cập, mã xác minh hai bước và thiết bị là tài khoản OwnWing của bạn ở mọi nơi.
 4fm3aymh	Đã tạm dừng
 4frjykgd	Đã thay thế {when}
+4fyls6l5	Trong Finder với tên {username}
 4gmgfubm	Các cài đặt giống Lịch trên web.
 4gojy3ts	Passkey được tạo trong trình duyệt, tại {host}.
 4hlzarcs	Lịch mới
@@ -485,6 +489,7 @@
 5h5nyxxn	Danh sách của tôi
 5hhbb5v2	Thư mục này do ứng dụng quản lý: mở và tải các tệp tại đây, thay đổi chúng trong ứng dụng.
 5htwk27l	Một thư mục không thể nằm trong chính nó.
+5hw67b3u	Một số thay đổi không thể tải lên, nên thư mục OwnWing vẫn ở trên PC này.
 5hxluthc	Đã xong hết
 5i36tqsb	Đổi nhóm {name}
 5io7auqq	Loại tệp
@@ -578,6 +583,7 @@
 62jtr4do	Sáng hoặc tối được đặt một lần cho mọi ứng dụng, trong tài khoản OwnWing của bạn. Màu nhấn của Ghi chú là cam, cả trên iPhone.
 62nfdcfv	Ứng dụng điện thoại không thể giữ bí mật; chỉ dùng PKCE.
 62vks6ce	Mở đến {time}. Tự khóa lại.
+62vpusxl	Mở bằng Windows
 632grd7s	Gửi
 63b3quai	Bánh sinh nhật
 63dy4biq	Tìm mọi tên trong ổ của bạn, và các từ trong tài liệu.
@@ -589,6 +595,7 @@
 64wt5y6j	Lần đăng nhập này đã hết hạn
 654p5jia	Hiện thanh bên
 6576bbvr	{n, plural, other {# lượt chia sẻ}}
+657xroh4	Bản OwnWing Drive này không thể đưa OwnWing vào Finder: bản này được build mà không có app group. Hãy build với chữ ký của đội Apple của bạn.
 65hzt7yx	Đã sao chép {single, select, yes {"{name}"} other {{count, plural, other {# mục}}}}: mở một thư mục và nhấn ⌘V để dán
 65ksxyyt	{n} đã tạm dừng
 662lndea	Đến nơi bị hỏng
@@ -780,6 +787,7 @@
 7fa3kn4u	Mở trong {minutes} phút
 7fagtnrk	Tạm dừng {name}
 7faozcjz	Mọi người trên máy chủ của bạn, các ứng dụng mỗi người có, và những gì đã xảy ra trên OwnWing. Mỗi thay đổi đều yêu cầu {unlock} trước.
+7fpykesg	Địa chỉ bạn đăng nhập trên trình duyệt. Trình duyệt của bạn mở ra để đăng nhập; sau đó OwnWing xuất hiện trong thanh bên của Finder.
 7g5lrbyv	Độ ấm
 7git52xx	Bảng tính này trống.
 7gj3ivih	Đã dừng. Không xóa thêm gì nữa.
@@ -1557,6 +1565,7 @@ euxvwhvu	{time} · {photos}
 evhlkfho	Đã xóa {n}
 ew3zrmqr	iPhone này chưa có khóa OwnWing. Hãy đăng nhập bằng mật mã một lần.
 ew6ktdc3	Gộp {n}
+ewmfs2l2	Một số mục không thể đồng bộ
 ewnkr34y	lịch sử
 ewqkhrx6	Kỷ niệm xuất hiện khi thư viện đầy dần: chuyến đi cần ảnh có địa điểm, khoảnh khắc cần mô hình tìm kiếm.
 ewrrga6c	Ảnh giống tấm này, giống nhất đứng đầu.
@@ -1607,6 +1616,7 @@ fco3ytrl	Không có gì đang chờ. Bộ phân loại chắc chắn về mọi 
 fd2n2u6t	Đang tóm tắt…
 fd7rnjsz	Các nhóm bạn tạo sẽ hiện ở đây.
 fda6jmrb	Bản xem trước chỉ hiện phần đầu. Tải tệp về để xem toàn bộ.
+fddyny4v	Thư mục OwnWing sẽ được xóa khỏi PC này sau khi các thay đổi của bạn được tải lên, và PC này được đăng xuất khỏi OwnWing.
 fdidlfws	Bỏ qua
 fdjaaajt	Tạo mới
 fdtdl4cf	{place}, {year}
@@ -1856,6 +1866,7 @@ h6oge3ez	Thử lại {when}
 h6wztnjb	Không ai
 h7nyaypl	Khôi phục về bản gốc?
 h7rggu4n	Liên hệ mới
+hae76opa	OwnWing rời khỏi Finder, cùng các tệp đã tải về, và Mac này được đăng xuất khỏi OwnWing.
 haq5p45k	Chuyển tới {folder}
 hascp335	{count, plural, other {# lần tải lên đã hoàn tất}}
 hauny26l	{items} trên iPhone này đã an toàn trên máy chủ của bạn.
@@ -2217,6 +2228,7 @@ jybh3o3q	Thiết bị khác
 jyo7b3iv	Các thư mục lồng nhau sâu hơn 64 cấp đã bị bỏ qua.
 jypmp4un	Cả ngày
 jyputkoi	Sự kiện
+jysq2xdy	Đăng xuất sẽ xóa thư mục OwnWing khỏi PC này. Tệp của bạn vẫn ở trong OwnWing.
 jyt5oom4	Đã ẩn khỏi Trang chủ, Kỷ niệm và liên kết chia sẻ. Chạm để hoàn tác.
 jzj4f6df	Quên iPhone này trên OwnWing Photos?
 jzkfsyhr	Đơn vị
@@ -3260,6 +3272,7 @@ rhptrmxk	{cut, select, yes {{single, select, yes {Di chuyển «{name}» vào đ
 ri3bkyhm	Sinh nhật của {name} ({age})
 ri5vkf6w	Đăng nhập bằng {unlock}
 ri6ppk7k	Không phản hồi: {apps}
+ricgzsik	Đang đồng bộ…
 ril22hce	Các tệp và thư mục mà người trong nhà bạn đã chia sẻ với bạn.
 rj2slmkj	Ghi chú
 rj6iwz76	Tài khoản
@@ -3448,6 +3461,7 @@ suw2joio	{reason} (Live Photo {id})
 suwspqjd	Không thể mở Files
 sva2dlt5	Không có mục đó.
 sva55qv5	Xóa khóa truy cập
+sviguk2z	{name} ({device})
 svkxjsey	Đăng nhập bằng {how}
 svqvjtsc	Mã hai bước đang bật. Đăng nhập bằng mã truy cập giờ sẽ yêu cầu một mã.
 svwmrc3x	Sao chép, cắt và dán sang thư mục khác
@@ -3619,6 +3633,7 @@ u75rpstb	thư mục đó không thuộc thư viện
 u7jvlmtl	Mexico
 u7qqjzt6	Hiện mục đã hoàn thành
 u7r4ykja	Tự nhận diện
+u7ugb6le	OwnWing nằm trong thanh bên của Finder, dưới mục Vị trí. Tệp được tải về khi bạn mở, và Finder có thể xóa bản tải về để giải phóng dung lượng. OwnWing Drive giữ Finder luôn được cập nhật khi ứng dụng đang mở.
 u7vpgrdg	{n, plural, other {trước # giờ}}
 ua457olc	Mã thông báo
 uabbnhwh	Đăng nhập mới trên {name}
@@ -3813,6 +3828,7 @@ vpa57vxz	Chọn ảnh
 vpcq4m2l	Đã đăng nhập với
 vpd6tcji	Files
 vpe4gx6p	Chữ được nhận qua OCR: tìm kiếm có thể tìm theo từ.
+vpelba3o	Đăng nhập OwnWing của Mac này đã kết thúc. Đăng nhập lại để xem OwnWing trong Finder.
 vq333tkk	Ẩn khỏi thư viện
 vqcwfo5e	RAW
 vqf2jz3e	Xóa giờ
@@ -3848,6 +3864,7 @@ vxt4wfei	Hiện cũ hơn
 vyc3lfc3	Thêm địa điểm
 vydrnwve	{n, plural, other {# mục}}
 vyiufhh4	Mở rộng
+vyor3ial	Bạn đã đăng xuất trên PC này, nhưng không thể kết nối tới OwnWing. Hãy xóa PC này trong OwnWing › Đăng nhập & bảo mật › Thiết bị và phiên.
 vyqylkaz	Sao lưu điện thoại
 vyt5epio	Các chỉnh sửa thực hiện khi không có kết nối được giữ trên điện thoại này và sẽ gửi khi máy chủ phản hồi.
 vz33yik2	Di chuyển “{title}”: kéo thả, hoặc nhấn Alt và phím mũi tên lên hoặc xuống

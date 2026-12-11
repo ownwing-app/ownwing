@@ -10,6 +10,7 @@
 23vp5arv	Deskargatu
 23xlmc5j	Oraindik ez dago talderik. Talde batek bertakoei aplikazio berdinak ematen dizkie, esaterako "Familia" Photos eta Filesekin.
 23y3xc3n	{ip} helbidetik
+243iifyg	Mac hau OwnWingen zure gailuekin dago zerrendatuta. Saioa ixteak OwnWing Finder-etik kendu du, deskargatutako fitxategiekin batera.
 24b32j42	Hasi saioa {app}-en
 24qpmhem	Ezizena
 24twuwqm	{count} fitxategiratuta
@@ -25,6 +26,7 @@
 27htytfb	{what} betiko ezabatu da
 2aizasbu	Egun honetan
 2atgkypq	Santu guztien eguna
+2avbaon5	Eten sinkronizazioa
 2axu4ebl	Mugitu elementuen artean (Shift-ek zabaltzen du)
 2b3gw6j5	Editatu taula
 2b66s4gq	OwnWingek ez zaitu saioa hasi
@@ -206,6 +208,7 @@
 3gkdy7pd	Une {n} behin baino gehiagotan argazkiatu dira. Photos-ek bakoitzaren onena markatu du: lehenik gogokoa, gero zorrotzena. Sakatu beste argazki bat hura gordetzeko.
 3heaozpa	Takeout ZIPa (Keep bakarrik nahikoa da), edo ohar baten .json.
 3hhj4jc3	Zu ez bazara, amaitu saioa Sarrera eta segurtasuna atalean.
+3hhx64l7	Jarraitu sinkronizazioa
 3hraxwpl	Bertan dauden guztientzat desagertzen da. Jendeak gehitutako argazkiak beren liburutegietan geratzen dira.
 3hwjec7i	Aplikazio bakoitzak {name}-(r)en datuak esportatzen ditu zure zerbitzariko karpetara.
 3iguoln2	{count, plural, one {Duela urte bat gaur} other {Duela # urte gaur}}
@@ -352,6 +355,7 @@
 4ff7smfo	{lock}-ek eta pasakodeak OwnWing segurua mantentzen dute iPhone honetan. Sarbide-gakoak, bi urratseko kodeak eta gailuak zure OwnWing kontuaren parte dira edonon.
 4fm3aymh	Etenda
 4frjykgd	{when} ordezkatua
+4fyls6l5	Finder-en {username} gisa
 4gmgfubm	Webeko Egutegiaren ezarpen berberak.
 4gojy3ts	Pasagakoak nabigatzailean egiten dira, {host}-en.
 4hlzarcs	Egutegi berria
@@ -485,6 +489,7 @@
 5h5nyxxn	Nire zerrendak
 5hhbb5v2	Karpeta hau aplikazioak kudeatzen du: ireki eta deskargatu fitxategiak hemen, aldatu aplikazioan.
 5htwk27l	Karpeta ezin da bere barruan sartu.
+5hw67b3u	Aldaketa batzuk ezin izan dira igo, beraz OwnWing karpeta PC honetan geratzen da.
 5hxluthc	Dena egina
 5i36tqsb	Aldatu {name} taldea
 5io7auqq	Fitxategi mota
@@ -578,6 +583,7 @@
 62jtr4do	Argi edo ilun ezartzen da behin aplikazio guztientzat, zure OwnWing kontuan. Oharren azentua laranja da, iPhone-an ere bai.
 62nfdcfv	Telefono-aplikazio batek ezin du sekreturik gorde; PKCE bakarrik erabiltzen du.
 62vks6ce	{time} arte irekita. Berez blokeatzen da.
+62vpusxl	Ireki Windows-ekin
 632grd7s	Bidali
 63b3quai	Urtebetetze-tarta
 63dy4biq	Bilatu zure unitateko izen guztiak eta dokumentuen barruko hitzak.
@@ -589,6 +595,7 @@
 64wt5y6j	Saio-hasiera iraungi da
 654p5jia	Erakutsi alboko barra
 6576bbvr	{n, plural, one {# partekatze} other {# partekatze}}
+657xroh4	OwnWing Drive-ren kopia honek ezin du OwnWing Finder-en jarri: aplikazio-talderik gabe eraiki zen. Eraiki sinatuta zure Apple taldearekin.
 65hzt7yx	Kopiatu da {single, select, yes {"{name}"} other {{count, plural, one {# elementu} other {# elementu}}}}: ireki karpeta bat eta sakatu ⌘V itsasteko
 65ksxyyt	{n} etenda
 662lndea	Kaltetuta iritsi da
@@ -780,6 +787,7 @@
 7fa3kn4u	{minutes} minutuz irekita
 7fagtnrk	Eten {name}
 7faozcjz	Zerbitzarian dauden pertsona guztiak, pertsona bakoitzak dituen aplikazioak eta OwnWingen gertatutakoa. Aldaketa oro lehenengo {unlock} eskatzen du.
+7fpykesg	Nabigatzailean saioa hasten duzun helbidea. Nabigatzailea irekitzen da saioa hasteko; gero OwnWing Finder-en alboko barran agertzen da.
 7g5lrbyv	Beroa
 7git52xx	Orri hau hutsik dago.
 7gj3ivih	Gelditu da. Ez da gehiago ezabatu.
@@ -1557,6 +1565,7 @@ euxvwhvu	{time} · {photos}
 evhlkfho	{n} ezabatuta
 ew3zrmqr	iPhone honek ez du oraindik OwnWing gakorik. Hasi saioa behin zure pasakodearekin.
 ew6ktdc3	Batu {n}
+ewmfs2l2	Elementu batzuk ezin izan dira sinkronizatu
 ewnkr34y	historia
 ewqkhrx6	Oroitzapenak liburutegia betetzen den heinean agertzen dira: bidaiek lekuak dituzten argazkiak behar dituzte, uneek bilaketa-eredua.
 ewrrga6c	Irudi honen antzeko argazkiak, lehenengo hurbilenak.
@@ -1607,6 +1616,7 @@ fco3ytrl	Ez dago ezer zain. Antolatzailea guztiaz ziur zegoen.
 fd2n2u6t	Laburbiltzen…
 fd7rnjsz	Sortzen dituzun taldeak hemen agertuko dira.
 fda6jmrb	Aurrebistak hasiera erakusten du. Deskargatu fitxategia osorik ikusteko.
+fddyny4v	OwnWing karpeta PC honetatik kenduko da zure aldaketak igo ondoren, eta PC hau OwnWing-etik saioa ixten du.
 fdidlfws	Saltatu
 fdjaaajt	Berria
 fdtdl4cf	{place}, {year}
@@ -1856,6 +1866,7 @@ h6oge3ez	{when} berriro saiatuko da
 h6wztnjb	Inor ez
 h7nyaypl	Jatorrizkora itzuli?
 h7rggu4n	Kontaktu berria
+hae76opa	OwnWing Finder-etik irteten da, deskargatutako fitxategiekin batera, eta Mac hau OwnWing-etik saioa ixten du.
 haq5p45k	Eraman {folder} karpetara
 hascp335	{count, plural, one {# igoera osatuta} other {# igoera osatuta}}
 hauny26l	{items} iPhone honetan zure zerbitzarian seguru daude.
@@ -2217,6 +2228,7 @@ jybh3o3q	Beste gailuak
 jyo7b3iv	64 maila baino sakonago itsatsitako karpetak utzi dira kanpoan.
 jypmp4un	Egun osoa
 jyputkoi	Gertaera
+jysq2xdy	Saioa ixteak OwnWing karpeta kentzen du PC honetatik. Zure fitxategiak OwnWing-en geratzen dira.
 jyt5oom4	Hasierako orritik, Oroitzapenetatik eta partekatze-estekatik kanpo. Sakatu desegiteko.
 jzj4f6df	iPhone hau OwnWing Photos-en ahaztu?
 jzkfsyhr	Unitatea
@@ -3260,6 +3272,7 @@ rhptrmxk	{cut, select, yes {{single, select, yes {Mugitu "{name}" hona} other {M
 ri3bkyhm	{name}-(r)en urtebetetzea ({age})
 ri5vkf6w	Hasi saioa {unlock}-rekin
 ri6ppk7k	Erantzuten ez: {apps}
+ricgzsik	Sinkronizatzen…
 ril22hce	Zure etxeko pertsonek zurekin partekatutako fitxategi eta karpetak.
 rj2slmkj	Oharrak
 rj6iwz76	Kontuak
@@ -3448,6 +3461,7 @@ suw2joio	{reason} (Live Photo {id})
 suwspqjd	Ezin da Files ireki
 sva2dlt5	Ez dago horrelako elementurik.
 sva55qv5	Kendu pasa-gakoa
+sviguk2z	{name} ({device})
 svkxjsey	{how} bidez hasi da saioa
 svqvjtsc	Bi urratseko kodeak piztuta daude. Pasakodearekin saioa hastean orain bat eskatzen da.
 svwmrc3x	Kopiatu, moztu eta itsatsi beste karpeta batera
@@ -3619,6 +3633,7 @@ u75rpstb	karpeta hori ez dago liburutegiaren parte
 u7jvlmtl	Mexikoa
 u7qqjzt6	Erakutsi osatuak
 u7r4ykja	Antzeman
+u7ugb6le	OwnWing Finder-en alboko barran dago, Kokapenak atalean. Fitxategi bat deskargatzen da irekitzean, eta Finder-ek deskargak ken ditzake lekua askatzeko. OwnWing Drive-k Finder eguneratuta mantentzen du irekita dagoen bitartean.
 u7vpgrdg	{n, plural, one {Ordu # lehenago} other {# ordu lehenago}}
 ua457olc	Tokenak
 uabbnhwh	Saio-hasiera berria {name}-n
@@ -3813,6 +3828,7 @@ vpa57vxz	Aukeratu argazkiak
 vpcq4m2l	Saioa hasita honekin
 vpd6tcji	Files
 vpe4gx6p	OCRak aurkitutako testua: bilaketak hitzak aurkitzen ditu.
+vpelba3o	Mac honen saioa OwnWing-en amaitu da. Hasi saioa berriro OwnWing Finder-en ikusteko.
 vq333tkk	Liburutegitik ezkutatuta
 vqcwfo5e	RAW
 vqf2jz3e	Kendu ordua
@@ -3848,6 +3864,7 @@ vxt4wfei	Erakutsi zaharragoak
 vyc3lfc3	Gehitu lekua
 vydrnwve	{n, plural, one {# elementu} other {# elementu}}
 vyiufhh4	Zabaldu
+vyor3ial	PC honetan saioa itxita dago, baina ezin izan da OwnWing-era konektatu. Kendu PC hau OwnWing › Saio-hasiera eta segurtasuna › Gailuak eta saioak atalean.
 vyqylkaz	Telefonoaren babeskopia
 vyt5epio	Konexiorik gabe egindako aldaketak telefono honetan gordetzen dira, eta zerbitzariak erantzuten duenean bidaltzen dira.
 vz33yik2	Mugitu “{title}”: arrastatu, edo sakatu Alt eta goranzko edo beherantzko gezia

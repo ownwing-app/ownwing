@@ -1,0 +1,14 @@
+// What every build of OwnWing Drive for Mac reads (project.yml › configFiles). Your own values: the
+// iPhone app's clients/ios/Config.xcconfig (its OWNWING_BUNDLE_PREFIX and DEVELOPMENT_TEAM serve both
+// apps), or a Config.xcconfig next to this file (git-ignored), included last, so it wins. Values passed
+// on the xcodebuild line win over all of them.
+
+// The bundle id is <prefix>.ownwing.drive (its Finder extension: <…>.files); a prefix you own.
+OWNWING_BUNDLE_PREFIX = app.ownwing.example
+DRIVE_BUNDLE_ID = $(OWNWING_BUNDLE_PREFIX).ownwing.drive
+
+// Your Apple team id (10 characters, in Xcode › Settings › Accounts). Empty: Xcode asks.
+DEVELOPMENT_TEAM =
+
+#include? "../../ios/Config.xcconfig"
+#include? "Config.xcconfig"

@@ -10,6 +10,7 @@
 23vp5arv	Baixa
 23xlmc5j	Encara no hi ha grups. Un grup dona a tots els seus membres les mateixes aplicacions, com ara «Família» amb Photos i Files.
 23y3xc3n	des de {ip}
+243iifyg	Aquest Mac apareix amb els vostres dispositius a OwnWing. En tancar la sessió, OwnWing surt del Finder, amb els fitxers que ha baixat.
 24b32j42	Inicia la sessió a {app}
 24qpmhem	Sobrenom
 24twuwqm	{count} arxivades
@@ -25,6 +26,7 @@
 27htytfb	S'ha esborrat {what} per sempre
 2aizasbu	Aquest dia
 2atgkypq	Tots Sants
+2avbaon5	Pausa la sincronització
 2axu4ebl	Mou-te pels elements (Maj amplia)
 2b3gw6j5	Edita la taula
 2b66s4gq	OwnWing no t'ha iniciat la sessió
@@ -206,6 +208,7 @@
 3gkdy7pd	{n} moments amb més d'una foto. Photos ha marcat la millor de cada un: primer una preferida, després la més nítida. Toca una altra foto per quedar-te amb aquesta.
 3heaozpa	El ZIP de Takeout (n'hi ha prou amb Keep), o el .json d'una nota.
 3hhj4jc3	Si no has sigut tu, tanca la sessió a Inici de sessió i seguretat.
+3hhx64l7	Reprèn la sincronització
 3hraxwpl	Desapareix per a tothom que n'és membre. Les fotos que han afegit les persones es queden a les seves biblioteques.
 3hwjec7i	Cada aplicació exporta les dades de {name} a una carpeta del vostre servidor.
 3iguoln2	{count, plural, one {Fa un any avui} other {Fa # anys avui}}
@@ -352,6 +355,7 @@
 4ff7smfo	{lock} i el codi d'accés mantenen OwnWing segur en aquest iPhone. Les claus d'accés, els codis de dos passos i els dispositius són el teu compte d'OwnWing a tot arreu.
 4fm3aymh	Pausat
 4frjykgd	Substituït {when}
+4fyls6l5	Al Finder com a {username}
 4gmgfubm	Les mateixes configuracions que Calendari a la web.
 4gojy3ts	Les claus d'accés es creen en un navegador, a {host}.
 4hlzarcs	Calendari nou
@@ -485,6 +489,7 @@
 5h5nyxxn	Les meves llistes
 5hhbb5v2	Aquesta carpeta la gestiona la seva aplicació: obre i descarrega els seus fitxers aquí, canvia'ls des de l'aplicació.
 5htwk27l	Una carpeta no es pot posar dins de si mateixa.
+5hw67b3u	No s'han pogut pujar alguns canvis, així que la carpeta OwnWing es queda en aquest PC.
 5hxluthc	Tot fet
 5i36tqsb	Canvia el grup {name}
 5io7auqq	Tipus de fitxer
@@ -578,6 +583,7 @@
 62jtr4do	El mode clar o fosc es defineix una vegada per a totes les aplicacions, al vostre compte d'OwnWing. L'accent de Notes és taronja, també a l'iPhone.
 62nfdcfv	Una aplicació de telèfon no pot guardar un secret; només fa servir PKCE.
 62vks6ce	Oberta fins a les {time}. Es bloqueja sola.
+62vpusxl	Obre amb Windows
 632grd7s	Envia
 63b3quai	Pastís d'aniversari
 63dy4biq	Cerca tots els noms del teu disc i les paraules dins dels teus documents.
@@ -589,6 +595,7 @@
 64wt5y6j	La sessió ha caducat
 654p5jia	Mostra la barra lateral
 6576bbvr	{n, plural, one {# compartició} other {# comparticions}}
+657xroh4	Aquesta còpia d'OwnWing Drive no pot posar OwnWing al Finder: s'ha compilat sense el seu grup d'aplicacions. Compila-la signada amb el teu equip d'Apple.
 65hzt7yx	Copiat {single, select, yes {«{name}»} other {{count, plural, one {# element} other {# elements}}}}: obre una carpeta i prem ⌘V per enganxar
 65ksxyyt	{n} pausats
 662lndea	Ha arribat malmès
@@ -780,6 +787,7 @@
 7fa3kn4u	Obre durant {minutes} minuts
 7fagtnrk	Atura {name}
 7faozcjz	Tothom del teu servidor, les aplicacions que té cada persona i què ha passat a OwnWing. Cada canvi demana {unlock} primer.
+7fpykesg	L'adreça on inicieu la sessió al navegador. El navegador s'obre per iniciar la sessió; després OwnWing apareix a la barra lateral del Finder.
 7g5lrbyv	Calidesa
 7git52xx	Aquest full és buit.
 7gj3ivih	Aturat. No s'ha esborrat res més.
@@ -1557,6 +1565,7 @@ euxvwhvu	{time} · {photos}
 evhlkfho	{n} eliminades
 ew3zrmqr	Aquest iPhone encara no té una clau d'OwnWing. Inicia la sessió amb el codi d'accés una vegada.
 ew6ktdc3	Fusiona {n}
+ewmfs2l2	No s'han pogut sincronitzar alguns elements
 ewnkr34y	historial
 ewqkhrx6	Els records apareixen a mesura que la biblioteca s'omple: els viatges necessiten fotos amb un lloc, els moments necessiten el model de cerca.
 ewrrga6c	Fotos que s'assemblen a aquesta, primer les més properes.
@@ -1607,6 +1616,7 @@ fco3ytrl	No hi ha res pendent. El classificador ho tenia clar amb tot.
 fd2n2u6t	Resumint…
 fd7rnjsz	Els grups que creeu es mostren aquí.
 fda6jmrb	La vista prèvia mostra l'inici. Descarregueu el fitxer per veure'l tot.
+fddyny4v	La carpeta OwnWing s'elimina d'aquest PC quan els teus canvis s'hagin pujat, i aquest PC tanca la sessió a OwnWing.
 fdidlfws	Omet
 fdjaaajt	Nou
 fdtdl4cf	{place}, {year}
@@ -1856,6 +1866,7 @@ h6oge3ez	Torna a provar {when}
 h6wztnjb	Ningú
 h7nyaypl	Revertir a l'original?
 h7rggu4n	Contacte nou
+hae76opa	OwnWing surt del Finder, amb els fitxers que ha baixat, i aquest Mac tanca la sessió a OwnWing.
 haq5p45k	Mou a {folder}
 hascp335	{count, plural, one {# pujada completada} other {# pujades completades}}
 hauny26l	{items} d'aquest iPhone estan segurs al teu servidor.
@@ -2217,6 +2228,7 @@ jybh3o3q	Altres dispositius
 jyo7b3iv	Les carpetes amb més de 64 nivells de profunditat s'han deixat fora.
 jypmp4un	Tot el dia
 jyputkoi	Esdeveniment
+jysq2xdy	En tancar la sessió s'elimina la carpeta OwnWing d'aquest PC. Els teus fitxers es mantenen a OwnWing.
 jyt5oom4	Fora d'Inici, Records i dels enllaços per compartir. Toca per desfer.
 jzj4f6df	Oblidar aquest iPhone a OwnWing Photos?
 jzkfsyhr	Unitat
@@ -3260,6 +3272,7 @@ rhptrmxk	{cut, select, yes {{single, select, yes {Mou «{name}» aquí} other {M
 ri3bkyhm	Aniversari de {name} ({age})
 ri5vkf6w	Inicia sessió amb {unlock}
 ri6ppk7k	No responen: {apps}
+ricgzsik	Sincronitzant…
 ril22hce	Fitxers i carpetes que persones de casa vostra han compartit amb vosaltres.
 rj2slmkj	Notes
 rj6iwz76	Comptes
@@ -3448,6 +3461,7 @@ suw2joio	{reason} (Live Photo {id})
 suwspqjd	Files no es pot obrir
 sva2dlt5	No existeix aquest element.
 sva55qv5	Elimina la clau d'accés
+sviguk2z	{name} ({device})
 svkxjsey	Sessió iniciada amb {how}
 svqvjtsc	Els codis de dos passos estan activats. Un inici de sessió amb codi d'accés ara en demana un.
 svwmrc3x	Copia, retalla i enganxa en una altra carpeta
@@ -3619,6 +3633,7 @@ u75rpstb	aquesta carpeta no forma part de la biblioteca
 u7jvlmtl	Mèxic
 u7qqjzt6	Mostra els completats
 u7r4ykja	Detecta-ho
+u7ugb6le	OwnWing és a la barra lateral del Finder, sota Ubicacions. Un fitxer es baixa quan l'obres, i el Finder pot eliminar les baixades per alliberar espai. OwnWing Drive manté el Finder actualitzat mentre està obert.
 u7vpgrdg	{n, plural, one {# hora abans} other {# hores abans}}
 ua457olc	Tokens
 uabbnhwh	Nou inici de sessió a {name}
@@ -3813,6 +3828,7 @@ vpa57vxz	Tria fotos
 vpcq4m2l	Sessió iniciada com a
 vpd6tcji	Files
 vpe4gx6p	Text trobat amb OCR: la cerca troba les seves paraules.
+vpelba3o	Ha acabat la sessió d'aquest Mac a OwnWing. Torneu a iniciar la sessió per veure OwnWing al Finder.
 vq333tkk	Amagat de la galeria
 vqcwfo5e	RAW
 vqf2jz3e	Suprimeix l'hora
@@ -3848,6 +3864,7 @@ vxt4wfei	Mostra els més antics
 vyc3lfc3	Afegeix un lloc
 vydrnwve	{n, plural, one {# element} other {# elements}}
 vyiufhh4	Desplega
+vyor3ial	Has tancat la sessió en aquest PC, però no s'ha pogut contactar amb OwnWing. Elimina aquest PC a OwnWing › Inici de sessió i seguretat › Dispositius i sessions.
 vyqylkaz	Còpia de seguretat del telèfon
 vyt5epio	Les edicions fetes sense connexió es guarden en aquest telèfon i s'envien quan el teu servidor respon.
 vz33yik2	Mou «{title}»: arrossegueu-lo, o premeu Alt i la fletxa amunt o avall

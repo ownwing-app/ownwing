@@ -10,6 +10,7 @@
 23vp5arv	Yuklab olish
 23xlmc5j	Hali guruhlar yo‘q. Guruh unga kiradigan barcha foydalanuvchilarga bir xil ilovalarni beradi, masalan, Photos va Files bilan «Oila».
 23y3xc3n	{ip} manzilidan
+243iifyg	Bu Mac OwnWing'da qurilmalaringiz bilan birga ro'yxatga olingan. Chiqish OwnWing'ni yuklab olingan fayllari bilan Finder'dan olib tashlaydi.
 24b32j42	{app}ga kirish
 24qpmhem	Taxallus
 24twuwqm	{count} ta joylangan
@@ -25,6 +26,7 @@
 27htytfb	{what} butunlay o‘chirildi
 2aizasbu	Bugun
 2atgkypq	Barcha Azizlar kuni
+2avbaon5	Sinxronlashni to'xtatish
 2axu4ebl	Elementlar bo'ylab harakatlanish (Shift — kengaytiradi)
 2b3gw6j5	Jadvalni tahrirlash
 2b66s4gq	OwnWing sizni tizimga kiritmadi
@@ -206,6 +208,7 @@
 3gkdy7pd	{n} ta lahza bir necha marta suratga olingan. Photos har biridan eng yaxshisini belgiladi: avval sevimli, keyin eng aniq. Boshqasini saqlash uchun boshqa suratga teging.
 3heaozpa	Takeout ZIP (faqat Keep yetarli), yoki bitta eslatmaning .json fayli.
 3hhj4jc3	Bu siz bo'lmasa, Kirish va xavfsizlik bo'limida chiqib keting.
+3hhx64l7	Sinxronlashni davom ettirish
 3hraxwpl	Undagi hamma uchun yoʻqoladi. Odamlar qoʻshgan suratlar oʻz kutubxonalarida qoladi.
 3hwjec7i	Har bir ilova {name} maʼlumotlarini serveringizdagi jildga eksport qiladi.
 3iguoln2	{count, plural, one {Bir yil avval bugun} other {# yil avval bugun}}
@@ -352,6 +355,7 @@
 4ff7smfo	{lock} va parol kodi bu iPhone'da OwnWing'ni himoyalaydi. Passkey'lar, ikki bosqichli kodlar va qurilmalar barcha joyda OwnWing hisobingizniki.
 4fm3aymh	To'xtatilgan
 4frjykgd	{when} almashtirilgan
+4fyls6l5	Finder'da {username} sifatida
 4gmgfubm	Veb-dagi Taqvim bilan bir xil sozlamalar.
 4gojy3ts	Passkeylar {host} da brauzerda yaratiladi.
 4hlzarcs	Yangi taqvim
@@ -485,6 +489,7 @@
 5h5nyxxn	Mening roʻyxatlarim
 5hhbb5v2	Bu jild ilova tomonidan boshqariladi: fayllarini shu yerda oching va yuklab oling, oʻzgartirishni ilovada qiling.
 5htwk27l	Papka o‘zining ichiga joylashtirib bo‘lmaydi.
+5hw67b3u	Ba'zi o'zgarishlarni yuklab bo'lmadi, shuning uchun OwnWing papkasi bu PC'da qoladi.
 5hxluthc	Hammasi bajarildi
 5i36tqsb	{name} guruhini oʻzgartirish
 5io7auqq	Fayl turi
@@ -578,6 +583,7 @@
 62jtr4do	Yorug‘ yoki qorong‘i rejim barcha ilovalar uchun bir marta, OwnWing hisobingizda belgilanadi. Eslatmalar rangi to‘q sariq, iPhone’da ham.
 62nfdcfv	Telefon ilovasi maxfiy kalitni saqlay olmaydi; u faqat PKCE ishlatadi.
 62vks6ce	{time} gacha ochiq. U o‘zi qulflanadi.
+62vpusxl	Windows bilan ochish
 632grd7s	Yuborish
 63b3quai	Tug‘ilgan kun torti
 63dy4biq	Diskingizdagi har bir nomni va hujjatlaringiz ichidagi so'zlarni qidiring.
@@ -589,6 +595,7 @@
 64wt5y6j	Bu kirish muddati tugagan
 654p5jia	Yon panelni ko'rsatish
 6576bbvr	{n, plural, one {# ta ulashish} other {# ta ulashish}}
+657xroh4	Bu OwnWing Drive nusxasi OwnWing'ni Finder'ga qo'sha olmaydi: u app guruhisiz yig'ilgan. Uni Apple jamoangiz bilan imzolab yig'ing.
 65hzt7yx	{single, select, yes {«{name}»} other {{count, plural, one {# ta element} other {# ta element}}}} nusxalandi: papkani oching va joylashtirish uchun ⌘V tugmasini bosing
 65ksxyyt	{n} to'xtatilgan
 662lndea	Shikastlangan holda yetib keldi
@@ -780,6 +787,7 @@
 7fa3kn4u	{minutes} daqiqaga ochish
 7fagtnrk	{name} ni to'xtatish
 7faozcjz	Serveringizdagi har bir kishi, har bir kishining ilovalari va OwnWing'da nima bo'lganligi. Har bir o'zgarish avval {unlock} so'raydi.
+7fpykesg	Brauzerda kirgan manzilingiz. Brauzeringiz kirish uchun ochiladi; keyin OwnWing Finder'ning yon panelida paydo bo'ladi.
 7g5lrbyv	Iliqlik
 7git52xx	Bu jadval bo‘sh.
 7gj3ivih	Toʻxtatildi. Boshqa hech narsa oʻchirilmadi.
@@ -1557,6 +1565,7 @@ euxvwhvu	{time} · {photos}
 evhlkfho	{n} ta o'chirilgan
 ew3zrmqr	Bu iPhone‘da hali OwnWing kaliti yo‘q. Bir marta parol bilan kiring.
 ew6ktdc3	{n} ni birlashtirish
+ewmfs2l2	Ba'zi elementlarni sinxronlab bo'lmadi
 ewnkr34y	tarix
 ewqkhrx6	Kutubxona to‘lgani sari xotiralar paydo bo‘ladi: sayohatlar uchun joyli fotosuratlar, lahzalar uchun qidiruv modeli kerak.
 ewrrga6c	Bunga o'xshash suratlar, eng yaqinlari birinchi.
@@ -1607,6 +1616,7 @@ fco3ytrl	Kutayotgan hech narsa yo‘q. Saralagich hamma narsaga ishonch hosil qi
 fd2n2u6t	Xulosa qilinmoqda…
 fd7rnjsz	Siz yaratgan guruhlar shu yerda koʻrinadi.
 fda6jmrb	Oldindan ko‘rish boshlanishini ko‘rsatadi. Hammasini ko‘rish uchun faylni yuklab oling.
+fddyny4v	O'zgarishlaringiz yuklangach, OwnWing papkasi bu PC'dan olib tashlanadi va bu PC OwnWing'dan chiqarildi.
 fdidlfws	O‘tkazib yuborish
 fdjaaajt	Yangi
 fdtdl4cf	{place}, {year}
@@ -1856,6 +1866,7 @@ h6oge3ez	{when} qayta urinadi
 h6wztnjb	Hech kim
 h7nyaypl	Asl nusxaga qaytarilsinmi?
 h7rggu4n	Yangi kontakt
+hae76opa	OwnWing yuklab olingan fayllari bilan Finder'dan chiqadi va bu Mac OwnWing'dan chiqarildi.
 haq5p45k	{folder} papkasiga ko‘chirish
 hascp335	{count, plural, one {# ta yuklash tugadi} other {# ta yuklash tugadi}}
 hauny26l	Bu iPhone dagi {items} serveringizda xavfsiz saqlangan.
@@ -2217,6 +2228,7 @@ jybh3o3q	Boshqa qurilmalar
 jyo7b3iv	64 darajadan chuqurroq joylashgan papkalar chiqarib tashlandi.
 jypmp4un	Kun boʻyi
 jyputkoi	Tadbir
+jysq2xdy	Chiqish bu PC'dan OwnWing papkasini olib tashlaydi. Fayllaringiz OwnWing'da qoladi.
 jyt5oom4	Uyda, Xotiralarda va ulashish havolalarida ko‘rsatilmaydi. Bekor qilish uchun bosing.
 jzj4f6df	OwnWing Photos da bu iPhone ni unutilsinmi?
 jzkfsyhr	Birlik
@@ -3260,6 +3272,7 @@ rhptrmxk	{cut, select, yes {{single, select, yes {«{name}» ni shu yerga ko'chi
 ri3bkyhm	{name} ning tugʻilgan kuni ({age})
 ri5vkf6w	{unlock} bilan kirish
 ri6ppk7k	Javob bermayapti: {apps}
+ricgzsik	Sinxronlanmoqda…
 ril22hce	Uyingizdagi odamlar siz bilan ulashgan fayllar va papkalar.
 rj2slmkj	Eslatmalar
 rj6iwz76	Hisoblar
@@ -3448,6 +3461,7 @@ suw2joio	{reason} (Live Photo {id})
 suwspqjd	Files ochilmadi
 sva2dlt5	Bunday element yo'q.
 sva55qv5	Kirish kalitini olib tashlash
+sviguk2z	{name} ({device})
 svkxjsey	{how} orqali kirilgan
 svqvjtsc	Ikki bosqichli kodlar yoqilgan. Kod-parol bilan kirish endi bittasini so'raydi.
 svwmrc3x	Boshqa papkaga nusxalash, kesish va joylashtirish
@@ -3619,6 +3633,7 @@ u75rpstb	bu papka kutubxonaning bir qismi emas
 u7jvlmtl	Meksika
 u7qqjzt6	Bajarilganlarni koʻrsatish
 u7r4ykja	Aniqlash
+u7ugb6le	OwnWing Finder'ning yon panelida Joylar ostida turadi. Fayl ochilganda yuklab olinadi, Finder joy bo'shatish uchun yuklab olinganlarni o'chirishi mumkin. OwnWing Drive ochiq tursa, Finder'ni yangilab turadi.
 u7vpgrdg	{n, plural, one {# soat oldin} other {# soat oldin}}
 ua457olc	Tokenlar
 uabbnhwh	{name} da yangi kirish
@@ -3813,6 +3828,7 @@ vpa57vxz	Suratlarni tanlang
 vpcq4m2l	Quyidagi nom bilan kirilgan
 vpd6tcji	Files
 vpe4gx6p	OCR bilan topilgan matn: qidiruv uning so‘zlarini topadi.
+vpelba3o	Bu Mac'ning OwnWing'ga kirishi tugadi. OwnWing'ni Finder'da koʻrish uchun qayta kiring.
 vq333tkk	Kutubxonadan yashirilgan
 vqcwfo5e	RAW
 vqf2jz3e	Vaqtni olib tashlash
@@ -3848,6 +3864,7 @@ vxt4wfei	Eskilarini ko'rsatish
 vyc3lfc3	Joy qo‘shish
 vydrnwve	{n, plural, one {# ta element} other {# ta element}}
 vyiufhh4	Yoyish
+vyor3ial	Bu PC'da hisobingizdan chiqdingiz, lekin OwnWing'ga ulanib bo'lmadi. OwnWing › Kirish va xavfsizlik › Qurilmalar va seanslar bo'limida bu PC'ni olib tashlang.
 vyqylkaz	Telefon zaxirasi
 vyt5epio	Ulanishsiz qilingan tahrirlar shu telefonda saqlanadi va server javob berganda yuboriladi.
 vz33yik2	“{title}” ni ko‘chirish: uni sudrang yoki Alt va yuqoriga yoki pastga strelkani bosing

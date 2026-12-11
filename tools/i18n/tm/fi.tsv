@@ -10,6 +10,7 @@
 23vp5arv	Lataa
 23xlmc5j	Ei vielä ryhmiä. Ryhmä antaa kaikille jäsenilleen samat sovellukset, esimerkiksi "Perhe" Photosin ja Filesin kanssa.
 23y3xc3n	osoitteesta {ip}
+243iifyg	Tämä Mac on OwnWingissä laitteidesi joukossa. Kirjautuminen ulos poistaa OwnWingin Finderistä ladattujen tiedostojen kanssa.
 24b32j42	Kirjaudu sisään sovellukseen {app}
 24qpmhem	Lempinimi
 24twuwqm	{count} arkistoitu
@@ -25,6 +26,7 @@
 27htytfb	Poistettiin {what} lopullisesti
 2aizasbu	Tämä päivä
 2atgkypq	Pyhäinpäivä
+2avbaon5	Keskeytä synkronointi
 2axu4ebl	Siirry kohteiden välillä (Shift laajentaa)
 2b3gw6j5	Muokkaa taulukkoa
 2b66s4gq	OwnWing ei kirjannut sinua sisään
@@ -206,6 +208,7 @@
 3gkdy7pd	{n} hetkeä kuvattu useammin kuin kerran. Photos merkitsi kustakin parhaan: ensin suosikin, sitten terävimmän. Napauta toista kuvaa säilyttääksesi sen sijaan.
 3heaozpa	Takeout-ZIP (riittää pelkkä Keep), tai yhden muistiinpanon .json.
 3hhj4jc3	Jos et tehnyt sitä itse, kirjaa laite ulos kohdassa Kirjautuminen ja turvallisuus.
+3hhx64l7	Jatka synkronointia
 3hraxwpl	Se katoaa kaikilta, jotka ovat siinä mukana. Ihmisten lisäämät kuvat jäävät heidän omiin kirjastoihinsa.
 3hwjec7i	Jokainen sovellus vie {name}-henkilön tiedot palvelimesi kansioon.
 3iguoln2	{count, plural, one {Vuosi sitten tänään} other {# vuotta sitten tänään}}
@@ -352,6 +355,7 @@
 4ff7smfo	{lock} ja iPhonen tunnuskoodi suojaavat OwnWingin tällä iPhonessa. Pääsyavaimet, kaksivaiheiset koodit ja laitteet kuuluvat OwnWing-tiliisi kaikkialla.
 4fm3aymh	Keskeytetty
 4frjykgd	Korvattu {when}
+4fyls6l5	Finderissa käyttäjänä {username}
 4gmgfubm	Samat asetukset kuin Kalenterissa verkossa.
 4gojy3ts	Passkeyt luodaan selaimessa osoitteessa {host}.
 4hlzarcs	Uusi kalenteri
@@ -485,6 +489,7 @@
 5h5nyxxn	Omat listat
 5hhbb5v2	Sovelluksen hallinnoima kansio: avaa ja lataa sen tiedostot täältä, muuta niitä sovelluksessa.
 5htwk27l	Kansiota ei voi siirtää itsensä sisään.
+5hw67b3u	Joitakin muutoksia ei voitu lähettää, joten OwnWing-kansio jää tälle tietokoneelle.
 5hxluthc	Kaikki tehty
 5i36tqsb	Muokkaa ryhmää {name}
 5io7auqq	Tiedostotyyppi
@@ -578,6 +583,7 @@
 62jtr4do	Vaalea tai tumma tila asetetaan kerran kaikille sovelluksille OwnWing-tililläsi. Notesin korostusväri on oranssi, myös iPhonessa.
 62nfdcfv	Puhelinsovellus ei voi pitää salaisuutta; se käyttää vain PKCE:tä.
 62vks6ce	Auki {time} asti. Lukittuu itsestään.
+62vpusxl	Avaa Windowsilla
 632grd7s	Lähetä
 63b3quai	Syntymäpäiväkakku
 63dy4biq	Hae kaikki nimet tallennustilastasi sekä asiakirjojesi sisältämät sanat.
@@ -589,6 +595,7 @@
 64wt5y6j	Tämä kirjautuminen vanheni
 654p5jia	Näytä sivupalkki
 6576bbvr	{n, plural, one {# jako} other {# jakoa}}
+657xroh4	Tämä OwnWing Driven kopio ei voi lisätä OwnWingiä Finderiin, koska se on koottu ilman sovellusryhmäänsä. Rakenna se Apple-tiimisi allekirjoittamana.
 65hzt7yx	Kopioitu {single, select, yes {"{name}"} other {{count, plural, one {# kohde} other {# kohdetta}}}}: avaa kansio ja paina ⌘V liittääksesi
 65ksxyyt	{n} keskeytettyä
 662lndea	Saapui vaurioituneena
@@ -780,6 +787,7 @@
 7fa3kn4u	Avaa {minutes} minuutiksi
 7fagtnrk	Keskeytä {name}
 7faozcjz	Kaikki palvelimellasi olevat ihmiset, kunkin henkilön sovellukset ja OwnWingissä tapahtunut. Jokainen muutos vaatii ensin {unlock}-vahvistuksen.
+7fpykesg	Osoite, jolla kirjaudut selaimessa. Selain avautuu kirjautumista varten; sen jälkeen OwnWing näkyy Finderin sivupalkissa.
 7g5lrbyv	Lämpö
 7git52xx	Tämä taulukko on tyhjä.
 7gj3ivih	Pysäytetty. Mitään lisää ei poistettu.
@@ -1557,6 +1565,7 @@ euxvwhvu	{time} · {photos}
 evhlkfho	{n} poistettu
 ew3zrmqr	Tällä iPhonella ei ole vielä OwnWing-avainta. Kirjaudu kerran pääsykoodillasi.
 ew6ktdc3	Yhdistä {n}
+ewmfs2l2	Joitakin kohteita ei voitu synkronoida
 ewnkr34y	historia
 ewqkhrx6	Muistot ilmestyvät kirjaston täyttyessä: matkat tarvitsevat paikkatietoja olevia kuvia, hetket hakumallia.
 ewrrga6c	Tämän kaltaiset kuvat, läheisimmät ensin.
@@ -1607,6 +1616,7 @@ fco3ytrl	Ei odottavia. Lajittelija oli varma kaikesta.
 fd2n2u6t	Tiivistetään…
 fd7rnjsz	Luomasi ryhmät näkyvät täällä.
 fda6jmrb	Esikatselu näyttää alun. Lataa tiedosto nähdäksesi kaiken.
+fddyny4v	OwnWing-kansio poistetaan tältä tietokoneelta, kun muutoksesi on lähetetty, ja tämä tietokone kirjataan ulos OwnWingistä.
 fdidlfws	Ohita
 fdjaaajt	Uusi
 fdtdl4cf	{place}, {year}
@@ -1856,6 +1866,7 @@ h6oge3ez	Yritetään uudelleen {when}
 h6wztnjb	Ei ketään
 h7nyaypl	Palautetaanko alkuperäinen?
 h7rggu4n	Uusi yhteystieto
+hae76opa	OwnWing poistuu Finderistä ladattujen tiedostojen kanssa, ja tämä Mac kirjautuu ulos OwnWingistä.
 haq5p45k	Siirrä kansioon {folder}
 hascp335	{count, plural, one {# lähetys valmis} other {# lähetystä valmis}}
 hauny26l	{items} tässä iPhonessa ovat turvassa palvelimellasi.
@@ -2217,6 +2228,7 @@ jybh3o3q	Muut laitteet
 jyo7b3iv	Yli 64 tasoa syvät kansiot jätettiin pois.
 jypmp4un	Koko päivän
 jyputkoi	Tapahtuma
+jysq2xdy	Uloskirjautuminen poistaa OwnWing-kansion tältä tietokoneelta. Tiedostosi säilyvät OwnWingissä.
 jyt5oom4	Poissa Kotinäkymästä, Muistoista ja jakolinkeistä. Kumoa napauttamalla.
 jzj4f6df	Unohdetaanko tämä iPhone OwnWing Photosissa?
 jzkfsyhr	Yksikkö
@@ -3260,6 +3272,7 @@ rhptrmxk	{cut, select, yes {{single, select, yes {Siirrä "{name}" tähän} othe
 ri3bkyhm	Syntymäpäivä: {name} ({age})
 ri5vkf6w	Kirjaudu sisään {unlock}-lukolla
 ri6ppk7k	Ei vastaa: {apps}
+ricgzsik	Synkronoidaan…
 ril22hce	Tiedostot ja kansiot, jotka kotisi ihmiset ovat jakaneet kanssasi.
 rj2slmkj	Notes
 rj6iwz76	Tilit
@@ -3448,6 +3461,7 @@ suw2joio	{reason} (Live Photo {id})
 suwspqjd	Files ei voi avautua
 sva2dlt5	Kohdetta ei ole.
 sva55qv5	Poista avainkoodi
+sviguk2z	{name} ({device})
 svkxjsey	Kirjauduttu sisään tavalla {how}
 svqvjtsc	Kaksivaiheiset koodit ovat päällä. Pääsykoodilla kirjautuminen kysyy nyt yhden.
 svwmrc3x	Kopioi, leikkaa ja liitä toiseen kansioon
@@ -3619,6 +3633,7 @@ u75rpstb	tuo kansio ei kuulu kirjastoon
 u7jvlmtl	Meksiko
 u7qqjzt6	Näytä valmiit
 u7r4ykja	Tunnista
+u7ugb6le	OwnWing on Finderin sivupalkissa kohdassa Sijainnit. Tiedosto ladataan, kun avaat sen, ja Finder voi poistaa ladatut tiedostot vapauttaakseen tilaa. OwnWing Drive pitää Finderin ajan tasalla, kun se on auki.
 u7vpgrdg	{n, plural, one {# tunti ennen} other {# tuntia ennen}}
 ua457olc	Tunnukset
 uabbnhwh	Uusi kirjautuminen: {name}
@@ -3813,6 +3828,7 @@ vpa57vxz	Valitse kuvat
 vpcq4m2l	Kirjautunut nimellä
 vpd6tcji	Files
 vpe4gx6p	OCR:llä löydetty teksti: haku löytää sen sanat.
+vpelba3o	Tämän Macin kirjautuminen OwnWingiin päättyi. Kirjaudu uudelleen nähdäksesi OwnWingin Finderissä.
 vq333tkk	Piilotettu kirjastosta
 vqcwfo5e	RAW
 vqf2jz3e	Poista aika
@@ -3848,6 +3864,7 @@ vxt4wfei	Näytä vanhemmat
 vyc3lfc3	Lisää paikka
 vydrnwve	{n, plural, one {# kohde} other {# kohdetta}}
 vyiufhh4	Laajenna
+vyor3ial	Olet kirjautunut ulos tältä tietokoneelta, mutta OwnWingiin ei saatu yhteyttä. Poista tämä tietokone OwnWingissä kohdasta Kirjautuminen ja suojaus › Laitteet ja istunnot.
 vyqylkaz	Puhelimen varmuuskopio
 vyt5epio	Yhteydettömänä tehdyt muokkaukset säilytetään tässä puhelimessa ja lähetetään, kun palvelin vastaa.
 vz33yik2	Siirrä “{title}”: vedä se tai paina Alt-näppäintä ja ylä- tai alanuolta

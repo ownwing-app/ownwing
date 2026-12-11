@@ -10,6 +10,7 @@
 23vp5arv	Pakua
 23xlmc5j	Bado hakuna vikundi. Kikundi huwapa kila aliyomo programu zilezile, kama "Familia" yenye Photos na Files.
 23y3xc3n	kutoka {ip}
+243iifyg	Mac hii imeorodheshwa pamoja na vifaa vyako katika OwnWing. Kutoka kunaondoa OwnWing kwenye Finder, pamoja na faili ilizopakua.
 24b32j42	Ingia kwenye {app}
 24qpmhem	Jina la utani
 24twuwqm	{count} zimepangwa
@@ -25,6 +26,7 @@
 27htytfb	Imefuta {what} kabisa
 2aizasbu	Siku kama hii
 2atgkypq	Siku ya Watakatifu Wote
+2avbaon5	Simamisha usawazishaji
 2axu4ebl	Sogea kwenye vipengee (Shift huongeza)
 2b3gw6j5	Hariri jedwali
 2b66s4gq	OwnWing haikukuingiza
@@ -206,6 +208,7 @@
 3gkdy7pd	Matukio {n} yaliyopigwa zaidi ya mara moja. Photos ilizungushia bora ya kila moja: inayopendwa kwanza, kisha iliyo kali zaidi. Gusa picha nyingine ili uitunze badala yake.
 3heaozpa	ZIP ya Takeout (Keep pekee inatosha), au .json ya dokezo moja.
 3hhj4jc3	Ikiwa haukuwa wewe, toka nje kupitia Kuingia na usalama.
+3hhx64l7	Endelea na usawazishaji
 3hraxwpl	Inaondoka kwa kila mtu ndani yake. Picha ambazo watu waliongeza zinabaki kwenye maktaba zao.
 3hwjec7i	Kila programu inahamisha data ya {name} kwenye folda kwenye seva yako.
 3iguoln2	{count, plural, one {Mwaka mmoja uliopita leo} other {Miaka # iliyopita leo}}
@@ -352,6 +355,7 @@
 4ff7smfo	{lock} na nambari ya siri zinaweka OwnWing salama kwenye iPhone hii. Passkeys, misimbo ya hatua mbili na vifaa ni vya akaunti yako ya OwnWing kila mahali.
 4fm3aymh	Imesitishwa
 4frjykgd	Imebadilishwa {when}
+4fyls6l5	Kwenye Finder kama {username}
 4gmgfubm	Mipangilio sawa na Kalenda kwenye wavuti.
 4gojy3ts	Passkeys hutengenezwa kwenye kivinjari, kwenye {host}.
 4hlzarcs	Kalenda Mpya
@@ -485,6 +489,7 @@
 5h5nyxxn	Orodha zangu
 5hhbb5v2	Folda hii inasimamiwa na programu yake: fungua na pakua faili zake hapa, zibadilishe kwenye programu.
 5htwk27l	Folda haiwezi kuwa ndani yake yenyewe.
+5hw67b3u	Mabadiliko mengine hayakuweza kupakiwa, kwa hiyo folda ya OwnWing inabaki kwenye PC hii.
 5hxluthc	Yote yamekamilika
 5i36tqsb	Badilisha kikundi {name}
 5io7auqq	Aina ya faili
@@ -578,6 +583,7 @@
 62jtr4do	Mwanga au giza huwekwa mara moja kwa programu zote, kwenye akaunti yako ya OwnWing. Rangi ya msisitizo ya Madokezo ni chungwa, pia kwenye iPhone.
 62nfdcfv	Programu ya simu haiwezi kuweka siri; hutumia PKCE pekee.
 62vks6ce	Wazi hadi {time}. Hujifunga yenyewe.
+62vpusxl	Fungua kwa Windows
 632grd7s	Tuma
 63b3quai	Keki ya siku ya kuzaliwa
 63dy4biq	Tafuta kila jina kwenye hifadhi yako, na maneno ndani ya hati zako.
@@ -589,6 +595,7 @@
 64wt5y6j	Kuingia huku kumeisha muda
 654p5jia	Onyesha upau wa kando
 6576bbvr	{n, plural, one {# ushiriki} other {# ushiriki}}
+657xroh4	Nakala hii ya OwnWing Drive haiwezi kuweka OwnWing kwenye Finder: ilijengwa bila kikundi chake cha programu. Ijenge ikiwa imetiwa saini kwa timu yako ya Apple.
 65hzt7yx	Imenakiliwa {single, select, yes {"{name}"} other {{count, plural, one {# kipengee} other {# vipengee}}}}: fungua folda na ubonyeze ⌘V ili ubandike
 65ksxyyt	{n} imesitishwa
 662lndea	Imefika imeharibika
@@ -780,6 +787,7 @@
 7fa3kn4u	Imefunguka kwa dakika {minutes}
 7fagtnrk	Simamisha {name}
 7faozcjz	Kila mtu kwenye seva yako, programu ambazo kila mtu anazo, na kilichotokea kwenye OwnWing. Kila mabadiliko yanaomba {unlock} kwanza.
+7fpykesg	Anwani unayoingia nayo kwenye kivinjari. Kivinjari chako hufunguka kuingia; kisha OwnWing huonekana kwenye upau wa kando wa Finder.
 7g5lrbyv	Joto
 7git52xx	Laha hili ni tupu.
 7gj3ivih	Imesimamishwa. Hakuna kingine kilichofutwa.
@@ -1557,6 +1565,7 @@ euxvwhvu	{time} · {photos}
 evhlkfho	{n} zimefutwa
 ew3zrmqr	iPhone hii bado haina ufunguo wa OwnWing. Ingia kwa nambari yako ya siri mara moja.
 ew6ktdc3	Unganisha {n}
+ewmfs2l2	Baadhi ya vipengee havikuweza kusawazishwa
 ewnkr34y	historia
 ewqkhrx6	Kumbukumbu huonekana maktaba inavyojaa: safari zinahitaji picha zenye mahali, matukio yanahitaji modeli ya utafutaji.
 ewrrga6c	Picha zinazofanana na hii, ya karibu zaidi kwanza.
@@ -1607,6 +1616,7 @@ fco3ytrl	Hakuna kinachosubiri. Kipanga kilikuwa na uhakika kuhusu kila kitu.
 fd2n2u6t	Inafupisha…
 fd7rnjsz	Vikundi unavyotengeneza vinaonekana hapa.
 fda6jmrb	Hakiki inaonyesha mwanzo tu. Pakua faili kuona yote.
+fddyny4v	Folda ya OwnWing huondolewa kwenye PC hii mabadiliko yako yakishapakiwa, na PC hii inatoka kwenye OwnWing.
 fdidlfws	Ruka
 fdjaaajt	Mpya
 fdtdl4cf	{place}, {year}
@@ -1856,6 +1866,7 @@ h6oge3ez	Inajaribu tena {when}
 h6wztnjb	Hakuna
 h7nyaypl	Rudisha kwenye asili?
 h7rggu4n	Anwani Mpya
+hae76opa	OwnWing inaondoka kwenye Finder, pamoja na faili ilizopakua, na Mac hii inatoka kwenye OwnWing.
 haq5p45k	Hamisha kwenda {folder}
 hascp335	{count, plural, one {Upakiaji # umekamilika} other {Upakiaji # umekamilika}}
 hauny26l	{items} kwenye iPhone hii ziko salama kwenye seva yako.
@@ -2217,6 +2228,7 @@ jybh3o3q	Vifaa vingine
 jyo7b3iv	Folda zilizowekwa ndani zaidi ya ngazi 64 zimeachwa.
 jypmp4un	Siku nzima
 jyputkoi	Tukio
+jysq2xdy	Kutoka kunaondoa folda ya OwnWing kwenye PC hii. Faili zako zinabaki kwenye OwnWing.
 jyt5oom4	Mbali na Nyumbani, Kumbukumbu na viungo vya kushiriki. Gusa kutendua.
 jzj4f6df	Sahau iPhone hii kwenye OwnWing Photos?
 jzkfsyhr	Kitengo
@@ -3260,6 +3272,7 @@ rhptrmxk	{cut, select, yes {{single, select, yes {Hamisha "{name}" hapa} other {
 ri3bkyhm	Siku ya kuzaliwa ya {name} ({age})
 ri5vkf6w	Ingia kwa {unlock}
 ri6ppk7k	Hajibu: {apps}
+ricgzsik	Inasawazisha…
 ril22hce	Faili na folda ambazo watu wa nyumbani mwako wamezishiriki nawe.
 rj2slmkj	Madokezo
 rj6iwz76	Akaunti
@@ -3448,6 +3461,7 @@ suw2joio	{reason} (Live Photo {id})
 suwspqjd	Files haiwezi kufunguliwa
 sva2dlt5	Hakuna kipengee kama hicho.
 sva55qv5	Ondoa ufunguo wa kufikia
+sviguk2z	{name} ({device})
 svkxjsey	Umeingia kwa kutumia {how}
 svqvjtsc	Misimbo ya hatua mbili imewashwa. Kuingia kwa nambari ya siri sasa kunaomba moja.
 svwmrc3x	Nakili, kata na ubandike kwenye folda nyingine
@@ -3619,6 +3633,7 @@ u75rpstb	folda hiyo si sehemu ya maktaba
 u7jvlmtl	Meksiko
 u7qqjzt6	Onyesha Zilizokamilika
 u7r4ykja	Itambue
+u7ugb6le	OwnWing iko kwenye upau wa kando wa Finder chini ya Maeneo. Faili hupakuliwa unapoifungua, na Finder inaweza kuondoa vipakuliwa ili kupata nafasi. OwnWing Drive huweka Finder ikiwa ya kisasa wakati inafunguliwa.
 u7vpgrdg	{n, plural, one {Saa # kabla} other {Saa # kabla}}
 ua457olc	Tokeni
 uabbnhwh	Kuingia kipya kwenye {name}
@@ -3813,6 +3828,7 @@ vpa57vxz	Chagua picha
 vpcq4m2l	Umeingia kama
 vpd6tcji	Files
 vpe4gx6p	Maandishi yaliyopatikana kwa OCR: utafutaji unapata maneno yake.
+vpelba3o	Kuingia kwa Mac hii kwenye OwnWing kumekwisha. Ingia tena ili uone OwnWing kwenye Finder.
 vq333tkk	Imefichwa kutoka maktaba
 vqcwfo5e	RAW
 vqf2jz3e	Ondoa muda
@@ -3848,6 +3864,7 @@ vxt4wfei	Onyesha za zamani
 vyc3lfc3	Ongeza mahali
 vydrnwve	{n, plural, one {# kipengee} other {# vipengee}}
 vyiufhh4	Panua
+vyor3ial	Umetoka kwenye PC hii, lakini OwnWing haikuweza kufikiwa. Ondoa PC hii katika OwnWing › Kuingia na usalama › Vifaa na vipindi.
 vyqylkaz	Nakala rudufu ya simu
 vyt5epio	Mabadiliko yaliyofanywa bila muunganisho yanahifadhiwa kwenye simu hii na kutumwa seva yako itakapojibu.
 vz33yik2	Hamisha “{title}”: iburute, au bonyeza Alt na mshale wa juu au chini

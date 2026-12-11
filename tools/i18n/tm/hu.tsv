@@ -10,6 +10,7 @@
 23vp5arv	Letöltés
 23xlmc5j	Még nincsenek csoportok. A csoport minden tagjának ugyanazokat az alkalmazásokat adja, például a „Család” csoport a Photos és a Files alkalmazással.
 23y3xc3n	innen: {ip}
+243iifyg	Ez a Mac az OwnWingben az eszközeid között szerepel. A kijelentkezés az OwnWinget kiveszi a Finderből, a letöltött fájlokkal együtt.
 24b32j42	Bejelentkezés ide: {app}
 24qpmhem	Becenév
 24twuwqm	{count} rendezve
@@ -25,6 +26,7 @@
 27htytfb	{what} véglegesen törölve
 2aizasbu	Ezen a napon
 2atgkypq	Mindenszentek
+2avbaon5	Szinkronizálás szüneteltetése
 2axu4ebl	Mozgás az elemek között (Shift bővíti)
 2b3gw6j5	Táblázat szerkesztése
 2b66s4gq	Az OwnWing nem jelentkeztetett be
@@ -206,6 +208,7 @@
 3gkdy7pd	{n} pillanatot többször fotóztak. A Fotók mindegyikből a legjobbat jelölte: először a kedvencet, majd a legélesebbet. Koppintson egy másik fotóra, ha inkább azt szeretné megtartani.
 3heaozpa	A Takeout ZIP (elég a csak Keep) vagy egy jegyzet .json fájlja.
 3hhj4jc3	Ha nem Ön volt, a Bejelentkezés és biztonság menüpontban jelentkeztesse ki.
+3hhx64l7	Szinkronizálás folytatása
 3hraxwpl	Mindenki számára megszűnik, aki benne van. Az emberek által hozzáadott fotók saját könyvtárukban maradnak.
 3hwjec7i	Minden alkalmazás {name} adatait a kiszolgálón lévő mappába exportálja.
 3iguoln2	{count, plural, one {Pontosan egy éve ma} other {# éve ma}}
@@ -352,6 +355,7 @@
 4ff7smfo	A {lock} és a jelkód biztonságban tartja az OwnWinget ezen az iPhone-on. Az átjelszavak, a kétlépcsős kódok és az eszközök mindenhol az OwnWing-fiókod részei.
 4fm3aymh	Szüneteltetve
 4frjykgd	Lecserélve: {when}
+4fyls6l5	Finderben mint {username}
 4gmgfubm	Ugyanazok a beállítások, mint a Naptárban a weben.
 4gojy3ts	A passkey-ek egy böngészőben készülnek, itt: {host}.
 4hlzarcs	Új naptár
@@ -485,6 +489,7 @@
 5h5nyxxn	Saját listáim
 5hhbb5v2	Ezt a mappát az alkalmazás kezeli: fájljait itt megnyithatod és letöltheted, módosítani az alkalmazásban lehet őket.
 5htwk27l	Mappa nem kerülhet önmaga belsejébe.
+5hw67b3u	Néhány módosítást nem sikerült feltölteni, ezért az OwnWing mappa ezen a PC-n marad.
 5hxluthc	Minden kész
 5i36tqsb	A(z) {name} csoport módosítása
 5io7auqq	Fájltípus
@@ -578,6 +583,7 @@
 62jtr4do	A világos vagy sötét mód egyszer van beállítva minden alkalmazáshoz, az OwnWing-fiókjában. A Jegyzetek kiemelőszíne narancs, az iPhone-on is.
 62nfdcfv	A telefonos alkalmazás nem tud titkot tartani; csak PKCE-t használ.
 62vks6ce	Nyitva {time}-ig. Magától zárul.
+62vpusxl	Megnyitás a Windowsszal
 632grd7s	Küldés
 63b3quai	Születésnapi torta
 63dy4biq	Keress meg minden nevet a meghajtódon, és a dokumentumaidban lévő szavakat is.
@@ -589,6 +595,7 @@
 64wt5y6j	A bejelentkezés lejárt
 654p5jia	Oldalsáv megjelenítése
 6576bbvr	{n, plural, one {# megosztás} other {# megosztás}}
+657xroh4	Az OwnWing Drive ezen példánya nem tudja az OwnWinget a Finderbe tenni: app group nélkül lett összeállítva. Az Apple-csapatoddal aláírva építsd újra.
 65hzt7yx	Másolva {single, select, yes {„{name}”} other {{count, plural, one {# elem} other {# elem}}}}: nyisson meg egy mappát, és nyomja meg a ⌘V billentyűt a beillesztéshez
 65ksxyyt	{n} szüneteltetve
 662lndea	Sérülten érkezett
@@ -780,6 +787,7 @@
 7fa3kn4u	Nyitva tartás: {minutes} perc
 7fagtnrk	{name} szüneteltetése
 7faozcjz	Mindenki a kiszolgálón, az egyes személyek alkalmazásai és az OwnWingben történt események. Minden változtatáshoz előbb {unlock} kell.
+7fpykesg	A cím, amelyen böngészőben bejelentkezel. A böngésződ megnyílik a bejelentkezéshez; ezután az OwnWing megjelenik a Finder oldalsávjában.
 7g5lrbyv	Melegség
 7git52xx	Ez a táblázat üres.
 7gj3ivih	Leállítva. Semmi más nem lett törölve.
@@ -1557,6 +1565,7 @@ euxvwhvu	{time} · {photos}
 evhlkfho	{n} törölve
 ew3zrmqr	Ezen az iPhone-on még nincs OwnWing-kulcs. Jelentkezzen be egyszer a jelkódjával.
 ew6ktdc3	Egyesítés: {n}
+ewmfs2l2	Néhány elemet nem sikerült szinkronizálni
 ewnkr34y	előzmények
 ewqkhrx6	Az emlékek a könyvtár töltésével jelennek meg: az utazásokhoz helyes fotók kellenek, a pillanatokhoz a keresőmodell.
 ewrrga6c	Ehhez hasonló fotók, a legközelebbiek elöl.
@@ -1607,6 +1616,7 @@ fco3ytrl	Nincs várakozó elem. A rendező mindenben biztos volt.
 fd2n2u6t	Összefoglalás…
 fd7rnjsz	Az Ön által létrehozott csoportok itt jelennek meg.
 fda6jmrb	Az előnézet az elejét mutatja. A teljes tartalomért töltse le a fájlt.
+fddyny4v	Miután a módosításaid feltöltődtek, az OwnWing mappa eltávolításra kerül erről a PC-ről, és ez a PC ki lesz jelentkezve az OwnWingből.
 fdidlfws	Kihagyás
 fdjaaajt	Új
 fdtdl4cf	{place}, {year}
@@ -1856,6 +1866,7 @@ h6oge3ez	Újrapróbálkozás: {when}
 h6wztnjb	Senki
 h7nyaypl	Visszaállítod az eredetit?
 h7rggu4n	Új névjegy
+hae76opa	Az OwnWing kikerül a Finderből a letöltött fájlokkal együtt, ez a Mac pedig ki van jelentkezve az OwnWingből.
 haq5p45k	Áthelyezés ide: {folder}
 hascp335	{count, plural, one {# feltöltés kész} other {# feltöltés kész}}
 hauny26l	Az ezen az iPhone-on lévő {items} biztonságban van a szerverén.
@@ -2217,6 +2228,7 @@ jybh3o3q	Más eszközök
 jyo7b3iv	A 64-nél mélyebben egymásba ágyazott mappák kimaradtak.
 jypmp4un	Egész napos
 jyputkoi	Esemény
+jysq2xdy	A kijelentkezés eltávolítja az OwnWing mappát erről a PC-ről. A fájlaid az OwnWingben maradnak.
 jyt5oom4	Kikerült a Kezdőlapról, az Emlékekből és a megosztási hivatkozásokból. Koppints a visszavonáshoz.
 jzj4f6df	Elfelejti ezt az iPhone-t az OwnWing Photosban?
 jzkfsyhr	Egység
@@ -3260,6 +3272,7 @@ rhptrmxk	{cut, select, yes {{single, select, yes {„{name}” áthelyezése ide
 ri3bkyhm	{name} születésnapja ({age})
 ri5vkf6w	Bejelentkezés: {unlock}
 ri6ppk7k	Nem válaszol: {apps}
+ricgzsik	Szinkronizálás…
 ril22hce	Az otthonában lévő személyek által Önnel megosztott fájlok és mappák.
 rj2slmkj	Jegyzetek
 rj6iwz76	Fiókok
@@ -3448,6 +3461,7 @@ suw2joio	{reason} (Live Photo {id})
 suwspqjd	A Files nem tudja megnyitni
 sva2dlt5	Nincs ilyen elem.
 sva55qv5	Jelszókulcs eltávolítása
+sviguk2z	{name} ({device})
 svkxjsey	Bejelentkezve ezzel: {how}
 svqvjtsc	A kétlépcsős kódok be vannak kapcsolva. A jelkóddal való bejelentkezés most egyet kér.
 svwmrc3x	Másolás, kivágás és beillesztés másik mappába
@@ -3619,6 +3633,7 @@ u75rpstb	az a mappa nem része a könyvtárnak
 u7jvlmtl	Mexikó
 u7qqjzt6	Befejezettek megjelenítése
 u7r4ykja	Felismerés
+u7ugb6le	Az OwnWing a Finder oldalsávjában, a Helyek alatt látható. A fájl megnyitáskor töltődik le, a Finder pedig törölheti a letöltéseket, ha helyet kell felszabadítania. Az OwnWing Drive nyitva tartása alatt tartja naprakészen a Findert.
 u7vpgrdg	{n, plural, one {# órával korábban} other {# órával korábban}}
 ua457olc	Tokenek
 uabbnhwh	Új bejelentkezés: {name}
@@ -3813,6 +3828,7 @@ vpa57vxz	Fotók kiválasztása
 vpcq4m2l	Bejelentkezve mint
 vpd6tcji	Files
 vpe4gx6p	Az OCR által felismert szöveg: a keresés a szavait találja meg.
+vpelba3o	Ennek a Macnek a bejelentkezése az OwnWingbe megszakadt. Jelentkezz be újra, hogy lásd az OwnWinget a Finderben.
 vq333tkk	Rejtve a könyvtárból
 vqcwfo5e	RAW
 vqf2jz3e	Időpont eltávolítása
@@ -3848,6 +3864,7 @@ vxt4wfei	Régebbiek mutatása
 vyc3lfc3	Hely hozzáadása
 vydrnwve	{n, plural, one {# elem} other {# elem}}
 vyiufhh4	Kibontás
+vyor3ial	Ezen a PC-n ki vagy jelentkezve, de az OwnWing nem érhető el. Távolítsd el ezt a PC-t az OwnWingben: Bejelentkezés és biztonság › Eszközök és munkamenetek.
 vyqylkaz	Telefon biztonsági mentése
 vyt5epio	A kapcsolat nélkül készült módosítások ezen a telefonon maradnak, és elküldik, amikor a szerver válaszol.
 vz33yik2	“{title}” áthelyezése: húzza, vagy nyomja meg az Alt billentyűt és a fel vagy le nyilat

@@ -124,9 +124,9 @@
     },
     {
       "id": "drive-mac",
-      "name": "OwnWing Drive for Mac (the menu-bar app that puts Files in Finder)",
+      "name": "OwnWing Drive for Mac (the menu-bar app that puts Files in Finder, with its File Provider)",
       "catalog": "clients/drive/mac/Resources/Locales",
-      "code": ["clients/drive/mac/Sources"]
+      "code": ["clients/drive/mac/Sources", "clients/drive/mac/App", "clients/ios/FileProvider"]
     },
     {
       "id": "drive-windows",

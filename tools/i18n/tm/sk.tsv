@@ -10,6 +10,7 @@
 23vp5arv	Stiahnuť
 23xlmc5j	Zatiaľ žiadne skupiny. Skupina dá všetkým jej členom rovnaké aplikácie, napríklad „Rodina“ s Photos a Files.
 23y3xc3n	z {ip}
+243iifyg	Tento Mac je vo OwnWing uvedený medzi vašimi zariadeniami. Odhlásenie odstráni OwnWing z Findera spolu so súbormi, ktoré stiahol.
 24b32j42	Prihlásiť sa do {app}
 24qpmhem	Prezývka
 24twuwqm	{count} zaradené
@@ -25,6 +26,7 @@
 27htytfb	{what} natrvalo vymazané
 2aizasbu	Tento deň
 2atgkypq	Sviatok Všetkých svätých
+2avbaon5	Pozastaviť synchronizáciu
 2axu4ebl	Pohyb medzi položkami (Shift rozširuje výber)
 2b3gw6j5	Upraviť tabuľku
 2b66s4gq	OwnWing vás neprihlásilo
@@ -206,6 +208,7 @@
 3gkdy7pd	{n} momentov nafotených viackrát. Photos označilo najlepšiu z každého: najskôr obľúbenú, potom najostrejšiu. Klepnutím na inú fotku ju namiesto toho ponecháte.
 3heaozpa	ZIP z Takeout (stačí iba Keep), alebo .json jednej poznámky.
 3hhj4jc3	Ak ste to neboli vy, odhláste ho v časti Prihlásenie a zabezpečenie.
+3hhx64l7	Obnoviť synchronizáciu
 3hraxwpl	Zmizne pre všetkých, ktorí sú v ňom. Fotky, ktoré pridali ľudia, zostanú v ich vlastných knižniciach.
 3hwjec7i	Každá aplikácia exportuje údaje {name} do priečinka na vašom serveri.
 3iguoln2	{count, plural, one {Pred rokom presne dnes} few {Pred # rokmi presne dnes} other {Pred # rokmi presne dnes}}
@@ -352,6 +355,7 @@
 4ff7smfo	{lock} a prístupový kód chránia OwnWing na tomto iPhone. Prístupové kľúče, dvojkrokové kódy a zariadenia sú vaším účtom OwnWing všade.
 4fm3aymh	Pozastavený
 4frjykgd	Nahradené {when}
+4fyls6l5	Vo Finderi ako {username}
 4gmgfubm	Rovnaké nastavenia ako Kalendár na webe.
 4gojy3ts	Prístupové kľúče sa vytvárajú v prehliadači na {host}.
 4hlzarcs	Nový kalendár
@@ -485,6 +489,7 @@
 5h5nyxxn	Moje zoznamy
 5hhbb5v2	Tento priečinok spravuje jeho aplikácia: súbory tu môžete otvárať a sťahovať, meňte ich v aplikácii.
 5htwk27l	Priečinok nemôže byť sám v sebe.
+5hw67b3u	Niektoré zmeny sa nepodarilo nahrať, preto priečinok OwnWing zostane na tomto PC.
 5hxluthc	Všetko hotové
 5i36tqsb	Zmeniť skupinu {name}
 5io7auqq	Typ súboru
@@ -578,6 +583,7 @@
 62jtr4do	Svetlý alebo tmavý režim sa nastavuje raz pre každú aplikáciu vo vašom účte OwnWing. Farba Poznámok je oranžová, aj na iPhone.
 62nfdcfv	Telefónna aplikácia nemôže uchovávať tajný kľúč; používa iba PKCE.
 62vks6ce	Otvorené do {time}. Zamkne sa samo.
+62vpusxl	Otvoriť pomocou Windows
 632grd7s	Odoslať
 63b3quai	Narodeninová torta
 63dy4biq	Hľadať každý názov na disku a slová vo vašich dokumentoch.
@@ -589,6 +595,7 @@
 64wt5y6j	Platnosť prihlásenia vypršala
 654p5jia	Zobraziť bočný panel
 6576bbvr	{n, plural, one {# zdieľanie} few {# zdieľania} other {# zdieľaní}}
+657xroh4	Táto kópia OwnWing Drive nemôže zobraziť OwnWing vo Finderi: bola zostavená bez skupiny aplikácií. Zostavte ju podpísanú svojím tímom Apple.
 65hzt7yx	Skopírované {single, select, yes {„{name}“} other {{count, plural, one {# položka} few {# položky} other {# položiek}}}}: otvorte priečinok a stlačte ⌘V na vloženie
 65ksxyyt	{n} pozastavených
 662lndea	Došlo poškodené
@@ -780,6 +787,7 @@
 7fa3kn4u	Otvoriť na {minutes} min.
 7fagtnrk	Pozastaviť {name}
 7faozcjz	Všetci na vašom serveri, aplikácie, ktoré má každý, a čo sa stalo v OwnWing. Každá zmena najprv vyžaduje {unlock}.
+7fpykesg	Adresa, na ktorej sa prihlasujete v prehliadači. Prehliadač sa otvorí na prihlásenie; potom sa OwnWing zobrazí na bočnom paneli Findera.
 7g5lrbyv	Teplota
 7git52xx	Tento hárok je prázdny.
 7gj3ivih	Zastavené. Nič ďalšie sa nezmazalo.
@@ -1557,6 +1565,7 @@ euxvwhvu	{time} · {photos}
 evhlkfho	Odstránené: {n}
 ew3zrmqr	Tento iPhone zatiaľ nemá kľúč OwnWing. Raz sa prihláste prístupovým kódom.
 ew6ktdc3	Zlúčiť {n}
+ewmfs2l2	Niektoré položky sa nepodarilo synchronizovať
 ewnkr34y	história
 ewqkhrx6	Spomienky sa objavia, keď sa knižnica zaplní: na výlety treba fotky s miestom, na okamihy treba vyhľadávací model.
 ewrrga6c	Fotky podobné tejto, najbližšie prvé.
@@ -1607,6 +1616,7 @@ fco3ytrl	Nič nečaká. Sorter bol pri všetkom istý.
 fd2n2u6t	Zhrňujem…
 fd7rnjsz	Skupiny, ktoré vytvoríte, sa zobrazia tu.
 fda6jmrb	Náhľad zobrazuje začiatok. Stiahnite si súbor, aby ste videli všetko.
+fddyny4v	Priečinok OwnWing sa z tohto PC odstráni po nahraní vašich zmien a tento PC sa odhlási z OwnWing.
 fdidlfws	Preskočiť
 fdjaaajt	Vytvoriť
 fdtdl4cf	{place}, {year}
@@ -1856,6 +1866,7 @@ h6oge3ez	Ďalší pokus {when}
 h6wztnjb	Nikto
 h7nyaypl	Vrátiť na pôvodnú fotku?
 h7rggu4n	Nový kontakt
+hae76opa	OwnWing opustí Finder spolu so súbormi, ktoré stiahol, a tento Mac sa odhlási z OwnWing.
 haq5p45k	Presunúť do {folder}
 hascp335	{count, plural, one {# nahrávanie dokončené} few {# nahrávania dokončené} other {# nahrávaní dokončených}}
 hauny26l	{items} na tomto iPhone sú bezpečne na vašom serveri.
@@ -2217,6 +2228,7 @@ jybh3o3q	Iné zariadenia
 jyo7b3iv	Priečinky vnorené hlbšie ako 64 úrovní boli vynechané.
 jypmp4un	Celý deň
 jyputkoi	Udalosť
+jysq2xdy	Odhlásenie odstráni priečinok OwnWing z tohto PC. Vaše súbory zostanú v OwnWing.
 jyt5oom4	Skryté z Domovskej stránky, Spomienok a odkazov na zdieľanie. Klepnutím to vrátite.
 jzj4f6df	Zabudnúť tento iPhone v OwnWing Photos?
 jzkfsyhr	Jednotka
@@ -3260,6 +3272,7 @@ rhptrmxk	{cut, select, yes {{single, select, yes {Presunúť „{name}“ sem} o
 ri3bkyhm	Narodeniny: {name} ({age})
 ri5vkf6w	Prihlásiť sa cez {unlock}
 ri6ppk7k	Neodpovedá: {apps}
+ricgzsik	Synchronizácia…
 ril22hce	Súbory a priečinky, ktoré s vami zdieľali ľudia z vašej domácnosti.
 rj2slmkj	Poznámky
 rj6iwz76	Účty
@@ -3448,6 +3461,7 @@ suw2joio	{reason} (Live Photo {id})
 suwspqjd	Files sa nedajú otvoriť
 sva2dlt5	Takáto položka neexistuje.
 sva55qv5	Odstrániť prístupový kľúč
+sviguk2z	{name} ({device})
 svkxjsey	Prihlásené cez {how}
 svqvjtsc	Kódy dvojstupňového overenia sú zapnuté. Prihlásenie prístupovým kódom teraz vyžaduje jeden z nich.
 svwmrc3x	Kopírovanie, vystrihnutie a vloženie do iného priečinka
@@ -3619,6 +3633,7 @@ u75rpstb	tento priečinok nie je súčasťou knižnice
 u7jvlmtl	Mexiko
 u7qqjzt6	Zobraziť dokončené
 u7r4ykja	Rozpoznať
+u7ugb6le	OwnWing je na bočnom paneli Findera v časti Umiestnenia. Súbor sa stiahne, keď ho otvoríte, a Finder môže stiahnuté súbory odstrániť, aby uvoľnil miesto. OwnWing Drive udržiava Finder aktuálny, kým je otvorený.
 u7vpgrdg	{n, plural, one {# hodina pred} few {# hodiny pred} other {# hodín pred}}
 ua457olc	Tokeny
 uabbnhwh	Nové prihlásenie: {name}
@@ -3813,6 +3828,7 @@ vpa57vxz	Vyberte fotky
 vpcq4m2l	Prihlásený ako
 vpd6tcji	Files
 vpe4gx6p	Text nájdený OCR: vyhľadávanie nájde jeho slová.
+vpelba3o	Prihlásenie tohto Macu do OwnWing skončilo. Prihláste sa znova, aby ste videli OwnWing vo Finderi.
 vq333tkk	Skryté z knižnice
 vqcwfo5e	RAW
 vqf2jz3e	Odstrániť čas
@@ -3848,6 +3864,7 @@ vxt4wfei	Zobraziť staršie
 vyc3lfc3	Pridať miesto
 vydrnwve	{n, plural, one {# položka} few {# položky} other {# položiek}}
 vyiufhh4	Rozbaliť
+vyor3ial	Na tomto PC ste odhlásení, ale OwnWing sa nepodarilo kontaktovať. Odstráňte tento PC v OwnWing › Prihlásenie a zabezpečenie › Zariadenia a relácie.
 vyqylkaz	Zálohovanie telefónu
 vyt5epio	Úpravy urobené bez pripojenia sa uchovajú v tomto telefóne a odošlú sa, keď server odpovie.
 vz33yik2	Presunúť “{title}”: potiahnite ho alebo stlačte Alt a šípku hore alebo dole

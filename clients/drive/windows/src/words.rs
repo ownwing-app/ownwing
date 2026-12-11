@@ -59,6 +59,15 @@ fn table() -> &'static HashMap<String, String> {
     TABLE.get_or_init(|| load(&language()))
 }
 
+/// The language the words are in, for a page: its BCP 47 tag (`pt-BR`) and whether it reads right to left.
+pub fn page_lang() -> (String, bool) {
+    let has = |c: &str| CATALOGS.iter().any(|(k, _)| *k == c);
+    let all: Vec<&str> = CATALOGS.iter().map(|(c, _)| *c).collect();
+    let code = catalog_code(&language(), &has, &all).unwrap_or_else(|| "en".into());
+    let rtl = matches!(code.split('_').next(), Some("ar" | "fa" | "ug"));
+    (code.replace('_', "-"), rtl)
+}
+
 /// The string `id` in the person's language, else `en`.
 pub fn t(id: &str, en: &str) -> String {
     table().get(id).cloned().unwrap_or_else(|| en.to_string())

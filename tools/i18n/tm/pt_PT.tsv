@@ -10,6 +10,7 @@
 23vp5arv	Transferir
 23xlmc5j	Ainda não há grupos. Um grupo dá a todos os membros as mesmas aplicações, como "Família" com Photos e Files.
 23y3xc3n	de {ip}
+243iifyg	Este Mac está listado com os seus dispositivos no OwnWing. Terminar sessão retira o OwnWing do Finder, com os ficheiros que transferiu.
 24b32j42	Iniciar sessão em {app}
 24qpmhem	Alcunha
 24twuwqm	{count} arquivados
@@ -25,6 +26,7 @@
 27htytfb	{what} eliminado definitivamente
 2aizasbu	Neste dia
 2atgkypq	Dia de Todos os Santos
+2avbaon5	Pausar sincronização
 2axu4ebl	Mover entre os itens (Shift estende)
 2b3gw6j5	Editar tabela
 2b66s4gq	O OwnWing não o autenticou
@@ -206,6 +208,7 @@
 3gkdy7pd	{n} momentos fotografados mais de uma vez. O Photos assinalou o melhor de cada um: primeiro um favorito, depois o mais nítido. Toque noutra foto para a manter.
 3heaozpa	O ZIP do Takeout (basta o Keep), ou o .json de uma nota.
 3hhj4jc3	Se não foi você, termine a sessão em Início de sessão e segurança.
+3hhx64l7	Retomar sincronização
 3hraxwpl	Deixa de existir para todos os que nele estão. As fotos que as pessoas acrescentaram ficam nas bibliotecas delas.
 3hwjec7i	Cada aplicação exporta os dados de {name} para uma pasta no seu servidor.
 3iguoln2	{count, plural, one {Há um ano, neste dia} other {Há # anos, neste dia}}
@@ -352,6 +355,7 @@
 4ff7smfo	{lock} e o código de acesso mantêm o OwnWing seguro neste iPhone. Chaves de acesso, códigos de dois passos e dispositivos fazem parte da sua conta OwnWing em todo o lado.
 4fm3aymh	Suspenso
 4frjykgd	Substituído {when}
+4fyls6l5	No Finder como {username}
 4gmgfubm	As mesmas definições do Calendário na web.
 4gojy3ts	As chaves de acesso são criadas num navegador, em {host}.
 4hlzarcs	Novo calendário
@@ -485,6 +489,7 @@
 5h5nyxxn	As minhas listas
 5hhbb5v2	Esta pasta é gerida pela app: abra e transfira os ficheiros aqui, altere-os na app.
 5htwk27l	Uma pasta não pode ficar dentro de si própria.
+5hw67b3u	Algumas alterações não puderam ser carregadas, por isso a pasta OwnWing fica neste PC.
 5hxluthc	Tudo feito
 5i36tqsb	Alterar o grupo {name}
 5io7auqq	Tipo de ficheiro
@@ -578,6 +583,7 @@
 62jtr4do	O claro ou escuro é definido uma vez para todas as apps, na sua conta OwnWing. A cor de destaque das Notas é laranja, também no iPhone.
 62nfdcfv	Uma app para telemóvel não consegue guardar um segredo; usa apenas PKCE.
 62vks6ce	Aberto até às {time}. Bloqueia sozinho.
+62vpusxl	Abrir com o Windows
 632grd7s	Enviar
 63b3quai	Bolo de aniversário
 63dy4biq	Pesquise todos os nomes na sua drive e as palavras dentro dos seus documentos.
@@ -589,6 +595,7 @@
 64wt5y6j	Este início de sessão expirou
 654p5jia	Mostrar a barra lateral
 6576bbvr	{n, plural, one {# partilha} other {# partilhas}}
+657xroh4	Esta cópia do OwnWing Drive não consegue pôr o OwnWing no Finder: foi criada sem o grupo de aplicações. Compile-a assinada com a sua equipa Apple.
 65hzt7yx	{single, select, yes {"{name}"} other {{count, plural, one {# item} other {# itens}}}} copiado: abra uma pasta e prima ⌘V para colar
 65ksxyyt	{n} suspensos
 662lndea	Chegou danificado
@@ -780,6 +787,7 @@
 7fa3kn4u	Aberto durante {minutes} minutos
 7fagtnrk	Pausar {name}
 7faozcjz	Todas as pessoas no seu servidor, as aplicações de cada uma e o que aconteceu no OwnWing. Cada alteração pede primeiro {unlock}.
+7fpykesg	O endereço em que inicia sessão num navegador. O navegador abre para iniciar sessão; depois o OwnWing aparece na barra lateral do Finder.
 7g5lrbyv	Temperatura
 7git52xx	Esta folha está vazia.
 7gj3ivih	Parado. Nada mais foi apagado.
@@ -1557,6 +1565,7 @@ euxvwhvu	{time} · {photos}
 evhlkfho	{n} apagadas
 ew3zrmqr	Este iPhone ainda não tem uma chave do OwnWing. Inicie sessão com o seu código uma vez.
 ew6ktdc3	Fundir {n}
+ewmfs2l2	Alguns itens não puderam ser sincronizados
 ewnkr34y	histórico
 ewqkhrx6	As memórias aparecem à medida que a biblioteca cresce: as viagens precisam de fotografias com local, os momentos precisam do modelo de pesquisa.
 ewrrga6c	Fotos parecidas com esta, as mais próximas primeiro.
@@ -1607,6 +1616,7 @@ fco3ytrl	Nada à espera. O organizador tem a certeza de tudo.
 fd2n2u6t	A resumir…
 fd7rnjsz	Os grupos que criar aparecem aqui.
 fda6jmrb	A pré-visualização mostra o início. Transfira o ficheiro para o ver completo.
+fddyny4v	A pasta OwnWing é removida deste PC assim que as suas alterações forem carregadas, e este PC termina sessão no OwnWing.
 fdidlfws	Saltar
 fdjaaajt	Novo
 fdtdl4cf	{place}, {year}
@@ -1856,6 +1866,7 @@ h6oge3ez	Tenta de novo {when}
 h6wztnjb	Ninguém
 h7nyaypl	Reverter para o original?
 h7rggu4n	Novo Contacto
+hae76opa	O OwnWing sai do Finder, com os ficheiros que transferiu, e este Mac termina sessão no OwnWing.
 haq5p45k	Mover para {folder}
 hascp335	{count, plural, one {# carregamento concluído} other {# carregamentos concluídos}}
 hauny26l	{items} deste iPhone estão seguros no seu servidor.
@@ -2217,6 +2228,7 @@ jybh3o3q	Outros dispositivos
 jyo7b3iv	As pastas com mais de 64 níveis de profundidade ficaram de fora.
 jypmp4un	Dia inteiro
 jyputkoi	Evento
+jysq2xdy	Terminar sessão remove a pasta OwnWing deste PC. Os seus ficheiros continuam no OwnWing.
 jyt5oom4	Fora do Início, das Memórias e das ligações de partilha. Toque para anular.
 jzj4f6df	Esquecer este iPhone no OwnWing Photos?
 jzkfsyhr	Unidade
@@ -3260,6 +3272,7 @@ rhptrmxk	{cut, select, yes {{single, select, yes {Mover "{name}" para aqui} othe
 ri3bkyhm	Aniversário de {name} ({age})
 ri5vkf6w	Iniciar sessão com {unlock}
 ri6ppk7k	Sem resposta: {apps}
+ricgzsik	A sincronizar…
 ril22hce	Ficheiros e pastas que as pessoas da sua casa partilharam consigo.
 rj2slmkj	Notas
 rj6iwz76	Contas
@@ -3448,6 +3461,7 @@ suw2joio	{reason} (Live Photo {id})
 suwspqjd	Não é possível abrir Files
 sva2dlt5	Esse item não existe.
 sva55qv5	Remover chave de acesso
+sviguk2z	{name} ({device})
 svkxjsey	Sessão iniciada com {how}
 svqvjtsc	Os códigos de dois passos estão ativados. Um início de sessão com código de acesso passa a pedir um.
 svwmrc3x	Copiar, cortar e colar noutra pasta
@@ -3619,6 +3633,7 @@ u75rpstb	essa pasta não faz parte da biblioteca
 u7jvlmtl	México
 u7qqjzt6	Mostrar concluídos
 u7r4ykja	Detetar
+u7ugb6le	O OwnWing está na barra lateral do Finder, em Localizações. Um ficheiro é transferido quando o abre, e o Finder pode remover transferências para libertar espaço. O OwnWing Drive mantém o Finder atualizado enquanto estiver aberto.
 u7vpgrdg	{n, plural, one {# hora antes} other {# horas antes}}
 ua457olc	Tokens
 uabbnhwh	Novo início de sessão em {name}
@@ -3813,6 +3828,7 @@ vpa57vxz	Escolher fotos
 vpcq4m2l	Sessão iniciada como
 vpd6tcji	Files
 vpe4gx6p	Texto encontrado por OCR: a pesquisa encontra as suas palavras.
+vpelba3o	O início de sessão deste Mac no OwnWing terminou. Inicie sessão novamente para ver o OwnWing no Finder.
 vq333tkk	Oculto da biblioteca
 vqcwfo5e	RAW
 vqf2jz3e	Remover hora
@@ -3848,6 +3864,7 @@ vxt4wfei	Mostrar mais antigos
 vyc3lfc3	Adicionar um local
 vydrnwve	{n, plural, one {# item} other {# itens}}
 vyiufhh4	Expandir
+vyor3ial	Terminou sessão neste PC, mas não foi possível contactar o OwnWing. Remova este PC em OwnWing › Início de sessão e segurança › Dispositivos e sessões.
 vyqylkaz	Cópia de segurança do telemóvel
 vyt5epio	As edições feitas sem ligação ficam guardadas neste telemóvel e são enviadas quando o seu servidor responder.
 vz33yik2	Mover “{title}”: arraste-o, ou prima Alt e a seta para cima ou para baixo

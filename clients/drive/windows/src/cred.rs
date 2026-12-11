@@ -1,10 +1,11 @@
-//! The refresh token and the app password in Windows' Credential Manager: generic credentials
-//! "OwnWing Drive/refresh" and "OwnWing Drive/app-password", for this Windows user only.
+//! The refresh token in Windows' Credential Manager: the generic credential "OwnWing Drive/refresh",
+//! for this Windows user only.
 use windows::Win32::Foundation::FILETIME;
 use windows::Win32::Security::Credentials::{CRED_PERSIST_LOCAL_MACHINE, CRED_TYPE_GENERIC, CREDENTIALW, CredDeleteW, CredFree, CredReadW, CredWriteW};
 use windows::core::{HSTRING, PWSTR};
 
-use crate::account::{Error, Secrets};
+use crate::Error;
+use crate::account::Secrets;
 
 pub struct CredStore;
 
@@ -24,7 +25,7 @@ impl Secrets for CredStore {
         }
     }
 
-    fn set(&self, name: &str, value: &str) -> Result<(), Error> {
+    fn set(&self, name: &str, value: &str) -> crate::Result<()> {
         let mut target: Vec<u16> = target(name).encode_utf16().chain([0]).collect();
         let mut user: Vec<u16> = "OwnWing Drive".encode_utf16().chain([0]).collect();
         let mut blob = value.as_bytes().to_vec();

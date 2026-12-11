@@ -10,6 +10,7 @@
 23vp5arv	다운로드
 23xlmc5j	아직 그룹이 없습니다. 그룹은 같은 앱을 함께 쓰게 합니다. 예: Photos와 Files를 쓰는 "가족"
 23y3xc3n	{ip}에서
+243iifyg	이 Mac은 OwnWing의 기기 목록에 있습니다. 로그아웃하면 다운로드한 파일과 함께 OwnWing이 Finder에서 제거됩니다.
 24b32j42	{app}에 로그인
 24qpmhem	별명
 24twuwqm	{count}개 분류됨
@@ -25,6 +26,7 @@
 27htytfb	{what}을(를) 영구적으로 삭제했습니다
 2aizasbu	이날
 2atgkypq	모든 성인의 날
+2avbaon5	동기화 일시정지
 2axu4ebl	항목 이동(Shift로 범위 확장)
 2b3gw6j5	표 편집
 2b66s4gq	OwnWing이 로그인하지 못했습니다
@@ -206,6 +208,7 @@
 3gkdy7pd	{n}개의 순간이 여러 번 촬영되었습니다. Photos가 각각에서 가장 좋은 사진에 표시했습니다: 먼저 즐겨찾기, 다음으로 가장 선명한 사진. 다른 사진을 탭하면 대신 보관합니다.
 3heaozpa	Takeout ZIP(Keep만 있어도 충분) 또는 메모 하나의 .json.
 3hhj4jc3	본인이 아니라면 로그인 및 보안에서 로그아웃하세요.
+3hhx64l7	동기화 재개
 3hraxwpl	앨범 안의 모든 사람에게서 사라집니다. 사람들이 추가한 사진은 각자의 보관함에 남습니다.
 3hwjec7i	각 앱이 {name}의 데이터를 서버의 폴더로 내보냅니다.
 3iguoln2	{count, plural, other {#년 전 오늘}}
@@ -352,6 +355,7 @@
 4ff7smfo	{lock}과 암호가 이 iPhone에서 OwnWing을 안전하게 지킵니다. 패스키, 2단계 코드, 기기는 어디서나 OwnWing 계정에 속합니다.
 4fm3aymh	일시 중지됨
 4frjykgd	{when}에 대체됨
+4fyls6l5	Finder에서 {username}
 4gmgfubm	웹의 캘린더와 같은 설정입니다.
 4gojy3ts	Passkey는 {host}의 브라우저에서 만들어집니다.
 4hlzarcs	새 캘린더
@@ -485,6 +489,7 @@
 5h5nyxxn	내 목록
 5hhbb5v2	이 폴더는 앱이 관리합니다. 여기서 파일을 열고 내려받으며, 변경은 앱에서 하세요.
 5htwk27l	폴더는 자기 자신 안에 들어갈 수 없습니다.
+5hw67b3u	일부 변경 사항을 업로드하지 못해 OwnWing 폴더가 이 PC에 남아 있습니다.
 5hxluthc	모두 완료
 5i36tqsb	그룹 {name} 변경
 5io7auqq	파일 형식
@@ -578,6 +583,7 @@
 62jtr4do	밝게/어둡게는 OwnWing 계정에서 모든 앱에 한 번만 설정합니다. Notes의 강조색은 iPhone에서도 주황색입니다.
 62nfdcfv	휴대폰 앱은 비밀값을 보관할 수 없으므로 PKCE만 사용합니다.
 62vks6ce	{time}까지 열려 있음. 자동으로 잠깁니다.
+62vpusxl	Windows로 열기
 632grd7s	보내기
 63b3quai	생일 케이크
 63dy4biq	드라이브의 모든 이름과 문서 안의 단어를 검색합니다.
@@ -589,6 +595,7 @@
 64wt5y6j	로그인이 만료되었습니다
 654p5jia	사이드바 표시
 6576bbvr	{n, plural, other {공유 #개}}
+657xroh4	이 OwnWing Drive 사본은 OwnWing을 Finder에 넣을 수 없습니다. 앱 그룹 없이 빌드되었습니다. Apple 팀으로 서명해서 빌드하세요.
 65hzt7yx	{single, select, yes {"{name}"} other {{count, plural, other {항목 #개}}}}을(를) 복사했습니다. 폴더를 열고 ⌘V를 눌러 붙여넣으세요.
 65ksxyyt	{n}명 일시 중지됨
 662lndea	손상된 상태로 도착함
@@ -780,6 +787,7 @@
 7fa3kn4u	{minutes}분 동안 열기
 7fagtnrk	{name} 일시 중지
 7faozcjz	서버의 모든 사람, 각 사람의 앱, OwnWing에서 일어난 일. 모든 변경은 먼저 {unlock}을 요구합니다.
+7fpykesg	브라우저에서 로그인하는 주소입니다. 로그인하면 브라우저가 열리고, 이후 OwnWing이 Finder 사이드바에 나타납니다.
 7g5lrbyv	따뜻함
 7git52xx	이 시트는 비어 있습니다.
 7gj3ivih	중지됨. 더 이상 지워지지 않았습니다.
@@ -1557,6 +1565,7 @@ euxvwhvu	{time} · {photos}
 evhlkfho	{n}개 삭제됨
 ew3zrmqr	이 iPhone에는 아직 OwnWing 키가 없습니다. 암호로 한 번 로그인하세요.
 ew6ktdc3	{n}개 병합
+ewmfs2l2	일부 항목을 동기화하지 못했습니다
 ewnkr34y	기록
 ewqkhrx6	보관함이 채워지면 추억이 나타납니다. 여행에는 장소가 있는 사진이, 순간에는 검색 모델이 필요합니다.
 ewrrga6c	이 사진과 비슷한 사진, 가장 가까운 것부터 표시됩니다.
@@ -1607,6 +1616,7 @@ fco3ytrl	대기 중인 항목이 없습니다. 정리기가 모든 것을 확신
 fd2n2u6t	요약하는 중…
 fd7rnjsz	만든 그룹이 여기에 표시됩니다.
 fda6jmrb	미리보기는 앞부분만 보여 줍니다. 전체를 보려면 파일을 내려받으세요.
+fddyny4v	변경 사항이 업로드되면 이 PC에서 OwnWing 폴더가 제거되고, 이 PC는 OwnWing에서 로그아웃됩니다.
 fdidlfws	건너뛰기
 fdjaaajt	새로 만들기
 fdtdl4cf	{place}, {year}
@@ -1856,6 +1866,7 @@ h6oge3ez	{when} 다시 시도
 h6wztnjb	없음
 h7nyaypl	원본으로 되돌릴까요?
 h7rggu4n	새 연락처
+hae76opa	OwnWing이 다운로드한 파일과 함께 Finder에서 빠지고, 이 Mac은 OwnWing에서 로그아웃됩니다.
 haq5p45k	{folder}(으)로 이동
 hascp335	{count, plural, other {업로드 #건 완료}}
 hauny26l	이 iPhone의 {items}은(는) 서버에 안전하게 있습니다.
@@ -2217,6 +2228,7 @@ jybh3o3q	다른 기기
 jyo7b3iv	64단계보다 깊게 중첩된 폴더는 제외되었습니다.
 jypmp4un	종일
 jyputkoi	이벤트
+jysq2xdy	로그아웃하면 이 PC에서 OwnWing 폴더가 제거됩니다. 파일은 OwnWing에 그대로 남습니다.
 jyt5oom4	홈, 추억, 공유 링크에서 숨겨짐. 누르면 취소됩니다.
 jzj4f6df	OwnWing Photos에서 이 iPhone을 잊을까요?
 jzkfsyhr	단위
@@ -3260,6 +3272,7 @@ rhptrmxk	{cut, select, yes {{single, select, yes {"{name}" 여기로 이동} oth
 ri3bkyhm	{name}의 생일 ({age})
 ri5vkf6w	{unlock}(으)로 로그인
 ri6ppk7k	응답 없음: {apps}
+ricgzsik	동기화 중…
 ril22hce	집의 사람들이 나와 공유한 파일과 폴더입니다.
 rj2slmkj	메모
 rj6iwz76	계정
@@ -3448,6 +3461,7 @@ suw2joio	{reason} (Live Photo {id})
 suwspqjd	Files가 열리지 않습니다
 sva2dlt5	해당 항목이 없습니다.
 sva55qv5	패스키 제거
+sviguk2z	{name} ({device})
 svkxjsey	{how}(으)로 로그인됨
 svqvjtsc	2단계 인증 코드가 켜져 있습니다. 이제 암호 로그인 시 코드를 요구합니다.
 svwmrc3x	다른 폴더로 복사, 잘라내기, 붙여넣기
@@ -3619,6 +3633,7 @@ u75rpstb	그 폴더는 라이브러리에 속하지 않습니다
 u7jvlmtl	멕시코
 u7qqjzt6	완료 항목 보기
 u7r4ykja	형식 감지
+u7ugb6le	OwnWing은 Finder 사이드바의 위치 항목 아래에 있습니다. 파일은 열 때 다운로드되며, Finder는 공간을 확보하려고 다운로드한 파일을 지울 수 있습니다. OwnWing Drive는 열려 있는 동안 Finder를 최신 상태로 유지합니다.
 u7vpgrdg	{n, plural, other {#시간 전}}
 ua457olc	토큰
 uabbnhwh	{name}에 새 로그인
@@ -3813,6 +3828,7 @@ vpa57vxz	사진 선택
 vpcq4m2l	다음으로 로그인됨
 vpd6tcji	Files
 vpe4gx6p	OCR로 읽은 텍스트: 검색으로 단어를 찾을 수 있습니다.
+vpelba3o	이 Mac의 OwnWing 로그인이 끝났습니다. 다시 로그인하여 Finder에서 OwnWing을 확인하세요.
 vq333tkk	보관함에서 숨김
 vqcwfo5e	RAW
 vqf2jz3e	시간 삭제
@@ -3848,6 +3864,7 @@ vxt4wfei	이전 기록 보기
 vyc3lfc3	장소 추가
 vydrnwve	{n, plural, other {항목 #개}}
 vyiufhh4	펼치기
+vyor3ial	이 PC에서는 로그아웃되었지만 OwnWing에 연결할 수 없었습니다. OwnWing › 로그인 및 보안 › 기기 및 세션에서 이 PC를 제거하세요.
 vyqylkaz	휴대폰 백업
 vyt5epio	연결 없이 한 편집은 이 휴대폰에 보관되며, 서버가 응답하면 전송됩니다.
 vz33yik2	“{title}” 이동: 드래그하거나 Alt 키와 위 또는 아래 화살표 키를 누르세요

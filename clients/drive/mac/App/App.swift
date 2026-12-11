@@ -6,7 +6,8 @@ import SwiftUI
 
 @main
 struct OwnWingDriveApp: App {
-    @State private var drive = Drive()
+    @NSApplicationDelegateAdaptor(Quitting.self) private var quitting
+    @State private var drive = Drive.shared
 
     var body: some Scene {
         MenuBarExtra {
@@ -30,7 +31,19 @@ struct OwnWingDriveApp: App {
     }()
 }
 
-/// The mark in the menu bar; drawn at launch, so it opens Settings when nobody is signed in yet.
+/// Quitting takes OwnWing out of Finder's sidebar first (`Drive.quit`); macOS waits for it.
+final class Quitting: NSObject, NSApplicationDelegate {
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        Task { @MainActor in
+            await Drive.shared.quit()
+            sender.reply(toApplicationShouldTerminate: true)
+        }
+        return .terminateLater
+    }
+}
+
+/// The mark in the menu bar; drawn at launch, so it opens Settings when nobody is signed in, and
+/// again when the sign-in ends while it runs (Settings then says so, over the sign-in).
 struct MenuBarIcon: View {
     @Environment(Drive.self) private var drive
     @Environment(\.openWindow) private var openWindow
@@ -39,6 +52,7 @@ struct MenuBarIcon: View {
         Image(nsImage: OwnWingDriveApp.glyph)
             .accessibilityLabel("OwnWing Drive")
             .task { if drive.account == nil { showSettings(openWindow) } }
+            .onChange(of: drive.account == nil) { _, signedOut in if signedOut { showSettings(openWindow) } }
     }
 }
 
@@ -54,22 +68,15 @@ struct DriveMenu: View {
 
     var body: some View {
         Text(drive.status)
-        if case .failed(let why) = drive.state { Text(why) }
+        if case .failed(let why) = drive.state {
+            Text(why)
+            Button(t("drive.menu.retry", "Try again")) { Task { await drive.renew() } }
+        }
         Divider()
-        if case .connected = drive.state {
-            Button(t("drive.menu.open", "Open in Finder")) { drive.open() }.keyboardShortcut("o")
-        }
-        switch drive.state {
-        case .signedOut:
+        if drive.account == nil {
             Button(t("drive.menu.signin", "Sign in…")) { showSettings(openWindow) }
-        case .connected:
-            Button(t("drive.menu.disconnect", "Disconnect")) { Task { await drive.disconnect() } }
-        case .connecting:
-            Button(t("drive.menu.connect", "Connect")) {}.disabled(true)
-        case .disconnected, .failed:
-            Button(t("drive.menu.connect", "Connect")) { Task { await drive.connect() } }
-        }
-        if drive.account != nil {
+        } else {
+            Button(t("drive.menu.open", "Open in Finder")) { Task { await drive.open() } }.keyboardShortcut("o")
             Button(t("drive.menu.web", "Open Files on the web")) { drive.openOnTheWeb() }
         }
         Divider()
@@ -96,7 +103,7 @@ struct SettingsScreen: View {
                 } header: {
                     Text(t("drive.settings.account", "Account"))
                 } footer: {
-                    Text(t("drive.settings.account.foot", "OwnWing Drive signs in to Files with its own app password, named for this Mac. Signing out revokes it."))
+                    Text(t("drive.settings.account.foot", "This Mac is listed with your devices in OwnWing. Signing out takes OwnWing out of Finder, with the files it downloaded."))
                 }
             } else {
                 Section {
@@ -120,16 +127,15 @@ struct SettingsScreen: View {
                 } header: {
                     Text(t("drive.settings.account", "Account"))
                 } footer: {
-                    Text(t("drive.settings.signin.foot", "The address you sign in at in a browser. Your browser opens to sign in; OwnWing Drive then makes its own app password for Files."))
+                    Text(t("drive.settings.signin.foot", "The address you sign in at in a browser. Your browser opens to sign in; OwnWing then appears in Finder's sidebar."))
                 }
             }
             Section {
-                Toggle(t("drive.settings.auto", "Connect when OwnWing Drive starts"), isOn: $drive.connectAtLaunch)
                 Toggle(t("drive.settings.login", "Open at login"), isOn: $drive.openAtLogin)
             } header: {
                 Text(t("drive.settings.drive", "Drive"))
             } footer: {
-                Text(t("drive.settings.drive.foot", "Your files open over the network in Finder, under Locations; nothing is kept on this Mac."))
+                Text(t("drive.settings.drive.foot", "OwnWing is in Finder's sidebar under Locations. A file downloads when you open it, and Finder can remove downloads to free up space. OwnWing Drive keeps Finder up to date while it's open."))
             }
             Section {
                 LabeledContent(t("drive.settings.version", "Version"), value: drive.version)
@@ -141,7 +147,7 @@ struct SettingsScreen: View {
         .confirmationDialog(t("drive.signout.title", "Sign out of OwnWing Drive?"), isPresented: $confirmSignOut) {
             Button(t("drive.settings.signout.confirm", "Sign out"), role: .destructive) { Task { await drive.signOut() } }
         } message: {
-            Text(t("drive.signout.message", "The drive disconnects from Finder and this Mac's app password is revoked."))
+            Text(t("drive.signout.message", "OwnWing leaves Finder, with the files it downloaded, and this Mac is signed out of OwnWing."))
         }
         .onAppear { if typed.isEmpty { typed = UserDefaults.standard.string(forKey: "lastAddress") ?? "" } }
     }

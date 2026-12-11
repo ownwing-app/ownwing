@@ -1,6 +1,6 @@
 //! The Settings window: plain Win32 controls in the system font, scaled for the monitor's DPI.
-//! Account, Drive, Large files, About. A change applies at once (there is no OK button); the window
-//! is built again from the state whenever the state changes (`rebuild`).
+//! Account (who, where, sign in or out), "Open with Windows", the version. A change applies at once
+//! (there is no OK button); the window is built again from the state when what it shows changes.
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicIsize, Ordering};
 
@@ -8,30 +8,28 @@ use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, RECT, WPARAM};
 use windows::Win32::Graphics::Gdi::{COLOR_BTNFACE, CreateFontIndirectW, DEFAULT_GUI_FONT, DeleteObject, GetStockObject, HBRUSH, HFONT, HGDIOBJ};
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::UI::Controls::{BST_CHECKED, BST_UNCHECKED, ICC_STANDARD_CLASSES, INITCOMMONCONTROLSEX, InitCommonControlsEx};
+use windows::Win32::UI::Input::KeyboardAndMouse::EnableWindow;
 use windows::Win32::UI::HiDpi::{AdjustWindowRectExForDpi, GetDpiForSystem, GetDpiForWindow, SystemParametersInfoForDpi};
 use windows::Win32::UI::WindowsAndMessaging::*;
 use windows::core::{HSTRING, PCWSTR, w};
 
-use crate::logic::{self, Status};
+use crate::logic::{Settings, Status};
 use crate::words::{t, tf};
-use crate::{app, drive};
+use crate::app;
 
 const CLASS: PCWSTR = w!("OwnWingDriveSettings");
 
 const ID_SIGN: i32 = 101;
-const ID_LETTER: i32 = 102;
-const ID_CONNECT_START: i32 = 103;
-const ID_AUTOSTART: i32 = 104;
-const ID_LIMIT: i32 = 105;
+const ID_AUTOSTART: i32 = 102;
 
 /// Window size, in 96-dpi units.
 const WIDTH: i32 = 440;
-const HEIGHT: i32 = 362;
+const HEIGHT: i32 = 276;
 
 static WINDOW: AtomicIsize = AtomicIsize::new(0);
 static FONT: AtomicIsize = AtomicIsize::new(0);
-/// The letters the combo lists, in order.
-static LETTERS: Mutex<Vec<char>> = Mutex::new(Vec::new());
+/// What the window was last built from: the controls are only made again when it changes.
+static BUILT: Mutex<Option<(Settings, bool)>> = Mutex::new(None);
 
 fn hwnd() -> Option<HWND> {
     let h = WINDOW.load(Ordering::SeqCst);
@@ -78,10 +76,13 @@ pub fn dialog_message(msg: &MSG) -> bool {
     hwnd().is_some_and(|h| unsafe { IsDialogMessageW(h, msg) }.as_bool())
 }
 
-/// The state changed: draw it again.
+/// The state changed: draw it again, when something the window shows did.
 pub fn state_changed() {
     if let Some(h) = hwnd() {
-        unsafe { build(h, GetDpiForWindow(h)) };
+        let (settings, status) = app::snapshot();
+        if BUILT.lock().unwrap().as_ref() != Some(&(settings, status == Status::Connecting)) {
+            unsafe { build(h, GetDpiForWindow(h)) };
+        }
     }
 }
 
@@ -139,44 +140,33 @@ unsafe fn build(parent: HWND, dpi: u32) {
         }
         let cx = Ctx { parent, dpi, font };
         let (settings, status) = app::snapshot();
+        let busy = status == Status::Connecting;
+        *BUILT.lock().unwrap() = Some((settings.clone(), busy));
         let signed_in = settings.signed_in();
 
-        cx.group(&t("drive.settings.account", "Account"), 8, 86);
-        let who = if signed_in {
-            tf("drive.settings.signedinas", "Signed in as {username} at {host}", &[("username", &settings.username), ("host", &settings.host())])
-        } else if status == Status::Connecting {
-            t("drive.status.connecting", "Connecting…")
+        cx.group(&t("drive.settings.account", "Account"), 8, 164);
+        if signed_in {
+            let row = |label: &str, value: &str, y: i32| {
+                cx.text(label, 26, y, 130, 20);
+                cx.text(value, 160, y, WIDTH - 186, 20);
+            };
+            row(&t("drive.settings.username", "Signed in as"), &settings.username, 28);
+            row(&t("drive.settings.server", "OwnWing"), &settings.host(), 50);
+            row(&t("drive.settings.files", "Files"), &settings.files_host(), 72);
+            let b = cx.control(w!("BUTTON"), &t("drive.settings.signout", "Sign out…"), BS_PUSHBUTTON as u32 | WS_TABSTOP.0, ID_SIGN, 26, 98, 200, 26);
+            let _ = EnableWindow(b, !busy);
         } else {
-            t("drive.settings.signedout", "Sign in with OwnWing to see your Files drive in File Explorer.")
-        };
-        cx.text(&who, 26, 28, WIDTH - 52, 32);
-        let (label, style) = if signed_in { (t("drive.settings.signout", "Sign out"), BS_PUSHBUTTON as u32) } else { (t("drive.settings.signin", "Sign in with OwnWing"), BS_DEFPUSHBUTTON as u32) };
-        cx.control(w!("BUTTON"), &label, style | WS_TABSTOP.0, ID_SIGN, 26, 62, 200, 26);
-
-        cx.group(&t("drive.settings.drive", "Drive"), 102, 112);
-        cx.text(&t("drive.settings.letter", "Drive letter"), 26, 128, 150, 20);
-        let current = settings.letter(drive::used_mask()).unwrap_or('Z');
-        let mut letters = logic::free_letters(drive::used_mask());
-        if !letters.contains(&current) {
-            letters.push(current);
-            letters.sort();
+            let who = if busy { t("drive.status.connecting", "Connecting…") } else { t("drive.settings.signedout", "Sign in with OwnWing to see your Files drive in File Explorer.") };
+            cx.text(&who, 26, 28, WIDTH - 52, 32);
+            let b = cx.control(w!("BUTTON"), &t("drive.settings.signin", "Sign in with OwnWing"), BS_DEFPUSHBUTTON as u32 | WS_TABSTOP.0, ID_SIGN, 26, 98, 200, 26);
+            let _ = EnableWindow(b, !busy);
         }
-        let combo = cx.control(w!("COMBOBOX"), "", CBS_DROPDOWNLIST as u32 | WS_VSCROLL.0 | WS_TABSTOP.0, ID_LETTER, 180, 124, 80, 240);
-        for l in &letters {
-            let s = HSTRING::from(logic::local_name(*l));
-            SendMessageW(combo, CB_ADDSTRING, Some(WPARAM(0)), Some(LPARAM(s.as_ptr() as isize)));
-        }
-        let sel = letters.iter().position(|l| *l == current).unwrap_or(0);
-        SendMessageW(combo, CB_SETCURSEL, Some(WPARAM(sel)), Some(LPARAM(0)));
-        *LETTERS.lock().unwrap() = letters;
-        cx.check(&t("drive.settings.connectonstart", "Connect when OwnWing Drive starts"), ID_CONNECT_START, 154, settings.connect_on_start);
-        cx.check(&t("drive.settings.startwithwindows", "Start with Windows"), ID_AUTOSTART, 180, app::starts_with_windows());
+        cx.text(&t("drive.settings.account.foot", "Signing out removes the OwnWing folder from this PC. Your files stay in OwnWing."), 26, 132, WIDTH - 52, 34);
 
-        cx.group(&t("drive.settings.large", "Large files"), 222, 90);
-        cx.text(&app::large_files_text(), 26, 242, WIDTH - 52, 32);
-        cx.control(w!("BUTTON"), &t("drive.settings.allowlarge", "Allow files up to 4 GB…"), BS_PUSHBUTTON as u32 | WS_TABSTOP.0, ID_LIMIT, 26, 276, 240, 26);
+        cx.group(&t("drive.settings.general", "General"), 180, 52);
+        cx.check(&t("drive.settings.openwithwindows", "Open with Windows"), ID_AUTOSTART, 202, app::starts_with_windows());
 
-        cx.text(&tf("drive.settings.version", "Version {version}", &[("version", env!("CARGO_PKG_VERSION"))]), 14, 326, WIDTH - 28, 20);
+        cx.text(&tf("drive.settings.version", "Version {version}", &[("version", env!("CARGO_PKG_VERSION"))]), 14, 244, WIDTH - 28, 20);
     }
 }
 
@@ -218,22 +208,25 @@ unsafe extern "system" fn wndproc(h: HWND, msg: u32, wparam: WPARAM, lparam: LPA
     }
 }
 
-unsafe fn command(_window: HWND, id: i32, code: u32, control: HWND) {
+unsafe fn command(window: HWND, id: i32, code: u32, control: HWND) {
     match (id, code) {
         (ID_SIGN, BN_CLICKED) => {
-            if app::snapshot().0.signed_in() { app::sign_out() } else { app::sign_in() }
-        }
-        (ID_LETTER, CBN_SELCHANGE) => {
-            let i = unsafe { SendMessageW(control, CB_GETCURSEL, Some(WPARAM(0)), Some(LPARAM(0))) }.0;
-            if let Some(l) = usize::try_from(i).ok().and_then(|i| LETTERS.lock().unwrap().get(i).copied()) {
-                app::set_letter(l);
+            if !app::snapshot().0.signed_in() {
+                app::sign_in();
+            } else if confirm_sign_out(window) {
+                app::sign_out();
             }
         }
-        (ID_CONNECT_START, BN_CLICKED) => app::set_connect_on_start(checked(control)),
         (ID_AUTOSTART, BN_CLICKED) => app::set_start_with_windows(checked(control)),
-        (ID_LIMIT, BN_CLICKED) => app::allow_large_files(),
         _ => {}
     }
+}
+
+/// "Sign out of OwnWing Drive?": Yes or No (Windows words the buttons).
+fn confirm_sign_out(window: HWND) -> bool {
+    let text = HSTRING::from(t("drive.signout.message", "The OwnWing folder is removed from this PC once your changes are uploaded, and this PC is signed out of OwnWing."));
+    let title = HSTRING::from(t("drive.signout.title", "Sign out of OwnWing Drive?"));
+    unsafe { MessageBoxW(Some(window), &text, &title, MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2) == IDYES }
 }
 
 fn checked(control: HWND) -> bool {

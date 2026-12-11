@@ -31,7 +31,13 @@ public final class KeychainCredentialStore: CredentialStore, @unchecked Sendable
 
     private func query(_ key: String) -> [String: Any] {
         var q: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service, kSecAttrAccount as String: key]
-        if let accessGroup, !accessGroup.isEmpty { q[kSecAttrAccessGroup as String] = accessGroup }
+        if let accessGroup, !accessGroup.isEmpty {
+            q[kSecAttrAccessGroup as String] = accessGroup
+            #if os(macOS)
+            // a Mac shares items between an app and its extensions only in the iOS-style keychain
+            q[kSecUseDataProtectionKeychain as String] = true
+            #endif
+        }
         return q
     }
 

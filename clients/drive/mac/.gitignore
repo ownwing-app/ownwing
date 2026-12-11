@@ -1,0 +1,6 @@
+*.xcodeproj
+Config.xcconfig
+build/
+# written by xcodegen from project.yml
+Resources/Info.plist
+Resources/FileProvider-Info.plist

@@ -8,8 +8,8 @@ One Docker Compose stack runs them (`./ownwing`, `compose.yaml`, `Caddyfile`); e
 from `extensions/` (**Pomodoro**, `extensions/pomodoro`, ships here as the one to copy; § Extensions);
 one native SwiftUI iPhone app in `clients/ios/` holds them all as modules, and its native Android
 twin in `clients/android/` (Kotlin, Compose, Material 3 Expressive). Those three are the clients
-(decision 0021): a computer uses the web apps, and mounts Files over WebDAV (`docs/computers.md`),
-with **OwnWing Drive** (`clients/drive/`, Mac and Windows, decision 0022) in the menu bar;
+(decision 0021): a computer uses the web apps, and has Files in Finder or File Explorer through
+**OwnWing Drive** (`clients/drive/`, Mac and Windows, decision 0022) in the menu bar (`docs/computers.md`);
 54 languages. Releases are published from the maintainers' development repository, one new commit
 and tag per release on top of the public history (`docs/releasing.md`); community:
 https://discord.gg/jek3qUzUzv.
@@ -55,7 +55,7 @@ code (`./ownwing ext new` writes a new extension's guide; `docs-paths.py` fails 
 | The adaptive UI: screen documents, blocks, actions, the expression language, `@ownwing/sdk/ui` | `ownwing-contracts` | `tools/agent/trees/ui.md`, `packages/contracts/ui/README.md`; design `tools/agent/design/adaptive-ui.md` |
 | An iPhone screen in a core module, the simulator | `ownwing-ios` | `tools/agent/trees/ios.md`, `tools/agent/runbooks/iphone.md` |
 | The Android app: a screen, sign-in, a module, its build | `ownwing-android` | `tools/agent/trees/android.md`, `docs/android.md` |
-| OwnWing Drive (`clients/drive/`): the Mac and Windows app that mounts Files, its menu, Settings, sign-in, build | — | `tools/agent/trees/drive.md`, decision 0022 |
+| OwnWing Drive (`clients/drive/`): the Mac and Windows app that puts Files in Finder and File Explorer (File Provider, Cloud Files), its menu, Settings, sign-in, build | — | `tools/agent/trees/drive.md`, decision 0022 |
 | An extension's own work (its features, screens, checks) | its own skills (`<id>-*`) | its `extensions/<id>/AGENTS.md` (`tools/agent/extensions.md` lists them) |
 | A new extension (someone's own app in the stack), copied from Pomodoro | `ownwing-extension-new` | `tools/agent/design/extensions.md`, `docs/extensions.md` |
 | An app's listing: the feature graphic, captioned screenshots on the web, iPhone and Android, the descriptions, what's new (made with every app, refreshed when it changes) | `ownwing-app-listing` | `tools/agent/design/community-apps.md` § The listing, `tools/scripts/app-listing/` |

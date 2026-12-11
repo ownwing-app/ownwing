@@ -928,7 +928,7 @@ async fn dump_fixtures() {
 }
 
 #[tokio::test]
-async fn the_drive_app_signs_in_through_the_browser_and_makes_its_files_app_password() {
+async fn the_drive_app_signs_in_through_the_browser_and_opens_files_as_the_phone_does() {
     let t = T::new().await;
     t.st.apps.update("files", &json!({ "enabled": true })).unwrap();
     let owner = t.signin("owner", "owner-passcode-1").await;
@@ -955,20 +955,18 @@ async fn the_drive_app_signs_in_through_the_browser_and_makes_its_files_app_pass
     // listed with the person's devices, under its own name
     let devices = t.get("/api/devices", Some(&owner)).await.1["data"]["devices"].clone();
     assert_eq!((devices[0]["name"].as_str(), devices[0]["kind"].as_str()), (Some("Alex's Mac"), Some("mac")), "{devices}");
-    // just signed in: it makes its Files app password, and the drive opens with it
-    let (s, v) = t.bearer(reqwest::Method::POST, "/api/account/app-passwords", &access, Some(json!({ "name": "Alex's Mac", "apps": { "files": "write" } }))).await;
+    // Files' OwnWing token by token exchange, for Files' /api/auth/phone (OwnWing in Finder or Explorer)
+    let (s, v) = t.form("/oauth/token", &[("grant_type", "urn:ietf:params:oauth:grant-type:token-exchange"), ("client_id", "ownwing-drive"), ("subject_token", &access), ("subject_token_type", "urn:ietf:params:oauth:token-type:access_token"), ("audience", "files")]).await;
     assert_eq!(s, 200, "{v}");
-    assert_eq!(v["data"]["username"], "owner");
+    assert!(v["access_token"].as_str().is_some_and(|a| !a.is_empty()), "{v}");
+    // and it is no more trusted than a phone: an app password needs a step-up it doesn't have
+    let (s, v) = t.bearer(reqwest::Method::POST, "/api/account/app-passwords", &access, Some(json!({ "name": "Alex's Mac", "apps": { "files": "write" } }))).await;
+    assert_eq!((s, v["reauth"].as_bool()), (StatusCode::FORBIDDEN, Some(true)), "{v}");
     // signing the browser out leaves the computer signed in
     t.http.get(format!("{}/oauth/logout?client_id=photos", t.base)).header("cookie", &owner).send().await.unwrap();
     let (s, v) = t.form("/oauth/token", &[("grant_type", "refresh_token"), ("client_id", "ownwing-drive"), ("refresh_token", &rt)]).await;
     assert_eq!(s, 200, "{v}");
     let rt2 = v["refresh_token"].as_str().unwrap().to_string();
-    // a refreshed token keeps the sign-in's time: once that is old, no more app passwords
-    let later = v["access_token"].as_str().unwrap().to_string();
-    t.st.oidc.age(&later, 180);
-    let (s, v) = t.bearer(reqwest::Method::POST, "/api/account/app-passwords", &later, Some(json!({ "name": "Again", "apps": { "files": "write" } }))).await;
-    assert_eq!((s, v["reauth"].as_bool()), (StatusCode::FORBIDDEN, Some(true)));
     // and giving the refresh token back signs the computer out
     assert_eq!(t.form("/oauth/revoke", &[("client_id", "ownwing-drive"), ("token", &rt2)]).await.0, 200);
     assert_eq!(t.form("/oauth/token", &[("grant_type", "refresh_token"), ("client_id", "ownwing-drive"), ("refresh_token", &rt2)]).await.0, 400);

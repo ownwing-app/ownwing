@@ -1,11 +1,11 @@
-// The two secrets, in the login keychain: the refresh token (this Mac's OwnWing session) and the app
-// password Finder signs in to Files with. Nothing else is secret; the rest is in UserDefaults.
+// This Mac's OwnWing session, its refresh token, in the login keychain. Files' session is in the
+// keychain group the File Provider shares (`Finder`); the rest is in UserDefaults.
 import Foundation
 import Security
 
 enum Keychain {
-    static let service = "app.ownwing.drive"
-    enum Item: String { case refresh, appPassword = "app-password" }
+    static var service: String { Bundle.main.bundleIdentifier ?? "app.ownwing.drive" }
+    enum Item: String { case refresh }
 
     static func get(_ item: Item) -> String? {
         let q: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service,

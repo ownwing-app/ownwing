@@ -10,6 +10,7 @@
 23vp5arv	Ladda ner
 23xlmc5j	Inga grupper ännu. En grupp ger alla i den samma appar, till exempel "Familj" med Photos och Files.
 23y3xc3n	från {ip}
+243iifyg	Den här Mac:en finns med dina enheter i OwnWing. Att logga ut tar bort OwnWing från Finder, tillsammans med filerna som hämtats.
 24b32j42	Logga in i {app}
 24qpmhem	Smeknamn
 24twuwqm	{count} arkiverade
@@ -25,6 +26,7 @@
 27htytfb	Raderade {what} permanent
 2aizasbu	Denna dag
 2atgkypq	Alla helgons dag
+2avbaon5	Pausa synkronisering
 2axu4ebl	Flytta mellan objekten (Skift utökar)
 2b3gw6j5	Redigera tabell
 2b66s4gq	OwnWing loggade inte in dig
@@ -206,6 +208,7 @@
 3gkdy7pd	{n} ögonblick fotograferade mer än en gång. Photos ringade in den bästa från varje: först en favorit, sedan den skarpaste. Tryck på ett annat foto för att behålla det i stället.
 3heaozpa	Takeout-ZIP:en (bara Keep räcker), eller en anteckning som .json.
 3hhj4jc3	Om det inte var du, logga ut den under Inloggning och säkerhet.
+3hhx64l7	Återuppta synkronisering
 3hraxwpl	Det försvinner för alla i det. Fotona som folk lagt till stannar i deras egna bibliotek.
 3hwjec7i	Varje app exporterar {name}s data till en mapp på din server.
 3iguoln2	{count, plural, one {Ett år sedan idag} other {# år sedan idag}}
@@ -352,6 +355,7 @@
 4ff7smfo	{lock} och koden håller OwnWing säkert på den här iPhonen. Passkeys, tvåstegskoder och enheter finns på ditt OwnWing-konto överallt.
 4fm3aymh	Pausad
 4frjykgd	Ersatt {when}
+4fyls6l5	I Finder som {username}
 4gmgfubm	Samma inställningar som Kalender på webben.
 4gojy3ts	Nycklar skapas i en webbläsare, på {host}.
 4hlzarcs	Ny kalender
@@ -485,6 +489,7 @@
 5h5nyxxn	Mina listor
 5hhbb5v2	Mappen hanteras av sin app: öppna och ladda ner filerna här, ändra dem i appen.
 5htwk27l	En mapp kan inte ligga i sig själv.
+5hw67b3u	Vissa ändringar kunde inte laddas upp, så mappen OwnWing finns kvar på den här datorn.
 5hxluthc	Allt klart
 5i36tqsb	Ändra gruppen {name}
 5io7auqq	Filtyp
@@ -578,6 +583,7 @@
 62jtr4do	Ljust eller mörkt ställs in en gång för alla appar, på ditt OwnWing-konto. Anteckningarnas accentfärg är orange, även på iPhone.
 62nfdcfv	En telefonapp kan inte hålla en hemlighet; den använder bara PKCE.
 62vks6ce	Öppen till {time}. Den låser sig själv.
+62vpusxl	Öppna med Windows
 632grd7s	Skicka
 63b3quai	Födelsedagstårta
 63dy4biq	Sök bland alla namn på din enhet och orden i dina dokument.
@@ -589,6 +595,7 @@
 64wt5y6j	Inloggningen har gått ut
 654p5jia	Visa sidofältet
 6576bbvr	{n, plural, one {# delning} other {# delningar}}
+657xroh4	Den här kopian av OwnWing Drive kan inte visa OwnWing i Finder: den byggdes utan sin appgrupp. Bygg den signerad med ditt Apple-team.
 65hzt7yx	Kopierade {single, select, yes {"{name}"} other {{count, plural, one {# objekt} other {# objekt}}}}: öppna en mapp och tryck på ⌘V för att klistra in
 65ksxyyt	{n} pausade
 662lndea	Kom skadad fram
@@ -780,6 +787,7 @@
 7fa3kn4u	Öppen i {minutes} minuter
 7fagtnrk	Pausa {name}
 7faozcjz	Alla på din server, apparna varje person har och vad som hände i OwnWing. Varje ändring kräver {unlock} först.
+7fpykesg	Adressen du loggar in på i en webbläsare. Webbläsaren öppnas för inloggning; sedan visas OwnWing i Finders sidofält.
 7g5lrbyv	Värme
 7git52xx	Kalkylbladet är tomt.
 7gj3ivih	Stoppat. Inget mer raderades.
@@ -1557,6 +1565,7 @@ euxvwhvu	{time} · {photos}
 evhlkfho	{n} borttagna
 ew3zrmqr	Den här iPhonen har ingen OwnWing-nyckel än. Logga in med din lösenkod en gång.
 ew6ktdc3	Slå ihop {n}
+ewmfs2l2	Vissa objekt kunde inte synkroniseras
 ewnkr34y	historik
 ewqkhrx6	Minnen dyker upp när biblioteket fylls: resor behöver foton med en plats, ögonblick behöver sökmodellen.
 ewrrga6c	Foton som liknar det här, de närmaste först.
@@ -1607,6 +1616,7 @@ fco3ytrl	Inget väntar. Sorteraren var säker på allt.
 fd2n2u6t	Sammanfattar…
 fd7rnjsz	Grupper du skapar visas här.
 fda6jmrb	Förhandsgranskningen visar början. Ladda ner filen för allt.
+fddyny4v	Mappen OwnWing tas bort från den här datorn när dina ändringar har laddats upp, och datorn loggas ut från OwnWing.
 fdidlfws	Hoppa över
 fdjaaajt	Nytt
 fdtdl4cf	{place}, {year}
@@ -1856,6 +1866,7 @@ h6oge3ez	Försöker igen {when}
 h6wztnjb	Ingen
 h7nyaypl	Återgå till originalet?
 h7rggu4n	Ny kontakt
+hae76opa	OwnWing lämnar Finder, tillsammans med filerna som hämtats, och den här Mac:en loggas ut från OwnWing.
 haq5p45k	Flytta till {folder}
 hascp335	{count, plural, one {# uppladdning klar} other {# uppladdningar klara}}
 hauny26l	{items} på den här iPhonen är säkert på din server.
@@ -2217,6 +2228,7 @@ jybh3o3q	Andra enheter
 jyo7b3iv	Mappar som är insatta mer än 64 nivåer djupt utelämnades.
 jypmp4un	Heldag
 jyputkoi	Händelse
+jysq2xdy	Utloggning tar bort mappen OwnWing från den här datorn. Dina filer finns kvar i OwnWing.
 jyt5oom4	Borta från Start, Minnen och delningslänkar. Tryck för att ångra.
 jzj4f6df	Glöm den här iPhonen i OwnWing Photos?
 jzkfsyhr	Enhet
@@ -3260,6 +3272,7 @@ rhptrmxk	{cut, select, yes {{single, select, yes {Flytta "{name}" hit} other {Fl
 ri3bkyhm	{name}s födelsedag ({age})
 ri5vkf6w	Logga in med {unlock}
 ri6ppk7k	Svarar inte: {apps}
+ricgzsik	Synkroniserar…
 ril22hce	Filer och mappar som personer i ditt hem delat med dig.
 rj2slmkj	Anteckningar
 rj6iwz76	Konton
@@ -3448,6 +3461,7 @@ suw2joio	{reason} (Live Photo {id})
 suwspqjd	Files kan inte öppnas
 sva2dlt5	Det finns inget sådant objekt.
 sva55qv5	Ta bort åtkomstnyckel
+sviguk2z	{name} ({device})
 svkxjsey	Inloggad med {how}
 svqvjtsc	Tvåstegskoder är på. En inloggning med lösenkod frågar nu efter en.
 svwmrc3x	Kopiera, klipp ut och klistra in i en annan mapp
@@ -3619,6 +3633,7 @@ u75rpstb	mappen ingår inte i biblioteket
 u7jvlmtl	Mexiko
 u7qqjzt6	Visa slutförda
 u7r4ykja	Identifiera den
+u7ugb6le	OwnWing finns i Finders sidofält under Platser. En fil hämtas när du öppnar den, och Finder kan ta bort hämtade filer för att frigöra utrymme. OwnWing Drive håller Finder uppdaterad medan appen är öppen.
 u7vpgrdg	{n, plural, one {# timme före} other {# timmar före}}
 ua457olc	Tokens
 uabbnhwh	Ny inloggning på {name}
@@ -3813,6 +3828,7 @@ vpa57vxz	Välj foton
 vpcq4m2l	Inloggad som
 vpd6tcji	Files
 vpe4gx6p	Text hittad med OCR: sökning hittar dess ord.
+vpelba3o	Den här Macens inloggning till OwnWing har upphört. Logga in igen för att se OwnWing i Finder.
 vq333tkk	Dold från biblioteket
 vqcwfo5e	RAW
 vqf2jz3e	Ta bort tid
@@ -3848,6 +3864,7 @@ vxt4wfei	Visa äldre
 vyc3lfc3	Lägg till en plats
 vydrnwve	{n, plural, one {# objekt} other {# objekt}}
 vyiufhh4	Fäll ut
+vyor3ial	Du är utloggad på den här datorn, men OwnWing kunde inte nås. Ta bort den här datorn i OwnWing › Inloggning och säkerhet › Enheter och sessioner.
 vyqylkaz	Telefonsäkerhetskopiering
 vyt5epio	Ändringar som görs utan anslutning sparas på telefonen och skickas när din server svarar.
 vz33yik2	Flytta “{title}”: dra den, eller tryck på Alt och upp- eller nedpilen

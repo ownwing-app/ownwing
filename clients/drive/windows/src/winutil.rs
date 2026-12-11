@@ -1,4 +1,4 @@
-//! Small Windows helpers: strings, the PC's name, this program's path, opening things.
+//! Small Windows helpers: the PC's name, this program's path, the user's folders, opening things.
 use std::path::PathBuf;
 
 use windows::Win32::System::SystemInformation::{ComputerNameDnsHostname, GetComputerNameExW};
@@ -19,14 +19,14 @@ pub fn exe_path() -> PathBuf {
     std::env::current_exe().unwrap_or_default()
 }
 
-/// `ShellExecuteW "open"`: a URL, a drive, a folder.
-pub fn open(target: &str) {
-    unsafe { ShellExecuteW(None, windows::core::w!("open"), &HSTRING::from(target), PCWSTR::null(), PCWSTR::null(), SW_SHOWNORMAL) };
+/// `%USERPROFILE%`.
+pub fn user_profile() -> String {
+    std::env::var("USERPROFILE").unwrap_or_else(|_| "C:\\".into())
 }
 
-/// Runs a program elevated (the UAC prompt), hidden.
-pub fn run_elevated(program: &str, args: &str) {
-    unsafe { ShellExecuteW(None, windows::core::w!("runas"), &HSTRING::from(program), &HSTRING::from(args), PCWSTR::null(), windows::Win32::UI::WindowsAndMessaging::SW_HIDE) };
+/// `ShellExecuteW "open"`: a URL, a folder.
+pub fn open(target: &str) {
+    unsafe { ShellExecuteW(None, windows::core::w!("open"), &HSTRING::from(target), PCWSTR::null(), PCWSTR::null(), SW_SHOWNORMAL) };
 }
 
 /// `MAKEINTRESOURCE(1)`: the icon resource build.rs embeds (assets/OwnWing.ico).

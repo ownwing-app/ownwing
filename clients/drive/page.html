@@ -1,0 +1,89 @@
+<!doctype html>
+<!-- OwnWing Drive's pages in the browser during its sign-in (the loopback address, RFC 8252): OwnWing's
+     brand moment (ownwing-design references/brand-moments.md, apps/auth/web/src/styles.css § brand
+     moments) with its tokens inlined, as a server-rendered OwnWing page does. One file for the Mac
+     (App/BrowserReturn.swift) and Windows (src/signin.rs); each fills the slots in double braces, every
+     text escaped: mark is docs/brand/ownwing-icon.svg, badge is ok, failed or empty, content a form or
+     nothing. -->
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{{title}} · OwnWing Drive</title>
+<style>
+:root {
+  --canvas: oklch(0.925 0.004 300); --shell: oklch(0.962 0.003 300); --surface: oklch(0.996 0.001 300);
+  --surface-2: oklch(0.955 0.003 300); --line: oklch(0.915 0.004 300); --line-strong: oklch(0.86 0.005 300);
+  --ink: oklch(0.2 0.006 285); --ink-2: oklch(0.44 0.008 285); --ink-3: oklch(0.54 0.008 285);
+  --accent: #1068f0; --accent-hover: #0b57cc; --accent-ink: #ffffff; --accent-soft: #e6f0ff;
+  --danger: oklch(0.56 0.2 25); --danger-soft: oklch(0.95 0.035 25);
+  --shadow-tint: 285 10% 20%;
+  --shadow-md: 0 2px 4px hsl(var(--shadow-tint) / 0.04), 0 10px 24px -8px hsl(var(--shadow-tint) / 0.12);
+  --shadow-lg: 0 6px 12px hsl(var(--shadow-tint) / 0.06), 0 28px 60px -12px hsl(var(--shadow-tint) / 0.22);
+  --font: "Geist Variable", "Geist", "Noto Sans Arabic Variable", ui-sans-serif, -apple-system, system-ui, "Segoe UI Variable", "Segoe UI", sans-serif;
+  --r-control: 14px; --r-sheet: 28px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: oklch(0.13 0.004 285); --shell: oklch(0.165 0.004 285); --surface: oklch(0.205 0.005 285);
+    --surface-2: oklch(0.245 0.005 285); --line: oklch(0.285 0.006 285); --line-strong: oklch(0.36 0.007 285);
+    --ink: oklch(0.965 0.002 285); --ink-2: oklch(0.8 0.005 285); --ink-3: oklch(0.68 0.006 285);
+    --accent: #3d8bff; --accent-hover: #6aa6ff; --accent-soft: #14233d;
+    --danger: oklch(0.68 0.19 25); --danger-soft: oklch(0.3 0.08 25);
+    --shadow-tint: 285 20% 2%;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  min-height: 100dvh; display: grid; grid-template-rows: 1fr auto; justify-items: center;
+  padding: 32px 16px 20px; background: var(--canvas); color: var(--ink);
+  font: 16px/1.45 var(--font); -webkit-font-smoothing: antialiased;
+}
+.col {
+  width: min(440px, 100%); align-self: center; display: grid; gap: 20px;
+  padding: 36px 32px 30px; border-radius: var(--r-sheet); background: var(--surface);
+  border: 1px solid color-mix(in oklch, var(--line) 60%, transparent); box-shadow: var(--shadow-lg);
+  animation: rise 420ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+.head { display: grid; justify-items: center; gap: 10px; text-align: center; }
+.tile { position: relative; width: 64px; height: 64px; }
+.tile > svg { width: 64px; height: 64px; border-radius: 15px; display: block; box-shadow: var(--shadow-md); }
+.badge { position: absolute; inset-inline-end: -7px; bottom: -7px; width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center; border: 3px solid var(--surface); color: #fff; }
+.badge svg { width: 13px; height: 13px; }
+.badge.ok { background: var(--accent); }
+.badge.failed { background: var(--danger); }
+.badge:not(.ok):not(.failed), .badge.ok .i-failed, .badge.failed .i-ok { display: none; }
+h1 { margin: 8px 0 0; font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
+.body { margin: 0; color: var(--ink-2); max-width: 340px; }
+form { display: grid; gap: 12px; }
+label { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+input { font: inherit; width: 100%; height: 50px; padding: 0 16px; border-radius: var(--r-control); color: var(--ink);
+  background: var(--surface-2); border: 1px solid transparent; outline: none; }
+input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in oklch, var(--accent) 22%, transparent); }
+button { font: inherit; font-weight: 600; height: 50px; border: 0; border-radius: var(--r-control); cursor: pointer;
+  background: var(--accent); color: var(--accent-ink); transition: background 160ms ease, transform 120ms ease; }
+button:hover { background: var(--accent-hover); }
+button:active { transform: scale(0.98); }
+.problem { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--danger-soft); color: var(--danger); font-size: 14px; }
+.problem:empty { display: none; }
+.foot { text-align: center; font-size: 12.5px; color: var(--ink-3); padding-top: 16px; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .col { animation: none; } }
+@media (max-width: 520px) { body { background: var(--shell); } .col { padding: 28px 20px 24px; box-shadow: var(--shadow-md); } }
+</style>
+</head>
+<body>
+<main class="col">
+  <div class="head">
+    <div class="tile">{{mark}}<span class="badge {{badge}}"><svg class="i-ok" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg><svg class="i-failed" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M8 3.5v5.5M8 12.5v.01"/></svg></span></div>
+    <h1>{{title}}</h1>
+    <p class="body">{{body}}</p>
+  </div>
+  {{content}}
+</main>
+<footer class="foot">{{foot}}</footer>
+</body>
+</html>

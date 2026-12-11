@@ -10,6 +10,7 @@
 23vp5arv	Sækja
 23xlmc5j	Engir hópar enn. Hópur veitir öllum í honum sömu forrit, t.d. "Fjölskylda" með Photos og Files.
 23y3xc3n	frá {ip}
+243iifyg	Þessi Mac er skráð með tækjunum þínum í OwnWing. Útskráning fjarlægir OwnWing úr Finder, ásamt skrám sem það sótti.
 24b32j42	Skrá inn í {app}
 24qpmhem	Gælunafn
 24twuwqm	{count} flokkað
@@ -25,6 +26,7 @@
 27htytfb	Eyddi {what} fyrir fullt og allt
 2aizasbu	Á þessum degi
 2atgkypq	Allra heilagra messa
+2avbaon5	Gera hlé á samstillingu
 2axu4ebl	Fara milli atriða (Shift víkkar valið)
 2b3gw6j5	Breyta töflu
 2b66s4gq	OwnWing skráði þig ekki inn
@@ -206,6 +208,7 @@
 3gkdy7pd	{n} augnablik mynduð oftar en einu sinni. Myndir merktu það besta úr hverju: eftirlæti fyrst, síðan það skarpasta. Pikkaðu á aðra mynd til að geyma hana í staðinn.
 3heaozpa	Takeout ZIP (Keep eingöngu nægir), eða .json fyrir eina glósu.
 3hhj4jc3	Ef þetta varst ekki þú skaltu skrá út í Innskráning og öryggi.
+3hhx64l7	Halda áfram samstillingu
 3hraxwpl	Hún hverfur fyrir alla sem eru í henni. Myndirnar sem fólk bætti við haldast í þeirra eigin bókasöfnum.
 3hwjec7i	Hvert forrit flytur gögn {name} út í möppu á netþjóninum þínum.
 3iguoln2	{count, plural, one {Fyrir ári í dag} other {Fyrir # árum í dag}}
@@ -352,6 +355,7 @@
 4ff7smfo	{lock} og aðgangskóðinn halda OwnWing öruggu í þessum iPhone. Aðgangslyklar, tveggja þrepa kóðar og tæki eru OwnWing-aðgangurinn þinn alls staðar.
 4fm3aymh	Í bið
 4frjykgd	Skipt út {when}
+4fyls6l5	Í Finder sem {username}
 4gmgfubm	Sömu stillingar og Dagatal á vefnum.
 4gojy3ts	Aðgangslyklar eru búnir til í vafra, á {host}.
 4hlzarcs	Nýtt dagatal
@@ -485,6 +489,7 @@
 5h5nyxxn	Listarnir mínir
 5hhbb5v2	Þessi mappa er stýrð af forritinu: opnaðu og sæktu skrárnar hér, breyttu þeim í forritinu.
 5htwk27l	Mappa getur ekki verið inni í sjálfri sér.
+5hw67b3u	Ekki tókst að hlaða upp sumum breytingum, svo OwnWing-mappan helst á þessari tölvu.
 5hxluthc	Allt búið
 5i36tqsb	Breyta hópnum {name}
 5io7auqq	Skráartegund
@@ -578,6 +583,7 @@
 62jtr4do	Ljós eða dökkt stilling er valin einu sinni fyrir hvert forrit, í OwnWing-aðgangnum þínum. Áherslulitur Glósna er appelsínugulur, líka í iPhone.
 62nfdcfv	Símaforrit getur ekki geymt leyndarmál; það notar aðeins PKCE.
 62vks6ce	Opið til {time}. Það læsist sjálfkrafa.
+62vpusxl	Opna með Windows
 632grd7s	Senda
 63b3quai	Afmæliskaka
 63dy4biq	Leitaðu að öllum nöfnum á drifinu þínu, og orðum inni í skjölunum þínum.
@@ -589,6 +595,7 @@
 64wt5y6j	Þessi innskráning rann út
 654p5jia	Sýna hliðarstikuna
 6576bbvr	{n, plural, one {# deiling} other {# deilingar}}
+657xroh4	Þetta eintak af OwnWing Drive getur ekki sett OwnWing í Finder: það var smíðað án app group. Smíðaðu það undirritað með Apple-teyminu þínu.
 65hzt7yx	Afritað {single, select, yes {"{name}"} other {{count, plural, one {# atriði} other {# atriði}}}}: opnaðu möppu og ýttu á ⌘V til að líma
 65ksxyyt	{n} í bið
 662lndea	Kom skemmt
@@ -780,6 +787,7 @@
 7fa3kn4u	Opin í {minutes} mínútur
 7fagtnrk	Gera hlé á {name}
 7faozcjz	Allir á þjóninum þínum, forritin sem hver og einn hefur, og það sem gerðist í OwnWing. Sérhver breyting krefst {unlock} fyrst.
+7fpykesg	Vistfangið sem þú skráir þig inn á í vafra. Vafrinn þinn opnast til innskráningar; síðan birtist OwnWing í hliðarstiku Finder.
 7g5lrbyv	Hlýja
 7git52xx	Þessi tafla er tóm.
 7gj3ivih	Hætt. Ekkert meira var eytt.
@@ -1557,6 +1565,7 @@ euxvwhvu	{time} · {photos}
 evhlkfho	{n} eytt
 ew3zrmqr	Þessi iPhone er ekki með OwnWing lykil ennþá. Skráðu þig inn með aðgangskóðanum einu sinni.
 ew6ktdc3	Sameina {n}
+ewmfs2l2	Sum atriði tókst ekki að samstilla
 ewnkr34y	saga
 ewqkhrx6	Minningar birtast eftir því sem safnið fyllist: ferðir þurfa myndir með stað, augnablik þurfa leitarlíkanið.
 ewrrga6c	Myndir sem líkjast þessari, þær nánustu fyrst.
@@ -1607,6 +1616,7 @@ fco3ytrl	Ekkert bíður. Flokkarinn var viss um allt.
 fd2n2u6t	Tek saman…
 fd7rnjsz	Hópar sem þú býrð til birtast hér.
 fda6jmrb	Forskoðunin sýnir upphafið. Halaðu niður skránni til að sjá allt.
+fddyny4v	OwnWing-mappan verður fjarlægð af þessari tölvu þegar breytingar þínar hafa verið hlaðnar upp, og þessi tölva verður skráð út úr OwnWing.
 fdidlfws	Sleppa
 fdjaaajt	Nýtt
 fdtdl4cf	{place}, {year}
@@ -1856,6 +1866,7 @@ h6oge3ez	Reynir aftur {when}
 h6wztnjb	Enginn
 h7nyaypl	Afturkalla í upprunalega mynd?
 h7rggu4n	Nýr tengiliður
+hae76opa	OwnWing fer úr Finder, ásamt skránum sem það sótti, og þessi Mac er skráður út úr OwnWing.
 haq5p45k	Færa í {folder}
 hascp335	{count, plural, one {# upphleðsla lokið} other {# upphleðslur lokið}}
 hauny26l	{items} á þessum iPhone eru örugg á þjóninum þínum.
@@ -2217,6 +2228,7 @@ jybh3o3q	Önnur tæki
 jyo7b3iv	Möppum sem eru hreiðraðar dýpra en 64 stig var sleppt.
 jypmp4un	Allan daginn
 jyputkoi	Viðburður
+jysq2xdy	Útskráning fjarlægir OwnWing-möppuna af þessari tölvu. Skrárnar þínar haldast í OwnWing.
 jyt5oom4	Ekki á Home, í Minningum eða deilingartenglum. Ýttu til að afturkalla.
 jzj4f6df	Gleyma þessum iPhone í OwnWing Photos?
 jzkfsyhr	Eining
@@ -3260,6 +3272,7 @@ rhptrmxk	{cut, select, yes {{single, select, yes {Færa "{name}" hingað} other 
 ri3bkyhm	Afmæli {name} ({age})
 ri5vkf6w	Skrá inn með {unlock}
 ri6ppk7k	Svarar ekki: {apps}
+ricgzsik	Samstillir…
 ril22hce	Skrár og möppur sem fólk á heimilinu þínu hefur deilt með þér.
 rj2slmkj	Glósur
 rj6iwz76	Reikningar
@@ -3448,6 +3461,7 @@ suw2joio	{reason} (Live Photo {id})
 suwspqjd	Ekki er hægt að opna Files
 sva2dlt5	Ekkert slíkt atriði.
 sva55qv5	Fjarlægja aðgangslykil
+sviguk2z	{name} ({device})
 svkxjsey	Skráð inn með {how}
 svqvjtsc	Tveggja þrepa kóðar eru kveiktir. Innskráning með aðgangskóða biður nú um einn slíkan.
 svwmrc3x	Afrita, klippa og líma í aðra möppu
@@ -3619,6 +3633,7 @@ u75rpstb	mappan er ekki hluti af safninu
 u7jvlmtl	Mexíkó
 u7qqjzt6	Sýna lokið
 u7r4ykja	Greina það
+u7ugb6le	OwnWing er í hliðarstiku Finder undir Staðsetningar. Skrá sækist þegar þú opnar hana og Finder getur fjarlægt niðurhal til að losa pláss. OwnWing Drive heldur Finder uppfærðum meðan það er opið.
 u7vpgrdg	{n, plural, one {# klukkustund áður} other {# klukkustundum áður}}
 ua457olc	Tákn
 uabbnhwh	Ný innskráning á {name}
@@ -3813,6 +3828,7 @@ vpa57vxz	Veldu myndir
 vpcq4m2l	Skráð inn sem
 vpd6tcji	Files
 vpe4gx6p	Texti greindur með OCR: leit finnur orðin.
+vpelba3o	Innskráningu þessarar Mac-tölvu í OwnWing lauk. Skráðu þig inn aftur til að sjá OwnWing í Finder.
 vq333tkk	Falið í safninu
 vqcwfo5e	RAW
 vqf2jz3e	Fjarlægja tíma
@@ -3848,6 +3864,7 @@ vxt4wfei	Sýna eldri
 vyc3lfc3	Bæta við staðsetningu
 vydrnwve	{n, plural, one {# atriði} other {# atriði}}
 vyiufhh4	Fletta út
+vyor3ial	Þú ert skráð(ur) út á þessari tölvu, en ekki náðist samband við OwnWing. Fjarlægðu þessa tölvu í OwnWing › Innskráning og öryggi › Tæki og setur.
 vyqylkaz	Afritun í síma
 vyt5epio	Breytingar sem gerðar eru án tengingar eru geymdar í þessum síma og sendar þegar þjónninn svarar.
 vz33yik2	Færa „{title}“: dragðu það, eða ýttu á Alt og örina upp eða niður

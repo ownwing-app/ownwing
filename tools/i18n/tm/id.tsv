@@ -10,6 +10,7 @@
 23vp5arv	Unduh
 23xlmc5j	Belum ada grup. Grup memberi semua anggotanya aplikasi yang sama, misalnya "Keluarga" dengan Photos dan Files.
 23y3xc3n	dari {ip}
+243iifyg	Mac ini tercantum bersama perangkat Anda di OwnWing. Keluar akan menghapus OwnWing dari Finder, beserta file yang sudah diunduh.
 24b32j42	Masuk ke {app}
 24qpmhem	Nama panggilan
 24twuwqm	{count} diarsipkan
@@ -25,6 +26,7 @@
 27htytfb	{what} dihapus permanen
 2aizasbu	Hari ini
 2atgkypq	Hari Semua Orang Kudus
+2avbaon5	Jeda sinkronisasi
 2axu4ebl	Pindah di antara item (Shift untuk memperluas)
 2b3gw6j5	Edit tabel
 2b66s4gq	OwnWing tidak memasukkan Anda
@@ -206,6 +208,7 @@
 3gkdy7pd	{n} momen dipotret lebih dari sekali. Photos memberi tanda pada yang terbaik dari tiap momen: favorit lebih dulu, lalu yang paling tajam. Ketuk foto lain untuk menyimpannya sebagai gantinya.
 3heaozpa	ZIP Takeout (cukup Keep saja), atau .json dari satu catatan.
 3hhj4jc3	Jika ini bukan Anda, keluarkan sesinya di Masuk & keamanan.
+3hhx64l7	Lanjutkan sinkronisasi
 3hraxwpl	Album ini hilang untuk semua orang di dalamnya. Foto yang ditambahkan orang tetap ada di perpustakaan mereka sendiri.
 3hwjec7i	Setiap aplikasi mengekspor data {name} ke folder di server Anda.
 3iguoln2	{count, plural, other {# tahun lalu hari ini}}
@@ -352,6 +355,7 @@
 4ff7smfo	{lock} dan kode sandi menjaga OwnWing tetap aman di iPhone ini. Passkey, kode dua langkah, dan perangkat adalah akun OwnWing Anda di mana saja.
 4fm3aymh	Dijeda
 4frjykgd	Diganti {when}
+4fyls6l5	Di Finder sebagai {username}
 4gmgfubm	Pengaturan yang sama dengan Kalender di web.
 4gojy3ts	Passkey dibuat di peramban, di {host}.
 4hlzarcs	Kalender Baru
@@ -485,6 +489,7 @@
 5h5nyxxn	Daftar saya
 5hhbb5v2	Folder ini dikelola oleh aplikasinya: buka dan unduh filenya di sini, ubah di aplikasi.
 5htwk27l	Folder tidak dapat berada di dalam dirinya sendiri.
+5hw67b3u	Beberapa perubahan tidak dapat diunggah, sehingga folder OwnWing tetap ada di PC ini.
 5hxluthc	Semua selesai
 5i36tqsb	Ubah grup {name}
 5io7auqq	Jenis file
@@ -578,6 +583,7 @@
 62jtr4do	Mode terang atau gelap diatur sekali untuk setiap aplikasi, di akun OwnWing Anda. Aksen Catatan berwarna oranye, di iPhone juga.
 62nfdcfv	Aplikasi ponsel tidak dapat menyimpan rahasia; hanya menggunakan PKCE.
 62vks6ce	Terbuka hingga {time}. Terkunci sendiri.
+62vpusxl	Buka dengan Windows
 632grd7s	Kirim
 63b3quai	Kue ulang tahun
 63dy4biq	Cari setiap nama di drive-mu, dan kata-kata di dalam dokumenmu.
@@ -589,6 +595,7 @@
 64wt5y6j	Proses masuk ini sudah kedaluwarsa
 654p5jia	Tampilkan bilah sisi
 6576bbvr	{n, plural, other {# berbagi}}
+657xroh4	Salinan OwnWing Drive ini tidak bisa menempatkan OwnWing di Finder: aplikasi ini dibangun tanpa app group. Bangun ulang dengan tanda tangan tim Apple Anda.
 65hzt7yx	Disalin {single, select, yes {"{name}"} other {{count, plural, other {# item}}}}: buka folder dan tekan ⌘V untuk menempel
 65ksxyyt	{n} dijeda
 662lndea	Tiba dalam keadaan rusak
@@ -780,6 +787,7 @@
 7fa3kn4u	Buka selama {minutes} menit
 7fagtnrk	Jeda {name}
 7faozcjz	Semua orang di server Anda, aplikasi yang dimiliki setiap orang, dan yang terjadi di OwnWing. Setiap perubahan meminta {unlock} dulu.
+7fpykesg	Alamat tempat Anda masuk di browser. Browser Anda akan terbuka untuk masuk; setelah itu OwnWing muncul di bilah sisi Finder.
 7g5lrbyv	Kehangatan
 7git52xx	Lembar ini kosong.
 7gj3ivih	Dihentikan. Tidak ada yang dihapus lagi.
@@ -1557,6 +1565,7 @@ euxvwhvu	{time} · {photos}
 evhlkfho	{n} dihapus
 ew3zrmqr	iPhone ini belum punya kunci OwnWing. Masuk sekali dengan kode sandi Anda.
 ew6ktdc3	Gabungkan {n}
+ewmfs2l2	Beberapa item tidak dapat disinkronkan
 ewnkr34y	riwayat
 ewqkhrx6	Kenangan muncul seiring pustaka terisi: perjalanan membutuhkan foto dengan lokasi, momen membutuhkan model pencarian.
 ewrrga6c	Foto yang mirip dengan ini, yang paling dekat lebih dulu.
@@ -1607,6 +1616,7 @@ fco3ytrl	Tidak ada yang menunggu. Pengurut yakin akan semuanya.
 fd2n2u6t	Meringkas…
 fd7rnjsz	Grup yang Anda buat tampil di sini.
 fda6jmrb	Pratinjau menampilkan bagian awal. Unduh berkas untuk melihat semuanya.
+fddyny4v	Folder OwnWing akan dihapus dari PC ini setelah perubahan Anda diunggah, dan PC ini keluar dari OwnWing.
 fdidlfws	Lewati
 fdjaaajt	Baru
 fdtdl4cf	{place}, {year}
@@ -1856,6 +1866,7 @@ h6oge3ez	Mencoba lagi {when}
 h6wztnjb	Tidak ada
 h7nyaypl	Kembalikan ke aslinya?
 h7rggu4n	Kontak Baru
+hae76opa	OwnWing keluar dari Finder, beserta file yang sudah diunduh, dan Mac ini keluar dari OwnWing.
 haq5p45k	Pindahkan ke {folder}
 hascp335	{count, plural, other {# unggahan selesai}}
 hauny26l	{items} di iPhone ini aman di server Anda.
@@ -2217,6 +2228,7 @@ jybh3o3q	Perangkat lain
 jyo7b3iv	Folder yang bersarang lebih dari 64 tingkat tidak disertakan.
 jypmp4un	Sepanjang hari
 jyputkoi	Acara
+jysq2xdy	Keluar akan menghapus folder OwnWing dari PC ini. File Anda tetap ada di OwnWing.
 jyt5oom4	Tidak di Beranda, Kenangan, dan tautan bagikan. Ketuk untuk membatalkan.
 jzj4f6df	Lupakan iPhone ini di OwnWing Photos?
 jzkfsyhr	Unit
@@ -3260,6 +3272,7 @@ rhptrmxk	{cut, select, yes {{single, select, yes {Pindahkan "{name}" ke sini} ot
 ri3bkyhm	Ulang tahun {name} ({age})
 ri5vkf6w	Masuk dengan {unlock}
 ri6ppk7k	Tidak merespons: {apps}
+ricgzsik	Menyinkronkan…
 ril22hce	Berkas dan folder yang dibagikan kepada Anda oleh orang di rumah Anda.
 rj2slmkj	Catatan
 rj6iwz76	Akun
@@ -3448,6 +3461,7 @@ suw2joio	{reason} (Live Photo {id})
 suwspqjd	Files tidak dapat dibuka
 sva2dlt5	Item tidak ditemukan.
 sva55qv5	Hapus kunci sandi
+sviguk2z	{name} ({device})
 svkxjsey	Masuk dengan {how}
 svqvjtsc	Kode dua langkah menyala. Masuk dengan kode sandi sekarang meminta satu.
 svwmrc3x	Salin, potong, dan tempel ke folder lain
@@ -3619,6 +3633,7 @@ u75rpstb	folder itu bukan bagian dari perpustakaan
 u7jvlmtl	Meksiko
 u7qqjzt6	Tampilkan yang Selesai
 u7r4ykja	Deteksi
+u7ugb6le	OwnWing ada di bilah sisi Finder, di bawah Lokasi. File diunduh saat Anda membukanya, dan Finder dapat menghapus unduhan untuk mengosongkan ruang. OwnWing Drive menjaga Finder tetap diperbarui selama aplikasinya terbuka.
 u7vpgrdg	{n, plural, other {# jam sebelumnya}}
 ua457olc	Token
 uabbnhwh	Masuk baru di {name}
@@ -3813,6 +3828,7 @@ vpa57vxz	Pilih foto
 vpcq4m2l	Masuk sebagai
 vpd6tcji	Files
 vpe4gx6p	Teks yang dikenali OCR: pencarian menemukan kata-katanya.
+vpelba3o	Sesi masuk Mac ini ke OwnWing telah berakhir. Masuk lagi untuk melihat OwnWing di Finder.
 vq333tkk	Tersembunyi dari pustaka
 vqcwfo5e	RAW
 vqf2jz3e	Hapus waktu
@@ -3848,6 +3864,7 @@ vxt4wfei	Tampilkan yang lebih lama
 vyc3lfc3	Tambahkan lokasi
 vydrnwve	{n, plural, other {# item}}
 vyiufhh4	Buka lipatan
+vyor3ial	Anda sudah keluar di PC ini, tetapi OwnWing tidak dapat dihubungi. Hapus PC ini di OwnWing › Masuk & keamanan › Perangkat dan sesi.
 vyqylkaz	Cadangan ponsel
 vyt5epio	Perubahan yang dibuat tanpa koneksi disimpan di ponsel ini dan dikirim saat servermu merespons.
 vz33yik2	Pindahkan “{title}”: seret, atau tekan Alt lalu panah atas atau bawah

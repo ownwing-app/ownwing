@@ -10,6 +10,7 @@
 23vp5arv	Descarcă
 23xlmc5j	Niciun grup încă. Un grup le dă tuturor din el aceleași aplicații, de exemplu „Familie” cu Photos și Files.
 23y3xc3n	de la {ip}
+243iifyg	Acest Mac este listat printre dispozitivele dumneavoastră din OwnWing. Deconectarea scoate OwnWing din Finder, împreună cu fișierele descărcate.
 24b32j42	Conectare la {app}
 24qpmhem	Poreclă
 24twuwqm	{count} arhivate
@@ -25,6 +26,7 @@
 27htytfb	{what} șters definitiv
 2aizasbu	De această zi
 2atgkypq	Ziua Tuturor Sfinților
+2avbaon5	Întrerupe sincronizarea
 2axu4ebl	Treci prin elemente (Shift extinde)
 2b3gw6j5	Editează tabelul
 2b66s4gq	OwnWing nu te-a conectat
@@ -206,6 +208,7 @@
 3gkdy7pd	{n} momente fotografiate de mai multe ori. Photos a încadrat cea mai bună din fiecare: mai întâi una preferată, apoi cea mai clară. Atinge altă fotografie ca s-o păstrezi pe aceea.
 3heaozpa	Arhiva ZIP Takeout (ajunge doar Keep), sau fișierul .json al unei notițe.
 3hhj4jc3	Dacă nu ai fost tu, deconectează-l din Autentificare și securitate.
+3hhx64l7	Reia sincronizarea
 3hraxwpl	Dispare pentru toți cei din el. Fotografiile adăugate de oameni rămân în bibliotecile lor.
 3hwjec7i	Fiecare aplicație exportă datele lui {name} într-un dosar de pe serverul tău.
 3iguoln2	{count, plural, one {Acum un an, în această zi} few {Acum # ani, în această zi} other {Acum # de ani, în această zi}}
@@ -352,6 +355,7 @@
 4ff7smfo	{lock} și codul de acces țin OwnWing în siguranță pe acest iPhone. Cheile de acces, codurile în doi pași și dispozitivele fac parte din contul tău OwnWing peste tot.
 4fm3aymh	Suspendat
 4frjykgd	Înlocuit {when}
+4fyls6l5	În Finder ca {username}
 4gmgfubm	Aceleași setări ca Calendar pe web.
 4gojy3ts	Cheile de acces se creează într-un browser, la {host}.
 4hlzarcs	Calendar nou
@@ -485,6 +489,7 @@
 5h5nyxxn	Listele mele
 5hhbb5v2	Acest dosar este gestionat de aplicație: deschide și descarcă fișierele de aici, modifică-le în aplicație.
 5htwk27l	Un dosar nu poate fi pus în el însuși.
+5hw67b3u	Unele modificări nu au putut fi încărcate, așa că folderul OwnWing rămâne pe acest PC.
 5hxluthc	Totul e gata
 5i36tqsb	Modifică grupul {name}
 5io7auqq	Tip de fișier
@@ -578,6 +583,7 @@
 62jtr4do	Modul luminos sau întunecat se setează o dată pentru fiecare aplicație, în contul tău OwnWing. Culoarea de accent a Notițelor este portocalie, și pe iPhone.
 62nfdcfv	O aplicație de telefon nu poate păstra un secret; folosește doar PKCE.
 62vks6ce	Deschis până la {time}. Se blochează singur.
+62vpusxl	Deschide cu Windows
 632grd7s	Trimite
 63b3quai	Tort de ziua de naștere
 63dy4biq	Caută fiecare nume din unitatea ta și cuvintele din documente.
@@ -589,6 +595,7 @@
 64wt5y6j	Conectarea a expirat
 654p5jia	Afișează bara laterală
 6576bbvr	{n, plural, one {# partajare} few {# partajări} other {# de partajări}}
+657xroh4	Această copie OwnWing Drive nu poate pune OwnWing în Finder: a fost compilată fără grupul de aplicații. Compilați-o semnată cu echipa Apple.
 65hzt7yx	{single, select, yes {"{name}"} other {{count, plural, one {# element} few {# elemente} other {# de elemente}}}} copiat: deschide un dosar și apasă ⌘V ca să lipești
 65ksxyyt	{n} suspendate
 662lndea	A sosit deteriorat
@@ -780,6 +787,7 @@
 7fa3kn4u	Deschis pentru {minutes} minute
 7fagtnrk	Pune pe pauză pe {name}
 7faozcjz	Toți cei de pe serverul tău, aplicațiile fiecăruia și ce s-a întâmplat în OwnWing. Fiecare modificare cere mai întâi {unlock}.
+7fpykesg	Adresa la care vă conectați într-un browser. Browserul se deschide pentru conectare; apoi OwnWing apare în bara laterală a Finder.
 7g5lrbyv	Căldură
 7git52xx	Această foaie este goală.
 7gj3ivih	Oprit. Nimic altceva nu a fost șters.
@@ -1557,6 +1565,7 @@ euxvwhvu	{time} · {photos}
 evhlkfho	{n} șterse
 ew3zrmqr	Acest iPhone nu are încă o cheie OwnWing. Conectați-vă o dată cu codul.
 ew6ktdc3	Îmbină {n}
+ewmfs2l2	Unele elemente nu au putut fi sincronizate
 ewnkr34y	istoric
 ewqkhrx6	Amintirile apar pe măsură ce biblioteca se umple: călătoriile au nevoie de fotografii cu un loc, momentele au nevoie de modelul de căutare.
 ewrrga6c	Fotografii care seamănă cu aceasta, cele mai apropiate primele.
@@ -1607,6 +1616,7 @@ fco3ytrl	Nimic în așteptare. Organizatorul a fost sigur de tot.
 fd2n2u6t	Se rezumă…
 fd7rnjsz	Grupurile pe care le creezi apar aici.
 fda6jmrb	Previzualizarea arată începutul. Descarcă fișierul pentru tot.
+fddyny4v	Folderul OwnWing este șters de pe acest PC după ce modificările sunt încărcate, iar acest PC este deconectat din OwnWing.
 fdidlfws	Sari peste
 fdjaaajt	Nou
 fdtdl4cf	{place}, {year}
@@ -1856,6 +1866,7 @@ h6oge3ez	Încearcă din nou {when}
 h6wztnjb	Nimeni
 h7nyaypl	Revii la original?
 h7rggu4n	Contact nou
+hae76opa	OwnWing iese din Finder, împreună cu fișierele descărcate, iar acest Mac este deconectat din OwnWing.
 haq5p45k	Mută în {folder}
 hascp335	{count, plural, one {# încărcare finalizată} few {# încărcări finalizate} other {# de încărcări finalizate}}
 hauny26l	{items} de pe acest iPhone sunt în siguranță pe serverul dumneavoastră.
@@ -2217,6 +2228,7 @@ jybh3o3q	Alte dispozitive
 jyo7b3iv	Dosarele cuibărite mai adânc de 64 de niveluri au fost lăsate afară.
 jypmp4un	Toată ziua
 jyputkoi	Eveniment
+jysq2xdy	Deconectarea șterge folderul OwnWing de pe acest PC. Fișierele dumneavoastră rămân în OwnWing.
 jyt5oom4	În afara Acasă, a Amintirilor și a linkurilor de partajare. Atinge pentru a anula.
 jzj4f6df	Uiți acest iPhone în OwnWing Photos?
 jzkfsyhr	Unitate
@@ -3260,6 +3272,7 @@ rhptrmxk	{cut, select, yes {{single, select, yes {Mută „{name}” aici} other
 ri3bkyhm	Ziua de naștere a lui {name} ({age})
 ri5vkf6w	Autentifică-te cu {unlock}
 ri6ppk7k	Nu răspund: {apps}
+ricgzsik	Se sincronizează…
 ril22hce	Fișiere și dosare pe care persoanele din casa ta le-au partajat cu tine.
 rj2slmkj	Notițe
 rj6iwz76	Conturi
@@ -3448,6 +3461,7 @@ suw2joio	{reason} (Live Photo {id})
 suwspqjd	Files nu se poate deschide
 sva2dlt5	Nu există un astfel de element.
 sva55qv5	Elimină cheia de acces
+sviguk2z	{name} ({device})
 svkxjsey	Conectat cu {how}
 svqvjtsc	Codurile în doi pași sunt active. O conectare cu cod de acces cere acum unul.
 svwmrc3x	Copiază, taie și lipește în alt dosar
@@ -3619,6 +3633,7 @@ u75rpstb	dosarul acesta nu face parte din bibliotecă
 u7jvlmtl	Mexic
 u7qqjzt6	Arată finalizate
 u7r4ykja	Detectează
+u7ugb6le	OwnWing apare în bara laterală a Finder, la Locații. Un fișier se descarcă atunci când îl deschideți, iar Finder poate șterge descărcările pentru a elibera spațiu. OwnWing Drive ține Finder la zi cât timp este deschis.
 u7vpgrdg	{n, plural, one {cu # oră înainte} few {cu # ore înainte} other {cu # de ore înainte}}
 ua457olc	Tokenuri
 uabbnhwh	Autentificare nouă pe {name}
@@ -3813,6 +3828,7 @@ vpa57vxz	Alege fotografii
 vpcq4m2l	Conectat ca
 vpd6tcji	Files
 vpe4gx6p	Text găsit prin OCR: căutarea găsește cuvintele lui.
+vpelba3o	Autentificarea acestui Mac în OwnWing s-a încheiat. Autentifică-te din nou pentru a vedea OwnWing în Finder.
 vq333tkk	Ascunse din bibliotecă
 vqcwfo5e	RAW
 vqf2jz3e	Elimină ora
@@ -3848,6 +3864,7 @@ vxt4wfei	Arată mai vechi
 vyc3lfc3	Adaugă un loc
 vydrnwve	{n, plural, one {# element} few {# elemente} other {# de elemente}}
 vyiufhh4	Extinde
+vyor3ial	Sunteți deconectat pe acest PC, dar OwnWing nu a putut fi contactat. Eliminați acest PC în OwnWing › Conectare și securitate › Dispozitive și sesiuni.
 vyqylkaz	Copie de rezervă a telefonului
 vyt5epio	Modificările făcute fără conexiune se păstrează pe acest telefon și se trimit când răspunde serverul tău.
 vz33yik2	Mută „{title}”: trage-l, sau apasă Alt și săgeata sus sau jos

@@ -14,18 +14,19 @@ use crate::words::t;
 use crate::settings;
 
 const WM_TRAY: u32 = WM_APP + 1;
-const WM_SHOW_SETTINGS: u32 = WM_APP + 2;
+pub const WM_SHOW_SETTINGS: u32 = WM_APP + 2;
 const CLASS: PCWSTR = w!("OwnWingDriveTray");
 
 fn id(item: Item) -> usize {
     match item {
         Item::Status => 1,
         Item::Open => 2,
-        Item::Connect => 3,
-        Item::Disconnect => 4,
-        Item::SignIn => 5,
-        Item::Settings => 6,
-        Item::Quit => 7,
+        Item::OpenWeb => 3,
+        Item::Pause => 4,
+        Item::Resume => 5,
+        Item::SignIn => 6,
+        Item::Settings => 7,
+        Item::Quit => 8,
         Item::Separator => 0,
     }
 }
@@ -34,8 +35,9 @@ fn label(item: Item, status: &str) -> String {
     match item {
         Item::Status => status.to_string(),
         Item::Open => t("drive.menu.open", "Open in File Explorer"),
-        Item::Connect => t("drive.menu.connect", "Connect"),
-        Item::Disconnect => t("drive.menu.disconnect", "Disconnect"),
+        Item::OpenWeb => t("drive.menu.web", "Open Files on the web"),
+        Item::Pause => t("drive.menu.pause", "Pause syncing"),
+        Item::Resume => t("drive.menu.resume", "Resume syncing"),
         Item::SignIn => t("drive.menu.signin", "Sign in…"),
         Item::Settings => t("drive.menu.settings", "Settings…"),
         Item::Quit => t("drive.menu.quit", "Quit OwnWing Drive"),
@@ -44,9 +46,8 @@ fn label(item: Item, status: &str) -> String {
 }
 
 fn show_menu(hwnd: HWND) {
-    app::check_drive();
-    let (settings, status) = app::snapshot();
-    let line = status_line(&status, &settings.username);
+    let (_, status) = app::snapshot();
+    let line = status_line(&status);
     unsafe {
         let Ok(menu) = CreatePopupMenu() else { return };
         for item in menu_items(&status) {
@@ -64,28 +65,26 @@ fn show_menu(hwnd: HWND) {
         let _ = PostMessageW(Some(hwnd), WM_NULL, WPARAM(0), LPARAM(0));
         match cmd {
             c if c == id(Item::Open) => app::open_drive(),
-            c if c == id(Item::Connect) => app::connect(),
-            c if c == id(Item::Disconnect) => app::disconnect(),
+            c if c == id(Item::OpenWeb) => app::open_web(),
+            c if c == id(Item::Pause) => app::set_paused(true),
+            c if c == id(Item::Resume) => app::set_paused(false),
             c if c == id(Item::SignIn) => app::sign_in(),
             c if c == id(Item::Settings) => settings::show(),
-            c if c == id(Item::Quit) => {
-                app::quit();
-                PostQuitMessage(0);
-            }
+            c if c == id(Item::Quit) => PostQuitMessage(0),
             _ => {}
         }
     }
 }
 
 fn icon_data(hwnd: HWND) -> NOTIFYICONDATAW {
-    let (settings, status) = app::snapshot();
+    let (_, status) = app::snapshot();
     let mut nid = NOTIFYICONDATAW { cbSize: std::mem::size_of::<NOTIFYICONDATAW>() as u32, hWnd: hwnd, uID: 1, uFlags: NIF_ICON | NIF_MESSAGE | NIF_TIP, uCallbackMessage: WM_TRAY, ..Default::default() };
     unsafe {
         let module = GetModuleHandleW(None).unwrap_or_default();
         let small = LoadImageW(Some(module.into()), crate::winutil::icon_resource(), IMAGE_ICON, GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON), LR_DEFAULTCOLOR);
         nid.hIcon = small.map(|h| HICON(h.0)).or_else(|_| LoadIconW(None, IDI_APPLICATION)).unwrap_or_default();
     }
-    for (i, c) in tooltip(&status, &settings.username).encode_utf16().take(127).enumerate() {
+    for (i, c) in tooltip(&status).encode_utf16().take(127).enumerate() {
         nid.szTip[i] = c;
     }
     nid
@@ -96,14 +95,8 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: 
     match msg {
         WM_TRAY => {
             match (lparam.0 & 0xffff) as u32 {
-                WM_LBUTTONUP if app::is_connected() => {
-                    app::check_drive();
-                    if app::is_connected() {
-                        app::open_drive();
-                    } else {
-                        show_menu(hwnd);
-                    }
-                }
+                // a click opens the folder (the menu when signed out); a right click is the menu
+                WM_LBUTTONUP if app::is_signed_in() => app::open_drive(),
                 WM_LBUTTONUP | WM_RBUTTONUP => show_menu(hwnd),
                 _ => {}
             }
@@ -163,5 +156,6 @@ pub fn run() {
             DispatchMessageW(&msg);
         }
         let _ = Shell_NotifyIconW(NIM_DELETE, &icon_data(hwnd));
+        app::shutdown();
     }
 }

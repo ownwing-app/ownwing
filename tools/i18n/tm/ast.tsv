@@ -10,6 +10,7 @@
 23vp5arv	Descargar
 23xlmc5j	Entá nun hai grupos. Un grupu da a toos sos miembros les mesmes aplicaciones, como «Familia» con Photos y Files.
 23y3xc3n	desde {ip}
+243iifyg	Esti Mac tá llistáu cola to preseos en OwnWing. Al zarrar la sesión, OwnWing sal de Finder, colos ficheros que descargó.
 24b32j42	Inicia sesión en {app}
 24qpmhem	Alcuña
 24twuwqm	{count} clasificaes
@@ -25,6 +26,7 @@
 27htytfb	Borróse {what} definitivamente
 2aizasbu	Esti día
 2atgkypq	Día de Tolos Santos
+2avbaon5	Pausar sincronización
 2axu4ebl	Muévete polos elementos (Shift amplía)
 2b3gw6j5	Editar la tabla
 2b66s4gq	OwnWing nun te inició sesión
@@ -206,6 +208,7 @@
 3gkdy7pd	{n} momentos fotografiaos más d'una vegada. Fotos marcó lo meyor de cada unu: primero un favoritu, dempués la más nidia. Toca otra foto pa caltener esa en cambiu.
 3heaozpa	El ZIP de Takeout (basta con Keep), o el .json d'una nota.
 3hhj4jc3	Si nun fuiste tu, cierra la sesión en Aniciu de sesión y seguridá.
+3hhx64l7	Reanudar sincronización
 3hraxwpl	Desaparez pa toa la xente que tea nél. Les fotos que la xente amestó quédense nes sos bibliotecas.
 3hwjec7i	Cada aplicación esporta los datos de {name} a una carpeta del sirvidor.
 3iguoln2	{count, plural, one {Hai un añu esti día} other {Hai # años esti día}}
@@ -352,6 +355,7 @@
 4ff7smfo	{lock} y el códigu d'accesu mantienen OwnWing seguru n'esti iPhone. Les claves d'accesu, los códigos de dos pasos y los preseos son de la to cuenta d'OwnWing en too sitiu.
 4fm3aymh	Pausada
 4frjykgd	Reemplazada {when}
+4fyls6l5	En Finder como {username}
 4gmgfubm	Los mesmos axustes que Calendariu na web.
 4gojy3ts	Les claves d'accesu faense nun navegador, en {host}.
 4hlzarcs	Calendariu nuevu
@@ -485,6 +489,7 @@
 5h5nyxxn	Les mios llistes
 5hhbb5v2	Esta carpeta la xestiona la so aplicación: abre y descarga los sos ficheros equí, cámbialos na aplicación.
 5htwk27l	Una carpeta nun puede metese dientro de sigo mesma.
+5hw67b3u	Non se pudieron xubir dalgunos cambios, asina que la carpeta OwnWing queda nesti PC.
 5hxluthc	Too fechu
 5i36tqsb	Cambiar el grupu {name}
 5io7auqq	Tipu de ficheru
@@ -578,6 +583,7 @@
 62jtr4do	El mou claru o escuru afítase una vegada pa toles aplicaciones, na cuenta OwnWing. L'accent de Notes ye naranxa, tamién nel iPhone.
 62nfdcfv	Una aplicación de teléfonu nun pue guardar un secretu; usa namái PKCE.
 62vks6ce	Abierta hasta les {time}. Bloquiase por sí sola.
+62vpusxl	Abrir con Windows
 632grd7s	Unviar
 63b3quai	Tarta de cumpleaños
 63dy4biq	Busca cada nome de la to unidá y les pallabres dientro de los documentos.
@@ -589,6 +595,7 @@
 64wt5y6j	Esti inicio de sesión caducó
 654p5jia	Amosar la barra llateral
 6576bbvr	{n, plural, one {# compartición} other {# comparticiones}}
+657xroh4	Esta copia de OwnWing Drive nun puede poner OwnWing en Finder: compilóse ensin el so grupu d'aplicaciones. Compílala firmada col to equipu d'Apple.
 65hzt7yx	Copiáu {single, select, yes {"{name}"} other {{count, plural, one {# elementu} other {# elementos}}}}: abre una carpeta y primi ⌘V pa apegar
 65ksxyyt	{n} pausaes
 662lndea	Llegó dañáu
@@ -780,6 +787,7 @@
 7fa3kn4u	Abrir pa {minutes} minutos
 7fagtnrk	Pausar a {name}
 7faozcjz	Toos nel to sirvidor, les aplicaciones de cada persona, y qué pasó en OwnWing. Cada cambiu pide {unlock} primero.
+7fpykesg	La dirección na que t'identifiques nun restolador. El restolador abre pa identificate; darréu OwnWing apaez nel panel llateral de Finder.
 7g5lrbyv	Calidez
 7git52xx	Esta foja ta vacía.
 7gj3ivih	Detenío. Nun se borró nada más.
@@ -1557,6 +1565,7 @@ euxvwhvu	{time} · {photos}
 evhlkfho	{n} borraes
 ew3zrmqr	Esti iPhone entá nun tien una clave d'OwnWing. Anicia sesión col códigu d'accesu una vez.
 ew6ktdc3	Xunir {n}
+ewmfs2l2	Dalgunos elementos nun se pudieron sincronizar
 ewnkr34y	historial
 ewqkhrx6	Los recuerdos aparecen según se llena la biblioteca: los viaxes precisen semeyes con sitiu, los momentos precisen el modelu de búsqueda.
 ewrrga6c	Fotos que paecen a esta, primero les más paecíes.
@@ -1607,6 +1616,7 @@ fco3ytrl	Nada esperando. El clasificador tuvo seguru de too.
 fd2n2u6t	Resumiendo…
 fd7rnjsz	Equí apaecen los grupos que crees.
 fda6jmrb	La vista previa amuesa namái'l comienzu. Descarga'l ficheru pa velo too.
+fddyny4v	La carpeta OwnWing quítase d'esti PC cuando se xubieren los tos cambios, y esti PC cierra la sesión en OwnWing.
 fdidlfws	Saltar
 fdjaaajt	Nuevo
 fdtdl4cf	{place}, {year}
@@ -1856,6 +1866,7 @@ h6oge3ez	Reintentar {when}
 h6wztnjb	Naide
 h7nyaypl	¿Revertir a la orixinal?
 h7rggu4n	Contautu nuevu
+hae76opa	OwnWing sal de Finder, colos ficheros que descargó, y esti Mac cierra la sesión en OwnWing.
 haq5p45k	Mover a {folder}
 hascp335	{count, plural, one {# xuba completada} other {# xubes completaes}}
 hauny26l	{items} d'esti iPhone tán seguros nel to sirvidor.
@@ -2217,6 +2228,7 @@ jybh3o3q	Otros preseos
 jyo7b3iv	Les carpetes anidaes a más de 64 niveles quedaron fuera.
 jypmp4un	De too el día
 jyputkoi	Evento
+jysq2xdy	Zarrar la sesión quita la carpeta OwnWing d'esti PC. Los tos ficheros siguen en OwnWing.
 jyt5oom4	Quitada d''Inicio, Recuerdos y enllaces compartíos. Calca pa desfacer.
 jzj4f6df	¿Escaecer esti iPhone en OwnWing Photos?
 jzkfsyhr	Unidá
@@ -3260,6 +3272,7 @@ rhptrmxk	{cut, select, yes {{single, select, yes {Mover "{name}" equí} other {M
 ri3bkyhm	El cumpleaños de {name} ({age})
 ri5vkf6w	Inicia sesión con {unlock}
 ri6ppk7k	Nun contesta: {apps}
+ricgzsik	Sincronizando…
 ril22hce	Ficheros y carpetes que la xente de tu casa compartió contigo.
 rj2slmkj	Notes
 rj6iwz76	Cuentes
@@ -3448,6 +3461,7 @@ suw2joio	{reason} (Live Photo {id})
 suwspqjd	Nun se pue abrir Files
 sva2dlt5	Nun esiste esi elementu.
 sva55qv5	Quitar clave d'accesu
+sviguk2z	{name} ({device})
 svkxjsey	Sesión iniciada con {how}
 svqvjtsc	Los códigos de dos pasos tán activos. Un aniciu de sesión con contraseña agora pide uno.
 svwmrc3x	Copia, corta y pega n'otra carpeta
@@ -3619,6 +3633,7 @@ u75rpstb	esa carpeta nun ye parte de la biblioteca
 u7jvlmtl	Méxicu
 u7qqjzt6	Amosar completaos
 u7r4ykja	Deteutar
+u7ugb6le	OwnWing tá nel panel llateral de Finder, en Llocalizaciones. Un ficheru descárgase al abrilu, y Finder puede quitar les descargues pa liberar espaciu. OwnWing Drive mantién Finder al día mientres tea abierta.
 u7vpgrdg	{n, plural, one {# hora antes} other {# hores antes}}
 ua457olc	Tokens
 uabbnhwh	Nuevu aniciu de sesión en {name}
@@ -3813,6 +3828,7 @@ vpa57vxz	Escoyer semeyes
 vpcq4m2l	Sesión iniciada como
 vpd6tcji	Files
 vpe4gx6p	Testu alcontráu por OCR: la búsqueda atopa les sos pallabres.
+vpelba3o	Acabó la sesión d'esti Mac en OwnWing. Volvi a identificate pa ver OwnWing en Finder.
 vq333tkk	Anubrío de la biblioteca
 vqcwfo5e	RAW
 vqf2jz3e	Quitar hora
@@ -3848,6 +3864,7 @@ vxt4wfei	Amosar lo más antiguo
 vyc3lfc3	Amestar un sitiu
 vydrnwve	{n, plural, one {# elementu} other {# elementos}}
 vyiufhh4	Desplegar
+vyor3ial	Cerraste la sesión n'esti PC, pero nun se pudo contactar con OwnWing. Quita esti PC en OwnWing › Inicio de sesión y seguridá › Preseos y sesiones.
 vyqylkaz	Copia nel teléfonu
 vyt5epio	Les ediciones fechas ensin conexón caltiénense nesti teléfonu y unvíense cuando responda'l sirvidor.
 vz33yik2	Mueve “{title}”: arrástralu, o primi Alt y la flecha d'arriba o d'abaxo

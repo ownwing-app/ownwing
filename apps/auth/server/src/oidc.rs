@@ -158,14 +158,6 @@ impl Oidc {
         self.access.lock().unwrap().get(&sha256_hex(token)).filter(|a| a.exp_ms > now).cloned()
     }
 
-    /// Tests: this access token's sign-in as if it were `secs` older.
-    #[cfg(test)]
-    pub fn age(&self, token: &str, secs: i64) {
-        if let Some(a) = self.access.lock().unwrap().get_mut(&sha256_hex(token)) {
-            a.auth_time -= secs;
-        }
-    }
-
     fn drop_where(&self, pick: impl Fn(&Access) -> bool) {
         self.access.lock().unwrap().retain(|_, a| !pick(a));
     }

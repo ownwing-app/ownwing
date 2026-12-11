@@ -7,13 +7,16 @@ import OwnWingCore
 
 final class BrowserReturn: @unchecked Sendable {
     private let listener: NWListener
+    /// The OwnWing the person signs in to, for the page's footnote.
+    private let host: String
     private let queue = DispatchQueue(label: "app.ownwing.drive.loopback")
     private var waiting: CheckedContinuation<URL?, Never>?
     private var done = false
     private var started = false
 
     /// Listens; `port` once ready.
-    init() throws {
+    init(host: String) throws {
+        self.host = host
         let p = NWParameters.tcp
         p.requiredLocalEndpoint = .hostPort(host: "127.0.0.1", port: .any)
         listener = try NWListener(using: p)
@@ -71,7 +74,7 @@ final class BrowserReturn: @unchecked Sendable {
             let port = self.listener.port?.rawValue ?? 0
             if target.hasPrefix("/auth/callback"), let url = URL(string: "http://127.0.0.1:\(port)\(target)") {
                 let ok = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.contains { $0.name == "code" } ?? false
-                self.respond(conn, "200 OK", Self.page(ok: ok)) { self.finish(url) }
+                self.respond(conn, "200 OK", Self.page(ok: ok, host: self.host)) { self.finish(url) }
             } else {
                 self.respond(conn, "404 Not Found", "") {}
             }
@@ -87,21 +90,28 @@ final class BrowserReturn: @unchecked Sendable {
         })
     }
 
-    /// "You're signed in": OwnWing's quiet page, light or dark.
-    static func page(ok: Bool) -> String {
+    /// "You're signed in" (or not) as OwnWing's brand moment: clients/drive/page.html with OwnWing's
+    /// tile, in the person's language, light or dark.
+    static func page(ok: Bool, host: String) -> String {
         let (title, text) = ok
             ? (t("drive.signin.done", "You're signed in"), t("drive.signin.close", "You can close this window. OwnWing Drive is connecting your files."))
             : (t("drive.signin.failed", "Sign-in didn't finish"), t("drive.signin.again", "Close this window and choose Sign in with OwnWing again."))
         func esc(_ s: String) -> String {
-            s.replacingOccurrences(of: "&", with: "&amp;").replacingOccurrences(of: "<", with: "&lt;").replacingOccurrences(of: ">", with: "&gt;")
+            s.replacingOccurrences(of: "&", with: "&amp;").replacingOccurrences(of: "<", with: "&lt;").replacingOccurrences(of: ">", with: "&gt;").replacingOccurrences(of: "\"", with: "&quot;")
+        }
+        func file(_ name: String, _ ext: String) -> String {
+            Bundle.main.url(forResource: name, withExtension: ext).flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? ""
         }
         let lang = I18n.info(I18n.current.code)
-        let dir = lang.rightToLeft ? "rtl" : "ltr"
-        return """
-        <!doctype html><html lang="\(lang.bcp47)" dir="\(dir)"><meta charset=utf-8><meta name=viewport content="width=device-width"><title>OwnWing Drive</title>
-        <style>body{font:16px -apple-system,system-ui,sans-serif;max-width:28rem;margin:5rem auto;padding:0 1rem;color:#1d1d1f;background:#f2f2f7}
-        h1{font-size:22px;font-weight:600}p{color:#6e6e73}@media(prefers-color-scheme:dark){body{background:#000;color:#f5f5f7}p{color:#98989d}}</style>
-        <h1>\(esc(title))</h1><p>\(esc(text))</p></html>
-        """
+        let fill: [(String, String)] = [
+            ("{{lang}}", lang.bcp47), ("{{dir}}", lang.rightToLeft ? "rtl" : "ltr"),
+            ("{{title}}", esc(title)), ("{{body}}", esc(text)), ("{{badge}}", ok ? "ok" : "failed"), ("{{content}}", ""),
+            ("{{foot}}", esc(t("drive.page.foot", "OwnWing · {host} · private to your server", ["host": host]))),
+            ("{{mark}}", file("ownwing-icon", "svg")),
+        ]
+        var page = file("page", "html")
+        if page.isEmpty { return "<!doctype html><meta charset=utf-8><title>OwnWing Drive</title><h1>\(esc(title))</h1><p>\(esc(text))</p>" }
+        for (k, v) in fill { page = page.replacingOccurrences(of: k, with: v) }
+        return page
     }
 }

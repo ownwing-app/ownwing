@@ -10,6 +10,7 @@
 23vp5arv	下载
 23xlmc5j	尚无群组。群组会让其中所有人获得相同的应用，例如给“家庭”同时提供 Photos 和 Files。
 23y3xc3n	来自{ip}
+243iifyg	这台 Mac 已在 OwnWing 中与你的设备列在一起。退出登录会把 OwnWing 连同已下载的文件一起从 Finder 中移除。
 24b32j42	登录 {app}
 24qpmhem	昵称
 24twuwqm	已归档 {count} 项
@@ -25,6 +26,7 @@
 27htytfb	已永久删除 {what}
 2aizasbu	历史上的今天
 2atgkypq	诸圣节
+2avbaon5	暂停同步
 2axu4ebl	在项目之间移动（按住 Shift 扩展选择）
 2b3gw6j5	编辑表格
 2b66s4gq	OwnWing 未能让你登录
@@ -206,6 +208,7 @@
 3gkdy7pd	{n} 个时刻拍摄了多次。照片为每组标出了最佳的：收藏优先，其次是最清晰的。点按另一张照片即可改为保留它。
 3heaozpa	Takeout ZIP（仅 Keep 即可），或单条备忘的 .json 文件。
 3hhj4jc3	如果不是你本人，请在“登录与安全”中将其退出。
+3hhx64l7	继续同步
 3hraxwpl	对相册中的所有人都会消失。大家添加的照片仍保留在各自的图库中。
 3hwjec7i	每个应用都会把 {name} 的数据导出到你服务器上的一个文件夹。
 3iguoln2	{count, plural, other {# 年前的今天}}
@@ -352,6 +355,7 @@
 4ff7smfo	{lock} 和密码会在这台 iPhone 上保护 OwnWing。通行密钥、两步验证码和设备在你的 OwnWing 账户中通用。
 4fm3aymh	已暂停
 4frjykgd	{when} 被替换
+4fyls6l5	在 Finder 中以 {username} 显示
 4gmgfubm	与网页版日历相同的设置。
 4gojy3ts	通行密钥在浏览器中创建，地址为 {host}。
 4hlzarcs	新建日历
@@ -485,6 +489,7 @@
 5h5nyxxn	我的列表
 5hhbb5v2	此文件夹由其应用管理：你可以在此打开和下载其中的文件，如需更改请在应用中操作。
 5htwk27l	文件夹不能放入其自身。
+5hw67b3u	部分更改无法上传，因此 OwnWing 文件夹保留在这台电脑上。
 5hxluthc	全部完成
 5i36tqsb	修改群组 {name}
 5io7auqq	文件类型
@@ -578,6 +583,7 @@
 62jtr4do	浅色或深色模式在你的 OwnWing 账户中为所有应用统一设置一次。备忘的强调色为橙色，iPhone 上也是如此。
 62nfdcfv	手机应用无法保存密钥；仅使用 PKCE。
 62vks6ce	开放至 {time}。将自动锁定。
+62vpusxl	用 Windows 打开
 632grd7s	发送
 63b3quai	生日蛋糕
 63dy4biq	搜索你云盘中的每个名称，以及文档内的文字。
@@ -589,6 +595,7 @@
 64wt5y6j	此次登录已过期
 654p5jia	显示侧边栏
 6576bbvr	{n, plural, other {# 项共享}}
+657xroh4	这个 OwnWing Drive 副本无法把 OwnWing 放进 Finder：它构建时没有应用组。请用你的 Apple 开发团队签名后重新构建。
 65hzt7yx	已复制{single, select, yes {“{name}”} other {{count, plural, other {# 项}}}}：打开一个文件夹并按 ⌘V 粘贴
 65ksxyyt	{n}个已暂停
 662lndea	到达时已损坏
@@ -780,6 +787,7 @@
 7fa3kn4u	打开 {minutes} 分钟
 7fagtnrk	暂停 {name}
 7faozcjz	服务器上的每个人、每个人使用的应用，以及 OwnWing 上发生的事情。每项更改都需要先通过 {unlock} 验证。
+7fpykesg	你在浏览器中登录时使用的地址。浏览器会打开以完成登录；之后 OwnWing 会出现在 Finder 边栏中。
 7g5lrbyv	色温
 7git52xx	此表格为空。
 7gj3ivih	已停止。没有再删除任何内容。
@@ -1557,6 +1565,7 @@ euxvwhvu	{time} · {photos}
 evhlkfho	已删除 {n}
 ew3zrmqr	此 iPhone 还没有 OwnWing 密钥。请先用密码登录一次。
 ew6ktdc3	合并 {n}
+ewmfs2l2	部分项目无法同步
 ewnkr34y	历史记录
 ewqkhrx6	随着资料库内容增多，回忆会出现：旅行需要带地点的照片，时刻需要搜索模型。
 ewrrga6c	与此相似的照片，最接近的排在前面。
@@ -1607,6 +1616,7 @@ fco3ytrl	没有待处理项。分拣器对所有内容都很确定。
 fd2n2u6t	正在生成摘要…
 fd7rnjsz	你创建的群组会显示在这里。
 fda6jmrb	预览仅显示开头。下载文件以查看全部内容。
+fddyny4v	你的更改上传完成后，OwnWing 文件夹将从这台电脑中移除，并且这台电脑将退出 OwnWing 登录。
 fdidlfws	跳过
 fdjaaajt	新建
 fdtdl4cf	{place}，{year}
@@ -1856,6 +1866,7 @@ h6oge3ez	{when} 再次尝试
 h6wztnjb	无
 h7nyaypl	还原为原始版本？
 h7rggu4n	新建联系人
+hae76opa	OwnWing 将连同已下载的文件一起从 Finder 中移除，并且这台 Mac 已退出 OwnWing 登录。
 haq5p45k	移动到 {folder}
 hascp335	{count, plural, other {# 个上传已完成}}
 hauny26l	此 iPhone 上的 {items} 已安全保存在您的服务器上。
@@ -2217,6 +2228,7 @@ jybh3o3q	其他设备
 jyo7b3iv	嵌套超过 64 层的文件夹已被略过。
 jypmp4un	全天
 jyputkoi	事件
+jysq2xdy	退出登录会从这台电脑中移除 OwnWing 文件夹。你的文件仍保留在 OwnWing 中。
 jyt5oom4	已不在主页、回忆和分享链接中显示。点按可撤销。
 jzj4f6df	在 OwnWing Photos 中忘记此 iPhone？
 jzkfsyhr	单位
@@ -3260,6 +3272,7 @@ rhptrmxk	{cut, select, yes {{single, select, yes {将“{name}”移动到此处
 ri3bkyhm	{name}的生日（{age}）
 ri5vkf6w	使用 {unlock} 登录
 ri6ppk7k	无应答：{apps}
+ricgzsik	同步中…
 ril22hce	家中成员与你共享的文件和文件夹。
 rj2slmkj	备忘
 rj6iwz76	账户
@@ -3448,6 +3461,7 @@ suw2joio	{reason}（实况照片 {id}）
 suwspqjd	无法打开 Files
 sva2dlt5	没有此项目。
 sva55qv5	移除通行密钥
+sviguk2z	{name} ({device})
 svkxjsey	通过{how}登录
 svqvjtsc	两步验证码已开启。密码登录现在需要输入一个验证码。
 svwmrc3x	在另一个文件夹中复制、剪切和粘贴
@@ -3619,6 +3633,7 @@ u75rpstb	该文件夹不属于资料库
 u7jvlmtl	墨西哥
 u7qqjzt6	显示已完成
 u7r4ykja	自动识别
+u7ugb6le	OwnWing 位于 Finder 边栏的“位置”下。打开文件时会下载它，Finder 可能会删除下载内容以释放空间。OwnWing Drive 运行时会让 Finder 保持最新。
 u7vpgrdg	{n, plural, other {提前 # 小时}}
 ua457olc	令牌
 uabbnhwh	{name} 上有新的登录
@@ -3813,6 +3828,7 @@ vpa57vxz	选择照片
 vpcq4m2l	登录身份
 vpd6tcji	Files
 vpe4gx6p	通过 OCR 识别的文字：搜索可找到其中的字词。
+vpelba3o	此 Mac 的 OwnWing 登录已结束。请重新登录，以便在 Finder 中看到 OwnWing。
 vq333tkk	已从图库隐藏
 vqcwfo5e	RAW
 vqf2jz3e	移除时间
@@ -3848,6 +3864,7 @@ vxt4wfei	显示更早的
 vyc3lfc3	添加地点
 vydrnwve	{n, plural, other {# 项}}
 vyiufhh4	展开
+vyor3ial	你已在这台电脑上退出登录，但无法连接到 OwnWing。请在 OwnWing › 登录与安全 › 设备和会话中移除这台电脑。
 vyqylkaz	手机备份
 vyt5epio	无连接时所做的编辑会保存在此手机上，并在服务器响应时发送。
 vz33yik2	移动“{title}”：拖动它，或按住 Alt 并按上箭头或下箭头

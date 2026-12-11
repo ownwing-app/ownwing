@@ -10,6 +10,7 @@
 23vp5arv	Laden
 23xlmc5j	Noch keine Gruppen. Eine Gruppe gibt allen darin dieselben Apps, z. B. „Familie“ mit Photos und Files.
 23y3xc3n	von {ip}
+243iifyg	Dieser Mac ist in OwnWing bei deinen Geräten aufgeführt. Wenn du dich abmeldest, wird OwnWing samt den heruntergeladenen Dateien aus dem Finder entfernt.
 24b32j42	Bei {app} anmelden
 24qpmhem	Spitzname
 24twuwqm	{count} eingeordnet
@@ -25,6 +26,7 @@
 27htytfb	{what} endgültig gelöscht
 2aizasbu	An diesem Tag
 2atgkypq	Allerheiligen
+2avbaon5	Synchronisierung pausieren
 2axu4ebl	Durch die Objekte navigieren (Umschalt erweitert)
 2b3gw6j5	Tabelle bearbeiten
 2b66s4gq	OwnWing hat dich nicht angemeldet
@@ -206,6 +208,7 @@
 3gkdy7pd	{n} Momente mehrfach aufgenommen. Photos hat das beste jedes Moments markiert: zuerst ein Favorit, dann das schärfste. Tippe auf ein anderes Foto, um es stattdessen zu behalten.
 3heaozpa	Das Takeout-ZIP (nur Keep reicht), oder die .json einer Notiz.
 3hhj4jc3	Warst du das nicht, melde dich unter Anmeldung & Sicherheit ab.
+3hhx64l7	Synchronisierung fortsetzen
 3hraxwpl	Es verschwindet für alle darin. Die Fotos, die Personen hinzugefügt haben, bleiben in ihren eigenen Bibliotheken.
 3hwjec7i	Jede App exportiert die Daten von {name} in einen Ordner auf deinem Server.
 3iguoln2	{count, plural, one {Heute vor einem Jahr} other {Heute vor # Jahren}}
@@ -352,6 +355,7 @@
 4ff7smfo	{lock} und der Code schützen OwnWing auf diesem iPhone. Passkeys, Zwei-Faktor-Codes und Geräte gehören überall zu deinem OwnWing-Konto.
 4fm3aymh	Pausiert
 4frjykgd	Ersetzt {when}
+4fyls6l5	Im Finder als {username}
 4gmgfubm	Dieselben Einstellungen wie Kalender im Web.
 4gojy3ts	Passkeys werden in einem Browser erstellt, unter {host}.
 4hlzarcs	Neuer Kalender
@@ -485,6 +489,7 @@
 5h5nyxxn	Meine Listen
 5hhbb5v2	Dieser Ordner wird von der App verwaltet: Öffne und lade seine Dateien hier herunter, ändere sie in der App.
 5htwk27l	Ein Ordner kann nicht in sich selbst liegen.
+5hw67b3u	Einige Änderungen konnten nicht hochgeladen werden, daher bleibt der OwnWing-Ordner auf diesem PC.
 5hxluthc	Alles erledigt
 5i36tqsb	Gruppe {name} ändern
 5io7auqq	Dateityp
@@ -578,6 +583,7 @@
 62jtr4do	Hell oder dunkel wird einmal für alle Apps in deinem OwnWing-Konto festgelegt. Die Akzentfarbe von Notes ist Orange, auch auf dem iPhone.
 62nfdcfv	Eine Handy-App kann kein Geheimnis bewahren; sie verwendet nur PKCE.
 62vks6ce	Offen bis {time}. Sie sperrt sich von selbst.
+62vpusxl	Mit Windows öffnen
 632grd7s	Senden
 63b3quai	Geburtstagstorte
 63dy4biq	Durchsuche alle Namen in deinem Laufwerk und die Wörter in deinen Dokumenten.
@@ -589,6 +595,7 @@
 64wt5y6j	Diese Anmeldung ist abgelaufen
 654p5jia	Seitenleiste einblenden
 6576bbvr	{n, plural, one {# Freigabe} other {# Freigaben}}
+657xroh4	Diese Kopie von OwnWing Drive kann OwnWing nicht in den Finder einbinden: Sie wurde ohne ihre App-Gruppe erstellt. Erstelle sie mit deinem Apple-Team signiert.
 65hzt7yx	Kopiert {single, select, yes {"{name}"} other {{count, plural, one {# Objekt} other {# Objekte}}}}: Öffne einen Ordner und drück ⌘V zum Einfügen
 65ksxyyt	{n} pausiert
 662lndea	Beschädigt angekommen
@@ -780,6 +787,7 @@
 7fa3kn4u	Für {minutes} Minuten geöffnet
 7fagtnrk	{name} pausieren
 7faozcjz	Alle auf deinem Server, die Apps jeder Person und was bei OwnWing passiert ist. Jede Änderung verlangt zuerst {unlock}.
+7fpykesg	Die Adresse, unter der du dich im Browser anmeldest. Dein Browser öffnet sich zur Anmeldung; danach erscheint OwnWing in der Finder-Seitenleiste.
 7g5lrbyv	Wärme
 7git52xx	Dieses Blatt ist leer.
 7gj3ivih	Gestoppt. Es wurde nichts weiter gelöscht.
@@ -1557,6 +1565,7 @@ euxvwhvu	{time} · {photos}
 evhlkfho	{n} gelöscht
 ew3zrmqr	Dieses iPhone hat noch keinen OwnWing-Schlüssel. Melde dich einmal mit deinem Passcode an.
 ew6ktdc3	{n} zusammenführen
+ewmfs2l2	Einige Elemente konnten nicht synchronisiert werden
 ewnkr34y	Verlauf
 ewqkhrx6	Erinnerungen erscheinen, wenn die Mediathek wächst: Reisen brauchen Fotos mit einem Ort, Momente brauchen das Suchmodell.
 ewrrga6c	Fotos, die diesem ähneln, die nächsten zuerst.
@@ -1607,6 +1616,7 @@ fco3ytrl	Nichts wartet. Der Sortierer war sich bei allem sicher.
 fd2n2u6t	Wird zusammengefasst…
 fd7rnjsz	Gruppen, die du erstellst, erscheinen hier.
 fda6jmrb	Die Vorschau zeigt den Anfang. Lade die Datei für alles herunter.
+fddyny4v	Der OwnWing-Ordner wird von diesem PC entfernt, sobald deine Änderungen hochgeladen sind, und dieser PC wird von OwnWing abgemeldet.
 fdidlfws	Überspringen
 fdjaaajt	Neu
 fdtdl4cf	{place}, {year}
@@ -1856,6 +1866,7 @@ h6oge3ez	Neuer Versuch {when}
 h6wztnjb	Niemand
 h7nyaypl	Auf das Original zurücksetzen?
 h7rggu4n	Neuer Kontakt
+hae76opa	OwnWing verlässt den Finder samt den heruntergeladenen Dateien, und dieser Mac wird von OwnWing abgemeldet.
 haq5p45k	In {folder} verschieben
 hascp335	{count, plural, one {# Upload abgeschlossen} other {# Uploads abgeschlossen}}
 hauny26l	{items} auf diesem iPhone sind auf deinem Server sicher.
@@ -2217,6 +2228,7 @@ jybh3o3q	Andere Geräte
 jyo7b3iv	Ordner, die mehr als 64 Ebenen tief verschachtelt sind, wurden ausgelassen.
 jypmp4un	Ganztägig
 jyputkoi	Termin
+jysq2xdy	Beim Abmelden wird der OwnWing-Ordner von diesem PC entfernt. Deine Dateien bleiben in OwnWing.
 jyt5oom4	Aus Home, Erinnerungen und Freigabelinks entfernt. Zum Rückgängigmachen tippen.
 jzj4f6df	Dieses iPhone in OwnWing Photos vergessen?
 jzkfsyhr	Einheit
@@ -3260,6 +3272,7 @@ rhptrmxk	{cut, select, yes {{single, select, yes {"{name}" hier verschieben} oth
 ri3bkyhm	{name}s Geburtstag ({age})
 ri5vkf6w	Mit {unlock} anmelden
 ri6ppk7k	Keine Antwort: {apps}
+ricgzsik	Synchronisiere…
 ril22hce	Files und Ordner, die Personen in deinem Zuhause mit dir geteilt haben.
 rj2slmkj	Notizen
 rj6iwz76	Konten
@@ -3448,6 +3461,7 @@ suw2joio	{reason} (Live-Foto {id})
 suwspqjd	Files kann nicht geöffnet werden
 sva2dlt5	Es gibt kein solches Objekt.
 sva55qv5	Passkey entfernen
+sviguk2z	{name} ({device})
 svkxjsey	Angemeldet mit {how}
 svqvjtsc	Zwei-Schritt-Codes sind an. Eine Anmeldung mit Passcode fragt jetzt nach einem.
 svwmrc3x	Kopieren, ausschneiden und in einen anderen Ordner einfügen
@@ -3619,6 +3633,7 @@ u75rpstb	dieser Ordner gehört nicht zur Mediathek
 u7jvlmtl	Mexiko
 u7qqjzt6	Erledigte anzeigen
 u7r4ykja	Erkennen
+u7ugb6le	OwnWing findest du in der Finder-Seitenleiste unter Orte. Eine Datei wird beim Öffnen heruntergeladen, und der Finder kann Downloads entfernen, um Speicherplatz freizugeben. OwnWing Drive hält den Finder aktuell, solange es geöffnet ist.
 u7vpgrdg	{n, plural, one {# Stunde vorher} other {# Stunden vorher}}
 ua457olc	Token
 uabbnhwh	Neue Anmeldung bei {name}
@@ -3813,6 +3828,7 @@ vpa57vxz	Fotos auswählen
 vpcq4m2l	Angemeldet als
 vpd6tcji	Files
 vpe4gx6p	Per OCR gefundener Text: Die Suche findet seine Wörter.
+vpelba3o	Die Anmeldung dieses Macs bei OwnWing ist abgelaufen. Melde dich erneut an, um OwnWing im Finder zu sehen.
 vq333tkk	In der Mediathek ausgeblendet
 vqcwfo5e	RAW
 vqf2jz3e	Uhrzeit entfernen
@@ -3848,6 +3864,7 @@ vxt4wfei	Ältere anzeigen
 vyc3lfc3	Ort hinzufügen
 vydrnwve	{n, plural, one {# Element} other {# Elemente}}
 vyiufhh4	Ausklappen
+vyor3ial	Du bist auf diesem PC abgemeldet, aber OwnWing war nicht erreichbar. Entferne diesen PC in OwnWing › Anmeldung & Sicherheit › Geräte und Sitzungen.
 vyqylkaz	Sicherung vom Telefon
 vyt5epio	Änderungen ohne Verbindung bleiben auf diesem Telefon und werden gesendet, sobald dein Server antwortet.
 vz33yik2	“{title}” verschieben: ziehen oder Alt und den Pfeil nach oben oder unten drücken

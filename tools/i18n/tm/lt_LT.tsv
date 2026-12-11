@@ -10,6 +10,7 @@
 23vp5arv	Atsisiųsti
 23xlmc5j	Grupių dar nėra. Grupė suteikia visiems joje tas pačias programėles, pvz., „Šeima“ su Photos ir Files.
 23y3xc3n	iš {ip}
+243iifyg	Šis Mac įtrauktas į jūsų įrenginius OwnWing. Atsijungus OwnWing pašalinamas iš Finder kartu su atsisiųstais failais.
 24b32j42	Prisijungti prie {app}
 24qpmhem	Slapyvardis
 24twuwqm	{count} surūšiuota
@@ -25,6 +26,7 @@
 27htytfb	Visam laikui ištrinta {what}
 2aizasbu	Šią dieną
 2atgkypq	Visų Šventųjų diena
+2avbaon5	Sustabdyti sinchronizavimą
 2axu4ebl	Judėti per elementus (Shift išplečia)
 2b3gw6j5	Redaguoti lentelę
 2b66s4gq	OwnWing neprisijungė jūsų
@@ -206,6 +208,7 @@
 3gkdy7pd	{n} akimirkos nufotografuotos daugiau nei vieną kartą. Photos apibrėžė geriausią iš kiekvienos: pirmiausia mėgstamiausią, po to ryškiausią. Palieskite kitą nuotrauką, kad vietoj jos ją paliktumėte.
 3heaozpa	Takeout ZIP (pakanka tik Keep), arba vienos pastabos .json.
 3hhj4jc3	Jei tai nebuvote jūs, atsijunkite skiltyje Prisijungimas ir saugumas.
+3hhx64l7	Tęsti sinchronizavimą
 3hraxwpl	Jis dingsta visiems jame. Žmonių pridėtos nuotraukos lieka jų pačių bibliotekose.
 3hwjec7i	Kiekviena programa eksportuoja {name} duomenis į aplanką jūsų serveryje.
 3iguoln2	{count, plural, one {Prieš metus šią dieną} few {Prieš # metus šią dieną} other {Prieš # metų šią dieną}}
@@ -352,6 +355,7 @@
 4ff7smfo	{lock} ir prieigos kodas saugo OwnWing šiame iPhone. Passkey, dviejų žingsnių kodai ir įrenginiai yra jūsų OwnWing paskyra visur.
 4fm3aymh	Sustabdyta
 4frjykgd	Pakeista {when}
+4fyls6l5	Finder kaip {username}
 4gmgfubm	Tie patys nustatymai kaip tinklalapio kalendoriuje.
 4gojy3ts	Slaptažodžių raktai kuriami naršyklėje, adresu {host}.
 4hlzarcs	Naujas kalendorius
@@ -485,6 +489,7 @@
 5h5nyxxn	Mano sąrašai
 5hhbb5v2	Šį aplanką tvarko jo programėlė: čia atidarykite ir atsisiųskite failus, keiskite juos programėlėje.
 5htwk27l	Aplanko negalima įdėti į jį patį.
+5hw67b3u	Kai kurių pakeitimų nepavyko įkelti, todėl OwnWing aplankas lieka šiame kompiuteryje.
 5hxluthc	Viskas atlikta
 5i36tqsb	Keisti grupę {name}
 5io7auqq	Failo tipas
@@ -578,6 +583,7 @@
 62jtr4do	Šviesi ar tamsi tema nustatoma kartą visoms programoms, jūsų OwnWing paskyroje. Notes akcentinė spalva yra oranžinė, taip pat iPhone.
 62nfdcfv	Telefono programa negali saugoti paslapties; ji naudoja tik PKCE.
 62vks6ce	Atidaryta iki {time}. Užsirakina savaime.
+62vpusxl	Atidaryti naudojant Windows
 632grd7s	Siųsti
 63b3quai	Gimtadienio tortas
 63dy4biq	Ieškokite visų pavadinimų diske ir žodžių jūsų dokumentuose.
@@ -589,6 +595,7 @@
 64wt5y6j	Šio prisijungimo galiojimas baigėsi
 654p5jia	Rodyti šoninę juostą
 6576bbvr	{n, plural, one {# bendrinimas} few {# bendrinimai} other {# bendrinimų}}
+657xroh4	Ši OwnWing Drive kopija negali įdėti OwnWing į Finder: ji sukurta be programos grupės. Sukurkite ją pasirašytą savo Apple komanda.
 65hzt7yx	Nukopijuota {single, select, yes {"{name}"} other {{count, plural, one {# elementas} few {# elementai} other {# elementų}}}}: atidarykite aplanką ir paspauskite ⌘V įklijuoti
 65ksxyyt	{n} sustabdyta
 662lndea	Atkeliavo sugadinta
@@ -780,6 +787,7 @@
 7fa3kn4u	Atidaryti {minutes} min.
 7fagtnrk	Sustabdyti {name}
 7faozcjz	Visi jūsų serveryje, kiekvieno asmens programos ir tai, kas nutiko OwnWing. Kiekvienas pakeitimas pirmiausia reikalauja {unlock}.
+7fpykesg	Adresas, kuriuo prisijungiate naršyklėje. Naršyklė atsidaro prisijungti; tada OwnWing pasirodo Finder šoninėje juostoje.
 7g5lrbyv	Šiltumas
 7git52xx	Ši lentelė tuščia.
 7gj3ivih	Sustabdyta. Daugiau nieko nebuvo ištrinta.
@@ -1557,6 +1565,7 @@ euxvwhvu	{time} · {photos}
 evhlkfho	Ištrinta: {n}
 ew3zrmqr	Šis iPhone dar neturi OwnWing rakto. Prisijunkite vieną kartą su prieigos kodu.
 ew6ktdc3	Sujungti {n}
+ewmfs2l2	Kai kurių elementų nepavyko sinchronizuoti
 ewnkr34y	istorija
 ewqkhrx6	Prisiminimai atsiranda, kai biblioteka pildosi: kelionėms reikia nuotraukų su vieta, akimirkoms – paieškos modelio.
 ewrrga6c	Nuotraukos, panašios į šią, pirmiausia artimiausios.
@@ -1607,6 +1616,7 @@ fco3ytrl	Nieko nelaukia. Rūšiuotojas viskuo buvo tikras.
 fd2n2u6t	Apibendrinama…
 fd7rnjsz	Jūsų sukurtos grupės rodomos čia.
 fda6jmrb	Peržiūroje rodomas tik pradžia. Atsisiųskite failą, kad matytumėte visą.
+fddyny4v	Kai pakeitimai bus įkelti, OwnWing aplankas bus pašalintas iš šio kompiuterio, o šis kompiuteris atsijungs nuo OwnWing.
 fdidlfws	Praleisti
 fdjaaajt	Sukurti
 fdtdl4cf	{place}, {year}
@@ -1856,6 +1866,7 @@ h6oge3ez	Bandys dar kartą {when}
 h6wztnjb	Niekas
 h7nyaypl	Grąžinti originalą?
 h7rggu4n	Naujas kontaktas
+hae76opa	OwnWing pasitraukia iš Finder kartu su atsisiųstais failais, o šis Mac atsijungia nuo OwnWing.
 haq5p45k	Perkelti į {folder}
 hascp335	{count, plural, one {# įkėlimas baigtas} few {# įkėlimai baigti} other {# įkėlimų baigta}}
 hauny26l	{items} šiame iPhone saugiai laikomi jūsų serveryje.
@@ -2217,6 +2228,7 @@ jybh3o3q	Kiti įrenginiai
 jyo7b3iv	Aplankai, įdėti giliau nei 64 lygiais, neįtraukti.
 jypmp4un	Visą dieną
 jyputkoi	Renginys
+jysq2xdy	Atsijungus OwnWing aplankas pašalinamas iš šio kompiuterio. Jūsų failai lieka OwnWing.
 jyt5oom4	Nerodoma Pradžioje, Prisiminimuose ir bendrinimo nuorodose. Bakstelėkite, kad anuliuotumėte.
 jzj4f6df	Pamiršti šį iPhone OwnWing Photos?
 jzkfsyhr	Vienetas
@@ -3260,6 +3272,7 @@ rhptrmxk	{cut, select, yes {{single, select, yes {Perkelti "{name}" čia} other 
 ri3bkyhm	{name} gimtadienis ({age})
 ri5vkf6w	Prisijungti su {unlock}
 ri6ppk7k	Neatsako: {apps}
+ricgzsik	Sinchronizuojama…
 ril22hce	Failai ir aplankai, kuriuos su jumis bendrino žmonės jūsų namuose.
 rj2slmkj	Pastabos
 rj6iwz76	Paskyros
@@ -3448,6 +3461,7 @@ suw2joio	{reason} (Live Photo {id})
 suwspqjd	Files negali atidaryti
 sva2dlt5	Tokio elemento nėra.
 sva55qv5	Pašalinti prieigos raktą
+sviguk2z	{name} ({device})
 svkxjsey	Prisijungta naudojant {how}
 svqvjtsc	Dviejų žingsnių kodai įjungti. Prisijungiant prieigos kodu dabar reikės vieno.
 svwmrc3x	Kopijuoti, iškirpti ir įklijuoti į kitą aplanką
@@ -3619,6 +3633,7 @@ u75rpstb	tas aplankas nėra bibliotekos dalis
 u7jvlmtl	Meksika
 u7qqjzt6	Rodyti atliktus
 u7r4ykja	Aptikti
+u7ugb6le	OwnWing yra Finder šoninėje juostoje, skiltyje Vietos. Failas atsisiunčiamas, kai jį atidarote, o Finder gali pašalinti atsisiųstus failus, kad atlaisvintų vietos. OwnWing Drive, kol veikia, palaiko Finder atnaujintą.
 u7vpgrdg	{n, plural, one {prieš # valandą} few {prieš # valandas} other {prieš # valandų}}
 ua457olc	Žetonai
 uabbnhwh	Naujas prisijungimas: {name}
@@ -3813,6 +3828,7 @@ vpa57vxz	Pasirinkti nuotraukas
 vpcq4m2l	Prisijungta kaip
 vpd6tcji	Files
 vpe4gx6p	Tekstas rastas OCR: paieška randa jo žodžius.
+vpelba3o	Šio Mac prisijungimas prie OwnWing baigėsi. Prisijunkite iš naujo, kad OwnWing būtų rodomas Finder.
 vq333tkk	Paslėpta iš bibliotekos
 vqcwfo5e	RAW
 vqf2jz3e	Pašalinti laiką
@@ -3848,6 +3864,7 @@ vxt4wfei	Rodyti senesnius
 vyc3lfc3	Pridėti vietą
 vydrnwve	{n, plural, one {# elementas} few {# elementai} other {# elementų}}
 vyiufhh4	Išskleisti
+vyor3ial	Šiame kompiuteryje esate atsijungę, bet OwnWing nepavyko pasiekti. Pašalinkite šį kompiuterį OwnWing › Prisijungimas ir sauga › Įrenginiai ir sesijos.
 vyqylkaz	Telefono atsarginė kopija
 vyt5epio	Be ryšio atlikti pakeitimai saugomi šiame telefone ir siunčiami, kai serveris atsako.
 vz33yik2	Perkelti „{title}“: vilkite jį arba paspauskite Alt ir rodyklę aukštyn ar žemyn

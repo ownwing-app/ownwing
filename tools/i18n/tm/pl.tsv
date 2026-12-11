@@ -10,6 +10,7 @@
 23vp5arv	Pobierz
 23xlmc5j	Brak grup. Grupa daje wszystkim w niej te same aplikacje, na przykład „Rodzina" z Photos i Files.
 23y3xc3n	z {ip}
+243iifyg	Ten Mac jest na liście Twoich urządzeń w OwnWing. Wylogowanie usuwa OwnWing z Findera wraz z pobranymi plikami.
 24b32j42	Zaloguj się do {app}
 24qpmhem	Pseudonim
 24twuwqm	Zarchiwizowano: {count}
@@ -25,6 +26,7 @@
 27htytfb	Usunięto {what} na stałe
 2aizasbu	W tym dniu
 2atgkypq	Dzień Wszystkich Świętych
+2avbaon5	Wstrzymaj synchronizację
 2axu4ebl	Przemieszczaj się między elementami (Shift rozszerza)
 2b3gw6j5	Edytuj tabelę
 2b66s4gq	OwnWing nie zalogował Cię
@@ -206,6 +208,7 @@
 3gkdy7pd	{n} chwil sfotografowanych więcej niż raz. Photos zaznaczyło najlepsze z każdej: najpierw ulubione, potem najostrzejsze. Dotknij innego zdjęcia, aby zachować je zamiast tego.
 3heaozpa	ZIP z Takeout (wystarczy samo Keep) albo plik .json jednej notatki.
 3hhj4jc3	Jeśli to nie ty, wyloguj to urządzenie w Logowanie i bezpieczeństwo.
+3hhx64l7	Wznów synchronizację
 3hraxwpl	Zniknie u wszystkich, którzy są w nim. Zdjęcia dodane przez osoby zostaną w ich własnych bibliotekach.
 3hwjec7i	Każda aplikacja eksportuje dane {name} do folderu na Twoim serwerze.
 3iguoln2	{count, plural, one {Dokładnie rok temu dzisiaj} few {# lata temu dzisiaj} many {# lat temu dzisiaj} other {# roku temu dzisiaj}}
@@ -352,6 +355,7 @@
 4ff7smfo	{lock} i kod dostępu chronią OwnWing na tym iPhonie. Klucze dostępu, kody dwuetapowe i urządzenia należą do Twojego konta OwnWing wszędzie.
 4fm3aymh	Wstrzymane
 4frjykgd	Zastąpiony {when}
+4fyls6l5	W Finderze jako {username}
 4gmgfubm	Te same ustawienia co Kalendarz w sieci.
 4gojy3ts	Klucze dostępu tworzy się w przeglądarce, na {host}.
 4hlzarcs	Nowy kalendarz
@@ -485,6 +489,7 @@
 5h5nyxxn	Moje listy
 5hhbb5v2	Ten folder zarządzany jest przez aplikację: otwieraj i pobieraj tutaj pliki, zmieniaj je w aplikacji.
 5htwk27l	Folder nie może znaleźć się w samym sobie.
+5hw67b3u	Nie udało się przesłać niektórych zmian, dlatego folder OwnWing pozostaje na tym komputerze.
 5hxluthc	Wszystko gotowe
 5i36tqsb	Zmień grupę {name}
 5io7auqq	Typ pliku
@@ -578,6 +583,7 @@
 62jtr4do	Jasny lub ciemny motyw ustawiasz raz dla wszystkich aplikacji, na koncie OwnWing. Akcent Notatek to pomarańczowy, także na iPhonie.
 62nfdcfv	Aplikacja na telefon nie może przechowywać sekretu; używa tylko PKCE.
 62vks6ce	Otwarte do {time}. Blokuje się samo.
+62vpusxl	Otwórz w Windows
 632grd7s	Wyślij
 63b3quai	Tort urodzinowy
 63dy4biq	Szukaj wśród każdej nazwy na dysku i słów w dokumentach.
@@ -589,6 +595,7 @@
 64wt5y6j	To logowanie wygasło
 654p5jia	Pokaż pasek boczny
 6576bbvr	{n, plural, one {# udostępnienie} few {# udostępnienia} many {# udostępnień} other {# udostępnienia}}
+657xroh4	Ta kopia OwnWing Drive nie może umieścić OwnWing w Finderze: została zbudowana bez grupy aplikacji. Zbuduj ją podpisaną zespołem Apple.
 65hzt7yx	Skopiowano {single, select, yes {"{name}"} other {{count, plural, one {# element} few {# elementy} many {# elementów} other {# elementu}}}}: otwórz folder i naciśnij ⌘V, aby wkleić
 65ksxyyt	{n} wstrzymanych
 662lndea	Dotarł uszkodzony
@@ -780,6 +787,7 @@
 7fa3kn4u	Otwórz na {minutes} min
 7fagtnrk	Wstrzymaj: {name}
 7faozcjz	Wszystkie osoby na Twoim serwerze, aplikacje każdej z nich oraz to, co wydarzyło się w OwnWing. Każda zmiana najpierw wymaga {unlock}.
+7fpykesg	Adres, pod którym logujesz się w przeglądarce. Przeglądarka otwiera się, aby się zalogować; potem OwnWing pojawia się na pasku bocznym Findera.
 7g5lrbyv	Ciepło
 7git52xx	Ten arkusz jest pusty.
 7gj3ivih	Zatrzymano. Nic więcej nie zostało usunięte.
@@ -1557,6 +1565,7 @@ euxvwhvu	{time} · {photos}
 evhlkfho	{n} usunięto
 ew3zrmqr	Ten iPhone nie ma jeszcze klucza OwnWing. Zaloguj się raz kodem dostępu.
 ew6ktdc3	Scal {n}
+ewmfs2l2	Nie udało się zsynchronizować niektórych elementów
 ewnkr34y	historia
 ewqkhrx6	Wspomnienia pojawiają się w miarę zapełniania biblioteki: podróże potrzebują zdjęć z miejscem, chwile potrzebują modelu wyszukiwania.
 ewrrga6c	Zdjęcia podobne do tego, najbliższe najpierw.
@@ -1607,6 +1616,7 @@ fco3ytrl	Nic nie czeka. Sortownik był pewny wszystkiego.
 fd2n2u6t	Podsumowywanie…
 fd7rnjsz	Utworzone przez Ciebie grupy pojawią się tutaj.
 fda6jmrb	Podgląd pokazuje początek. Pobierz plik, by zobaczyć całość.
+fddyny4v	Folder OwnWing zostanie usunięty z tego komputera po przesłaniu zmian, a ten komputer zostanie wylogowany z OwnWing.
 fdidlfws	Pomiń
 fdjaaajt	Nowy
 fdtdl4cf	{place}, {year}
@@ -1856,6 +1866,7 @@ h6oge3ez	Spróbuje ponownie {when}
 h6wztnjb	Nikt
 h7nyaypl	Przywrócić oryginał?
 h7rggu4n	Nowy kontakt
+hae76opa	OwnWing znika z Findera wraz z pobranymi plikami, a ten Mac zostaje wylogowany z OwnWing.
 haq5p45k	Przenieś do {folder}
 hascp335	{count, plural, one {# przesyłanie ukończone} few {# przesyłania ukończone} many {# przesyłań ukończonych} other {# przesyłania ukończone}}
 hauny26l	{items} na tym iPhonie są bezpieczne na twoim serwerze.
@@ -2217,6 +2228,7 @@ jybh3o3q	Inne urządzenia
 jyo7b3iv	Foldery zagnieżdżone głębiej niż 64 poziomy zostały pominięte.
 jypmp4un	Całodniowe
 jyputkoi	Wydarzenie
+jysq2xdy	Wylogowanie usuwa folder OwnWing z tego komputera. Twoje pliki pozostają w OwnWing.
 jyt5oom4	Ukryte w Home, Wspomnieniach i linkach udostępniania. Dotknij, aby cofnąć.
 jzj4f6df	Zapomnieć ten iPhone w OwnWing Photos?
 jzkfsyhr	Jednostka
@@ -3260,6 +3272,7 @@ rhptrmxk	{cut, select, yes {{single, select, yes {Przenieś „{name}” tutaj} 
 ri3bkyhm	Urodziny: {name} ({age})
 ri5vkf6w	Zaloguj przez {unlock}
 ri6ppk7k	Brak odpowiedzi: {apps}
+ricgzsik	Synchronizowanie…
 ril22hce	Pliki i foldery, które osoby z twojego domu ci udostępniły.
 rj2slmkj	Notatki
 rj6iwz76	Konta
@@ -3448,6 +3461,7 @@ suw2joio	{reason} (Live Photo {id})
 suwspqjd	Nie można otworzyć Files
 sva2dlt5	Nie ma takiego elementu.
 sva55qv5	Usuń klucz dostępu
+sviguk2z	{name} ({device})
 svkxjsey	Zalogowano przez {how}
 svqvjtsc	Kody dwuetapowe są włączone. Logowanie kodem dostępu pyta teraz o jeden z nich.
 svwmrc3x	Kopiuj, wycinaj i wklejaj do innego folderu
@@ -3619,6 +3633,7 @@ u75rpstb	ten folder nie należy do biblioteki
 u7jvlmtl	Meksyk
 u7qqjzt6	Pokaż ukończone
 u7r4ykja	Wykryj
+u7ugb6le	OwnWing jest na pasku bocznym Findera w sekcji Lokalizacje. Plik pobiera się po jego otwarciu, a Finder może usuwać pobrane pliki, aby zwolnić miejsce. OwnWing Drive utrzymuje Findera w aktualnym stanie, dopóki jest otwarty.
 u7vpgrdg	{n, plural, one {# godzinę wcześniej} few {# godziny wcześniej} many {# godzin wcześniej} other {# godziny wcześniej}}
 ua457olc	Tokeny
 uabbnhwh	Nowe logowanie na {name}
@@ -3813,6 +3828,7 @@ vpa57vxz	Wybierz zdjęcia
 vpcq4m2l	Zalogowano jako
 vpd6tcji	Files
 vpe4gx6p	Tekst odczytany przez OCR: wyszukiwanie znajdzie jego słowa.
+vpelba3o	Logowanie tego Maca do OwnWing wygasło. Zaloguj się ponownie, aby zobaczyć OwnWing w Finderze.
 vq333tkk	Ukryte w bibliotece
 vqcwfo5e	RAW
 vqf2jz3e	Usuń godzinę
@@ -3848,6 +3864,7 @@ vxt4wfei	Pokaż starsze
 vyc3lfc3	Dodaj miejsce
 vydrnwve	{n, plural, one {# element} few {# elementy} many {# elementów} other {# elementu}}
 vyiufhh4	Rozwiń
+vyor3ial	Jesteś wylogowany na tym komputerze, ale nie udało się połączyć z OwnWing. Usuń ten komputer w OwnWing › Logowanie i bezpieczeństwo › Urządzenia i sesje.
 vyqylkaz	Kopia zapasowa telefonu
 vyt5epio	Zmiany wprowadzone bez połączenia są zachowywane na tym telefonie i wysyłane, gdy serwer odpowie.
 vz33yik2	Przenieś „{title}”: przeciągnij ją albo naciśnij Alt i strzałkę w górę lub w dół

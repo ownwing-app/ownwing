@@ -10,6 +10,7 @@
 23vp5arv	ダウンロード
 23xlmc5j	まだグループがありません。グループは、メンバー全員に同じアプリを付与します。例えば「家族」にPhotosとFilesを付与できます。
 23y3xc3n	{ip}から
+243iifyg	このMacはOwnWingでお使いのデバイスとして登録されています。サインアウトすると、ダウンロード済みのファイルとともに OwnWing が Finder から削除されます。
 24b32j42	{app}にサインイン
 24qpmhem	ニックネーム
 24twuwqm	{count} 件を振り分け済み
@@ -25,6 +26,7 @@
 27htytfb	{what} を完全に削除しました
 2aizasbu	今日の日付
 2atgkypq	諸聖人の日
+2avbaon5	同期を一時停止
 2axu4ebl	項目間を移動（Shiftで範囲選択）
 2b3gw6j5	表を編集
 2b66s4gq	OwnWing はサインインさせませんでした
@@ -206,6 +208,7 @@
 3gkdy7pd	{n}件の瞬間は複数回撮影されています。各組から最良の写真を写真Appが選んで囲みました。お気に入り、次に最もシャープなもの。別の写真をタップすると、そちらを残せます。
 3heaozpa	Takeout ZIP（Keepのみで十分）、または1つのメモの.json。
 3hhj4jc3	心当たりがなければ、「サインインとセキュリティ」からサインアウトしてください。
+3hhx64l7	同期を再開
 3hraxwpl	アルバムに参加している全員から消えます。参加者が追加した写真は、それぞれのライブラリに残ります。
 3hwjec7i	各アプリが{name}のデータをサーバー上のフォルダに書き出します。
 3iguoln2	{count, plural, other {# 年前の今日}}
@@ -352,6 +355,7 @@
 4ff7smfo	{lock} とパスコードが、この iPhone で OwnWing を安全に保ちます。パスキー、2段階認証コード、デバイスは、どこでも OwnWing アカウントに含まれます。
 4fm3aymh	一時停止中
 4frjykgd	{when}に置き換え
+4fyls6l5	Finder で {username} として表示
 4gmgfubm	ウェブ版のカレンダーと同じ設定です。
 4gojy3ts	パスキーはブラウザで作成され、{host}で行います。
 4hlzarcs	新規カレンダー
@@ -485,6 +489,7 @@
 5h5nyxxn	マイリスト
 5hhbb5v2	このフォルダはアプリが管理しています。ここでファイルを開いてダウンロードでき、変更はアプリで行ってください。
 5htwk27l	フォルダーを自分自身の中に入れることはできません。
+5hw67b3u	一部の変更をアップロードできなかったため、OwnWing フォルダはこのPCに残ります。
 5hxluthc	すべて完了
 5i36tqsb	グループ{name}を変更
 5io7auqq	ファイル形式
@@ -578,6 +583,7 @@
 62jtr4do	ライトかダークかはOwnWingアカウントでアプリ全体に一度設定されます。メモのアクセントカラーはオレンジで、iPhoneでも同じです。
 62nfdcfv	スマートフォンのアプリはシークレットを保持できないため、PKCEのみを使用します。
 62vks6ce	{time}まで開いています。自動的にロックされます。
+62vpusxl	Windows で開く
 632grd7s	送信
 63b3quai	バースデーケーキ
 63dy4biq	ドライブのすべての名前と、ドキュメント内の言葉を検索します。
@@ -589,6 +595,7 @@
 64wt5y6j	このサインインは期限切れです
 654p5jia	サイドバーを表示
 6576bbvr	{n, plural, other {# 件の共有}}
+657xroh4	この OwnWing Drive は OwnWing を Finder に追加できません。アプリグループなしでビルドされています。Apple のチームで署名してビルドし直してください。
 65hzt7yx	{single, select, yes {"{name}"} other {{count, plural, other {# 件の項目}}}} をコピーしました: フォルダを開いて ⌘V を押すと貼り付けられます
 65ksxyyt	{n}件が一時停止中
 662lndea	破損して届いた
@@ -780,6 +787,7 @@
 7fa3kn4u	{minutes} 分間開く
 7fagtnrk	{name}を一時停止
 7faozcjz	サーバー上のすべての人、各人が持つアプリ、そして OwnWing で起きたこと。すべての変更には、まず {unlock} が必要です。
+7fpykesg	ブラウザでサインインするアドレスです。サインインのためにブラウザが開き、その後 OwnWing が Finder のサイドバーに表示されます。
 7g5lrbyv	色温度
 7git52xx	このシートは空です。
 7gj3ivih	中止しました。これ以上は消去されていません。
@@ -1557,6 +1565,7 @@ euxvwhvu	{time} · {photos}
 evhlkfho	{n}件削除済み
 ew3zrmqr	この iPhone にはまだ OwnWing キーがありません。パスコードで一度サインインしてください。
 ew6ktdc3	{n}件を統合
+ewmfs2l2	一部の項目を同期できませんでした
 ewnkr34y	履歴
 ewqkhrx6	ライブラリが増えるにつれてメモリーが表示されます。旅行には場所付きの写真が、思い出には検索モデルが必要です。
 ewrrga6c	この写真に似た写真、最も近いものから。
@@ -1607,6 +1616,7 @@ fco3ytrl	待機中の項目はありません。振り分け機能はすべて�
 fd2n2u6t	要約中…
 fd7rnjsz	作成したグループがここに表示されます。
 fda6jmrb	プレビューは最初の部分のみ表示します。すべて見るにはファイルをダウンロードしてください。
+fddyny4v	変更がアップロードされると、このPCから OwnWing フォルダが削除され、このPCは OwnWing からサインアウトされます。
 fdidlfws	スキップ
 fdjaaajt	新規
 fdtdl4cf	{place}、{year}
@@ -1856,6 +1866,7 @@ h6oge3ez	{when}に再試行
 h6wztnjb	なし
 h7nyaypl	元の写真に戻しますか?
 h7rggu4n	新規連絡先
+hae76opa	OwnWing はダウンロード済みのファイルとともに Finder から削除され、このMacは OwnWing からサインアウトされます。
 haq5p45k	{folder} に移動
 hascp335	{count, plural, other {# 件のアップロードが完了}}
 hauny26l	このiPhoneの{items}はサーバーに安全に保存されています。
@@ -2217,6 +2228,7 @@ jybh3o3q	他の端末
 jyo7b3iv	64 階層を超えて入れ子になったフォルダは除外されました。
 jypmp4un	終日
 jyputkoi	イベント
+jysq2xdy	サインアウトすると、このPCから OwnWing フォルダが削除されます。ファイルは OwnWing に残ります。
 jyt5oom4	ホーム、メモリー、共有リンクには表示されません。タップすると元に戻せます。
 jzj4f6df	OwnWing PhotosでこのiPhoneを忘れますか？
 jzkfsyhr	単位
@@ -3260,6 +3272,7 @@ rhptrmxk	{cut, select, yes {{single, select, yes {"{name}" をここに移動} o
 ri3bkyhm	{name}の誕生日（{age}）
 ri5vkf6w	{unlock}でサインイン
 ri6ppk7k	応答なし: {apps}
+ricgzsik	同期中…
 ril22hce	自宅の人があなたと共有したファイルとフォルダー。
 rj2slmkj	メモ
 rj6iwz76	アカウント
@@ -3448,6 +3461,7 @@ suw2joio	{reason}（Live Photo {id}）
 suwspqjd	Files を開けません
 sva2dlt5	そのような項目はありません。
 sva55qv5	パスキーを削除
+sviguk2z	{name}（{device}）
 svkxjsey	{how}でサインイン
 svqvjtsc	2段階認証コードはオンです。パスコードでのサインインでは、今後コードも求められます。
 svwmrc3x	別のフォルダへのコピー、切り取り、貼り付け
@@ -3619,6 +3633,7 @@ u75rpstb	そのフォルダはライブラリの一部ではありません
 u7jvlmtl	メキシコ
 u7qqjzt6	完了済みを表示
 u7r4ykja	検出する
+u7ugb6le	OwnWing は Finder のサイドバーの「場所」に表示されます。ファイルは開いたときにダウンロードされ、Finder は空き容量を確保するためにダウンロード済みのファイルを削除することがあります。OwnWing Drive は開いている間、Finder を最新の状態に保ちます。
 u7vpgrdg	{n, plural, other {#時間前}}
 ua457olc	トークン
 uabbnhwh	{name} での新しいサインイン
@@ -3813,6 +3828,7 @@ vpa57vxz	写真を選択
 vpcq4m2l	サインイン中のアカウント:
 vpd6tcji	Files
 vpe4gx6p	OCRで読み取ったテキスト：検索で単語が見つかります。
+vpelba3o	このMacのOwnWingへのサインインが終了しました。Finderで OwnWing を見るには、もう一度サインインしてください。
 vq333tkk	ライブラリから非表示
 vqcwfo5e	RAW
 vqf2jz3e	時刻を削除
@@ -3848,6 +3864,7 @@ vxt4wfei	古いものを表示
 vyc3lfc3	場所を追加
 vydrnwve	{n, plural, other {# 件}}
 vyiufhh4	展開
+vyor3ial	このPCではサインアウトしていますが、OwnWing に接続できませんでした。OwnWing › サインインとセキュリティ › デバイスとセッション でこのPCを削除してください。
 vyqylkaz	スマートフォンのバックアップ
 vyt5epio	接続なしで行った編集はこの電話に保存され、サーバーが応答したときに送信されます。
 vz33yik2	「{title}」を移動：ドラッグするか、Alt キーを押しながら上下の矢印キーを押します

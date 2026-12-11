@@ -4,21 +4,23 @@ import OwnWingCore
 import FilesCore
 
 /// What the File Provider runs on: the session the app handed it (never its own sign-in), Files'
-/// API on it, and what the Files app has been told (change tracking, `FilesProviderState`).
+/// API on it, and what the Files app has been told (change tracking, `FilesProviderState`). The app
+/// renews the session (OwnWing Drive on the Mac does daily), so the link is read again whenever its
+/// keychain item changes.
 final class ProviderContext: @unchecked Sendable {
-    let link: FilesProviderLink?
-    let api: FilesAPI?
     let domain: NSFileProviderDomain
+    private let config: FilesProviderConfig?
     private let stateURL: URL?
     private let lock = NSLock()
     private var state: FilesProviderState
+    private var current: (link: FilesProviderLink, api: FilesAPI)?
 
     init(domain: NSFileProviderDomain) {
         self.domain = domain
         let config = FilesProviderConfig()
+        self.config = config
         let link = config.flatMap { FilesProviderLink.load(from: $0.store()) }
-        self.link = link
-        api = link?.api()
+        current = link.map { ($0, $0.api()) }
         if let link, let folder = config?.folder() {
             let url = folder.appendingPathComponent("\(link.sub).json")
             stateURL = url
@@ -27,6 +29,19 @@ final class ProviderContext: @unchecked Sendable {
             stateURL = nil
             state = FilesProviderState()
         }
+    }
+
+    /// The session the app holds now (the same person's: another one gets a fresh domain).
+    var link: FilesProviderLink? { fresh()?.link }
+    var api: FilesAPI? { fresh()?.api }
+
+    private func fresh() -> (link: FilesProviderLink, api: FilesAPI)? {
+        let now = config.flatMap { FilesProviderLink.load(from: $0.store()) }
+        lock.lock()
+        defer { lock.unlock() }
+        if let now, now != current?.link, now.sub == current?.link.sub ?? now.sub { current = (now, now.api()) }
+        if now == nil { current = nil }
+        return current
     }
 
     /// The API, or "sign in" (the app holds the session: open OwnWing).

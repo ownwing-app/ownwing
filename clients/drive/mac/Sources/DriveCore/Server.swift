@@ -1,5 +1,5 @@
 // OwnWing's side of OwnWing Drive: the address, the browser sign-in (code + PKCE at a loopback
-// address, RFC 8252), the Files address, the app password, signing out. The server's rules are in
+// address, RFC 8252), the Files address and Files' session (token exchange, as the iPhone), signing out. The server's rules are in
 // apps/auth (client `ownwing-drive`, decision 0022).
 import Foundation
 import OwnWingCore
@@ -31,12 +31,6 @@ public enum Address {
         return c.url
     }
 
-    /// Files' WebDAV address, `https://files.example.com/OwnWing/`: macOS names the drive after its last
-    /// part, so Finder shows "OwnWing".
-    public static func dav(_ files: URL) -> URL {
-        files.appendingPathComponent("OwnWing", isDirectory: true)
-    }
-
     /// `files.example.com`, with `:port` when it isn't the scheme's own.
     public static func label(_ url: URL) -> String {
         guard let host = url.host else { return url.absoluteString }
@@ -65,11 +59,12 @@ public struct Tokens: Sendable, Equatable {
     public let refresh: String?
 }
 
-/// The app password OwnWing made for this computer.
-public struct AppPassword: Sendable, Equatable {
-    public let id: String
+/// Files' session for this computer (`/api/auth/phone`, as the iPhone's): what OwnWing in Finder
+/// works on. It lasts a day; OwnWing Drive renews it while the computer is on.
+public struct FilesSession: Sendable, Equatable {
+    public let token: String
+    public let sub: String
     public let username: String
-    public let password: String
 }
 
 /// One OwnWing install, at the address the person signs in at (its OIDC issuer).
@@ -106,13 +101,13 @@ public struct Server: Sendable {
         }
     }
 
-    /// Where the browser goes: a fresh sign-in (`max_age=0`; the app password needs one), the
-    /// code sent back to `redirect` (`http://127.0.0.1:<port>/auth/callback`).
+    /// Where the browser goes: OwnWing's sign-in, the code sent back to `redirect`
+    /// (`http://127.0.0.1:<port>/auth/callback`).
     public func authorizeURL(redirect: String, attempt: Attempt) -> URL {
         let pairs = [
             ("response_type", "code"), ("client_id", Self.clientID), ("redirect_uri", redirect),
             ("scope", "openid offline_access"), ("state", attempt.state),
-            ("code_challenge", attempt.pkce.challenge), ("code_challenge_method", "S256"), ("max_age", "0"),
+            ("code_challenge", attempt.pkce.challenge), ("code_challenge_method", "S256"),
         ]
         // every value fully encoded: a proxy's "block common exploits" rule (Nginx Proxy Manager)
         // refuses a query with `=http://` in it, which is what the loopback redirect would be
@@ -201,19 +196,31 @@ public struct Server: Sendable {
         return u
     }
 
-    /// An app password for Files, read and write, named for this computer (within two minutes of
-    /// the sign-in: OwnWing counts that as proof it's them).
-    public func makeAppPassword(access: String, name: String) async throws -> AppPassword {
-        let data = try await api("POST", "/api/account/app-passwords", access: access, body: ["name": String(name.prefix(60)), "apps": ["files": "write"]])
-        guard let password = data["password"] as? String, let username = data["username"] as? String,
-              let id = (data["appPassword"] as? [String: Any])?["id"] as? String else {
-            throw DriveError(.refused, "HTTP 200")
-        }
-        return AppPassword(id: id, username: username, password: password)
+    /// A five-minute OwnWing token for Files (RFC 8693 token exchange, `audience` = Files' client
+    /// id), as the iPhone asks for one.
+    public func exchange(access: String, audience: String = "files") async throws -> String {
+        try await tokens(form("/oauth/token", [
+            ("grant_type", "urn:ietf:params:oauth:grant-type:token-exchange"), ("client_id", Self.clientID),
+            ("subject_token", access), ("subject_token_type", "urn:ietf:params:oauth:token-type:access_token"),
+            ("audience", audience),
+        ])).access
     }
 
-    /// Revokes this computer's app password.
-    public func deleteAppPassword(access: String, id: String) async throws {
-        _ = try await api("DELETE", "/api/account/app-passwords", access: access, body: ["id": id])
+    /// Files' session for that token (`POST <files>/api/auth/phone`); `replacing` the session it
+    /// renews, which Files then ends.
+    public func filesSession(at files: URL, ownwingToken: String, replacing: String? = nil) async throws -> FilesSession {
+        var req = URLRequest(url: URL(string: files.absoluteString.trimmingCharacters(in: CharacterSet(charactersIn: "/")) + "/api/auth/phone")!)
+        req.httpMethod = "POST"
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        if let replacing { req.setValue("Bearer \(replacing)", forHTTPHeaderField: "Authorization") }
+        req.httpBody = try JSONSerialization.data(withJSONObject: ["token": ownwingToken])
+        let (d, r) = try await send(req)
+        let j = (try? JSONSerialization.jsonObject(with: d) as? [String: Any]) ?? [:]
+        let person = j["person"] as? [String: Any] ?? [:]
+        guard r.statusCode == 200, let token = j["token"] as? String, let sub = person["sub"] as? String else {
+            if r.statusCode == 401 { throw DriveError(.signedOut, Self.signedOut) }
+            throw DriveError(.refused, (j["error"] as? String) ?? "HTTP \(r.statusCode)")
+        }
+        return FilesSession(token: token, sub: sub, username: person["username"] as? String ?? "")
     }
 }

@@ -10,6 +10,7 @@
 23vp5arv	Descargar
 23xlmc5j	Aínda non hai grupos. Un grupo dálle a todos os seus membros as mesmas aplicacións, como "Familia" con Photos e Files.
 23y3xc3n	desde {ip}
+243iifyg	Este Mac aparece cos teus dispositivos en OwnWing. Ao pechar a sesión, OwnWing sae do Finder, cos ficheiros que descargou.
 24b32j42	Iniciar sesión en {app}
 24qpmhem	Alcume
 24twuwqm	{count} arquivadas
@@ -25,6 +26,7 @@
 27htytfb	{what} eliminado para sempre
 2aizasbu	Este día
 2atgkypq	Día de Todos os Santos
+2avbaon5	Pausar a sincronización
 2axu4ebl	Moverse polos elementos (Maiús. amplía)
 2b3gw6j5	Editar a táboa
 2b66s4gq	OwnWing non te iniciou sesión
@@ -206,6 +208,7 @@
 3gkdy7pd	{n} momentos fotografados máis dunha vez. Photos marcou o mellor de cada un: primeiro un favorito, despois o máis nítido. Toca outra foto para quedarte con ela.
 3heaozpa	O ZIP de Takeout (basta con Keep), ou o .json dunha nota.
 3hhj4jc3	Se non fuiches ti, pecha a sesión en Inicio de sesión e seguridade.
+3hhx64l7	Reanudar a sincronización
 3hraxwpl	Desaparece para todas as persoas que están nel. As fotos que engadiron as persoas quedan nas súas bibliotecas.
 3hwjec7i	Cada aplicación exporta os datos de {name} a unha carpeta do teu servidor.
 3iguoln2	{count, plural, one {Hai un ano hoxe} other {Hai # anos hoxe}}
@@ -352,6 +355,7 @@
 4ff7smfo	{lock} e o código de acceso manteñen OwnWing seguro neste iPhone. As chaves de acceso, os códigos de dous pasos e os dispositivos son da túa conta de OwnWing en todas partes.
 4fm3aymh	Pausada
 4frjykgd	Substituído {when}
+4fyls6l5	En Finder como {username}
 4gmgfubm	Os mesmos axustes que Calendario na web.
 4gojy3ts	As chaves de acceso créanse nun navegador, en {host}.
 4hlzarcs	Novo calendario
@@ -485,6 +489,7 @@
 5h5nyxxn	As miñas listas
 5hhbb5v2	Este cartafol xestiónao a súa app: abre e descarga aquí os seus ficheiros, cámbiaos na app.
 5htwk27l	Unha carpeta non pode meterse dentro de si mesma.
+5hw67b3u	Non se puideron subir algúns cambios, así que a carpeta OwnWing permanece neste PC.
 5hxluthc	Todo feito
 5i36tqsb	Cambiar o grupo {name}
 5io7auqq	Tipo de ficheiro
@@ -578,6 +583,7 @@
 62jtr4do	A luz ou a escuridade configúrase unha vez para todas as aplicacións, na túa conta de OwnWing. A cor de acento de Notas é laranxa, tamén no iPhone.
 62nfdcfv	Unha aplicación de teléfono non pode gardar un segredo; usa só PKCE.
 62vks6ce	Aberta ata as {time}. Bloquease sola.
+62vpusxl	Abrir con Windows
 632grd7s	Enviar
 63b3quai	Tarta de aniversario
 63dy4biq	Busca todos os nomes da túa unidade e as palabras dentro dos documentos.
@@ -589,6 +595,7 @@
 64wt5y6j	Este inicio de sesión caducou
 654p5jia	Mostrar a barra lateral
 6576bbvr	{n, plural, one {# compartición} other {# compartidos}}
+657xroh4	Esta copia de OwnWing Drive non pode pór OwnWing en Finder: compilouse sen o seu grupo de aplicacións. Compílea asinada co voso equipo de Apple.
 65hzt7yx	Copiado {single, select, yes {"{name}"} other {{count, plural, one {# elemento} other {# elementos}}}}: abre un cartafol e preme ⌘V para pegar
 65ksxyyt	{n} pausadas
 662lndea	Chegou danado
@@ -780,6 +787,7 @@
 7fa3kn4u	Aberto durante {minutes} minutos
 7fagtnrk	Pausar a {name}
 7faozcjz	Todas as persoas do teu servidor, as aplicacións de cada unha e o que pasou en OwnWing. Cada cambio pide primeiro {unlock}.
+7fpykesg	O enderezo no que inicias sesión nun navegador. O navegador ábrese para iniciar sesión; despois OwnWing aparece na barra lateral do Finder.
 7g5lrbyv	Calidez
 7git52xx	Esta folla está baleira.
 7gj3ivih	Detida. Non se borrou nada máis.
@@ -1557,6 +1565,7 @@ euxvwhvu	{time} · {photos}
 evhlkfho	{n} eliminados
 ew3zrmqr	Este iPhone aínda non ten clave de OwnWing. Inicia sesión co teu código de acceso unha vez.
 ew6ktdc3	Fusionar {n}
+ewmfs2l2	Non se puideron sincronizar algúns elementos
 ewnkr34y	historial
 ewqkhrx6	Os recordos aparecen a medida que a biblioteca se enche: as viaxes precisan fotos con lugar, os momentos precisan o modelo de busca.
 ewrrga6c	Fotos parecidas a esta, as máis próximas primeiro.
@@ -1607,6 +1616,7 @@ fco3ytrl	Nada pendente. O clasificador estaba seguro de todo.
 fd2n2u6t	Resumindo…
 fd7rnjsz	Aquí aparecen os grupos que creas.
 fda6jmrb	A vista previa mostra só o principio. Descarga o ficheiro para ver todo.
+fddyny4v	A carpeta OwnWing elimínase deste PC cando se suban os cambios, e este PC pecha sesión en OwnWing.
 fdidlfws	Saltar
 fdjaaajt	Novo
 fdtdl4cf	{place}, {year}
@@ -1856,6 +1866,7 @@ h6oge3ez	Volverá intentalo {when}
 h6wztnjb	Ninguén
 h7nyaypl	Reverter á orixinal?
 h7rggu4n	Novo contacto
+hae76opa	OwnWing sae do Finder, cos ficheiros que descargou, e este Mac pecha a sesión en OwnWing.
 haq5p45k	Mover a {folder}
 hascp335	{count, plural, one {# envío completado} other {# envíos completados}}
 hauny26l	{items} deste iPhone están a salvo no teu servidor.
@@ -2217,6 +2228,7 @@ jybh3o3q	Outros dispositivos
 jyo7b3iv	Non se incluíron os cartafoles aniñados a máis de 64 niveis.
 jypmp4un	Todo o día
 jyputkoi	Evento
+jysq2xdy	Pechar sesión elimina a carpeta OwnWing deste PC. Os vosos ficheiros seguen en OwnWing.
 jyt5oom4	Fóra de Inicio, Recordos e ligazóns para compartir. Toca para desfacer.
 jzj4f6df	Esquecer este iPhone en OwnWing Photos?
 jzkfsyhr	Unidade
@@ -3260,6 +3272,7 @@ rhptrmxk	{cut, select, yes {{single, select, yes {Mover "{name}" aquí} other {M
 ri3bkyhm	Aniversario de {name} ({age})
 ri5vkf6w	Iniciar sesión con {unlock}
 ri6ppk7k	Sen resposta: {apps}
+ricgzsik	Sincronizando…
 ril22hce	Ficheiros e carpetas que as persoas da casa compartiron contigo.
 rj2slmkj	Notas
 rj6iwz76	Contas
@@ -3448,6 +3461,7 @@ suw2joio	{reason} (Foto en directo {id})
 suwspqjd	Files non se pode abrir
 sva2dlt5	Non existe ese elemento.
 sva55qv5	Quitar chave de acceso
+sviguk2z	{name} ({device})
 svkxjsey	Iniciaches sesión con {how}
 svqvjtsc	Os códigos de dous pasos están activados. O inicio de sesión con código de acceso pide un agora.
 svwmrc3x	Copiar, cortar e pegar noutro cartafol
@@ -3619,6 +3633,7 @@ u75rpstb	ese cartafol non forma parte da biblioteca
 u7jvlmtl	México
 u7qqjzt6	Mostrar completados
 u7r4ykja	Detectar
+u7ugb6le	OwnWing está na barra lateral do Finder, en Localizacións. Un ficheiro descárgase ao abrilo, e o Finder pode quitar as descargas para liberar espazo. OwnWing Drive mantén o Finder actualizado mentres está aberto.
 u7vpgrdg	{n, plural, one {# hora antes} other {# horas antes}}
 ua457olc	Tokens
 uabbnhwh	Novo inicio de sesión en {name}
@@ -3813,6 +3828,7 @@ vpa57vxz	Escoller fotos
 vpcq4m2l	Sesión iniciada como
 vpd6tcji	Files
 vpe4gx6p	Texto atopado por OCR: a busca encontra as súas palabras.
+vpelba3o	Rematou o inicio de sesión deste Mac en OwnWing. Inicia sesión de novo para ver OwnWing no Finder.
 vq333tkk	Oculta da biblioteca
 vqcwfo5e	RAW
 vqf2jz3e	Eliminar hora
@@ -3848,6 +3864,7 @@ vxt4wfei	Mostrar máis antigos
 vyc3lfc3	Engade un lugar
 vydrnwve	{n, plural, one {# elemento} other {# elementos}}
 vyiufhh4	Despregar
+vyor3ial	Pechaches sesión neste PC, pero non foi posible contactar con OwnWing. Elimina este PC en OwnWing › Inicio de sesión e seguridade › Dispositivos e sesións.
 vyqylkaz	Copia de seguranza do teléfono
 vyt5epio	As edicións feitas sen conexión gárdanse neste teléfono e envíanse cando o teu servidor responde.
 vz33yik2	Move “{title}”: arrástrao, ou preme Alt e a flecha arriba ou abaixo

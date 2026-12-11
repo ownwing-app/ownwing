@@ -1,72 +1,49 @@
 //! OwnWing's side of the sign-in, with no Windows in it (packages/contracts/auth/README.md):
 //!
 //! 1. `begin`: a PKCE verifier and a state; the app opens `SignIn::url` in the browser.
-//! 2. `Api::complete`: the callback's code traded at `/oauth/token` (this PC becomes a device in the
-//!    person's devices), then Files' address from `/api/apps`, then an app password for Files
-//!    (`/api/account/app-passwords`, which needs the fresh sign-in).
-//! 3. `Api::refresh`: at every start, the rotating refresh token for a new one (keeps the device
-//!    session alive; OwnWing ends it after 60 days unused).
-//! 4. `Api::sign_out`: the app password revoked, the refresh token revoked, the secrets forgotten.
+//! 2. `Account::complete`: the callback's code traded at `/oauth/token` (this PC becomes a device in
+//!    the person's devices; the rotating refresh token goes to the secret store, the access token
+//!    stays in memory), then Files' address from `/api/apps`, then Files' session by token exchange
+//!    (`sync/files.rs`), which says who the person is there.
+//! 3. `Account::access_token`: the access token in memory, or a refresh (the new refresh token is
+//!    kept before anything else: it rotates; OwnWing ends a device session unused for 60 days, and
+//!    every sync pass keeps it alive). One refresh at a time: two with the same token would look
+//!    like a stolen copy and end the session.
+//! 4. `Account::module_token`: an app's OwnWing token by token exchange.
+//! 5. `Account::sign_out`: the refresh token revoked (which ends this device's session), forgotten.
 use std::collections::HashMap;
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 
-use crate::http::{Request, Response, Transport};
-use crate::logic::{self, CLIENT_ID};
-use crate::words::{t, tf};
+use serde::Deserialize;
+
+use crate::http::{Request, Transport};
+use crate::logic::{self, CLIENT_ID, FILES_CLIENT_ID};
+use crate::sync::files::Files;
+use crate::words::t;
+use crate::{Error, Result, now_ms};
 
 pub const REFRESH: &str = "refresh";
-pub const APP_PASSWORD: &str = "app-password";
 
-#[derive(Debug)]
-pub enum Error {
-    /// The network, or TLS (the reason, in English: for the tooltip).
-    Network(String),
-    /// OwnWing refused (its sentence).
-    Http(String),
-    /// The refresh token is no longer good: signed out elsewhere.
-    SignedOut,
-    /// The browser sign-in went wrong (or was refused).
-    SignIn(String),
-    /// This account has no Files.
-    NoFiles,
-    /// The address isn't an OwnWing.
-    NotOwnWing,
-    /// The secret store said no.
-    Store(String),
-}
-
-impl Error {
-    /// A sentence for the person.
-    pub fn describe(&self) -> String {
-        match self {
-            Error::Network(e) => tf("drive.error.network", "Can't reach OwnWing: {error}", &[("error", e)]),
-            Error::Http(m) => m.clone(),
-            Error::SignedOut => t("drive.status.signedout", "Not signed in"),
-            Error::SignIn(m) => m.clone(),
-            Error::NoFiles => t("drive.error.nofiles", "Files isn't on for your account."),
-            Error::NotOwnWing => t("drive.error.notownwing", "That address isn't an OwnWing."),
-            Error::Store(e) => tf("drive.error.store", "Can't keep your sign-in on this PC: {error}", &[("error", e)]),
-        }
-    }
-}
+const TOKEN_EXCHANGE: &str = "urn:ietf:params:oauth:grant-type:token-exchange";
+const TYPE_ACCESS: &str = "urn:ietf:params:oauth:token-type:access_token";
 
 /// Where the secrets are kept: Windows' Credential Manager (`cred.rs`); a map in the tests.
 pub trait Secrets: Send + Sync {
     fn get(&self, name: &str) -> Option<String>;
-    fn set(&self, name: &str, value: &str) -> Result<(), Error>;
+    fn set(&self, name: &str, value: &str) -> Result<()>;
     fn delete(&self, name: &str);
 }
 
 #[cfg(test)]
 #[derive(Default)]
-pub struct MemorySecrets(std::sync::Mutex<HashMap<String, String>>);
+pub struct MemorySecrets(Mutex<HashMap<String, String>>);
 
 #[cfg(test)]
 impl Secrets for MemorySecrets {
     fn get(&self, name: &str) -> Option<String> {
         self.0.lock().unwrap().get(name).cloned()
     }
-    fn set(&self, name: &str, value: &str) -> Result<(), Error> {
+    fn set(&self, name: &str, value: &str) -> Result<()> {
         self.0.lock().unwrap().insert(name.into(), value.into());
         Ok(())
     }
@@ -80,7 +57,7 @@ impl Secrets for MemorySecrets {
 pub struct SignIn {
     pub url: String,
     pub redirect_uri: String,
-    state: String,
+    pub state: String,
     verifier: String,
     issuer: String,
 }
@@ -95,7 +72,7 @@ pub fn begin(address: &str, redirect_uri: &str) -> SignIn {
 
 impl SignIn {
     /// The code in the callback address, once its state (and issuer, when sent) are this sign-in's.
-    pub fn code(&self, callback: &str) -> Result<String, Error> {
+    pub fn code(&self, callback: &str) -> Result<String> {
         let u = url::Url::parse(callback).map_err(|e| Error::SignIn(e.to_string()))?;
         let q: HashMap<String, String> = u.query_pairs().into_owned().collect();
         if q.get("state") != Some(&self.state) {
@@ -113,288 +90,171 @@ impl SignIn {
     }
 }
 
+/// Whether `address` answers like an OwnWing (`/.well-known/openid-configuration`, 200 and JSON).
+pub fn check_address(http: &dyn Transport, address: &str) -> Result<()> {
+    let r = http.send(Request::new("GET", format!("{address}/.well-known/openid-configuration")))?;
+    let ok = r.status == 200;
+    let v: serde_json::Value = r.json().unwrap_or_default();
+    if ok && v.is_object() && v.get("authorization_endpoint").is_some() { Ok(()) } else { Err(Error::NotOwnWing) }
+}
+
+#[derive(Deserialize)]
+struct TokenAnswer {
+    access_token: String,
+    #[serde(default)]
+    expires_in: i64,
+    refresh_token: Option<String>,
+}
+
 /// What a finished sign-in gives: to save in the settings.
 #[derive(Debug, PartialEq, Eq)]
 pub struct Linked {
     pub username: String,
     pub files_url: String,
-    pub app_password_id: String,
 }
 
-pub struct Api {
+/// The signed-in person on this PC.
+pub struct Account {
+    pub address: String,
     http: Arc<dyn Transport>,
     secrets: Arc<dyn Secrets>,
+    /// (token, expires at ms); its lock is held through a refresh, so there is one at a time
+    access: Mutex<Option<(String, i64)>>,
 }
 
-impl Api {
-    pub fn new(http: Arc<dyn Transport>, secrets: Arc<dyn Secrets>) -> Self {
-        Api { http, secrets }
-    }
-
-    pub fn secrets(&self) -> &dyn Secrets {
-        self.secrets.as_ref()
+impl Account {
+    pub fn new(address: &str, http: Arc<dyn Transport>, secrets: Arc<dyn Secrets>) -> Self {
+        Account { address: address.trim_end_matches('/').into(), http, secrets, access: Mutex::new(None) }
     }
 
     /// Whether a refresh token is kept.
-    pub fn has_session(&self) -> bool {
+    pub fn signed_in(&self) -> bool {
         self.secrets.get(REFRESH).is_some()
     }
 
-    /// Whether `address` answers like an OwnWing (`/.well-known/openid-configuration`, 200 and JSON).
-    pub fn check_address(&self, address: &str) -> Result<(), Error> {
-        let r = self.http.send(Request::new("GET", format!("{address}/.well-known/openid-configuration")))?;
-        if r.ok() && r.json().is_object() && r.json().get("authorization_endpoint").is_some() { Ok(()) } else { Err(Error::NotOwnWing) }
+    fn token_request(&self, pairs: &[(&str, &str)]) -> Result<TokenAnswer> {
+        let r = self.http.send(Request::new("POST", format!("{}/oauth/token", self.address)).form(pairs))?;
+        if r.status == 400 || r.status == 401 {
+            let v: serde_json::Value = r.json().unwrap_or_default();
+            return Err(match v["error"].as_str() {
+                Some("invalid_grant") => Error::SignedOut,
+                _ => Error::Http { status: 400, message: v["error_description"].as_str().unwrap_or("refused").into() },
+            });
+        }
+        r.ok_json()
     }
 
-    fn token(&self, address: &str, pairs: &[(&str, &str)]) -> Result<Response, Error> {
-        let r = self.http.send(Request::new("POST", format!("{address}/oauth/token")).form(pairs))?;
-        if r.ok() {
-            return Ok(r);
+    /// A live access token: the one in memory, or a refresh (the new refresh token is kept before
+    /// anything else). `SignedOut` when there is none, or OwnWing refuses it (it is forgotten).
+    pub fn access_token(&self) -> Result<String> {
+        let mut g = self.access.lock().unwrap();
+        if let Some((t, exp)) = g.as_ref()
+            && *exp - 30_000 > now_ms()
+        {
+            return Ok(t.clone());
         }
-        if (r.status == 400 || r.status == 401) && r.json()["error"] == "invalid_grant" {
-            return Err(Error::SignedOut);
-        }
-        Err(Error::Http(r.message()))
-    }
-
-    /// The access token for the refresh token kept (and the new refresh token kept, before anything
-    /// else: it rotates). `SignedOut` when there is none or OwnWing refuses it (the secrets go).
-    pub fn refresh(&self, address: &str) -> Result<String, Error> {
         let rt = self.secrets.get(REFRESH).ok_or(Error::SignedOut)?;
-        match self.token(address, &[("grant_type", "refresh_token"), ("client_id", CLIENT_ID), ("refresh_token", &rt)]) {
-            Ok(r) => {
-                let v = r.json();
-                if let Some(next) = v["refresh_token"].as_str() {
+        match self.token_request(&[("grant_type", "refresh_token"), ("client_id", CLIENT_ID), ("refresh_token", &rt)]) {
+            Ok(a) => {
+                if let Some(next) = &a.refresh_token {
                     self.secrets.set(REFRESH, next)?;
                 }
-                v["access_token"].as_str().map(str::to_string).ok_or_else(|| Error::Http("no access token".into()))
+                *g = Some((a.access_token.clone(), now_ms() + a.expires_in * 1000));
+                Ok(a.access_token)
             }
             Err(Error::SignedOut) => {
+                *g = None;
                 self.secrets.delete(REFRESH);
-                self.secrets.delete(APP_PASSWORD);
                 Err(Error::SignedOut)
             }
             Err(e) => Err(e),
         }
     }
 
-    /// Trades the callback's code for this device's tokens, finds Files, makes the app password.
-    /// Everything is kept in `secrets`; on a failure after the tokens, the device is signed out again.
-    pub fn complete(&self, address: &str, s: &SignIn, callback: &str, device: &str) -> Result<Linked, Error> {
+    /// Forgets the access token in memory (OwnWing restarted, say): the next call refreshes.
+    pub fn invalidate(&self) {
+        *self.access.lock().unwrap() = None;
+    }
+
+    /// A five-minute OwnWing token for an app (`audience` = its client id), by token exchange.
+    pub fn module_token(&self, audience: &str) -> Result<String> {
+        for attempt in 0..2 {
+            let access = self.access_token()?;
+            let pairs = [("grant_type", TOKEN_EXCHANGE), ("client_id", CLIENT_ID), ("subject_token", access.as_str()), ("subject_token_type", TYPE_ACCESS), ("audience", audience)];
+            let r = self.http.send(Request::new("POST", format!("{}/oauth/token", self.address)).form(&pairs))?;
+            if r.status == 400 && attempt == 0 {
+                let v: serde_json::Value = r.json().unwrap_or_default();
+                if v["error"] == "invalid_grant" {
+                    // the access token is gone at OwnWing (a restart): refresh, once
+                    self.invalidate();
+                    continue;
+                }
+                return Err(Error::Http { status: 400, message: v["error_description"].as_str().unwrap_or("refused").into() });
+            }
+            let v: serde_json::Value = r.ok_json()?;
+            return v["access_token"].as_str().map(str::to_string).ok_or_else(|| Error::Protocol("no access_token".into()));
+        }
+        Err(Error::SignedOut)
+    }
+
+    /// Files' address in OwnWing's launcher (`GET /api/apps`, packages/contracts/auth/apps.json).
+    pub fn files_url(&self) -> Result<String> {
+        let token = self.access_token()?;
+        let v: serde_json::Value = self.http.send(Request::new("GET", format!("{}/api/apps", self.address)).bearer(&token))?.ok_json()?;
+        v["data"]["apps"]
+            .as_array()
+            .and_then(|a| a.iter().find(|x| x["id"] == FILES_CLIENT_ID))
+            .and_then(|x| x["url"].as_str())
+            .map(|u| u.trim_end_matches('/').to_string())
+            .ok_or(Error::NoFiles)
+    }
+
+    /// Trades the callback's code for this device's tokens, finds Files and signs in to it. The
+    /// refresh token is kept in the secret store; on a failure after the tokens, the device is
+    /// signed out again.
+    pub fn complete(self: &Arc<Self>, s: &SignIn, callback: &str, device: &str) -> Result<Linked> {
         let code = s.code(callback)?;
-        let r = self
-            .token(
-                address,
-                &[
-                    ("grant_type", "authorization_code"),
-                    ("client_id", CLIENT_ID),
-                    ("code", &code),
-                    ("redirect_uri", &s.redirect_uri),
-                    ("code_verifier", &s.verifier),
-                    ("device_name", device),
-                    ("device_kind", "windows"),
-                ],
-            )
+        let a = self
+            .token_request(&[
+                ("grant_type", "authorization_code"),
+                ("client_id", CLIENT_ID),
+                ("code", &code),
+                ("redirect_uri", &s.redirect_uri),
+                ("code_verifier", &s.verifier),
+                ("device_name", device),
+                ("device_kind", "windows"),
+            ])
             .map_err(|e| match e {
                 Error::SignedOut => Error::SignIn(t("drive.error.coderefused", "OwnWing didn't accept the sign-in; try again.")),
                 e => e,
             })?;
-        let v = r.json();
-        let (Some(access), Some(refresh)) = (v["access_token"].as_str(), v["refresh_token"].as_str()) else {
-            return Err(Error::Http("no tokens".into()));
-        };
-        self.secrets.set(REFRESH, refresh)?;
-        match self.link(address, access, device) {
-            Ok(l) => Ok(l),
-            Err(e) => {
-                let _ = self.http.send(Request::new("POST", format!("{address}/oauth/revoke")).form(&[("client_id", CLIENT_ID), ("token", refresh)]));
-                self.secrets.delete(REFRESH);
-                self.secrets.delete(APP_PASSWORD);
-                Err(e)
-            }
+        let rt = a.refresh_token.ok_or_else(|| Error::Protocol("no refresh token".into()))?;
+        self.secrets.set(REFRESH, &rt)?;
+        *self.access.lock().unwrap() = Some((a.access_token, now_ms() + a.expires_in * 1000));
+        let linked = self.link();
+        if linked.is_err() {
+            self.sign_out();
         }
+        linked
     }
 
-    fn link(&self, address: &str, access: &str, device: &str) -> Result<Linked, Error> {
-        let apps = self.http.send(Request::new("GET", format!("{address}/api/apps")).bearer(access))?;
-        if !apps.ok() {
-            return Err(Error::Http(apps.message()));
-        }
-        let files_url = apps.json()["data"]["apps"]
-            .as_array()
-            .and_then(|a| a.iter().find(|x| x["id"] == "files"))
-            .and_then(|x| x["url"].as_str())
-            .map(|u| u.trim_end_matches('/').to_string())
-            .ok_or(Error::NoFiles)?;
-        let body = serde_json::json!({ "name": logic::app_password_name(device), "apps": { "files": "write" } });
-        let r = self.http.send(Request::new("POST", format!("{address}/api/account/app-passwords")).bearer(access).json(&body))?;
-        if !r.ok() {
-            return Err(Error::Http(r.message()));
-        }
-        let d = &r.json()["data"];
-        let (Some(password), Some(username), Some(id)) = (d["password"].as_str(), d["username"].as_str(), d["appPassword"]["id"].as_str()) else {
-            return Err(Error::Http("no app password".into()));
-        };
-        self.secrets.set(APP_PASSWORD, password)?;
-        Ok(Linked { username: username.into(), files_url, app_password_id: id.into() })
+    fn link(self: &Arc<Self>) -> Result<Linked> {
+        let files_url = self.files_url()?;
+        let files = Files::new(&files_url, FILES_CLIENT_ID, self.clone(), self.http.clone());
+        let person = files.person()?;
+        let username = person["username"].as_str().or(person["name"].as_str()).ok_or_else(|| Error::Protocol("no person from Files".into()))?.to_string();
+        Ok(Linked { username, files_url })
     }
 
-    /// Signs this PC out: the app password and the refresh token go back to OwnWing, the secrets
-    /// are forgotten whatever happens. `true` when OwnWing was told everything.
-    pub fn sign_out(&self, address: &str, app_password_id: &str) -> bool {
-        let mut told = true;
-        match self.refresh(address) {
-            Ok(access) => {
-                if !app_password_id.is_empty() {
-                    let r = self.http.send(Request::new("DELETE", format!("{address}/api/account/app-passwords")).bearer(&access).json(&serde_json::json!({ "id": app_password_id })));
-                    told &= r.is_ok_and(|r| r.ok() || r.status == 404);
-                }
-                if let Some(rt) = self.secrets.get(REFRESH) {
-                    let r = self.http.send(Request::new("POST", format!("{address}/oauth/revoke")).form(&[("client_id", CLIENT_ID), ("token", &rt)]));
-                    told &= r.is_ok_and(|r| r.ok());
-                }
-            }
-            // already signed out at OwnWing: the app password went with it
-            Err(Error::SignedOut) => {}
-            Err(_) => told = false,
-        }
+    /// Signs this PC out: the refresh token goes back to OwnWing (which ends the device session) and
+    /// is forgotten whatever happens. `true` when OwnWing was told.
+    pub fn sign_out(&self) -> bool {
+        let told = match self.secrets.get(REFRESH) {
+            Some(rt) => self.http.send(Request::new("POST", format!("{}/oauth/revoke", self.address)).form(&[("client_id", CLIENT_ID), ("token", &rt)])).is_ok_and(|r| (200..300).contains(&r.status)),
+            None => true,
+        };
+        *self.access.lock().unwrap() = None;
         self.secrets.delete(REFRESH);
-        self.secrets.delete(APP_PASSWORD);
         told
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use std::sync::Mutex;
-
-    type Handler = Box<dyn Fn(&Request) -> Option<(u16, serde_json::Value)> + Send + Sync>;
-
-    struct Fake {
-        log: Mutex<Vec<String>>,
-        handler: Handler,
-    }
-
-    impl Transport for Fake {
-        fn send(&self, req: Request) -> Result<Response, Error> {
-            self.log.lock().unwrap().push(format!("{} {} {}", req.method, req.url, String::from_utf8_lossy(&req.body)));
-            match (self.handler)(&req) {
-                Some((status, v)) => Ok(Response { status, body: v.to_string().into_bytes() }),
-                None => Err(Error::Network("down".into())),
-            }
-        }
-    }
-
-    const ID: &str = "https://ownwing.example.com";
-
-    fn api(handler: Handler) -> (Api, Arc<Fake>, Arc<MemorySecrets>) {
-        let fake = Arc::new(Fake { log: Mutex::new(vec![]), handler });
-        let secrets = Arc::new(MemorySecrets::default());
-        (Api::new(fake.clone(), secrets.clone()), fake, secrets)
-    }
-
-    fn body(req: &Request) -> String {
-        String::from_utf8_lossy(&req.body).into_owned()
-    }
-
-    fn server() -> Handler {
-        Box::new(|r| match (r.method, r.url.strip_prefix(ID).unwrap_or("")) {
-            ("GET", "/.well-known/openid-configuration") => Some((200, serde_json::json!({ "authorization_endpoint": "x" }))),
-            ("POST", "/oauth/token") if body(r).contains("authorization_code") => {
-                assert!(body(r).contains("device_kind=windows") && body(r).contains("client_id=ownwing-drive") && body(r).contains("device_name=ALICE-PC"));
-                Some((200, serde_json::json!({ "access_token": "acc1", "refresh_token": "ref1", "expires_in": 600 })))
-            }
-            ("POST", "/oauth/token") if body(r).contains("refresh_token=ref1") => Some((200, serde_json::json!({ "access_token": "acc2", "refresh_token": "ref2" }))),
-            ("POST", "/oauth/token") => Some((400, serde_json::json!({ "error": "invalid_grant" }))),
-            ("GET", "/api/apps") => Some((200, serde_json::json!({ "ok": true, "data": { "apps": [{ "id": "photos", "name": "Photos", "url": "https://photos.example.com" }, { "id": "files", "name": "Files", "url": "https://files.example.com/" }] } }))),
-            ("POST", "/api/account/app-passwords") => Some((200, serde_json::json!({ "ok": true, "data": { "password": "abcd-efgh", "username": "alice", "appPassword": { "id": "ap_1" } } }))),
-            ("DELETE", "/api/account/app-passwords") => Some((200, serde_json::json!({ "ok": true }))),
-            ("POST", "/oauth/revoke") => Some((200, serde_json::json!({}))),
-            _ => Some((404, serde_json::json!({ "ok": false, "error": "no" }))),
-        })
-    }
-
-    fn signed_in() -> (Api, Arc<Fake>, Arc<MemorySecrets>) {
-        let (api, fake, secrets) = api(server());
-        let s = begin(ID, "http://127.0.0.1:5000/auth/callback");
-        let cb = format!("http://127.0.0.1:5000/auth/callback?code=c1&state={}&iss={ID}", s.state);
-        let l = api.complete(ID, &s, &cb, "ALICE-PC").unwrap();
-        assert_eq!(l, Linked { username: "alice".into(), files_url: "https://files.example.com".into(), app_password_id: "ap_1".into() });
-        (api, fake, secrets)
-    }
-
-    #[test]
-    fn the_callback_is_checked() {
-        let s = begin(ID, "http://127.0.0.1:5000/auth/callback");
-        assert!(matches!(s.code("http://127.0.0.1:5000/auth/callback?code=c&state=nope"), Err(Error::SignIn(_))));
-        assert!(matches!(s.code(&format!("http://x/?code=c&state={}&iss=https%3A%2F%2Fevil.example.com", s.state)), Err(Error::SignIn(_))));
-        assert!(matches!(s.code(&format!("http://x/?error=access_denied&error_description=No&state={}", s.state)), Err(Error::SignIn(m)) if m == "No"));
-        assert!(matches!(s.code(&format!("http://x/?state={}", s.state)), Err(Error::SignIn(_))));
-        assert_eq!(s.code(&format!("http://x/?code=c1&state={}&iss={ID}%2F", s.state)).unwrap(), "c1");
-    }
-
-    #[test]
-    fn address_check() {
-        let (api, ..) = api(server());
-        assert!(api.check_address(ID).is_ok());
-        assert!(matches!(api.check_address("https://example.org"), Err(Error::NotOwnWing)));
-        let (down, ..) = self::api(Box::new(|_| None));
-        assert!(matches!(down.check_address(ID), Err(Error::Network(_))));
-    }
-
-    #[test]
-    fn signing_in_keeps_the_secrets_and_finds_files() {
-        let (_, fake, secrets) = signed_in();
-        assert_eq!(secrets.get(REFRESH).as_deref(), Some("ref1"));
-        assert_eq!(secrets.get(APP_PASSWORD).as_deref(), Some("abcd-efgh"));
-        let log = fake.log.lock().unwrap();
-        assert!(log.iter().any(|l| l.contains("POST https://ownwing.example.com/api/account/app-passwords") && l.contains("\"files\":\"write\"") && l.contains("ALICE-PC · OwnWing Drive")));
-    }
-
-    #[test]
-    fn no_files_signs_the_device_out_again() {
-        let (api, fake, secrets) = api(Box::new(|r| match r.url.as_str() {
-            u if u.ends_with("/oauth/token") => Some((200, serde_json::json!({ "access_token": "a", "refresh_token": "r" }))),
-            u if u.ends_with("/api/apps") => Some((200, serde_json::json!({ "data": { "apps": [{ "id": "photos", "url": "https://photos.example.com" }] } }))),
-            _ => Some((200, serde_json::json!({}))),
-        }));
-        let s = begin(ID, "http://127.0.0.1:5000/auth/callback");
-        let cb = format!("http://x/?code=c1&state={}", s.state);
-        assert!(matches!(api.complete(ID, &s, &cb, "PC"), Err(Error::NoFiles)));
-        assert!(secrets.get(REFRESH).is_none());
-        assert!(fake.log.lock().unwrap().iter().any(|l| l.contains("/oauth/revoke")));
-    }
-
-    #[test]
-    fn refresh_rotates_and_a_refused_one_signs_out() {
-        let (api, _, secrets) = signed_in();
-        assert_eq!(api.refresh(ID).unwrap(), "acc2");
-        assert_eq!(secrets.get(REFRESH).as_deref(), Some("ref2"));
-        // ref2 isn't known to the fake: invalid_grant
-        assert!(matches!(api.refresh(ID), Err(Error::SignedOut)));
-        assert!(secrets.get(REFRESH).is_none() && secrets.get(APP_PASSWORD).is_none());
-        assert!(!api.has_session());
-    }
-
-    #[test]
-    fn sign_out_revokes_both_then_forgets() {
-        let (api, fake, secrets) = signed_in();
-        assert!(api.sign_out(ID, "ap_1"));
-        let log = fake.log.lock().unwrap();
-        let tail: Vec<&str> = log.iter().skip(3).map(String::as_str).collect();
-        assert!(tail[0].starts_with("POST https://ownwing.example.com/oauth/token"), "{tail:?}");
-        assert!(tail[1].starts_with("DELETE https://ownwing.example.com/api/account/app-passwords") && tail[1].contains("{\"id\":\"ap_1\"}"));
-        assert!(tail[2].starts_with("POST https://ownwing.example.com/oauth/revoke") && tail[2].contains("token=ref2"));
-        assert!(secrets.get(REFRESH).is_none() && secrets.get(APP_PASSWORD).is_none());
-    }
-
-    #[test]
-    fn sign_out_forgets_even_when_unreachable() {
-        let (api, _, secrets) = api(Box::new(|_| None));
-        secrets.set(REFRESH, "r").unwrap();
-        secrets.set(APP_PASSWORD, "p").unwrap();
-        assert!(!api.sign_out(ID, "ap_1"));
-        assert!(secrets.get(REFRESH).is_none() && secrets.get(APP_PASSWORD).is_none());
     }
 }

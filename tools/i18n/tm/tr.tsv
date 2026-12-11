@@ -10,6 +10,7 @@
 23vp5arv	İndir
 23xlmc5j	Henüz grup yok. Bir grup, içindekilere aynı uygulamaları verir; örneğin Photos ve Files ile "Aile".
 23y3xc3n	{ip} adresinden
+243iifyg	Bu Mac, OwnWing'de cihazlarınızla birlikte listeleniyor. Oturumu kapatmak OwnWing'i, indirdiği dosyalarla birlikte Finder'dan çıkarır.
 24b32j42	{app} uygulamasında oturum açın
 24qpmhem	Takma ad
 24twuwqm	{count} dosyalandı
@@ -25,6 +26,7 @@
 27htytfb	{what} kalıcı olarak silindi
 2aizasbu	Bu gün
 2atgkypq	Azizler Günü
+2avbaon5	Eşitlemeyi duraklat
 2axu4ebl	Öğeler arasında gezin (Shift ile genişlet)
 2b3gw6j5	Tabloyu düzenle
 2b66s4gq	OwnWing sizi oturum açtıramadı
@@ -206,6 +208,7 @@
 3gkdy7pd	Birden fazla çekilmiş {n} an. Photos her birinin en iyisini işaretledi: önce favori olan, sonra en keskin olan. Bunun yerine başka bir fotoğrafa dokunarak onu tutabilirsiniz.
 3heaozpa	Takeout ZIP'i (yalnızca Keep yeterli) veya bir notun .json dosyası.
 3hhj4jc3	Bu siz değilseniz, Oturum açma ve güvenlik bölümünden oturumu kapatın.
+3hhx64l7	Eşitlemeye devam et
 3hraxwpl	Albüm içindeki herkes için silinir. İnsanların eklediği fotoğraflar kendi kitaplıklarında kalır.
 3hwjec7i	Her uygulama {name} verilerini sunucunuzdaki bir klasöre dışa aktarır.
 3iguoln2	{count, plural, one {Bugün bir yıl önce} other {Bugünden # yıl önce}}
@@ -352,6 +355,7 @@
 4ff7smfo	{lock} ve parola, OwnWing'i bu iPhone'da güvende tutar. Geçiş anahtarları, iki adımlı kodlar ve cihazlar her yerde OwnWing hesabınızdadır.
 4fm3aymh	Askıda
 4frjykgd	{when} değiştirildi
+4fyls6l5	Finder'da {username} olarak
 4gmgfubm	Web'deki Takvim ile aynı ayarlar.
 4gojy3ts	Geçiş anahtarları {host} adresinde bir tarayıcıda oluşturulur.
 4hlzarcs	Yeni takvim
@@ -485,6 +489,7 @@
 5h5nyxxn	Listelerim
 5hhbb5v2	Bu klasör uygulaması tarafından yönetilir: dosyalarını burada açıp indirin, uygulamada değiştirin.
 5htwk27l	Bir klasör kendi içine konamaz.
+5hw67b3u	Bazı değişiklikler yüklenemedi, bu yüzden OwnWing klasörü bu PC'de kalır.
 5hxluthc	Hepsi tamam
 5i36tqsb	{name} grubunu değiştir
 5io7auqq	Dosya türü
@@ -578,6 +583,7 @@
 62jtr4do	Açık veya koyu tema her uygulama için OwnWing hesabınızda bir kez ayarlanır. Notlar'ın vurgu rengi turuncudur, iPhone'da da.
 62nfdcfv	Telefon uygulaması gizli anahtar saklayamaz; yalnızca PKCE kullanır.
 62vks6ce	{time} tarihine kadar açık. Kendiliğinden kilitlenir.
+62vpusxl	Windows ile aç
 632grd7s	Gönder
 63b3quai	Doğum günü pastası
 63dy4biq	Sürücündeki her adı ve belgelerin içindeki kelimeleri ara.
@@ -589,6 +595,7 @@
 64wt5y6j	Bu oturum açmanın süresi doldu
 654p5jia	Kenar çubuğunu göster
 6576bbvr	{n, plural, one {# paylaşım} other {# paylaşım}}
+657xroh4	Bu OwnWing Drive kopyası OwnWing'i Finder'a koyamıyor: uygulama grubu olmadan derlenmiş. Apple ekibinizle imzalayarak derleyin.
 65hzt7yx	{single, select, yes {"{name}"} other {{count, plural, one {# öğe} other {# öğe}}}} kopyalandı: bir klasörü açın ve yapıştırmak için ⌘V tuşuna basın
 65ksxyyt	{n} askıda
 662lndea	Hasarlı geldi
@@ -780,6 +787,7 @@
 7fa3kn4u	{minutes} dakika açık
 7fagtnrk	{name} kişisini duraklat
 7faozcjz	Sunucunuzdaki herkes, her kişinin uygulamaları ve OwnWing'de olanlar. Her değişiklik önce {unlock} ister.
+7fpykesg	Bir tarayıcıda oturum açtığınız adres. Tarayıcınız oturum açmak için açılır; ardından OwnWing, Finder'ın kenar çubuğunda görünür.
 7g5lrbyv	Sıcaklık
 7git52xx	Bu sayfa boş.
 7gj3ivih	Durduruldu. Başka bir şey silinmedi.
@@ -1557,6 +1565,7 @@ euxvwhvu	{time} · {photos}
 evhlkfho	{n} silindi
 ew3zrmqr	Bu iPhone'un henüz bir OwnWing anahtarı yok. Parolanızla bir kez oturum açın.
 ew6ktdc3	{n} birleştir
+ewmfs2l2	Bazı öğeler eşitlenemedi
 ewnkr34y	geçmiş
 ewqkhrx6	Kitaplık doldukça anılar görünür: gezilerde yeri olan fotoğraflar, anlarda ise arama modeli gerekir.
 ewrrga6c	Buna benzeyen fotoğraflar, en yakın olan önce.
@@ -1607,6 +1616,7 @@ fco3ytrl	Bekleyen yok. Sıralayıcı her şeyden emindi.
 fd2n2u6t	Özetleniyor…
 fd7rnjsz	Oluşturduğunuz gruplar burada görünür.
 fda6jmrb	Önizleme başlangıcı gösterir. Tamamı için dosyayı indirin.
+fddyny4v	Değişiklikleriniz yüklendikten sonra OwnWing klasörü bu PC'den kaldırılır ve bu PC'nin OwnWing oturumu kapatılır.
 fdidlfws	Atla
 fdjaaajt	Yeni
 fdtdl4cf	{place}, {year}
@@ -1856,6 +1866,7 @@ h6oge3ez	{when} yeniden denenecek
 h6wztnjb	Hiç kimse
 h7nyaypl	Orijinale geri dönülsün mü?
 h7rggu4n	Yeni Kişi
+hae76opa	OwnWing, indirdiği dosyalarla birlikte Finder'dan çıkar ve bu Mac'in OwnWing oturumu kapatılır.
 haq5p45k	{folder} klasörüne taşı
 hascp335	{count, plural, one {# yükleme tamamlandı} other {# yükleme tamamlandı}}
 hauny26l	Bu iPhone'daki {items} sunucunuzda güvende.
@@ -2217,6 +2228,7 @@ jybh3o3q	Diğer cihazlar
 jyo7b3iv	64 düzeyden daha derin iç içe klasörler dahil edilmedi.
 jypmp4un	Tüm gün
 jyputkoi	Etkinlik
+jysq2xdy	Oturumu kapatmak, OwnWing klasörünü bu PC'den kaldırır. Dosyalarınız OwnWing'de kalır.
 jyt5oom4	Ana sayfa, Anılar ve paylaşım bağlantılarının dışında. Geri almak için dokunun.
 jzj4f6df	OwnWing Photos'ta bu iPhone unutulsun mu?
 jzkfsyhr	Birim
@@ -3260,6 +3272,7 @@ rhptrmxk	{cut, select, yes {{single, select, yes {"{name}" buraya taşı} other 
 ri3bkyhm	{name} doğum günü ({age})
 ri5vkf6w	{unlock} ile oturum aç
 ri6ppk7k	Yanıt vermiyor: {apps}
+ricgzsik	Eşitleniyor…
 ril22hce	Evinizdeki kişilerin sizinle paylaştığı dosya ve klasörler.
 rj2slmkj	Notlar
 rj6iwz76	Hesaplar
@@ -3448,6 +3461,7 @@ suw2joio	{reason} (Live Photo {id})
 suwspqjd	Files açılamıyor
 sva2dlt5	Böyle bir öğe yok.
 sva55qv5	Geçiş anahtarını kaldır
+sviguk2z	{name} ({device})
 svkxjsey	{how} ile oturum açıldı
 svqvjtsc	İki adımlı kodlar açık. Parolayla oturum açma artık bir kod ister.
 svwmrc3x	Başka bir klasöre kopyala, kes ve yapıştır
@@ -3619,6 +3633,7 @@ u75rpstb	bu klasör kitaplığın parçası değil
 u7jvlmtl	Meksika
 u7qqjzt6	Tamamlananları göster
 u7r4ykja	Algıla
+u7ugb6le	OwnWing, Finder'ın kenar çubuğunda Konumlar altında görünür. Dosya açtığınızda indirilir; Finder yer açmak için indirilenleri silebilir. OwnWing Drive açıkken Finder'ı güncel tutar.
 u7vpgrdg	{n, plural, one {# saat önce} other {# saat önce}}
 ua457olc	Jetonlar
 uabbnhwh	{name} üzerinde yeni oturum açma
@@ -3813,6 +3828,7 @@ vpa57vxz	Fotoğrafları seç
 vpcq4m2l	Şu hesapla oturum açıldı:
 vpd6tcji	Files
 vpe4gx6p	OCR ile bulunan metin: arama kelimelerini bulur.
+vpelba3o	Bu Mac'in OwnWing oturumu sona erdi. OwnWing'i Finder'da görmek için yeniden oturum açın.
 vq333tkk	Kitaplıktan gizlendi
 vqcwfo5e	RAW
 vqf2jz3e	Saati kaldır
@@ -3848,6 +3864,7 @@ vxt4wfei	Eskileri göster
 vyc3lfc3	Yer ekle
 vydrnwve	{n, plural, one {# öğe} other {# öğe}}
 vyiufhh4	Genişlet
+vyor3ial	Bu PC'de oturumunuz kapatıldı, ancak OwnWing'e ulaşılamadı. OwnWing › Oturum açma ve güvenlik › Cihazlar ve oturumlar bölümünden bu PC'yi kaldırın.
 vyqylkaz	Telefon yedeklemesi
 vyt5epio	Bağlantı olmadan yapılan düzenlemeler bu telefonda saklanır ve sunucun yanıt verdiğinde gönderilir.
 vz33yik2	“{title}” öğesini taşıyın: sürükleyin ya da Alt tuşuna basıp yukarı veya aşağı oku kullanın

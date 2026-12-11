@@ -2,41 +2,47 @@
 
 On a Mac, a Windows PC or a Linux desktop, OwnWing is its web apps: open your OwnWing address
 (`https://ownwing.example.com`) in any browser, sign in, and Home leads to each app. Two things also
-reach the computer's own apps, with the open standards and an **app password**
-([sync-clients.md](sync-clients.md) § App passwords):
+reach the computer's own apps:
 
-- **Files as a drive**, over WebDAV, in Finder, File Explorer or your Linux file manager: on a Mac
-  or a Windows PC with **OwnWing Drive** (below), or by hand.
+- **Your Files drive** in Finder or File Explorer, as iCloud Drive or OneDrive are: on a Mac or a
+  Windows PC with **OwnWing Drive** (below). Or as a network drive over WebDAV, by hand, also on
+  Linux, with an **app password** ([sync-clients.md](sync-clients.md) § App passwords).
 - **Calendar, Reminders and Contacts** in the computer's own calendar and contacts apps, over CalDAV
   and CardDAV ([sync-clients.md](sync-clients.md)). On a Mac, OwnWing › Sign-in & security › App
   passwords › **Set up this Mac** adds them in one go; Thunderbird, GNOME and KDE take the addresses.
 
 ## OwnWing Drive (Mac and Windows)
 
-OwnWing Drive puts your Files drive in Finder or File Explorer and keeps OwnWing's mark in the menu
-bar (Mac) or beside the clock (Windows). Download it from the
+OwnWing Drive puts **OwnWing**, with its mark, in Finder's sidebar under Locations or in File
+Explorer's navigation pane, beside iCloud Drive or OneDrive, and keeps OwnWing's mark in the menu bar
+(Mac) or beside the clock (Windows). Download it from the
 [latest release](https://github.com/ownwing-app/ownwing/releases/latest): `OwnWing-Drive-<version>.zip`
 for a Mac (macOS 14 or later; unzip it and move OwnWing Drive to Applications) or
 `OwnWing-Drive-<version>.exe` for Windows 10 or 11.
 
 1. Open it: OwnWing's mark appears in the menu bar, and Settings opens.
 2. Type your OwnWing address, the one you sign in at in a browser (`ownwing.example.com`), and
-   choose **Sign in with OwnWing**. Your browser opens OwnWing's sign-in; sign in (it asks even if
-   you're signed in already, because OwnWing Drive makes an app password next).
-3. Back in OwnWing Drive, the drive connects: it's **OwnWing** under Locations in Finder's
-   sidebar, or a drive letter labelled OwnWing in File Explorer.
+   choose **Sign in with OwnWing**. Your browser opens OwnWing's sign-in.
+3. Back in OwnWing Drive, **OwnWing** appears in Finder or File Explorer, and a Finder window opens on it.
 
-OwnWing Drive makes its own app password for Files, named for the computer ("Alex's Mac ·
-OwnWing Drive"), and keeps it in the Keychain or Windows' Credential Manager; the computer appears
-in OwnWing › Sign-in & security › Devices. Its menu: Open in Finder (or File Explorer), Connect or
-Disconnect, Settings…, Quit. Settings: sign out (which revokes its app password and its sign-in),
-connect when it starts, open at login (Start with Windows), and on Windows the drive letter and
-**Allow files up to 4 GB…** (Windows' own limit is 50 MB; raising it asks for an administrator).
-Your install's certificate must be trusted first if it uses OwnWing's own authority (below).
+Your drive is there as it is on the web, folder by folder: a file downloads when you open it (Finder
+or Explorer can remove downloads again to free up space; on Windows, **Always keep on this device**
+keeps one), and what you add, rename, move or delete there happens in Files (a delete goes to Files'
+trash). It works wherever the computer reaches your OwnWing, as the iPhone's Files app does. The
+Vault never shows, and folders an app manages for you are read-only.
+
+The computer signs in like a phone: it appears in OwnWing › Sign-in & security › Devices, where you
+can sign it out. Its menu: Open in Finder (or File Explorer), Open Files on the web, Pause syncing (Windows),
+Settings…, Quit. Settings: sign out (OwnWing leaves Finder or Explorer, with what it downloaded), open at login
+(Start with Windows), the version. OwnWing is in Finder or Explorer while OwnWing Drive runs:
+quitting it uploads what was waiting and takes OwnWing out, and opening it brings OwnWing back. If
+the computer's sign-in has ended (signed out from Devices), Settings opens to sign in again. Your install's certificate must be trusted first if it uses
+OwnWing's own authority (below).
 
 Neither build is signed by Apple or Microsoft yet: the first time, macOS says it can't check the
 app (System Settings › Privacy & Security › **Open Anyway**), and Windows SmartScreen asks (**More
-info › Run anyway**).
+info › Run anyway**). On a Mac, OwnWing in Finder also needs a copy signed with an Apple team, which
+the download isn't yet: build it on your Mac with Xcode (`clients/drive/README.md`) until it is.
 
 ## Files as a drive, by hand
 
@@ -49,7 +55,7 @@ nothing else).
 You see the drive as it is on the web: the Vault never shows, folders an app manages for you are
 read-only, a file you save over keeps what it had as an earlier version, and a delete goes to Files'
 trash. Activity says "through WebDAV" with the app password's name. Files open over the network;
-nothing is kept on the computer. For a folder kept on the computer and synced both ways, use
+nothing is kept on the computer, and Finder shows the drive under the server's name. For a folder kept on the computer and synced both ways, use
 `rclone bisync` ([sync-clients.md](sync-clients.md) § Keep a folder in step).
 
 ### Your install's certificate

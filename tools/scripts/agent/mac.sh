@@ -6,7 +6,7 @@
 #                                                   # simulator, screenshot each route
 #   tools/scripts/agent/mac.sh install                    # pull main on the Mac, build, sign, install on
 #                                                   # the iPhone, wait for the result
-#   tools/scripts/agent/mac.sh drive [install]            # sync clients/drive/ and OwnWingCore, test OwnWing Drive for
+#   tools/scripts/agent/mac.sh drive [build|install]      # sync clients/drive/ and OwnWingCore, test OwnWing Drive for
 #                                                   # Mac; install: build, sign (in Terminal) and open it from /Applications
 #   tools/scripts/agent/mac.sh run '<command>'            # anything else, in ~/Developer/ownwing
 #   tools/scripts/agent/mac.sh tunnels                    # the ports sim tunnels, each extension's variables
@@ -109,7 +109,14 @@ case $cmd in
   drive)
     M=$(host) || exit 1; lock
     sync_tree "$M" || exit 1
-    rsync -az --delete -e "ssh ${KEY[*]}" --exclude .build "$REPO/clients/drive/" "$M:Developer/ownwing/clients/drive/" || exit 1
+    rsync -az --delete -e "ssh ${KEY[*]}" --exclude .build --exclude '*.xcodeproj' --exclude Config.xcconfig "$REPO/clients/drive/" "$M:Developer/ownwing/clients/drive/" || exit 1
+    # OwnWing's tile for the sign-in page (clients/drive/page.html)
+    ssh "${KEY[@]}" "$M" 'mkdir -p ~/Developer/ownwing/docs/brand' && rsync -az -e "ssh ${KEY[*]}" "$REPO/docs/brand/ownwing-icon.svg" "$M:Developer/ownwing/docs/brand/" || exit 1
+    if [ "${1:-}" = build ]; then
+      # compiles the app and its Finder extension, unsigned (an SSH session can't sign)
+      ssh "${KEY[@]}" "$M" "cd ~/Developer/ownwing && UNSIGNED=1 clients/drive/scripts/mac.sh"
+      exit $?
+    fi
     if [ "${1:-}" != install ]; then
       ssh "${KEY[@]}" "$M" "cd ~/Developer/ownwing && clients/drive/scripts/mac.sh test"
       exit $?
@@ -157,8 +164,8 @@ case $cmd in
     ssh "${KEY[@]}" "$M" 'cd ~/Developer/ownwing && rm -f clients/ios/build/install.log && open -a Terminal clients/ios/scripts/install-on-iphone.sh' || exit 1
     for _ in $(seq 1 90); do
       sleep 10
-      out=$(ssh "${KEY[@]}" "$M" 'grep -E "^·|ERROR|BUILD FAILED|error:|Permission denied|command not found|No such file" ~/Developer/ownwing/clients/ios/build/install.log 2>/dev/null | tail -n 4')
-      echo "$out" | grep -qE "· done|BUILD FAILED|Permission denied|command not found|No such file" && break
+      out=$(ssh "${KEY[@]}" "$M" 'grep -E "^·|ERROR|BUILD FAILED|error:|No iPhone found|Permission denied|command not found|No such file" ~/Developer/ownwing/clients/ios/build/install.log 2>/dev/null | tail -n 4')
+      echo "$out" | grep -qE "· done|BUILD FAILED|xcodebuild: error|No iPhone found|Permission denied|command not found|No such file" && break
     done
     echo "$out"
     echo "$out" | grep -q "· done" ;;

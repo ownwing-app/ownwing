@@ -10,6 +10,7 @@
 23vp5arv	Lae alla
 23xlmc5j	Rühmi pole veel. Rühm annab kõigile selles samad rakendused, näiteks „Pere“ koos Photos ja Filesiga.
 23y3xc3n	aadressilt {ip}
+243iifyg	See Mac on OwnWingis sinu seadmete hulgas. Väljalogimine eemaldab OwnWingi Finderist koos allalaaditud failidega.
 24b32j42	Logi rakendusse {app} sisse
 24qpmhem	Hüüdnimi
 24twuwqm	{count} failitud
@@ -25,6 +26,7 @@
 27htytfb	{what} kustutati jäädavalt
 2aizasbu	Sel päeval
 2atgkypq	Pühakute päev
+2avbaon5	Peata sünkroonimine
 2axu4ebl	Liigu üksuste vahel (Shift laiendab)
 2b3gw6j5	Muuda tabelit
 2b66s4gq	OwnWing ei logi sind sisse
@@ -206,6 +208,7 @@
 3gkdy7pd	{n} hetke on pildistatud rohkem kui üks kord. Photos tõstis iga hetke parima esile: lemmik esimesena, seejärel kõige teravam. Puuduta teist fotot, et hoida hoopis seda.
 3heaozpa	Takeouti ZIP (piisab ainult Keepist) või ühe märkme .json.
 3hhj4jc3	Kui see polnud sina, logi see seanss välja sisselogimise ja turvalisuse all.
+3hhx64l7	Jätka sünkroonimist
 3hraxwpl	See kaob kõigi eest, kes selles on. Inimeste lisatud fotod jäävad nende enda kogudesse.
 3hwjec7i	Iga rakendus eksportib {name} andmed sinu serveri kausta.
 3iguoln2	{count, plural, one {Täna aasta tagasi} other {# aastat tagasi täna}}
@@ -352,6 +355,7 @@
 4ff7smfo	{lock} ja pääsukood hoiavad OwnWingi sellel iPhone'il turvaliselt. Pääsuvõtmed, kaheastmelised koodid ja seadmed on sinu OwnWingi konto kõikjal.
 4fm3aymh	Peatatud
 4frjykgd	Asendatud {when}
+4fyls6l5	Finderis kasutajana {username}
 4gmgfubm	Samad seaded mis veebis Kalendril.
 4gojy3ts	Pääsuvõtmed tehakse brauseris aadressil {host}.
 4hlzarcs	Uus kalender
@@ -485,6 +489,7 @@
 5h5nyxxn	Minu loendid
 5hhbb5v2	Seda kausta haldab rakendus: ava ja laadi siit selle failid alla, muuda neid rakenduses.
 5htwk27l	Kausta ei saa panna iseenda sisse.
+5hw67b3u	Mõnda muudatust ei õnnestunud üles laadida, seetõttu jääb OwnWingi kaust sellele arvutile.
 5hxluthc	Kõik tehtud
 5i36tqsb	Muuda gruppi {name}
 5io7auqq	Failitüüp
@@ -578,6 +583,7 @@
 62jtr4do	Hele või tume režiim määratakse kõigile rakendustele ühe korra, OwnWingi kontos. Märkmete rõhuvärv on oranž, ka iPhone'is.
 62nfdcfv	Telefonirakendus ei saa saladust hoida; ta kasutab ainult PKCE-d.
 62vks6ce	Avatud kuni {time}. Lukustub ise.
+62vpusxl	Ava Windowsiga
 632grd7s	Saada
 63b3quai	Sünnipäevatort
 63dy4biq	Otsi oma draivist kõiki nimesid ja dokumentide sisu.
@@ -589,6 +595,7 @@
 64wt5y6j	See sisselogimine aegus
 654p5jia	Näita külgriba
 6576bbvr	{n, plural, one {# jagamine} other {# jagamist}}
+657xroh4	See OwnWing Drive'i koopia ei saa OwnWingit Finderisse panna: see on ehitatud ilma oma rakendusrühmata. Ehita see allkirjastatuna oma Apple'i tiimiga.
 65hzt7yx	Kopeeritud {single, select, yes {"{name}"} other {{count, plural, one {# üksus} other {# üksust}}}}: ava kaust ja vajuta kleepimiseks ⌘V
 65ksxyyt	{n} peatatud
 662lndea	Saabus kahjustatuna
@@ -780,6 +787,7 @@
 7fa3kn4u	Avatud {minutes} minutiks
 7fagtnrk	Peata {name}
 7faozcjz	Kõik sinu serveri inimesed, iga inimese rakendused ja see, mis OwnWingis juhtus. Iga muudatus küsib kõigepealt {unlock}.
+7fpykesg	Aadress, millele brauseris sisse logid. Brauser avaneb sisselogimiseks; seejärel ilmub OwnWing Finderi külgribale.
 7g5lrbyv	Soojus
 7git52xx	See leht on tühi.
 7gj3ivih	Peatatud. Rohkem midagi ei kustutatud.
@@ -1557,6 +1565,7 @@ euxvwhvu	{time} · {photos}
 evhlkfho	{n} kustutatud
 ew3zrmqr	Sellel iPhone-il pole veel OwnWingi võtit. Logi sisse korra oma pääsukoodiga.
 ew6ktdc3	Ühenda {n}
+ewmfs2l2	Mõnda üksust ei õnnestunud sünkroonida
 ewnkr34y	ajalugu
 ewqkhrx6	Mälestused ilmuvad, kui fotokogu täitub: reisid vajavad kohtadega fotosid, hetked vajavad otsingumudelit.
 ewrrga6c	Fotod, mis on sellega sarnased, lähimad enne.
@@ -1607,6 +1616,7 @@ fco3ytrl	Ootamas pole midagi. Sorteerija oli kõige suhtes kindel.
 fd2n2u6t	Kokkuvõtte tegemine…
 fd7rnjsz	Siin kuvatakse sinu loodud rühmad.
 fda6jmrb	Eelvaade näitab algust. Kogu faili nägemiseks laadi see alla.
+fddyny4v	OwnWingi kaust eemaldatakse sellelt arvutilt, kui sinu muudatused on üles laaditud, ja arvuti logitakse OwnWingist välja.
 fdidlfws	Jäta vahele
 fdjaaajt	Uus
 fdtdl4cf	{place}, {year}
@@ -1856,6 +1866,7 @@ h6oge3ez	Proovib uuesti {when}
 h6wztnjb	Keegi
 h7nyaypl	Kas pöörata algsele?
 h7rggu4n	Uus kontakt
+hae76opa	OwnWing lahkub Finderist koos allalaaditud failidega ja see Mac logitakse OwnWingist välja.
 haq5p45k	Teisalda kausta {folder}
 hascp335	{count, plural, one {# üleslaadimine lõpetatud} other {# üleslaadimist lõpetatud}}
 hauny26l	{items} sellel iPhone-il on sinu serveris kindlas kohas.
@@ -2217,6 +2228,7 @@ jybh3o3q	Muud seadmed
 jyo7b3iv	Üle 64 taseme sügavusele pesastatud kaustad jäeti välja.
 jypmp4un	Kogu päev
 jyputkoi	Sündmus
+jysq2xdy	Väljalogimine eemaldab OwnWingi kausta sellelt arvutilt. Sinu failid jäävad OwnWingisse.
 jyt5oom4	Avalehelt, Mälestustest ja jagamislinkidest väljas. Puuduta tagasivõtmiseks.
 jzj4f6df	Kas unustada see iPhone rakenduses OwnWing Photos?
 jzkfsyhr	Ühik
@@ -3260,6 +3272,7 @@ rhptrmxk	{cut, select, yes {{single, select, yes {Teisalda "{name}" siia} other 
 ri3bkyhm	{name} sünnipäev ({age})
 ri5vkf6w	Logi sisse: {unlock}
 ri6ppk7k	Ei vasta: {apps}
+ricgzsik	Sünkroonimine…
 ril22hce	Failid ja kaustad, mida su kodus olevad inimesed on sinuga jaganud.
 rj2slmkj	Märkmed
 rj6iwz76	Kontod
@@ -3448,6 +3461,7 @@ suw2joio	{reason} (Live Photo {id})
 suwspqjd	Files ei saa avada
 sva2dlt5	Sellist üksust pole.
 sva55qv5	Eemalda pääsuvõti
+sviguk2z	{name} ({device})
 svkxjsey	Sisse logitud: {how}
 svqvjtsc	Kaheastmelised koodid on sees. Pääsukoodiga sisselogimine küsib nüüd ühte neist.
 svwmrc3x	Kopeeri, lõika ja kleebi teise kausta
@@ -3619,6 +3633,7 @@ u75rpstb	see kaust ei ole osa kogust
 u7jvlmtl	Mehhiko
 u7qqjzt6	Näita lõpetatuid
 u7r4ykja	Tuvasta see
+u7ugb6le	OwnWing on Finderi külgribal jaotises Asukohad. Fail laaditakse alla, kui selle avad, ja Finder võib allalaaditud failid ruumi vabastamiseks eemaldada. OwnWing Drive hoiab Finderi ajakohasena, kui see on lahti.
 u7vpgrdg	{n, plural, one {# tund enne} other {# tundi enne}}
 ua457olc	Tokenid
 uabbnhwh	Uus sisselogimine: {name}
@@ -3813,6 +3828,7 @@ vpa57vxz	Vali fotod
 vpcq4m2l	Sisse logitud kui
 vpd6tcji	Files
 vpe4gx6p	OCR-iga leitud tekst: otsing leiab selle sõnad.
+vpelba3o	Selle Maci sisselogimine OwnWingi on lõppenud. Logi uuesti sisse, et näha OwnWingit Finderis.
 vq333tkk	Peidetud fotoraamatukogust
 vqcwfo5e	RAW
 vqf2jz3e	Eemalda kellaaeg
@@ -3848,6 +3864,7 @@ vxt4wfei	Näita vanemaid
 vyc3lfc3	Lisa koht
 vydrnwve	{n, plural, one {# üksus} other {# üksust}}
 vyiufhh4	Laienda
+vyor3ial	Oled sellel arvutil välja logitud, kuid OwnWingiga ei õnnestunud ühendust luua. Eemalda see arvuti OwnWingis jaotises Sisselogimine ja turvalisus › Seadmed ja seansid.
 vyqylkaz	Telefoni varundus
 vyt5epio	Ühenduseta tehtud muudatused jäävad sellesse telefoni ja saadetakse, kui su server vastab.
 vz33yik2	Teisalda “{title}”: lohista see või vajuta Alt ning üles- või allanoolt

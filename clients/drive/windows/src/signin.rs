@@ -10,7 +10,7 @@ use std::io::{BufRead, BufReader, Write};
 use std::net::TcpListener;
 use std::time::{Duration, Instant};
 
-use crate::words::t;
+use crate::words::{t, tf};
 
 /// One request line → (path, query pairs).
 pub fn parse_request(line: &str) -> Option<(String, Vec<(String, String)>)> {
@@ -27,29 +27,49 @@ fn html_escape(s: &str) -> String {
     s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;")
 }
 
-const STYLE: &str = "<style>body{font:16px system-ui;max-width:28rem;margin:4rem auto;padding:0 1rem;color:#1d1d1f}input,button{font:inherit;width:100%;padding:.6rem;margin:.4rem 0;box-sizing:border-box;border-radius:10px;border:1px solid #c7c7cc}button{background:#0a84ff;color:#fff;border:0}@media(prefers-color-scheme:dark){body{background:#000;color:#f5f5f7}input{background:#1c1c1e;color:#f5f5f7;border-color:#3a3a3c}}</style>";
+/// OwnWing's brand moment for these pages: one template for the Mac and Windows, with OwnWing's tile.
+const PAGE: &str = include_str!("../../page.html");
+const MARK: &str = include_str!("../../../../docs/brand/ownwing-icon.svg");
+
+/// The template filled: every text is escaped here; `content` is markup built from escaped text.
+fn page(title: &str, body: &str, badge: &str, content: &str, foot: &str) -> String {
+    let (lang, rtl) = crate::words::page_lang();
+    [
+        ("{{lang}}", lang.as_str()), ("{{dir}}", if rtl { "rtl" } else { "ltr" }),
+        ("{{title}}", &html_escape(title)), ("{{body}}", &html_escape(body)), ("{{badge}}", badge),
+        ("{{content}}", content), ("{{foot}}", &html_escape(foot)), ("{{mark}}", MARK),
+    ]
+    .iter()
+    .fold(PAGE.to_string(), |p, (k, v)| p.replace(k, v))
+}
 
 /// The first page: the OwnWing address, with a sentence above it when something went wrong.
 pub fn ask_page(known: Option<&str>, problem: Option<&str>) -> String {
-    format!(
-        "<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width'><title>OwnWing Drive</title>{STYLE}\
-<h1>{title}</h1>{problem}<p>{lead}</p><form action=/start><label>{label}<input name=id type=url required placeholder='https://ownwing.example.com' value=\"{value}\"></label><button>{go}</button></form>",
-        title = html_escape(&t("drive.signin.title", "Sign in to OwnWing Drive")),
-        problem = problem.map(|p| format!("<p><b>{}</b></p>", html_escape(p))).unwrap_or_default(),
-        lead = html_escape(&t("drive.signin.lead", "Your OwnWing address: the one you sign in at, like https://ownwing.example.com.")),
+    let form = format!(
+        "<form action=\"/start\"><p class=\"problem\">{problem}</p><label for=\"id\">{label}</label>\
+<input id=\"id\" name=\"id\" type=\"url\" dir=\"ltr\" required autofocus placeholder=\"https://ownwing.example.com\" value=\"{value}\"><button>{go}</button></form>",
+        problem = html_escape(problem.unwrap_or("")),
         label = html_escape(&t("drive.signin.address", "OwnWing address")),
         value = html_escape(known.unwrap_or("")),
         go = html_escape(&t("drive.signin.continue", "Continue")),
+    );
+    page(
+        &t("drive.signin.title", "Sign in to OwnWing Drive"),
+        &t("drive.signin.lead", "Your OwnWing address: the one you sign in at, like https://ownwing.example.com."),
+        "",
+        &form,
+        "OwnWing Drive",
     )
 }
 
-fn done_page(ok: bool) -> String {
+fn done_page(ok: bool, host: &str) -> String {
     let (title, text) = if ok {
         (t("drive.signin.done", "You're signed in"), t("drive.signin.close", "You can close this window. OwnWing Drive is connecting your files."))
     } else {
         (t("drive.signin.failed", "Sign-in didn't finish"), t("drive.signin.again", "Close this window and choose Sign in again from OwnWing Drive's icon."))
     };
-    format!("<!doctype html><meta charset=utf-8><title>OwnWing Drive</title>{STYLE}<h1>{}</h1><p>{}</p>", html_escape(&title), html_escape(&text))
+    let foot = if host.is_empty() { "OwnWing Drive".to_string() } else { tf("drive.page.foot", "OwnWing · {host} · private to your server", &[("host", host)]) };
+    page(&title, &text, if ok { "ok" } else { "failed" }, "", &foot)
 }
 
 fn respond(stream: &mut std::net::TcpStream, status: &str, extra: &str, body: &str) {
@@ -98,7 +118,8 @@ pub fn serve(listener: &TcpListener, known: Option<&str>, wait: Duration, start:
             }
             "/auth/callback" => {
                 let ok = get("code").is_some();
-                respond(&mut stream, "200 OK", "", &done_page(ok));
+                let host = id_url.as_deref().map(|u| u.trim_start_matches("https://").trim_start_matches("http://")).unwrap_or("");
+                respond(&mut stream, "200 OK", "", &done_page(ok, host));
                 let rest = line.split(' ').nth(1).unwrap_or("");
                 return id_url.map(|i| (i, format!("http://127.0.0.1:{port}{rest}")));
             }
@@ -121,6 +142,10 @@ mod tests {
         assert!(parse_request("POST / HTTP/1.1").is_none());
         assert!(ask_page(Some("\"><script>"), Some("<i>")).contains("&quot;&gt;&lt;script&gt;"));
         assert!(!ask_page(None, Some("<i>")).contains("<i>"));
+        // OwnWing's page: the tile, the badge, every slot filled
+        let done = done_page(true, "ownwing.example.com");
+        assert!(done.contains("linearGradient") && done.contains("badge ok") && done.contains("ownwing.example.com") && !done.contains("{{"));
+        assert!(done_page(false, "").contains("badge failed"));
     }
 
     fn get(port: u16, path: &str) -> String {
@@ -136,7 +161,8 @@ mod tests {
         let l = TcpListener::bind("127.0.0.1:0").unwrap();
         let port = l.local_addr().unwrap().port();
         let browser = std::thread::spawn(move || {
-            assert!(get(port, "/").contains("<form action=/start>"));
+            let first = get(port, "/");
+            assert!(first.contains("<form action=\"/start\">") && !first.contains("{{"), "{first}");
             let bad = get(port, "/start?id=nope");
             assert!(bad.starts_with("HTTP/1.1 200") && bad.contains("That address"), "{bad}");
             let r = get(port, "/start?id=https%3A%2F%2Fownwing.example.com%2F");
