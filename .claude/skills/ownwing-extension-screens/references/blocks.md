@@ -89,6 +89,18 @@ Helpers: `formatDuration(ms, 'auto' \| 'hms' \| 'hm' \| 'ms' \| 'compact')`, `du
 
 Helpers: `sqrt`, `sin`, `cos`, `atan2`, `pi()`, `parseNumber(text, decimal?)`, `parseDuration(text)` (milliseconds), `urlEncode(text)`, and `env.decimal`; `packages/contracts/ui/helpers.json` lists every helper.
 
+## Revision 5: the live barcode scanner
+
+| Builder | What |
+|---|---|
+| `scanner({formats, bind, onScan, paused, torch, hint, fallback})` (Rust `scanner()`) | the camera drawn in the screen (default 280 tall, full width), reading barcodes as it sees them (README § 4.13). `formats` 1–13 of `ean13`, `ean8`, `upca`, `upce` (the default: product codes), `code128`, `code39`, `code93`, `itf`, `codabar`, `qr`, `dataMatrix`, `pdf417`, `aztec`; `bind` a state path set to the code (a string); `onScan` runs with `event.code` and `event.format`; `paused` an expression (`"=state.code != null"`: stop at the first code until the person asks for another); `torch` false hides the torch button; `hint` one line over the preview |
+
+A code is reported once while it stays in view, product codes only with a valid check digit (`normalizeBarcode` in
+`@ownwing/sdk/ui`; an EAN-13 starting with 0 comes as the UPC-A when `formats` has `upca`). Always give it a
+`fallback`, a text field bound to the same state: an app before revision 5 draws it, and so does a device without a
+camera or a person who refused it (the validator warns without one). For a full-screen scanner, put it alone in a
+screen opened with `navigate` `present: "fullScreen"`. Example: `packages/contracts/ui/examples/scanner.json`.
+
 ## Primitives
 
 | Block | Notes |

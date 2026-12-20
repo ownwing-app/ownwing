@@ -149,7 +149,7 @@ describe("the accessory", () => {
     expect(r.headers.get("Content-Type")).toBe("application/vnd.ownwing.ui+json");
     expect(() => serve(screen({ title: "T", body: text("x") }), { accessory: true })).toThrow("isn't a property here");
   });
-  it("says its revision", () => expect(SPEC_REVISION).toBe(4));
+  it("says its revision", () => expect(SPEC_REVISION).toBe(5));
   it("builders: chart is not required to carry data", () => {
     expect(validateDocument(doc(chart({ kind: "gauge", value: "=1", a11y: { label: "g" } }))).ok).toBe(true);
   });

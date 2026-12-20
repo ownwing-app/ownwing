@@ -266,6 +266,7 @@
 3slfn5z3	historique, journal, audit, connexions, événements
 3t5vgdcr	Trop long pour être enregistré ici (5 Mo maximum).
 3tc523on	saisissez un terme de recherche
+3tcxrlgx	Lampe torche
 3tedtjab	Afficher
 3tgpk2g7	Annulé
 3ti5kir7	Nom
@@ -378,6 +379,7 @@
 4kybgfk3	Ouvrir la photo
 4likksli	Supprimer
 4lmhf5gt	Infos sur le carnet d'adresses
+4lvp7liw	Lecteur de code-barres
 4m5yp2mu	Assomption
 4mgc5q6o	Reconnectez-vous.
 4mizmdbx	Supprimer cet événement ?
@@ -659,6 +661,7 @@
 6jei7vhp	Adresse e-mail
 6jflward	{count, plural, one {# doublon possible} other {# doublons possibles}}
 6jlfmz55	Leurs propres applications et données ; ils gèrent leur propre connexion.
+6joz3oby	Autorisez la caméra dans Réglages pour scanner
 6jpive7v	Recherche dans vos applications…
 6jqjjxxx	Quand tout le monde est libre
 6jtj4mgp	Couleur inconnue.
@@ -1451,7 +1454,7 @@ eabzl5if	Ajouter une personne
 eajwmcyq	Tout ce qui se trouve dans la corbeille est supprimé définitivement de votre serveur. Photos ne pourra plus le restaurer.
 eavpzeyj	Dix adresses au maximum.
 eax7fz6u	Choisissez au moins une action que ce rôle peut faire.
-eb6cuutx	Chaque navigateur, chaque iPhone, iPad ou téléphone Android avec l'app OwnWing, et chaque ordinateur avec OwnWing Drive connecté sous votre identité.
+eb6cuutx	Chaque navigateur, chaque iPhone, iPad ou téléphone Android avec l'app OwnWing, et chaque ordinateur avec OwnWing Drive connecté en tant que vous.
 ebmj5bty	Placer dans la corbeille
 ec26juod	Se connecter avec OwnWing
 ec27agx3	Créée le
@@ -1952,7 +1955,7 @@ hukcfvgk	Rechercher dans toutes les notes
 hulnfch6	Affichage en galerie
 hulx4hb7	Protéger les fichiers privés par {biometry}
 huol7xna	Restaurée dans son dossier
-hut2qrx3	L'app OwnWing sur chaque iPhone, iPad ou téléphone Android dont le verrouillage (Face ID, Touch ID ou empreinte) est activé dans l'app, et OwnWing Drive sur chaque ordinateur.
+hut2qrx3	L'app OwnWing sur chaque iPhone, iPad ou téléphone Android dont le verrouillage (Face ID, Touch ID ou empreinte) est réglé dans l'app, et OwnWing Drive sur chaque ordinateur.
 hvegsqdf	Cet événement uniquement
 hvsdo6bs	{photos} restaurée(s) dans leurs dossiers
 hvzbriyk	{n, plural, one {# mot} other {# mots}}
@@ -2023,6 +2026,7 @@ ijjirwij	{count, plural, one {Rechercher # photo} other {Rechercher # photos}}
 ijpnoj4r	{agent} utilisera vos applications en votre nom, via le serveur MCP d'OwnWing : uniquement celles que vous choisissez, et seulement dans la limite que vous autorisez.
 ikbtxx45	Supprimer le secret client de {app}
 ikgzz6av	Mon Drive
+ikn3eluj	Utiliser la caméra
 ikpw4wtu	Ses contacts sont supprimés aussi.
 ildob266	Enregistrer mon code
 ilfkujbv	Ces photos sont protégées par un mot de passe.
@@ -2892,6 +2896,7 @@ or2yjgu6	Certains contacts semblent être la même personne. Vérifiez-les et fu
 or5i6omd	site web
 oractkxg	Au moment de l'événement
 ore4deeb	Étiquetée : {label}
+orurnyeg	{code} scanné
 osaqhrnc	Bibliothèque familiale
 ossnbu6v	Face ID, Touch ID, empreinte digitale, Windows Hello, biométrie, clé de sécurité
 osuihibx	Réglages
@@ -3182,6 +3187,7 @@ qteryaok	Il classe chaque nouvel envoi dans son dossier, par date ; les fichiers
 qu5bve4f	utilisé {ago}
 qu6oqki5	Ouvrir à la maison
 qu7oh672	Activé, un code seul ne peut plus connecter quelqu’un en votre nom.
+quinail6	Autorisez la caméra dans les réglages du site de votre navigateur pour scanner
 qvrmxn6x	Votre administrateur a fixé une limite de stockage. Au-delà, rien ne s'arrête ; il le voit aussi.
 qw5j56lp	Chaque application exporte d'abord ; rien n'est effacé tant que tous les exports ne sont pas enregistrés.
 qw5oelxy	Ajouter une étoile
@@ -3278,6 +3284,7 @@ rj2slmkj	Notes
 rj6iwz76	Comptes
 rjgwt67d	Intensité du filtre
 rjtdo3xg	Aucun dossier pour l'instant
+rk667nl7	Pointez la caméra vers un code-barres
 rk6npb67	Partagez avec une personne ou la famille.
 rkh2gdyo	Les éditeurs modifient la note avec vous, en direct ; les lecteurs ne peuvent que la lire.
 rkjj6mby	Style de texte
@@ -3589,6 +3596,7 @@ tvr7psie	Donnez-lui un nom.
 tvuewh5b	Lu en {lang}, recherche aussi « {translated} »
 tw2ejkrm	Retirer de l'album
 tw3ttodl	Personne introuvable.
+twqkyizf	La caméra n'est pas disponible
 twuw477p	Autres appareils et navigateurs
 txl7qbn2	Ses envois inachevés s’arrêtent et il n’est plus listé. {count, plural, one {La # photo qu’il a sauvegardée reste} other {Les # photos qu’il a sauvegardées restent}} dans la bibliothèque, et les mêmes photos ne seront jamais renvoyées. Réactiver la sauvegarde sur le téléphone le fait revenir.
 txuhjb5d	Pas encore utilisé

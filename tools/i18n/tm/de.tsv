@@ -266,6 +266,7 @@
 3slfn5z3	Verlauf, Protokoll, Prüfprotokoll, Anmeldungen, Ereignisse
 3t5vgdcr	Das ist hier zu lang zum Speichern (höchstens 5 MB).
 3tc523on	gib einen Suchbegriff ein
+3tcxrlgx	Taschenlampe
 3tedtjab	Ansicht
 3tgpk2g7	Rückgängig gemacht
 3ti5kir7	Name
@@ -378,6 +379,7 @@
 4kybgfk3	Foto öffnen
 4likksli	Löschen
 4lmhf5gt	Adressbuch-Info
+4lvp7liw	Barcode-Scanner
 4m5yp2mu	Mariä Himmelfahrt
 4mgc5q6o	Melde dich erneut an.
 4mizmdbx	Diesen Termin löschen?
@@ -659,6 +661,7 @@
 6jei7vhp	E-Mail-Adresse
 6jflward	{count, plural, one {# mögliches Duplikat} other {# mögliche Duplikate}}
 6jlfmz55	Eigene Apps und Daten; sie verwalten ihre eigene Anmeldung.
+6joz3oby	Erlaube die Kamera in den Einstellungen zum Scannen
 6jpive7v	In deinen Apps wird gesucht…
 6jqjjxxx	Wenn alle frei sind
 6jtj4mgp	Unbekannte Farbe.
@@ -2023,6 +2026,7 @@ ijjirwij	{count, plural, one {# Foto durchsuchen} other {# Fotos durchsuchen}}
 ijpnoj4r	{agent} nutzt deine Apps in deinem Namen über den MCP-Server von OwnWing: nur die, die du auswählst, und nur so weit, wie du erlaubst.
 ikbtxx45	Client-Geheimnis von {app} entfernen
 ikgzz6av	Mein Laufwerk
+ikn3eluj	Kamera verwenden
 ikpw4wtu	Auch seine Kontakte werden gelöscht.
 ildob266	Meinen Passcode speichern
 ilfkujbv	Diese Fotos sind mit einem Passwort geschützt.
@@ -2892,6 +2896,7 @@ or2yjgu6	Einige Kontakte sehen aus wie dieselbe Person. Prüfe sie und führe zu
 or5i6omd	Webseite
 oractkxg	Zum Zeitpunkt des Termins
 ore4deeb	Beschriftet: {label}
+orurnyeg	{code} gescannt
 osaqhrnc	Familienbibliothek
 ossnbu6v	Face ID, Touch ID, Fingerabdruck, Windows Hello, Biometrie, Sicherheitsschlüssel
 osuihibx	Einstellungen
@@ -3182,6 +3187,7 @@ qteryaok	Jeder neue Upload wird nach Datum in seinen Ordner eingeordnet; unsiche
 qu5bve4f	genutzt {ago}
 qu6oqki5	Zu Hause öffnen
 qu7oh672	Wenn sie an ist, kann ein Passcode allein niemanden als dich anmelden.
+quinail6	Erlaube die Kamera in den Website-Einstellungen deines Browsers zum Scannen
 qvrmxn6x	Dein Admin hat ein Speicherlimit gesetzt. Darüber hinaus funktioniert nichts nicht mehr; auch sie sehen das.
 qw5j56lp	Jede App exportiert zuerst; nichts wird gelöscht, bevor alle Exporte gespeichert sind.
 qw5oelxy	Markieren
@@ -3278,6 +3284,7 @@ rj2slmkj	Notizen
 rj6iwz76	Konten
 rjgwt67d	Filterstärke
 rjtdo3xg	Noch keine Ordner
+rk667nl7	Richte die Kamera auf einen Barcode
 rk6npb67	Mit einer Person oder der Familie teilen.
 rkh2gdyo	Bearbeiter ändern die Notiz live mit dir; Betrachter lesen sie nur.
 rkjj6mby	Textstil
@@ -3589,6 +3596,7 @@ tvr7psie	Gib einen Namen ein.
 tvuewh5b	Gelesen als {lang}, zusätzlich gesucht nach „{translated}“
 tw2ejkrm	Aus Album entfernen
 tw3ttodl	Die Person gibt es nicht.
+twqkyizf	Die Kamera ist nicht verfügbar
 twuw477p	Andere Geräte und Browser
 txl7qbn2	Seine unvollständigen Uploads werden angehalten, und es wird nicht mehr aufgelistet. {count, plural, one {Das # Foto, das es gesichert hat, bleibt} other {Die # Fotos, die es gesichert hat, bleiben}} in der Mediathek, und dieselben Fotos werden nie erneut gesendet. Wenn du die Sicherung auf dem Telefon wieder einschaltest, kommt es zurück.
 txuhjb5d	Noch nicht verwendet

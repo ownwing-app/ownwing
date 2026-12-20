@@ -266,6 +266,7 @@
 3slfn5z3	historial, rexistro, auditoría, inicios de sesión, eventos
 3t5vgdcr	É demasiado longo para gardar aquí (5 MB como máximo).
 3tc523on	escribe algo para buscar
+3tcxrlgx	Lanterna
 3tedtjab	Vista
 3tgpk2g7	Desfeito
 3ti5kir7	Nome
@@ -378,6 +379,7 @@
 4kybgfk3	Abrir a foto
 4likksli	Eliminar
 4lmhf5gt	Información da axenda
+4lvp7liw	Escáner de códigos de barras
 4m5yp2mu	Asunción
 4mgc5q6o	Inicia sesión de novo.
 4mizmdbx	Eliminar este evento?
@@ -659,6 +661,7 @@
 6jei7vhp	Enderezo de correo
 6jflward	{count, plural, one {# posible duplicado} other {# posibles duplicados}}
 6jlfmz55	As súas propias aplicacións e datos; xestionan o seu propio inicio de sesión.
+6joz3oby	Permite a cámara nos Axustes para escanear
 6jpive7v	Buscando nas túas aplicacións…
 6jqjjxxx	Cando todas as persoas están libres
 6jtj4mgp	Cor descoñecida.
@@ -2023,6 +2026,7 @@ ijjirwij	{count, plural, one {Buscar # foto} other {Buscar # fotos}}
 ijpnoj4r	{agent} usará as túas aplicacións como ti, a través do servidor MCP de OwnWing: só as que ti escolfas, e só ata onde ti permitas.
 ikbtxx45	Eliminar o segredo de cliente de {app}
 ikgzz6av	A miña unidade
+ikn3eluj	Usar a cámara
 ikpw4wtu	Tamén se eliminan os seus contactos.
 ildob266	Gardar o meu código de acceso
 ilfkujbv	Estas fotos están protexidas cun contrasinal.
@@ -2892,6 +2896,7 @@ or2yjgu6	Algúns contactos parecen ser a mesma persoa. Revísaos e combina o que
 or5i6omd	sitio web
 oractkxg	No momento do evento
 ore4deeb	Etiquetada: {label}
+orurnyeg	Escaneado {code}
 osaqhrnc	Biblioteca familiar
 ossnbu6v	Face ID, Touch ID, pegada dixital, Windows Hello, biometría, chave de seguridade
 osuihibx	Axustes
@@ -3182,6 +3187,7 @@ qteryaok	Arquiva cada nova subida na súa carpeta por data; as dubidosas esperan
 qu5bve4f	usado {ago}
 qu6oqki5	Ábrea na casa
 qu7oh672	Con isto activado, un código de acceso só non pode iniciar sesión en ti.
+quinail6	Permite a cámara nos axustes do sitio do navegador para escanear
 qvrmxn6x	A túa administración fixou un límite de almacenamento. Ao superalo, non se para nada; tamén o ven elas.
 qw5j56lp	Cada aplicación exporta primeiro; non se borra nada ata que se garden todas as exportacións.
 qw5oelxy	Marcar con estrela
@@ -3278,6 +3284,7 @@ rj2slmkj	Notas
 rj6iwz76	Contas
 rjgwt67d	Intensidade do filtro
 rjtdo3xg	Aínda non hai carpetas
+rk667nl7	Apunta a cámara a un código de barras
 rk6npb67	Comparte cunha persoa ou coa familia.
 rkh2gdyo	Os editores cambian a nota contigo, en directo; os lectores só a len.
 rkjj6mby	Estilo de texto
@@ -3589,6 +3596,7 @@ tvr7psie	Pon un nome.
 tvuewh5b	Lido como {lang}, buscouse tamén «{translated}»
 tw2ejkrm	Quitar do álbum
 tw3ttodl	Non hai tal persoa.
+twqkyizf	A cámara non está dispoñible
 twuw477p	Outros dispositivos e navegadores
 txl7qbn2	As súas cargas pendentes deterranse e deixa de aparecer. {count, plural, one {A # foto que copiou queda} other {As # fotos que copiou quedan}} na biblioteca, e non se volven enviar as mesmas fotos. Activar de novo a copia de seguranza no teléfono devólveo.
 txuhjb5d	Aínda sen usar

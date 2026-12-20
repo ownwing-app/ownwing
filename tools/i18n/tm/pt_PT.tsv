@@ -266,6 +266,7 @@
 3slfn5z3	histórico, registo, auditoria, inícios de sessão, eventos
 3t5vgdcr	Isto é longo demais para guardar aqui (no máximo 5 MB).
 3tc523on	escreva algo para pesquisar
+3tcxrlgx	Lanterna
 3tedtjab	Ver
 3tgpk2g7	Anulado
 3ti5kir7	Nome
@@ -378,6 +379,7 @@
 4kybgfk3	Abrir a fotografia
 4likksli	Eliminar
 4lmhf5gt	Informação do livro de endereços
+4lvp7liw	Leitor de código de barras
 4m5yp2mu	Assunção de Nossa Senhora
 4mgc5q6o	Inicie sessão novamente.
 4mizmdbx	Eliminar este evento?
@@ -659,6 +661,7 @@
 6jei7vhp	Endereço de email
 6jflward	{count, plural, one {# possível duplicado} other {# possíveis duplicados}}
 6jlfmz55	As próprias aplicações e dados; gerem o próprio início de sessão.
+6joz3oby	Permita a câmara nas Definições para digitalizar
 6jpive7v	A procurar nas suas apps…
 6jqjjxxx	Quando todos estiverem livres
 6jtj4mgp	Cor desconhecida.
@@ -2023,6 +2026,7 @@ ijjirwij	{count, plural, one {Pesquisar # fotografia} other {Pesquisar # fotogra
 ijpnoj4r	{agent} vai usar as suas apps em seu nome, através do servidor MCP do OwnWing: apenas as que escolher, e apenas até ao limite que permitir.
 ikbtxx45	Remover o segredo do cliente de {app}
 ikgzz6av	Meu Drive
+ikn3eluj	Usar a câmara
 ikpw4wtu	Os seus contactos também são eliminados.
 ildob266	Guardar o meu código de acesso
 ilfkujbv	Estas fotos estão protegidas por palavra-passe.
@@ -2892,6 +2896,7 @@ or2yjgu6	Alguns contactos parecem ser a mesma pessoa. Reveja-os e una o que é i
 or5i6omd	site
 oractkxg	Na hora do evento
 ore4deeb	Etiquetada: {label}
+orurnyeg	Digitalizado {code}
 osaqhrnc	Biblioteca da família
 ossnbu6v	Face ID, Touch ID, impressão digital, Windows Hello, biometria, chave de segurança
 osuihibx	Definições
@@ -3182,6 +3187,7 @@ qteryaok	Arquiva cada novo envio na respetiva pasta por data; os incertos ficam 
 qu5bve4f	usado {ago}
 qu6oqki5	Abra isto em casa
 qu7oh672	Com esta opção ativada, um código de acesso sozinho não consegue iniciar sessão como você.
+quinail6	Permita a câmara nas definições do site do seu navegador para digitalizar
 qvrmxn6x	O administrador definiu um limite de armazenamento. Acima dele, nada deixa de funcionar; eles também o veem.
 qw5j56lp	Cada app exporta primeiro; nada é apagado até todas as exportações estarem guardadas.
 qw5oelxy	Marcar com estrela
@@ -3278,6 +3284,7 @@ rj2slmkj	Notas
 rj6iwz76	Contas
 rjgwt67d	Intensidade do filtro
 rjtdo3xg	Ainda não há pastas
+rk667nl7	Aponte a câmara para um código de barras
 rk6npb67	Partilhe com uma pessoa ou com a família.
 rkh2gdyo	Os editores alteram a nota consigo, em tempo real; os leitores só a leem.
 rkjj6mby	Estilo de texto
@@ -3589,6 +3596,7 @@ tvr7psie	Dê-lhe um nome.
 tvuewh5b	Lido como {lang}, também pesquisado como “{translated}”
 tw2ejkrm	Remover do álbum
 tw3ttodl	Pessoa inexistente.
+twqkyizf	A câmara não está disponível
 twuw477p	Outros dispositivos e navegadores
 txl7qbn2	Os envios por concluir param e deixa de aparecer na lista. {count, plural, one {A # fotografia que copiou fica} other {As # fotografias que copiou ficam}} na biblioteca, e as mesmas fotografias nunca mais são enviadas. Ativar de novo a cópia de segurança no telemóvel traz o dispositivo de volta.
 txuhjb5d	Ainda não utilizado

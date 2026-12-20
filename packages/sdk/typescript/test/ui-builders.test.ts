@@ -30,7 +30,7 @@ describe("builders", () => {
     });
     const v = ui.validateDocument(doc);
     expect(ui.formatProblems(v)).not.toContain("error");
-    expect(ui.SPEC_REVISION).toBe(4);
+    expect(ui.SPEC_REVISION).toBe(5);
   });
   it("exist for every action of the schema", () => {
     const kinds = (schema.$defs.action.properties.do as { enum: string[] }).enum;

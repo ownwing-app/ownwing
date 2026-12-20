@@ -266,6 +266,7 @@
 3slfn5z3	historie, protokol, audit, přihlášení, události
 3t5vgdcr	Je příliš dlouhé na uložení zde (nejvýše 5 MB).
 3tc523on	zadejte, co hledat
+3tcxrlgx	Svítilna
 3tedtjab	Zobrazení
 3tgpk2g7	Vráceno zpět
 3ti5kir7	Jméno
@@ -378,6 +379,7 @@
 4kybgfk3	Otevřít fotku
 4likksli	Smazat
 4lmhf5gt	Informace o adresáři
+4lvp7liw	Skener čárových kódů
 4m5yp2mu	Nanebevzetí Panny Marie
 4mgc5q6o	Přihlaste se znovu.
 4mizmdbx	Smazat tuto událost?
@@ -659,6 +661,7 @@
 6jei7vhp	E-mailová adresa
 6jflward	{count, plural, one {# možný duplikát} few {# možné duplikáty} other {# možných duplikátů}}
 6jlfmz55	Vlastní aplikace a data; spravují si vlastní přihlášení.
+6joz3oby	Pro skenování povolte kameru v Nastavení
 6jpive7v	Hledání ve vašich aplikacích…
 6jqjjxxx	Když jsou všichni volní
 6jtj4mgp	Neznámá barva.
@@ -2023,6 +2026,7 @@ ijjirwij	{count, plural, one {Hledat # fotku} few {Hledat # fotky} other {Hledat
 ijpnoj4r	{agent} bude používat vaše aplikace jako vy, přes MCP server OwnWing: jen ty, které vyberete, a jen v rozsahu, který povolíte.
 ikbtxx45	Odebrat klientské tajemství {app}
 ikgzz6av	Můj disk
+ikn3eluj	Použít kameru
 ikpw4wtu	Smažou se i jeho kontakty.
 ildob266	Uložit můj přístupový kód
 ilfkujbv	Tyto fotky jsou chráněny heslem.
@@ -2892,6 +2896,7 @@ or2yjgu6	Některé kontakty vypadají jako stejná osoba. Projděte je a sloučt
 or5i6omd	web
 oractkxg	V době události
 ore4deeb	Označeno: {label}
+orurnyeg	Naskenováno: {code}
 osaqhrnc	Rodinná knihovna
 ossnbu6v	Face ID, Touch ID, otisk prstu, Windows Hello, biometrie, bezpečnostní klíč
 osuihibx	Nastavení
@@ -3182,6 +3187,7 @@ qteryaok	Každé nové nahrání zařadí do složky podle data; nejisté čekaj
 qu5bve4f	použito {ago}
 qu6oqki5	Otevřete to doma
 qu7oh672	Při zapnutí nemůže samotný přístupový kód přihlásit nikoho jako vy.
+quinail6	Pro skenování povolte kameru v nastavení webu v prohlížeči
 qvrmxn6x	Správce nastavil limit úložiště. Při překročení se nic nezastaví; vidí to také.
 qw5j56lp	Každá aplikace nejdřív exportuje; nic se nesmaže, dokud nejsou všechny exporty uložené.
 qw5oelxy	Označit
@@ -3278,6 +3284,7 @@ rj2slmkj	Notes
 rj6iwz76	Účty
 rjgwt67d	Síla filtru
 rjtdo3xg	Zatím žádné složky
+rk667nl7	Namiřte kameru na čárový kód
 rk6npb67	Sdílejte s osobou nebo s rodinou.
 rkh2gdyo	Editoři mění poznámku s vámi živě; prohlížející ji jen čtou.
 rkjj6mby	Styl textu
@@ -3589,6 +3596,7 @@ tvr7psie	Zadejte název.
 tvuewh5b	Načteno jako {lang}, hledáno také „{translated}“
 tw2ejkrm	Odebrat z alba
 tw3ttodl	Taková osoba neexistuje.
+twqkyizf	Kamera není k dispozici
 twuw477p	Ostatní zařízení a prohlížeče
 txl7qbn2	Nedokončené nahrávání se zastaví a zařízení už nebude v seznamu. {count, plural, one {Záloha # fotky zůstane} few {Zálohy # fotek zůstanou} other {Zálohy # fotek zůstanou}} v knihovně a stejné fotky se už nikdy neodešlou znovu. Opětovné zapnutí zálohy v telefonu ho vrátí.
 txuhjb5d	Zatím nepoužito

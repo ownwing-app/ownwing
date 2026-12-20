@@ -266,6 +266,7 @@
 3slfn5z3	história, záznam, audit, prihlásenia, udalosti
 3t5vgdcr	Toto je príliš dlhé na uloženie (najviac 5 MB).
 3tc523on	zadajte text na vyhľadávanie
+3tcxrlgx	Baterka
 3tedtjab	Zobrazenie
 3tgpk2g7	Vrátené späť
 3ti5kir7	Meno
@@ -378,6 +379,7 @@
 4kybgfk3	Otvoriť fotku
 4likksli	Odstrániť
 4lmhf5gt	Informácie o adresári
+4lvp7liw	Skener čiarových kódov
 4m5yp2mu	Nanebovzatie Panny Márie
 4mgc5q6o	Prihláste sa znova.
 4mizmdbx	Zmazať túto udalosť?
@@ -659,6 +661,7 @@
 6jei7vhp	E-mailová adresa
 6jflward	{count, plural, one {# možný duplikát} few {# možné duplikáty} other {# možných duplikátov}}
 6jlfmz55	Vlastné aplikácie a údaje; prihlásenie si spravujú sami.
+6joz3oby	Povoľte kameru v Nastaveniach na skenovanie
 6jpive7v	Hľadám vo vašich aplikáciách…
 6jqjjxxx	Keď sú všetci voľní
 6jtj4mgp	Neznáma farba.
@@ -2023,6 +2026,7 @@ ijjirwij	{count, plural, one {Hľadať # fotku} few {Hľadať # fotky} other {H�
 ijpnoj4r	{agent} bude vaše aplikácie používať ako vy, cez MCP server OwnWing: iba tie, ktoré vyberiete, a len v rozsahu, ktorý povolíte.
 ikbtxx45	Odstrániť klientské tajomstvo aplikácie {app}
 ikgzz6av	Môj disk
+ikn3eluj	Použiť kameru
 ikpw4wtu	Vymažú sa aj jeho kontakty.
 ildob266	Uložiť môj prístupový kód
 ilfkujbv	Tieto fotky chráni heslo.
@@ -2892,6 +2896,7 @@ or2yjgu6	Niektoré kontakty vyzerajú ako rovnaká osoba. Prezrite si ich a zlú
 or5i6omd	webová stránka
 oractkxg	V čase udalosti
 ore4deeb	Označené: {label}
+orurnyeg	Naskenované: {code}
 osaqhrnc	Rodinná knižnica
 ossnbu6v	Face ID, Touch ID, odtlačok prsta, Windows Hello, biometria, bezpečnostný kľúč
 osuihibx	Nastavenia
@@ -3182,6 +3187,7 @@ qteryaok	Každé nové nahrávanie zaradí do priečinka podľa dátumu; neisté
 qu5bve4f	použité {ago}
 qu6oqki5	Otvorte doma
 qu7oh672	Keď je zapnuté, samotný prístupový kód nikoho nemôže prihlásiť ako vás.
+quinail6	Povoľte kameru v nastaveniach webu v prehliadači, aby bolo možné skenovať
 qvrmxn6x	Váš správca nastavil limit úložiska. Po jeho prekročení nič neprestane fungovať; vidia to aj oni.
 qw5j56lp	Každá aplikácia najprv exportuje; nič sa nevymaže, kým sa neuloží každý export.
 qw5oelxy	Označiť
@@ -3278,6 +3284,7 @@ rj2slmkj	Poznámky
 rj6iwz76	Účty
 rjgwt67d	Sila filtra
 rjtdo3xg	Zatiaľ žiadne priečinky
+rk667nl7	Nasmerujte kameru na čiarový kód
 rk6npb67	Zdieľajte s osobou alebo rodinou.
 rkh2gdyo	Upravujúci meniť poznámku s vami naživo; prezerajúci ju iba čítajú.
 rkjj6mby	Štýl textu
@@ -3589,6 +3596,7 @@ tvr7psie	Zadajte názov.
 tvuewh5b	Čítané ako {lang}, hľadalo sa aj „{translated}“
 tw2ejkrm	Odstrániť z albumu
 tw3ttodl	Takáto osoba neexistuje.
+twqkyizf	Kamera nie je k dispozícii
 twuw477p	Ďalšie zariadenia a prehliadače
 txl7qbn2	Jeho nedokončené nahrávania sa zastavia a už sa nebude zobrazovať v zozname. {count, plural, one {Zálohovaná # fotka zostáva} few {Zálohované # fotky zostávajú} other {Zálohovaných # fotiek zostáva}} v knižnici a tie isté fotky sa už nikdy neodošlú. Ak na telefóne znova zapnete zálohovanie, zariadenie sa vráti.
 txuhjb5d	Zatiaľ nepoužité

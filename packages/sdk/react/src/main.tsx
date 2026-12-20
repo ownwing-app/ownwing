@@ -12,6 +12,7 @@ import "./styles/r3-forms.css";
 import "./styles/r3-visual.css";
 import "./styles/r3-actions.css";
 import "./styles/r4.css";
+import "./styles/r5.css";
 import "./styles/notifications.css";
 
 interface Config {

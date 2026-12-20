@@ -266,6 +266,7 @@
 3slfn5z3	előzmények, napló, audit, bejelentkezések, események
 3t5vgdcr	Ez túl hosszú az itteni mentéshez (legfeljebb 5 MB).
 3tc523on	írjon be valamit a kereséshez
+3tcxrlgx	Zseblámpa
 3tedtjab	Nézet
 3tgpk2g7	Visszavonva
 3ti5kir7	Név
@@ -378,6 +379,7 @@
 4kybgfk3	Fotó megnyitása
 4likksli	Törlés
 4lmhf5gt	Címjegyzék adatai
+4lvp7liw	Vonalkódolvasó
 4m5yp2mu	Nagyboldogasszony
 4mgc5q6o	Jelentkezzen be újra.
 4mizmdbx	Törli ezt az eseményt?
@@ -659,6 +661,7 @@
 6jei7vhp	E-mail-cím
 6jflward	{count, plural, one {# lehetséges duplikátum} other {# lehetséges duplikátum}}
 6jlfmz55	Saját alkalmazások és adatok; a saját bejelentkezésüket kezelik.
+6joz3oby	Engedélyezze a kamerát a Beállításokban a beolvasáshoz
 6jpive7v	Keresés az alkalmazásaiban…
 6jqjjxxx	Amikor mindenki szabad
 6jtj4mgp	Ismeretlen szín.
@@ -2023,6 +2026,7 @@ ijjirwij	{count, plural, one {# fotó keresése} other {# fotó keresése}}
 ijpnoj4r	{agent} az Ön nevében használja az alkalmazásait, az OwnWing MCP-kiszolgálóján keresztül: csak az Ön által választottakat, és csak olyan mértékben, amennyire engedélyezi.
 ikbtxx45	A(z) {app} ügyfélkulcsának eltávolítása
 ikgzz6av	Saját meghajtó
+ikn3eluj	Kamera használata
 ikpw4wtu	A névjegyei is törlődnek.
 ildob266	Jelkódom mentése
 ilfkujbv	Ezeket a fotókat jelszó védi.
@@ -2892,6 +2896,7 @@ or2yjgu6	Néhány névjegy ugyanannak a személynek látszik. Nézze át őket, 
 or5i6omd	weboldal
 oractkxg	Az esemény idején
 ore4deeb	Megjelölve: {label}
+orurnyeg	Beolvasva: {code}
 osaqhrnc	Családi könyvtár
 ossnbu6v	Face ID, Touch ID, ujjlenyomat, Windows Hello, biometria, biztonsági kulcs
 osuihibx	Beállítások
@@ -3182,6 +3187,7 @@ qteryaok	Minden új feltöltést dátum szerint a mappájába rendez; a bizonyta
 qu5bve4f	használva: {ago}
 qu6oqki5	Nyissa meg otthon
 qu7oh672	Ha be van kapcsolva, a jelkód önmagában nem jelentkezhet be Önként.
+quinail6	Engedélyezze a kamerát a böngésző webhelybeállításaiban a beolvasáshoz
 qvrmxn6x	Az adminisztrátor tárhelykorlátot állított be. Felette semmi nem áll le; ők is látják.
 qw5j56lp	Minden alkalmazás előbb exportál; semmi sem törlődik, amíg minden export nincs elmentve.
 qw5oelxy	Csillagozás
@@ -3278,6 +3284,7 @@ rj2slmkj	Jegyzetek
 rj6iwz76	Fiókok
 rjgwt67d	Szűrő erőssége
 rjtdo3xg	Még nincs mappa
+rk667nl7	Irányítsa a kamerát a vonalkódra
 rk6npb67	Ossza meg valakivel vagy a családdal.
 rkh2gdyo	A szerkesztők Önnel együtt, élőben szerkesztik a jegyzetet; a megtekintők csak olvashatják.
 rkjj6mby	Szövegstílus
@@ -3589,6 +3596,7 @@ tvr7psie	Adjon nevet.
 tvuewh5b	Olvasva: {lang}, és keresve: „{translated}”
 tw2ejkrm	Eltávolítás az albumból
 tw3ttodl	Nincs ilyen személy.
+twqkyizf	A kamera nem érhető el
 twuw477p	Más eszközök és böngészők
 txl7qbn2	Befejezetlen feltöltései leállnak, és már nem szerepel a listán. {count, plural, one {Az általa mentett # fotó a könyvtárban marad} other {Az általa mentett # fotó a könyvtárban marad}}, ugyanazokat a fotókat pedig többé nem küldi el. A telefonon a biztonsági mentés újbóli bekapcsolása visszahozza.
 txuhjb5d	Még nem használt

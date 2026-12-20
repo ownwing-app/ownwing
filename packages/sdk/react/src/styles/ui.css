@@ -174,7 +174,7 @@ button { cursor: pointer; }
 .ow-screen { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .ow-nav { display: flex; align-items: center; gap: var(--space-sm); padding: 18px var(--gutter) var(--space-sm); flex-shrink: 0; }
 /* a page that is one column (a list, a form, a detail): its title sits on the column's edge */
-.ow-screen:has(> .ow-body > :is(.ow-list, .ow-form, .ow-detail)) > .ow-nav, .has-side .ow-screen.is-page > .ow-nav { width: 100%; max-width: 760px; margin-inline: auto; }
+.ow-screen:has(> .ow-body > :is(.ow-list, .ow-form, .ow-detail)) > .ow-nav, .has-side .ow-screen.is-page > .ow-nav { width: 100%; max-width: var(--ow-column, 760px); margin-inline: auto; }
 .ow-nav-title { flex: 1; min-width: 0; }
 .ow-nav-title h1 { margin: 0; font-size: 22px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ow-nav.is-large .ow-nav-title h1 { font-size: 34px; letter-spacing: -0.03em; line-height: 1.12; }

@@ -29,7 +29,8 @@ enum StepUpPrompt {
         }
     }
 
-    private static func topController() -> UIViewController? {
+    /// The controller on top of everything (a module's cover, a sheet): where UIKit alerts go.
+    static func topController() -> UIViewController? {
         let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
         let scene = scenes.first { $0.activationState == .foregroundActive } ?? scenes.first
         var vc = scene?.keyWindow?.rootViewController

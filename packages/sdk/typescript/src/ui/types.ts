@@ -73,7 +73,7 @@ export interface RichText {
 }
 
 /** The revision of version 1 of the specification this SDK implements (README § 17). */
-export const SPEC_REVISION = 4;
+export const SPEC_REVISION = 5;
 export type Space = "none" | "xxs" | "xs" | "sm" | "md" | "lg" | "xl" | "xxl" | number | Expr;
 export type Radius = "none" | "small" | "control" | "card" | "sheet" | "pill" | number | Expr;
 export type Size = "fill" | number | Expr;
@@ -164,7 +164,8 @@ export type BlockType =
   | "repeat" | "if" | "switch"
   | "list" | "settings" | "section" | "row" | "detail" | "form" | "field" | "button" | "tabs" | "segmented" | "chart" | "map" | "media" | "empty"
   | "sheet" | "alert" | "menuButton" | "progress"
-  | "timer" | "document" | "table" | "richtext";
+  | "timer" | "document" | "table" | "richtext"
+  | "scanner";
 
 export interface Source {
   url?: Text;

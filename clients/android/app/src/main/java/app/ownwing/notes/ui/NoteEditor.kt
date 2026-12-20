@@ -256,7 +256,7 @@ fun NoteEditorScreen(ctl: NotesController, noteID: String, nav: NotesNav, snackb
         }
     }
     var shot by remember { mutableStateOf<File?>(null) }
-    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
+    val camera = app.ownwing.scan.rememberTakePicture { ok ->
         val f = shot; shot = null
         if (f != null) scope.launch { if (ok && f.length() > 0) model.addPictures(listOf(Triple(f.readBytes(), "Scan ${System.currentTimeMillis() % 100000}.jpg", "image/jpeg")), model.items.firstOrNull { it.id == model.focused }); f.delete() }
     }
@@ -279,7 +279,7 @@ fun NoteEditorScreen(ctl: NotesController, noteID: String, nav: NotesNav, snackb
         pictures = { gallery.launch("image/*") }, files = { files.launch(arrayOf("*/*")) },
         scan = {
             val f = File(File(context.cacheDir, "scan").also { it.mkdirs() }, "note-${System.nanoTime()}.jpg"); shot = f
-            camera.launch(androidx.core.content.FileProvider.getUriForFile(context, "${context.packageName}.files", f))
+            camera(androidx.core.content.FileProvider.getUriForFile(context, "${context.packageName}.files", f))
         },
         canShare = ctl.me?.canShare != false,
     )

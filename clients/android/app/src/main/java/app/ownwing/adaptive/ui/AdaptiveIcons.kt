@@ -128,6 +128,8 @@ object AdaptiveIcons {
         "phone" -> Sym.Call
         "cart" -> Sym.ShoppingCart
         "send" -> Sym.Send
+        "barcode" -> Sym.BarcodeScanner
+        "scale" -> Sym.Scale
         else -> fallback
     }
 

@@ -39,6 +39,8 @@ const SCREENS3 = [
   ["inputs", "/api/ui/inputs"],
   ["charts", "/api/ui/charts"],
   ["actions", "/api/ui/actions"],
+  // revision 5: no camera in the shots, so the scanner's "Use the camera" plate
+  ["scanner", "/api/ui/scanner"],
 ];
 const problems = [];
 for (const theme of ["light", "dark"]) {

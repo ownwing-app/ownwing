@@ -10,6 +10,7 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
@@ -72,5 +73,13 @@ class AdaptiveLayoutTest {
         for (name in filled) assertTrue("$name is drawn filled", AdaptiveIcons.of(name) in fills)
         assertSame(Sym.PauseFill, AdaptiveIcons.of("pause"))
         assertSame(Sym.PlayArrowFill, AdaptiveIcons.of("play"))
+    }
+
+    @Test fun everyGlyphOfTheSetIsDrawn() {
+        val icons = Json.parseToJsonElement(File(contracts, "ui/icons.json").readText()).jsonObject["icons"]!!.jsonObject
+        // `circle` is the fallback itself; every other name has its own Material Symbol (revision 5 added `barcode` and `scale`)
+        for (name in icons.keys - "circle") assertNotSame("$name has its glyph", Sym.RadioButtonUnchecked, AdaptiveIcons.of(name))
+        assertSame(Sym.BarcodeScanner, AdaptiveIcons.of("barcode"))
+        assertSame(Sym.Scale, AdaptiveIcons.of("scale"))
     }
 }

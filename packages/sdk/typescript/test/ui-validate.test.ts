@@ -26,7 +26,7 @@ describe("the schema", () => {
 
 describe("the examples", () => {
   it("are all here", () => {
-    expect(examples.sort()).toEqual(["accessory.json", "actions.json", "ambient.json", "charts.json", "document.json", "fitness-plan.json", "fitness-progress.json", "fitness-today.json", "gradients.json", "inputs.json", "overview.json", "planner-month.json", "planner-week.json", "richtext.json", "settings.json", "table.json", "task-new.json", "task.json", "tasks.json", "timer.json"]);
+    expect(examples.sort()).toEqual(["accessory.json", "actions.json", "ambient.json", "charts.json", "document.json", "fitness-plan.json", "fitness-progress.json", "fitness-today.json", "gradients.json", "inputs.json", "overview.json", "planner-month.json", "planner-week.json", "richtext.json", "scanner.json", "settings.json", "table.json", "task-new.json", "task.json", "tasks.json", "timer.json"]);
   });
   for (const f of examples) {
     // accessory.json is an accessory document (README § 2.1): validated as one, against the schema's accessory

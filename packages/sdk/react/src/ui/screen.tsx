@@ -43,6 +43,37 @@ export function useBodySize(el: HTMLElement | null, on: boolean) {
   }, [el, on, env]);
 }
 
+/**
+ * The width of the page's centred column (the first block in the body with a `maxWidth`, a few levels down), so the
+ * header's title and toolbar sit on that column's edges: a page wider than the 760 column keeps them aligned.
+ */
+export function useColumnWidth(el: HTMLElement | null, on: boolean): number | null {
+  const [width, setWidth] = useState<number | null>(null);
+  useEffect(() => {
+    if (!on || !el) return;
+    const find = (): number | null => {
+      let level: Element[] = [el];
+      for (let depth = 0; depth < 6 && level.length; depth++) {
+        for (const node of level) {
+          if (node === el || !(node instanceof HTMLElement)) continue;
+          const max = parseFloat(getComputedStyle(node).maxWidth);
+          // a page column, not a narrow control inside one
+          if (Number.isFinite(max) && max >= 600) return max;
+        }
+        level = level.flatMap((n) => [...n.children]);
+      }
+      return null;
+    };
+    const measure = () => setWidth(find());
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [el, on]);
+  return width;
+}
+
 /** The CSS variables a screen's `accent` sets (README § 2, revision 3), or null when it has none. */
 export function accentVars(value: unknown, scheme: string): Record<string, string> | null {
   if (typeof value !== "string" || !checkFill(value).ok) return null;
@@ -106,7 +137,7 @@ export function ScreenView(p: ScreenViewProps) {
     const h = setInterval(() => app.env.tick(), 60_000);
     return () => clearInterval(h);
   }, [app.env]);
-  const value = useMemo(() => ({ ctrl, host: p.host, snap, screenId }), [ctrl, p.host, snap, screenId]);
+  const value = useMemo(() => ({ ctrl, host: p.host, snap, screenId, active: p.active }), [ctrl, p.host, snap, screenId, p.active]);
   return (
     <ScreenContext.Provider value={value}>
       <ShortcutContext.Provider value={registry}>
@@ -144,6 +175,7 @@ function Chrome({ doc, host, mode, canBack, searchSlot, active, onAccent, regist
   const [mainEl, setMainEl] = useState<HTMLElement | null>(null);
   const ambient = doc.ambient === undefined ? null : ambientSpec(x.deep(doc.ambient));
   useBodySize(ambient ? null : mainEl, active && measure !== false);
+  const column = useColumnWidth(ambient ? null : mainEl, active);
   const shortcuts = (doc.shortcuts ?? []).map((sc, i) => (sc.if === undefined || truthyJson(x.val(sc.if)) ? <Shortcut key={`${i}:${sc.keys}`} keys={sc.keys} run={() => void run(sc.action)} /> : null));
   // an ambient screen (revision 4, README § 2.3): no chrome, its own frame
   if (ambient)
@@ -155,7 +187,7 @@ function Chrome({ doc, host, mode, canBack, searchSlot, active, onAccent, regist
   const entries = x.expand([doc.body]);
   const wrapped = entries.length !== 1 || bodyNeedsScroll(entries[0]!.block);
   return (
-    <div className={`ow-screen is-${mode}`} style={accent ?? undefined} ref={(el) => void (registry.root = el)}>
+    <div className={`ow-screen is-${mode}`} style={accent || column ? ({ ...accent, ...(column ? { "--ow-column": `${column}px` } : {}) } as React.CSSProperties) : undefined} ref={(el) => void (registry.root = el)}>
       {shortcuts}
       <header className={`ow-nav${large ? " is-large" : ""}`}>
         {mode === "page" && canBack ? (

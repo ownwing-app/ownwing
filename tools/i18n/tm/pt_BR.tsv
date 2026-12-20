@@ -266,6 +266,7 @@
 3slfn5z3	histórico, registro, auditoria, logins, eventos
 3t5vgdcr	Isso é grande demais para salvar aqui (no máximo 5 MB).
 3tc523on	digite algo para pesquisar
+3tcxrlgx	Lanterna
 3tedtjab	Ver
 3tgpk2g7	Desfeito
 3ti5kir7	Nome
@@ -378,6 +379,7 @@
 4kybgfk3	Abrir a foto
 4likksli	Excluir
 4lmhf5gt	Informações da agenda de contatos
+4lvp7liw	Leitor de código de barras
 4m5yp2mu	Assunção de Nossa Senhora
 4mgc5q6o	Entre de novo.
 4mizmdbx	Excluir este evento?
@@ -659,6 +661,7 @@
 6jei7vhp	Endereço de e-mail
 6jflward	{count, plural, one {# possível duplicata} other {# possíveis duplicatas}}
 6jlfmz55	Os próprios apps e dados; eles gerenciam a própria entrada.
+6joz3oby	Permita a câmera em Ajustes para escanear
 6jpive7v	Pesquisando nos seus apps…
 6jqjjxxx	Quando todos estiverem livres
 6jtj4mgp	Cor desconhecida.
@@ -2023,6 +2026,7 @@ ijjirwij	{count, plural, one {Buscar # foto} other {Buscar # fotos}}
 ijpnoj4r	{agent} vai usar seus apps como você, pelo servidor MCP do OwnWing: somente os que você escolher, e só até onde você permitir.
 ikbtxx45	Remover o segredo do cliente de {app}
 ikgzz6av	Meu Drive
+ikn3eluj	Usar a câmera
 ikpw4wtu	Os contatos dela também serão excluídos.
 ildob266	Salvar meu código de acesso
 ilfkujbv	Estas fotos estão protegidas por senha.
@@ -2892,6 +2896,7 @@ or2yjgu6	Alguns contatos parecem ser a mesma pessoa. Revise-os e mescle o que fo
 or5i6omd	site
 oractkxg	No horário do evento
 ore4deeb	Rotulada: {label}
+orurnyeg	Escaneado: {code}
 osaqhrnc	Biblioteca da família
 ossnbu6v	Face ID, Touch ID, impressão digital, Windows Hello, biometria, chave de segurança
 osuihibx	Ajustes
@@ -3182,6 +3187,7 @@ qteryaok	Ele arquiva cada novo envio na pasta dele por data; os incertos aguarda
 qu5bve4f	usado {ago}
 qu6oqki5	Abra isto em casa
 qu7oh672	Com ele ativado, um código de acesso sozinho não consegue entrar como você.
+quinail6	Permita a câmera nas configurações do site do seu navegador para escanear
 qvrmxn6x	O seu administrador definiu um limite de armazenamento. Ao passar dele, nada para de funcionar; eles também veem isso.
 qw5j56lp	Cada app exporta primeiro; nada é apagado até que todas as exportações estejam salvas.
 qw5oelxy	Marcar com estrela
@@ -3278,6 +3284,7 @@ rj2slmkj	Notas
 rj6iwz76	Contas
 rjgwt67d	Intensidade do filtro
 rjtdo3xg	Nenhuma pasta ainda
+rk667nl7	Aponte a câmera para um código de barras
 rk6npb67	Compartilhe com uma pessoa ou com a família.
 rkh2gdyo	Editores alteram a nota junto com você, ao vivo; quem só vê apenas lê.
 rkjj6mby	Estilo do texto
@@ -3589,6 +3596,7 @@ tvr7psie	Dê um nome.
 tvuewh5b	Lido como {lang}, também buscado como “{translated}”
 tw2ejkrm	Remover do álbum
 tw3ttodl	Pessoa não encontrada.
+twqkyizf	A câmera não está disponível
 twuw477p	Outros dispositivos e navegadores
 txl7qbn2	Os envios inacabados param e ele deixa de aparecer na lista. {count, plural, one {A # foto que ele salvou em backup continua} other {As # fotos que ele salvou em backup continuam}} na biblioteca, e as mesmas fotos nunca mais são enviadas. Ativar o backup de novo no celular o traz de volta.
 txuhjb5d	Ainda não usado

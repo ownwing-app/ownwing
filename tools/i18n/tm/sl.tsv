@@ -266,6 +266,7 @@
 3slfn5z3	zgodovina, dnevnik, revizija, prijave, dogodki
 3t5vgdcr	To je predolgo za shranjevanje tukaj (največ 5 MB).
 3tc523on	vnesite iskalni niz
+3tcxrlgx	Svetilka
 3tedtjab	Ogled
 3tgpk2g7	Razveljavljeno
 3ti5kir7	Ime
@@ -378,6 +379,7 @@
 4kybgfk3	Odpri fotografijo
 4likksli	Izbriši
 4lmhf5gt	Podatki o imeniku
+4lvp7liw	Bralnik črtne kode
 4m5yp2mu	Marijino vnebovzetje
 4mgc5q6o	Prijavite se znova.
 4mizmdbx	Izbrišem ta dogodek?
@@ -659,6 +661,7 @@
 6jei7vhp	E-poštni naslov
 6jflward	{count, plural, one {# morebitni dvojnik} two {# morebitna dvojnika} few {# morebitni dvojniki} other {# morebitnih dvojnikov}}
 6jlfmz55	Lastne aplikacije in podatki; svojo prijavo upravljajo sami.
+6joz3oby	V Nastavitvah dovolite dostop do kamere za optično branje
 6jpive7v	Iščem v vaših aplikacijah …
 6jqjjxxx	Ko so vsi prosti
 6jtj4mgp	Neznana barva.
@@ -2023,6 +2026,7 @@ ijjirwij	{count, plural, one {Išči # fotografijo} two {Išči # fotografiji} f
 ijpnoj4r	{agent} bo vaše aplikacije uporabljal kot vi, prek strežnika MCP za OwnWing: samo tiste, ki jih izberete, in samo v obsegu, ki ga dovolite.
 ikbtxx45	Odstrani skrivnost odjemalca za {app}
 ikgzz6av	Moj disk
+ikn3eluj	Uporabi kamero
 ikpw4wtu	Izbrišejo se tudi njegovi stiki.
 ildob266	Shrani moje geslo
 ilfkujbv	Te fotografije so zaščitene z geslom.
@@ -2892,6 +2896,7 @@ or2yjgu6	Nekateri stiki so videti kot ista oseba. Preglejte jih in združite tis
 or5i6omd	spletna stran
 oractkxg	Ob času dogodka
 ore4deeb	Označeno: {label}
+orurnyeg	Prebrano: {code}
 osaqhrnc	Družinska knjižnica
 ossnbu6v	Face ID, Touch ID, prstni odtis, Windows Hello, biometrija, varnostni ključ
 osuihibx	Nastavitve
@@ -3182,6 +3187,7 @@ qteryaok	Vsako novo nalaganje razvrsti v svojo mapo po datumu; negotovi čakajo 
 qu5bve4f	uporabljeno {ago}
 qu6oqki5	Odprite doma
 qu7oh672	Ko je vklopljeno, sam geslo ne more nikogar prijaviti kot vas.
+quinail6	V nastavitvah spletnega mesta v brskalniku dovolite dostop do kamere za optično branje
 qvrmxn6x	Vaš skrbnik je nastavil omejitev shrambe. Če jo presežete, nič ne preneha delovati; to vidijo tudi oni.
 qw5j56lp	Vsaka aplikacija najprej izvozi; nič se ne izbriše, dokler ni shranjen vsak izvoz.
 qw5oelxy	Označi
@@ -3278,6 +3284,7 @@ rj2slmkj	Opombe
 rj6iwz76	Računi
 rjgwt67d	Moč filtra
 rjtdo3xg	Še ni map
+rk667nl7	Usmerite kamero na črtno kodo
 rk6npb67	Delite z osebo ali družino.
 rkh2gdyo	Urejevalci spreminjajo opombo z vami v živo; bralci jo samo berejo.
 rkjj6mby	Slog besedila
@@ -3589,6 +3596,7 @@ tvr7psie	Vnesite ime.
 tvuewh5b	Prebrano kot {lang}, iskano tudi »{translated}«
 tw2ejkrm	Odstrani iz albuma
 tw3ttodl	Take osebe ni.
+twqkyizf	Kamera ni na voljo
 twuw477p	Druge naprave in brskalniki
 txl7qbn2	Njegova nedokončana nalaganja se ustavijo in ne bo več navedena na seznamu. {count, plural, one {Varnostno kopirana # fotografija ostane} two {Varnostno kopirani # fotografiji ostaneta} few {Varnostno kopirane # fotografije ostanejo} other {Varnostno kopiranih # fotografij ostane}} v knjižnici, iste fotografije pa se nikoli več ne pošljejo. Če na telefonu znova vklopite varnostno kopiranje, se naprava vrne.
 txuhjb5d	Še ni uporabljeno

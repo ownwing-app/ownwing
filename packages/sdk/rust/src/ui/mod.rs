@@ -29,7 +29,7 @@ use serde_json::{Map, Value};
 pub const MEDIA_TYPE: &str = "application/vnd.ownwing.ui+json";
 
 /// The revision of version 1 of the specification this crate implements (README § 17).
-pub const SPEC_REVISION: u32 = 4;
+pub const SPEC_REVISION: u32 = 5;
 
 /// A screen document: what `GET <screen path>` answers (README § 2).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

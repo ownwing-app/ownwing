@@ -266,6 +266,7 @@
 3slfn5z3	历史、日志、审计、登录记录、事件
 3t5vgdcr	内容过长，无法在此保存（最多 5 MB）。
 3tc523on	请输入要搜索的内容
+3tcxrlgx	手电筒
 3tedtjab	查看
 3tgpk2g7	已撤销
 3ti5kir7	姓名
@@ -378,6 +379,7 @@
 4kybgfk3	打开照片
 4likksli	删除
 4lmhf5gt	通讯录信息
+4lvp7liw	条形码扫描器
 4m5yp2mu	圣母升天节
 4mgc5q6o	请重新登录。
 4mizmdbx	删除此事件？
@@ -659,6 +661,7 @@
 6jei7vhp	电子邮件地址
 6jflward	{count, plural, other {# 个可能的重复项}}
 6jlfmz55	拥有自己的应用和数据；自行管理登录。
+6joz3oby	请在“设置”中允许使用摄像头以进行扫描
 6jpive7v	正在搜索你的应用…
 6jqjjxxx	当所有人都有空时
 6jtj4mgp	未知颜色。
@@ -2023,6 +2026,7 @@ ijjirwij	搜索 {count, plural, other {# 张照片}}
 ijpnoj4r	{agent} 将通过 OwnWing 的 MCP 服务器以你的身份使用你的应用：仅限你选择的应用，且仅限你允许的范围。
 ikbtxx45	移除 {app} 的客户端密钥
 ikgzz6av	我的云盘
+ikn3eluj	使用摄像头
 ikpw4wtu	其联系人也会被删除。
 ildob266	保存我的密码
 ilfkujbv	这些照片受密码保护。
@@ -2892,6 +2896,7 @@ or2yjgu6	部分联系人看起来是同一个人。请检查并合并重复的�
 or5i6omd	网站
 oractkxg	事件发生时
 ore4deeb	已标记：{label}
+orurnyeg	已扫描 {code}
 osaqhrnc	家庭图库
 ossnbu6v	Face ID、Touch ID、指纹、Windows Hello、生物识别、安全密钥
 osuihibx	设置
@@ -3182,6 +3187,7 @@ qteryaok	它会按日期将每个新上传的内容归入其文件夹；不确�
 qu5bve4f	{ago} 使用过
 qu6oqki5	请在家中打开
 qu7oh672	开启后，仅凭密码无法以你的身份登录任何人。
+quinail6	请在浏览器的网站设置中允许使用摄像头以进行扫描
 qvrmxn6x	你的管理员设置了存储上限。超过时，没有任何功能会停止；他们也会看到这一点。
 qw5j56lp	各应用会先导出；在所有导出保存之前，不会删除任何内容。
 qw5oelxy	加星标
@@ -3278,6 +3284,7 @@ rj2slmkj	备忘
 rj6iwz76	账户
 rjgwt67d	滤镜强度
 rjtdo3xg	还没有文件夹
+rk667nl7	将摄像头对准条形码
 rk6npb67	与一个人或家庭共享。
 rkh2gdyo	编辑者会与你实时一同修改备忘；查看者只能阅读。
 rkjj6mby	文本样式
@@ -3589,6 +3596,7 @@ tvr7psie	请输入名称。
 tvuewh5b	按 {lang} 理解，并同时搜索“{translated}”
 tw2ejkrm	从相簿中移除
 tw3ttodl	没有此人员。
+twqkyizf	摄像头不可用
 twuw477p	其他设备和浏览器
 txl7qbn2	其未完成的上传会停止，且不再列出。{count, plural, other {它已备份的 # 张照片}}仍保留在图库中，相同的照片也不会再次发送。在手机上重新开启备份即可恢复。
 txuhjb5d	尚未使用

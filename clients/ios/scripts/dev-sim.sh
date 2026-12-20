@@ -12,7 +12,7 @@
 #   (OWNWING_DEV_ADMIN=1 shows the admin groups; OWNWING_DEV_BACKUP_DEMO=1 signs in to a demo Photos,
 #   no server needed); <module>/entry-settings opens a module at its own settings
 #   photos/home photos/library photos/memories photos/people photos/more photos/search photos/settings …
-#   ui/<tasks|task|task-new|settings|overview|planner-month|planner-week|fitness-today|fitness-plan|fitness-progress|timer|document|table|table-wide|richtext|gradients|accessory|accessory-tabs|inputs|charts|actions|ambient>: an adaptive-UI example
+#   ui/<tasks|task|task-new|settings|overview|planner-month|planner-week|fitness-today|fitness-plan|fitness-progress|timer|document|table|table-wide|richtext|gradients|accessory|accessory-tabs|inputs|charts|actions|ambient|scanner>: an adaptive-UI example
 #   (packages/contracts/ui/examples) drawn natively from a bundled fake extension; ext/<id>: an adaptive extension's
 #   own dev server (OWNWING_DEV_EXT_URL, OWNWING_DEV_EXT_TOKEN, OWNWING_DEV_EXT_ENTRY, and its manifest's
 #   OWNWING_DEV_EXT_COLOR, OWNWING_DEV_EXT_ACCESSORY and OWNWING_DEV_EXT_LIVE); live/preview: the Live Activity's

@@ -266,6 +266,7 @@
 3slfn5z3	ajalugu, logi, audit, sisselogimised, sündmused
 3t5vgdcr	See on siin salvestamiseks liiga pikk (kuni 5 MB).
 3tc523on	sisesta otsitav tekst
+3tcxrlgx	Taskulamp
 3tedtjab	Vaade
 3tgpk2g7	Tagasi võetud
 3ti5kir7	Nimi
@@ -378,6 +379,7 @@
 4kybgfk3	Ava foto
 4likksli	Kustuta
 4lmhf5gt	Aadressiraamatu teave
+4lvp7liw	Vöötkoodiskanner
 4m5yp2mu	Taevaminemine
 4mgc5q6o	Logi uuesti sisse.
 4mizmdbx	Kas kustutada see sündmus?
@@ -659,6 +661,7 @@
 6jei7vhp	E-posti aadress
 6jflward	{count, plural, one {# võimalik dubleerimine} other {# võimalikku dubleerimist}}
 6jlfmz55	Nende oma rakendused ja andmed; nad haldavad oma sisselogimist ise.
+6joz3oby	Luba skannimiseks kaamera rakenduse Seaded all
 6jpive7v	Otsin sinu rakendustest…
 6jqjjxxx	Kui kõik on vabad
 6jtj4mgp	Tundmatu värv.
@@ -2023,6 +2026,7 @@ ijjirwij	{count, plural, one {Otsi # fotot} other {Otsi # fotot}}
 ijpnoj4r	{agent} kasutab sinu rakendusi sinu nimel OwnWingi MCP-serveri kaudu: ainult sinu valitud rakendusi ja ainult niivõrd, kuivõrd lubad.
 ikbtxx45	Eemalda rakenduse {app} kliendisaladus
 ikgzz6av	Minu draiv
+ikn3eluj	Kasuta kaamerat
 ikpw4wtu	Ka selle kontaktid kustutatakse.
 ildob266	Salvesta mu pääsukood
 ilfkujbv	Neid fotosid kaitseb parool.
@@ -2892,6 +2896,7 @@ or2yjgu6	Mõned kontaktid näevad välja nagu sama inimene. Vaata need üle ja �
 or5i6omd	veebileht
 oractkxg	Sündmuse ajal
 ore4deeb	Märgistatud: {label}
+orurnyeg	Skannitud {code}
 osaqhrnc	Pere kogu
 ossnbu6v	Face ID, Touch ID, sõrmejälg, Windows Hello, biomeetria, turvavõti
 osuihibx	Seaded
@@ -3182,6 +3187,7 @@ qteryaok	Failib iga uue üleslaadimise kuupäeva järgi oma kausta; kahtlased oo
 qu5bve4f	kasutatud {ago}
 qu6oqki5	Ava see kodus
 qu7oh672	Kui see on sisse lülitatud, ei saa üksi pääsukood sind kellegi teisena sisse logida.
+quinail6	Luba kaamera brauseri saidisätetes skannimiseks
 qvrmxn6x	Sinu haldaja seadis salvestusmahu piirangu. Ületamisel miski ei peatu; nemad näevad seda samuti.
 qw5j56lp	Iga rakendus ekspordib kõigepealt; midagi ei kustutata enne, kui kõik eksportid on salvestatud.
 qw5oelxy	Tähista
@@ -3278,6 +3284,7 @@ rj2slmkj	Märkmed
 rj6iwz76	Kontod
 rjgwt67d	Filtri tugevus
 rjtdo3xg	Kaustu pole veel
+rk667nl7	Suuna kaamera vöötkoodile
 rk6npb67	Jaga inimesega või perega.
 rkh2gdyo	Muutjad muudavad märget sinuga reaalajas; vaatajad ainult loevad seda.
 rkjj6mby	Teksti stiil
@@ -3589,6 +3596,7 @@ tvr7psie	Anna sellele nimi.
 tvuewh5b	Loetud kui {lang}, otsiti ka „{translated}“
 tw2ejkrm	Eemalda albumist
 tw3ttodl	Sellist inimest pole.
+twqkyizf	Kaamera pole saadaval
 twuw477p	Muud seadmed ja brauserid
 txl7qbn2	Selle lõpetamata üleslaadimised peatuvad ja seda ei loetleta enam. {count, plural, one {Selle varundatud # foto jääb} other {Selle varundatud # fotot jäävad}} fotokogusse ning samu fotosid ei saadeta enam kunagi uuesti. Varundamise uuesti sisselülitamine telefonis toob selle tagasi.
 txuhjb5d	Pole veel kasutusel

@@ -68,13 +68,14 @@ express (a terminal, screen sharing) and wins on the phone when present.
 | **Ready-made blocks** (native look for free): `list`, `settings`, `section`, `row`, `detail`, `form`, `field`, `button`, `menuButton`, `tabs`, `segmented`, `chart`, `map`, `media`, `empty`, `sheet`, `alert`, `progress` | `references/blocks.md` |
 | **Revision 2 blocks**: `timer` (a live counter), `document` (an invoice PDF or image inside the page), `table` (sortable, resizable columns, totals), `richtext` (a safe email or note preview), and gradient fills | `references/blocks.md` § Revision 2 |
 | **Revision 3 blocks and fields**: the manifest's `accessory` bar, `secret` and `tokens` fields, camera and scanner (`photo`), searchable pickers (`optionsFrom`), `donut`, `gauge` and `compact` charts, `path` arcs, pattern fills, `row.leading`, `text.count`, `download` and `capture` actions, toast Undo, `persist`, `accent`, shortcuts and badges, the maths and parsing helpers | `references/blocks.md` § Revision 3, `references/recipes.md` |
+| **Revision 5**: the live barcode `scanner` (EAN, UPC, QR and more, the code in state and to `onScan`) | `references/blocks.md` § Revision 5 |
 | **Primitives** (anything else): `vstack`, `hstack`, `zstack`, `overlay`, `absolute`, `grid`, `scroll`, `spacer`, `divider`, `text`, `image`, `icon`, `shape`, `path`, and `repeat`, `if`, `switch` | `references/blocks.md` |
 | **Expressions**: a string starting with `=` (`"=state.done and not item.hidden"`), side-effect free, same result on every platform | `references/expressions-actions.md` |
 | **Actions**: `http`, `navigate`, `back`, `set`, `refresh`, `more`, `open`, `share`, `copy`, `haptic`, `confirm`, `toast`, `scroll`, and revision 3's `download` and `capture` | `references/expressions-actions.md` |
 | Recipes: search + swipe list, detail, form, sheet, tabs, charts, a week planner with drag, optimistic ticks; revision 3: an accessory, secret and token inputs, camera capture, downloads and Undo, rings and sparklines, a remembered accent | `references/recipes.md` |
 
 Examples to copy are in `packages/contracts/ui/examples/` (tasks, a settings screen, an overview with charts, a month and
-week planner built only from primitives, a diet and gym app: `fitness-*.json`, and the revision 2 blocks: `timer.json`, `document.json`, `table.json`, `richtext.json`, `gradients.json`; revision 3: `accessory.json`, `actions.json`, `charts.json`, `inputs.json`); the JSON Schema
+week planner built only from primitives, a diet and gym app: `fitness-*.json`, and the revision 2 blocks: `timer.json`, `document.json`, `table.json`, `richtext.json`, `gradients.json`; revision 3: `accessory.json`, `actions.json`, `charts.json`, `inputs.json`; revision 5: `scanner.json`); the JSON Schema
 (`packages/contracts/ui/schema.json`) is the exact list of properties.
 
 ## Rules that save a round trip
@@ -110,6 +111,7 @@ week planner built only from primitives, a diet and gym app: `fitness-*.json`, a
   message and `replace()` it in the expression when the value is client-side (`replace(msg, "{query}", state.query)`).
 - **Accessibility**: anything tappable or draggable needs text of its own or `a11y.label`; an `image` needs `alt` (or `decorative`);
   a `chart` wants `a11y.label` (a `donut`, `gauge` or `compact` one must have it). The validator refuses what a screen reader couldn't use.
+- **Revision 5 needs an app that knows it.** An older app draws a `scanner`'s `fallback` (or the placeholder), and so does a device without a camera: always give it one, a text field bound to the same state.
 - **Revision 3 needs an app that knows it.** A renderer a revision behind ignores `accent`, `persist`, `shortcuts`, badges, `count` and a toast's Undo, draws the placeholder for `secret`, `tokens`, `donut` and `gauge`, and does nothing for `download` and `capture`: give those a `fallback`. An `optionsFrom` picker is empty there, so give it `options` too. A `secret` is never cached, persisted or logged, and a `secret` field with `value` in the document is refused.
 - **Revision 2 needs an app that knows it.** `timer`, `document`, `table` and `richtext` draw a placeholder in an older app: give them a `fallback` (a `text` of the same value). Rich text is never HTML: build it with `htmlToRichText` / `markdownToRichText` (TypeScript) or `html_to_richtext` / `markdown_to_richtext` (Rust), which drop scripts, styles, handlers, bad links and remote images (pass `proxyImage` to serve one from your own path).
 - **Declared state**: every `set`/`bind` target is a key of `state`; names an expression reads must exist (the validator warns).

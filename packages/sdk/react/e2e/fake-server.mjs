@@ -7,7 +7,7 @@ import { extname, join, normalize } from "node:path";
 
 const EXAMPLES = new URL("../../../contracts/ui/examples/", import.meta.url);
 const example = (f) => JSON.parse(readFileSync(new URL(f, EXAMPLES), "utf8"));
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".png": "image/png", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".json": "application/json" };
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".png": "image/png", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".json": "application/json", ".wasm": "application/wasm" };
 const MEDIA = "application/vnd.ownwing.ui+json";
 
 export function start({ port = 0, now = new Date().toISOString(), staticDir = null, rtl = false } = {}) {
@@ -141,6 +141,13 @@ export function start({ port = 0, now = new Date().toISOString(), staticDir = nu
     "/api/ui/actions": () => example("actions.json"),
     // revision 4: the ambient clock, and a screen of the live activity's tests
     "/api/ui/ambient": () => example("ambient.json"),
+    // revision 5: the live barcode scanner
+    "/api/ui/scanner": () => example("scanner.json"),
+    "/api/ui/scanner-push": () => ({ version: 1, title: "Scan", state: { code: null }, body: { type: "vstack", spacing: "md", padding: "md", align: "stretch", children: [
+      { type: "scanner", bind: "code", fallback: { type: "text", text: "No camera" } },
+      { type: "text", text: "=state.code ?? 'none'", id: "code" },
+      { type: "button", label: "Open lists", action: { do: "navigate", to: "/api/ui/lists" } },
+    ] } }),
     "/api/ui/focus": () => ({ version: 1, title: "Pomodoro", events: { url: "/api/ui/events" }, shortcuts: [{ keys: "mod+k", label: "Mark", action: { do: "set", state: "marked", value: true } }], state: { asked: null, marked: false }, body: { type: "vstack", spacing: "md", padding: "lg", align: "start", children: [
       { type: "text", text: "='Notifications: ' + env.notifications", id: "perm" },
       { type: "text", text: "='Orientation: ' + env.orientation + ' ' + env.width + 'x' + env.height", id: "size" },
@@ -260,6 +267,7 @@ export function start({ port = 0, now = new Date().toISOString(), staticDir = nu
     if ((m = p.match(/^\/api\/fitness\/foods\/(\w+)$/)) && req.method === "DELETE") { log.actions.push({ method: "DELETE", path: p }); fit.foods = fit.foods.filter((f) => f.id !== m[1]); emit("fitness"); return send(200, { ok: true }); }
     if (p === "/api/fitness/workouts" && req.method === "POST") { const b = await readBody(); log.actions.push({ method: "POST", path: p, body: b }); fit.workouts.push({ id: `w${fit.workouts.length + 1}`, slot: 1, icon: "dumbbell", ...b, date: b.date, off: 0 }); fit.workouts.at(-1).date = b.date; emit("fitness"); return send(201, { ok: true }); }
     if ((m = p.match(/^\/api\/fitness\/workouts\/(\w+)$/)) && req.method === "PATCH") { const b = await readBody(); log.actions.push({ method: "PATCH", path: p, body: b }); const w = fit.workouts.find((x) => x.id === m[1]); if (!w) return send(404, { error: "No such workout" }); w.date = b.date; emit("fitness"); return send(200, w); }
+    if (p === "/api/items" && req.method === "POST") { const b = await readBody(); log.actions.push({ method: "POST", path: p, body: b }); return send(201, { ok: true }); }
     if (p === "/api/tasks" && req.method === "GET") {
       const done = url.searchParams.get("done") === "true";
       const q = (url.searchParams.get("q") ?? "").toLowerCase();

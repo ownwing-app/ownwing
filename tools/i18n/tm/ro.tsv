@@ -266,6 +266,7 @@
 3slfn5z3	istoric, jurnal, audit, autentificări, evenimente
 3t5vgdcr	Este prea lung pentru a fi salvat aici (cel mult 5 MB).
 3tc523on	scrie ceva de căutat
+3tcxrlgx	Lanternă
 3tedtjab	Vizualizare
 3tgpk2g7	Anulat
 3ti5kir7	Nume
@@ -378,6 +379,7 @@
 4kybgfk3	Deschide fotografia
 4likksli	Șterge
 4lmhf5gt	Informații despre agendă
+4lvp7liw	Scanner de coduri de bare
 4m5yp2mu	Adormirea Maicii Domnului
 4mgc5q6o	Conectați-vă din nou.
 4mizmdbx	Ștergi acest eveniment?
@@ -659,6 +661,7 @@
 6jei7vhp	Adresă de e-mail
 6jflward	{count, plural, one {# posibil duplicat} few {# posibile duplicate} other {# de posibile duplicate}}
 6jlfmz55	Propriile aplicații și date; își gestionează singuri conectarea.
+6joz3oby	Permiteți camerei din Setări pentru a scana
 6jpive7v	Se caută în aplicațiile tale…
 6jqjjxxx	Când toți sunt liberi
 6jtj4mgp	Culoare necunoscută.
@@ -2023,6 +2026,7 @@ ijjirwij	{count, plural, one {Caută # fotografie} few {Caută # fotografii} oth
 ijpnoj4r	{agent} va folosi aplicațiile tale în numele tău, prin serverul MCP al OwnWing: doar cele pe care le alegi și doar în limita pe care o permiți.
 ikbtxx45	Elimină secretul de client al {app}
 ikgzz6av	Drive-ul meu
+ikn3eluj	Folosiți camera
 ikpw4wtu	Contactele ei sunt șterse și ele.
 ildob266	Salvează codul meu de acces
 ilfkujbv	Aceste fotografii sunt protejate cu o parolă.
@@ -2892,6 +2896,7 @@ or2yjgu6	Unele persoane de contact par a fi aceeași persoană. Verifică-le și
 or5i6omd	site web
 oractkxg	La ora evenimentului
 ore4deeb	Etichetată: {label}
+orurnyeg	Scanat {code}
 osaqhrnc	Biblioteca familiei
 ossnbu6v	Face ID, Touch ID, amprentă, Windows Hello, biometrie, cheie de securitate
 osuihibx	Setări
@@ -3182,6 +3187,7 @@ qteryaok	Arhivează fiecare încărcare nouă în dosarul ei după dată; cele n
 qu5bve4f	folosit {ago}
 qu6oqki5	Deschide asta acasă
 qu7oh672	Cu ea activată, un cod de acces singur nu poate conecta pe nimeni ca tine.
+quinail6	Permiteți camerei din setările site-ului din browser să scaneze
 qvrmxn6x	Administratorul a setat o limită de spațiu. Peste ea, nimic nu se oprește; ei o văd și ei.
 qw5j56lp	Fiecare aplicație exportă mai întâi; nimic nu se șterge până când toate exporturile sunt salvate.
 qw5oelxy	Marchează cu steluță
@@ -3278,6 +3284,7 @@ rj2slmkj	Notițe
 rj6iwz76	Conturi
 rjgwt67d	Intensitatea filtrului
 rjtdo3xg	Încă niciun dosar
+rk667nl7	Îndreptați camera spre un cod de bare
 rk6npb67	Partajează cu o persoană sau cu familia.
 rkh2gdyo	Editorii modifică notița împreună cu tine, în timp real; cititorii o pot doar citi.
 rkjj6mby	Stil text
@@ -3589,6 +3596,7 @@ tvr7psie	Dați-i un nume.
 tvuewh5b	Citit ca {lang}, căutat și ca „{translated}”
 tw2ejkrm	Scoate din album
 tw3ttodl	Persoană inexistentă.
+twqkyizf	Camera nu este disponibilă
 twuw477p	Alte dispozitive și browsere
 txl7qbn2	Încărcările neterminate se opresc și nu mai apare în listă. {count, plural, one {Fotografia # pe care a salvat-o rămâne} few {Fotografiile # pe care le-a salvat rămân} other {Fotografiile # pe care le-a salvat rămân}} în bibliotecă, iar aceleași fotografii nu mai sunt trimise niciodată. Activarea din nou a copiei de rezervă pe telefon îl readuce.
 txuhjb5d	Nefolosit încă

@@ -320,6 +320,8 @@ struct Walk {
     secret_binds: HashSet<String>,
     captures: Vec<(String, String)>,
     text_field: bool,
+    /// revision 5: where each scanner is
+    scanners: Vec<String>,
 }
 
 const TEXT_KINDS: [&str; 8] = ["text", "multiline", "number", "email", "url", "phone", "secret", "tokens"];
@@ -577,6 +579,16 @@ fn new_block_checks(w: &mut Walk, o: &Map<String, Value>, ty: &str, path: &str) 
                 w.errors.extend(richtext::limits(c, &format!("{path}/content")));
             }
         }
+        "scanner" => {
+            w.scanners.push(path.to_string());
+            bound(w, o.get("bind"), &format!("{path}/bind"), "binds");
+            if !o.contains_key("fallback") {
+                w.warnings.push(problem(path, "scanner-fallback: give the scanner a fallback (a text field for the code): an app before revision 5, or a device without a camera, draws it instead"));
+            }
+            if !o.contains_key("bind") && !o.contains_key("onScan") {
+                w.warnings.push(problem(path, "a scanner without bind or onScan reads codes nobody gets"));
+            }
+        }
         _ => {}
     }
 }
@@ -666,7 +678,7 @@ fn walk_node(w: &mut Walk, n: &Value, path: &str, names: &[String], depth: usize
             }),
             _ => {
                 expressions(w, v, &p, if k == "items" { names } else { &inner });
-                if ["onTap", "onLongPress", "onRefresh", "onEnd", "onChange", "onDismiss", "action", "onPin", "onRowTap"].contains(&k.as_str()) {
+                if ["onTap", "onLongPress", "onRefresh", "onEnd", "onChange", "onDismiss", "action", "onPin", "onRowTap", "onScan"].contains(&k.as_str()) {
                     actions(w, v, &p);
                 }
                 if (k == "onDrag" || k == "onPinch") && let Value::Object(m) = v {
@@ -725,7 +737,7 @@ fn validate(doc: &Value, accessory: bool) -> Validation {
     check(if accessory { resolve_ref("#/$defs/accessory") } else { schema() }, doc, "", &mut errors);
     if let Value::Object(d) = doc {
         let keys = |k: &str| d.get(k).and_then(Value::as_object).map(|m| m.keys().cloned().collect::<HashSet<_>>()).unwrap_or_default();
-        let mut w = Walk { errors, warnings, ids: HashMap::new(), blocks: 0, sources: keys("data"), state: keys("state"), photo_fields: HashSet::new(), secret_binds: HashSet::new(), captures: Vec::new(), text_field: false };
+        let mut w = Walk { errors, warnings, ids: HashMap::new(), blocks: 0, sources: keys("data"), state: keys("state"), photo_fields: HashSet::new(), secret_binds: HashSet::new(), captures: Vec::new(), text_field: false, scanners: Vec::new() };
         for k in ["title", "subtitle", "state", "data", "events", "search", "toolbar", "onAppear", "accent"] {
             if let Some(v) = d.get(k) {
                 expressions(&mut w, v, &format!("/{k}"), &[]);
@@ -774,6 +786,11 @@ fn validate(doc: &Value, accessory: bool) -> Validation {
             } else if w.secret_binds.contains(root) {
                 w.errors.push(problem(&format!("/persist/{k}"), format!("{k} is bound to a secret field: a secret is never persisted")));
             }
+        }
+        // revision 5: one camera at a time
+        if let Some((first, rest)) = w.scanners.split_first() {
+            let found: Vec<Problem> = rest.iter().map(|at| problem(at, format!("a screen runs one camera: only one scanner shows at a time (the first is at {first})"))).collect();
+            w.warnings.extend(found);
         }
         let captures = std::mem::take(&mut w.captures);
         for (field, at) in captures {

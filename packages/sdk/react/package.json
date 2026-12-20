@@ -14,7 +14,7 @@
     "lint": "eslint . && tsc --noEmit",
     "test": "vitest run",
     "build": "tsc --noEmit && vite build",
-    "e2e": "node e2e/interact.mjs && node e2e/blocks.mjs && node e2e/r3-shell.mjs && node e2e/r3-actions.mjs && node e2e/r3-forms.mjs && node e2e/r3-visual.mjs && node e2e/r4.mjs",
+    "e2e": "node e2e/interact.mjs && node e2e/blocks.mjs && node e2e/r3-shell.mjs && node e2e/r3-actions.mjs && node e2e/r3-forms.mjs && node e2e/r3-visual.mjs && node e2e/r4.mjs && node e2e/r5.mjs",
     "shots": "node e2e/shots.mjs"
   },
   "dependencies": {
@@ -23,7 +23,8 @@
     "maplibre-gl": "6.20.0",
     "pdfjs-dist": "6.5.438",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "zxing-wasm": "3.1.9"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

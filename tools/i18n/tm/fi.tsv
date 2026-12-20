@@ -266,6 +266,7 @@
 3slfn5z3	historia, loki, tarkastus, kirjautumiset, tapahtumat
 3t5vgdcr	Liian pitkä tallennettavaksi tähän (enintään 5 Mt).
 3tc523on	kirjoita hakusana
+3tcxrlgx	Taskulamppu
 3tedtjab	Näkymä
 3tgpk2g7	Peruttu
 3ti5kir7	Nimi
@@ -378,6 +379,7 @@
 4kybgfk3	Avaa kuva
 4likksli	Poista
 4lmhf5gt	Osoitekirjan tiedot
+4lvp7liw	Viivakoodilukija
 4m5yp2mu	Maarian taivaaseenottaminen
 4mgc5q6o	Kirjaudu sisään uudelleen.
 4mizmdbx	Poistetaanko tämä tapahtuma?
@@ -659,6 +661,7 @@
 6jei7vhp	Sähköpostiosoite
 6jflward	{count, plural, one {# mahdollinen kaksoiskappale} other {# mahdollista kaksoiskappaletta}}
 6jlfmz55	Omat sovellukset ja tiedot; he hallitsevat omaa kirjautumistaan.
+6joz3oby	Salli kamera Asetuksissa skannataksesi
 6jpive7v	Etsitään sovelluksistasi…
 6jqjjxxx	Kun kaikilla on aikaa
 6jtj4mgp	Tuntematon väri.
@@ -1451,7 +1454,7 @@ eabzl5if	Lisää henkilö
 eajwmcyq	Kaikki roskakorissa oleva poistetaan palvelimeltasi lopullisesti. Photos ei voi palauttaa sitä jälkeenpäin.
 eavpzeyj	Enintään kymmenen osoitetta.
 eax7fz6u	Valitse vähintään yksi asia, minkä tämä rooli voi tehdä.
-eb6cuutx	Jokainen selain, jokainen iPhone, iPad tai Android-puhelin, jossa on OwnWing-sovellus, ja jokainen tietokone, jossa on OwnWing Drive ja joka on kirjautunut sisään nimellesi.
+eb6cuutx	Jokainen selain, jokainen iPhone, iPad tai Android-puhelin, jossa on OwnWing-sovellus, ja jokainen tietokone, jossa OwnWing Drive on kirjautunut sinuna.
 ebmj5bty	Siirrä roskakoriin
 ec26juod	Kirjaudu OwnWingillä
 ec27agx3	Luotu
@@ -2023,6 +2026,7 @@ ijjirwij	{count, plural, one {Hae # kuvasta} other {Hae # kuvasta}}
 ijpnoj4r	{agent} käyttää sovelluksiasi sinun nimissäsi OwnWingin MCP-palvelimen kautta: vain valitsemiasi ja vain sallitussa laajuudessa.
 ikbtxx45	Poista sovelluksen {app} asiakassalaisuus
 ikgzz6av	Oma Drive
+ikn3eluj	Käytä kameraa
 ikpw4wtu	Sen yhteystiedot poistetaan myös.
 ildob266	Tallenna pääsykoodini
 ilfkujbv	Näitä valokuvia suojaa salasana.
@@ -2892,6 +2896,7 @@ or2yjgu6	Jotkin kontaktit näyttävät olevan sama henkilö. Tarkista ne ja yhdi
 or5i6omd	verkkosivu
 oractkxg	Tapahtuman hetkellä
 ore4deeb	Merkitty: {label}
+orurnyeg	Skannattu {code}
 osaqhrnc	Perheen kirjasto
 ossnbu6v	Face ID, Touch ID, sormenjälki, Windows Hello, biometria, suojausavain
 osuihibx	Asetukset
@@ -3182,6 +3187,7 @@ qteryaok	Se lajittelee jokaisen uuden latauksen kansioonsa päivämäärän muka
 qu5bve4f	käytetty {ago}
 qu6oqki5	Avaa tämä kotona
 qu7oh672	Kun tämä on päällä, pelkkä pääsykoodi ei riitä kirjaamaan ketään sisään sinuna.
+quinail6	Salli kamera selaimen sivuston asetuksissa skannataksesi
 qvrmxn6x	Ylläpitäjäsi asetti tallennusrajan. Rajan yli mennessä mikään ei pysähdy; hekin näkevät sen.
 qw5j56lp	Jokainen sovellus vie ensin; mitään ei poisteta, ennen kuin kaikki viennit on tallennettu.
 qw5oelxy	Tähti
@@ -3278,6 +3284,7 @@ rj2slmkj	Notes
 rj6iwz76	Tilit
 rjgwt67d	Suodattimen voimakkuus
 rjtdo3xg	Ei vielä kansioita
+rk667nl7	Suuntaa kamera viivakoodiin
 rk6npb67	Jaa henkilön tai perheen kanssa.
 rkh2gdyo	Muokkaajat muokkaavat muistiinpanoa kanssasi reaaliajassa; katselijat voivat vain lukea sen.
 rkjj6mby	Tekstityyli
@@ -3589,6 +3596,7 @@ tvr7psie	Anna nimi.
 tvuewh5b	Luettu kielellä {lang}, haettiin myös “{translated}”
 tw2ejkrm	Poista albumista
 tw3ttodl	Henkilöä ei ole.
+twqkyizf	Kamera ei ole käytettävissä
 twuw477p	Muut laitteet ja selaimet
 txl7qbn2	Sen keskeneräiset lataukset pysähtyvät, eikä sitä enää näytetä. {count, plural, one {Sen varmuuskopioima # kuva jää} other {Sen varmuuskopioimat # kuvaa jäävät}} kirjastoon, eikä samoja kuvia lähetetä uudelleen. Varmuuskopioinnin käynnistäminen uudelleen puhelimessa palauttaa sen.
 txuhjb5d	Ei vielä käytössä

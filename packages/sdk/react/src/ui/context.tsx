@@ -40,6 +40,8 @@ export interface ScreenValue {
   snap: Snapshot;
   /** `a11y`-labelled hints and ids are per screen */
   screenId: string;
+  /** the screen is in front (nothing pushed or presented over it); absent: always (the accessory) */
+  active?: boolean;
 }
 export const ScreenContext = createContext<ScreenValue | null>(null);
 export const useScreen = () => {

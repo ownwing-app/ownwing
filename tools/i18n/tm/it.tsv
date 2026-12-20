@@ -266,6 +266,7 @@
 3slfn5z3	cronologia, log, audit, accessi, eventi
 3t5vgdcr	È troppo lungo da salvare qui (5 MB al massimo).
 3tc523on	digita qualcosa da cercare
+3tcxrlgx	Torcia
 3tedtjab	Vedi
 3tgpk2g7	Annullato
 3ti5kir7	Nome
@@ -378,6 +379,7 @@
 4kybgfk3	Apri la foto
 4likksli	Elimina
 4lmhf5gt	Info rubrica
+4lvp7liw	Scanner di codici a barre
 4m5yp2mu	Assunzione
 4mgc5q6o	Accedi di nuovo.
 4mizmdbx	Eliminare questo evento?
@@ -659,6 +661,7 @@
 6jei7vhp	Indirizzo email
 6jflward	{count, plural, one {# possibile duplicato} other {# possibili duplicati}}
 6jlfmz55	Le proprie app e i propri dati; gestiscono il proprio accesso.
+6joz3oby	Consenti l'accesso alla fotocamera nelle Impostazioni per la scansione
 6jpive7v	Ricerca nelle tue app…
 6jqjjxxx	Quando tutti sono liberi
 6jtj4mgp	Colore sconosciuto.
@@ -2023,6 +2026,7 @@ ijjirwij	{count, plural, one {Cerca # foto} other {Cerca # foto}}
 ijpnoj4r	{agent} userà le tue app come te, tramite il server MCP di OwnWing: solo quelle che scegli, e solo entro i limiti che consenti.
 ikbtxx45	Rimuovi il client secret di {app}
 ikgzz6av	Il mio drive
+ikn3eluj	Usa la fotocamera
 ikpw4wtu	Anche i suoi contatti vengono eliminati.
 ildob266	Salva il mio passcode
 ilfkujbv	Queste foto sono protette da una password.
@@ -2892,6 +2896,7 @@ or2yjgu6	Alcuni contatti sembrano la stessa persona. Controllali e unisci quelli
 or5i6omd	sito web
 oractkxg	Al momento dell’evento
 ore4deeb	Etichettata: {label}
+orurnyeg	Scansionato {code}
 osaqhrnc	Libreria di famiglia
 ossnbu6v	Face ID, Touch ID, impronta digitale, Windows Hello, biometria, chiave di sicurezza
 osuihibx	Impostazioni
@@ -3182,6 +3187,7 @@ qteryaok	Archivia ogni nuovo caricamento nella sua cartella per data; quelli inc
 qu5bve4f	usato {ago}
 qu6oqki5	Aprilo da casa
 qu7oh672	Con questo attivo, un passcode da solo non può far accedere nessuno come te.
+quinail6	Consenti l'accesso alla fotocamera nelle impostazioni del sito del browser per la scansione
 qvrmxn6x	L’amministratore ha impostato un limite di spazio. Superandolo non si blocca niente; lo vedono anche loro.
 qw5j56lp	Ogni app esporta per prima; non si cancella nulla finché ogni esportazione non è salvata.
 qw5oelxy	Contrassegna
@@ -3278,6 +3284,7 @@ rj2slmkj	Note
 rj6iwz76	Account
 rjgwt67d	Intensità del filtro
 rjtdo3xg	Nessuna cartella ancora
+rk667nl7	Punta la fotocamera su un codice a barre
 rk6npb67	Condividi con una persona o con la famiglia.
 rkh2gdyo	Gli editor modificano la nota con te, in tempo reale; i visualizzatori la leggono soltanto.
 rkjj6mby	Stile testo
@@ -3589,6 +3596,7 @@ tvr7psie	Dai un nome.
 tvuewh5b	Letta come {lang}, cercata anche «{translated}»
 tw2ejkrm	Rimuovi dall'album
 tw3ttodl	Persona inesistente.
+twqkyizf	La fotocamera non è disponibile
 twuw477p	Altri dispositivi e browser
 txl7qbn2	I caricamenti non completati si fermano e non compare più nell'elenco. {count, plural, one {La # foto di cui ha fatto il backup resta} other {Le # foto di cui ha fatto il backup restano}} nella libreria, e le stesse foto non vengono mai più inviate. Riattivare il backup sul telefono lo ripristina.
 txuhjb5d	Non ancora usato

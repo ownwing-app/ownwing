@@ -266,6 +266,7 @@
 3slfn5z3	historial, rexistru, auditoría, anicios de sesión, eventos
 3t5vgdcr	Eso ye demasiao llargo pa guardalo equí (5 MB como mucho).
 3tc523on	escribi daqué pa buscar
+3tcxrlgx	Linterna
 3tedtjab	Ver
 3tgpk2g7	Desfechu
 3ti5kir7	Nome
@@ -378,6 +379,7 @@
 4kybgfk3	Abrir la semeya
 4likksli	Desaniciar
 4lmhf5gt	Información de la llibreta de direiciones
+4lvp7liw	Escáner de códigu de barres
 4m5yp2mu	Asunción
 4mgc5q6o	Anicia sesión otra vez.
 4mizmdbx	¿Borrar esti evento?
@@ -659,6 +661,7 @@
 6jei7vhp	Direición de corréu
 6jflward	{count, plural, one {# posible duplicáu} other {# posibles duplicaos}}
 6jlfmz55	Les sos propies aplicaciones y datos; xestionen el so aniciu de sesión.
+6joz3oby	Permite la cámara nos Ajustes pa escanear
 6jpive7v	Buscando nes tos aplicaciones…
 6jqjjxxx	Cuando tol mundu esté llibre
 6jtj4mgp	Color desconocíu.
@@ -2023,6 +2026,7 @@ ijjirwij	{count, plural, one {Buscar # semeya} other {Buscar # semeyes}}
 ijpnoj4r	{agent} usará les tos aplicaciones como tu, a traviés del servidor MCP de OwnWing: namái les que escoyas, y namái hasta onde-y permitas.
 ikbtxx45	Quitar el secretu del cliente de {app}
 ikgzz6av	Mi unidá
+ikn3eluj	Usa la cámara
 ikpw4wtu	Los sos contautos tamién se borren.
 ildob266	Guardar la mio contraseña
 ilfkujbv	Estes fotos tán protexíes con una contraseña.
@@ -2892,6 +2896,7 @@ or2yjgu6	Dellos contactos paecen la mesma persona. Revísalos y xunta lo que sí
 or5i6omd	web
 oractkxg	A la hora del evento
 ore4deeb	Etiquetada: {label}
+orurnyeg	Escaneado {code}
 osaqhrnc	Biblioteca familiar
 ossnbu6v	Face ID, Touch ID, buelga dactilar, Windows Hello, biometría, clave de seguridad
 osuihibx	Configuración
@@ -3182,6 +3187,7 @@ qteryaok	Clasifica cada subida nueva na so carpeta por data; les dulces esperen 
 qu5bve4f	usada {ago}
 qu6oqki5	Ábrelu en casa
 qu7oh672	Con ella activada, una contraseña por sí sola nun pue iniciar sesión por ti.
+quinail6	Permite la cámara nos ajustes del sitiu del navegador pa escanear
 qvrmxn6x	El to alministrador fixo un llímite d'almacenamientu. Al pasalu nada dexa de funcionar; ellos tamién lo ven.
 qw5j56lp	Cada aplicación esporta primero; nada se borra hasta que se guarde toa esportación.
 qw5oelxy	Marcar
@@ -3278,6 +3284,7 @@ rj2slmkj	Notes
 rj6iwz76	Cuentes
 rjgwt67d	Intensidá del filtru
 rjtdo3xg	Entá nun hai carpetes
+rk667nl7	Apunta la cámara a un códigu de barres
 rk6npb67	Comparte con una persona o cola families.
 rkh2gdyo	Los editores cambien la nota contigo, en directo; los visores solo la lleen.
 rkjj6mby	Estilu de testu
@@ -3589,6 +3596,7 @@ tvr7psie	Ponle un nome.
 tvuewh5b	Llíese como {lang}, tamién buscó “{translated}”
 tw2ejkrm	Quitar del álbum
 tw3ttodl	Nun hai esa persona.
+twqkyizf	La cámara nun ta disponible
 twuw477p	Otros preseos y navegadores
 txl7qbn2	Les sos subíes ensin acabar paren y dexa d''apaecer. {count, plural, one {La # semeya que copió caltiénse} other {Les # semeyes que copió caltiénense}} na biblioteca, y nunca se volverán xubir les mesmes semeyes. Si se torna activar la copia nel teléfonu, vuelve.
 txuhjb5d	Entá sin usar

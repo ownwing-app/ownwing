@@ -56,6 +56,7 @@ NAMES = [
     "visibility_off", "vpn_key", "warning", "water_drop", "wifi",
     "add_a_photo", "priority_high", "cake", "work", "event_repeat", "label", "subject",
     "skip_next", "replay", "open_in_full", "graphic_eq", "track_changes", "hourglass_empty",
+    "barcode_scanner", "scale", "flashlight_on", "flashlight_off",
 ]
 
 FILL = [

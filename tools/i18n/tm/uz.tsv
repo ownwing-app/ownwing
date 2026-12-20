@@ -266,6 +266,7 @@
 3slfn5z3	tarix, jurnal, audit, kirishlar, hodisalar
 3t5vgdcr	Bu bu yerda saqlash uchun juda uzun (ko‘pi bilan 5 MB).
 3tc523on	qidirish uchun biror narsa yozing
+3tcxrlgx	Chiroq
 3tedtjab	Ko'rinish
 3tgpk2g7	Bekor qilindi
 3ti5kir7	Ism
@@ -378,6 +379,7 @@
 4kybgfk3	Fotosuratni ochish
 4likksli	O'chirish
 4lmhf5gt	Manzillar kitobi haqida
+4lvp7liw	Shtrix-kod skaneri
 4m5yp2mu	Taxminga koʻtarilish kuni
 4mgc5q6o	Qayta kiring.
 4mizmdbx	Bu tadbir oʻchirilsinmi?
@@ -659,6 +661,7 @@
 6jei7vhp	Elektron pochta manzili
 6jflward	{count, plural, one {# ta ehtimoliy dublikat} other {# ta ehtimoliy dublikat}}
 6jlfmz55	O'zining ilovalari va ma'lumotlari; ular o'z kirishini o'zi boshqaradi.
+6joz3oby	Skanerlash uchun Sozlamalarda kameraga ruxsat bering
 6jpive7v	Ilovalaringizdan qidirilmoqda…
 6jqjjxxx	Hamma boʻsh boʻlganda
 6jtj4mgp	Noma'lum rang.
@@ -2023,6 +2026,7 @@ ijjirwij	{count, plural, one {Qidirish: # ta fotosurat} other {Qidirish: # ta fo
 ijpnoj4r	{agent} ilovalaringizdan sizdek foydalanadi, OwnWing'ning MCP serveri orqali: faqat siz tanlaganlardan va faqat siz ruxsat bergan darajada.
 ikbtxx45	{app} mijoz maxfiy kalitini olib tashlash
 ikgzz6av	Mening diskim
+ikn3eluj	Kameradan foydalaning
 ikpw4wtu	Uning kontaktlari ham o'chiriladi.
 ildob266	Kod-parolimni saqlash
 ilfkujbv	Bu fotosuratlar parol bilan himoyalangan.
@@ -2892,6 +2896,7 @@ or2yjgu6	Ayrim kontaktlar bir kishiga o'xshaydi. Ularni ko'rib chiqing va bir xi
 or5i6omd	veb-sayt
 oractkxg	Tadbir boshlanganda
 ore4deeb	Belgilangan: {label}
+orurnyeg	Skanerlandi: {code}
 osaqhrnc	Oilaviy kutubxona
 ossnbu6v	Face ID, Touch ID, barmoq izi, Windows Hello, biometriya, xavfsizlik kaliti
 osuihibx	Sozlamalar
@@ -3182,6 +3187,7 @@ qteryaok	Har bir yangi yuklash sanasi bo‘yicha o‘z papkasiga joylanadi; isho
 qu5bve4f	{ago} ishlatilgan
 qu6oqki5	Buni uyda oching
 qu7oh672	Yoqilganda, faqat kod-parol sizni hech kimga kiritolmaydi.
+quinail6	Skanerlash uchun brauzeringizning sayt sozlamalarida kameraga ruxsat bering
 qvrmxn6x	Administratoringiz xotira chegarasini belgiladi. Undan oshganda hech narsa toʻxtamaydi; ular buni ham koʻradi.
 qw5j56lp	Har bir ilova avval eksport qiladi; barcha eksportlar saqlanmaguncha hech narsa o‘chirilmaydi.
 qw5oelxy	Yulduzcha
@@ -3278,6 +3284,7 @@ rj2slmkj	Eslatmalar
 rj6iwz76	Hisoblar
 rjgwt67d	Filtr kuchi
 rjtdo3xg	Hali papkalar yo‘q
+rk667nl7	Kamerani shtrix-kodga yo'naltiring
 rk6npb67	Bir odam yoki oila bilan ulashing.
 rkh2gdyo	Muharrirlar eslatmani siz bilan birga jonli o‘zgartiradi; ko‘ruvchilar faqat o‘qiydi.
 rkjj6mby	Matn uslubi
@@ -3589,6 +3596,7 @@ tvr7psie	Unga nom bering.
 tvuewh5b	{lang} sifatida o‘qildi, «{translated}» ham qidirildi
 tw2ejkrm	Albomdan olib tashlash
 tw3ttodl	Bunday shaxs yo'q.
+twqkyizf	Kamera mavjud emas
 twuw477p	Boshqa qurilmalar va brauzerlar
 txl7qbn2	Uning tugallanmagan yuklashlari to‘xtaydi va u ro‘yxatda ko‘rsatilmaydi. {count, plural, one {U zaxiralagan # ta fotosurat} other {U zaxiralagan # ta fotosurat}} kutubxonada qoladi va xuddi shu fotosuratlar qayta yuborilmaydi. Telefonda zaxiralashni yana yoqsangiz, u qaytadan paydo bo‘ladi.
 txuhjb5d	Hali ishlatilmagan

@@ -5,7 +5,7 @@ import type { Actions, Animation, Bool, Color, Common, Expr, Fill, MenuItem, Num
 
 import type { Block } from "./types.js";
 
-export type IconName = "add" | "addCircle" | "airplane" | "alarm" | "archive" | "arrowDown" | "arrowEnd" | "arrowStart" | "arrowUp" | "bag" | "battery" | "bell" | "board" | "bolt" | "book" | "bookmark" | "calendar" | "camera" | "car" | "cart" | "chart" | "chartLine" | "chartPie" | "check" | "checkCircle" | "checklist" | "chevronDown" | "chevronEnd" | "chevronStart" | "chevronUp" | "circle" | "clock" | "close" | "cloud" | "copy" | "creditCard" | "cup" | "doc" | "download" | "drag" | "drop" | "dumbbell" | "edit" | "error" | "external" | "eye" | "eyeOff" | "filter" | "flag" | "flame" | "folder" | "fork" | "fullscreen" | "gift" | "globe" | "grid" | "heart" | "heartFill" | "help" | "home" | "hourglass" | "inbox" | "info" | "key" | "leaf" | "lightbulb" | "link" | "list" | "location" | "lock" | "mail" | "map" | "menu" | "message" | "mic" | "money" | "moon" | "more" | "music" | "note" | "pause" | "paw" | "pencil" | "people" | "person" | "phone" | "photo" | "pill" | "pin" | "play" | "power" | "redo" | "refresh" | "remove" | "replay" | "search" | "send" | "server" | "settings" | "share" | "skip" | "sort" | "star" | "starFill" | "stop" | "sun" | "tag" | "target" | "terminal" | "timer" | "today" | "trash" | "undo" | "unlock" | "upload" | "video" | "warning" | "waveform" | "wifi";
+export type IconName = "add" | "addCircle" | "airplane" | "alarm" | "archive" | "arrowDown" | "arrowEnd" | "arrowStart" | "arrowUp" | "bag" | "barcode" | "battery" | "bell" | "board" | "bolt" | "book" | "bookmark" | "calendar" | "camera" | "car" | "cart" | "chart" | "chartLine" | "chartPie" | "check" | "checkCircle" | "checklist" | "chevronDown" | "chevronEnd" | "chevronStart" | "chevronUp" | "circle" | "clock" | "close" | "cloud" | "copy" | "creditCard" | "cup" | "doc" | "download" | "drag" | "drop" | "dumbbell" | "edit" | "error" | "external" | "eye" | "eyeOff" | "filter" | "flag" | "flame" | "folder" | "fork" | "fullscreen" | "gift" | "globe" | "grid" | "heart" | "heartFill" | "help" | "home" | "hourglass" | "inbox" | "info" | "key" | "leaf" | "lightbulb" | "link" | "list" | "location" | "lock" | "mail" | "map" | "menu" | "message" | "mic" | "money" | "moon" | "more" | "music" | "note" | "pause" | "paw" | "pencil" | "people" | "person" | "phone" | "photo" | "pill" | "pin" | "play" | "power" | "redo" | "refresh" | "remove" | "replay" | "scale" | "search" | "send" | "server" | "settings" | "share" | "skip" | "sort" | "star" | "starFill" | "stop" | "sun" | "tag" | "target" | "terminal" | "timer" | "today" | "trash" | "undo" | "unlock" | "upload" | "video" | "warning" | "waveform" | "wifi";
 
 export type Padding = Space | { all?: Space; horizontal?: Space; vertical?: Space; top?: Space; bottom?: Space; start?: Space; end?: Space };
 export type A11y = { label?: string; hint?: string; value?: string; hidden?: Bool; role?: "button" | "header" | "link" | "image" | "toggle" | "adjustable" | "none" };
@@ -58,6 +58,7 @@ export interface BlockProps {
   document: DocumentProps;
   table: TableProps;
   richtext: RichtextProps;
+  scanner: ScannerProps;
 }
 
 /** `vstack`: README § 4. */
@@ -498,6 +499,17 @@ export interface RichtextProps extends Omit<Common, "id"> {
   id?: string;
   content: RichText | Expr;
   selectable?: boolean;
+}
+
+/** `scanner`: README § 4. */
+export interface ScannerProps extends Omit<Common, "id"> {
+  id?: string;
+  formats?: ("ean13" | "ean8" | "upca" | "upce" | "code128" | "code39" | "code93" | "itf" | "codabar" | "qr" | "dataMatrix" | "pdf417" | "aztec")[];
+  bind?: string;
+  onScan?: Actions;
+  paused?: Bool;
+  torch?: boolean;
+  hint?: string;
 }
 
 export interface ActionProps {

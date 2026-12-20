@@ -266,6 +266,7 @@
 3slfn5z3	historial, registre, auditoria, inicis de sessió, esdeveniments
 3t5vgdcr	És massa llarg per desar-ho aquí (5 MB com a màxim).
 3tc523on	escriu alguna cosa per cercar
+3tcxrlgx	Llanterna
 3tedtjab	Visualització
 3tgpk2g7	S'ha desfet
 3ti5kir7	Nom
@@ -378,6 +379,7 @@
 4kybgfk3	Obre la foto
 4likksli	Suprimeix
 4lmhf5gt	Informació de la llibreta d'adreces
+4lvp7liw	Escàner de codi de barres
 4m5yp2mu	Assumpció
 4mgc5q6o	Torna a iniciar la sessió.
 4mizmdbx	Voleu suprimir aquest esdeveniment?
@@ -659,6 +661,7 @@
 6jei7vhp	Adreça de correu
 6jflward	{count, plural, one {# possible duplicat} other {# possibles duplicats}}
 6jlfmz55	Les seves pròpies aplicacions i dades; gestionen el seu propi inici de sessió.
+6joz3oby	Permet la càmera a Configuració per escanejar
 6jpive7v	Cercant a les vostres aplicacions…
 6jqjjxxx	Quan tothom és lliure
 6jtj4mgp	Color desconegut.
@@ -2023,6 +2026,7 @@ ijjirwij	{count, plural, one {Cerca # foto} other {Cerca # fotos}}
 ijpnoj4r	{agent} usarà les vostres aplicacions com a vosaltres, a través del servidor MCP d'OwnWing: només les que trieu, i només fins on ho permeteu.
 ikbtxx45	Elimina el secret de client de {app}
 ikgzz6av	La meva unitat
+ikn3eluj	Usa la càmera
 ikpw4wtu	També se suprimeixen els seus contactes.
 ildob266	Desa el meu codi d'accés
 ilfkujbv	Aquestes fotos estan protegides amb contrasenya.
@@ -2892,6 +2896,7 @@ or2yjgu6	Alguns contactes semblen la mateixa persona. Revisa'ls i fusiona els qu
 or5i6omd	lloc web
 oractkxg	En el moment de l'esdeveniment
 ore4deeb	Etiquetada: {label}
+orurnyeg	S'ha escanejat {code}
 osaqhrnc	Biblioteca familiar
 ossnbu6v	Face ID, Touch ID, empremta digital, Windows Hello, biometria, clau de seguretat
 osuihibx	Configuració
@@ -3182,6 +3187,7 @@ qteryaok	Arxiva cada pujada nova a la seva carpeta per data; les que no té clar
 qu5bve4f	usat {ago}
 qu6oqki5	Obriu-lo a casa
 qu7oh672	Amb això activat, un codi d'accés sol no pot fer iniciar la sessió a ningú com tu.
+quinail6	Permet la càmera a la configuració del lloc del navegador per escanejar
 qvrmxn6x	L'administrador ha fixat un límit d'emmagatzematge. Si se'l supera, no es para res; ells també ho veuen.
 qw5j56lp	Primer exporta cada aplicació; no s'esborra res fins que totes les exportacions estiguin desades.
 qw5oelxy	Marca
@@ -3278,6 +3284,7 @@ rj2slmkj	Notes
 rj6iwz76	Comptes
 rjgwt67d	Intensitat del filtre
 rjtdo3xg	Encara no hi ha carpetes
+rk667nl7	Apunta la càmera a un codi de barres
 rk6npb67	Comparteix amb una persona o amb la família.
 rkh2gdyo	Els editors canvien la nota amb vosaltres, en directe; els visors només la llegeixen.
 rkjj6mby	Estil del text
@@ -3589,6 +3596,7 @@ tvr7psie	Posa-li un nom.
 tvuewh5b	Llegit com a {lang}, també s'ha cercat “{translated}”
 tw2ejkrm	Treu de l'àlbum
 tw3ttodl	No existeix aquesta persona.
+twqkyizf	La càmera no està disponible
 twuw477p	Altres dispositius i navegadors
 txl7qbn2	Les seves pujades pendents s'aturen i deixa de constar. {count, plural, one {La # foto que va copiar es manté} other {Les # fotos que va copiar es mantenen}} a la biblioteca, i les mateixes fotos no es tornen a enviar mai. En tornar a activar la còpia al telèfon, hi torna.
 txuhjb5d	Encara no utilitzat

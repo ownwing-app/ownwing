@@ -266,6 +266,7 @@
 3slfn5z3	istorija, žurnalas, auditas, prisijungimai, įvykiai
 3t5vgdcr	Per ilgas, kad būtų įrašytas čia (daugiausia 5 MB).
 3tc523on	įveskite, ką ieškoti
+3tcxrlgx	Žibintuvėlis
 3tedtjab	Rodinys
 3tgpk2g7	Atšaukta
 3ti5kir7	Vardas
@@ -378,6 +379,7 @@
 4kybgfk3	Atidaryti nuotrauką
 4likksli	Ištrinti
 4lmhf5gt	Adresų knygos informacija
+4lvp7liw	Brūkšninio kodo skaitytuvas
 4m5yp2mu	Švč. Mergelės Marijos ėmimo į dangų diena
 4mgc5q6o	Prisijunkite iš naujo.
 4mizmdbx	Ištrinti šį renginį?
@@ -659,6 +661,7 @@
 6jei7vhp	El. pašto adresas
 6jflward	{count, plural, one {# galimas dublikatas} few {# galimi dublikatai} other {# galimų dublikatų}}
 6jlfmz55	Savos programėlės ir duomenys; prisijungimą tvarko patys.
+6joz3oby	Leiskite kamerai naudoti nustatymuose, kad galėtumėte nuskaityti
 6jpive7v	Ieškoma jūsų programose…
 6jqjjxxx	Kai visi laisvi
 6jtj4mgp	Nežinoma spalva.
@@ -2023,6 +2026,7 @@ ijjirwij	{count, plural, one {Ieškoti # nuotraukos} few {Ieškoti # nuotraukų}
 ijpnoj4r	{agent} naudos jūsų programas jūsų vardu per OwnWing MCP serverį: tik tas, kurias pasirinksite, ir tik tiek, kiek leisite.
 ikbtxx45	Pašalinti {app} kliento paslaptį
 ikgzz6av	Mano diskas
+ikn3eluj	Naudoti kamerą
 ikpw4wtu	Jos kontaktai taip pat ištrinami.
 ildob266	Išsaugoti mano prieigos kodą
 ilfkujbv	Šios nuotraukos apsaugotos slaptažodžiu.
@@ -2892,6 +2896,7 @@ or2yjgu6	Kai kurie kontaktai atrodo kaip tas pats asmuo. Peržiūrėkite juos ir
 or5i6omd	svetainė
 oractkxg	Renginio metu
 ore4deeb	Pažymėta: {label}
+orurnyeg	Nuskaityta {code}
 osaqhrnc	Šeimos biblioteka
 ossnbu6v	Face ID, Touch ID, piršto atspaudas, Windows Hello, biometrija, saugumo raktas
 osuihibx	Nustatymai
@@ -3182,6 +3187,7 @@ qteryaok	Kiekvieną naują įkėlimą pagal datą surūšiuoja į aplanką; neai
 qu5bve4f	naudota {ago}
 qu6oqki5	Atidaryti namuose
 qu7oh672	Kai jie įjungti, vien prieigos kodas negali prisijungti kaip jūs.
+quinail6	Leiskite kamerai naudoti naršyklės svetainės nustatymuose, kad galėtumėte nuskaityti
 qvrmxn6x	Jūsų administratorius nustatė saugyklos limitą. Viršijus niekas nenustoja veikti; jie tai taip pat mato.
 qw5j56lp	Kiekviena programa pirmiausia eksportuoja; nieko netrinama, kol neišsaugomi visi eksportai.
 qw5oelxy	Pažymėti žvaigžde
@@ -3278,6 +3284,7 @@ rj2slmkj	Pastabos
 rj6iwz76	Paskyros
 rjgwt67d	Filtro stiprumas
 rjtdo3xg	Aplankų dar nėra
+rk667nl7	Nukreipkite kamerą į brūkšninį kodą
 rk6npb67	Bendrinkite su asmeniu ar šeima.
 rkh2gdyo	Redaktoriai keičia pastabą kartu su jumis tiesiogiai; peržiūrėtojai ją tik skaito.
 rkjj6mby	Teksto stilius
@@ -3589,6 +3596,7 @@ tvr7psie	Suteikite pavadinimą.
 tvuewh5b	Skaitoma kaip {lang}, taip pat ieškota „{translated}“
 tw2ejkrm	Pašalinti iš albumo
 tw3ttodl	Tokio asmens nėra.
+twqkyizf	Kamera nepasiekiama
 twuw477p	Kiti įrenginiai ir naršyklės
 txl7qbn2	Jo nebaigti įkėlimai sustabdomi ir jis nebeįtraukiamas į sąrašą. {count, plural, one {Jo atsarginėje kopijoje buvusi # nuotrauka lieka} few {Jo atsarginėje kopijoje buvusios # nuotraukos lieka} other {Jo atsarginėje kopijoje buvusių # nuotraukų lieka}} bibliotekoje, o tos pačios nuotraukos daugiau niekada nebus siunčiamos. Telefone vėl įjungus atsarginę kopiją, įrenginys grįš.
 txuhjb5d	Dar nenaudota

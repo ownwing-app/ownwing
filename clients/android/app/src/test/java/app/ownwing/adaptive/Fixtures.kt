@@ -103,6 +103,7 @@ object Fixtures {
         "/api/ui/inputs" to example("inputs"),
         "/api/ui/actions" to example("actions"),
         "/api/ui/accessory" to example("accessory"),
+        "/api/ui/scanner" to example("scanner"),
         "/api/invoices" to """{"items":[{"id":"i1","number":"INV-0042","client":"Sample Client Ltd","date":"2026-12-01","amount":1305,"status":"Sent"},{"id":"i2","number":"INV-0041","client":"Northwind Example","date":"2026-11-28","amount":585,"status":"Paid"},{"id":"i3","number":"INV-0040","client":"alpha Example","date":"2026-11-02","amount":90,"status":"Overdue"},{"id":"i4","number":"INV-0043","client":"Atelier Example","date":"2026-12-03","amount":2400,"status":"Draft"}]}""",
         "/api/inbox/summary" to """{"unread":3}""",
         "/api/timer/current" to """{"running":true,"id":"e41","project":"Website redesign","startedAt":"2026-03-07T14:24:51Z","counted":0}""",

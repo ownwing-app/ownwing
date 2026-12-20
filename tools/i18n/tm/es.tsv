@@ -266,6 +266,7 @@
 3slfn5z3	historial, registro, auditoría, inicios de sesión, eventos
 3t5vgdcr	Es demasiado largo para guardarlo aquí (5 MB como máximo).
 3tc523on	escribe algo para buscar
+3tcxrlgx	Linterna
 3tedtjab	Vista
 3tgpk2g7	Deshecho
 3ti5kir7	Nombre
@@ -378,6 +379,7 @@
 4kybgfk3	Abrir la foto
 4likksli	Eliminar
 4lmhf5gt	Información de la libreta de direcciones
+4lvp7liw	Escáner de códigos de barras
 4m5yp2mu	Asunción
 4mgc5q6o	Inicia sesión de nuevo.
 4mizmdbx	¿Eliminar este evento?
@@ -659,6 +661,7 @@
 6jei7vhp	Correo electrónico
 6jflward	{count, plural, one {# posible duplicado} other {# posibles duplicados}}
 6jlfmz55	Sus propias aplicaciones y datos; gestionan su propio inicio de sesión.
+6joz3oby	Permite la cámara en Ajustes para escanear
 6jpive7v	Buscando en tus apps…
 6jqjjxxx	Cuando todos estén libres
 6jtj4mgp	Color desconocido.
@@ -2023,6 +2026,7 @@ ijjirwij	{count, plural, one {Buscar en # foto} other {Buscar en # fotos}}
 ijpnoj4r	{agent} usará tus apps como tú, a través del servidor MCP de OwnWing: solo las que elijas y solo hasta donde lo permitas.
 ikbtxx45	Eliminar el secreto de cliente de {app}
 ikgzz6av	Mi unidad
+ikn3eluj	Usar la cámara
 ikpw4wtu	Sus contactos también se eliminan.
 ildob266	Guardar mi código de acceso
 ilfkujbv	Estas fotos están protegidas con una contraseña.
@@ -2892,6 +2896,7 @@ or2yjgu6	Algunos contactos parecen la misma persona. Revísalos y une los que se
 or5i6omd	sitio web
 oractkxg	A la hora del evento
 ore4deeb	Etiquetada: {label}
+orurnyeg	Escaneado {code}
 osaqhrnc	Biblioteca familiar
 ossnbu6v	Face ID, Touch ID, huella digital, Windows Hello, biometría, llave de seguridad
 osuihibx	Ajustes
@@ -3182,6 +3187,7 @@ qteryaok	Cada nueva subida se clasifica en su carpeta por fecha; las dudosas esp
 qu5bve4f	usado {ago}
 qu6oqki5	Ábrelo en casa
 qu7oh672	Con esto activado, un código de acceso por sí solo no puede iniciar sesión como tú.
+quinail6	Permite la cámara en los ajustes del sitio de tu navegador para escanear
 qvrmxn6x	Tu administrador ha fijado un límite de almacenamiento. Al superarlo no se detiene nada; ellos también lo ven.
 qw5j56lp	Cada app exporta primero; no se borra nada hasta que se guarden todas las exportaciones.
 qw5oelxy	Marcar
@@ -3278,6 +3284,7 @@ rj2slmkj	Notas
 rj6iwz76	Cuentas
 rjgwt67d	Intensidad del filtro
 rjtdo3xg	Todavía no hay carpetas
+rk667nl7	Apunta la cámara a un código de barras
 rk6npb67	Comparte con una persona o con la familia.
 rkh2gdyo	Los editores cambian la nota contigo, en tiempo real; los visores solo la leen.
 rkjj6mby	Estilo de texto
@@ -3589,6 +3596,7 @@ tvr7psie	Ponle un nombre.
 tvuewh5b	Leído como {lang}, también buscado «{translated}»
 tw2ejkrm	Quitar del álbum
 tw3ttodl	No existe esa persona.
+twqkyizf	La cámara no está disponible
 twuw477p	Otros dispositivos y navegadores
 txl7qbn2	Sus subidas sin terminar se detienen y ya no aparece en la lista. {count, plural, one {La # foto que copió se queda} other {Las # fotos que copió se quedan}} en la biblioteca, y esas mismas fotos nunca se vuelven a enviar. Si vuelves a activar la copia de seguridad en el teléfono, regresa.
 txuhjb5d	Todavía no se usa

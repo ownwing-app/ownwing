@@ -272,7 +272,7 @@ fun SearchablePicker(b: Block, ctx: Ctx, label: String, value: Any?, error: Stri
 /**
  * `kind: "photo"`: `source` any (a menu), `camera` or `library`; `scan: true` the document scanner. No Google scanner (it needs Play
  * services): the phone's camera takes each page, the paper is found and straightened, the pages joined (`app.ownwing.scan`).
- * The camera needs no permission (`TakePicture`); the `capture` action opens it through [ScreenHostImpl.registerCapture].
+ * The camera app asks for `CAMERA` first (`rememberTakePicture`); the `capture` action opens it through [ScreenHostImpl.registerCapture].
  */
 @Composable
 fun PhotoField(b: Block, ctx: Ctx, label: String, value: Any?, error: String?, onPick: (List<Any?>) -> Unit) {
@@ -317,7 +317,7 @@ fun PhotoField(b: Block, ctx: Ctx, label: String, value: Any?, error: String?, o
     var takePhoto: (() -> Unit)? = null
     var chooseLibrary: (() -> Unit)? = null
     if (hasRegistry) {
-        val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
+        val camera = app.ownwing.scan.rememberTakePicture(onNoCamera = { problem = t("android.ui.photo.no_camera", "No camera is available here. You can choose from your photos instead.") }) { ok ->
             val f = shot; shot = null
             if (f != null) {
                 if (ok && f.length() > 0) { if (scan) { pages.add(f); asking = true } else onPick(listOf(describe(f, "Photo ${stamp()}.jpg", "image/jpeg"))) } else f.delete()
@@ -326,7 +326,7 @@ fun PhotoField(b: Block, ctx: Ctx, label: String, value: Any?, error: String?, o
         val library = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia()) { if (it.isNotEmpty()) onPick(if (multiple) picked + describeUris(it) else describeUris(it.take(1))) }
         takePhoto = {
             val f = File(dir, "page-${System.nanoTime()}.jpg"); shot = f
-            try { camera.launch(uriFor(f)) } catch (_: android.content.ActivityNotFoundException) { shot = null; problem = t("android.ui.photo.no_camera", "No camera is available here. You can choose from your photos instead.") }
+            camera(uriFor(f))
         }
         chooseLibrary = { library.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
     }

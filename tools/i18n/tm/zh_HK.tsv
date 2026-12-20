@@ -266,6 +266,7 @@
 3slfn5z3	歷史記錄、日誌、審計、登入記錄、事件
 3t5vgdcr	內容太長，無法在此儲存（最多 5 MB）。
 3tc523on	請輸入要搜尋嘅內容
+3tcxrlgx	閃光燈
 3tedtjab	檢視
 3tgpk2g7	已撤銷
 3ti5kir7	名稱
@@ -378,6 +379,7 @@
 4kybgfk3	開啟相片
 4likksli	刪除
 4lmhf5gt	通訊錄資訊
+4lvp7liw	條碼掃描器
 4m5yp2mu	聖母升天節
 4mgc5q6o	請重新登入。
 4mizmdbx	要刪除呢個活動嗎？
@@ -659,6 +661,7 @@
 6jei7vhp	電郵地址
 6jflward	{count, plural, other {# 個可能重複的項目}}
 6jlfmz55	其本人的應用程式和資料；其本人管理自己的登入。
+6joz3oby	請在設定中允許使用相機以進行掃描
 6jpive7v	正在你的應用程式中搜尋…
 6jqjjxxx	大家都有空嗰陣
 6jtj4mgp	未知嘅顏色。
@@ -2023,6 +2026,7 @@ ijjirwij	{count, plural, other {搜尋 # 張相片}}
 ijpnoj4r	{agent} 將以你的身分，透過 OwnWing 的 MCP 伺服器使用你的應用程式：只限你選擇的應用程式，並且只限你允許的範圍。
 ikbtxx45	移除 {app} 的用戶端密鑰
 ikgzz6av	我的雲端硬碟
+ikn3eluj	使用相機
 ikpw4wtu	當中嘅聯絡人都會一併刪除。
 ildob266	儲存我的密碼
 ilfkujbv	這些相片受密碼保護。
@@ -2892,6 +2896,7 @@ or2yjgu6	部分聯絡人看似是同一人。請檢視並合併相同的聯絡�
 or5i6omd	網站
 oractkxg	活動開始嗰陣
 ore4deeb	已標示：{label}
+orurnyeg	已掃描 {code}
 osaqhrnc	家庭圖庫
 ossnbu6v	Face ID、Touch ID、指紋、Windows Hello、生物識別、安全密鑰
 osuihibx	設定
@@ -3182,6 +3187,7 @@ qteryaok	它會依日期將每個新上載項目歸檔至其資料夾；無法�
 qu5bve4f	使用於 {ago}
 qu6oqki5	請在家中開啟
 qu7oh672	開啟後，單靠密碼無法以你的身分讓任何人登入。
+quinail6	請在瀏覽器的網站設定中允許使用相機以進行掃描
 qvrmxn6x	你嘅管理員設定咗儲存空間上限。超出上限唔會停止任何功能；佢哋都會睇到。
 qw5j56lp	每個應用程式先匯出；待所有匯出都儲存後才會刪除任何資料。
 qw5oelxy	加星號
@@ -3278,6 +3284,7 @@ rj2slmkj	筆記
 rj6iwz76	帳戶
 rjgwt67d	濾鏡強度
 rjtdo3xg	尚未有資料夾
+rk667nl7	將相機對準條碼
 rk6npb67	與一個人或家人分享。
 rkh2gdyo	編輯者可以與你即時一同編輯筆記；檢視者只能閱讀。
 rkjj6mby	文字樣式
@@ -3589,6 +3596,7 @@ tvr7psie	請為它命名。
 tvuewh5b	以 {lang} 解讀，並同時搜尋「{translated}」
 tw2ejkrm	從相簿移除
 tw3ttodl	沒有此人。
+twqkyizf	相機無法使用
 twuw477p	其他裝置及瀏覽器
 txl7qbn2	其未完成的上載會停止，並且不再列出。{count, plural, other {它已備份的 # 張相片會保留}}在圖庫中，相同的相片不會再被傳送。在手機上重新開啟備份即可將它帶回。
 txuhjb5d	尚未使用

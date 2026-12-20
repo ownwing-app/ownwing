@@ -183,7 +183,7 @@ targets:
           - $(PRODUCT_BUNDLE_IDENTIFIER).photos.backup.now.*
           # OwnWing's notifications: background app refresh looks for new ones (tools/agent/decisions/0019-notifications.md)
           - $(PRODUCT_BUNDLE_IDENTIFIER).notifications.refresh
-        NSCameraUsageDescription: OwnWing uses the camera to scan documents and take photos, for a note in Notes, a PDF in Files or a form in one of your apps.
+        NSCameraUsageDescription: OwnWing uses the camera to scan documents and barcodes and to take photos, for a note in Notes, a PDF in Files or one of your apps.
         OwnWingAppBundleID: $(PRODUCT_BUNDLE_IDENTIFIER)
         OwnWingKeychainGroup: $(OWNWING_KEYCHAIN_GROUP)
         OwnWingAppGroup: $(OWNWING_APP_GROUP)

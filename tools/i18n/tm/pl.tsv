@@ -266,6 +266,7 @@
 3slfn5z3	historia, dziennik, audyt, logowania, zdarzenia
 3t5vgdcr	To jest za długie, by zapisać tutaj (najwyżej 5 MB).
 3tc523on	wpisz, czego szukać
+3tcxrlgx	Latarka
 3tedtjab	Widok
 3tgpk2g7	Cofnięto
 3ti5kir7	Imię
@@ -378,6 +379,7 @@
 4kybgfk3	Otwórz zdjęcie
 4likksli	Usuń
 4lmhf5gt	Informacje o książce adresowej
+4lvp7liw	Skaner kodów kreskowych
 4m5yp2mu	Wniebowzięcie NMP
 4mgc5q6o	Zaloguj się ponownie.
 4mizmdbx	Usunąć to wydarzenie?
@@ -659,6 +661,7 @@
 6jei7vhp	Adres e-mail
 6jflward	{count, plural, one {# możliwy duplikat} few {# możliwe duplikaty} many {# możliwych duplikatów} other {# możliwego duplikatu}}
 6jlfmz55	Własne aplikacje i dane; sami zarządzają swoim logowaniem.
+6joz3oby	Zezwól na użycie aparatu w Ustawieniach, aby skanować
 6jpive7v	Przeszukiwanie twoich aplikacji…
 6jqjjxxx	Kiedy wszyscy są wolni
 6jtj4mgp	Nieznany kolor.
@@ -2023,6 +2026,7 @@ ijjirwij	{count, plural, one {Szukaj w # zdjęciu} few {Szukaj w # zdjęciach} m
 ijpnoj4r	{agent} będzie używać twoich aplikacji jako ty, przez serwer MCP OwnWing: tylko tych, które wybierzesz, i tylko w zakresie, na który pozwolisz.
 ikbtxx45	Usuń sekret klienta aplikacji {app}
 ikgzz6av	Mój dysk
+ikn3eluj	Użyj aparatu
 ikpw4wtu	Jej kontakty również zostaną usunięte.
 ildob266	Zapisz mój kod dostępu
 ilfkujbv	Te zdjęcia są chronione hasłem.
@@ -2892,6 +2896,7 @@ or2yjgu6	Niektóre kontakty wyglądają na tę samą osobę. Przejrzyj je i scal
 or5i6omd	strona internetowa
 oractkxg	W chwili wydarzenia
 ore4deeb	Oznaczono: {label}
+orurnyeg	Zeskanowano {code}
 osaqhrnc	Biblioteka rodzinna
 ossnbu6v	Face ID, Touch ID, odcisk palca, Windows Hello, dane biometryczne, klucz bezpieczeństwa
 osuihibx	Ustawienia
@@ -3182,6 +3187,7 @@ qteryaok	Każde nowe przesłanie układa według daty w jego folderze; niepewne 
 qu5bve4f	użyto {ago}
 qu6oqki5	Otwórz to w domu
 qu7oh672	Gdy jest włączone, sam kod dostępu nie zaloguje nikogo jako Ty.
+quinail6	Zezwól na użycie aparatu w ustawieniach witryny w przeglądarce, aby skanować
 qvrmxn6x	Administrator ustawił limit miejsca. Po jego przekroczeniu nic się nie zatrzymuje; oni też to widzą.
 qw5j56lp	Każda aplikacja najpierw eksportuje; nic nie zostanie wymazane, dopóki wszystkie eksporty nie zostaną zapisane.
 qw5oelxy	Oznacz gwiazdką
@@ -3278,6 +3284,7 @@ rj2slmkj	Notatki
 rj6iwz76	Konta
 rjgwt67d	Siła filtra
 rjtdo3xg	Brak folderów
+rk667nl7	Skieruj aparat na kod kreskowy
 rk6npb67	Udostępnij osobie lub rodzinie.
 rkh2gdyo	Edytujący zmieniają notatkę razem z tobą, na żywo; przeglądający tylko ją czytają.
 rkjj6mby	Styl tekstu
@@ -3589,6 +3596,7 @@ tvr7psie	Podaj nazwę.
 tvuewh5b	Odczytano jako: {lang}, wyszukano też „{translated}”
 tw2ejkrm	Usuń z albumu
 tw3ttodl	Nie ma takiej osoby.
+twqkyizf	Aparat jest niedostępny
 twuw477p	Inne urządzenia i przeglądarki
 txl7qbn2	Jego niedokończone przesyłanie zostaje zatrzymane i nie jest już wymienione. {count, plural, one {Zdjęcie, które zrobiło kopię, zostaje} few {Zdjęcia, które zrobiło kopię, zostają} many {Zdjęć, które zrobiło kopię, zostaje} other {Zdjęcia, które zrobiło kopię, zostają}} w bibliotece, a te same zdjęcia nigdy nie zostaną wysłane ponownie. Ponowne włączenie kopii zapasowej na telefonie przywróci je.
 txuhjb5d	Jeszcze nieużywany

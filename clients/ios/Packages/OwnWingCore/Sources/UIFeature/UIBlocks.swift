@@ -71,9 +71,14 @@ struct UIBlockView: View {
     @Environment(\.colorScheme) private var scheme
     var body: some View {
         let b = node.block
-        content(b, ctx: node.ctx.inked(for: b, scheme: scheme))
-            .modifier(UICommon(block: b, ctx: node.ctx, fill: fill))
-            .environment(\.uiCtx, node.ctx)
+        if b.type == "scanner", let fb = b.block("fallback"), UICameraAccess.shared.cantRun {
+            // a scanner where the camera can't run draws its `fallback` instead, with its own properties (§ 4.13)
+            UIBlockView(node: UINode(id: node.id + "/fb", block: fb, ctx: node.ctx), fill: fill)
+        } else {
+            content(b, ctx: node.ctx.inked(for: b, scheme: scheme))
+                .modifier(UICommon(block: b, ctx: node.ctx, fill: fill))
+                .environment(\.uiCtx, node.ctx)
+        }
     }
 
     @ViewBuilder func content(_ b: UIBlock, ctx: UICtx) -> some View {
@@ -113,6 +118,7 @@ struct UIBlockView: View {
         case "document": UIDocumentBlock(block: b, ctx: ctx)
         case "table": UITableBlock(block: b, ctx: ctx)
         case "richtext": UIRichTextBlock(block: b, ctx: ctx)
+        case "scanner": UIScannerBlock(block: b, ctx: ctx)
         case "repeat", "if", "switch":
             // a repeat/if/switch that isn't inside a stack: what it gives, one after another
             ForEach(ctx.resolve(b)) { UIBlockView(node: $0) }

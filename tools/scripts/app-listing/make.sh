@@ -38,8 +38,8 @@ if want iphone && has iphone; then
     OWNWING_DEV_RECORDING_FILE="$WORK/recording.json" OWNWING_DEV_WAIT=${OWNWING_DEV_WAIT:-6} \
       "$REPO/tools/scripts/agent/mac.sh" sim "${routes[@]}" $dark > "$WORK/iphone-$theme.log" 2>&1 || true   # judged by its pictures
     for n in $(jq -r '.shots[] | select(.platform == "iphone") | .n' "$WORK/recording.json"); do
-      f="$CACHE/shots/store-$((n - 1))$sfx.png"
-      [ -f "$f" ] || { tail -20 "$WORK/iphone-$theme.log" >&2; echo "the simulator took no picture for store/$((n - 1)) ($theme) (log: $WORK/iphone-$theme.log)" >&2; exit 1; }
+      f="$CACHE/shots/listing-$((n - 1))$sfx.png"
+      [ -f "$f" ] || { tail -20 "$WORK/iphone-$theme.log" >&2; echo "the simulator took no picture for listing/$((n - 1)) ($theme) (log: $WORK/iphone-$theme.log)" >&2; exit 1; }
       cp "$f" "$WORK/raw/iphone-$n-$theme.png"; echo "$WORK/raw/iphone-$n-$theme.png"
     done
   done
@@ -48,10 +48,10 @@ if want android && has android; then
   echo "== android (Paparazzi)"
   A="$REPO/clients/android/app"
   mkdir -p "$A/build/listing" && cp "$WORK/recording.json" "$A/build/listing/recording.json"
-  rm -f "$A"/src/test/snapshots/images/app.ownwing.adaptive_Store*
+  rm -f "$A"/src/test/snapshots/images/app.ownwing.adaptive_Listing*
   "$REPO/tools/scripts/agent/android.sh" recordPaparazziDebug --tests 'app.ownwing.adaptive.ListingShotsTest' --tests 'app.ownwing.adaptive.ListingDarkShotsTest' > "$WORK/android.log" 2>&1 \
     || { tail -30 "$WORK/android.log" >&2; exit 1; }
-  for f in "$A"/src/test/snapshots/images/app.ownwing.adaptive_Store*_store_*.png; do
+  for f in "$A"/src/test/snapshots/images/app.ownwing.adaptive_Listing*_store_*.png; do
     [ -f "$f" ] || { echo "Paparazzi drew nothing (log: $WORK/android.log)" >&2; exit 1; }
     n=$(basename "$f" .png | sed -E 's/.*_store_([0-9]+)_(light|dark)$/\1-\2/')
     mv "$f" "$WORK/raw/android-$n.png"; echo "$WORK/raw/android-$n.png"

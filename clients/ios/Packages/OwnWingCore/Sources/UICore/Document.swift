@@ -78,6 +78,8 @@ public struct UIBlock: Equatable, Sendable {
         "chart", "map", "media", "empty", "sheet", "alert", "progress",
         // revision 2
         "timer", "document", "table", "richtext",
+        // revision 5
+        "scanner",
     ]
 }
 

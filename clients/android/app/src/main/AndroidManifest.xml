@@ -33,6 +33,11 @@
          the person can turn off in Settings (from Android 14 it starts off); then the alerts come inexactly
          (setAndAllowWhileIdle), as the spec allows. -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- An extension's live barcode `scanner` (packages/contracts/ui/README.md § 4.13), asked for when the block first
+         appears. Not required: a phone without a camera draws the block's fallback. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
 
     <!-- Fully native (no WebView). Secrets stay out of backups (res/xml/backup_rules.xml). -->
     <application

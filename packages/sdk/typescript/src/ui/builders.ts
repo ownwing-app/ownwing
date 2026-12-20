@@ -99,6 +99,11 @@ export const table = make("table");
 /** A rich text preview (README § 4.10): `richtext({content: htmlToRichText(html)})`, or an expression giving a document. */
 export const richtext = make("richtext");
 
+/** A live barcode scanner (README § 4.13, revision 5): the camera, drawn in the screen, reading `formats` (default the product codes).
+ * `scanner({bind: "code", onScan: act.http({path: "=\"/api/products/\" + event.code", method: "GET"}), fallback: field({kind: "text", label: "Barcode", bind: "code"})})`:
+ * give it a `fallback` for older apps and devices without a camera. */
+export const scanner = (props: BlockProps["scanner"] = {}): Block => make("scanner")(props);
+
 // --- fills ---------------------------------------------------------------------------------------------
 
 /** A colour at a position: `stop("accent", 0)`. */

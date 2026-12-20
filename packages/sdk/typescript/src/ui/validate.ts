@@ -215,6 +215,8 @@ interface Walk {
   secretBinds: Set<string>;
   captures: { field: string; path: string }[];
   textField: boolean;
+  /** revision 5: where each scanner is */
+  scanners: string[];
 }
 
 const TEXT_KINDS = new Set(["text", "multiline", "number", "email", "url", "phone", "secret", "tokens"]);
@@ -360,6 +362,12 @@ function newBlockChecks(w: Walk, o: Record<string, unknown>, path: string): void
     case "richtext":
       if (o.content && typeof o.content === "object") w.errors.push(...richTextProblems(o.content, `${path}/content`));
       break;
+    case "scanner":
+      w.scanners.push(path);
+      bound(w, o.bind, `${path}/bind`, "binds");
+      if (o.fallback === undefined) w.warnings.push({ path, message: "scanner-fallback: give the scanner a fallback (a text field for the code): an app before revision 5, or a device without a camera, draws it instead" });
+      if (o.bind === undefined && o.onScan === undefined) w.warnings.push({ path, message: "a scanner without bind or onScan reads codes nobody gets" });
+      break;
     default:
   }
 }
@@ -418,7 +426,7 @@ function walkNode(w: Walk, n: unknown, path: string, names: string[], depth: num
     else if (k === "tabs" && Array.isArray(v)) v.forEach((t, i) => walkNode(w, (t as Record<string, unknown>)?.body, `${p}/${i}/body`, names, depth + 1, here));
     else {
       expressions(w, v, p, k === "items" ? names : inner);
-      if (["onTap", "onLongPress", "onRefresh", "onEnd", "onChange", "onDismiss", "action", "onPin", "onRowTap"].includes(k)) actions(w, v, p);
+      if (["onTap", "onLongPress", "onRefresh", "onEnd", "onChange", "onDismiss", "action", "onPin", "onRowTap", "onScan"].includes(k)) actions(w, v, p);
       if ((k === "onDrag" || k === "onPinch") && v && typeof v === "object") for (const [x, a] of Object.entries(v)) actions(w, a, `${p}/${x}`);
     }
   }
@@ -454,7 +462,7 @@ export function validateDocument(doc: unknown, opts: ValidateOptions = {}): Vali
   check(opts.accessory ? resolveRef("#/$defs/accessory") : SCHEMA, doc, "", errors);
   if (doc && typeof doc === "object" && !Array.isArray(doc)) {
     const d = doc as Record<string, unknown>;
-    const w: Walk = { errors, warnings, ids: new Map(), blocks: 0, sources: new Set(Object.keys((d.data as object) ?? {})), state: new Set(Object.keys((d.state as object) ?? {})), photoFields: new Set(), secretBinds: new Set(), captures: [], textField: false };
+    const w: Walk = { errors, warnings, ids: new Map(), blocks: 0, sources: new Set(Object.keys((d.data as object) ?? {})), state: new Set(Object.keys((d.state as object) ?? {})), photoFields: new Set(), secretBinds: new Set(), captures: [], textField: false, scanners: [] };
     for (const k of ["title", "subtitle", "state", "data", "events", "search", "toolbar", "onAppear", "accent"]) if (d[k] !== undefined) expressions(w, d[k], `/${k}`, []);
     if (d.onAppear) actions(w, d.onAppear, "/onAppear");
     for (const [i, t] of ((d.toolbar as unknown[]) ?? []).entries()) actions(w, (t as Record<string, unknown>)?.action, `/toolbar/${i}/action`);
@@ -480,6 +488,8 @@ export function validateDocument(doc: unknown, opts: ValidateOptions = {}): Vali
         else if (w.secretBinds.has(k.split(".")[0]!)) errors.push({ path: `/persist/${k}`, message: `${k} is bound to a secret field: a secret is never persisted` });
       }
     }
+    // revision 5: one camera at a time
+    if (w.scanners.length > 1) for (const at of w.scanners.slice(1)) warnings.push({ path: at, message: `a screen runs one camera: only one scanner shows at a time (the first is at ${w.scanners[0]})` });
     for (const c of w.captures) if (!w.photoFields.has(c.field)) errors.push({ path: c.path, message: `${c.field} names no photo field of this document (<form id>.<name>, or the field's bind)` });
     const keys: { keys: string; path: string }[] = [];
     shortcutsOf(d, "", keys);

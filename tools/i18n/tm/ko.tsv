@@ -266,6 +266,7 @@
 3slfn5z3	기록, 로그, 감사, 로그인 기록, 이벤트
 3t5vgdcr	여기 저장하기에는 너무 깁니다(최대 5MB).
 3tc523on	검색어를 입력하세요
+3tcxrlgx	손전등
 3tedtjab	보기
 3tgpk2g7	실행 취소됨
 3ti5kir7	이름
@@ -378,6 +379,7 @@
 4kybgfk3	사진 열기
 4likksli	삭제
 4lmhf5gt	주소록 정보
+4lvp7liw	바코드 스캐너
 4m5yp2mu	성모 승천일
 4mgc5q6o	다시 로그인하세요.
 4mizmdbx	이 이벤트를 삭제할까요?
@@ -659,6 +661,7 @@
 6jei7vhp	이메일 주소
 6jflward	{count, plural, other {중복 가능성 있는 항목 #개}}
 6jlfmz55	자신의 앱과 데이터를 갖고, 로그인은 직접 관리합니다.
+6joz3oby	스캔하려면 설정에서 카메라를 허용하세요
 6jpive7v	앱에서 찾는 중…
 6jqjjxxx	모두가 한가한 시간
 6jtj4mgp	알 수 없는 색상입니다.
@@ -2023,6 +2026,7 @@ ijjirwij	{count, plural, other {사진 #장 검색}}
 ijpnoj4r	{agent}이(가) 본인을 대신해 OwnWing의 MCP 서버를 통해 앱을 사용합니다. 선택한 앱만, 허용한 범위까지만 사용합니다.
 ikbtxx45	{app}의 클라이언트 시크릿 제거
 ikgzz6av	내 드라이브
+ikn3eluj	카메라 사용
 ikpw4wtu	주소록의 연락처도 함께 삭제됩니다.
 ildob266	내 암호 저장
 ilfkujbv	이 사진들은 비밀번호로 보호되어 있습니다.
@@ -2892,6 +2896,7 @@ or2yjgu6	일부 연락처가 같은 사람으로 보입니다. 검토한 뒤 같
 or5i6omd	웹사이트
 oractkxg	이벤트 시점
 ore4deeb	라벨 지정됨: {label}
+orurnyeg	{code} 스캔됨
 osaqhrnc	가족 보관함
 ossnbu6v	Face ID, Touch ID, 지문, Windows Hello, 생체 인증, 보안 키
 osuihibx	설정
@@ -3182,6 +3187,7 @@ qteryaok	새 업로드를 날짜별 폴더에 넣습니다. 확실하지 않은 
 qu5bve4f	{ago} 사용됨
 qu6oqki5	집에서 여세요
 qu7oh672	켜 두면 암호만으로는 회원님을 대신해 아무도 로그인할 수 없습니다.
+quinail6	스캔하려면 브라우저의 사이트 설정에서 카메라를 허용하세요
 qvrmxn6x	관리자가 저장 용량 한도를 정했습니다. 넘어도 아무것도 멈추지 않으며, 관리자도 이를 볼 수 있습니다.
 qw5j56lp	각 앱이 먼저 내보냅니다. 모든 내보내기가 저장되기 전까지는 아무것도 삭제되지 않습니다.
 qw5oelxy	별표
@@ -3278,6 +3284,7 @@ rj2slmkj	메모
 rj6iwz76	계정
 rjgwt67d	필터 강도
 rjtdo3xg	아직 폴더가 없습니다
+rk667nl7	카메라를 바코드에 맞추세요
 rk6npb67	사람이나 가족과 공유하세요.
 rkh2gdyo	편집자는 실시간으로 함께 메모를 바꾸고, 보기 사용자는 읽기만 합니다.
 rkjj6mby	텍스트 스타일
@@ -3589,6 +3596,7 @@ tvr7psie	이름을 입력하세요.
 tvuewh5b	{lang}(으)로 해석됨, “{translated}”도 검색함
 tw2ejkrm	앨범에서 제거
 tw3ttodl	해당 사용자가 없습니다.
+twqkyizf	카메라를 사용할 수 없습니다
 twuw477p	다른 기기 및 브라우저
 txl7qbn2	진행 중인 업로드는 중단되고 목록에서도 사라집니다. {count, plural, other {이 기기가 백업한 사진 #장}}은 보관함에 남으며, 같은 사진은 다시 보내지 않습니다. 휴대폰에서 백업을 다시 켜면 다시 나타납니다.
 txuhjb5d	아직 사용하지 않음

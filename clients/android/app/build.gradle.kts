@@ -113,6 +113,12 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.androidx.work)
     implementation(libs.maplibre)
+    // the adaptive `scanner` block: the camera (CameraX) and the barcode reader (ZXing, Apache 2.0); no ML Kit, no Play services
+    implementation(libs.camera.core)
+    implementation(libs.camera.camera2)
+    implementation(libs.camera.lifecycle)
+    implementation(libs.camera.view)
+    implementation(libs.zxing.core)
     debugImplementation(libs.compose.ui.tooling)
 
     testImplementation(libs.junit)

@@ -54,6 +54,28 @@ The secret's value is never in the document; a token list's value is `form.to`, 
 `field({kind: "photo", name: "receipt", label, source: "camera"})` and `field({kind: "photo", name: "contract", label, scan: true, scanFormat: "pdf"})`.
 `act.capture("expense.receipt")` opens the camera at once: as the `onAppear` of the screen, or from a `button("Take the photo again", act.capture("expense.receipt"), {icon: "camera"})`.
 
+## Scan a barcode and look it up (revision 5)
+
+```ts
+screen({
+  title: t.t("items.scan", "Add by barcode"),
+  state: { code: null, item: null, looking: false },
+  body: vstack([
+    scanner({
+      bind: "code", paused: "=state.code != null",
+      onScan: act.http({ method: "GET", path: "='/api/items/lookup?code=' + urlEncode(event.code)", busy: "looking",
+        then: act.set("item", "=result.body"), catch: act.toast(t.t("items.unknown", "Not found"), "error") }),
+      fallback: field({ kind: "text", bind: "code", label: t.t("items.code", "Barcode number") }),
+    }),
+    button(t.t("items.again", "Scan another"), act.set({ code: null, item: null })),
+  ], { spacing: "lg", padding: "md", align: "stretch" }),
+});
+```
+
+The code arrives in `state.code` and as `event.code` (`event.format` says which kind); `paused` stops reading until the
+person asks for another, and the same code isn't reported again while it stays in front of the camera. The `fallback`
+is what an older app or a device without a camera draws. See `packages/contracts/ui/examples/scanner.json`.
+
 ## Downloads, Undo and shortcuts (revision 3)
 
 `button("Export", act.download({path: "/api/invoices/export.csv", filename: "invoices.csv", mode: "save", stepUp: true, reason: "Export every invoice"}), {shortcut: "mod+e"})`.

@@ -266,6 +266,7 @@
 3slfn5z3	riwayat, log, audit, masuk, peristiwa
 3t5vgdcr	Itu terlalu panjang untuk disimpan di sini (paling banyak 5 MB).
 3tc523on	ketik sesuatu untuk dicari
+3tcxrlgx	Senter
 3tedtjab	Tampilan
 3tgpk2g7	Dibatalkan
 3ti5kir7	Nama
@@ -378,6 +379,7 @@
 4kybgfk3	Buka foto
 4likksli	Hapus
 4lmhf5gt	Info buku alamat
+4lvp7liw	Pemindai kode batang
 4m5yp2mu	Hari Maria Diangkat ke Surga
 4mgc5q6o	Masuk lagi.
 4mizmdbx	Hapus acara ini?
@@ -659,6 +661,7 @@
 6jei7vhp	Alamat surel
 6jflward	{count, plural, other {# kemungkinan duplikat}}
 6jlfmz55	Aplikasi dan data sendiri; mereka mengelola masuk sendiri.
+6joz3oby	Izinkan kamera di Pengaturan untuk memindai
 6jpive7v	Mencari di aplikasi Anda…
 6jqjjxxx	Saat semua orang luang
 6jtj4mgp	Warna tidak dikenal.
@@ -2023,6 +2026,7 @@ ijjirwij	{count, plural, other {Cari # foto}}
 ijpnoj4r	{agent} akan memakai aplikasi Anda atas nama Anda, melalui server MCP OwnWing: hanya yang Anda pilih, dan hanya sejauh yang Anda izinkan.
 ikbtxx45	Hapus rahasia klien {app}
 ikgzz6av	Drive Saya
+ikn3eluj	Gunakan kamera
 ikpw4wtu	Kontaknya juga ikut dihapus.
 ildob266	Simpan kode sandi saya
 ilfkujbv	Foto-foto ini dilindungi kata sandi.
@@ -2892,6 +2896,7 @@ or2yjgu6	Beberapa kontak tampak seperti orang yang sama. Tinjau dan gabungkan ya
 or5i6omd	situs web
 oractkxg	Pada waktu acara
 ore4deeb	Diberi label: {label}
+orurnyeg	Dipindai {code}
 osaqhrnc	Perpustakaan keluarga
 ossnbu6v	Face ID, Touch ID, sidik jari, Windows Hello, biometrik, kunci keamanan
 osuihibx	Pengaturan
@@ -3182,6 +3187,7 @@ qteryaok	Setiap unggahan baru diarsipkan ke foldernya menurut tanggal; yang tida
 qu5bve4f	dipakai {ago}
 qu6oqki5	Buka ini di rumah
 qu7oh672	Saat menyala, kode sandi saja tidak bisa memasukkan siapa pun sebagai Anda.
+quinail6	Izinkan kamera di pengaturan situs browser Anda untuk memindai
 qvrmxn6x	Admin Anda menetapkan batas penyimpanan. Jika melewatinya, tidak ada yang berhenti; mereka juga melihatnya.
 qw5j56lp	Setiap aplikasi mengekspor lebih dulu; tidak ada yang dihapus sampai semua ekspor tersimpan.
 qw5oelxy	Beri bintang
@@ -3278,6 +3284,7 @@ rj2slmkj	Catatan
 rj6iwz76	Akun
 rjgwt67d	Kekuatan filter
 rjtdo3xg	Belum ada folder
+rk667nl7	Arahkan kamera ke kode batang
 rk6npb67	Bagikan dengan seseorang atau keluarga.
 rkh2gdyo	Editor mengubah catatan bersama Anda, secara langsung; penampil hanya membacanya.
 rkjj6mby	Gaya teks
@@ -3589,6 +3596,7 @@ tvr7psie	Beri nama.
 tvuewh5b	Dibaca sebagai {lang}, juga mencari “{translated}”
 tw2ejkrm	Hapus dari album
 tw3ttodl	Orang tidak ditemukan.
+twqkyizf	Kamera tidak tersedia
 twuw477p	Perangkat dan peramban lain
 txl7qbn2	Unggahan yang belum selesai dihentikan dan perangkat tidak lagi terdaftar. {count, plural, other {# foto yang dicadangkannya tetap}} di pustaka, dan foto yang sama tidak akan dikirim lagi. Mengaktifkan kembali cadangan di ponsel akan memulihkannya.
 txuhjb5d	Belum dipakai

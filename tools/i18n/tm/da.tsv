@@ -266,6 +266,7 @@
 3slfn5z3	historik, log, revision, logins, hændelser
 3t5vgdcr	Det er for langt til at gemme her (højst 5 MB).
 3tc523on	skriv noget at søge efter
+3tcxrlgx	Lommelygte
 3tedtjab	Visning
 3tgpk2g7	Fortrudt
 3ti5kir7	Navn
@@ -378,6 +379,7 @@
 4kybgfk3	Åbn fotoet
 4likksli	Slet
 4lmhf5gt	Adressebogsinfo
+4lvp7liw	Stregkodescanner
 4m5yp2mu	Mariæ himmelfart
 4mgc5q6o	Log ind igen.
 4mizmdbx	Slet denne begivenhed?
@@ -659,6 +661,7 @@
 6jei7vhp	E-mailadresse
 6jflward	{count, plural, one {# mulig dublet} other {# mulige dubletter}}
 6jlfmz55	Deres egne apps og data; de administrerer deres eget log-ind.
+6joz3oby	Tillad kameraet i Indstillinger for at scanne
 6jpive7v	Søger i dine apps…
 6jqjjxxx	Når alle er ledige
 6jtj4mgp	Ukendt farve.
@@ -2023,6 +2026,7 @@ ijjirwij	{count, plural, one {Søg # foto} other {Søg # fotos}}
 ijpnoj4r	{agent} bruger dine apps som dig via OwnWings MCP-server: kun dem du vælger, og kun så langt du tillader.
 ikbtxx45	Fjern klienthemmeligheden for {app}
 ikgzz6av	Mit drev
+ikn3eluj	Brug kameraet
 ikpw4wtu	Dens kontakter slettes også.
 ildob266	Gem min adgangskode
 ilfkujbv	Disse billeder er beskyttet med adgangskode.
@@ -2892,6 +2896,7 @@ or2yjgu6	Nogle kontakter ligner den samme person. Gennemgå dem, og flet det, de
 or5i6omd	hjemmeside
 oractkxg	På tidspunkt for begivenheden
 ore4deeb	Mærket: {label}
+orurnyeg	Scannet {code}
 osaqhrnc	Familiebibliotek
 ossnbu6v	Face ID, Touch ID, fingeraftryk, Windows Hello, biometri, sikkerhedsnøgle
 osuihibx	Indstillinger
@@ -3182,6 +3187,7 @@ qteryaok	Den arkiverer hver ny upload i sin mappe efter dato; usikre venter i Ti
 qu5bve4f	brugt {ago}
 qu6oqki5	Åbn dette hjemme
 qu7oh672	Når den er slået til, kan en adgangskode alene ikke logge nogen ind som dig.
+quinail6	Tillad kameraet i din browsers webstedsindstillinger for at scanne
 qvrmxn6x	Din administrator har sat en lagergrænse. Over den stopper intet med at virke; de ser det også.
 qw5j56lp	Hver app eksporterer først; intet slettes, før alle eksporter er gemt.
 qw5oelxy	Stjernemarkér
@@ -3278,6 +3284,7 @@ rj2slmkj	Noter
 rj6iwz76	Konti
 rjgwt67d	Filterstyrke
 rjtdo3xg	Ingen mapper endnu
+rk667nl7	Ret kameraet mod en stregkode
 rk6npb67	Del med en person eller familien.
 rkh2gdyo	Redigerere ændrer noten sammen med dig, live; seere læser den kun.
 rkjj6mby	Tekststil
@@ -3589,6 +3596,7 @@ tvr7psie	Giv det et navn.
 tvuewh5b	Læst som {lang}, søgte også “{translated}”
 tw2ejkrm	Fjern fra album
 tw3ttodl	Ingen sådan person.
+twqkyizf	Kameraet er ikke tilgængeligt
 twuw477p	Andre enheder og browsere
 txl7qbn2	Dens ufærdige uploads stopper, og den står ikke længere på listen. {count, plural, one {Den # foto, den sikkerhedskopierede, bliver} other {De # fotos, den sikkerhedskopierede, bliver}} i biblioteket, og de samme fotos bliver aldrig sendt igen. Slår du sikkerhedskopiering til igen på telefonen, kommer den tilbage.
 txuhjb5d	Ikke brugt endnu

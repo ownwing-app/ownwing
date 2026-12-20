@@ -17,7 +17,7 @@ export const LIMIT_ITEMS = 5000;
 export const KNOWN_BLOCKS = new Set([
   "vstack", "hstack", "zstack", "overlay", "absolute", "grid", "scroll", "spacer", "divider", "text", "image", "icon", "shape", "path",
   "repeat", "if", "switch", "list", "settings", "section", "row", "detail", "form", "field", "button", "tabs", "segmented", "chart", "map",
-  "media", "empty", "sheet", "alert", "menuButton", "progress", "timer", "document", "table", "richtext",
+  "media", "empty", "sheet", "alert", "menuButton", "progress", "timer", "document", "table", "richtext", "scanner",
 ]);
 
 export function expand(children: Block[] | undefined, scope: Scope, env: Env, log: Logger = warn, prefix = ""): Entry[] {

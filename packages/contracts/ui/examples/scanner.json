@@ -1,0 +1,72 @@
+{
+  "$schema": "../schema.json",
+  "version": 1,
+  "title": "Add by barcode",
+  "state": { "code": null, "format": null, "quantity": 1, "saving": false },
+  "toolbar": [
+    {
+      "id": "add", "label": "Add", "placement": "primary", "disabled": "=state.code == null || state.saving",
+      "action": {
+        "do": "http", "path": "/api/items", "body": { "code": "=state.code", "quantity": "=state.quantity" }, "busy": "saving",
+        "then": [
+          { "do": "toast", "message": "Added", "style": "success" },
+          { "do": "set", "values": { "code": null, "format": null, "quantity": 1 } }
+        ]
+      }
+    }
+  ],
+  "body": {
+    "type": "vstack",
+    "spacing": "lg",
+    "padding": "md",
+    "align": "stretch",
+    "children": [
+      {
+        "type": "scanner",
+        "id": "scanner",
+        "formats": ["ean13", "ean8", "upca", "upce", "qr"],
+        "bind": "code",
+        "onScan": { "do": "set", "state": "format", "value": "=event.format" },
+        "paused": "=state.code != null",
+        "hint": "Point the camera at a barcode",
+        "height": 280,
+        "cornerRadius": "card",
+        "fallback": {
+          "type": "form",
+          "id": "manual",
+          "children": [
+            {
+              "type": "section",
+              "header": "Barcode",
+              "footer": "This app can't open the camera here: type the number under the bars.",
+              "children": [
+                { "type": "field", "kind": "text", "bind": "code", "label": "Barcode number", "placeholder": "4006381333931", "maxLength": 64 }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "list",
+        "children": [
+          {
+            "type": "section",
+            "header": "Scanned",
+            "children": [
+              {
+                "type": "row",
+                "icon": "barcode",
+                "iconColor": "blue",
+                "title": "=state.code ?? 'Nothing yet'",
+                "subtitle": "=if(state.code == null, 'Codes show here as soon as they are read', if(state.format == 'qr', 'QR code', upper(state.format ?? 'typed')))"
+              },
+              { "type": "row", "icon": "barcode", "iconColor": "teal", "title": "Scan another", "if": "=state.code != null", "onTap": { "do": "set", "values": { "code": null, "format": null } } },
+              { "type": "field", "kind": "stepper", "bind": "quantity", "label": "Quantity", "min": 1, "max": 99, "step": 1 },
+              { "type": "row", "icon": "scale", "iconColor": "orange", "title": "Weigh it instead", "accessory": "chevron", "onTap": { "do": "toast", "message": "Put it on the scale" } }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

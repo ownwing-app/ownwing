@@ -5,7 +5,7 @@ import XCTest
 /// action is one this renderer knows; the actions run as § 4.5 says; the offline cache keeps what it
 /// should; JSON keeps key order and prints numbers as ECMAScript does.
 final class UIDocumentTests: XCTestCase {
-    static let examples = ["tasks", "task", "task-new", "settings", "overview", "planner-month", "planner-week", "timer", "document", "table", "richtext", "gradients", "ambient"]
+    static let examples = ["tasks", "task", "task-new", "settings", "overview", "planner-month", "planner-week", "timer", "document", "table", "richtext", "gradients", "ambient", "scanner"]
     static let actionKinds: Set<String> = ["http", "navigate", "back", "set", "refresh", "more", "open", "share", "copy", "haptic", "confirm", "toast", "scroll", "allowNotifications"]
 
     /// Runs on the main actor (XCTest on Linux can't discover `@MainActor` test methods).
@@ -415,7 +415,7 @@ final class UIDocumentTests: XCTestCase {
     // MARK: revision 2
 
     func testTheNewBlocksAreKnown() {
-        for t in ["timer", "document", "table", "richtext"] { XCTAssertTrue(UIBlock.known.contains(t), t) }
+        for t in ["timer", "document", "table", "richtext", "scanner"] { XCTAssertTrue(UIBlock.known.contains(t), t) }
     }
 
     func testRichTextKeepsWhatItKnowsAndDropsTheRest() throws {

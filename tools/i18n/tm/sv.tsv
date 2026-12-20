@@ -266,6 +266,7 @@
 3slfn5z3	historik, logg, granskning, inloggningar, händelser
 3t5vgdcr	Det är för långt att spara här (högst 5 MB).
 3tc523on	skriv något att söka efter
+3tcxrlgx	Ficklampa
 3tedtjab	Visa
 3tgpk2g7	Ångrad
 3ti5kir7	Namn
@@ -378,6 +379,7 @@
 4kybgfk3	Öppna fotot
 4likksli	Ta bort
 4lmhf5gt	Adressboksinfo
+4lvp7liw	Streckkodsskanner
 4m5yp2mu	Marie himmelsfärds dag
 4mgc5q6o	Logga in igen.
 4mizmdbx	Ta bort den här händelsen?
@@ -659,6 +661,7 @@
 6jei7vhp	Mejladress
 6jflward	{count, plural, one {# möjlig dubblett} other {# möjliga dubbletter}}
 6jlfmz55	Egna appar och data; de sköter sin egen inloggning.
+6joz3oby	Tillåt kameran i Inställningar för att skanna
 6jpive7v	Letar i dina appar…
 6jqjjxxx	När alla är lediga
 6jtj4mgp	Okänd färg.
@@ -2023,6 +2026,7 @@ ijjirwij	{count, plural, one {Sök i # foto} other {Sök i # foton}}
 ijpnoj4r	{agent} använder dina appar som du, via OwnWings MCP-server: bara de du väljer, och bara så långt du tillåter.
 ikbtxx45	Ta bort klienthemligheten för {app}
 ikgzz6av	Min enhet
+ikn3eluj	Använd kameran
 ikpw4wtu	Dess kontakter tas också bort.
 ildob266	Spara min lösenkod
 ilfkujbv	Dessa foton är skyddade med ett lösenord.
@@ -2892,6 +2896,7 @@ or2yjgu6	Vissa kontakter verkar vara samma person. Granska dem och slå ihop det
 or5i6omd	webbplats
 oractkxg	Vid händelsens start
 ore4deeb	Märkt: {label}
+orurnyeg	Skannade {code}
 osaqhrnc	Familjebibliotek
 ossnbu6v	Face ID, Touch ID, fingeravtryck, Windows Hello, biometri, säkerhetsnyckel
 osuihibx	Inställningar
@@ -3182,6 +3187,7 @@ qteryaok	Den sorterar varje ny uppladdning i sin mapp efter datum; osäkra vänt
 qu5bve4f	använd {ago}
 qu6oqki5	Öppna det här hemma
 qu7oh672	När det är på kan en lösenkod ensam inte logga in någon som dig.
+quinail6	Tillåt kameran i webbläsarens webbplatsinställningar för att skanna
 qvrmxn6x	Din administratör har satt en lagringsgräns. Över den slutar inget fungera; de ser det också.
 qw5j56lp	Varje app exporterar först; inget raderas förrän varje export är sparad.
 qw5oelxy	Stjärnmärk
@@ -3278,6 +3284,7 @@ rj2slmkj	Anteckningar
 rj6iwz76	Konton
 rjgwt67d	Filterstyrka
 rjtdo3xg	Inga mappar än
+rk667nl7	Rikta kameran mot en streckkod
 rk6npb67	Dela med en person eller familjen.
 rkh2gdyo	Redigerare ändrar anteckningen tillsammans med dig, direkt; visare läser bara den.
 rkjj6mby	Textstil
@@ -3589,6 +3596,7 @@ tvr7psie	Ge den ett namn.
 tvuewh5b	Läst som {lang}, sökte även ”{translated}”
 tw2ejkrm	Ta bort från album
 tw3ttodl	Det finns ingen sådan person.
+twqkyizf	Kameran är inte tillgänglig
 twuw477p	Andra enheter och webbläsare
 txl7qbn2	Dess pågående uppladdningar stoppas och den visas inte längre. {count, plural, one {Det # foto den säkerhetskopierade ligger kvar} other {De # foton den säkerhetskopierade ligger kvar}} i biblioteket, och samma foton skickas aldrig igen. Om du slår på säkerhetskopiering igen i telefonen kommer den tillbaka.
 txuhjb5d	Inte använd ännu

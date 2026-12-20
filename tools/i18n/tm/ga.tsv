@@ -266,6 +266,7 @@
 3slfn5z3	stair, logáil, iniúchadh, sínithe isteach, imeachtaí
 3t5vgdcr	Tá sé ró-fhada le sábháil anseo (5 MB ar a mhéad).
 3tc523on	clóscríobh rud éigin le cuardach
+3tcxrlgx	Lampa
 3tedtjab	Amharc
 3tgpk2g7	Cealaithe
 3ti5kir7	Ainm
@@ -378,6 +379,7 @@
 4kybgfk3	Oscail an grianghraf
 4likksli	Scrios
 4lmhf5gt	Eolas leabhair sheoltaí
+4lvp7liw	Scanadóir barrchód
 4m5yp2mu	Lá Mhuire sa Ghlóir
 4mgc5q6o	Logáil isteach arís.
 4mizmdbx	Scrios an t-imeacht seo?
@@ -659,6 +661,7 @@
 6jei7vhp	Seoladh ríomhphoist
 6jflward	{count, plural, one {# dúblach féideartha} two {# dhúblach féideartha} few {# dúblach féideartha} many {# dúblach féideartha} other {# dúblach féideartha}}
 6jlfmz55	A bhfeidhmchláir agus a sonraí féin; bainistíonn siad a logáil isteach féin.
+6joz3oby	Ceadaigh an ceamara sna Socruithe chun scanadh
 6jpive7v	Ag cuardach i do chuid aipeanna…
 6jqjjxxx	Nuair a bhíonn gach duine saor
 6jtj4mgp	Dath anaithnid.
@@ -1451,7 +1454,7 @@ eabzl5if	Cuir duine leis
 eajwmcyq	Scriosfar gach rud sa bhruscar ó do fhreastalaí go deo. Ní féidir le Photos é a athchóiriú ina dhiaidh sin.
 eavpzeyj	Deich seoladh ar a mhéad.
 eax7fz6u	Roghnaigh rud amháin ar a laghad is féidir leis an ról seo a dhéanamh.
-eb6cuutx	Gach brabhsálaí, gach iPhone, iPad nó fón Android leis an aip OwnWing, agus gach ríomhaire le OwnWing Drive a bhfuil sínithe isteach mar thú féin.
+eb6cuutx	Gach brabhsálaí, gach iPhone, iPad nó fón Android leis an aip OwnWing, agus gach ríomhaire le OwnWing Drive atá logáilte isteach mar thú féin.
 ebmj5bty	Bog go dtí an bruscar
 ec26juod	Sínigh isteach le OwnWing
 ec27agx3	Cruthaithe ar
@@ -1952,7 +1955,7 @@ hukcfvgk	Cuardaigh gach nóta
 hulnfch6	Amharc gailearaí
 hulx4hb7	Coinnigh comhaid phríobháideacha taobh thiar de {biometry}
 huol7xna	Athchóirithe go dtí a fhillteán
-hut2qrx3	An aip OwnWing ar gach iPhone, iPad nó fón Android a bhfuil a ghlas (Face ID, Touch ID nó méarlorg) socraithe san aip, agus OwnWing Drive ar gach ríomhaire.
+hut2qrx3	An aip OwnWing ar gach iPhone, iPad nó fón Android, a bhfuil a nglas (Face ID, Touch ID nó méarloirg) socraithe san aip, agus OwnWing Drive ar gach ríomhaire.
 hvegsqdf	An t-imeacht seo amháin
 hvsdo6bs	{photos} athchóirithe go dtí a bhfillteáin
 hvzbriyk	{n, plural, one {# focal} two {# focal} few {# focal} many {# focal} other {# focal}}
@@ -2023,6 +2026,7 @@ ijjirwij	{count, plural, one {Cuardaigh # grianghraf} two {Cuardaigh # ghrianghr
 ijpnoj4r	Úsáidfidh {agent} do chuid aipeanna mar thusa, trí fhreastalaí MCP OwnWing: na cinn a roghnaíonn tú amháin, agus chomh fada agus a cheadaíonn tú.
 ikbtxx45	Bain rún cliant {app}
 ikgzz6av	Mo Dhiosca
+ikn3eluj	Úsáid an ceamara
 ikpw4wtu	Scriosfar a theagmhálacha freisin.
 ildob266	Sábháil mo chód rochtana
 ilfkujbv	Tá na grianghraif seo cosanta ag pasfhocal.
@@ -2892,6 +2896,7 @@ or2yjgu6	Is cosúil go bhfuil roinnt teagmhálacha ar an duine céanna. Athbhrei
 or5i6omd	suíomh gréasáin
 oractkxg	Ag am an imeachta
 ore4deeb	Lipéadaithe: {label}
+orurnyeg	Scanadh {code}
 osaqhrnc	Leabharlann an teaghlaigh
 ossnbu6v	Face ID, Touch ID, méarloirg, Windows Hello, bithmhéadracht, eochair slándála
 osuihibx	Socruithe
@@ -3182,6 +3187,7 @@ qteryaok	Comhadaíonn sé gach uaslódáil nua ina fillteán de réir dáta; fan
 qu5bve4f	úsáidte {ago}
 qu6oqki5	Oscail seo sa bhaile
 qu7oh672	Leis air, ní fhéadfaidh pasfhocal amháin duine ar bith a logáil isteach mar tú.
+quinail6	Ceadaigh an ceamara i socruithe suímh do bhrabhsálaí chun scanadh
 qvrmxn6x	Shocraigh do riarthóir teorainn stórála. Má sháraítear í, ní stopann rud ar bith ag obair; feiceann siadsan é freisin.
 qw5j56lp	Easpórtálann gach aip ar dtús; ní scriosfar aon rud go dtí go sábhálfar gach easpórtáil.
 qw5oelxy	Réalta
@@ -3278,6 +3284,7 @@ rj2slmkj	Nótaí
 rj6iwz76	Cuntais
 rjgwt67d	Neart scagaire
 rjtdo3xg	Níl aon fhillteán fós
+rk667nl7	Dírigh an ceamara ar bharrchód
 rk6npb67	Roinn le duine nó leis an teaghlach.
 rkh2gdyo	Athraíonn eagarthóirí an nóta leat, beo; ní léann lucht féachana ach é.
 rkjj6mby	Stíl téacs
@@ -3589,6 +3596,7 @@ tvr7psie	Tabhair ainm dó.
 tvuewh5b	Léite mar {lang}, cuardaíodh “{translated}” freisin
 tw2ejkrm	Bain as an albam
 tw3ttodl	Níl duine den sórt sin ann.
+twqkyizf	Níl an ceamara ar fáil
 twuw477p	Gléasanna agus brabhsálaithe eile
 txl7qbn2	Stopfar a uaslódálacha neamhchríochnaithe, agus ní liostófar é a thuilleadh. {count, plural, one {Fanann an # grianghraf a chúltaca sé sa leabharlann} two {Fanann an dá ghrianghraf a chúltaca siad sa leabharlann} few {Fanann na # ghrianghraf a chúltaca siad sa leabharlann} many {Fanann na # ngrianghraf a chúltaca siad sa leabharlann} other {Fanann na # grianghraf a chúltaca siad sa leabharlann}}, agus ní sheoltar na grianghraif chéanna arís. Cuireann cúltaca a chasadh ar ais ar an bhfón ar ais é.
 txuhjb5d	Gan úsáid go fóill

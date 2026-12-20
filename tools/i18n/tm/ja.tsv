@@ -266,6 +266,7 @@
 3slfn5z3	履歴, ログ, 監査, サインイン, イベント
 3t5vgdcr	ここで保存するには大きすぎます（最大5 MB）。
 3tc523on	検索する語を入力してください
+3tcxrlgx	ライト
 3tedtjab	表示
 3tgpk2g7	元に戻しました
 3ti5kir7	名前
@@ -378,6 +379,7 @@
 4kybgfk3	写真を開く
 4likksli	削除
 4lmhf5gt	アドレス帳の情報
+4lvp7liw	バーコードスキャナー
 4m5yp2mu	聖母被昇天祭
 4mgc5q6o	もう一度サインインしてください。
 4mizmdbx	このイベントを削除しますか?
@@ -659,6 +661,7 @@
 6jei7vhp	メールアドレス
 6jflward	{count, plural, other {重複の可能性 # 件}}
 6jlfmz55	自分のアプリとデータを持ち、サインインも自分で管理します。
+6joz3oby	スキャンするには、設定でカメラを許可してください
 6jpive7v	アプリ内を検索中…
 6jqjjxxx	全員の空き時間
 6jtj4mgp	不明な色です。
@@ -2023,6 +2026,7 @@ ijjirwij	{count, plural, other {写真 # 枚を検索}}
 ijpnoj4r	{agent}は、OwnWingのMCPサーバーを通じて、あなたとしてアプリを使用します。選んだアプリだけ、許可した範囲内でのみ。
 ikbtxx45	{app}のクライアントシークレットを削除
 ikgzz6av	マイドライブ
+ikn3eluj	カメラを使う
 ikpw4wtu	その連絡先も削除されます。
 ildob266	パスコードを保存
 ilfkujbv	これらの写真はパスワードで保護されています。
@@ -2892,6 +2896,7 @@ or2yjgu6	同一人物と思われる連絡先があります。確認して、�
 or5i6omd	ウェブサイト
 oractkxg	イベント時刻
 ore4deeb	ラベル付き: {label}
+orurnyeg	{code} をスキャンしました
 osaqhrnc	家族のライブラリ
 ossnbu6v	Face ID, Touch ID, 指紋, Windows Hello, 生体認証, セキュリティキー
 osuihibx	設定
@@ -3182,6 +3187,7 @@ qteryaok	新しいアップロードは日付順にフォルダへ振り分け�
 qu5bve4f	{ago}に使用
 qu6oqki5	自宅で開く
 qu7oh672	オンにすると、パスコードだけでは、あなたとしてサインインできません。
+quinail6	スキャンするには、ブラウザーのサイト設定でカメラを許可してください
 qvrmxn6x	管理者が容量の上限を設定しています。超えても何も止まりません。管理者にも表示されます。
 qw5j56lp	各アプリがまず書き出します。すべての書き出しが保存されるまで、何も消去されません。
 qw5oelxy	スターを付ける
@@ -3278,6 +3284,7 @@ rj2slmkj	メモ
 rj6iwz76	アカウント
 rjgwt67d	フィルターの強さ
 rjtdo3xg	フォルダーはまだありません
+rk667nl7	カメラをバーコードに向けてください
 rk6npb67	1人または家族と共有してください。
 rkh2gdyo	編集者はリアルタイムで一緒にメモを変更でき、閲覧者は読むだけです。
 rkjj6mby	テキストのスタイル
@@ -3589,6 +3596,7 @@ tvr7psie	名前を入力してください。
 tvuewh5b	{lang} として読み取り、「{translated}」でも検索
 tw2ejkrm	アルバムから削除
 tw3ttodl	そのような人はいません。
+twqkyizf	カメラを利用できません
 twuw477p	他のデバイスとブラウザ
 txl7qbn2	未完了のアップロードは停止し、一覧にも表示されなくなります。バックアップ済みの {count, plural, other {# 枚の写真}} はライブラリに残り、同じ写真は二度と送信されません。スマートフォンでバックアップを再度オンにすると、再び表示されます。
 txuhjb5d	まだ使用していません

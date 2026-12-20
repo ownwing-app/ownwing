@@ -266,6 +266,7 @@
 3slfn5z3	geçmiş, günlük, denetim, oturum açmalar, olaylar
 3t5vgdcr	Burada kaydetmek için çok uzun (en fazla 5 MB).
 3tc523on	aramak için bir şey yazın
+3tcxrlgx	Fener
 3tedtjab	Görünüm
 3tgpk2g7	Geri alındı
 3ti5kir7	Ad
@@ -378,6 +379,7 @@
 4kybgfk3	Fotoğrafı aç
 4likksli	Sil
 4lmhf5gt	Adres defteri bilgisi
+4lvp7liw	Barkod tarayıcı
 4m5yp2mu	Meryem Ana'nın Göğe Alınışı
 4mgc5q6o	Yeniden oturum açın.
 4mizmdbx	Bu etkinlik silinsin mi?
@@ -659,6 +661,7 @@
 6jei7vhp	E-posta adresi
 6jflward	{count, plural, one {# olası yinelenen kayıt} other {# olası yinelenen kayıt}}
 6jlfmz55	Kendi uygulamaları ve verileri; kendi oturum açmalarını yönetirler.
+6joz3oby	Taramak için Ayarlar'da kameraya izin verin
 6jpive7v	Uygulamalarınızda aranıyor…
 6jqjjxxx	Herkesin boş olduğu zaman
 6jtj4mgp	Bilinmeyen renk.
@@ -2023,6 +2026,7 @@ ijjirwij	{count, plural, one {# fotoğrafta ara} other {# fotoğrafta ara}}
 ijpnoj4r	{agent}, OwnWing'in MCP sunucusu üzerinden uygulamalarınızı sizin adınıza kullanacak: yalnızca seçtiklerinizi ve yalnızca izin verdiğiniz ölçüde.
 ikbtxx45	{app} uygulamasının istemci gizli anahtarını kaldır
 ikgzz6av	Benim Sürücüm
+ikn3eluj	Kamerayı kullan
 ikpw4wtu	Kişileri de silinir.
 ildob266	Parolamı kaydet
 ilfkujbv	Bu fotoğraflar bir parolayla korunuyor.
@@ -2892,6 +2896,7 @@ or2yjgu6	Bazı kişiler aynı kişiye benziyor. Bunları gözden geçirin ve ayn
 or5i6omd	web sitesi
 oractkxg	Etkinlik anında
 ore4deeb	Etiketlendi: {label}
+orurnyeg	Taranan: {code}
 osaqhrnc	Aile kitaplığı
 ossnbu6v	Face ID, Touch ID, parmak izi, Windows Hello, biyometri, güvenlik anahtarı
 osuihibx	Ayarlar
@@ -3182,6 +3187,7 @@ qteryaok	Her yeni yüklemeyi tarihe göre klasörüne dosyalar; emin olunmayanla
 qu5bve4f	{ago} kullanıldı
 qu6oqki5	Bunu evde açın
 qu7oh672	Açıkken, yalnızca bir parola sizin adınıza kimseyi oturum açtıramaz.
+quinail6	Taramak için tarayıcınızın site ayarlarında kameraya izin verin
 qvrmxn6x	Yöneticiniz bir depolama sınırı belirledi. Aşılsa bile hiçbir şey durmaz; onlar da bunu görür.
 qw5j56lp	Her uygulama önce dışa aktarır; her dışa aktarma kaydedilene kadar hiçbir şey silinmez.
 qw5oelxy	Yıldızla
@@ -3278,6 +3284,7 @@ rj2slmkj	Notlar
 rj6iwz76	Hesaplar
 rjgwt67d	Filtre gücü
 rjtdo3xg	Henüz klasör yok
+rk667nl7	Kamerayı bir barkoda doğrultun
 rk6npb67	Bir kişi veya aileyle paylaşın.
 rkh2gdyo	Düzenleyiciler notu sizinle birlikte canlı olarak değiştirir; görüntüleyiciler yalnızca okur.
 rkjj6mby	Metin stili
@@ -3589,6 +3596,7 @@ tvr7psie	Bir ad verin.
 tvuewh5b	{lang} olarak okundu, ayrıca “{translated}” da arandı
 tw2ejkrm	Albümden kaldır
 tw3ttodl	Böyle bir kişi yok.
+twqkyizf	Kamera kullanılamıyor
 twuw477p	Diğer cihazlar ve tarayıcılar
 txl7qbn2	Tamamlanmamış yüklemeleri durur ve listede artık görünmez. {count, plural, one {Yedeklediği # fotoğraf} other {Yedeklediği # fotoğraf}} kitaplıkta kalır; aynı fotoğraflar bir daha gönderilmez. Telefonda yedeklemeyi yeniden açmak cihazı geri getirir.
 txuhjb5d	Henüz kullanılmadı

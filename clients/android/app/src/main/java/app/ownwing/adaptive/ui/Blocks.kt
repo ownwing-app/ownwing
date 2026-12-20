@@ -30,7 +30,7 @@ import app.ownwing.adaptive.doc.Block
 import app.ownwing.adaptive.expr.Values
 import app.ownwing.core.t
 
-/** Every block the renderer knows (README § 4). A type it doesn't know draws its `fallback`, else the placeholder (§ 13). */
+/** Every block the renderer knows (README § 4). A type it doesn't know draws its `fallback`, else the placeholder (§ 13). A `scanner` (revision 5) draws its own frame or its `fallback` (`ScannerBlock`). */
 private val KNOWN = setOf(
     "vstack", "hstack", "zstack", "overlay", "absolute", "grid", "scroll", "spacer", "divider", "text", "image", "icon", "shape", "path", "repeat", "if", "switch",
     "list", "settings", "section", "row", "detail", "form", "field", "button", "menuButton", "tabs", "segmented", "chart", "map", "media", "empty", "sheet", "alert", "progress",
@@ -77,6 +77,7 @@ private fun RenderBody(b: Block, ctx: Ctx, modifier: Modifier) {
         "repeat" -> for (s in leavingSlots(expand(listOf(b), ctx), ctx)) androidx.compose.runtime.key(s.key) { RenderBlock(s.block, s.ctx, modifier) }
         "sheet" -> SheetBlock(b, ctx)
         "alert" -> AlertBlock(b, ctx)
+        "scanner" -> ScannerBlock(b, ctx, modifier)
         in KNOWN -> Frame(b, ctx, modifier) { Content(b, ctx) }
         else -> {
             val fb = b.block("fallback")

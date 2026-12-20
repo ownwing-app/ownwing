@@ -266,6 +266,7 @@
 3slfn5z3	povijest, dnevnik, revizija, prijave, događaji
 3t5vgdcr	Predugo za spremanje ovdje (najviše 5 MB).
 3tc523on	upiši nešto za pretraživanje
+3tcxrlgx	Svjetiljka
 3tedtjab	Prikaz
 3tgpk2g7	Poništeno
 3ti5kir7	Ime
@@ -378,6 +379,7 @@
 4kybgfk3	Otvori fotografiju
 4likksli	Izbriši
 4lmhf5gt	Podaci o adresaru
+4lvp7liw	Skener bar-kodova
 4m5yp2mu	Velika Gospa
 4mgc5q6o	Prijavite se ponovo.
 4mizmdbx	Izbrisati ovaj događaj?
@@ -659,6 +661,7 @@
 6jei7vhp	Adresa e-pošte
 6jflward	{count, plural, one {# mogući duplikat} few {# moguća duplikata} other {# mogućih duplikata}}
 6jlfmz55	Vlastite aplikacije i podaci; sami upravljaju svojom prijavom.
+6joz3oby	Dopustite kameru u Postavkama za skeniranje
 6jpive7v	Pretraživanje vaših aplikacija…
 6jqjjxxx	Kad su svi slobodni
 6jtj4mgp	Nepoznata boja.
@@ -2023,6 +2026,7 @@ ijjirwij	{count, plural, one {Traži # fotografiju} few {Traži # fotografije} o
 ijpnoj4r	{agent} će koristiti vaše aplikacije kao vi, putem OwnWing MCP poslužitelja: samo one koje odaberete i samo u mjeri koju dopustite.
 ikbtxx45	Ukloni tajnu klijenta za {app}
 ikgzz6av	Moj disk
+ikn3eluj	Koristi kameru
 ikpw4wtu	Njegovi kontakti također se brišu.
 ildob266	Spremi moju šifru
 ilfkujbv	Ove fotografije zaštićene su lozinkom.
@@ -2892,6 +2896,7 @@ or2yjgu6	Neki kontakti izgledaju kao ista osoba. Pregledaj ih i spoji ono što j
 or5i6omd	web-stranica
 oractkxg	U vrijeme događaja
 ore4deeb	Označeno: {label}
+orurnyeg	Skenirano: {code}
 osaqhrnc	Obiteljska knjižnica
 ossnbu6v	Face ID, Touch ID, otisak prsta, Windows Hello, biometrija, sigurnosni ključ
 osuihibx	Postavke
@@ -3182,6 +3187,7 @@ qteryaok	Razvrstava svako novo slanje u svoju mapu po datumu; nesigurne čekaju 
 qu5bve4f	korišteno {ago}
 qu6oqki5	Otvori ovo kod kuće
 qu7oh672	Kad je uključeno, sama šifra ne može nikoga prijaviti kao vas.
+quinail6	Dopustite kameru u postavkama web-mjesta u pregledniku za skeniranje
 qvrmxn6x	Tvoj administrator postavio je ograničenje pohrane. Kad se premaši, ništa ne prestaje raditi; i oni to vide.
 qw5j56lp	Svaka aplikacija prvo izvozi; ništa se ne briše dok se svi izvozi ne spreme.
 qw5oelxy	Označi
@@ -3278,6 +3284,7 @@ rj2slmkj	Bilješke
 rj6iwz76	Računi
 rjgwt67d	Jačina filtra
 rjtdo3xg	Još nema mapa
+rk667nl7	Usmjerite kameru na bar-kod
 rk6npb67	Podijelite s osobom ili s obitelji.
 rkh2gdyo	Urednici mijenjaju bilješku s vama, uživo; pregledavatelji je samo čitaju.
 rkjj6mby	Stil teksta
@@ -3589,6 +3596,7 @@ tvr7psie	Unesite naziv.
 tvuewh5b	Pročitano kao {lang}, također pretraženo „{translated}”
 tw2ejkrm	Ukloni iz albuma
 tw3ttodl	Nema takve osobe.
+twqkyizf	Kamera nije dostupna
 twuw477p	Ostali uređaji i preglednici
 txl7qbn2	Njegova nedovršena slanja se zaustavljaju i više nije na popisu. {count, plural, one {Fotografija koju je sigurnosno kopirao ostaje} few {Fotografije koje je sigurnosno kopirao ostaju} other {Fotografija koje je sigurnosno kopirao ostaje}} u biblioteci, a iste fotografije se nikada više ne šalju. Ponovno uključivanje sigurnosne kopije na telefonu ga vraća.
 txuhjb5d	Još nije korišteno

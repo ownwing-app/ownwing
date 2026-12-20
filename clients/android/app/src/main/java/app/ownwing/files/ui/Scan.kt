@@ -101,7 +101,7 @@ fun ScanScreen(ctl: FilesController, parent: Int?, parentName: String, close: ()
     var picking by remember { mutableStateOf(false) }
     var saving by remember { mutableStateOf(false) }
 
-    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok -> shot?.let { if (ok && it.length() > 0) add(it) else it.delete() }; shot = null }
+    val camera = app.ownwing.scan.rememberTakePicture { ok -> shot?.let { if (ok && it.length() > 0) add(it) else it.delete() }; shot = null }
     val gallery = rememberLauncherForActivityResult(ActivityResultContracts.GetMultipleContents()) { uris ->
         for (u in uris) runCatching {
             val f = File(dir, "page-${System.nanoTime()}.jpg")
@@ -109,7 +109,7 @@ fun ScanScreen(ctl: FilesController, parent: Int?, parentName: String, close: ()
             add(f)
         }
     }
-    fun take() { val f = File(dir, "page-${System.nanoTime()}.jpg"); shot = f; camera.launch(ctl.uriFor(f)) }
+    fun take() { val f = File(dir, "page-${System.nanoTime()}.jpg"); shot = f; camera(ctl.uriFor(f)) }
 
     ModalBottomSheet(
         onDismissRequest = { if (!saving) { pages.forEach { it.file.delete() }; close() } },

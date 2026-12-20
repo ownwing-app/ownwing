@@ -111,7 +111,8 @@ def ext_routes(path, q):
             "/api/ui/planner/week": "planner-week", "/api/ui/fitness/today": "fitness-today", "/api/ui/fitness/plan": "fitness-plan",
             "/api/ui/fitness/progress": "fitness-progress", "/api/ui/timer": "timer", "/api/ui/document": "document",
             "/api/ui/table": "table", "/api/ui/richtext": "richtext", "/api/ui/gradients": "gradients",
-            "/api/ui/accessory": "accessory", "/api/ui/inputs": "inputs", "/api/ui/charts": "charts", "/api/ui/actions": "actions"}.get(path)
+            "/api/ui/accessory": "accessory", "/api/ui/inputs": "inputs", "/api/ui/charts": "charts", "/api/ui/actions": "actions",
+            "/api/ui/scanner": "scanner"}.get(path)
     if name:
         return load(os.path.join(UI, name + ".json"))
     made = {"/api/timer/current": timer_current, "/api/clients": lambda: clients(q), "/api/invoices": lambda: {"items": INVOICES},

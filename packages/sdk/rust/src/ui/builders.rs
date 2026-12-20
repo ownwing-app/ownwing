@@ -118,6 +118,8 @@ setters! {
     center_text => "centerText", arc => "arc", line_width => "lineWidth", step_up => "stepUp", reason => "reason",
     // revision 4: a timer's `size` is `size` above; its ring is `ring` (see [`timer_ring`])
     ring => "ring",
+    // revision 5: a scanner's `bind` is `bind` above
+    formats => "formats", on_scan => "onScan", paused => "paused", torch => "torch", hint => "hint",
 }
 
 impl Block {
@@ -342,6 +344,16 @@ pub fn column(id: &str, title: &str, value: &str) -> Value {
 /// [`markdown_to_richtext`], or an expression (a string starting with `=`) giving one.
 pub fn richtext(content: impl Into<Value>) -> Block {
     Block::kind("richtext").with("content", content)
+}
+
+// --- revision 5 blocks (README § 4.13) -------------------------------------------------------------------
+
+/// A live barcode scanner: the camera drawn in the screen, reading the retail product codes unless
+/// `.with("formats", json!(["ean13", "qr"]))` says others. `.bind("code")` puts the code read in state, `.with("onScan", …)`
+/// runs actions with `event.code` and `event.format`, `.with("paused", "=…")`, `.with("hint", …)`, `.with("torch", false)`.
+/// Give it `.fallback(…)` (a text field for the code): an app before revision 5, or a device without a camera, draws it.
+pub fn scanner() -> Block {
+    Block::kind("scanner")
 }
 
 // --- fills (README § 3) -------------------------------------------------------------------------------

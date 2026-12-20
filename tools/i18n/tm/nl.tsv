@@ -266,6 +266,7 @@
 3slfn5z3	geschiedenis, logboek, controle, aanmeldingen, gebeurtenissen
 3t5vgdcr	Dat is te lang om hier op te slaan (hooguit 5 MB).
 3tc523on	typ iets om naar te zoeken
+3tcxrlgx	Zaklamp
 3tedtjab	Bekijken
 3tgpk2g7	Ongedaan gemaakt
 3ti5kir7	Naam
@@ -378,6 +379,7 @@
 4kybgfk3	Open de foto
 4likksli	Verwijderen
 4lmhf5gt	Adresboekgegevens
+4lvp7liw	Barcodescanner
 4m5yp2mu	Maria-Hemelvaart
 4mgc5q6o	Meld je opnieuw aan.
 4mizmdbx	Deze gebeurtenis verwijderen?
@@ -659,6 +661,7 @@
 6jei7vhp	E-mailadres
 6jflward	{count, plural, one {# mogelijk duplicaat} other {# mogelijke duplicaten}}
 6jlfmz55	Hun eigen apps en gegevens; zij beheren hun eigen aanmelding.
+6joz3oby	Sta de camera toe in Instellingen om te scannen
 6jpive7v	Bezig met zoeken in je apps…
 6jqjjxxx	Wanneer iedereen vrij is
 6jtj4mgp	Onbekende kleur.
@@ -2023,6 +2026,7 @@ ijjirwij	{count, plural, one {# foto doorzoeken} other {# foto's doorzoeken}}
 ijpnoj4r	{agent} gebruikt je apps als jij, via de MCP-server van OwnWing: alleen de apps die je kiest, en alleen zo ver als je toestaat.
 ikbtxx45	Clientgeheim van {app} verwijderen
 ikgzz6av	Mijn schijf
+ikn3eluj	Camera gebruiken
 ikpw4wtu	De contactpersonen erin worden ook verwijderd.
 ildob266	Mijn toegangscode opslaan
 ilfkujbv	Deze foto's zijn beveiligd met een wachtwoord.
@@ -2892,6 +2896,7 @@ or2yjgu6	Sommige contacten lijken dezelfde persoon te zijn. Bekijk ze en voeg sa
 or5i6omd	website
 oractkxg	Op het moment van de gebeurtenis
 ore4deeb	Gelabeld: {label}
+orurnyeg	Gescand: {code}
 osaqhrnc	Familiebibliotheek
 ossnbu6v	Face ID, Touch ID, vingerafdruk, Windows Hello, biometrie, beveiligingssleutel
 osuihibx	Instellingen
@@ -3182,6 +3187,7 @@ qteryaok	Het archiveert elke nieuwe upload op datum in de map; onzekere wachten 
 qu5bve4f	gebruikt {ago}
 qu6oqki5	Open dit thuis
 qu7oh672	Met dit aan kan een toegangscode alleen niemand als jou laten aanmelden.
+quinail6	Sta de camera toe in de sitedinstellingen van je browser om te scannen
 qvrmxn6x	Je beheerder heeft een opslaglimiet ingesteld. Erboven stopt er niets; zij zien het ook.
 qw5j56lp	Elke app exporteert eerst; er wordt niets gewist voordat elke export is opgeslagen.
 qw5oelxy	Markeren
@@ -3278,6 +3284,7 @@ rj2slmkj	Notities
 rj6iwz76	Accounts
 rjgwt67d	Filtersterkte
 rjtdo3xg	Nog geen mappen
+rk667nl7	Richt de camera op een barcode
 rk6npb67	Deel met een persoon of het gezin.
 rkh2gdyo	Bewerkers wijzigen de notitie live met jou; kijkers kunnen hem alleen lezen.
 rkjj6mby	Tekststijl
@@ -3589,6 +3596,7 @@ tvr7psie	Geef het een naam.
 tvuewh5b	Gelezen als {lang}, ook gezocht naar “{translated}”
 tw2ejkrm	Uit album verwijderen
 tw3ttodl	Onbekende persoon.
+twqkyizf	De camera is niet beschikbaar
 twuw477p	Andere apparaten en browsers
 txl7qbn2	De onafgemaakte uploads stoppen en het wordt niet meer vermeld. {count, plural, one {De # foto die het heeft geback-upt blijft} other {De # foto's die het heeft geback-upt blijven}} in de bibliotheek, en dezelfde foto's worden nooit meer verstuurd. Als je de back-up op de telefoon weer aanzet, komt het terug.
 txuhjb5d	Nog niet gebruikt

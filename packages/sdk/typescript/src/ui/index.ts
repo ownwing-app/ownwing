@@ -12,4 +12,5 @@ export { checkFill, isColorValue, parseHex, relativeLuminance, colorLuminance, f
 export { htmlToRichText, markdownToRichText, safeHref, safeColor, decodeEntities, MAX_INPUT, type RichTextOptions } from "./richtext.js";
 export { parseShortcut, normalizeShortcut, REFUSED_SHORTCUTS, SHORTCUT_KEYS, MAX_SHORTCUTS, type ShortcutParse, type ShortcutRefusal, type ShortcutStep } from "./shortcut.js";
 export { pathProblem } from "./pathdata.js";
+export { normalizeBarcode, barcodeChecks, gtinCheckDigit, upceToUpca, BARCODE_FORMATS, DEFAULT_BARCODE_FORMATS, MAX_BARCODE_TEXT, type BarcodeFormat, type ScannedCode } from "./barcode.js";
 export { richTextProblems, RICHTEXT_LIMITS } from "./richtext-limits.js";

@@ -304,14 +304,19 @@ fun AdaptiveApp(app: AppModel, id: String, nav: Nav) {
     val entries = stack.entries
     val baseIndex = entries.indexOfLast { it.present != "sheet" }.coerceAtLeast(0)
     val base = entries[baseIndex]
+    // a screen under a sheet isn't in front: its `scanner` stops the camera (README § 4.13)
     androidx.compose.runtime.key(base) {
-        AdaptiveScreen(base.model, stack, env, ext.accent, ext.entry.name, isRoot = baseIndex == 0, inSheet = false, onClose = { stack.back() }, accessory = accessory)
+        androidx.compose.runtime.CompositionLocalProvider(LocalScreenInFront provides (baseIndex == entries.lastIndex)) {
+            AdaptiveScreen(base.model, stack, env, ext.accent, ext.entry.name, isRoot = baseIndex == 0, inSheet = false, onClose = { stack.back() }, accessory = accessory)
+        }
     }
     val config = LocalConfiguration.current
     for (e in entries.drop(baseIndex + 1)) androidx.compose.runtime.key(e) {
         val st = rememberModalBottomSheetState(skipPartiallyExpanded = true)
         ModalBottomSheet(onDismissRequest = { stack.back() }, sheetState = st, containerColor = OwnWingBg()) {
-            AdaptiveScreen(e.model, stack, env, ext.accent, ext.entry.name, isRoot = false, inSheet = true, onClose = { stack.back() }, modifier = Modifier.height((config.screenHeightDp * 0.9).dp))
+            androidx.compose.runtime.CompositionLocalProvider(LocalScreenInFront provides (e === entries.last())) {
+                AdaptiveScreen(e.model, stack, env, ext.accent, ext.entry.name, isRoot = false, inSheet = true, onClose = { stack.back() }, modifier = Modifier.height((config.screenHeightDp * 0.9).dp))
+            }
         }
     }
     message?.let { m -> LaunchedEffect(m) { android.widget.Toast.makeText(context, m, android.widget.Toast.LENGTH_SHORT).show(); message = null } }

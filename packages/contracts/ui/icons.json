@@ -66,6 +66,8 @@
     "folder": {"sf": "folder", "material": "folder"},
     "photo": {"sf": "photo", "material": "image"},
     "camera": {"sf": "camera", "material": "photo_camera"},
+    "barcode": {"sf": "barcode.viewfinder", "material": "barcode_scanner"},
+    "scale": {"sf": "scalemass", "material": "scale"},
     "video": {"sf": "video", "material": "videocam"},
     "music": {"sf": "music.note", "material": "music_note"},
     "mic": {"sf": "mic", "material": "mic"},

@@ -266,6 +266,7 @@
 3slfn5z3	saga, skrá, endurskoðun, innskráningar, atburðir
 3t5vgdcr	Það er of langt til að vista hér (að hámarki 5 MB).
 3tc523on	skrifaðu eitthvað til að leita að
+3tcxrlgx	Vasaljós
 3tedtjab	Skoða
 3tgpk2g7	Afturkallað
 3ti5kir7	Nafn
@@ -378,6 +379,7 @@
 4kybgfk3	Opna myndina
 4likksli	Eyða
 4lmhf5gt	Upplýsingar um nafnaskrá
+4lvp7liw	Strikamerkjaskanni
 4m5yp2mu	Maríumessa á hásumri
 4mgc5q6o	Skráðu þig inn aftur.
 4mizmdbx	Eyða þessum viðburði?
@@ -659,6 +661,7 @@
 6jei7vhp	Netfang
 6jflward	{count, plural, one {# hugsanlegt afrit} other {# hugsanleg afrit}}
 6jlfmz55	Eigin forrit og gögn; þau stjórna eigin innskráningu.
+6joz3oby	Leyfðu myndavélinni í Stillingum til að skanna
 6jpive7v	Leita í forritunum þínum…
 6jqjjxxx	Þegar öll eru laus
 6jtj4mgp	Óþekktur litur.
@@ -2023,6 +2026,7 @@ ijjirwij	{count, plural, one {Leita í # mynd} other {Leita í # myndum}}
 ijpnoj4r	{agent} notar forritin þín í þínu nafni, í gegnum MCP-þjón OwnWing: aðeins þau sem þú velur, og aðeins eins langt og þú leyfir.
 ikbtxx45	Fjarlægja leyndarlykil biðlara {app}
 ikgzz6av	My Drive
+ikn3eluj	Nota myndavélina
 ikpw4wtu	Tengiliðir hennar eyðast líka.
 ildob266	Vista aðgangskóðann minn
 ilfkujbv	Þessar myndir eru varðar með lykilorði.
@@ -2892,6 +2896,7 @@ or2yjgu6	Sum tengiliðir líta út eins og sama manneskjan. Farðu yfir þá og 
 or5i6omd	vefsíða
 oractkxg	Á þeim tíma sem viðburðurinn er
 ore4deeb	Merkt: {label}
+orurnyeg	Skannað: {code}
 osaqhrnc	Fjölskyldubókasafn
 ossnbu6v	Face ID, Touch ID, fingrafar, Windows Hello, lífkenni, öryggislykill
 osuihibx	Stillingar
@@ -3182,6 +3187,7 @@ qteryaok	Það flokkar hverja nýja upphleðslu í möppu eftir dagsetningu; óv
 qu5bve4f	notað {ago}
 qu6oqki5	Opna þetta heima
 qu7oh672	Þegar það er kveikt getur aðgangskóði einn og sér ekki skráð neinn inn sem þig.
+quinail6	Leyfðu myndavélinni í vefstillingum vafrans að skanna
 qvrmxn6x	Stjórnandinn þinn setti geymslumörk. Ef þau eru farin stöðvast ekkert; þau sjá það líka.
 qw5j56lp	Hvert forrit flytur fyrst út; ekkert er eytt fyrr en allar útflutningar eru vistaðar.
 qw5oelxy	Stjörnumerkja
@@ -3278,6 +3284,7 @@ rj2slmkj	Glósur
 rj6iwz76	Reikningar
 rjgwt67d	Styrkur síu
 rjtdo3xg	Engar möppur enn
+rk667nl7	Beindu myndavélinni að strikamerki
 rk6npb67	Deildu með einhverjum eða fjölskyldunni.
 rkh2gdyo	Ritstjórar breyta glósunni með þér, í rauntíma; áhorfendur geta aðeins lesið hana.
 rkjj6mby	Textastíll
@@ -3589,6 +3596,7 @@ tvr7psie	Gefðu því nafn.
 tvuewh5b	Lesið sem {lang}, leitað líka að „{translated}“
 tw2ejkrm	Fjarlægja úr albúmi
 tw3ttodl	Enginn slíkur notandi.
+twqkyizf	Myndavélin er ekki tiltæk
 twuw477p	Önnur tæki og vafrar
 txl7qbn2	Ólokið upphleðslur þess stöðvast og það er ekki lengur á listanum. {count, plural, one {Mynd # sem það tók afrit af er áfram} other {Myndirnar # sem það tók afrit af eru áfram}} í safninu, og sömu myndir eru aldrei sendar aftur. Ef kveikt er aftur á afriti í símanum kemur það aftur.
 txuhjb5d	Ekki notað enn

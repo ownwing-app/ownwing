@@ -266,6 +266,7 @@
 3slfn5z3	historia, egunkaria, auditoria, saioen hasierak, gertaerak
 3t5vgdcr	Hemen gordetzeko luzeegia da (gehienez 5 MB).
 3tc523on	idatzi bilatzeko zerbait
+3tcxrlgx	Linterna
 3tedtjab	Ikuspegia
 3tgpk2g7	Desegin da
 3ti5kir7	Izena
@@ -378,6 +379,7 @@
 4kybgfk3	Ireki argazkia
 4likksli	Ezabatu
 4lmhf5gt	Helbide-liburuaren informazioa
+4lvp7liw	Barra-kodeen irakurgailua
 4m5yp2mu	Andra Mariaren igoera
 4mgc5q6o	Hasi saioa berriro.
 4mizmdbx	Gertaera hau ezabatu nahi duzu?
@@ -659,6 +661,7 @@
 6jei7vhp	Posta elektronikoa
 6jflward	{count, plural, one {# balizko bikoizketa} other {# balizko bikoizketa}}
 6jlfmz55	Beren aplikazio eta datu propioak; beren saio-hasiera beraiek kudeatzen dute.
+6joz3oby	Baimendu kamera Ezarpenak atalean eskaneatzeko
 6jpive7v	Zure aplikazioetan bilatzen…
 6jqjjxxx	Denak libre daudenean
 6jtj4mgp	Kolore ezezaguna.
@@ -2023,6 +2026,7 @@ ijjirwij	{count, plural, one {Bilatu # argazki} other {Bilatu # argazki}}
 ijpnoj4r	{agent}-k zure aplikazioak erabiliko ditu zure izenean, OwnWingen MCP zerbitzariaren bidez: aukeratzen dituzunak bakarrik, eta baimentzen duzun neurrian bakarrik.
 ikbtxx45	Kendu {app} aplikazioaren bezero-sekretua
 ikgzz6av	Nire unitatea
+ikn3eluj	Erabili kamera
 ikpw4wtu	Haren kontaktuak ere ezabatzen dira.
 ildob266	Gorde nire pasakodea
 ilfkujbv	Argazki hauek pasahitzak babestuta daude.
@@ -2892,6 +2896,7 @@ or2yjgu6	Kontaktu batzuk pertsona berdina dirudite. Berrikusi eta batu berdinak 
 or5i6omd	webgunea
 oractkxg	Gertaera gertatzen den unean
 ore4deeb	Etiketatuta: {label}
+orurnyeg	Eskaneatua: {code}
 osaqhrnc	Familiaren liburutegia
 ossnbu6v	Face ID, Touch ID, hatz-marka, Windows Hello, biometria, segurtasun-gakoa
 osuihibx	Ezarpenak
@@ -3182,6 +3187,7 @@ qteryaok	Igoera berri bakoitza bere karpetan fitxategiratzen du dataren arabera;
 qu5bve4f	{ago} erabilia
 qu6oqki5	Ireki hau etxean
 qu7oh672	Piztuta dagoenean, pasakode hutsak ezin du inor zure izenean sartu.
+quinail6	Baimendu kamera nabigatzailearen gunearen ezarpenetan eskaneatzeko
 qvrmxn6x	Zure administratzaileak biltegiratze-muga ezarri du. Muga gainditzean ez da ezer geldituko; haiek ere ikusten dute.
 qw5j56lp	Aplikazio bakoitzak lehenik esportatzen du; ez da ezer ezabatzen esportazio guztiak gorde arte.
 qw5oelxy	Jarri izarra
@@ -3278,6 +3284,7 @@ rj2slmkj	Oharrak
 rj6iwz76	Kontuak
 rjgwt67d	Iragazkiaren indarra
 rjtdo3xg	Oraindik ez dago karpetarik
+rk667nl7	Apuntatu kamera barra-kode batera
 rk6npb67	Partekatu pertsona batekin edo familiarekin.
 rkh2gdyo	Editoreek oharra zurekin batera aldatzen dute, denbora errealean; ikusleek irakurri besterik ez dute egiten.
 rkjj6mby	Testu-estiloa
@@ -3589,6 +3596,7 @@ tvr7psie	Eman izen bat.
 tvuewh5b	{lang} bezala irakurrita, “{translated}” ere bilatu da
 tw2ejkrm	Kendu albumetik
 tw3ttodl	Ez dago horrelako pertsonarik.
+twqkyizf	Kamera ez dago erabilgarri
 twuw477p	Beste gailu eta nabigatzaileak
 txl7qbn2	Bere igoera osatu gabeak gelditzen dira eta ez da gehiago zerrendatzen. {count, plural, one {Babeskopiatu duen argazki # liburutegian geratzen da} other {Babeskopiatu dituen # argazkiak liburutegian geratzen dira}}, eta argazki berberak ez dira inoiz berriro bidaltzen. Telefonoan babeskopia berriro piztean itzuliko da.
 txuhjb5d	Oraindik ez da erabili

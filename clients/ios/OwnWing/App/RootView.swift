@@ -41,12 +41,11 @@ struct RootView: View {
                     .task { await app.connectAll() }
                     .task { await app.refreshAccount() }
                     // after a sign-in, backup off: asked once, over Home or over the app that's open
-                    .modifier(BackupPromptAlert(shown: app.openModule == nil))
+                    .onChange(of: app.askBackup, initial: true) { _, ask in if ask { BackupPrompt.show(app) } }
                     // a swipe down (the zoom's own gesture) sets nil: back to the hub, like the button
                     .fullScreenCover(item: Binding(get: { app.openModule }, set: { if $0 == nil { app.goHome() } })) { m in
                         ModuleScreen(module: m)
                             .moduleContext(app) { accountFromModule = true }
-                            .modifier(BackupPromptAlert(shown: true))
                             // an app picked in Settings opens once Settings has gone
                             .sheet(isPresented: $accountFromModule, onDismiss: app.openPending) { SettingsScreen() }
                             // Home shows under the module while the left-edge swipe moves it (ModuleEdgeSwipe)
@@ -77,20 +76,25 @@ struct RootView: View {
 
 /// After each sign-in, with photo backup off: "Back up this iPhone's photos?" (an alert, as iOS asks
 /// for iCloud Photos). Turn on asks for photo access the usual way and backs up everything; Not now
-/// waits for the next sign-in (`AppModel.askBackup`). Android asks the same.
-struct BackupPromptAlert: ViewModifier {
-    @Environment(AppModel.self) private var app
-    /// Off where another presenter is in front (Home under an open app).
-    let shown: Bool
-    func body(content: Content) -> some View {
-        content.alert(t("ios.photos.prompt.title", "Back up this iPhone's photos?"),
-                      isPresented: Binding(get: { shown && app.askBackup }, set: { if !$0 { app.askBackup = false } })) {
-            Button(t("ios.photos.not_now", "Not now"), role: .cancel) {}
-            Button(t("ios.photos.prompt.turn_on", "Turn on")) { Task { await PhotosBackup.shared.turnOn(everything: true) } }
-                .keyboardShortcut(.defaultAction)
-        } message: {
-            Text(t("ios.photos.prompt.message", "Your photos and videos go to your own server, even when OwnWing is closed. Deleting a photo here never deletes it there."))
+/// waits for the next sign-in (`AppModel.askBackup`). Android asks the same. UIKit's alert, over
+/// whatever is on top: it fills Turn on with OwnWing's blue under a white label, where SwiftUI's
+/// alert drew that label in the tint too (black or blue on the blue).
+@MainActor
+enum BackupPrompt {
+    static func show(_ app: AppModel) {
+        guard let top = StepUpPrompt.topController() else { return }
+        let a = UIAlertController(title: t("ios.photos.prompt.title", "Back up this iPhone's photos?"),
+                                  message: t("ios.photos.prompt.message", "Your photos and videos go to your own server, even when OwnWing is closed. Deleting a photo here never deletes it there."),
+                                  preferredStyle: .alert)
+        a.addAction(UIAlertAction(title: t("ios.photos.not_now", "Not now"), style: .cancel) { _ in app.askBackup = false })
+        let on = UIAlertAction(title: t("ios.photos.prompt.turn_on", "Turn on"), style: .default) { _ in
+            app.askBackup = false
+            Task { await PhotosBackup.shared.turnOn(everything: true) }
         }
+        a.addAction(on)
+        a.preferredAction = on
+        a.view.tintColor = UIColor(named: "AccentColor")
+        top.present(a, animated: true)
     }
 }
 

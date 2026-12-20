@@ -266,6 +266,7 @@
 3slfn5z3	lịch sử, nhật ký, kiểm tra, lần đăng nhập, sự kiện
 3t5vgdcr	Quá dài để lưu ở đây (tối đa 5 MB).
 3tc523on	nhập nội dung cần tìm
+3tcxrlgx	Đèn pin
 3tedtjab	Xem
 3tgpk2g7	Đã hoàn tác
 3ti5kir7	Tên
@@ -378,6 +379,7 @@
 4kybgfk3	Mở ảnh
 4likksli	Xóa
 4lmhf5gt	Thông tin sổ địa chỉ
+4lvp7liw	Máy quét mã vạch
 4m5yp2mu	Lễ Đức Mẹ Lên Trời
 4mgc5q6o	Hãy đăng nhập lại.
 4mizmdbx	Xóa sự kiện này?
@@ -659,6 +661,7 @@
 6jei7vhp	Địa chỉ email
 6jflward	{count, plural, other {# khả năng trùng lặp}}
 6jlfmz55	Ứng dụng và dữ liệu riêng; họ tự quản lý đăng nhập.
+6joz3oby	Cho phép camera trong Cài đặt để quét
 6jpive7v	Đang tìm trong ứng dụng của bạn…
 6jqjjxxx	Khi mọi người đều rảnh
 6jtj4mgp	Màu không xác định.
@@ -2023,6 +2026,7 @@ ijjirwij	{count, plural, other {Tìm # ảnh}}
 ijpnoj4r	{agent} sẽ dùng ứng dụng của bạn như bạn, qua máy chủ MCP của OwnWing: chỉ những ứng dụng bạn chọn, và chỉ trong phạm vi bạn cho phép.
 ikbtxx45	Xóa mã bí mật client của {app}
 ikgzz6av	Ổ đĩa của tôi
+ikn3eluj	Dùng camera
 ikpw4wtu	Các liên hệ trong đó cũng sẽ bị xóa.
 ildob266	Lưu mã truy cập của tôi
 ilfkujbv	Những ảnh này được bảo vệ bằng mật khẩu.
@@ -2892,6 +2896,7 @@ or2yjgu6	Một số liên hệ có vẻ là cùng một người. Hãy xem lại
 or5i6omd	trang web
 oractkxg	Đúng lúc sự kiện diễn ra
 ore4deeb	Đã gán nhãn: {label}
+orurnyeg	Đã quét {code}
 osaqhrnc	Thư viện gia đình
 ossnbu6v	Face ID, Touch ID, vân tay, Windows Hello, sinh trắc học, khóa bảo mật
 osuihibx	Cài đặt
@@ -3182,6 +3187,7 @@ qteryaok	Mỗi lượt tải lên mới được sắp vào thư mục theo ngà
 qu5bve4f	đã dùng {ago}
 qu6oqki5	Mở khi ở nhà
 qu7oh672	Khi bật, chỉ mã truy cập không thể đăng nhập ai là bạn.
+quinail6	Cho phép camera trong cài đặt trang web của trình duyệt để quét
 qvrmxn6x	Quản trị viên của bạn đã đặt giới hạn dung lượng. Vượt quá giới hạn, không có gì ngừng hoạt động; họ cũng thấy điều này.
 qw5j56lp	Mỗi ứng dụng xuất trước; không xóa gì cho đến khi mọi bản xuất được lưu.
 qw5oelxy	Gắn sao
@@ -3278,6 +3284,7 @@ rj2slmkj	Ghi chú
 rj6iwz76	Tài khoản
 rjgwt67d	Độ mạnh bộ lọc
 rjtdo3xg	Chưa có thư mục nào
+rk667nl7	Hướng camera vào mã vạch
 rk6npb67	Chia sẻ với một người hoặc gia đình.
 rkh2gdyo	Người chỉnh sửa thay đổi ghi chú cùng bạn theo thời gian thực; người xem chỉ đọc.
 rkjj6mby	Kiểu chữ
@@ -3589,6 +3596,7 @@ tvr7psie	Hãy đặt tên.
 tvuewh5b	Đọc là {lang}, cũng đã tìm “{translated}”
 tw2ejkrm	Xóa khỏi album
 tw3ttodl	Không có người này.
+twqkyizf	Không thể dùng camera
 twuw477p	Các thiết bị và trình duyệt khác
 txl7qbn2	Các lượt tải lên dở dang của thiết bị này sẽ dừng và thiết bị không còn được liệt kê. {count, plural, other {# ảnh nó đã sao lưu vẫn ở thư viện}}, và các ảnh đó sẽ không bị gửi lại. Bật lại sao lưu trên điện thoại sẽ đưa thiết bị trở lại.
 txuhjb5d	Chưa sử dụng

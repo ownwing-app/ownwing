@@ -18,6 +18,7 @@ export const registered = (type: string) => !!registry[type];
 // the heavy ones load when first drawn
 export const Chart = lazy(() => import("./chart.tsx"));
 export const MapBlock = lazy(() => import("./map.tsx"));
+export const Scanner = lazy(() => import("./scanner.tsx"));
 
 class Guard extends Component<{ children: ReactNode; what: string }, { failed: boolean }> {
   state = { failed: false };
@@ -108,6 +109,11 @@ register({
   map: (p) => (
     <Suspense fallback={<div className="ow-chart-ph" style={{ height: 240 }} />}>
       <MapBlock {...p} />
+    </Suspense>
+  ),
+  scanner: (p) => (
+    <Suspense fallback={<div className="ow-chart-ph" style={{ height: typeof p.block.height === "number" ? p.block.height : 280 }} />}>
+      <Scanner {...p} />
     </Suspense>
   ),
 });
