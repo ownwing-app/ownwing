@@ -166,6 +166,28 @@ out=$(run ext update gitapp --yes); has "$out" "gitapp 0.2.0"; has "$out" "gitap
 grep -q 'notes 0.2.0' extensions/gitapp/README.md || fail "git app not updated"
 out=$(run ext list); has "$out" "git"
 
+step "a build context outside its folder: read from the app's own folder, before and after an update"
+SN=$W/sample-notes.git; mkdir -p "$SN"; git -C "$SN" init -q -b main; mkapp "$SN" sample-notes 0.1.0
+sn_compose() { # sn_compose <extra context lines>
+  cat > "$SN/compose.yaml" <<YML
+services:
+  sample-notes:
+    build:
+      context: .
+      additional_contexts:
+        sdk: ../../packages/sdk
+$1
+YML
+}
+sn_compose ""; git -C "$SN" add -A; git -C "$SN" commit -q -m "sample-notes 0.1.0"
+out=$(run ext add "$SN" --yes); has "$out" "builds with $I/packages/sdk (outside its folder)"
+mkapp "$SN" sample-notes 0.2.0; sn_compose ""; git -C "$SN" add -A; git -C "$SN" commit -q -m "sample-notes 0.2.0"
+out=$(run ext update sample-notes --yes); has "$out" "what it asks of this machine: unchanged"; hasnt "$out" "extensions/packages"
+mkapp "$SN" sample-notes 0.3.0; sn_compose "        contracts: ../../packages/contracts"; git -C "$SN" add -A; git -C "$SN" commit -q -m "sample-notes 0.3.0"
+out=$(run ext update sample-notes --yes)
+has "$out" "What it asks of this machine changed"; has "$out" "+     builds with $I/packages/contracts (outside its folder)"
+hasnt "$out" "-     builds with"; hasnt "$out" "extensions/packages"
+
 step "a folder of your own: nothing to update"
 cp -R extensions/gitapp "$W/own" && rm -rf "$W/own/.git" && sed -i.bak 's/gitapp/ownapp/g' "$W/own/ownwing-extension.json" "$W/own/compose.yaml" && rm "$W/own/"*.bak
 run ext add "$W/own" --yes >/dev/null

@@ -993,17 +993,19 @@ manifest_problems() {
 
 # what an extension's compose file asks of this machine, in plain words: every way it reaches the
 # host (bind mounts, named volumes that bind or mount a share, other volumes, configs and secrets
-# read from files, env files and build contexts outside its folder) and every way out of its box
-ext_asks() {
+# read from files, env files and build contexts outside its folder) and every way out of its box.
+# Its relative paths are read from <folder>, where it lives (default: the file's own folder): a copy
+# staged elsewhere (ext update's) is read as the folder it will replace.
+ext_asks() { # ext_asks <compose file> [<folder>]
   local dir raw
-  dir=$(cd "$(dirname "$1")" && pwd)
+  dir=$(cd "${2:-$(dirname "$1")}" && pwd)
   # env_file is read into the environment at `up` and gone from the normalized model: the raw one names it
-  raw=$(docker compose --env-file "$ENV_FILE" -f "$1" config --no-interpolate --format json 2>/dev/null) || raw=
+  raw=$(docker compose --env-file "$ENV_FILE" -f "$1" --project-directory "$dir" config --no-interpolate --format json 2>/dev/null) || raw=
   printf '%s' "$raw" | jq -e 'type == "object"' >/dev/null 2>&1 || raw=null
   # the stack's own names on the shared network: an extension answering to one would hear what the
   # services send there (their internal keys, people's requests)
   local own; own=$(printf '%s\n' caddy id files photos photos-ml notes mcp calendar contacts "$(env_get OWNWING_PROXY_HOST)" | jq -R . | jq -sc 'map(select(. != ""))')
-  docker compose --env-file "$ENV_FILE" -f "$1" config --format json 2>/dev/null | jq -r --arg dir "$dir" --arg root "$ROOT" --argjson raw "$raw" --argjson own "$own" '
+  docker compose --env-file "$ENV_FILE" -f "$1" --project-directory "$dir" config --format json 2>/dev/null | jq -r --arg dir "$dir" --arg root "$ROOT" --argjson raw "$raw" --argjson own "$own" '
     def inside: . == $dir or startswith($dir + "/");
     def sock: if test("docker\\.sock") then "   << the Docker socket: full control of this machine" else "" end;
     def ro: if .read_only then " (read-only)" else "" end;
@@ -1216,9 +1218,10 @@ community_cached_ref() {
 }
 
 # what changed between two copies of an extension: its roles, settings and what it asks of the machine
+# (both read from the old one's folder, where the new one will be: the staged copy sits elsewhere)
 ext_review() { # ext_review <old dir> <new dir>
   local a b
-  a=$(ext_asks "$1/compose.yaml" || true); b=$(ext_asks "$2/compose.yaml" || true)
+  a=$(ext_asks "$1/compose.yaml" "$1" || true); b=$(ext_asks "$2/compose.yaml" "$1" || true)
   if [ "$a" = "$b" ]; then say "what it asks of this machine: unchanged"
   else
     title "What it asks of this machine changed (- before, + now)"
