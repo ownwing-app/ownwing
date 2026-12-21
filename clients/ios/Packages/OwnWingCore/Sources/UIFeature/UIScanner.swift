@@ -419,7 +419,7 @@ struct UIScannerBlock: View {
     private func report(_ hit: UIBarcode.Scanned) {
         if let bind = block["bind"]?.string, !bind.isEmpty { ctx.screen.setState([(bind, .string(hit.code))], animate: nil) }
         Haptics.notify(.success)
-        UIAccessibility.post(notification: .announcement, argument: t("ios.ui.scanner.scanned", "Scanned {code}", ["code": hit.code]))
+        UIKit.UIAccessibility.post(notification: .announcement, argument: t("ios.ui.scanner.scanned", "Scanned {code}", ["code": hit.code]))
         let actions = block.actions("onScan")
         guard !actions.isEmpty else { return }
         let model = self.model, screen = ctx.screen, scope = ctx.scope
