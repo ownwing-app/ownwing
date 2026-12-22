@@ -223,21 +223,49 @@ export function AgentsRow() {
   return <Row icon={<Chip glyph="code" color="blue" />} title={t("agents.title", "Connected agents")} value={data ? String(data.agents.length) : undefined} href="/security/agents" />;
 }
 
+/** A change that Save sent to a fresh sign-in (`call` leaves the page): kept for this tab, ten minutes, so the sheet
+ * comes back as it was left. Never saved by itself: the person presses Save again. */
+const pendingEdit = {
+  key: "ownwing.agents.edit",
+  keep(id: string, grant: Grant) {
+    sessionStorage.setItem(this.key, JSON.stringify({ id, grant, at: Date.now() }));
+  },
+  forget() {
+    sessionStorage.removeItem(this.key);
+  },
+  read(): { id: string; grant: Grant } | null {
+    try {
+      const p = JSON.parse(sessionStorage.getItem(this.key) ?? "null") as { id: string; grant: Grant; at: number } | null;
+      return p && Date.now() - p.at < 600_000 ? { id: p.id, grant: p.grant } : null;
+    } catch {
+      return null;
+    }
+  },
+};
+
 /** Sign-in & security › Connected agents. */
 export function Agents() {
   const { data, error, reload } = useApi<List>("/api/account/agents");
   const { confirm, dialog } = useConfirm();
   const [editing, setEditing] = useState<Agent | null>(null);
+  const [left, setLeft] = useState(() => pendingEdit.read());
   const [msg, setMsg] = useState<string | null>(null);
   useEffect(() => {
     document.title = t("ui.doc", "{page} · OwnWing", { page: t("agents.title", "Connected agents") });
   }, []);
+  // back from confirming it's them: the sheet they were on, with what they had chosen
+  const shown = editing ?? (left && data?.agents.find((a) => a.id === left.id)) ?? null;
+  const edit = (a: Agent | null) => {
+    pendingEdit.forget();
+    setLeft(null);
+    setEditing(a);
+  };
 
   async function disconnect(a: Agent) {
     if (!(await confirm({ title: t("agents.revoke.title", "Disconnect “{name}”?", { name: a.name }), message: t("agents.revoke.message", "It stops at once; to use it again, connect it again from the agent."), confirm: t("agents.revoke", "Disconnect"), destructive: true }))) return;
     const r = await call("DELETE", `/api/account/agents/${encodeURIComponent(a.id)}`);
     if (!r.ok) return setMsg(r.error);
-    setEditing(null);
+    edit(null);
     void reload();
   }
 
@@ -248,25 +276,29 @@ export function Agents() {
         {!data && <Row title={<Spinner />} />}
         {data?.agents.length === 0 && <li><div className="row empty">{t("agents.empty", "No agents connected.")}</div></li>}
         {data?.agents.map((a) => (
-          <Row key={a.id} icon={<Chip glyph="code" color="blue" />} title={a.name} sub={`${summary(a, data.apps)} · ${lastSeen(a, data.apps)}`} onClick={() => setEditing(a)} chevron />
+          <Row key={a.id} icon={<Chip glyph="code" color="blue" />} title={a.name} sub={`${summary(a, data.apps)} · ${lastSeen(a, data.apps)}`} onClick={() => edit(a)} chevron />
         ))}
       </Group>
-      {editing && data && <EditSheet agent={editing} apps={data.apps} canAdmin={data.canAdmin} onClose={() => setEditing(null)} onSaved={() => { setEditing(null); void reload(); }} onDisconnect={() => disconnect(editing)} />}
+      {shown && data && <EditSheet key={shown.id} agent={shown} left={left?.grant ?? null} apps={data.apps} canAdmin={data.canAdmin} onClose={() => edit(null)} onSaved={() => { edit(null); void reload(); }} onDisconnect={() => disconnect(shown)} />}
       {dialog}
     </>
   );
 }
 
 /** One agent: where it runs, its last action, what it may do (saved behind a fresh check), disconnect. */
-function EditSheet({ agent, apps, canAdmin, onClose, onSaved, onDisconnect }: { agent: Agent; apps: AgentApp[]; canAdmin: boolean; onClose: () => void; onSaved: () => void; onDisconnect: () => void }) {
-  const [grant, setGrant] = useState<Grant>({ apps: agent.apps, admin: agent.admin });
+function EditSheet({ agent, left, apps, canAdmin, onClose, onSaved, onDisconnect }: { agent: Agent; left: Grant | null; apps: AgentApp[]; canAdmin: boolean; onClose: () => void; onSaved: () => void; onDisconnect: () => void }) {
+  const [grant, setGrant] = useState<Grant>(left ?? { apps: agent.apps, admin: agent.admin });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   async function save() {
     setBusy(true);
     setError(null);
+    pendingEdit.keep(agent.id, grant);
     const r = await call("PATCH", `/api/account/agents/${encodeURIComponent(agent.id)}`, grant);
+    // confirming it's them: the page is leaving, and comes back to this sheet
+    if (!r.ok && r.reauth) return;
+    pendingEdit.forget();
     setBusy(false);
     if (!r.ok) return setError(r.error);
     onSaved();
