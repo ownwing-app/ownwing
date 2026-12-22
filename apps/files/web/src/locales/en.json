@@ -574,5 +574,7 @@
   "files.when.year": "Last 12 months",
   "files.when.yesterday": "Yesterday",
   "files.with_ownwing": "with OwnWing",
-  "files.zip": "ZIP"
+  "files.zip": "ZIP",
+  "language.notice": "{app} isn’t in {language} yet. Showing English.",
+  "language.notice.close": "Dismiss"
 }

@@ -384,11 +384,10 @@ struct AppearancePage: View {
 
 // MARK: - Language
 
-/// The app's language: the iPhone's (iOS's own per-app Language setting) or the OwnWing account's, the
-/// one the web apps speak. The account's own language is chosen here too (OwnWing keeps it).
+/// The one language of every OwnWing app, on this iPhone, Android and the web (OwnWing keeps it with the
+/// account): Automatic, or one of those the apps have, each saying which apps have it.
 struct LanguagePage: View {
     @Environment(AppModel.self) private var app
-    @Environment(\.openURL) private var openURL
     @State private var failed: String?
 
     private var language: OwnWingLanguage { app.language }
@@ -396,35 +395,24 @@ struct LanguagePage: View {
     var body: some View {
         GroupedList {
             Section {
-                choice(.phone, t("ios.settings.language.same_iphone", "Same as iPhone"))
-                choice(.account, t("ios.settings.language.same_account", "Same as my OwnWing account"))
-            } footer: {
-                Text(t("ios.settings.language.footer", "Same as iPhone follows the language you set for OwnWing in iOS Settings. Same as my OwnWing account speaks the language you picked for your account, so this iPhone and the web agree."))
-            }
-            if app.signedIn {
-                Section {
-                    Picker(selection: Binding(get: { accountTag }, set: { setAccount($0) })) {
-                        Text(t("ios.settings.language.automatic", "Automatic")).tag("")
-                        ForEach(I18n.locales, id: \.bcp47) { l in Text(l.name).tag(l.bcp47) }
+                choice(nil, t("ios.settings.language.automatic", "Automatic"))
+                if language.chosen == nil {
+                    Button {
+                        UIApplication.shared.open(URL(string: UIApplication.openSettingsURLString)!)
                     } label: {
-                        Text(t("ios.settings.language.account", "Account language"))
+                        SettingLabel(t("ios.settings.language.open_settings", "iPhone Language Settings"), external: true) { IconChip("gearshape.fill", .gray) }
                     }
-                    .pickerStyle(.navigationLink)
-                } header: {
-                    Text(t("ios.settings.language.account_header", "My OwnWing account"))
-                } footer: {
-                    Text(failed ?? t("ios.settings.language.account_footer", "One language for every OwnWing app, on this iPhone and on the web. Automatic follows each device's own language."))
+                    .foregroundStyle(Palette.label)
                 }
+            } footer: {
+                Text(failed ?? t("ios.settings.language.footer", "For every app, on this iPhone and on the web. Automatic follows each device’s own language."))
             }
             Section {
-                Button {
-                    UIApplication.shared.open(URL(string: UIApplication.openSettingsURLString)!)
-                } label: {
-                    SettingLabel(t("ios.settings.language.open_settings", "iPhone Language Settings"), external: true) { IconChip("gearshape.fill", .gray) }
+                ForEach(LanguageCoverage.offered(app.languageApps, chosen: language.chosen)) { o in
+                    choice(o.language.bcp47, o.language.name, sub: o.summary)
                 }
-                .foregroundStyle(Palette.label)
             } footer: {
-                Text(t("ios.settings.language.open_footer", "iOS lets each app have its own language: Settings › OwnWing › Language."))
+                Text(t("ios.settings.language.more", "An app that doesn’t have your language shows English and says so. More languages can be added to OwnWing."))
             }
         }
         .navigationTitle(t("ios.settings.language", "Language"))
@@ -433,37 +421,36 @@ struct LanguagePage: View {
         .id(language.revision)
     }
 
-    /// The account's language as a picker tag ("" = automatic; a tag the phone doesn't know = automatic).
-    private var accountTag: String {
-        guard let code = I18n.match(language.accountLocale) else { return "" }
-        return I18n.info(code).bcp47
-    }
-
-    private func choice(_ s: OwnWingLanguage.Source, _ label: String) -> some View {
+    private func choice(_ tag: String?, _ label: String, sub: String? = nil) -> some View {
         Button {
+            guard tag != language.chosen else { return }
             Haptics.selection()
-            language.choose(s)
+            choose(tag)
         } label: {
             HStack {
-                Text(label).foregroundStyle(Palette.label)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(label).foregroundStyle(Palette.label)
+                    if let sub { Text(sub).font(.footnote).foregroundStyle(Palette.label2) }
+                }
                 Spacer()
-                if language.source == s {
+                if language.chosen == tag {
                     Image(systemName: "checkmark").font(.body.weight(.semibold)).foregroundStyle(Palette.accentText)
                 }
             }
+            .contentShape(.rect)
         }
-        .accessibilityAddTraits(language.source == s ? .isSelected : [])
+        .accessibilityAddTraits(language.chosen == tag ? .isSelected : [])
     }
 
-    private func setAccount(_ tag: String) {
-        let before = language.accountLocale
+    private func choose(_ tag: String?) {
+        let before = language.chosen
         failed = nil
-        language.accountChanged(tag)
+        app.setLanguage(tag)
         guard !app.devMode else { return }
         Task {
-            do { try await app.ownwingID.setLocale(tag) }
+            do { try await app.ownwingID.setLocale(tag ?? "") }
             catch {
-                language.accountChanged(before)
+                app.setLanguage(before)
                 failed = t("ios.settings.language.failed", "Couldn't change the language. Try again.")
             }
         }

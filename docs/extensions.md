@@ -13,7 +13,7 @@ tools/scripts/agent/checks.sh <id>                       # here recipes: npm ci,
 
 It writes a whole extension from **Pomodoro**, the example in
 [`extensions/pomodoro`](../extensions/pomodoro) (a focus timer: rounds and breaks, the tasks you work
-on, your day against a goal, your streak), with every name changed, its translations and a placeholder icon
+on, your day against a goal, your streak), with every name changed, its strings and a placeholder icon
 ([`tools/scripts/ext-new.py`](../tools/scripts/ext-new.py); `--help` lists `--color`, `--description`, `--order`).
 It is an **adaptive** extension: it describes its screens as data and OwnWing's web, iPhone and
 Android apps draw them with native controls, so it has no web UI code and no iPhone package
@@ -92,6 +92,7 @@ how to show it. `ext new` writes it; this is Pomodoro's:
 | `host`, `service` | Your address (`https://pomodoro.<domain>`), and the container and port the proxy and OwnWing reach inside the stack; you publish no ports. |
 | `auth.redirect`, `auth.postLogout`, `auth.events` | Your sign-in callback, where people land after signing out, and where OwnWing posts signed events (step 4). |
 | `auth.roles`, `presets`, `defaultRoles` | What the owner can give people in your app (with the admin page's label), named sets of them, and what new people get by account kind. |
+| `languages` | What you speak besides English (`["fr", "pt-BR"]`); leave it out for English only. The translation tools write it ([Languages](languages.md#in-your-own-extension)). Someone who chose another language sees your app in English with a short notice. |
 | `launcher` | Your icon, the colour behind it and your place in the launcher. |
 | `storage.perPerson` | A folder of yours inside each person's files: `/users/<username>/Pomodoro` (step 5). |
 | `storage.managed` | `true` when your app names the files in that folder itself (its database records them by path): Files then shows the folder read-only. Default `false`. |
@@ -597,7 +598,7 @@ button they tap (Pomodoro's timer tab and settings have one).
 (`@ownwing/sdk/ui/host`):
 
 ```ts
-const web = webRenderer({ dir: config.webDir, entry: "/api/ui/home", app: { id: "notes", name: "Notes", color: "#8E5BE8" } });
+const web = webRenderer({ dir: config.webDir, entry: "/api/ui/home", app: { id: "notes", name: "Notes", color: "#8E5BE8", languages: manifest.languages } });
 app.get("*", async (c) => (await web.handle(c.req.raw, { person, locale, theme })) ?? c.notFound());   // after your session check
 ```
 

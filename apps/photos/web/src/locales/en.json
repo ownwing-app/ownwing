@@ -1,4 +1,6 @@
 {
+  "language.notice": "{app} isn’t in {language} yet. Showing English.",
+  "language.notice.close": "Dismiss",
   "photos.accent.amber": "Amber",
   "photos.accent.blue": "Blue",
   "photos.accent.emerald": "Emerald",

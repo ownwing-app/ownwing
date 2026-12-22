@@ -9,7 +9,7 @@ let package = Package(
     platforms: [.macOS(.v14)],
     products: [.library(name: "DriveCore", targets: ["DriveCore"])],
     dependencies: [
-        // t(), PKCE and the 54 languages, the same runtime as the iPhone's
+        // t(), PKCE and the languages, the same runtime as the iPhone's
         .package(path: "../../ios/Packages/OwnWingCore"),
     ],
     targets: [

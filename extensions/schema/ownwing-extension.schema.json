@@ -16,6 +16,12 @@
     "name": { "description": "What people see: the launcher, the admin pages, sign-in.", "type": "string", "minLength": 1, "maxLength": 40 },
     "description": { "description": "One line under its name.", "type": "string", "maxLength": 120 },
     "version": { "description": "The extension's own version (semver).", "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([-+][0-9A-Za-z.-]+)?$" },
+    "languages": {
+      "description": "What it speaks besides English, as BCP 47 tags from tools/i18n/locales.json (fr, pt-BR). Absent: English only. For someone who chose another language, OwnWing shows it in English with a notice, and the language list says so. The translation pipeline writes it for an extension with a .agents/i18n.json.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z]{2,3}(-[A-Z][a-z]{3})?(-[A-Z]{2})?$" }
+    },
     "ownwing": {
       "description": "The OwnWing framework versions it works with: space-separated comparators (>=1.0, <2, ^1.0, ~1.2, =1.0.0 or a bare version).",
       "type": "string",

@@ -7,7 +7,8 @@ import { api, ApiError, signIn, signedOut, type AppName, type Me } from "./api";
 import { CalendarApp } from "./calendar/CalendarApp";
 import { RemindersApp } from "./reminders/RemindersApp";
 import { setWeekStart } from "./format";
-import { followAccount, useLocale } from "./i18n";
+import { followAccount, useLocale, speaks, useChosen } from "./i18n";
+import { LanguageNotice } from "./i18n/LanguageNotice";
 import { applyTheme } from "./look";
 import { markBooted } from "./motion";
 import { CantOpen, Leaving, Login } from "./SignIn";
@@ -32,6 +33,7 @@ const override = (): AppName | null => {
 export function App() {
   const [auth, setAuth] = useState<Auth>({ state: "loading" });
   const locale = useLocale();
+  const chosen = useChosen();
   const [wake, setWake] = useState(0);
   useEffect(() => {
     const on = () => document.visibilityState === "visible" && setWake((n) => n + 1);
@@ -73,6 +75,7 @@ export function App() {
   return (
     <>
       {app === "reminders" ? <RemindersApp key={locale} me={auth.me} /> : <CalendarApp key={locale} me={auth.me} />}
+      <LanguageNotice app={app === "reminders" ? "Reminders" : "Calendar"} chosen={chosen} speaks={speaks} />
       <DialogHost />
       <Toaster position="bottom-center" toastOptions={{ className: "toast" }} offset={{ bottom: 24 }} mobileOffset={{ bottom: 96 }} />
     </>

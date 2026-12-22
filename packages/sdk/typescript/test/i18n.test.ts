@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { LOCALES, formatMessage, localeInfo, matchLocale, messageArgs, negotiate, parseAcceptLanguage, translator } from "../src/i18n.js";
+import { LOCALES, formatMessage, languageName, localeInfo, matchLocale, messageArgs, negotiate, parseAcceptLanguage, speaksTags, translator, unspoken } from "../src/i18n.js";
 
 // the cases every runtime and the pipeline share (tools/i18n/tests/icu.json)
 const cases = JSON.parse(readFileSync(new URL("../../../../tools/i18n/tests/icu.json", import.meta.url), "utf8")) as {
@@ -39,6 +39,25 @@ describe("languages", () => {
     expect(negotiate("zh-Hans-CN", header)).toBe("zh_CN");
     expect(negotiate(undefined, header)).toBe("de");
     expect(negotiate(null, ["tlh", "xx"])).toBe("en");
+  });
+
+  it("shows only a language the app speaks: the chosen one or English, else the browser's first", () => {
+    const speaks = (c: string) => ["fr", "de", "ar"].includes(c);
+    expect(negotiate("de-DE", ["fr"], speaks)).toBe("de"); // its fallback
+    expect(negotiate("ja", ["fr"], speaks)).toBe("en"); // never a third language
+    expect(negotiate(null, ["ja", "ar", "fr"], speaks)).toBe("ar");
+    expect(negotiate(null, ["en-CA", "fr"], speaks)).toBe("en");
+    expect(negotiate("en-GB", ["fr"], speaks)).toBe("en");
+  });
+
+  it("names the language the person chose and the app lacks", () => {
+    const speaks = speaksTags(["fr", "zh-Hans-CN"]);
+    expect(unspoken("ja", speaks)?.bcp47).toBe("ja");
+    expect(unspoken("zh-CN", speaks)).toBeNull();
+    expect([unspoken("en-GB", speaks), unspoken(null, speaks), unspoken("fr-CA", speaks)]).toEqual([null, null, null]);
+    expect(unspoken("fr", speaksTags())?.code).toBe("fr"); // no list: English only
+    expect(languageName("fr", "en")).toBe("French");
+    expect(languageName("pt-BR", "en")).toBe("Brazilian Portuguese");
   });
 
   it("a translator: its catalog, else the English; direction and Intl", () => {

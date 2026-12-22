@@ -74,7 +74,9 @@ data class AppAccess(val id: String, val name: String, val detail: String = "", 
 
 /** One app in OwnWing's launcher (`GET /api/apps`): core and extensions, at their public address; `mark` the absolute address of a PNG of an extension's own icon (public), absent when it has none. */
 @Serializable
-data class AppEntry(val id: String, val name: String, val url: String, val icon: String? = null, val color: String? = null, val core: Boolean? = null, val ui: AdaptiveUi? = null, val mark: String? = null) {
+data class AppEntry(val id: String, val name: String, val url: String, val icon: String? = null, val color: String? = null, val core: Boolean? = null, val ui: AdaptiveUi? = null, val mark: String? = null,
+    /** What it speaks besides English, as BCP 47 tags; null: OwnWing doesn't know (packages/contracts/auth/README.md § Languages). */
+    val languages: List<String>? = null) {
     /** OwnWing's own app (not an extension); an older server omits `core`, so the id decides. */
     val isCore: Boolean get() = core ?: isCoreApp(id)
 }

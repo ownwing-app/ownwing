@@ -18,6 +18,7 @@ import app.ownwing.core.ModuleID
 import app.ownwing.core.SearchHit
 import app.ownwing.core.WorkspaceResults
 import app.ownwing.core.WorkspaceSearch
+import app.ownwing.core.appLocale
 import app.ownwing.core.hub
 import app.ownwing.core.search
 import app.ownwing.core.t
@@ -177,11 +178,11 @@ internal fun whenText(i: HubTodayItem, now: Long, zone: ZoneId): String {
     if (i.overdue(now)) return t("android.hub.today.overdue", "Overdue")
     if (i.allDay) return t("android.hub.today.all_day", "All day")
     val ms = i.time ?: return t("android.hub.today.today", "Today")
-    return DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(java.util.Locale.getDefault()).format(Instant.ofEpochMilli(ms).atZone(zone))
+    return DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(appLocale).format(Instant.ofEpochMilli(ms).atZone(zone))
 }
 
 /** The date alone, weekday + month + day in the person's language (`Sunday, December 6`). */
 private fun dateLine(): String {
-    val locale = java.util.Locale.getDefault()
+    val locale = appLocale
     return LocalDateTime.now().format(DateTimeFormatter.ofPattern(android.text.format.DateFormat.getBestDateTimePattern(locale, "EEEEMMMMd"), locale))
 }

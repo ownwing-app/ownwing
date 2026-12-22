@@ -185,13 +185,13 @@ async fn sharing_and_invitations() {
     assert_eq!(s, StatusCode::OK);
 
     // an invitation from Alex's own calendar
-    let (s, inv) = t.req("POST", "/api/events", &t.alex, Some(json!({ "calendar": "alex/calendar", "title": "Lunch", "start": "2026-12-10T17:00:00Z", "end": "2026-12-10T18:00:00Z", "attendees": ["u_samsamsams"] }))).await;
+    let (s, inv) = t.req("POST", "/api/events", &t.alex, Some(json!({ "calendar": "alex/calendar", "title": "Lunch", "start": "2056-12-10T17:00:00Z", "end": "2056-12-10T18:00:00Z", "attendees": ["u_samsamsams"] }))).await;
     assert_eq!(s, StatusCode::OK, "{inv}");
     assert_eq!(inv["attendees"][0]["status"], "needs-action");
     let (_, l) = t.req("GET", "/api/invitations", &t.sam, None).await;
     assert_eq!(l["invitations"][0]["title"], "Lunch");
     assert_eq!(l["invitations"][0]["myStatus"], "needs-action");
-    let (_, v) = t.req("GET", "/api/events?from=2026-12-10T00:00:00Z&to=2026-12-11T00:00:00Z", &t.sam, None).await;
+    let (_, v) = t.req("GET", "/api/events?from=2056-12-10T00:00:00Z&to=2056-12-11T00:00:00Z", &t.sam, None).await;
     assert_eq!(v["events"][0]["title"], "Lunch", "an invitation shows in the invitee's calendar");
     let (s, a) = t.req("POST", &format!("/api/invitations/{}", inv["id"].as_str().unwrap()), &t.sam, Some(json!({ "status": "accepted" }))).await;
     assert_eq!(s, StatusCode::OK, "{a}");
@@ -200,8 +200,8 @@ async fn sharing_and_invitations() {
     let (_, l) = t.req("GET", "/api/invitations", &t.sam, None).await;
     assert!(l["invitations"].as_array().unwrap().is_empty());
     // free/busy: Alex is busy at lunch
-    let (_, fb) = t.req("GET", "/api/freebusy?from=2026-12-10T00:00:00Z&to=2026-12-11T00:00:00Z&people=owner", &t.sam, None).await;
-    assert_eq!(fb["people"][0]["busy"][0]["start"], "2026-12-10T17:00:00Z");
+    let (_, fb) = t.req("GET", "/api/freebusy?from=2056-12-10T00:00:00Z&to=2056-12-11T00:00:00Z&people=owner", &t.sam, None).await;
+    assert_eq!(fb["people"][0]["busy"][0]["start"], "2056-12-10T17:00:00Z");
     assert!(fb["people"][0]["busy"][0].get("title").is_none());
     // Sam can't invite someone who doesn't exist
     let (s, _) = t.req("POST", "/api/events", &t.sam, Some(json!({ "calendar": "sam/calendar", "title": "x", "start": "2026-12-08", "end": "2026-12-09", "allDay": true, "attendees": ["u_nobodyhere"] }))).await;

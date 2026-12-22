@@ -279,7 +279,7 @@ A native Android app (planned: `clients/android/`), the iPhone app's twin: Kotli
   using every app on the web, an iPhone, an Android phone, a Mac and a Windows PC; every check
   green; the open bugs in `tools/agent/status.md` fixed; the stack's known gaps closed
   (`tools/agent/trees/stack.md` § Known gaps).
-- **Every string in the 53 languages**, accessibility (VoiceOver, TalkBack, keyboard, contrast)
+- **Every string through `t()`, in English** (other languages on request, decision 0024), accessibility (VoiceOver, TalkBack, keyboard, contrast)
   and a speed pass on every app, light and dark.
 - **A security review** of the new surface: app passwords, the DAV endpoints, sharing, links, the
   desktop and Android sign-in.

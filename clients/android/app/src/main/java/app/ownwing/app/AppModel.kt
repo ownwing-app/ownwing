@@ -16,6 +16,9 @@ import app.ownwing.core.Account
 import app.ownwing.core.ApiClient
 import app.ownwing.core.ApiError
 import app.ownwing.core.AppEntry
+import app.ownwing.core.I18n
+import app.ownwing.core.LanguageApp
+import app.ownwing.core.LanguageRules
 import app.ownwing.core.isCoreApp
 import app.ownwing.core.ModuleID
 import app.ownwing.core.OwnWingID
@@ -137,52 +140,44 @@ class AppModel(application: Application) : AndroidViewModel(application) {
     /** Where the app is: the hub and what is open on top of it (kept here so a language change rebuilds the screens but keeps the place). */
     val navStack = mutableStateListOf<Screen>(Screen.Hub)
 
-    // --- language: the phone's own, or the OwnWing account's ---
-    /** Bumped when the language in force changes: the root is built again. */
+    // --- language: the account's, one choice for every app on the phones and the web ---
+    /** Bumped when the choice changes: the root is built again. */
     var languageRevision by mutableIntStateOf(0)
         private set
-    /** "phone" or "account". */
-    var languageSource by mutableStateOf(prefs.string(Language.SOURCE) ?: "phone")
-        private set
-    /** The account's language as a BCP 47 tag; "" = automatic. */
-    var accountLocale by mutableStateOf(prefs.string(Language.ACCOUNT) ?: "")
+    /** The account's language as a BCP 47 tag; "" is Automatic (the phone's own). */
+    var language by mutableStateOf(prefs.string(Language.KEY) ?: "")
         private set
 
-    /** The language in force, as a BCP 47 tag. */
-    fun ioLocale(): String = app.ownwing.core.I18n.locale
-
-    private fun applyLanguage() {
+    /** What OwnWing answers for the account's language (every account view). */
+    fun useLanguage(tag: String?) {
+        val next = LanguageRules.match(tag)?.tag.orEmpty()
+        if (next == language) return
+        language = next
+        prefs.set(Language.KEY, next)
         Language.load(getApplication(), prefs)
+        // an extension's screens are asked for again in the new language
+        for (e in adaptiveExtensions.values) e.restart()
+        adaptiveExtensions.clear()
         languageRevision++
     }
 
-    fun chooseLanguageSource(source: String) {
-        if (source == languageSource) return
-        languageSource = source
-        prefs.set(Language.SOURCE, source)
-        applyLanguage()
-    }
-
-    /** What OwnWing answers for the account's language (every account view); changes the app only when it follows the account. */
-    fun accountLanguageChanged(tag: String?) {
-        val t = tag ?: ""
-        if (t == accountLocale) return
-        accountLocale = t
-        prefs.set(Language.ACCOUNT, t)
-        if (languageSource == "account") applyLanguage()
-    }
-
-    /** Settings › Language › Account language: here at once, then at OwnWing (undone when it refuses). */
-    suspend fun setAccountLanguage(tag: String) {
-        val before = accountLocale
-        accountLanguageChanged(tag)
+    /** Settings › Language: here at once, then at OwnWing (undone when it refuses). */
+    suspend fun chooseLanguage(tag: String) {
+        val before = language
+        useLanguage(tag)
         try {
             ownwingID.setLocale(tag)
         } catch (e: Exception) {
-            accountLanguageChanged(before)
+            useLanguage(before)
             throw e
         }
     }
+
+    /** What each app speaks, for the language list: this app (every core app in it), then each extension OwnWing lists with its languages. */
+    val languageApps: List<LanguageApp>
+        get() = listOf(LanguageApp("OwnWing") { it in I18n.spoken }) +
+            directory.filter { !it.isCore }.mapNotNull { e -> e.languages?.let { LanguageApp(e.name, LanguageRules.speaksTags(it)) } }
+
     /** A module's server and credential, for what works across the apps (search, the hub's cards, step-up). */
     fun client(m: ModuleID): ApiClient = clients.getValue(m)
     /** Who the step-up key belongs to on this phone: the signed-in username. */
@@ -329,7 +324,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
             val a = ownwingID.account()
             account = a
             person = a.user
-            accountLanguageChanged(a.locale)
+            useLanguage(a.locale)
             a.user?.let { accounts.remember(SavedAccount(it.username, it.name, it.sub)) }
             prefs.set(PERSON, a.user?.let { OwnWingJson.encodeToString(Person.serializer(), it) })
             discoverApps()
@@ -434,6 +429,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
         prefs.set(PERSON, null)
         directory = emptyList()
         prefs.set(DIRECTORY, null)
+        useLanguage(null)
         if (leaving != null) {
             accounts.forget(leaving)
             stepUpKey.delete(leaving)
@@ -495,6 +491,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
         ownwingID.forgetAccess()
         signedIn = ownwingID.isSignedIn
         person = prefs.string(PERSON)?.let { runCatching { OwnWingJson.decodeFromString<Person>(it) }.getOrNull() }
+        useLanguage(prefs.string(Language.KEY))
         directory = prefs.string(DIRECTORY)?.let { runCatching { OwnWingJson.decodeFromString<List<AppEntry>>(it) }.getOrNull() } ?: emptyList()
         account = null
         connected.clear()

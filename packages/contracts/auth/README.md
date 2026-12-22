@@ -286,19 +286,27 @@ iPhone's modules follow `ownwing.appearance` and set no colour scheme of their o
 ## Languages, for every app
 
 One language per person for the whole suite (2026-12-01), set in OwnWing (web: Settings › General ›
-Language, Automatic first, then each language by its own name). Kept as a BCP 47 tag from `tools/i18n/locales.json`
-(Nextcloud's 53 languages and English: `fr`, `de-DE`, `zh-Hans-CN`, …); none = automatic.
+Language on each client: Automatic first, then the languages at least one app has, each by its own name
+with the apps that have it). Kept as a BCP 47 tag from `tools/i18n/locales.json` (the languages OwnWing
+knows: `fr`, `de-DE`, `zh-Hans-CN`, …); none = automatic. Decision 0024.
 
 - Tokens carry it as the standard OIDC `locale` claim, **only when the person picked one**; so does
-  `/oauth/userinfo`. Absent = automatic: a web app follows the browser's `Accept-Language`, the iPhone
+  `/oauth/userinfo`. Absent = automatic: a web app follows the browser's `Accept-Language`, a phone
   its own language.
 - `GET /api/prefs → {theme, locale}`, `PUT /api/prefs {theme?, locale?}` (at least one; `locale`
   a tag from the list or `""` for automatic, anything else 400). `/api/me` and `/api/account` carry
   `locale` (null = automatic).
 - Every change sends one `prefs` event with both `theme` and `locale` (`""` = automatic).
-- An app picks its language: the session's `locale` (from the claim or the last `prefs` event), then
-  `Accept-Language`, then English (`negotiate` in `@ownwing/sdk/i18n` and `ownwing::i18n`). Its words
+- An app picks among the languages it speaks (`negotiate` in `@ownwing/sdk/i18n`, `Messages::negotiate` in
+  `ownwing::i18n`): the session's `locale` (from the claim or the last `prefs` event), or the one it falls
+  back to (`de-DE` → `de`), else English, never a third language; no `locale`: the first of
+  `Accept-Language` it speaks, else English. Chosen but not spoken: its pages carry the notice "Sample Notes
+  isn't in French yet. Showing English." (`unspoken` says when). Its words
   come from its catalogs (the ownwing-i18n skill); dates and numbers from `Intl` / Foundation.
+- What each app speaks besides English is `languages` on every app of `/api/apps`, `/api/me` and
+  `/api/account`: BCP 47 tags, `[]` for English only, absent when OwnWing doesn't know (an application
+  an admin registered). A core app's come from its catalogs (`apps/auth/server/src/languages.json`, written by
+  `i18n build`), an extension's from its manifest's `languages`.
 
 ## Policies, two-step codes, sessions
 
@@ -647,7 +655,7 @@ iPhone's hub (`tools/agent/design/extensions.md`). Sample: `apps.json`.
 
 ```
 GET https://<id host>/api/apps        the browser session cookie, or Authorization: Bearer <the phone's access token>
-  → {ok, data:{apps:[{id, name, url, icon, color, core, ui?, mark?}]}}
+  → {ok, data:{apps:[{id, name, url, icon, color, core, languages?, ui?, mark?}]}}
   → 401 {ok:false, error}             not signed in
 ```
 
@@ -657,7 +665,7 @@ GET https://<id host>/api/apps        the browser session cookie, or Authorizati
   apps; an extension's manifest icon, which OwnWing serves at `/icons/ext/<id>.svg`; `app.svg`
   for others; or one an admin set), `color` its launcher colour `#RRGGBB` (an extension's
   `launcher.color`), `core` true for OwnWing's own apps, false for an extension (Home shows OwnWing's
-  first). `mark`, only on an extension with its own manifest icon (and no icon an admin set): the
+  first), `languages` what it speaks besides English (§ Languages). `mark`, only on an extension with its own manifest icon (and no icon an admin set): the
   absolute address of that icon as a 192 px PNG (`/icons/ext/<id>.png`, public), for the phones, which
   draw no SVG; without it they draw the app's first letter on `color` (Home, the same on the web). A client reading an older server (no `core`) treats photos,
   files, notes, calendar, reminders and contacts as core. `ui`, only on an extension whose

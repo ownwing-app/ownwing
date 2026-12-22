@@ -1,4 +1,6 @@
 {
+  "language.notice": "{app} isn’t in {language} yet. Showing English.",
+  "language.notice.close": "Dismiss",
   "notes.account": "Your account",
   "notes.account.named": "Your account: {name}",
   "notes.action.delete_folder": "Delete folder",

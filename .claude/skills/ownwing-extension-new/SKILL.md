@@ -24,7 +24,7 @@ OwnWing id and leaves nothing behind when it fails. `./ownwing ext new --help` l
   drawn natively by the web, iPhone and Android apps; the web renderer is OwnWing's prebuilt one, served at its
   root (`@ownwing/sdk/ui/host`; `npm run web`, the Dockerfile's `web` stage), so it has **no web UI code and no
   iPhone package**. Also: sign-in with OwnWing, one role (`use`), events, per-person storage, its words in
-  54 languages where they are shared, the phone's sign-in (`POST /api/auth/phone`, a bearer session), a JSON API
+  `t()` strings in English, the phone's sign-in (`POST /api/auth/phone`, a bearer session), a JSON API
   (`/api/state`, `/api/timer/…`, `/api/tasks`) the screens read, tabs, charts, an ambient idle screen, an accessory
   bar (`ui.accessory`), a live activity with alerts and controls (`ui.live`, `src/live.ts`), an MCP server,
   `GET /api/search` for OwnWing's Home search (manifest `search`), a notification when a round ends (manifest
@@ -76,7 +76,8 @@ OwnWing id and leaves nothing behind when it fails. `./ownwing ext new --help` l
 3. **The icon**: draw its own with `ownwing-icons` (icon.svg, and the same in the module's
    `AppMark.Kind`); keep `launcher.color` its tile colour.
 4. **The words**: write `t("<id_with_underscores>.<what>", "English")`, run
-   `tools/scripts/i18n/i18n extract` (it reads `.agents/i18n.json`), translate with `ownwing-i18n`.
+   `tools/scripts/i18n/i18n extract` (it reads `.agents/i18n.json`). English is enough: `extract` writes a catalog, and the
+   manifest's `languages`, only for a language its words are 80 % translated into (`ownwing-i18n`).
 5. **Its listing**, unasked, once its screens are real: `ownwing-app-listing` writes `store/listing.json`
    (the descriptions, what's new, the category, 4–8 captioned shots on the web, iPhone and Android) and makes the
    feature graphic and screenshots, light and dark, from its demo data (`extensions/<id>/scripts/demo-data.mjs`: give it data that

@@ -5,6 +5,7 @@
 //   t("signin.title", "Sign in to OwnWing")
 // Which language: the account's (once signed in, from /api/me), remembered in this browser so the
 // sign-in page speaks it too; else the browser's languages; else English.
+import { useSyncExternalStore } from "react";
 import { negotiate, translator, type Catalog, type Translator, type Vars } from "./runtime";
 
 export { LOCALES, localeInfo, type LocaleInfo } from "./runtime";
@@ -46,7 +47,9 @@ async function apply(code: string) {
   for (const f of listeners) f();
 }
 
-const wanted = (tag: string | null) => negotiate(tag, navigator.languages);
+/** Which languages this app speaks besides English: the catalogs it has. */
+export const speaks = (code: string) => `../locales/${code}.json` in catalogs;
+const wanted = (tag: string | null) => negotiate(tag, navigator.languages, speaks);
 
 /** Before the first render: this browser's choice, else its languages. */
 export function initI18n(): Promise<void> {
@@ -58,6 +61,7 @@ export async function setLocale(tag: string | null) {
   store(tag);
   const code = wanted(tag);
   if (code !== current.locale) await apply(code);
+  else for (const f of [...listeners]) f(); // the same words, another choice: LanguageNotice follows it
 }
 
 /** The account's language (from /api/me) wins over this browser's copy. */
@@ -69,5 +73,12 @@ export function followAccount(tag: string | null | undefined) {
 /** Called after the language changed (main.tsx renders the page again). */
 export function onLocaleChange(f: () => void) {
   listeners.add(f);
-  return () => listeners.delete(f);
+  return () => {
+    listeners.delete(f);
+  };
+}
+
+/** React: the language the person chose (a BCP 47 tag; null = automatic), spoken here or not. */
+export function useChosen(): string | null {
+  return useSyncExternalStore(onLocaleChange, storedLocale);
 }

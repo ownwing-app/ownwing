@@ -1305,7 +1305,7 @@ async fn the_error_page_speaks_the_persons_language() {
     let fr = page(Some("fr-CA,fr;q=0.9,en;q=0.5"), None).await;
     assert!(fr.contains(r#"<html lang="fr" dir="ltr">"#) && fr.contains("Cette connexion a expiré"), "{fr}");
     let ar = page(Some("ar"), None).await;
-    assert!(ar.contains(r#"lang="ar" dir="rtl""#) && ar.contains("This sign-in expired"), "no Arabic catalog yet: the English shows");
+    assert!(ar.contains(r#"lang="en" dir="ltr""#) && ar.contains("This sign-in expired"), "no Arabic catalog: an English page, left to right");
     let en = page(None, None).await;
     assert!(en.contains(r#"lang="en" dir="ltr""#) && en.contains("This sign-in expired"));
     // the person's own language (their session's) comes before the browser's

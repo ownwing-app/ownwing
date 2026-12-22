@@ -2,6 +2,7 @@ package app.ownwing.files
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import app.ownwing.core.appLocale
 
 // Files' shapes (packages/contracts/files/README.md), as the iPhone's FilesCore reads them.
 
@@ -147,7 +148,7 @@ object FilesOrder {
 
 /** Sizes as people read them, in the phone's language (1 kB = 1000 bytes, like the web). */
 object FilesFormat {
-    fun size(bytes: Long, locale: java.util.Locale = java.util.Locale.getDefault()): String {
+    fun size(bytes: Long, locale: java.util.Locale = appLocale): String {
         if (bytes < 1000) return "$bytes B"
         val units = listOf("kB", "MB", "GB", "TB", "PB")
         var v = bytes / 1000.0

@@ -411,7 +411,7 @@ struct SettingsScreen: View {
                 .accessibilityIdentifier("settings.health")
             }
             NavigationLink(value: SettingsPage.language) {
-                SettingLabel(t("ios.settings.language", "Language"), value: app.language.current.name) { IconChip("globe", .teal) }
+                SettingLabel(t("ios.settings.language", "Language"), value: app.language.summary) { IconChip("globe", .teal) }
             }
             Toggle(isOn: Binding(get: { motion == "full" && !systemReduced }, set: { motion = $0 ? "full" : "reduced" })) {
                 SettingLabel(t("ios.settings.animations", "Animations")) { IconChip("sparkles", .purple) }

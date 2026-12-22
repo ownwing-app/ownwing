@@ -96,10 +96,10 @@ object HubShots {
     private fun Rtl(on: Boolean, content: @Composable () -> Unit) =
         CompositionLocalProvider(LocalLayoutDirection provides if (on) LayoutDirection.Rtl else LayoutDirection.Ltr, content = content)
 
+    /** The Arabic these pictures draw, a fixture of their own: no language has to ship for a right-to-left screen to be seen. */
     private fun arabic(on: Boolean) {
         I18n.catalog = if (on) {
-            val f = File("src/main/assets/locales/ar.json")
-            if (f.exists()) OwnWingJson.decodeFromString<Map<String, String>>(f.readText()) else emptyMap()
+            OwnWingJson.decodeFromString<Map<String, String>>(File("src/test/resources/hub-arabic.json").readText())
         } else emptyMap()
     }
 

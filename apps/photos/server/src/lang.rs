@@ -15,7 +15,7 @@ use axum::{
 };
 
 use crate::api::AppState;
-use crate::i18n::{Arg, accept_language, negotiate};
+use crate::i18n::{Arg, accept_language};
 
 /// A library on its own: the owner's language, a BCP 47 tag (None: automatic).
 static ACCOUNT: RwLock<Option<String>> = RwLock::new(None);
@@ -47,7 +47,7 @@ pub fn t(id: &str, english: &str, args: &[(&str, Arg)]) -> String {
 
 /// The language for a request with these headers and this person's own choice (a BCP 47 tag, if any).
 pub fn pick(h: &axum::http::HeaderMap, own: Option<&str>) -> &'static str {
-    negotiate(&[own], &accept_language(h.get(header::ACCEPT_LANGUAGE).and_then(|v| v.to_str().ok()).unwrap_or("")))
+    crate::page::messages().negotiate(own, &accept_language(h.get(header::ACCEPT_LANGUAGE).and_then(|v| v.to_str().ok()).unwrap_or("")))
 }
 
 /// Run `f` answering in `code` (the gateway scopes `answer` this way; the library uses `layer`).
@@ -68,7 +68,7 @@ pub async fn layer(State(st): State<AppState>, req: Request, next: Next) -> Resp
         }
     };
     let asked = accept_language(h.get(header::ACCEPT_LANGUAGE).and_then(|v| v.to_str().ok()).unwrap_or(""));
-    let code = negotiate(&[own.as_deref()], &asked);
+    let code = crate::page::messages().negotiate(own.as_deref(), &asked);
     LANG.scope(code, next.run(req)).await
 }
 

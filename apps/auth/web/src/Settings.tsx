@@ -15,7 +15,8 @@ import { Agents } from "./Agents";
 import { Server } from "./Server";
 import { MobileTop, SideColumn, TabBar, TopBar, useSidebarKey } from "./shell";
 import type { Section } from "./places";
-import { followAccount } from "./i18n";
+import { followAccount, speaks, useChosen } from "./i18n";
+import { LanguageNotice } from "./i18n/LanguageNotice";
 import { LanguagePage } from "./i18n/LanguageSetting";
 
 /** What a page needs from the frame. */
@@ -27,6 +28,7 @@ export type PaneProps = { me: Me; reload: () => Promise<void> };
 export function Settings() {
   const { me, error, reload } = useMe();
   const { path, query } = useLocation();
+  const chosen = useChosen();
   useSidebarKey();
   // the unread count and this computer's alerts: one poller while a page is open (alerts.ts)
   const signedIn = !!me?.user;
@@ -57,6 +59,7 @@ export function Settings() {
         </div>
       </main>
       <TabBar me={me} section={section} />
+      <LanguageNotice app="OwnWing" chosen={chosen} speaks={speaks} />
     </>
   );
 }

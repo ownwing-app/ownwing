@@ -111,7 +111,7 @@ export function coreText(english: string): string {
 }
 
 /** An app this person may open, and what they may do in it. */
-export type AppAccess = { id: AppId; name: string; detail: string; url: string; scopes: string[]; /** one of OwnWing's own apps (else an extension) */ core?: boolean; /** its launcher colour (`#RRGGBB`) */ color?: string };
+export type AppAccess = { id: AppId; name: string; detail: string; url: string; scopes: string[]; /** one of OwnWing's own apps (else an extension) */ core?: boolean; /** its launcher colour (`#RRGGBB`) */ color?: string; /** what it speaks besides English (BCP 47 tags); absent: OwnWing doesn't know */ languages?: string[] };
 export type Me = { signedIn: boolean; authTime?: number; amr?: string; hasPasskeys: boolean; setupNeeded?: boolean; user?: User; apps?: AppAccess[]; admin?: boolean; theme?: "system" | "light" | "dark"; locale?: string | null; mfa?: boolean; sites?: { id: string; name: string; url: string }[] };
 
 /** A sign-in flow's current challenge (`POST /api/flows/<slug>`, the server's `flows.rs`). */

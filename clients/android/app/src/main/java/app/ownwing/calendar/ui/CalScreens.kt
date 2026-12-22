@@ -1,5 +1,6 @@
 package app.ownwing.calendar.ui
 
+import app.ownwing.core.appLocale
 import app.ownwing.ui.OwnWingSwitch
 import app.ownwing.ui.PlainIcon
 import app.ownwing.ui.extended
@@ -328,7 +329,7 @@ fun RepeatEditor(state: CalRepeatState, start: LocalDate, pickers: app.ownwing.u
 
 private fun dayName(code: String): String {
     val d = when (code) { "MO" -> java.time.DayOfWeek.MONDAY; "TU" -> java.time.DayOfWeek.TUESDAY; "WE" -> java.time.DayOfWeek.WEDNESDAY; "TH" -> java.time.DayOfWeek.THURSDAY; "FR" -> java.time.DayOfWeek.FRIDAY; "SA" -> java.time.DayOfWeek.SATURDAY; else -> java.time.DayOfWeek.SUNDAY }
-    return d.getDisplayName(java.time.format.TextStyle.NARROW, java.util.Locale.getDefault())
+    return d.getDisplayName(java.time.format.TextStyle.NARROW, appLocale)
 }
 
 // --- calendars ---
@@ -521,5 +522,5 @@ internal fun CalendarSettingsScreen(model: CalendarModel, go: CalGo) {
     }
 }
 
-private fun dayLong(d: java.time.DayOfWeek) = d.getDisplayName(java.time.format.TextStyle.FULL, java.util.Locale.getDefault())
+private fun dayLong(d: java.time.DayOfWeek) = d.getDisplayName(java.time.format.TextStyle.FULL, appLocale)
 

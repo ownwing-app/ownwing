@@ -18,6 +18,8 @@ public final class AdaptiveModule {
     public let accessory: String?
     /// the path of the live document (`ui.live`, revision 4): the activity shown outside the app and its alerts (§ 2.2)
     public let live: String?
+    /// the languages it speaks besides English (`languages` in `/api/apps`): its screens are in the person's, or in English
+    public let languages: [String]
     /// a screen to open on top of the entry the next time the module is drawn (a tap on its live activity or alert)
     public private(set) var pendingOpen: String?
     public let client: APIClient
@@ -28,12 +30,12 @@ public final class AdaptiveModule {
 
     /// `person`: whose offline screens these are (the account's `sub`); `renew` trades a fresh OwnWing
     /// token for a new session (the app gives it), true when it worked.
-    public init(appID: String, name: String, color: Color?, entry: String, accessory: String? = nil, live: String? = nil, client: APIClient, person: String, cacheRoot: URL? = AdaptiveModule.defaultCacheRoot, transport: AdaptiveTransport? = nil, stepUp: (@Sendable (String) async throws -> String)? = nil, renew: @escaping @Sendable () async -> Bool) {
-        self.appID = appID; self.name = name; self.color = color; self.entry = entry; self.accessory = accessory; self.live = live; self.client = client; self.person = person; self.cacheRoot = cacheRoot
-        let transport = transport ?? ClientTransport(client: client, renew: renew)
+    public init(appID: String, name: String, color: Color?, entry: String, accessory: String? = nil, live: String? = nil, languages: [String] = [], client: APIClient, person: String, cacheRoot: URL? = AdaptiveModule.defaultCacheRoot, transport: AdaptiveTransport? = nil, stepUp: (@Sendable (String) async throws -> String)? = nil, renew: @escaping @Sendable () async -> Bool) {
+        self.appID = appID; self.name = name; self.color = color; self.entry = entry; self.accessory = accessory; self.live = live; self.languages = languages; self.client = client; self.person = person; self.cacheRoot = cacheRoot
+        let transport = transport ?? ClientTransport(client: client, languages: languages, renew: renew)
         let cache = cacheRoot.map { UIScreenCache(root: $0, person: person, ext: appID) }
         let persist = cacheRoot.map { UIPersistStore(root: $0, person: person, ext: appID) }
-        context = AdaptiveContext(appID: appID, appName: name, accent: color ?? Palette.accent, transport: transport, cache: cache, persist: persist, stepUp: stepUp ?? { reason in
+        context = AdaptiveContext(appID: appID, appName: name, accent: color ?? Palette.accent, languages: languages, transport: transport, cache: cache, persist: persist, stepUp: stepUp ?? { reason in
             try await OwnWingStepUp.token(for: ModuleID(rawValue: appID), reason: reason)
         })
         context.unauthorized = { [weak self] in self?.unauthorized = true }

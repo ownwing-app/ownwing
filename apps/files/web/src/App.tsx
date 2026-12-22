@@ -16,7 +16,8 @@ import { listen, useStoreVersion } from "./store";
 import { clipboard, dialog, here } from "./ui";
 import { UploadTray } from "./UploadTray";
 import { enqueue, fromDrop } from "./uploads";
-import { followAccount, t, useLocale } from "./i18n";
+import { followAccount, t, useLocale, speaks, useChosen } from "./i18n";
+import { LanguageNotice } from "./i18n/LanguageNotice";
 import { Viewer } from "./Viewer";
 import { FolderPage } from "./pages/FolderPage";
 import { Home } from "./pages/Home";
@@ -84,6 +85,7 @@ export function App() {
 }
 
 function Signed({ me }: { me: Me }) {
+  const chosen = useChosen();
   const path = useLocation();
   const route = path.split("?")[0];
   const { view, setView } = useLook();
@@ -120,6 +122,7 @@ function Signed({ me }: { me: Me }) {
       <MobileTop me={me} />
       <main className="page-area">{page}</main>
       <TabBar />
+      <LanguageNotice app="Files" chosen={chosen} speaks={speaks} />
       <UploadInputs />
       <UploadTray />
       <DetailsPane />

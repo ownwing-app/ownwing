@@ -3,7 +3,7 @@
   "data": {
     "deviceId": "abc",
     "user": { "sub": "u_abcdefgh23", "username": "sam", "name": "Sam", "kind": "member" },
-    "apps": [ { "id": "photos", "name": "Photos", "detail": "Photos and videos", "url": "https://photos.example.com", "scopes": ["library", "purge", "links", "shared"], "core": true, "color": "#F4CE23" } ],
+    "apps": [ { "id": "photos", "name": "Photos", "detail": "Photos and videos", "url": "https://photos.example.com", "scopes": ["library", "purge", "links", "shared"], "core": true, "color": "#F4CE23", "languages": ["fr", "pt-BR"] } ],
     "admin": false,
     "mfa": false,
     "locale": "fr",

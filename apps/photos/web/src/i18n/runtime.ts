@@ -76,7 +76,8 @@ const TABLE: readonly (readonly [string, string, string, Dir, string, string])[]
 ];
 // </locales>
 
-/** Every language OwnWing speaks, English first (the source), as tools/i18n/locales.json lists them. */
+/** Every language OwnWing knows (its name, direction, plural forms), English first, as tools/i18n/locales.json
+ * lists them. Which of them an app speaks is another matter: the catalogs it has. */
 export const LOCALES: readonly LocaleInfo[] = TABLE.map(([code, bcp47, name, dir, fallback, aliases]) => ({
   code, bcp47, name, dir, fallback: fallback || undefined, aliases: aliases ? aliases.split(" ") : [],
 }));
@@ -120,14 +121,43 @@ export function parseAcceptLanguage(header: string | null | undefined): string[]
     .map((x) => x.tag);
 }
 
-/** The first supported language among the preferences, in order (the OwnWing `locale` claim or
- * a cookie, then the browser's or the phone's languages), else English. */
-export function negotiate(...prefs: (string | readonly string[] | null | undefined)[]): string {
-  for (const p of prefs.flat()) {
-    const hit = matchLocale(p);
-    if (hit) return hit;
+/** Which languages an app speaks besides English, by code: the catalogs it has. */
+export type Speaks = (code: string) => boolean;
+
+/** The same from a list of BCP 47 tags (an extension manifest's `languages`). */
+export const speaksTags = (tags: readonly string[] = []): Speaks => (code) => tags.includes(localeInfo(code).bcp47);
+
+/** A language, else the one it falls back to (`de_DE` → `de`), else English: the first the app speaks. */
+function nearest(code: string, speaks: Speaks): string {
+  for (let c: string | undefined = code; c && c !== SOURCE_LOCALE; c = localeInfo(c).fallback) if (speaks(c)) return c;
+  return SOURCE_LOCALE;
+}
+
+/** The language to show. `chosen`: the person's own (the OwnWing `locale` claim, a BCP 47 tag): that one, or
+ * English when the app doesn't speak it, never a third. None chosen (Automatic): the first of
+ * `asked` (the browser's or the phone's languages) the app speaks, else English. */
+export function negotiate(chosen: string | null | undefined, asked: readonly string[] = [], speaks: Speaks = () => true): string {
+  const own = matchLocale(chosen);
+  if (own) return nearest(own, speaks);
+  for (const tag of asked) {
+    const code = matchLocale(tag);
+    if (!code) continue;
+    const near = nearest(code, speaks);
+    if (near !== SOURCE_LOCALE || code.startsWith("en")) return near;
   }
   return SOURCE_LOCALE;
+}
+
+/** The language the person chose and this app doesn't speak (it shows English and says so), or null.
+ * Automatic is no choice, and a kind of English is served by English. */
+export function unspoken(chosen: string | null | undefined, speaks: Speaks): LocaleInfo | null {
+  const own = matchLocale(chosen);
+  return own && !own.startsWith("en") && nearest(own, speaks) === SOURCE_LOCALE ? localeInfo(own) : null;
+}
+
+/** A language's name in another: `languageName("fr", "en")` is "French". */
+export function languageName(tag: string, inLang: string): string {
+  return new Intl.DisplayNames([inLang], { type: "language" }).of(tag) ?? localeInfo(matchLocale(tag)).name;
 }
 
 export type Translator = {

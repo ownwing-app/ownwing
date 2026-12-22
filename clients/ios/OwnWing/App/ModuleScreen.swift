@@ -27,7 +27,9 @@ struct ModuleScreen: View {
                 case .calendar: CalendarApp(model: app.calendar)
                 case .reminders: RemindersApp(model: app.reminders)
                 case .contacts: ContactsApp(model: app.contacts)
-                default: app.extensions[module]?.rootView() ?? app.adaptive[module]?.rootView()
+                default:
+                    (app.extensions[module]?.rootView() ?? app.adaptive[module]?.rootView())
+                        .modifier(ExtensionLanguage(app: app.directory.first { $0.id == module.rawValue }))
                 }
             } else {
                 NavigationStack {
@@ -86,6 +88,18 @@ struct ModuleScreen: View {
         case .reminders: return app.reminders.unauthorized
         case .contacts: return app.contacts.unauthorized
         default: return app.extensions[module]?.unauthorized ?? app.adaptive[module]?.unauthorized ?? false
+        }
+    }
+}
+
+/// An extension that doesn't speak the chosen language says so, over its own screens.
+struct ExtensionLanguage: ViewModifier {
+    let app: OwnWingID.AppEntry?
+    func body(content: Content) -> some View {
+        if let app, let tags = app.languages {
+            content.languageNotice(id: app.id, app: app.name, bottom: 92, speaks: I18n.speaksTags(tags))
+        } else {
+            content
         }
     }
 }

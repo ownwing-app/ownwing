@@ -8,7 +8,8 @@
         "url": "https://photos.example.com",
         "icon": "https://ownwing.example.com/icons/photos.svg",
         "color": "#F4CE23",
-        "core": true
+        "core": true,
+        "languages": ["fr", "pt-BR"]
       },
       {
         "id": "sample-notes",
@@ -23,6 +24,7 @@
           "live": "/api/live"
         },
         "mark": "https://ownwing.example.com/icons/ext/sample-notes.png",
+        "languages": ["fr"],
         "health": {
           "path": "/api/health",
           "read": [

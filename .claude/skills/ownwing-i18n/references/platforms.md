@@ -9,14 +9,14 @@ Every runtime speaks the same ICU messages and CLDR plurals and passes `tools/i1
 `@ownwing/sdk/i18n` (`packages/sdk/typescript/src/i18n.ts`: ICU messages, `negotiate`, `LOCALES`, Intl
 helpers). Give the app `runtime` → `src/i18n/runtime.ts` in `tools/i18n/apps.json` when its Docker build
 can't reach `packages/sdk/`. A small `src/i18n/index.ts` like `apps/auth/web/src/i18n/index.ts`:
-`import.meta.glob` lazy catalogs, `<html lang dir>`, `initI18n()` before the first render,
-`followAccount()` from `/api/me`'s `locale`.
+`import.meta.glob` lazy catalogs (the ones there are what the app `speaks`), `<html lang dir>`, `initI18n()`
+before the first render, `followAccount()` from `/api/me`'s `locale`, `<LanguageNotice>` in the frame.
 
 ## Node, server-rendered (Pomodoro, extensions)
 
 `@ownwing/sdk/i18n`; catalogs bundled by esbuild through `` import(`./locales/${code}.json`) ``
-(`extensions/pomodoro/src/i18n.ts`). The session keeps the claim's `locale`, a `prefs` event updates
-it, else `Accept-Language`.
+(`extensions/pomodoro/src/i18n.ts`), chosen with `speaksTags(manifest.languages)`. The session keeps the
+claim's `locale`, a `prefs` event updates it, else `Accept-Language`.
 
 ## Next.js (an extension's)
 
@@ -29,7 +29,7 @@ next-intl would add its own message loader, request config and plugin for what i
 ## Rust pages (OwnWing's own, Photos, Files)
 
 `ownwing::i18n` (`packages/sdk/rust/src/i18n.rs`): `Messages::load(dir)`,
-`negotiate(&[claim], &accept_language(h))`,
+`messages.negotiate(claim, &accept_language(h))` (among the languages it loaded),
 `translator(code).t("id", "English", &[("n", 3.into())])`. The core apps don't use the SDK yet, so
 give the app `"runtime": "<crate>/src/i18n.rs"` in `tools/i18n/apps.json` (a `.rs` path gets a copy of
 `packages/sdk/rust/src/i18n.rs`, kept by `build`; declare it `#[allow(dead_code)] mod i18n;`). OwnWing's
@@ -55,21 +55,31 @@ task-local, so a plain `t("err.x", "English", &[])` works in any handler (catalo
   `ios.files`); an extension's module uses its own prefix in its own catalog.
 - Catalogs: `clients/ios/OwnWing/Resources/Locales/<code>.json` (written by `build`, bundled as a folder
   reference by `clients/ios/project.yml`, loaded from `Bundle.main` by `I18n.catalogLoader`).
-- The language is the phone's by default: `Bundle.main.preferredLocalizations` then
-  `Locale.preferredLanguages`, negotiated against the 54 (`I18n.negotiate`), so iOS's per-app
-  Language setting works: `CFBundleLocalizations` in `clients/ios/project.yml` lists every `bcp47` (`build`
-  writes that block).
+- The language is the account's, else (Automatic) the phone's: `Bundle.main.preferredLocalizations` then
+  `Locale.preferredLanguages`, among the catalogs in the bundle (`I18n.negotiate`, `I18n.speaks`), so iOS's
+  per-app Language setting works: `CFBundleLocalizations` in `clients/ios/project.yml` lists the ones the
+  app speaks (`build` writes that block).
 - Right to left follows SwiftUI's layout direction; use `.leading`/`.trailing` and
   `chevron.forward`/`.backward`. Dates, sizes and numbers: Foundation with `I18n.locale` (a
   `Locale`), never inside a message.
-- `t` caches the language: `I18n.use(code)` pins one and clears the cache. Settings › General ›
-  Language (`OwnWingLanguage`, `clients/ios/OwnWing/App/Language.swift`) opts in to the account's `locale`
-  ("Same as my OwnWing account", UserDefaults `ownwing.language.source`; automatic on the account =
-  the phone's): it calls `I18n.use` and `RootView` rebuilds itself once Settings closes (no
-  relaunch), with `\.locale` and `\.layoutDirection` set at the root so right to left mirrors even
-  on an English phone. A screen that must change at once reads `app.language.revision`.
-  Extensions' `t()` follows for free.
+- `t` caches the language: `I18n.use(tag)` sets the chosen one and clears the cache. `AppModel.setLanguage`
+  keeps the account's `locale` per account and gives it to `OwnWingLanguage` (`clients/ios/OwnWing/App/Language.swift`);
+  `RootView` rebuilds itself once Settings closes (no relaunch), with `\.locale` and `\.layoutDirection`
+  set at the root so right to left mirrors even on an English phone. A screen that must change at once
+  reads `app.language.revision`. Extensions' `t()` follows for free.
+- An adaptive extension's screens are in the language *it* speaks (`AdaptiveContext.language`, from
+  `/api/apps`' `languages`): `Accept-Language`, `env.locale`, dates and direction.
 - An extension's module has its own catalog (`I18n.register(bundle:)`): the ownwing-extension-ios
   skill, `references/languages.md`.
-- Try a language in the simulator: `OWNWING_DEV_LANG=fr tools/scripts/agent/mac.sh sim --route signin`.
+- In the simulator: `OWNWING_DEV_LANG=fr tools/scripts/agent/mac.sh sim --route signin` is the phone's language,
+  `OWNWING_DEV_LANGUAGE=ja` the account's (a language the app lacks shows the notice).
 - Extensions' iOS packages wrap their strings the same way.
+
+## Android (core modules, app id `android`)
+
+`core/I18n.kt` `t("android.<area>.<what>", "English", mapOf(…))`; catalogs in `app/src/main/assets/locales/`;
+Android's ICU formats. `Language.load` (`app/MainActivity.kt`) picks with `LanguageRules.negotiate`
+(`core/LanguageRules.kt`; its table is generated) and runs again when the account's language changes
+(`AppModel.useLanguage`). Dates and numbers use `appLocale`, never `Locale.getDefault()` (the phone's);
+`InLanguage` gives Compose a language's direction and Material's pickers its words, at the root and
+around an extension that speaks another one.

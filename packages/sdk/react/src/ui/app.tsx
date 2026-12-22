@@ -13,7 +13,9 @@ import { runActions, type Host, type Present } from "../runtime/actions.ts";
 import { judge } from "../runtime/document.ts";
 import { StepUp } from "../runtime/stepup.ts";
 import type { ScreenController } from "../runtime/controller.ts";
-import { setLocale, t, tr } from "../i18n/index.ts";
+import { screenLocale, setLocale, t, tr } from "../i18n/index.ts";
+import { LanguageNotice } from "../i18n/LanguageNotice.tsx";
+import { localeInfo, speaksTags } from "../i18n/runtime.ts";
 import { PersistStore } from "../runtime/persist.ts";
 import { Accessory } from "./accessory.tsx";
 import { LiveHost } from "./live.tsx";
@@ -37,6 +39,8 @@ export interface AppInfo {
   color: string;
   /** the app's mark, a path on its own address (default `/icon.svg`) */
   icon?: string;
+  /** what it speaks besides English (the manifest's `languages`, BCP 47 tags); absent: English only */
+  languages?: readonly string[];
 }
 export interface PersonInfo {
   sub: string;
@@ -49,7 +53,8 @@ export interface AdaptiveAppProps {
   entry: string;
   app: AppInfo;
   person?: PersonInfo;
-  /** the person's language (BCP 47); default the browser's */
+  /** the language the person chose at OwnWing (BCP 47); absent = automatic, the browser's. One the app doesn't
+   * speak: its screens are in English, and a notice says so */
   locale?: string;
   /** where the extension answers; "" (default) is this origin */
   base?: string;
@@ -97,10 +102,12 @@ let uid = 0;
 export function AdaptiveApp(props: AdaptiveAppProps) {
   const { app, person } = props;
   const base = props.base ?? "";
-  const [lang, setLang] = useState(() => ({ dir: "ltr" as "ltr" | "rtl", tag: props.locale ?? navigator.language }));
+  const speaks = useMemo(() => speaksTags(app.languages), [app.languages]);
+  const code = screenLocale(props.locale, speaks);
+  const [lang, setLang] = useState(() => ({ dir: "ltr" as "ltr" | "rtl", tag: localeInfo(code).bcp47 }));
   useEffect(() => {
     let live = true;
-    void setLocale(props.locale ?? navigator.language).then((tt) => {
+    void setLocale(code).then((tt) => {
       if (!live) return;
       document.documentElement.lang = tt.lang;
       document.documentElement.dir = tt.dir;
@@ -109,7 +116,7 @@ export function AdaptiveApp(props: AdaptiveAppProps) {
     return () => {
       live = false;
     };
-  }, [props.locale]);
+  }, [code]);
   const rtl = lang.dir === "rtl";
 
   // accent: the extension's colour
@@ -231,7 +238,7 @@ function ShellWithNotifications({ client, ...props }: AdaptiveAppProps & { signe
   return <ShellIn {...props} feed={feed} />;
 }
 
-function ShellIn({ entry, app, person, signedOut, accessory, live, feed }: AdaptiveAppProps & { signedOut: boolean; feed: Feed | null }) {
+function ShellIn({ entry, app, person, locale, signedOut, accessory, live, feed }: AdaptiveAppProps & { signedOut: boolean; feed: Feed | null }) {
   const { client, cache, env, connectivity } = useAppValue();
   const stepUp = useMemo(() => new StepUp(typeof sessionStorage === "undefined" ? null : sessionStorage, (u) => location.assign(u)), []);
   const resumed = useRef<ReturnType<StepUp["resume"]> | undefined>(undefined);
@@ -480,6 +487,7 @@ function ShellIn({ entry, app, person, signedOut, accessory, live, feed }: Adapt
           <EntryView entry={e} hidden={false} active={e.id === topId} hostFor={hostFor} canBack mode="sheet" searchSlot={null} onController={onController} visibleTop measure={e.present === "fullScreen"} fullScreen={e.present === "fullScreen"} />
         </Modal>
       ))}
+      <LanguageNotice app={app.name} chosen={locale} speaks={speaksTags(app.languages)} />
       <Toasts>
         {toast1 ? <ToastView key={toast1.id} toast={toast1} onClose={() => setToast((c) => (c?.id === toast1.id ? null : c))} /> : null}
       </Toasts>

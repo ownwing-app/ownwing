@@ -36,6 +36,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import app.ownwing.app.sentence
+import app.ownwing.core.appLocale
 import app.ownwing.core.isUnauthorized
 import app.ownwing.core.ModuleID
 import app.ownwing.core.t
@@ -58,7 +59,7 @@ fun whenOf(ms: Long, now: Long = System.currentTimeMillis()): String {
     val n = Calendar.getInstance().apply { timeInMillis = now }
     return when {
         d.get(Calendar.YEAR) == n.get(Calendar.YEAR) && d.get(Calendar.DAY_OF_YEAR) == n.get(Calendar.DAY_OF_YEAR) -> DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(ms))
-        d.get(Calendar.YEAR) == n.get(Calendar.YEAR) -> java.text.SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(java.util.Locale.getDefault(), "MMMd"), java.util.Locale.getDefault()).format(Date(ms))
+        d.get(Calendar.YEAR) == n.get(Calendar.YEAR) -> java.text.SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(appLocale, "MMMd"), appLocale).format(Date(ms))
         else -> DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(ms))
     }
 }

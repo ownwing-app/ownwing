@@ -103,8 +103,8 @@ for s in "${SEL[@]}"; do
                       -e OWNWING_HOST_CALENDAR=calendar.ownwing.localhost -e OWNWING_HOST_REMINDERS=reminders.ownwing.localhost \
                       -e OWNWING_HOST_CONTACTS=contacts.ownwing.localhost \
                       -v "$PWD/Caddyfile:/etc/caddy/Caddyfile:ro" caddy:2.11.7-alpine caddy validate --config /etc/caddy/Caddyfile' & ;;
-    # translations: catalogs match the code, every translation valid (placeholders, ICU, plural forms,
-    # scripts, bidi), no orphan or stale file, runtime copies and locale tables in step; the pipeline's tests
+    # strings: en.json matches the code, every translation there is valid (placeholders, ICU, plural forms,
+    # scripts, bidi; one missing is fine, decision 0024), no orphan or stale file, runtime copies and locale tables in step; the pipeline's tests
     i18n)      run i18n sh -c 'python3 tools/scripts/i18n/i18n.py check && python3 -m unittest discover -s tools/scripts/i18n/tests -q' & ;;
     # `./ownwing ext new` makes an extension that passes every check (in a copy of the repo; Docker for Swift)
     ext-new)   run ext-new "$A/test-ext-new.sh" & ;;

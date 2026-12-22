@@ -1,5 +1,7 @@
 package app.ownwing.app
 
+import app.ownwing.core.LanguageOffer
+import app.ownwing.core.appLocale
 import app.ownwing.ui.PlainIcon
 import app.ownwing.ui.OwnWingSwitch
 import app.ownwing.ui.LoadingState
@@ -199,38 +201,39 @@ fun FaceSignInRow(app: AppModel, icon: @Composable () -> Unit) {
 
 // --- Language ---
 
-/** The catalogs the app has, by their own names ("Français"), with the tags OwnWing keeps. */
-internal fun languageChoices(context: android.content.Context): List<Pair<String, String>> {
-    val files = (runCatching { context.assets.list("locales")?.toList() }.getOrNull() ?: emptyList()).map { it.removeSuffix(".json") }
-    return files.map { code -> val tag = LanguageRules.tagFor(code); tag to Locale.forLanguageTag(tag).let { it.getDisplayName(it).replaceFirstChar { c -> c.uppercase() } } }.sortedBy { it.second.lowercase() }
+/** The line under a language: which apps have it, or the few that don't. */
+internal fun languageSummary(o: LanguageOffer): String {
+    fun list(names: List<String>) = if (names.size == 1) names[0] else runCatching { android.icu.text.ListFormatter.getInstance(appLocale).format(names) }.getOrDefault(names.joinToString())
+    return when {
+        o.lacks.isEmpty() -> t("android.settings.language.every", "In every app")
+        o.has.isEmpty() -> t("android.settings.language.none", "In no app yet: they show English")
+        o.lacks.size <= o.has.size -> t("android.settings.language.but", "In every app but {apps}", mapOf("apps" to list(o.lacks)))
+        else -> t("android.settings.language.only", "Only in {apps}", mapOf("apps" to list(o.has)))
+    }
+}
+
+/** One language for every OwnWing app, on the phones and the web: Automatic, or one of those the apps have, each saying which apps have it. */
+@Composable
+fun LanguagePage(app: AppModel) {
+    val scope = rememberCoroutineScope()
+    var error by remember { mutableStateOf<String?>(null) }
+    LanguageList(app.language, LanguageRules.coverage(app.languageApps, app.language), error) { tag ->
+        error = null
+        app.attempt(scope, { error = t("android.settings.language.failed", "Couldn't change the language. Try again.") }) { app.chooseLanguage(tag) }
+    }
 }
 
 @Composable
-fun LanguagePage(app: AppModel) {
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    var error by remember { mutableStateOf<String?>(null) }
-    var picking by remember { mutableStateOf(false) }
-    val choices = remember { languageChoices(context) }
-    OwnWingGroup(footer = t("android.settings.language.footer2", "Same as phone follows the language you set for this phone. Same as my OwnWing account speaks the language you picked for your account, so this phone and the web agree.")) {
-        listOf("phone" to t("android.settings.language.same_phone", "Same as phone"), "account" to t("android.settings.language.same_account", "Same as my OwnWing account")).forEachIndexed { i, (v, label) ->
-            OwnWingRow(label, onClick = { app.chooseLanguageSource(v) }, trailing = { if (app.languageSource == v) androidx.compose.material3.RadioButton(true, null) })
-        }
+internal fun LanguageList(chosen: String, offers: List<LanguageOffer>, error: String?, choose: (String) -> Unit) {
+    val row: @Composable (String, String, String?) -> Unit = { tag, name, sub ->
+        OwnWingRow(name, supporting = sub, onClick = { if (tag != chosen) choose(tag) }, trailing = { androidx.compose.material3.RadioButton(tag == chosen, null) })
     }
-    if (app.signedIn) OwnWingGroup(
-        header = t("android.settings.language.account_header", "My OwnWing account"),
-        footer = error ?: t("android.settings.language.account_footer", "One language for every OwnWing app, on this phone and on the web. Automatic follows each device's own language."),
-    ) {
-        val name = if (app.accountLocale.isEmpty()) t("android.settings.language.automatic", "Automatic") else choices.firstOrNull { it.first == app.accountLocale }?.second ?: app.accountLocale
-        OwnWingRow(t("android.settings.language.account", "Account language"), value = name, onClick = { picking = true })
+    OwnWingGroup(footer = error ?: t("android.settings.language.footer", "For every app, on this phone and on the web. Automatic follows each device’s own language.")) {
+        row("", t("android.settings.language.automatic", "Automatic"), null)
     }
-    if (picking) ChoiceDialog(
-        t("android.settings.language.account", "Account language"),
-        listOf("" to t("android.settings.language.automatic", "Automatic")) + choices,
-        app.accountLocale,
-        { tag -> error = null; app.attempt(scope, { error = t("android.settings.language.failed", "Couldn't change the language. Try again.") }) { app.setAccountLanguage(tag) } },
-        { picking = false },
-    )
+    OwnWingGroup(footer = t("android.settings.language.more", "An app that doesn’t have your language shows English and says so. More languages can be added to OwnWing.")) {
+        for (o in offers) row(o.language.tag, o.language.name, languageSummary(o))
+    }
 }
 
 // --- Search in Settings (the iPhone's SettingsSearch): pages and rows, your apps, for admins people ---

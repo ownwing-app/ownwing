@@ -1,4 +1,6 @@
 {
+  "language.notice": "{app} isn’t in {language} yet. Showing English.",
+  "language.notice.close": "Dismiss",
   "ui.account": "Your OwnWing account",
   "ui.account.named": "Your account: {name}",
   "ui.all_apps": "All apps",

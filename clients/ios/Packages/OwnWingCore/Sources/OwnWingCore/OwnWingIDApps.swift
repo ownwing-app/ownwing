@@ -27,6 +27,9 @@ extension OwnWingID {
         /// an adaptive extension's screens (packages/contracts/ui/README.md): the path of its first one on `url`;
         /// nil when it describes none
         public let ui: AdaptiveUI?
+        /// the languages it speaks besides English, as BCP 47 tags (packages/contracts/auth/README.md § Languages);
+        /// nil: OwnWing doesn't know
+        public let languages: [String]?
         /// what it reads of this phone's health data, once the person says yes (packages/contracts/health/README.md)
         public let health: Health.Request?
 
@@ -47,10 +50,11 @@ extension OwnWingID {
             }
         }
 
-        public init(id: String, name: String, url: String, icon: String? = nil, color: String? = nil, mark: String? = nil, core: Bool? = nil, ui: AdaptiveUI? = nil, health: Health.Request? = nil) {
+        public init(id: String, name: String, url: String, icon: String? = nil, color: String? = nil, mark: String? = nil, core: Bool? = nil, ui: AdaptiveUI? = nil, languages: [String]? = nil, health: Health.Request? = nil) {
             self.id = id; self.name = name; self.url = url; self.icon = icon; self.color = color; self.mark = mark
             self.core = core ?? OwnWingID.isCoreApp(id)
             self.ui = ui
+            self.languages = languages
             self.health = health
         }
 
@@ -64,6 +68,7 @@ extension OwnWingID {
             mark = (try? c.decodeIfPresent(String.self, forKey: .mark)).flatMap { $0.isEmpty ? nil : $0 }
             core = (try? c.decodeIfPresent(Bool.self, forKey: .core)) ?? OwnWingID.isCoreApp(id)
             ui = try? c.decodeIfPresent(AdaptiveUI.self, forKey: .ui)
+            languages = try? c.decodeIfPresent([String].self, forKey: .languages)
             health = try? c.decodeIfPresent(Health.Request.self, forKey: .health)
         }
     }

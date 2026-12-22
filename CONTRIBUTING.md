@@ -63,7 +63,8 @@ tools/scripts/agent/checks.sh photos files       # only what you touched
 `tools/scripts/agent/checks.sh --list` prints the areas (each extension in `extensions/` adds its own); logs land in
 `~/.cache/ownwing-agent/checks/` (`tools/agent/runbooks/checks.md` lists what each one runs). Also run
 `python3 tools/scripts/agent/docs-paths.py` when you change the agent docs, and
-`tools/scripts/i18n/i18n check` after any user-visible string (OwnWing speaks 54 languages).
+`tools/scripts/i18n/i18n extract`, then `check`, after any user-visible string: write it in English, no translation needed
+(want your language? [docs/languages.md](docs/languages.md)).
 
 You need Docker; the web checks need Node (the scripts load it with `fnm` when it's there). iPhone
 screens are built and checked on a Mac with Xcode: run the app in the simulator, in light and dark

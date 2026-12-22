@@ -5,7 +5,7 @@
 // adds a Notifications place to its frame, read through the extension's own `/api/notifications` relay. `theme` is the
 // person's light or dark from OwnWing (`system`: the browser's).
 //
-//   const web = webRenderer({ dir: "web", entry: "/api/ui/home", app: { id: "notes", name: "Notes", color: "#8E5BE8" } });
+//   const web = webRenderer({ dir: "web", entry: "/api/ui/home", app: { id: "notes", name: "Notes", color: "#8E5BE8", languages: manifest.languages } });
 //   app.get("*", async (c) => (await web.handle(c.req.raw, { person, locale })) ?? c.notFound());   // after your sign-in check
 import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize, resolve, sep } from "node:path";
@@ -17,6 +17,9 @@ export interface WebApp {
   color: string;
   /** the app's mark on its own address (default `/icon.svg`) */
   icon?: string;
+  /** what it speaks besides English: the manifest's `languages` (BCP 47 tags; absent: English only). Someone who
+   * chose another language gets the screens in English and a notice */
+  languages?: readonly string[];
 }
 export interface WebPerson {
   sub: string;

@@ -73,7 +73,7 @@ An extension describes its screens as JSON documents and OwnWing's web, iPhone a
 | Check | `validate(doc)` (= `validateDocument`: the JSON Schema, every expression, ids, accessibility, limits; `{ok, errors, warnings}` with a JSON Pointer path and a message, near misses say "did you mean …"), `formatProblems`, `assertValid` | `validate_document(&Value)`: the same |
 | Answer | `serve(doc)`: a `Response` with `application/vnd.ownwing.ui+json`, the document validated first (an invalid one throws `ScreenInvalid` with every problem) | `MEDIA_TYPE`, `ScreenDocument::to_json` |
 | Compute | `evaluate(src, scope, env)`, `parse` (passes every case of `packages/contracts/ui/vectors.json`) | `parse_expression` (syntax and arity only: the Rust side never computes) |
-| Web | `@ownwing/sdk/ui/host` (Node): `webRenderer({dir, entry, app, notifications?})`, `.handle(req, {person, locale, theme})` serves OwnWing's prebuilt web renderer (`packages/sdk/react`'s build) at the extension's root, so it has no web code; `.csp` is its Content-Security-Policy (its own scripts and connections, plus `mapStyle`'s origin and `connect`), to give the extension's other answers too | |
+| Web | `@ownwing/sdk/ui/host` (Node): `webRenderer({dir, entry, app, notifications?})` (`app.languages`: the manifest's; without it the screens are in English, with a notice for someone who chose another language), `.handle(req, {person, locale, theme})` serves OwnWing's prebuilt web renderer (`packages/sdk/react`'s build) at the extension's root, so it has no web code; `.csp` is its Content-Security-Policy (its own scripts and connections, plus `mapStyle`'s origin and `connect`), to give the extension's other answers too | |
 
 The block and action property types of the TypeScript builders are generated from the schema's own tables
 (`python3 packages/contracts/ui/schema.py` writes `schema.json` and `src/ui/blocks.generated.ts`), so they can't drift. A coding
@@ -88,7 +88,7 @@ the same flat JSON catalogs and ICU messages everywhere (the ownwing-i18n skill,
 - TypeScript `@ownwing/sdk/i18n` (no dependencies, browser-safe): `negotiate(claim, parseAcceptLanguage(h))`,
   `translator(code, catalog).t("id", "English", vars)`, `LOCALES`, Intl helpers. Apps that can't
   import the SDK get a verbatim copy from `tools/scripts/i18n/i18n build`.
-- Rust `ownwing::i18n`: `Messages::load(dir)`, `negotiate`, `accept_language`, `translator(code).t(...)`.
+- Rust `ownwing::i18n`: `Messages::load(dir)`, its `negotiate(claim, &asked)` (among the languages it loaded), `accept_language`, `translator(code).t(...)`.
 - Swift: Foundation and String Catalogs (`.xcstrings`); `OwnWingToken.Claims.locale`, `OwnWingEvent.prefs(sub:theme:locale:)`.
 
 ## Where it came from

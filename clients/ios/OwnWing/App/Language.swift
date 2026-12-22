@@ -2,71 +2,44 @@ import SwiftUI
 import Observation
 import OwnWingCore
 
-/// Which language the app speaks: the iPhone's (the default, and what iOS's per-app Language setting
-/// changes) or the one on the person's OwnWing account, so the web and the phone agree. The choice is
-/// on this iPhone (UserDefaults); the account's language is OwnWing's (`OwnWingID.Account.locale`,
-/// `PUT /api/prefs {locale}`), kept here too so the next launch starts in it before the network answers.
+/// The language of the app: the one the person chose for their OwnWing account, one choice for every app on
+/// the phones and the web (`OwnWingID.Account.locale`, `PUT /api/prefs {locale}`; decision 0024). Automatic
+/// (none chosen) is the iPhone's own, or iOS's per-app Language setting. The app keeps it per account
+/// (`AppModel.setLanguage`), so a launch starts in it before the network answers.
 ///
-/// `t()` reads a global, so a change is applied by `apply()` (OwnWingCore's `I18n.use`) and the root view
+/// `t()` reads a global, so a change is applied by `use` (OwnWingCore's `I18n.use`) and the root view
 /// is rebuilt from `appliedRevision`: no relaunch. The Settings screen follows `revision` at once and
 /// the rest of the app when Settings closes (`flush()`), so Settings isn't torn down under the person.
 @MainActor @Observable
 final class OwnWingLanguage {
-    enum Source: String { case phone, account }
+    static let key = "ownwing.language"
 
-    static let sourceKey = "ownwing.language.source"
-    static let accountKey = "ownwing.language.account"
-
-    private(set) var source: Source
-    /// The account's language as a BCP 47 tag; nil = automatic (the phone's), or not known yet.
-    private(set) var accountLocale: String?
-    /// Bumped when the language in force changes (Settings follows it).
+    /// The account's language as a BCP 47 tag; nil: Automatic, or nobody signed in yet.
+    private(set) var chosen: String?
+    /// Bumped when the choice changes (Settings follows it).
     private(set) var revision = 0
     /// What the root view is built for: catches up with `revision` when Settings closes.
     private(set) var appliedRevision = 0
 
-    init() {
-        let d = UserDefaults.standard
-        source = Source(rawValue: d.string(forKey: Self.sourceKey) ?? "") ?? .phone
-        accountLocale = d.string(forKey: Self.accountKey).flatMap { $0.isEmpty ? nil : $0 }
-        I18n.use(code)
-    }
-
-    /// The language pinned by the account choice, else nil: the phone's own.
-    var code: String? { source == .account ? I18n.match(accountLocale) : nil }
-    /// The language in force (its Nextcloud code, `pt_BR`).
+    /// The language in force, among those this app has.
     var current: I18nLocale { _ = revision; return I18n.info(I18n.current.code) }
     var layoutDirection: LayoutDirection { current.rightToLeft ? .rightToLeft : .leftToRight }
 
-    func choose(_ s: Source) {
-        guard s != source else { return }
-        source = s
-        UserDefaults.standard.set(s.rawValue, forKey: Self.sourceKey)
-        apply()
-    }
-
-    /// The account's language, as OwnWing answers it ("" or nil = automatic). Called with every
-    /// account view, and after the person changes it here.
-    func accountChanged(_ tag: String?) {
-        let t = (tag?.isEmpty ?? true) ? nil : tag
-        guard t != accountLocale else { return }
-        accountLocale = t
-        UserDefaults.standard.set(t ?? "", forKey: Self.accountKey)
-        if source == .account { apply() }
-    }
-
-    private func apply() {
-        let before = I18n.current.code
-        I18n.use(code)
-        if I18n.current.code != before { revision += 1 }
+    /// The account's language, as OwnWing answers it ("" or nil: Automatic).
+    func use(_ tag: String?) {
+        let own = I18n.match(tag).map { I18n.info($0).bcp47 }
+        guard own != chosen else { return }
+        chosen = own
+        I18n.use(own)
+        revision += 1
     }
 
     /// Settings closed: the rest of the app takes the new language.
     func flush() { appliedRevision = revision }
 
-    /// What the Language row shows.
+    /// What the Language row shows: the choice, not what this app makes of it.
     var summary: String {
-        source == .phone ? t("ios.settings.language.same_iphone", "Same as iPhone") : t("ios.settings.language.same_account", "Same as my OwnWing account")
+        chosen.flatMap { I18n.match($0) }.map { I18n.info($0).name } ?? t("ios.settings.language.automatic", "Automatic")
     }
 }
 

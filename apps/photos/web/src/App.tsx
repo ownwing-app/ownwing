@@ -12,7 +12,8 @@ import { gsap, isBooting, markBooted, reduced, useEnter } from "./motion";
 import { getPrefs, setTrashDays, useTrashDays } from "./prefs";
 import { MobileTop, PageHead, SideColumn, TabBar, ToTop, TopBar, setTheme, type Account } from "./shell";
 import { num, shortDate } from "./format";
-import { followAccount, t } from "./i18n";
+import { followAccount, t, speaks, useChosen } from "./i18n";
+import { LanguageNotice } from "./i18n/LanguageNotice";
 import { Login } from "./pages/Login";
 import { CardsSkeleton, GridSkeleton } from "./skeleton";
 import { ask } from "./confirm";
@@ -49,6 +50,7 @@ export function App() {
   const [status, setStatus] = useState<Status | null>(null);
   const [account, setAccount] = useState<Account | null>(null);
   const loc = useLocation();
+  const chosen = useChosen();
   const path = loc.split("?")[0];
 
   // the trash's retention, for the words of the confirmations
@@ -221,6 +223,7 @@ export function App() {
       </div>
       <ToTop path={path} />
       <TabBar path={path} status={status} />
+      <LanguageNotice app="Photos" chosen={chosen} speaks={speaks} />
       <Toaster position="bottom-center" offset={{ bottom: "calc(var(--safe-b) + 24px)" }} mobileOffset={{ bottom: "calc(var(--safe-b) + 92px)" }} toastOptions={{ className: "toast" }} />
     </ActionsProvider>
   );

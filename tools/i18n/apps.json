@@ -1,16 +1,19 @@
 {
-  "about": "Every catalog the pipeline knows (tools/scripts/i18n/i18n). `catalog`: the folder with en.json (written by `extract`) and one <code>.json per language (written by `build`). `code`: where `extract` reads t(\"id\", \"English\") calls. `runtime`: a copy of the runtime that `build` keeps identical, for an app whose Docker build can't reach packages/sdk/: packages/sdk/typescript/src/i18n.ts, or packages/sdk/rust/src/i18n.rs when the path ends in .rs (a Rust server). Add a core app here when it gets its first string; an extension lists its own in extensions/<folder>/.agents/i18n.json (paths from its folder), so this file names none (ownwing-i18n skill, references/add-app.md).",
+  "about": "Every catalog the pipeline knows (tools/scripts/i18n/i18n). `catalog`: the folder with en.json (written by `extract`) and one <code>.json per language (written by `build`). `code`: where `extract` reads t(\"id\", \"English\") calls. `runtime`: a copy of the runtime that `build` keeps identical, for an app whose Docker build can't reach packages/sdk/: packages/sdk/typescript/src/i18n.ts, or packages/sdk/rust/src/i18n.rs when the path ends in .rs (a Rust server). `speaksFor`: the launcher's apps a core app's catalogs speak for; the ones that share it speak a language together (80% of their strings, decision 0024). `notice`: a copy of packages/sdk/react/src/i18n/LanguageNotice.tsx (and .css), what the app shows when it lacks the person's language. Add a core app here when it gets its first string; an extension lists its own in extensions/<folder>/.agents/i18n.json (paths from its folder), so this file names none (ownwing-i18n skill, references/add-app.md).",
   "apps": [
     {
       "id": "id",
       "name": "OwnWing's sign-in (web)",
+      "speaksFor": ["id"],
       "catalog": "apps/auth/web/src/locales",
       "code": ["apps/auth/web/src"],
-      "runtime": "apps/auth/web/src/i18n/runtime.ts"
+      "runtime": "apps/auth/web/src/i18n/runtime.ts",
+      "notice": "apps/auth/web/src/i18n/LanguageNotice.tsx"
     },
     {
       "id": "id-server",
       "name": "OwnWing's sign-in (server)",
+      "speaksFor": ["id"],
       "catalog": "apps/auth/server/locales",
       "code": ["apps/auth/server/src"],
       "runtime": "apps/auth/server/src/i18n.rs"
@@ -18,13 +21,16 @@
     {
       "id": "files",
       "name": "Files (web)",
+      "speaksFor": ["files"],
       "catalog": "apps/files/web/src/locales",
       "code": ["apps/files/web/src"],
-      "runtime": "apps/files/web/src/i18n/runtime.ts"
+      "runtime": "apps/files/web/src/i18n/runtime.ts",
+      "notice": "apps/files/web/src/i18n/LanguageNotice.tsx"
     },
     {
       "id": "files-server",
       "name": "Files (the server's pages)",
+      "speaksFor": ["files"],
       "catalog": "apps/files/server/locales",
       "code": ["apps/files/server/src"],
       "runtime": "apps/files/server/src/i18n.rs"
@@ -32,13 +38,16 @@
     {
       "id": "notes",
       "name": "Notes (web)",
+      "speaksFor": ["notes"],
       "catalog": "apps/notes/web/src/locales",
       "code": ["apps/notes/web/src"],
-      "runtime": "apps/notes/web/src/i18n/runtime.ts"
+      "runtime": "apps/notes/web/src/i18n/runtime.ts",
+      "notice": "apps/notes/web/src/i18n/LanguageNotice.tsx"
     },
     {
       "id": "notes-server",
       "name": "Notes (the server's pages)",
+      "speaksFor": ["notes"],
       "catalog": "apps/notes/server/locales",
       "code": ["apps/notes/server/src"],
       "runtime": "apps/notes/server/src/i18n.rs"
@@ -46,13 +55,16 @@
     {
       "id": "photos",
       "name": "Photos (web)",
+      "speaksFor": ["photos"],
       "catalog": "apps/photos/web/src/locales",
       "code": ["apps/photos/web/src"],
-      "runtime": "apps/photos/web/src/i18n/runtime.ts"
+      "runtime": "apps/photos/web/src/i18n/runtime.ts",
+      "notice": "apps/photos/web/src/i18n/LanguageNotice.tsx"
     },
     {
       "id": "photos-server",
       "name": "Photos (the server's pages)",
+      "speaksFor": ["photos"],
       "catalog": "apps/photos/server/locales",
       "code": ["apps/photos/server/src"],
       "runtime": "apps/photos/server/src/i18n.rs"
@@ -60,26 +72,32 @@
     {
       "id": "calendar",
       "name": "Calendar and Reminders (web)",
+      "speaksFor": ["calendar", "reminders"],
       "catalog": "apps/calendar/web/src/locales",
       "code": ["apps/calendar/web/src"],
-      "runtime": "apps/calendar/web/src/i18n/runtime.ts"
+      "runtime": "apps/calendar/web/src/i18n/runtime.ts",
+      "notice": "apps/calendar/web/src/i18n/LanguageNotice.tsx"
     },
     {
       "id": "calendar-server",
       "name": "Calendar and Reminders (the server's pages and errors)",
+      "speaksFor": ["calendar", "reminders"],
       "catalog": "apps/calendar/server/locales",
       "code": ["apps/calendar/server/src"]
     },
     {
       "id": "contacts",
       "name": "Contacts (web)",
+      "speaksFor": ["contacts"],
       "catalog": "apps/contacts/web/src/locales",
       "code": ["apps/contacts/web/src"],
-      "runtime": "apps/contacts/web/src/i18n/runtime.ts"
+      "runtime": "apps/contacts/web/src/i18n/runtime.ts",
+      "notice": "apps/contacts/web/src/i18n/LanguageNotice.tsx"
     },
     {
       "id": "contacts-server",
       "name": "Contacts (the server's pages and errors)",
+      "speaksFor": ["contacts"],
       "catalog": "apps/contacts/server/locales",
       "code": ["apps/contacts/server/src"]
     },

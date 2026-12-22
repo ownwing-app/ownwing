@@ -227,6 +227,8 @@
   "calendar.view.month": "Month",
   "calendar.view.week": "Week",
   "calendar.view.year": "Year",
+  "language.notice": "{app} isn’t in {language} yet. Showing English.",
+  "language.notice.close": "Dismiss",
   "reminders.details.add_subtask": "Add a subtask",
   "reminders.details.assignee": "Assigned to",
   "reminders.details.date": "Date",

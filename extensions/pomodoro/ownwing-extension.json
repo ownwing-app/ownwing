@@ -3,6 +3,7 @@
   "name": "Pomodoro",
   "description": "A focus timer: rounds, breaks, tasks and your streak",
   "version": "0.1.0",
+  "languages": [],
   "ownwing": ">=1.0",
   "host": "pomodoro",
   "service": "pomodoro:3000",

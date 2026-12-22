@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import { Toaster } from "sonner";
 import { api, ApiError, signIn, signedOut, type Me } from "./api";
 import { ContactsApp } from "./ContactsApp";
-import { followAccount, useLocale } from "./i18n";
+import { followAccount, useLocale, speaks, useChosen } from "./i18n";
+import { LanguageNotice } from "./i18n/LanguageNotice";
 import { applyTheme } from "./look";
 import { markBooted } from "./motion";
 import { CantOpen, Leaving, Login } from "./SignIn";
@@ -14,6 +15,7 @@ type Auth = { state: "loading" } | { state: "leaving" } | { state: "in"; me: Me 
 export function App() {
   const [auth, setAuth] = useState<Auth>({ state: "loading" });
   const locale = useLocale();
+  const chosen = useChosen();
   const [wake, setWake] = useState(0);
   useEffect(() => {
     const on = () => document.visibilityState === "visible" && setWake((n) => n + 1);
@@ -48,6 +50,7 @@ export function App() {
   return (
     <>
       <ContactsApp key={locale} me={auth.me} />
+      <LanguageNotice app="Contacts" chosen={chosen} speaks={speaks} />
       <DialogHost />
       <Toaster position="bottom-center" toastOptions={{ className: "toast" }} offset={{ bottom: 24 }} mobileOffset={{ bottom: 96 }} />
     </>

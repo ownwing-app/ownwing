@@ -55,6 +55,7 @@ def source_files(ext, listing):
 def digest(ext, listing):
     """sha256 over the manifest, the icon, the listing without its `generated` block, and its sources."""
     m = manifest(ext)
+    m.pop("languages", None)  # the pictures are in English: another language doesn't change them
     h = hashlib.sha256()
     words = {k: v for k, v in listing.items() if k != "generated"}
     h.update(b"listing\0" + json.dumps(words, sort_keys=True, ensure_ascii=False).encode() + b"\0")

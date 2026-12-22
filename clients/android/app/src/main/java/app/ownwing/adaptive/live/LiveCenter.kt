@@ -19,6 +19,7 @@ import app.ownwing.app.AppModel
 import app.ownwing.app.Prefs
 import app.ownwing.app.SecureStore
 import app.ownwing.core.AppEntry
+import app.ownwing.core.I18n
 import app.ownwing.core.Http
 import app.ownwing.core.OwnWingID
 import app.ownwing.core.OwnWingJson
@@ -76,7 +77,7 @@ class LiveCenter private constructor(context: Context) {
         val base = Http.parseAddress(e.url) ?: return null
         return synchronized(transports) {
             transports.getOrPut(e.id) {
-                HttpTransport(base, { secrets.load(AppModel.credKey(e.id)) }, { renew(e, base) }, { java.util.Locale.getDefault().toLanguageTag() }, { java.util.TimeZone.getDefault().id })
+                HttpTransport(base, { secrets.load(AppModel.credKey(e.id)) }, { renew(e, base) }, { I18n.formats(I18n.among(e.languages.orEmpty())).toLanguageTag() }, { java.util.TimeZone.getDefault().id })
             }
         }
     }

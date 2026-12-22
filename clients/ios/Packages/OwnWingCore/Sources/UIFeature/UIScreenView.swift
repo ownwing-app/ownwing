@@ -22,6 +22,9 @@ struct AdaptiveRootView: View {
         }
         .reportsModuleDepth(nav.stack.count)
         .tint(module.context.accent)
+        // its own language, and that language's direction: English screens read left to right in an Arabic app
+        .environment(\.locale, module.context.locale)
+        .environment(\.layoutDirection, module.context.language.rightToLeft ? .rightToLeft : .leftToRight)
         .onAppear {
             if root == nil { root = ref }
             if accessory == nil, let path = module.accessory { accessory = UIAccessoryHost(path: path, context: module.context, navigator: navigator) }

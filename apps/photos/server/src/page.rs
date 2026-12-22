@@ -18,17 +18,31 @@ const MARK: &str = r##"<svg viewBox="0 0 120 120" aria-hidden="true"><defs><line
 /// The catalogs of this server's own pages (`server/locales/<code>.json`, written by
 /// `tools/scripts/i18n/i18n build`; `PHOTOS_LOCALES` says where, `/app/locales` in the image). None there
 /// means English.
+#[cfg(not(test))]
 pub fn messages() -> &'static Messages {
     static M: OnceLock<Messages> = OnceLock::new();
     M.get_or_init(|| i18n::load_or_empty(std::path::Path::new(&std::env::var("PHOTOS_LOCALES").unwrap_or_else(|_| "/app/locales".into()))))
 }
 
-/// The language of a page for this request: the signed-in person's (OwnWing's `locale`), else
-/// the browser's `Accept-Language`, else English. A share link's visitor has no session: the
+/// In the tests: a server that speaks French, Arabic and Simplified Chinese, whatever this checkout has.
+#[cfg(test)]
+pub fn messages() -> &'static Messages {
+    static M: OnceLock<Messages> = OnceLock::new();
+    M.get_or_init(|| {
+        let mut m = Messages::default();
+        for code in ["fr", "ar", "zh_CN"] {
+            m.add(code, "{}").expect("an empty catalog");
+        }
+        m
+    })
+}
+
+/// The language of a page for this request: the one the signed-in person chose at OwnWing (English
+/// when Photos doesn't speak it), else the browser's `Accept-Language`, else English. A share link's visitor has no session: the
 /// browser's.
 pub fn translator(h: &HeaderMap, session_locale: Option<&str>) -> Translator<'static> {
     let accept = h.get(header::ACCEPT_LANGUAGE).and_then(|v| v.to_str().ok()).map(i18n::accept_language).unwrap_or_default();
-    messages().translator(i18n::negotiate(&[session_locale], &accept))
+    messages().translator(messages().negotiate(session_locale, &accept))
 }
 
 /// Whether the request is a browser's page load (`Accept: text/html, …`), not an API call.

@@ -92,6 +92,7 @@ class ContractTests {
         assertEquals(listOf("photos", "sample-notes"), apps.map { it.id })
         assertEquals("#F4CE23", apps.first().color)
         assertEquals(listOf(true, false), apps.map { it.isCore })
+        assertEquals(listOf(listOf("fr", "pt-BR"), listOf("fr")), apps.map { it.languages })
         // an older server sends no `core`: the id decides
         assertEquals(listOf(true, false, true), listOf("photos", "sample-notes", "notes").map { AppEntry(it, it, "https://x.example.com").isCore })
         assertEquals(false, AppEntry("photos", "Photos", "https://x.example.com", core = false).isCore)

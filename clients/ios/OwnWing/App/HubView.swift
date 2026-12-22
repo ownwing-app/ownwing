@@ -50,6 +50,8 @@ struct HubView: View {
                 if r == "stepup" { try? await Task.sleep(for: .seconds(1)); _ = await StepUpPrompt.ask(title: "Confirm it's you", message: "Unlock the Mac screen\n\nEnter your OwnWing passcode. Next time, \(Biometry.name) will do.") }
             }
             #endif
+            // the app itself doesn't speak the chosen language: said here, once
+            .languageNotice(id: "ownwing", app: "OwnWing")
             .toolbar(.hidden, for: .navigationBar)
             // an app picked in Settings opens once the sheet has gone, so closing the app lands here
             .sheet(item: $settings, onDismiss: app.openPending) { s in SettingsScreen(path: s.path) }

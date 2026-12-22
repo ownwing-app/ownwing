@@ -26,7 +26,7 @@ export const DOC_GROUPS: { title: string; docs: Doc[] }[] = [
   { title: "Run it", docs: [
     { slug: "configuration", label: "Configuration", blurb: "Every setting in .env: the domain, the folders, the ports, the apps." },
     { slug: "accounts", label: "Accounts", blurb: "People and kinds of account, passcodes, passkeys, two-step codes, devices and connected agents." },
-    { slug: "languages", label: "Languages", blurb: "English and 53 more languages, chosen per person." },
+    { slug: "languages", label: "Languages", blurb: "Choose yours, and add one OwnWing doesn’t have yet." },
     { slug: "backup", label: "Backup and restore", blurb: "What a backup holds, how to restore one, and moving to another machine." },
     { slug: "tailnet", label: "Away from home", blurb: "Reach your install over a private tailnet, so the phones sync outside the house." },
     { slug: "troubleshooting", label: "Troubleshooting", blurb: "The usual problems with starting, reaching the apps, accounts and updates." },

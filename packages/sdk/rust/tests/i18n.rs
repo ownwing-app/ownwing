@@ -1,6 +1,6 @@
 //! The Rust loader against the cases every runtime shares (tools/i18n/tests/icu.json), CLDR's plural
 //! categories from Node (tools/i18n/plurals.test.json) and the language list (tools/i18n/locales.json).
-use ownwing::i18n::{Messages, accept_language, format, is_valid, locales, match_locale, negotiate, plural};
+use ownwing::i18n::{Messages, accept_language, format, is_valid, locales, match_locale, plural};
 use serde_json::Value;
 
 fn repo(path: &str) -> Value {
@@ -47,9 +47,17 @@ fn languages_and_negotiation() {
     let m = |t: &str| match_locale(t);
     assert_eq!([m("fr-CA"), m("de-DE"), m("zh-Hant"), m("zh-Hans-SG"), m("pt"), m("es-419"), m("tlh"), m("x-klingon")], [Some("fr"), Some("de_DE"), Some("zh_TW"), Some("zh_CN"), Some("pt_BR"), Some("es_MX"), None, None]);
     assert_eq!(accept_language("de-CH, fr;q=0.9, en;q=0.8, *;q=0.5"), ["de-CH", "fr", "en"]);
-    assert_eq!(negotiate(&[Some("ar")], &accept_language("fr")), "ar");
-    assert_eq!(negotiate(&[None], &accept_language("tlh, fr;q=0.5")), "fr");
-    assert_eq!(negotiate(&[], &[]), "en");
+    let mut m = Messages::default();
+    for code in ["ar", "de", "fr"] {
+        m.add(code, "{}").unwrap();
+    }
+    assert_eq!(m.negotiate(Some("ar"), &accept_language("fr")), "ar");
+    assert_eq!(m.negotiate(Some("de-DE"), &[]), "de", "the one it falls back to");
+    assert_eq!(m.negotiate(Some("ja"), &accept_language("fr")), "en", "chosen but not spoken: English, never a third");
+    assert_eq!(m.negotiate(None, &accept_language("tlh, ja, fr;q=0.5")), "fr", "automatic: the first it speaks");
+    assert_eq!(m.negotiate(None, &accept_language("en-CA, fr;q=0.5")), "en");
+    assert_eq!(m.negotiate(None, &[]), "en");
+    assert_eq!(Messages::default().negotiate(Some("fr"), &[]), "en");
 }
 
 #[test]

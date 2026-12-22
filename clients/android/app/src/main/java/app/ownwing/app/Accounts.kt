@@ -41,7 +41,7 @@ class Accounts(private val prefs: KeyValueStore, private val secrets: Credential
     }
 
     private fun secretKeys() = listOf(OwnWingID.CREDENTIAL) + ModuleID.entries.map { AppModel.credKey(it) }
-    private fun plainKeys() = listOf(AppModel.PERSON, AppModel.DIRECTORY)
+    private fun plainKeys() = listOf(AppModel.PERSON, AppModel.DIRECTORY, Language.KEY)
     private fun park(username: String, key: String) = parkKey(username, key)
 
     /** The active account's keys move to its parking place and the active ones are cleared. */

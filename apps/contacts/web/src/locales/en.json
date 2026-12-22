@@ -274,5 +274,7 @@
   "contacts.transfer.result": "{imported, plural, one {# contact imported} other {# contacts imported}}, {merged, plural, =0 {none merged} one {# merged} other {# merged}}, {skipped, plural, =0 {none skipped} one {# skipped} other {# skipped}}.",
   "contacts.transfer.title": "Import & export",
   "contacts.transfer.vcard": "vCard (.vcf)",
-  "contacts.transfer.what": "What"
+  "contacts.transfer.what": "What",
+  "language.notice": "{app} isn’t in {language} yet. Showing English.",
+  "language.notice.close": "Dismiss"
 }

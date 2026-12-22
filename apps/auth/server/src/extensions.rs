@@ -66,6 +66,9 @@ pub struct Extension {
     /// the launcher icon (an SVG document), served at `/icons/ext/<id>.svg`
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub icon: Option<String>,
+    /// `languages`: what it speaks besides English, BCP 47 tags from `users::LOCALES`; none: English only
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub languages: Vec<String>,
     /// `ui.entry`: the path of its first adaptive screen (packages/contracts/ui/README.md); None: it draws
     /// no adaptive UI
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -238,6 +241,7 @@ pub fn parse(text: &str, folder: &Path) -> anyhow::Result<Manifest> {
         color: launcher.and_then(|l| l.get("color")).and_then(Value::as_str).map(str::to_uppercase),
         order: launcher.and_then(|l| l.get("order")).and_then(Value::as_i64).unwrap_or(0),
         icon,
+        languages: words(o.get("languages")),
         ui: o.get("ui").and_then(|u| u.get("entry")).and_then(Value::as_str).map(str::to_string),
         ui_accessory: o.get("ui").and_then(|u| u.get("accessory")).and_then(Value::as_str).map(str::to_string),
         ui_live: o.get("ui").and_then(|u| u.get("live")).and_then(Value::as_str).map(str::to_string),
@@ -441,12 +445,19 @@ fn role_list(v: &Value, path: &str, min: usize) -> anyhow::Result<()> {
 
 /// The rules of `extensions/schema/ownwing-extension.schema.json`.
 pub fn validate(v: &Value) -> anyhow::Result<()> {
-    let o = object(v, "", &["$schema", "id", "name", "description", "version", "ownwing", "host", "service", "auth", "launcher", "storage", "mcp", "search", "notifications", "health", "backup", "settings", "ios", "ui"])?;
+    let o = object(v, "", &["$schema", "id", "name", "description", "version", "languages", "ownwing", "host", "service", "auth", "launcher", "storage", "mcp", "search", "notifications", "health", "backup", "settings", "ios", "ui"])?;
     text(o, "", "$schema", false, 0, 512, any, "is too long")?;
     text(o, "", "id", true, 2, 24, valid_ext_id, "is 2–24 lowercase letters, digits or hyphens, starting with a letter")?;
     text(o, "", "name", true, 1, 40, any, "is 1–40 characters")?;
     text(o, "", "description", false, 0, 120, any, "is at most 120 characters")?;
     text(o, "", "version", true, 1, 64, valid_version, "isn't a version (1.2.3)")?;
+    if let Some(v) = o.get("languages") {
+        let list = v.as_array().ok_or_else(|| anyhow!("languages is a list"))?;
+        for (i, l) in list.iter().enumerate() {
+            ensure!(l.as_str().is_some_and(|l| l != "en" && crate::users::LOCALES.contains(&l)), "languages: {l} isn't a language OwnWing knows besides English (fr, pt-BR; tools/i18n/locales.json)");
+            ensure!(!list[..i].contains(l), "languages names {l} twice");
+        }
+    }
     text(o, "", "ownwing", true, 1, 64, valid_range, "isn't a version range (>=1.0)")?;
     text(o, "", "host", true, 1, 63, valid_host_name, "isn't a host name under the domain (sample-notes)")?;
     text(o, "", "service", true, 3, 128, valid_service, "isn't container:port")?;

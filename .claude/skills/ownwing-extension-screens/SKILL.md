@@ -7,7 +7,7 @@ description: "Builds an OwnWing extension's screens as data, so the web, iPhone 
 
 An extension describes each screen as JSON (`GET <path>` answers a **screen document**); OwnWing's
 web, iPhone and Android apps draw it with their own native controls, in OwnWing's look, light and dark,
-every language, right to left, VoiceOver and TalkBack. The extension has **no web code and no iPhone
+the person's language when the extension has it, right to left, VoiceOver and TalkBack. The extension has **no web code and no iPhone
 package**: Pomodoro (`extensions/pomodoro/src/screens.ts`: tabs, charts, sheets, an ambient idle screen, the accessory)
 and everything `./ownwing ext new` makes work this
 way. The specification every renderer follows is `packages/contracts/ui/README.md`; this skill is how to write
@@ -106,7 +106,7 @@ week planner built only from primitives, a diet and gym app: `fitness-*.json`, a
   for free; reach for primitives (`absolute`, `shape`, `path`) when no block fits. Blocks and primitives mix freely.
 - **Tokens, not values**: colours (`accent`, `ink2`, `surface`, `danger`, `green`…), spaces (`sm`, `lg`), radii, text styles. A hex
   colour is the same in light and dark; avoid it.
-- **Every word translated**: the document is built per request, so every string is `t.t(id, English)`. Text that goes
+- **Every word through `t`**, in English (no translating unless a language was asked for): the document is built per request, so every string is `t.t(id, English)`. Text that goes
   inside an expression goes through `JSON.stringify` (Pomodoro's `lit()`), never string-pasted; put a placeholder in the translated
   message and `replace()` it in the expression when the value is client-side (`replace(msg, "{query}", state.query)`).
 - **Accessibility**: anything tappable or draggable needs text of its own or `a11y.label`; an `image` needs `alt` (or `decorative`);

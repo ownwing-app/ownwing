@@ -1,6 +1,9 @@
 package app.ownwing.app
 
 import app.ownwing.adaptive.live.LiveCenter
+import app.ownwing.core.LanguageRules
+import app.ownwing.core.appLocale
+import app.ownwing.ui.InLanguage
 import app.ownwing.ui.LocalAccountHost
 import app.ownwing.ui.AccountHost
 import android.content.Intent
@@ -15,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import app.ownwing.adaptive.expr.AndroidCldr
 import app.ownwing.adaptive.expr.CldrHolder
 import app.ownwing.adaptive.ui.AdaptiveApp
@@ -36,6 +40,7 @@ import app.ownwing.notes.ui.NotesApp
 import app.ownwing.notes.ui.AddToNotesScreen
 import app.ownwing.ui.ModuleSeed
 import app.ownwing.ui.OwnWingTheme
+import app.ownwing.ui.WithLanguageNotice
 
 class MainActivity : FragmentActivity() {
     private val app: AppModel by viewModels()
@@ -67,12 +72,12 @@ class MainActivity : FragmentActivity() {
         }
         setContent {
             OwnWingTheme(app.appearance, app.wallpaperColors) {
-                androidx.compose.runtime.key(app.languageRevision) { androidx.compose.foundation.layout.Box {
+                androidx.compose.runtime.key(app.languageRevision) { InLanguage(appLocale) { androidx.compose.foundation.layout.Box {
                     Root(app)
                     if (app.signedIn) BackupPromptDialog(app)
                     if (app.signedIn) StepUpHost(app)
                     if (app.signedIn) LockScreen(app.lock)
-                } }
+                } } }
             }
         }
     }
@@ -159,9 +164,19 @@ fun Root(app: AppModel) {
             NotificationsWatch(app, nav)
             androidx.compose.runtime.CompositionLocalProvider(LocalAccountHost provides AccountHost(app, nav)) {
             when (val s = stack.last()) {
-                Screen.Hub -> HubScreen(app, nav)
+                // the app itself doesn't speak the chosen language: said on Home, once
+                Screen.Hub -> WithLanguageNotice("ownwing", "OwnWing", app.prefs, 16.dp, { it in I18n.spoken }) { HubScreen(app, nav) }
                 is Screen.Settings -> SettingsScreen(app, nav, s.page)
-                is Screen.Adaptive -> OwnWingTheme(seed = ModuleSeed.of(app.adaptiveApps.firstOrNull { it.id == s.id }?.color)) { AdaptiveApp(app, s.id, nav) }
+                is Screen.Adaptive -> {
+                    val ext = app.adaptiveApps.firstOrNull { it.id == s.id }
+                    val tags = ext?.languages
+                    OwnWingTheme(seed = ModuleSeed.of(ext?.color)) {
+                        WithLanguageNotice(s.id, ext?.name ?: s.id, app.prefs, 96.dp, tags?.let { LanguageRules.speaksTags(it) } ?: { true }) {
+                            // its screens in its own language, and that language's direction
+                            InLanguage(I18n.formats(I18n.among(tags.orEmpty()))) { AdaptiveApp(app, s.id, nav) }
+                        }
+                    }
+                }
                 is Screen.Notifications -> {
                     val m = s.app?.let { ModuleID.of(it) }
                     val ext = s.app?.let { id -> app.adaptiveApps.firstOrNull { it.id == id } }
@@ -219,25 +234,26 @@ private fun NotificationsWatch(app: AppModel, nav: Nav) {
 /** How a screen moves: push a screen, go back, go home, open an outside page in the browser. */
 class Nav(val push: (Screen) -> Unit, val pop: () -> Unit, val home: () -> Unit, val openUrl: (String) -> Unit)
 
-/** The app's language: the phone's (the default) or the OwnWing account's, so the web and the phone agree. Its catalog from assets/locales, and Android's ICU for plurals. */
+/**
+ * The app's language (decision 0024): the one chosen for the person's OwnWing account, one choice for the phones and the web,
+ * kept here for the next launch; Automatic (none chosen) is the phone's own. Its catalog from assets/locales, Android's ICU for plurals.
+ */
 object Language {
-    const val SOURCE = "ownwing.language.source"
-    const val ACCOUNT = "ownwing.language.account"
+    const val KEY = "ownwing.language"
 
     fun load(context: android.content.Context, prefs: app.ownwing.core.KeyValueStore = Prefs(context)) {
-        val phone = context.resources.configuration.locales[0]
-        val files = (runCatching { context.assets.list("locales")?.toSet() }.getOrNull() ?: emptySet()).map { it.removeSuffix(".json") }.toSet()
-        val account = prefs.string(SOURCE) == "account"
-        val picked = if (account) prefs.string(ACCOUNT)?.takeIf { it.isNotEmpty() } else null
-        val pick = if (account && picked != null) app.ownwing.core.LanguageRules.match(picked, files) else app.ownwing.core.LanguageRules.matchPhone(phone.language, phone.country, files)
-        val loc = if (account && picked != null) java.util.Locale.forLanguageTag(picked) else phone
-        I18n.catalog = pick?.let { code ->
-            runCatching {
-                val text = context.assets.open("locales/$code.json").bufferedReader().use { it.readText() }
-                app.ownwing.core.OwnWingJson.decodeFromString<Map<String, String>>(text)
-            }.getOrNull()
-        } ?: emptyMap()
+        val list = context.resources.configuration.locales
+        I18n.phone = (0 until list.size()).map { list[it].toLanguageTag() }
+        I18n.spoken = (runCatching { context.assets.list("locales")?.toSet() }.getOrNull() ?: emptySet()).map { it.removeSuffix(".json") }.toSet() - "en"
+        I18n.chosen = prefs.string(KEY).orEmpty()
+        val l = LanguageRules.negotiate(I18n.chosen, I18n.phone) { it in I18n.spoken }
+        val loc = I18n.formats(l)
+        I18n.catalog = if (l.code !in I18n.spoken) emptyMap() else runCatching {
+            val text = context.assets.open("locales/${l.code}.json").bufferedReader().use { it.readText() }
+            app.ownwing.core.OwnWingJson.decodeFromString<Map<String, String>>(text)
+        }.getOrDefault(emptyMap())
         I18n.locale = loc.toLanguageTag()
+        I18n.formats = loc
         CldrHolder.cldr = AndroidCldr()
         I18n.formatter = { pattern, vars ->
             android.icu.text.MessageFormat(pattern, android.icu.util.ULocale.forLocale(loc)).format(vars.mapValues { it.value ?: "" })

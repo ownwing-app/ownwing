@@ -1,5 +1,6 @@
 package app.ownwing.contacts.ui
 
+import app.ownwing.core.appLocale
 import app.ownwing.ui.extended
 import app.ownwing.ui.LoadingState
 import app.ownwing.ui.OwnWingRow
@@ -201,7 +202,7 @@ internal fun DetailScreen(model: ContactsModel, id: String, go: ConGo, openPhoto
 }
 
 private fun dateText(d: ConDate): String {
-    val fmt = java.time.format.DateTimeFormatter.ofPattern(android.text.format.DateFormat.getBestDateTimePattern(java.util.Locale.getDefault(), if (d.year != null) "yMMMMd" else "MMMMd"), java.util.Locale.getDefault())
+    val fmt = java.time.format.DateTimeFormatter.ofPattern(android.text.format.DateFormat.getBestDateTimePattern(appLocale, if (d.year != null) "yMMMMd" else "MMMMd"), appLocale)
     return fmt.format(d.localDate())
 }
 

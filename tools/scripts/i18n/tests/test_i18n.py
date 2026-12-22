@@ -1,5 +1,5 @@
 """The pipeline's own tests: python3 -m unittest discover -s tools/scripts/i18n/tests (the `i18n` checks area)."""
-import json, os, sys, tempfile, types, unittest
+import contextlib, io, json, os, sys, tempfile, types, unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
@@ -203,6 +203,104 @@ class Memories(unittest.TestCase):
                 self.assertEqual(get(path("fr", "dash")), "aaaaaaaa\tEn service\nbbbbbbbb\tEnvoyer\n")
             finally:
                 i18n.tm_path = old
+
+
+class Languages(unittest.TestCase):
+    """Decision 0024: English is the only language a build needs; another one is asked for, an app speaks it from 80%."""
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.root = self.dir.name
+        self.old = (i18n.REPO, i18n.I18N, i18n.EMBEDS)
+        i18n.REPO, i18n.I18N = self.root, os.path.join(self.root, "tools", "i18n")
+        i18n.EMBEDS = [(i18n.CANON_RUNTIME, "ts")]
+        for path in (i18n.CANON_RUNTIME, "tools/i18n/locales.json", "tools/i18n/glossary.tsv"):
+            self.put(path, open(os.path.join(self.old[0], path), encoding="utf-8").read())
+        self.put("tools/i18n/apps.json", json.dumps({"apps": [{"id": "web", "catalog": "web/locales", "code": ["web/src"], "speaksFor": ["files"]}]}))
+        self.strings = ["One", "Two", "Three", "Four", "Hello {name}"]
+        self.put("web/src/a.ts", "".join(f't("a.s{n}", "{s}");\n' for n, s in enumerate(self.strings)))
+        ext = {"apps": [{"id": "notes", "catalog": "src/locales", "code": ["src"]}]}
+        self.put("extensions/notes/.agents/i18n.json", json.dumps(ext))
+        self.put("extensions/notes/ownwing-extension.json", '{\n  "id": "notes",\n  "version": "1.0.0",\n  "name": "Notes"\n}\n')
+        self.put("extensions/notes/src/b.ts", 't("b.note", "A note");\nt("b.one", "One");\n')
+        self.assertEqual(self.run_i18n("extract"), 0)
+
+    def tearDown(self):
+        i18n.REPO, i18n.I18N, i18n.EMBEDS = self.old
+        self.dir.cleanup()
+
+    def put(self, path, text):
+        full = os.path.join(self.root, path)
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        with open(full, "w", encoding="utf-8") as f:
+            f.write(text)
+
+    def has(self, path):
+        return os.path.exists(os.path.join(self.root, path))
+
+    def json(self, path):
+        with open(os.path.join(self.root, path), encoding="utf-8") as f:
+            return json.load(f)
+
+    def run_i18n(self, *args, stdin=""):
+        out, inp = io.StringIO(), sys.stdin
+        sys.stdin = io.StringIO(stdin)
+        try:
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+                return i18n.main(list(args))
+        finally:
+            sys.stdin = inp
+            self.said = out.getvalue()
+
+    def french(self, *strings):
+        return "".join(f"{i18n.hash_of(s, None)}\t{s} (fr)\n" for s in strings)
+
+    def test_english_alone_passes(self):
+        self.assertEqual(self.run_i18n("check"), 0, self.said)
+        self.assertEqual(self.json(i18n.SPEAKS_TABLE), {"files": []})
+
+    def test_an_app_speaks_a_language_from_80_percent_and_a_missing_string_never_fails(self):
+        self.assertEqual(self.run_i18n("apply", "fr", "--app", "web", stdin=self.french("One", "Two", "Three")), 0, self.said)
+        self.assertFalse(self.has("web/locales/fr.json"), "3 of 5: the app stays in English, whole")
+        self.assertEqual(self.run_i18n("check"), 0, self.said)
+        self.assertEqual(self.run_i18n("apply", "fr", "--app", "web", stdin=self.french("Four")), 0, self.said)
+        self.assertEqual(self.json("web/locales/fr.json")["a.s0"], "One (fr)")
+        self.assertEqual(self.json(i18n.SPEAKS_TABLE), {"files": ["fr"]})
+        self.assertEqual(self.run_i18n("check"), 0, "one string is still missing: " + self.said)
+        # asked for in one app only: the extension gets no memory and no language
+        self.assertFalse(self.has("extensions/notes/.agents/tm/fr.tsv"))
+        self.assertNotIn("languages", self.json("extensions/notes/ownwing-extension.json"))
+
+    def test_an_extensions_manifest_says_what_it_speaks(self):
+        self.assertEqual(self.run_i18n("apply", "pt_BR", "--app", "notes", stdin=self.french("One", "A note")), 0, self.said)
+        manifest = self.json("extensions/notes/ownwing-extension.json")
+        self.assertEqual(manifest["languages"], ["pt-BR"])
+        self.assertEqual(list(manifest), ["id", "version", "languages", "name"])
+        self.assertFalse(self.has("tools/i18n/tm/pt_BR.tsv"), "the core wasn't asked for it")
+        self.assertEqual(self.run_i18n("check"), 0, self.said)
+
+    def test_check_still_fails_on_what_is_wrong(self):
+        self.run_i18n("apply", "fr", stdin=self.french("One", "Two", "Three", "Four"))
+        h = i18n.hash_of("Hello {name}", None)
+        self.assertEqual(self.run_i18n("apply", "fr", stdin=f"{h}\tBonjour {{nom}}\n"), 1, "a broken placeholder is refused")
+        with open(os.path.join(self.root, "tools/i18n/tm/fr.tsv"), "a", encoding="utf-8") as f:
+            f.write(f"{h}\tBonjour {{nom}}\n")
+        self.assertEqual(self.run_i18n("check"), 1)
+        self.assertIn(h, self.said)
+
+    def test_check_fails_when_en_json_is_behind_the_code(self):
+        self.put("web/src/a.ts", 't("a.new", "New");\n')
+        self.assertEqual(self.run_i18n("check"), 1)
+        self.assertIn("run tools/scripts/i18n/i18n extract", self.said)
+
+    def test_drop_removes_a_language_from_the_core_and_leaves_an_extensions(self):
+        self.run_i18n("apply", "fr", stdin=self.french("One", "Two", "Three", "Four", "A note"))
+        self.assertTrue(self.has("web/locales/fr.json") and self.has("extensions/notes/src/locales/fr.json"))
+        self.assertEqual(self.run_i18n("drop", "fr"), 0, self.said)
+        self.assertFalse(self.has("web/locales/fr.json") or self.has("tools/i18n/tm/fr.tsv"))
+        self.assertTrue(self.has("extensions/notes/.agents/tm/fr.tsv") and self.has("extensions/notes/src/locales/fr.json"))
+        self.assertEqual(self.run_i18n("check"), 0, self.said)
+
 
 
 if __name__ == "__main__":

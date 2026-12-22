@@ -178,8 +178,9 @@ Files app, the share sheet needs the Share menu), and App Groups need a paid App
 
 Every visible string is `t("ios.<area>.<what>", "English", [vars])` (OwnWingCore `I18n.swift`; an
 extension's own catalog `<id>.ios.*` in its package, registered through
-`OwnWingModule.catalogBundle`). The phone's language wins by default; Settings › General › Language
-(`clients/ios/OwnWing/App/Language.swift`) can follow the account's `locale` instead. Server-supplied text and
+`OwnWingModule.catalogBundle`). The language is the account's (Settings › General › Language,
+`clients/ios/OwnWing/App/Language.swift`), the phone's own on Automatic; an app that lacks it shows English and
+`LanguageNotice` (decision 0024; `LanguageCoverage` says who has what). Server-supplied text and
 Apple's names stay as they come.
 
 ## Rules learned the hard way

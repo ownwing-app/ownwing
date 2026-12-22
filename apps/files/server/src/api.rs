@@ -73,7 +73,7 @@ impl App {
     pub fn translator(&self, h: &HeaderMap) -> Translator<'_> {
         let own = session::token_of(h).and_then(|t| self.sessions.person(&t)).and_then(|p| self.sessions.locale(&p.sub));
         let accept = h.get(header::ACCEPT_LANGUAGE).and_then(|v| v.to_str().ok()).map(i18n::accept_language).unwrap_or_default();
-        self.i18n.translator(i18n::negotiate(&[own.as_deref()], &accept))
+        self.i18n.translator(self.i18n.negotiate(own.as_deref(), &accept))
     }
 
     /// The person's space, opened (and its first full scan started) on first use.

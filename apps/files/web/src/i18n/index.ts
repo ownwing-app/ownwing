@@ -50,7 +50,9 @@ async function apply(code: string) {
   for (const f of [...listeners]) f();
 }
 
-const wanted = (tag: string | null) => negotiate(tag, navigator.languages);
+/** Which languages this app speaks besides English: the catalogs it has. */
+export const speaks = (code: string) => `../locales/${code}.json` in catalogs;
+const wanted = (tag: string | null) => negotiate(tag, navigator.languages, speaks);
 
 /** Before the first render: this browser's copy of the account's choice, else its languages. */
 export function initI18n(): Promise<void> {
@@ -62,6 +64,7 @@ export async function setLocale(tag: string | null) {
   store(tag);
   const code = wanted(tag);
   if (code !== current.locale) await apply(code);
+  else for (const f of [...listeners]) f(); // the same words, another choice: LanguageNotice follows it
 }
 
 /** The account's language (`locale` in /api/me, null = automatic) wins over this browser's copy. */
@@ -81,4 +84,9 @@ export function onLocaleChange(f: () => void) {
 /** React: the page's language code; the component draws again when it changes. */
 export function useLocale(): string {
   return useSyncExternalStore(onLocaleChange, () => current.locale);
+}
+
+/** React: the language the person chose (a BCP 47 tag; null = automatic), spoken here or not. */
+export function useChosen(): string | null {
+  return useSyncExternalStore(onLocaleChange, storedLocale);
 }

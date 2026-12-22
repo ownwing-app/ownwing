@@ -39,6 +39,7 @@ import app.ownwing.adaptive.net.Transport
 import app.ownwing.app.AppModel
 import app.ownwing.app.Nav
 import app.ownwing.core.AppEntry
+import app.ownwing.core.I18n
 import app.ownwing.core.Http
 import app.ownwing.core.OwnWingJson
 import app.ownwing.core.t
@@ -114,18 +115,20 @@ class AdaptiveExtension(private val app: AppModel, val entry: AppEntry) {
     val cache = FileScreenCache(cacheDir)
 
     val transport: Transport? = base?.let {
-        HttpTransport(it, { session }, { renew() }, { java.util.Locale.getDefault().toLanguageTag() }, { java.util.TimeZone.getDefault().id })
+        HttpTransport(it, { session }, { renew() }, { I18n.formats(I18n.among(entry.languages.orEmpty())).toLanguageTag() }, { java.util.TimeZone.getDefault().id })
     }
 
     private fun fixedEnv(): Map<String, Any?> {
         val ctx = app.getApplication<android.app.Application>()
         val first = when (Calendar.getInstance().firstDayOfWeek) { Calendar.SUNDAY -> 7.0; else -> (Calendar.getInstance().firstDayOfWeek - 1).toDouble() }
         val person = app.person
+        // the language of its screens: the person's when it speaks it, else English, so a page is never half and half
+        val locale = I18n.formats(I18n.among(entry.languages.orEmpty()))
         return linkedMapOf(
-            "locale" to java.util.Locale.getDefault().toLanguageTag(), "timeZone" to java.util.TimeZone.getDefault().id,
+            "locale" to locale.toLanguageTag(), "timeZone" to java.util.TimeZone.getDefault().id,
             "now" to java.time.Instant.now().truncatedTo(java.time.temporal.ChronoUnit.SECONDS).toString(),
             "firstWeekday" to first, "hour12" to !android.text.format.DateFormat.is24HourFormat(ctx), "platform" to "android",
-            "decimal" to (if (java.text.DecimalFormatSymbols.getInstance(java.util.Locale.getDefault()).decimalSeparator == ',') "," else "."),
+            "decimal" to (if (java.text.DecimalFormatSymbols.getInstance(locale).decimalSeparator == ',') "," else "."),
             "app" to linkedMapOf("id" to entry.id, "name" to entry.name, "color" to entry.color),
             "person" to linkedMapOf("sub" to person?.sub, "name" to person?.name, "username" to person?.username),
         )
@@ -145,7 +148,10 @@ class AdaptiveExtension(private val app: AppModel, val entry: AppEntry) {
         if (entry.ui?.live != null) LiveCenter.get(app.getApplication()).refresh(entry.id)
     }
 
-    fun forget() { session = null; app.secrets.save(key, null); stack?.stopAll(); stack = null }
+    /** Its screens end (another language, sign-out): the next look at it starts over. */
+    fun restart() { stack?.stopAll(); stack = null }
+
+    fun forget() { session = null; app.secrets.save(key, null); restart() }
 
     private fun info() = ExtensionInfo(entry.id, entry.name, entry.color, linkedMapOf("sub" to app.person?.sub, "name" to app.person?.name, "username" to app.person?.username))
 

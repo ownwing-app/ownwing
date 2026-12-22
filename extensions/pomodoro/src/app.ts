@@ -224,7 +224,7 @@ export function createApp(config: Config, deps: { fetch?: typeof fetch; clock?: 
       const id = body?.id ?? null;
       if (id !== null && typeof id !== "string") return failed(c, "invalid");
       op = { op: "task", id };
-    } else return c.json({ ok: false, error: await said(c, "pomodoro.err.unknown", "There's no such action.") }, 404);
+    } else return c.json({ ok: false, error: (await said(c)).t("pomodoro.err.unknown", "There's no such action.") }, 404);
     try {
       return answer(c, pomodoro.timer(usr(c), op));
     } catch (e) {
@@ -234,7 +234,7 @@ export function createApp(config: Config, deps: { fetch?: typeof fetch; clock?: 
 
   app.put("/api/settings", async (c) => {
     const checked = checkSettings(await c.req.json().catch(() => null));
-    if (!checked.ok) return c.json({ ok: false, field: checked.field, error: await said(c, "pomodoro.err.setting", "That setting isn't valid.") }, 400);
+    if (!checked.ok) return c.json({ ok: false, field: checked.field, error: (await said(c)).t("pomodoro.err.setting", "That setting isn't valid.") }, 400);
     return answer(c, pomodoro.settings(usr(c), checked.patch));
   });
 
@@ -310,9 +310,9 @@ export function createApp(config: Config, deps: { fetch?: typeof fetch; clock?: 
   /** A refused write, in the person's language (the renderers toast `error` as it is). */
   async function failed(c: Context, e: unknown) {
     const code = e instanceof PomodoroError ? e.code : e === "invalid" ? "invalid" : null;
-    if (code === "not_found") return c.json({ ok: false, error: await said(c, "pomodoro.err.missing", "No such task.") }, 404);
-    if (code === "full") return c.json({ ok: false, error: await said(c, "pomodoro.err.full", "That's as many tasks as Pomodoro keeps. Clear the completed ones first.") }, 400);
-    if (code === "invalid") return c.json({ ok: false, error: await said(c, "pomodoro.err.invalid", "That doesn't look right. Check it and try again.") }, 400);
+    if (code === "not_found") return c.json({ ok: false, error: (await said(c)).t("pomodoro.err.missing", "No such task.") }, 404);
+    if (code === "full") return c.json({ ok: false, error: (await said(c)).t("pomodoro.err.full", "That's as many tasks as Pomodoro keeps. Clear the completed ones first.") }, 400);
+    if (code === "invalid") return c.json({ ok: false, error: (await said(c)).t("pomodoro.err.invalid", "That doesn't look right. Check it and try again.") }, 400);
     throw e;
   }
 
@@ -388,10 +388,8 @@ export function createApp(config: Config, deps: { fetch?: typeof fetch; clock?: 
     return c.text("forbidden", 403);
   }
 
-  /** The person's words for one message (the API's errors are shown as they are: the renderers toast them). */
-  async function said(c: Context, id: string, english: string) {
-    return (await tr(c, c.get("session")?.locale)).t(id, english);
-  }
+  /** The person's words for the API's errors (shown as they are: the renderers toast them). */
+  const said = (c: Context) => tr(c, c.get("session")?.locale);
 
   /** A write from our own address (the Origin header), never from another site. */
   function sameOrigin(c: Context) {

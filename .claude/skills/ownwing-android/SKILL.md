@@ -19,7 +19,7 @@ iPhone's. It talks to the same servers and JSON as the web and the iPhone; it ne
    structure, words and spacing as the web and the iPhone, Android's idiom: never the iPhone's look
    (`ownwing-design`; Home is its `references/home.md`). Every string
    `t("android.<area>.<what>", "English")`, then `tools/scripts/i18n/i18n extract` and `build`
-   (`ownwing-i18n`); the iPhone's English reused word for word costs no translation.
+   (`ownwing-i18n`), in English only; reuse the iPhone's English word for word where it fits.
 4. **Check**: `tools/scripts/agent/checks.sh android` (APK, JVM tests, lint in Docker), and measure
    the screen against `ownwing-design`'s spacing checklist (SKILL.md § The spacing checklist: the same
    lengths in dp, `Space` tokens, in Material's shapes). No emulator in

@@ -38,6 +38,7 @@ import app.ownwing.BuildConfig
 import app.ownwing.core.Device
 import app.ownwing.core.DeviceKind
 import app.ownwing.core.Http
+import app.ownwing.core.LanguageRules
 import app.ownwing.core.ModuleID
 import app.ownwing.core.t
 import app.ownwing.ui.PlainIcon
@@ -211,7 +212,7 @@ private fun MainPage(app: AppModel, nav: Nav, go: (SettingsPage) -> Unit) {
         devices = account?.let { (it.devices.size + (it.browsers?.size ?: 0)).toString() },
         showPasscode = person?.kind != "child", admin = app.isAdmin, syncOn = app.syncOn,
         appearance = appearanceLabel(app.appearance),
-        language = java.util.Locale.forLanguageTag(app.ioLocale()).let { it.getDisplayLanguage(it).replaceFirstChar { c -> c.uppercase() } },
+        language = LanguageRules.match(app.language)?.name ?: t("android.settings.language.automatic", "Automatic"),
         host = app.ownwingIDHost, version = BuildConfig.VERSION_NAME, idMark = { OwnWingMark(40.dp) },
         faceRow = { icon -> FaceSignInRow(app, icon) }, lockRow = { icon -> AppLockRow(app, icon) },
         search = { q -> SettingsSearch(app, nav, q) },

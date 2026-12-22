@@ -11,6 +11,7 @@ import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+import app.ownwing.core.appLocale
 
 enum class CalMode { DAY, WEEK, MONTH, YEAR, LIST }
 
@@ -35,7 +36,7 @@ class CalendarModel(val api: CalendarAPI) {
 
     val zone: ZoneId get() = ZoneId.systemDefault()
     val eventCalendars: List<CalCalendar> get() = calendars.filter { it.kind == CalKind.EVENTS }
-    val firstDay: DayOfWeek get() = CalLayout.firstDay(settings.weekStart, java.time.temporal.WeekFields.of(java.util.Locale.getDefault()).firstDayOfWeek)
+    val firstDay: DayOfWeek get() = CalLayout.firstDay(settings.weekStart, java.time.temporal.WeekFields.of(appLocale).firstDayOfWeek)
     val hiddenIds: Set<String> get() = calendars.filter { it.hidden }.map { it.id }.toSet()
     val shown: List<CalEvent> get() = events.filter { it.calendarId !in hiddenIds }
     fun calendar(id: String): CalCalendar? = calendars.firstOrNull { it.id == id }

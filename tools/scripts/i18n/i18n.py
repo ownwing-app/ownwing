@@ -6,14 +6,23 @@ tokens as possible. The ownwing-i18n skill is the guide; tools/i18n/ holds the s
     tools/scripts/i18n/i18n todo <locale> [--app X] [--limit N]
                                                    ONLY what <locale> lacks: TSV `id<TAB>English`, each
                                                    English string once for every app, + its glossary lines
-    tools/scripts/i18n/i18n apply <locale> < file.tsv    `id<TAB>translation` lines -> the translation memory,
-                                                   validated; then every app's catalogs are rebuilt
+    tools/scripts/i18n/i18n apply <locale> [--app X] < file.tsv
+                                                   `id<TAB>translation` lines -> the translation memory
+                                                   (--app: only the memory that app reads), validated;
+                                                   then every app's catalogs are rebuilt
     tools/scripts/i18n/i18n derive [<locale>]            regional variants from their parent, zero tokens
     tools/scripts/i18n/i18n status [--app X]             coverage per language and app
     tools/scripts/i18n/i18n build [--check]              the catalogs apps load, the runtime copies, the locale tables
     tools/scripts/i18n/i18n check                        everything above is consistent (the `i18n` checks area)
     tools/scripts/i18n/i18n prune                        drops translations no app uses any more, and moves
                                                    each one into the memory of the app that uses it
+    tools/scripts/i18n/i18n drop <locale>...             removes languages from the core and Pomodoro: their
+                                                   memory, then their catalogs (git history keeps them)
+
+English is the only language a change has to write (decision 0024). A language is added when someone
+asks for it, for one app or for all; an app *speaks* it once SPEAKS of its strings are translated,
+and only then does `build` write its catalog: a catalog that exists is a language the app speaks.
+A missing translation is never a problem for `check`.
 
 Model:
 - The apps: the core's in `tools/i18n/apps.json`, each extension's in its own
@@ -35,13 +44,14 @@ Model:
 """
 from __future__ import annotations
 
-import argparse, base64, hashlib, json, os, re, sys, unicodedata
+import argparse, base64, functools, hashlib, json, os, re, sys, unicodedata
 from collections import ChainMap
 from dataclasses import dataclass, field
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 I18N = os.path.join(REPO, "tools", "i18n")
 CANON_RUNTIME = "packages/sdk/typescript/src/i18n.ts"
+CANON_NOTICE = "packages/sdk/react/src/i18n/LanguageNotice"  # .tsx and .css: "Files isn't in French yet"
 CANON_RUNTIME_RS = "packages/sdk/rust/src/i18n.rs"
 # files that carry a copy of the locale list, between "// <locales>" and "// </locales>" ("#" in YAML)
 EMBEDS = [
@@ -49,8 +59,16 @@ EMBEDS = [
     ("apps/auth/server/src/users.rs", "rust"),
     ("packages/sdk/rust/src/i18n.rs", "rust-table"),
     ("clients/ios/Packages/OwnWingCore/Sources/OwnWingCore/I18n.swift", "swift-table"),
+    ("clients/android/app/src/main/java/app/ownwing/core/LanguageRules.kt", "kotlin-table"),
     ("clients/ios/project.yml", "yaml-tags"),
 ]
+# what each core app speaks, for OwnWing's language list (written by build; the image has only apps/auth/server)
+SPEAKS_TABLE = "apps/auth/server/src/languages.json"
+# the share of an app's strings a language needs before the app speaks it (decision 0024); below it the
+# app stays in English, whole, and says so
+SPEAKS = 0.80
+# the extension that ships with the core, so `drop` may touch its memory; any other extension's is its own
+CORE_EXTENSION = "pomodoro"
 CODE_EXT = (".ts", ".tsx", ".js", ".jsx", ".mjs", ".rs", ".swift", ".kt")
 ID_RE = re.compile(r"^[a-z][a-z0-9_]*(?:\.[a-z0-9_]+)+$")
 B32 = re.compile(r"^[a-z2-7]{8}$")
@@ -233,6 +251,7 @@ class ICUError(ValueError):
     pass
 
 
+@functools.lru_cache(maxsize=None)
 def parse_icu(src: str):
     """A list of nodes: str | ("arg", name, type) | ("plural", name, ordinal, {key: nodes}) |
     ("select", name, {key: nodes}) | ("hash",)."""
@@ -417,6 +436,7 @@ EMBEDDINGS = re.compile("[\u202A-\u202E]")  # LRE RLE PDF LRO RLO: use isolates 
 RTL_MARKS = re.compile("[\u200F\u061C\u2067]")  # RLM ALM RLI: never in a left-to-right language
 
 
+@functools.lru_cache(maxsize=None)
 def validate(data: Data, code: str, source: str, translation: str) -> list[str]:
     loc = data.locales[code]
     errs = []
@@ -697,9 +717,11 @@ def read_tm(data, code):
     return out
 
 
-def write_tm(data, code, tm):
+def write_tm(data, code, tm, only=()):
     """Each translation into the memories it belongs in (homes_of), an extension's in its own wording
-    when it has one; a memory left empty is removed."""
+    when it has one; a memory left empty is removed. `only`: the memories (homes) that may start having
+    this language; any other is written only when it has it already, so a language asked for in one
+    app never seeps into the rest. Empty: every memory may."""
     was = getattr(data, "_was", {})
     own = getattr(data, "_own", {})
     parts = {home: {} for home in tm_homes(data)}
@@ -709,6 +731,8 @@ def write_tm(data, code, tm):
             parts[home][h] = own.get((code, home), {}).get(h, v) if home else v
     for home, part in parts.items():
         p = tm_path(code, home)
+        if only and home not in only and not os.path.exists(p):
+            continue
         if not part:
             if os.path.exists(p):
                 os.remove(p)
@@ -830,10 +854,68 @@ def run_derive(data, tms, codes, all_units, quiet=False):
     return changed
 
 
+# ───── which languages an app speaks ───────────────────────────────────────────────────────────
+
+
+def app_group(app):
+    """What a person sees as one app: its web and its server's pages (tools/i18n/apps.json `speaksFor`), or
+    all the catalogs of an extension. They speak a language together or not at all."""
+    if app.get("home"):
+        return "ext:" + os.path.basename(app["home"])
+    return " ".join(app.get("speaksFor") or [app["id"]])
+
+
+def translated(data, view, code, h):
+    """Is this string done in `code`, by itself or through its fallback (British English that is spelled
+    like the English counts)?"""
+    return any(view[c].get(h) is not None for c in data.chain(code))
+
+
+def coverage(data, tms):
+    """{group: {code: share of its strings translated}}, for the languages somebody asked for: the ones
+    with a memory of their own."""
+    groups = {}
+    for app in data.apps:
+        groups.setdefault(app_group(app), []).append(app)
+    out = {}
+    for g, apps in groups.items():
+        strings = [(own_view(data, tms, a.get("home")), h) for a in apps for _, _, _, h in read_source(a)]
+        out[g] = {code: sum(translated(data, view, code, h) for view, h in strings) / len(strings) for code in tms if tms[code]} if strings else {}
+    return out
+
+
+def speaks(data, tms):
+    """{group: [codes it speaks]}, English aside, in tools/i18n/locales.json's order."""
+    return {g: [c for c in data.order if share.get(c, 0) >= SPEAKS] for g, share in coverage(data, tms).items()}
+
+
+def speaks_table(data, spoken):
+    """apps/auth/server/src/languages.json: core app id -> the BCP 47 tags it speaks besides English."""
+    rows = {}
+    for app in data.apps:
+        for launcher in app.get("speaksFor", []):
+            rows[launcher] = [data.locales[c]["bcp47"] for c in spoken.get(app_group(app), [])]
+    return "{\n" + ",\n".join(f"  {json.dumps(k)}: {json.dumps(v)}" for k, v in sorted(rows.items())) + "\n}\n"
+
+
+def with_languages(text, tags, path):
+    """An extension's manifest with its `languages` brought up to date, the rest as it was written."""
+    line = '"languages": ' + json.dumps(tags)
+    now = re.search(r'"languages"\s*:\s*\[[^\]]*\]', text)
+    if now:
+        return text if json.loads("{" + now.group(0) + "}")["languages"] == tags else text[:now.start()] + line + text[now.end():]
+    if not tags:
+        return text
+    at = re.search(r'^([ \t]*)"version"\s*:\s*"[^"]*",[ \t]*\n', text, re.M)
+    if not at:
+        die(f'{path}: add "languages": {json.dumps(tags)} by hand (no "version" line to put it after)')
+    return text[:at.end()] + at.group(1) + line + ",\n" + text[at.end():]
+
+
 # ───── build: what the apps load ──────────────────────────────────────────────────────────────
 
 
-def embed_block(kind, data):
+def embed_block(kind, data, spoken):
     if kind == "ts":
         rows = []
         for c in data.order:
@@ -865,25 +947,42 @@ def embed_block(kind, data):
             cells = [l["code"], l["bcp47"], l["name"], l["dir"], l.get("fallback", ""), " ".join(l.get("aliases", []))]
             rows.append("        (" + ", ".join(json.dumps(x, ensure_ascii=False) for x in cells) + "),")
         return "    private static let TABLE: [(String, String, String, String, String, String)] = [\n" + "\n".join(rows) + "\n    ]\n"
+    if kind == "kotlin-table":
+        rows = []
+        for c in data.order:
+            l = data.locales[c]
+            cells = [l["code"], l["bcp47"], l["name"], l["dir"], l.get("fallback", ""), " ".join(l.get("aliases", []))]
+            rows.append("        AppLanguage(" + ", ".join(json.dumps(x, ensure_ascii=False) for x in cells) + "),")
+        return "    val all: List<AppLanguage> = listOf(\n" + "\n".join(rows) + "\n    )\n"
     if kind == "yaml-tags":  # CFBundleLocalizations in clients/ios/project.yml (the phone's per-app Language list)
-        return "".join(f'          - "{data.locales[c]["bcp47"]}"\n' for c in data.order)
+        return "".join(f'          - "{data.locales[c]["bcp47"]}"\n' for c in [data.source, *spoken.get("ios", [])])
     raise ValueError(kind)
 
 
-def with_embed(text, kind, data, path):
+def with_embed(text, kind, data, path, spoken):
     m = re.search(r"((?://|#) <locales>[^\n]*\n)(.*?)([ \t]*(?://|#) </locales>)", text, re.S)
     if not m:
         die(f"{path}: no // <locales> … // </locales> block")
-    return text[:m.start(2)] + embed_block(kind, data) + text[m.end(2):]
+    return text[:m.start(2)] + embed_block(kind, data, spoken) + text[m.end(2):]
+
+
+def notice_files(app):
+    """An app's copy of the "isn't in French yet" notice: path -> content."""
+    if not app.get("notice"):
+        return {}
+    base = os.path.splitext(app["notice"])[0]
+    return {base + ext: open(os.path.join(REPO, CANON_NOTICE + ext), encoding="utf-8").read() for ext in (".tsx", ".css")}
 
 
 def planned_files(data, tms):
     """path -> content of everything `build` owns."""
     out = {}
+    spoken = speaks(data, tms)
+    out[SPEAKS_TABLE] = speaks_table(data, spoken)
     canon = open(os.path.join(REPO, CANON_RUNTIME), encoding="utf-8").read()
     for path, kind in EMBEDS:
         text = canon if path == CANON_RUNTIME else open(os.path.join(REPO, path), encoding="utf-8").read()
-        out[path] = with_embed(text, kind, data, path)
+        out[path] = with_embed(text, kind, data, path, spoken)
     runtime = out[CANON_RUNTIME]
     for app in data.apps:
         if app.get("runtime"):
@@ -891,8 +990,12 @@ def planned_files(data, tms):
             out[app["runtime"]] = out[CANON_RUNTIME_RS] if app["runtime"].endswith(".rs") else runtime
         src = read_source(app)
         view = own_view(data, tms, app.get("home"))
+        out.update(notice_files(app))
         for code in data.order:
             if code == data.source:
+                continue
+            if code not in spoken[app_group(app)]:
+                out[os.path.join(app["catalog"], f"{code}.json")] = None
                 continue
             doc = {}
             for id_, english, note, h in src:
@@ -900,7 +1003,13 @@ def planned_files(data, tms):
                 if v is not None and v != english and not validate(data, code, english, v):
                     doc[id_] = v
             path = os.path.join(app["catalog"], f"{code}.json")
-            out[path] = dumps(dict(sorted(doc.items()))) if doc else None
+            out[path] = dumps(dict(sorted(doc.items())))  # empty when it reads like the English: the app speaks it all the same
+    for folder, manifest in extensions(REPO):
+        g = "ext:" + os.path.basename(folder)
+        if g in spoken and manifest:
+            path = rel(os.path.join(folder, "ownwing-extension.json"))
+            text = open(os.path.join(REPO, path), encoding="utf-8").read()
+            out[path] = with_languages(text, [data.locales[c]["bcp47"] for c in spoken[g]], path)
     return out
 
 
@@ -933,6 +1042,10 @@ def load_tms(data):
 def cmd_extract(data, args):
     errs, stale = [], []
     for app in data.apps:
+        if not args.check:  # its strings are the app's too: the copy first, then the reading
+            for path, content in notice_files(app).items():
+                with open(os.path.join(REPO, path), "w", encoding="utf-8") as f:
+                    f.write(content)
         found, e = scan(app)
         errs += e
         path = os.path.join(catalog_dir(app), "en.json")
@@ -1002,6 +1115,7 @@ def cmd_apply(data, args):
         die("en is the source: change the English in the code, then run extract")
     tms = load_tms(data)
     all_units = units(data)
+    only = {a.get("home") for a in data.apps if a["id"] == args.app} if args.app else ()
     ok, rejected, warnings = 0, [], []
     for n, raw in enumerate(sys.stdin, 1):
         line = raw.rstrip("\n").rstrip("\r")
@@ -1030,10 +1144,10 @@ def cmd_apply(data, args):
         tms[code][h] = tr
         ok += 1
     if ok:
-        write_tm(data, code, tms[code])
-        kids = data.children(code)
+        write_tm(data, code, tms[code], only)
+        kids = [c for c in data.children(code) if tms[c]]  # a regional variant only where somebody asked for it
         for c in run_derive(data, tms, kids, all_units, quiet=True):
-            write_tm(data, c, tms[c])
+            write_tm(data, c, tms[c], only)
         run_build(data, tms)
     for w in warnings:
         print("warning: " + w, file=sys.stderr)
@@ -1047,7 +1161,7 @@ def cmd_apply(data, args):
 
 def cmd_derive(data, args):
     tms = load_tms(data)
-    codes = [args.locale] if args.locale else [c for c in data.order if data.locales[c].get("derive")]
+    codes = [args.locale] if args.locale else [c for c in data.order if data.locales[c].get("derive") and tms[c]]
     for c in codes:
         if not data.loc(c).get("derive"):
             die(f"{c} has no derive rule in tools/i18n/locales.json")
@@ -1058,34 +1172,25 @@ def cmd_derive(data, args):
 
 
 def cmd_status(data, args):
+    """Per language somebody asked for: how much of each app is translated, `*` where the app speaks it."""
     tms = load_tms(data)
     apps = [a for a in data.apps if not args.app or a["id"] == args.app]
     srcs = {a["id"]: read_source(a) for a in apps}
-    uniq = units(data, args.app)
-    every = units(data)
-    head = f"{'locale':<7} {'unique':>11}  " + "  ".join(f"{a['id']:>11}" for a in apps) + "  note"
-    print(head)
-    print(f"{'en':<7} {len(uniq):>11}  " + "  ".join(f"{len(srcs[a['id']]):>11}" for a in apps) + "  the source")
+    spoken, every = speaks(data, tms), units(data)
+    print(f"{'locale':<7}  " + "  ".join(f"{a['id']:>{max(6, len(a['id']))}}" for a in apps))
+    print(f"{'en':<7}  " + "  ".join(f"{len(srcs[a['id']]):>{max(6, len(a['id']))}}" for a in apps) + "  strings")
     for code in data.order:
-        if code == data.source:
+        if code == data.source or not tms[code]:
             continue
-        own = sum(1 for h in uniq if h in tms[code])
         cells = []
         for a in apps:
-            s = srcs[a["id"]]
-            done = sum(1 for _, src, _, h in s if resolve(data, tms, code, h, src) is not None or tms[code].get(h) == "=")
-            cells.append(f"{done:>5}/{len(s):<5}")
-        note = []
-        derived = sum(1 for h in uniq if tms[code].get(h) == "=")
-        if derived:
-            note.append(f"{derived} same as {data.locales[code]['fallback']}")
-        if data.locales[code].get("fallback", "en") != "en":
-            note.append(f"falls back to {data.locales[code]['fallback']}")
+            view, s = own_view(data, tms, a.get("home")), srcs[a["id"]]
+            share = sum(translated(data, view, code, h) for _, _, _, h in s) / len(s) if s else 0
+            cell = f"{int(100 * share)}%" + ("*" if code in spoken[app_group(a)] else " ")
+            cells.append(f"{cell:>{max(6, len(a['id']))}}")
         orphans = sum(1 for h in tms[code] if h not in every)
-        if orphans and not args.app:
-            note.append(f"{orphans} unused (prune)")
-        pct = f"{100 * own // len(uniq) if uniq else 0}%"
-        print(f"{code:<7} {own:>5}/{len(uniq):<5}  " + "  ".join(f"{c:>11}" for c in cells) + f"  {pct} " + ", ".join(note))
+        print(f"{code:<7}  " + "  ".join(cells) + (f"  {orphans} unused (prune)" if orphans and not args.app else ""))
+    print(f"* the app speaks it ({int(100 * SPEAKS)}% of its strings or more); elsewhere it stays in English and says so")
     return 0
 
 
@@ -1105,9 +1210,24 @@ def cmd_prune(data, args):
         dead = [h for h in tm if h not in live]
         for h in dead:
             del tm[h]
-        write_tm(data, code, tm)
+        write_tm(data, code, tm, only=("nowhere new",))
         if dead:
             print(f"{code}: {len(dead)} unused translations dropped", file=sys.stderr)
+    return 0
+
+
+def cmd_drop(data, args):
+    """The languages leave the core's memory and Pomodoro's; another extension's memory is its own."""
+    for code in args.locales:
+        if data.loc(code)["code"] == data.source:
+            die("en is the source: it stays")
+    homes = [h for h in tm_homes(data) if h is None or os.path.basename(h) == CORE_EXTENSION]
+    for code in args.locales:
+        had = [p for p in (tm_path(code, h) for h in homes) if os.path.exists(p)]
+        for p in had:
+            os.remove(p)
+        print(f"{code}: " + (", ".join(rel(p) for p in had) + " removed" if had else "no memory to remove"), file=sys.stderr)
+    run_build(data, load_tms(data))
     return 0
 
 
@@ -1157,7 +1277,8 @@ def cmd_check(data, args):
     for p in problems:
         print(p, file=sys.stderr)
     n = sum(len(read_source(a)) for a in data.apps)
-    print(f"i18n: {len(data.apps)} apps, {n} strings ({len(live)} unique), {len(data.locales)} languages: " + ("FAILED" if problems else "ok"), file=sys.stderr)
+    asked = [c for c in tms if tms[c]]
+    print(f"i18n: {len(data.apps)} apps, {n} strings ({len(live)} unique), English and {len(asked)} other languages: " + ("FAILED" if problems else "ok"), file=sys.stderr)
     return 1 if problems else 0
 
 
@@ -1172,6 +1293,7 @@ def main(argv=None):
     s.add_argument("--limit", type=int)
     s = sub.add_parser("apply", help="translations (TSV on stdin) into the memory, validated")
     s.add_argument("locale")
+    s.add_argument("--app", help="only into the memory this app reads: a language for one app")
     s = sub.add_parser("derive", help="regional variants from their parent")
     s.add_argument("locale", nargs="?")
     s = sub.add_parser("status", help="coverage per language and app")
@@ -1180,6 +1302,8 @@ def main(argv=None):
     s.add_argument("--check", action="store_true")
     sub.add_parser("check", help="everything is consistent")
     sub.add_parser("prune", help="drop translations no app uses")
+    s = sub.add_parser("drop", help="remove languages from the core and Pomodoro")
+    s.add_argument("locales", nargs="+")
     args = p.parse_args(argv)
     data = Data()
     if getattr(args, "app", None) and args.app not in [a["id"] for a in data.apps]:

@@ -3,11 +3,11 @@
 //! `@ownwing/sdk/i18n`, with the English in the code. The ownwing-i18n skill is the guide.
 //!
 //! ```
-//! use ownwing::i18n::{Messages, negotiate, accept_language};
+//! use ownwing::i18n::{Messages, accept_language};
 //! let mut m = Messages::default();
 //! m.add("fr", r#"{"pomodoro.count": "{n, plural, one {# tour} other {# tours}}"}"#).unwrap();
-//! // the OwnWing `locale` claim first, then the browser's languages, then English
-//! let code = negotiate(&[Some("fr-CA")], &accept_language("de;q=0.5"));
+//! // the OwnWing `locale` claim when they chose a language, else the browser's languages, else English
+//! let code = m.negotiate(Some("fr-CA"), &accept_language("de;q=0.5"));
 //! let tr = m.translator(code);
 //! assert_eq!(tr.t("pomodoro.count", "{n, plural, one {# round} other {# rounds}}", &[("n", 2.into())]), "2 tours");
 //! assert_eq!(tr.dir, "ltr");
@@ -78,7 +78,7 @@ const TABLE: [(&str, &str, &str, &str, &str, &str); 54] = [
 ];
 // </locales>
 
-/// One language OwnWing speaks (tools/i18n/locales.json).
+/// One language OwnWing knows (tools/i18n/locales.json); an app speaks the ones it has a catalog for.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Locale {
     /// Nextcloud's code: `zh_CN`, the catalog's file name
@@ -144,12 +144,6 @@ pub fn accept_language(header: &str) -> Vec<String> {
     tags.into_iter().map(|t| t.0).collect()
 }
 
-/// The first supported language: the given preferences in order (the `locale` claim, a cookie),
-/// then the browser's tags, else English.
-pub fn negotiate(first: &[Option<&str>], then: &[String]) -> &'static str {
-    first.iter().flatten().copied().chain(then.iter().map(String::as_str)).find_map(match_locale).unwrap_or("en")
-}
-
 /// A value for a placeholder.
 #[derive(Debug, Clone, PartialEq)]
 pub enum Arg {
@@ -196,6 +190,34 @@ impl Messages {
         let map: HashMap<String, String> = serde_json::from_str(json).map_err(|e| format!("{code}.json: {e}"))?;
         self.by_code.insert(code.to_string(), map);
         Ok(())
+    }
+
+    /// A language, else the one it falls back to (`de_DE` → `de`), else English: the first this app speaks.
+    fn nearest(&self, code: &'static str) -> &'static str {
+        let mut c = code;
+        while c != "en" {
+            if self.by_code.contains_key(c) {
+                return c;
+            }
+            c = TABLE.iter().find(|l| l.0 == c).map_or("en", |l| if l.4.is_empty() { "en" } else { l.4 });
+        }
+        "en"
+    }
+
+    /// The language to answer in, among those this app has a catalog for. `chosen`: the person's own (the
+    /// `locale` claim): that one, or English when the app doesn't speak it, never a third. None
+    /// chosen (Automatic): the first of the browser's or phone's tags the app speaks, else English.
+    pub fn negotiate(&self, chosen: Option<&str>, asked: &[String]) -> &'static str {
+        if let Some(own) = chosen.and_then(match_locale) {
+            return self.nearest(own);
+        }
+        for code in asked.iter().filter_map(|t| match_locale(t)) {
+            let near = self.nearest(code);
+            if near != "en" || code.starts_with("en") {
+                return near;
+            }
+        }
+        "en"
     }
 
     pub fn translator(&self, code: &str) -> Translator<'_> {

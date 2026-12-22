@@ -1,9 +1,6 @@
 # Translating: what the tools check, what it costs, lessons
 
-Read before a large translate run, or when `apply` rejects many lines.
-
-The owner's brief: "the same as Nextcloud, and the translation done in an optimized way so we use
-fewer tokens".
+Read before translating a language somebody asked for, or when `apply` rejects many lines.
 
 ## What the tools do
 
@@ -21,7 +18,7 @@ fewer tokens".
 - Serbian is written in Cyrillic here; Latin answers go through `tools/scripts/i18n/sr_cyrillic.py`.
 - Each `apply` rebuilds every catalog (~7 s): apply one file at a time.
 
-## Measured cost (2026-12-02: all 50 languages × 6,129 strings)
+## Measured cost (2026-12-02: all 50 languages × 6,129 strings, the run decision 0024 ended)
 
 - ~4 hours wall clock at 20 subagents at once; about 200 subagents, ~33M tokens in all.
 - A haiku subagent costs ~52k tokens before it reads a word; a 3-language × 500–600-line batch ran

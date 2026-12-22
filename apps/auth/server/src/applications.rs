@@ -9,8 +9,9 @@
 //! first start that has it, and brought up to date when the manifest changes, except for what an
 //! admin changed (`follow`). What each app's scopes mean stays in `users.rs` (`CORE`) and in the
 //! extensions' manifests.
+use std::collections::BTreeMap;
 use std::path::PathBuf;
-use std::sync::Mutex;
+use std::sync::{LazyLock, Mutex};
 
 use anyhow::{anyhow, bail, ensure};
 use serde::{Deserialize, Serialize};
@@ -309,6 +310,19 @@ fn loopback_port_free(registered: &str, uri: &str) -> bool {
     !port.is_empty() && port.len() <= 5 && port.bytes().all(|b| b.is_ascii_digit()) && rest == path
 }
 
+/// What each core app speaks besides English, as BCP 47 tags: the languages its catalogs have
+/// (written by `tools/scripts/i18n/i18n build`; this image has no other app's catalogs).
+static CORE_LANGUAGES: LazyLock<BTreeMap<String, Vec<String>>> = LazyLock::new(|| serde_json::from_str(include_str!("languages.json")).expect("languages.json is generated"));
+
+/// What an app speaks besides English: a core app's catalogs, an extension's manifest (`languages`; none
+/// named: English only). None: an application OwnWing knows nothing of (one an admin registered).
+pub fn languages(id: &str, ext: Option<&crate::extensions::Extension>) -> Option<Vec<String>> {
+    match ext {
+        Some(e) => Some(e.languages.clone()),
+        None => crate::users::core(id).map(|_| CORE_LANGUAGES.get(id).cloned().unwrap_or_default()),
+    }
+}
+
 impl Application {
     pub fn redirect_ok(&self, uri: &str) -> bool {
         self.redirect_uris.iter().any(|r| r == uri || (self.kind == AppKind::Native && loopback_port_free(r, uri)))
@@ -320,7 +334,7 @@ impl Application {
     }
 
     /// Its tile in the launcher (`GET /api/apps`, tools/agent/design/extensions.md): `{id, name, url, icon,
-    /// color, core, ui?, health?}`, `url` its public origin, `ui` an adaptive extension's first screen (and its accessory and live document), `health` what it reads of the phone's health data. `issuer`: where OwnWing's own icons are; `ext`: the
+    /// color, core, languages?, ui?, health?}`, `url` its public origin, `languages` what it speaks ([`languages`]), `ui` an adaptive extension's first screen (and its accessory and live document), `health` what it reads of the phone's health data. `issuer`: where OwnWing's own icons are; `ext`: the
     /// extension's entry, for an extension (its own icon and colour). An admin's icon or colour wins.
     pub fn launcher(&self, issuer: &str, ext: Option<&crate::extensions::Extension>) -> Value {
         let known = crate::users::core(&self.id).and_then(|c| ICONS.iter().find(|(k, _)| *k == c.key));
@@ -336,6 +350,9 @@ impl Application {
             && let Some(e) = ext.filter(|e| e.icon.is_some())
         {
             v["mark"] = json!(format!("{issuer}/icons/ext/{}.png", e.id));
+        }
+        if let Some(l) = languages(&self.id, ext) {
+            v["languages"] = json!(l);
         }
         // an extension that describes its screens as data (packages/contracts/ui/README.md): the phones draw it natively
         if let Some(entry) = ext.and_then(|e| e.ui.as_deref()) {

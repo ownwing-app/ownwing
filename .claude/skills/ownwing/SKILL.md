@@ -58,7 +58,8 @@ Load them in this order; every job ends with `ownwing-workflow` (checks, `tools/
   (the same feature on the iPhone, or a dated "⏳ Android later" / "iOS later" cell in `tools/agent/parity.md`).
 - **A change to sign-in or tokens**: `ownwing-id` → `ownwing-contracts` (fixtures, vectors) →
   `ownwing-workflow` (every verifier's checks).
-- **A new user-visible string in any of these**: add `ownwing-i18n` before `ownwing-workflow`.
+- **A new user-visible string in any of these**: add `ownwing-i18n` before `ownwing-workflow` (English only).
+- **"Add Italian", "in my language"** → `ownwing-i18n` § Someone asks for a language → `ownwing-workflow`.
 - **A new or restyled screen**: `ownwing-design` (and `ownwing-icons` for a mark) alongside
   `ownwing-web` or `ownwing-ios`.
 - **A new service in the stack**: `ownwing-stack` → `ownwing-workflow`; deploying it to a live

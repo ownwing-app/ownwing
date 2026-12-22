@@ -238,7 +238,7 @@ export function start({ port = 0, now = new Date().toISOString(), staticDir = nu
       const accessory = new URL(req.headers.referer ?? "http://x/").searchParams.get("accessory") === "1" ? "/api/ui/accessory" : undefined;
       // revision 4: `?live=1` gives the app a live activity
       const liveP = new URL(req.headers.referer ?? "http://x/").searchParams.get("live") === "1" ? "/api/ui/live" : undefined;
-      return send(200, { entry: "/api/ui/home", accessory, live: liveP, app, person: { sub: "u1", name: "Alice Martin", username: "alice" }, locale: rtl ? "ar" : undefined });
+      return send(200, { entry: "/api/ui/home", accessory, live: liveP, app: { ...app, languages: ["ar"] }, person: { sub: "u1", name: "Alice Martin", username: "alice" }, locale: rtl ? "ar" : undefined });
     }
     if (p === "/auth/login") { res.writeHead(302, { Location: url.searchParams.get("next") ?? "/" }); return res.end(); }
     if (p === "/__ow/log") return send(200, log);

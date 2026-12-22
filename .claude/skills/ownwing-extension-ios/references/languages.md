@@ -13,5 +13,5 @@ strings live with it. The pipeline itself: the ownwing-i18n skill.
    `I18n.register(bundle:)`, which merges the package's `Locales/<code>.json` into the language's
    catalog, so `t()` finds it.
 5. Make `info` a computed `static var` when its subtitle speaks.
-6. `tools/scripts/i18n/i18n extract` and `build` write the catalog like any app's; translate with the
-   ownwing-i18n loop.
+6. `tools/scripts/i18n/i18n extract` and `build` write the catalog like any app's, in English; another
+   language only when someone asks (the ownwing-i18n skill).

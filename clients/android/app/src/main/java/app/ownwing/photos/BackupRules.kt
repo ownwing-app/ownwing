@@ -1,5 +1,6 @@
 package app.ownwing.photos
 
+import app.ownwing.core.appLocale
 import app.ownwing.core.t
 import kotlinx.serialization.Serializable
 
@@ -221,7 +222,7 @@ object BackupText {
         val units = arrayOf("B", "KB", "MB", "GB", "TB")
         var v = b.toDouble(); var i = 0
         while (v >= 1000 && i < units.lastIndex) { v /= 1000; i++ }
-        return if (i == 0) "$b B" else String.format(java.util.Locale.getDefault(), if (v >= 100) "%.0f %s" else "%.1f %s", v, units[i])
+        return if (i == 0) "$b B" else String.format(appLocale, if (v >= 100) "%.0f %s" else "%.1f %s", v, units[i])
     }
 }
 

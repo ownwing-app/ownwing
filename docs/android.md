@@ -67,7 +67,7 @@ public domain with a real certificate.
   another person), your apps and their servers, sign-in and security (two-step codes, app passwords,
   connected agents, the app lock, devices; a sensitive change asks for your fingerprint or face unlock,
   or your passcode), storage, light or dark (one setting for every OwnWing app, here and on the web), the
-  language (the phone's), your OwnWing account, About, and Sign Out. An admin also sees People and Groups.
+  language (one for every app, the web's too), your OwnWing account, About, and Sign Out. An admin also sees People and Groups.
 - **Files**: My Drive (list or grid, sorted your way), Shared (people, the family space, links), Recent
   and Starred, and search by name and by the words inside documents. Pictures, video, audio, PDFs, text and
   code, and Word, Excel and PowerPoint files (their text and tables) open in a viewer you swipe through;

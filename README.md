@@ -57,7 +57,7 @@ little apps for our homes instead of fighting setup.
 | 👤 **Contacts** | The family address book, groups, duplicates merged, faces from Photos. Syncs with the phones' own contacts. |
 | 📝 **Notes** | Rich notes with checklists, tables and drawings, live editing together, versions, locked notes. Import from Notion, Evernote and Google Keep. |
 | 🔑 **Your OwnWing account** | One sign-in for every app and device: passkeys, Face ID, Touch ID, Windows Hello, fingerprints. Invite your family and choose who gets which app. |
-| 📱 **Native apps** | iPhone and Android (no web views); on a computer, the web apps, with Files as a drive in Finder, File Explorer or Linux. 54 languages. |
+| 📱 **Native apps** | iPhone and Android (no web views); on a computer, the web apps, with Files as a drive in Finder, File Explorer or Linux. In English, and in any language you [add](docs/languages.md). |
 
 Photos, files, events and contacts stay as plain files on your disk (every photo a file, every event an
 `.ics`, every contact a `.vcf`), and Notes exports to Markdown, so you can leave any time. Nothing is opened to the internet, and for now nothing should be: away from home, your devices
@@ -165,7 +165,7 @@ clients/      ios, android, installer (npx ownwing)
 packages/     contracts (what each server answers), sdk (for extensions), crates (shared Rust)
 extensions/   apps that plug in: pomodoro (the example), and yours
 docs/         these docs, site/ (ownwing.app), brand/, launch/
-tools/        scripts (checks, releases), i18n (54 languages), templates, agent (maps for coding agents)
+tools/        scripts (checks, releases), i18n (languages), templates, agent (maps for coding agents)
 ```
 
 `ownwing` (the CLI), `compose.yaml`, `Caddyfile` and `.env.example` sit at the root.

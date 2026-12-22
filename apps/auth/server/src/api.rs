@@ -286,7 +286,12 @@ pub fn apps_for(st: &AppState, user: &User) -> Value {
             .map(|(app, scopes)| {
                 // its launcher colour: Home's letter tile when an extension has no icon of its own
                 let color = app.launcher(&st.env.issuer, st.users.extension(&app.id))["color"].clone();
-                json!({ "id": app.id, "name": app.name, "detail": st.users.app(&app.id).map_or("", |d| d.detail.as_str()), "url": app.home_url(), "scopes": scopes, "core": crate::users::core(&app.id).is_some(), "color": color })
+                let mut v = json!({ "id": app.id, "name": app.name, "detail": st.users.app(&app.id).map_or("", |d| d.detail.as_str()), "url": app.home_url(), "scopes": scopes, "core": crate::users::core(&app.id).is_some(), "color": color });
+                // what it speaks besides English: the language list says which apps have which
+                if let Some(l) = crate::applications::languages(&app.id, st.users.extension(&app.id)) {
+                    v["languages"] = json!(l);
+                }
+                v
             })
             .collect(),
     )

@@ -38,14 +38,43 @@ final class I18nTests: XCTestCase {
         }
     }
 
+    /// The language list: English, what at least one app has, and the one already chosen; each with who has it.
+    func testLanguageCoverage() {
+        let apps = [LanguageCoverage.App(name: "OwnWing", tags: ["fr", "ar"]), LanguageCoverage.App(name: "Sample Notes", tags: ["fr"])]
+        let list = LanguageCoverage.offered(apps, chosen: "ja")
+        XCTAssertEqual(list.map(\.language.code), ["en", "ar", "fr", "ja"])
+        XCTAssertEqual(list.map(\.lacks), [[], ["Sample Notes"], [], ["OwnWing", "Sample Notes"]])
+        XCTAssertEqual(list[1].has, ["OwnWing"])
+        XCTAssertEqual(list[0].summary, "In every app")
+        XCTAssertEqual(list[1].summary, "In every app but Sample Notes")
+        XCTAssertEqual(list[3].summary, "In no app yet: they show English")
+        let n = LanguageCoverage.notice(app: "Sample Notes", chosen: "ar", speaks: I18n.speaksTags(["fr"]))
+        XCTAssertEqual(n?.tag, "ar")
+        XCTAssertEqual(n?.text, "Sample Notes isn’t in Arabic yet. Showing English.")
+        XCTAssertNil(LanguageCoverage.notice(app: "Sample Notes", chosen: "fr", speaks: I18n.speaksTags(["fr"])))
+        XCTAssertNil(LanguageCoverage.notice(app: "Sample Notes", chosen: nil, speaks: I18n.speaksTags([])))
+    }
+
     func testLanguagesAndNegotiation() throws {
         let list = try repoJSON("tools/i18n/locales.json")["locales"] as! [[String: Any]]
         XCTAssertEqual(I18n.locales.map(\.code), list.map { $0["code"] as! String })
         XCTAssertEqual(
             ["fr-CA", "de-DE", "zh-Hant", "zh-Hans-SG", "pt", "es-419", "ar-u-nu-latn", "tlh", "x-klingon"].map { I18n.match($0) },
             ["fr", "de_DE", "zh_TW", "zh_CN", "pt_BR", "es_MX", "ar", nil, nil])
-        XCTAssertEqual(I18n.negotiate([nil, "tlh", "ar", "fr"]), "ar")
-        XCTAssertEqual(I18n.negotiate(["tlh"]), "en")
+        let speaks: (String) -> Bool = { ["fr", "de", "ar"].contains($0) }
+        // chosen: that one, its fallback, or English; never one of the phone's instead
+        XCTAssertEqual(I18n.negotiate(chosen: "de-DE", asked: ["fr"], speaks: speaks), "de")
+        XCTAssertEqual(I18n.negotiate(chosen: "ja", asked: ["fr"], speaks: speaks), "en")
+        // automatic: the first the app speaks
+        XCTAssertEqual(I18n.negotiate(chosen: nil, asked: ["tlh", "ja", "ar", "fr"], speaks: speaks), "ar")
+        XCTAssertEqual(I18n.negotiate(chosen: nil, asked: ["en-CA", "fr"], speaks: speaks), "en")
+        XCTAssertEqual(I18n.negotiate(chosen: nil, asked: ["tlh"], speaks: speaks), "en")
+        XCTAssertEqual(I18n.unspoken("ja", speaks: speaks)?.bcp47, "ja")
+        XCTAssertNil(I18n.unspoken("de-DE", speaks: speaks))
+        XCTAssertNil(I18n.unspoken("en-GB", speaks: speaks))
+        XCTAssertNil(I18n.unspoken(nil, speaks: speaks))
+        XCTAssertEqual(I18n.unspoken("fr", speaks: I18n.speaksTags(["ar"]))?.code, "fr")
+        XCTAssertNil(I18n.unspoken("fr", speaks: I18n.speaksTags(["ar", "fr"])))
         XCTAssertTrue(I18n.info("ar").rightToLeft)
         XCTAssertFalse(I18n.info("fr").rightToLeft)
     }
@@ -98,7 +127,8 @@ final class I18nTests: XCTestCase {
     /// the launch in every language but English).
     func testCurrentTranslatorLoadsCatalogWithoutDeadlock() {
         I18n.catalogLoader = { _ in ["x.y": "مرحبا"] }
-        defer { I18n.use(nil); I18n.catalogLoader = { _ in nil } }
+        I18n.speaks = { _ in true }
+        defer { I18n.use(nil); I18n.catalogLoader = { _ in nil }; I18n.speaks = { _ in false } }
         I18n.use("ar")
         let done = expectation(description: "t() returns")
         DispatchQueue.global().async {
@@ -116,7 +146,8 @@ final class I18nTests: XCTestCase {
         XCTAssertEqual(runs.map { $0.key }, [nil, "fee", nil])
         // a translator may put the value first
         I18n.catalogLoader = { _ in ["x.fee": "{fee} yatan"] }
-        defer { I18n.use(nil); I18n.catalogLoader = { _ in nil } }
+        I18n.speaks = { _ in true }
+        defer { I18n.use(nil); I18n.catalogLoader = { _ in nil }; I18n.speaks = { _ in false } }
         I18n.use("fr")
         XCTAssertEqual(tSegments("x.fee", "Deduct the {fee} fee.", ["fee": "$4.00"], styled: ["fee"]).map { $0.text }, ["$4.00", " yatan"])
     }

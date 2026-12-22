@@ -119,19 +119,21 @@ public final class ClientTransport: AdaptiveTransport, @unchecked Sendable {
     /// Trades OwnWing's token for a new session of the extension; true when it worked.
     let renew: @Sendable () async -> Bool
 
-    public init(client: APIClient, renew: @escaping @Sendable () async -> Bool) {
+    /// what the extension speaks besides English
+    let languages: [String]
+
+    public init(client: APIClient, languages: [String] = [], renew: @escaping @Sendable () async -> Bool) {
         self.client = client
+        self.languages = languages
         self.renew = renew
         session = URLSession(configuration: APIClient.configuration(), delegate: SameHostRedirects(), delegateQueue: nil)
     }
-
-    static var language: String { Locale.preferredLanguages.first ?? "en" }
 
     func make(_ r: AdaptiveRequest) async -> URLRequest {
         var req = URLRequest(url: await client.url(r.path))
         req.httpMethod = r.method
         req.setValue("application/vnd.ownwing.ui+json, application/json", forHTTPHeaderField: "Accept")
-        req.setValue(I18n.current.bcp47, forHTTPHeaderField: "Accept-Language")
+        req.setValue(I18n.language(among: languages).bcp47, forHTTPHeaderField: "Accept-Language")
         req.setValue(TimeZone.current.identifier, forHTTPHeaderField: "X-OwnWing-Time-Zone")
         req.setValue("1", forHTTPHeaderField: "X-OwnWing-UI")
         req.setValue("ios", forHTTPHeaderField: "X-OwnWing-Platform")
@@ -246,6 +248,8 @@ public final class AdaptiveContext {
     public let appID: String
     public let appName: String
     public let accent: Color
+    /// what the extension speaks besides English, as BCP 47 tags
+    public let languages: [String]
     public let transport: AdaptiveTransport
     public let cache: UIScreenCache?
     /// revision 3: the state a document's `persist` keeps on this device (nil in the simulator's fake)
@@ -267,9 +271,13 @@ public final class AdaptiveContext {
     /// Set when a request came back 401 twice.
     public private(set) var signedOut = false
 
-    public init(appID: String, appName: String, accent: Color, transport: AdaptiveTransport, cache: UIScreenCache?, persist: UIPersistStore? = nil, stepUp: @escaping @Sendable (String) async throws -> String) {
-        self.appID = appID; self.appName = appName; self.accent = accent; self.transport = transport; self.cache = cache; self.persist = persist; self.stepUp = stepUp
+    public init(appID: String, appName: String, accent: Color, languages: [String] = [], transport: AdaptiveTransport, cache: UIScreenCache?, persist: UIPersistStore? = nil, stepUp: @escaping @Sendable (String) async throws -> String) {
+        self.appID = appID; self.appName = appName; self.accent = accent; self.languages = languages; self.transport = transport; self.cache = cache; self.persist = persist; self.stepUp = stepUp
     }
+
+    /// The language of its screens: the person's when it speaks it, else English, so a page is never half and half.
+    public var language: I18nLocale { I18n.language(among: languages) }
+    public var locale: Locale { Locale(identifier: language.bcp47) }
 
     func sessionEnded() {
         guard !signedOut else { return }

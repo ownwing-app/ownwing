@@ -4,6 +4,7 @@ import androidx.compose.ui.graphics.Color
 import app.ownwing.calendar.CalCalendar
 import app.ownwing.calendar.CalEvent
 import app.ownwing.calendar.CalDates
+import app.ownwing.core.appLocale
 import app.ownwing.core.t
 import app.ownwing.ui.parseHex
 import java.time.Instant
@@ -15,7 +16,7 @@ import java.util.Locale
 
 /** Dates and times as the phone's language writes them. */
 object CalFormat {
-    private val locale: Locale get() = Locale.getDefault()
+    private val locale: Locale get() = appLocale
     private fun skeleton(skeleton: String): DateTimeFormatter =
         DateTimeFormatter.ofPattern(android.text.format.DateFormat.getBestDateTimePattern(locale, skeleton), locale)
 

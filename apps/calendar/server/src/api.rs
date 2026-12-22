@@ -155,7 +155,7 @@ impl App {
     pub fn language(&self, h: &HeaderMap) -> &'static str {
         let own = session::token_of(h).and_then(|t| self.sessions.person(&t)).and_then(|p| self.sessions.locale(&p.sub));
         let accept = h.get(header::ACCEPT_LANGUAGE).and_then(|v| v.to_str().ok()).map(i18n::accept_language).unwrap_or_default();
-        i18n::negotiate(&[own.as_deref()], &accept)
+        self.i18n.negotiate(own.as_deref(), &accept)
     }
 
     /// Subscriptions fetched again every `CALENDAR_SUBSCRIPTION_MINUTES`.

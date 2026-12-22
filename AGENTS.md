@@ -10,7 +10,7 @@ one native SwiftUI iPhone app in `clients/ios/` holds them all as modules, and i
 twin in `clients/android/` (Kotlin, Compose, Material 3 Expressive). Those three are the clients
 (decision 0021): a computer uses the web apps, and has Files in Finder or File Explorer through
 **OwnWing Drive** (`clients/drive/`, Mac and Windows, decision 0022) in the menu bar (`docs/computers.md`);
-54 languages. Releases are published from the maintainers' development repository, one new commit
+English by default, other languages when someone asks (decision 0024). Releases are published from the maintainers' development repository, one new commit
 and tag per release on top of the public history (`docs/releasing.md`); community:
 https://discord.gg/jek3qUzUzv.
 
@@ -63,7 +63,7 @@ code (`./ownwing ext new` writes a new extension's guide; `docs-paths.py` fails 
 | Sign-in, roles, events, per-person storage inside an extension; `packages/sdk/` | `ownwing-extension-signin` | `packages/sdk/README.md` |
 | An extension's compiled iPhone module (`extensions/<id>/ios`; only for what screens can't express) | `ownwing-extension-ios` | `tools/agent/design/extensions.md` |
 | OwnWing's sign-in (`apps/auth`): OIDC, tokens, step-up, applications, people and roles, the outpost | `ownwing-id` | `tools/agent/trees/auth.md`, `packages/contracts/auth/README.md`; people: `tools/agent/design/multi-user.md` |
-| A user-visible string, a translation, a language, dates and numbers | `ownwing-i18n` | `tools/i18n/`, `tools/scripts/i18n/i18n` |
+| A user-visible string (English only), a language somebody asked for, dates and numbers | `ownwing-i18n` | `tools/i18n/`, `tools/scripts/i18n/i18n` |
 | How a screen looks: the app frame, colours, type, sign-in, waiting and settings pages | `ownwing-design` | its `references/app-shell.md`, `apps/files/web/src/styles/tokens.css`, OwnWingUI `Palette` |
 | Home (OwnWing's start page, the iPhone's and Android's hub: one screen) or the search across the apps | `ownwing-design` | its `references/home.md`; `packages/contracts/workspace/README.md` § Search |
 | An icon, a logo, a favicon, a launcher icon, `AppMark` | `ownwing-icons` | `docs/brand/README.md` |
@@ -81,7 +81,7 @@ code (`./ownwing ext new` writes a new extension's guide; `docs-paths.py` fails 
 tools/scripts/agent/checks.sh --list               # the check areas and what each covers
 tools/scripts/agent/checks.sh <area> [<area>…]     # the areas you touched, in parallel; no area: all (~5 min)
 python3 tools/scripts/agent/docs-paths.py          # docs: named paths, skills, check areas, skill frontmatter
-tools/scripts/i18n/i18n check                      # translations, after any t("id", "English") change
+tools/scripts/i18n/i18n check                      # strings, after any t("id", "English") change (extract first); a missing translation never fails
 clients/ios/scripts/extensions.sh                    # this checkout's iPhone extension files (git-ignored; dev-sim, install and CI run it)
 tools/scripts/agent/mac.sh sim --route <route> [--dark]   # an iPhone screen in the simulator, on a Mac over SSH
 tools/scripts/agent/routes.sh                             # every simulator route and OWNWING_DEV_* variable, read from the code
@@ -139,6 +139,10 @@ Dev servers (safe; never test on real data):
   docs name no install's hosts, IPs, paths or people (`example.com`, `ownwing.localhost`, `alice`;
   `tools/agent/design/ownwing.md` § The configuration contract). The person you work for types
   passwords, passcodes and sudo prompts. *Why:* the repo describes the product for every install; one install's facts stay on it.
+- **English by default.** Every visible string goes through `t("area.what", "English")` and is written
+  in English only. Never translate, or start a translate run, unless a person asked for a language
+  (`ownwing-i18n`; `docs/languages.md`). An app that lacks someone's language shows English and says so.
+  *Why:* the owner's rule (decision 0024): translating everything into 53 languages cost more than it gave.
 - **No legacy.** A replacement removes what it replaces, in the same change: the old name,
   address, setting, endpoint, code path, fallback, flag, redirect or compatibility branch. Never
   keep one "for compatibility" or "for now", and don't ask whether to: the owner's install moves

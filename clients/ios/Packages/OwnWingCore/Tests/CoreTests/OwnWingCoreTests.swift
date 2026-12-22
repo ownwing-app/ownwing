@@ -108,6 +108,9 @@ final class OwnWingCoreTests: XCTestCase {
         XCTAssertNil(apps[1].ui)
         let fixture = try XCTUnwrap(OwnWingID.decodeApps(try Fixtures.data("auth", "apps.json")))
         XCTAssertEqual(fixture.map(\.ui?.entry), [nil, "/api/ui/home"])
+        // what each speaks besides English; absent: not known
+        XCTAssertEqual(fixture.map(\.languages), [["fr", "pt-BR"], ["fr"]])
+        XCTAssertNil(apps[0].languages)
         XCTAssertEqual(fixture.map(\.ui?.accessory), [nil, "/api/ui/accessory"])
         XCTAssertEqual(fixture.map(\.health), [nil, Health.Request(path: "/api/health", read: [.steps, .workouts])])
         // revision 4: `ui.live`, the live document's path, as the fixture has it (or nil)

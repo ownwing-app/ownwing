@@ -4,6 +4,7 @@ import kotlin.math.ceil
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
+import app.ownwing.core.appLocale
 
 /**
  * The library layouts, a port of the iPhone's `GridLayout.swift` (itself a line-for-line port of
@@ -221,7 +222,7 @@ class GridLayout(
 
 /** The line a library section gets: a day, a month, or "No date" (null). */
 object GridHeads {
-    fun title(view: GridView, key: Long, locale: java.util.Locale = java.util.Locale.getDefault()): String? {
+    fun title(view: GridView, key: Long, locale: java.util.Locale = appLocale): String? {
         if (key == -1L) return null
         val month = when (view) { GridView.GRID_S, GridView.SQUARES_S, GridView.LIST -> true; else -> false }
         return if (month) {

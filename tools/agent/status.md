@@ -8,7 +8,7 @@ The product's state. An install's own state (what's deployed where, its open ite
 - **The product:** OwnWing, your agentic private cloud, MIT. `./ownwing init && ./ownwing up` runs
   Caddy, OwnWing, the MCP gateway and, by profile, Photos, Files, Notes, Calendar, Reminders and
   Contacts; extensions (built by coding agents, screens as adaptive UI) join with `./ownwing ext add`.
-  Multi-user (ADR 0006), 53 languages (`trees/stack.md`).
+  Multi-user (ADR 0006), one language per person (`trees/stack.md`).
 - **Sign-in:** OwnWing's OpenID Connect is the only one, on the web (code + PKCE) and the phones
   (native flow, rotating refresh token, token exchange); sensitive actions take a step-up.
 - **Clients:** iPhone app (in App Store review; also built on a Mac with

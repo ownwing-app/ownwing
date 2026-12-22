@@ -22,7 +22,7 @@ home_apps() {
     name=${id#*:}; id=${id%%:*}
     a+="{\"id\":\"$id\",\"name\":\"$name\",\"url\":\"https://$id.example.com\",\"core\":true},"
   done
-  echo "{\"apps\":[$a{\"id\":\"pomodoro\",\"name\":\"Pomodoro\",\"url\":\"https://pomodoro.example.com\",\"color\":\"#EE5596\",\"core\":false,\"mark\":\"file://$(cd ../../packages/contracts/auth && pwd)/pomodoro-mark.png\"}]}"
+  echo "{\"apps\":[$a{\"id\":\"pomodoro\",\"name\":\"Pomodoro\",\"url\":\"https://pomodoro.example.com\",\"color\":\"#EE5596\",\"core\":false,\"languages\":[\"fr\",\"pt-BR\"],\"mark\":\"file://$(cd ../../packages/contracts/auth && pwd)/pomodoro-mark.png\"}]}"
 }
 
 dev_env() {

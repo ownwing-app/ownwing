@@ -402,7 +402,7 @@ private fun DateField(kind: String, label: String, value: String?, err: String?,
     var pickTime by remember { mutableStateOf(false) }
     val datePart = value?.take(10)?.takeIf { Regex("\\d{4}-\\d{2}-\\d{2}").matches(it) }
     val timePart = when (kind) { "time" -> value?.takeIf { Regex("\\d{2}:\\d{2}").matches(it) }; "datetime" -> value?.drop(11)?.take(5)?.takeIf { it.length == 5 }; else -> null }
-    val locale = java.util.Locale.getDefault().toLanguageTag()
+    val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0].toLanguageTag()
     fun show(skeleton: String, f: Dates.Fields) = CldrHolder.cldr?.formatDate(f, skeleton, locale, null) ?: ""
     val dateText = datePart?.let { d -> Dates.parse(d).let { (it as? Dates.Parsed.Date)?.f?.let { f -> show("yMMMd", f) } } }
     val timeText = timePart?.let { tm -> show("jmm", Dates.Fields(2000, 1, 1, tm.take(2).toInt(), tm.drop(3).take(2).toInt())) }

@@ -38,7 +38,7 @@ final class AppModel {
     /// nobody is signed in, or until OwnWing says whose a new sign-in is).
     var scope: String { store.account }
     private(set) var ownwingID: OwnWingID
-    /// The phone's language or the account's (Settings › General › Language).
+    /// The account's language, or the phone's own while it is Automatic (Settings › General › Language).
     let language = OwnWingLanguage()
     private(set) var clients: [ModuleID: APIClient] = [:]
     /// Signed in to Home on this phone.
@@ -114,7 +114,7 @@ final class AppModel {
     /// Each account's own keychain items: its OwnWing refresh token, each module's credential.
     static var credentialKeys: [String] { [OwnWingID.credentialKey] + ModuleID.allCases.map(\.rawValue) }
     /// Each account's own settings.
-    static let accountSettings = [personKey, appsKey, directoryKey]
+    static let accountSettings = [personKey, appsKey, directoryKey, OwnWingLanguage.key]
     /// This account's name for one of its settings.
     func key(_ setting: String) -> String { AccountScope.key(setting, account: scope) }
 
@@ -337,6 +337,8 @@ final class AppModel {
         }
         // OwnWing's launcher list from the contract's sample (dev-sim.sh passes it): the
         // launcher's Safari tiles for apps without a module (kept in memory only)
+        // OWNWING_DEV_LANGUAGE=fr: the account's language, as if chosen in Settings › General › Language
+        if let l = env["OWNWING_DEV_LANGUAGE"] { language.use(l) }
         if devMode, let json = env["OWNWING_DEV_APPS"], let list = OwnWingID.decodeApps(Data(json.utf8)) { directory = list; syncAdaptive() }
         applyDevAdaptive(env)
         // OWNWING_DEV_ORIENTATION=landscape: the app turned on its side, for screenshots (a script can't rotate
@@ -383,6 +385,8 @@ final class AppModel {
             ModuleCatalog.register(ModuleInfo(id: m, title: module.name, subtitle: "", symbol: "square.grid.2x2", appIDs: [module.appID], order: 1000))
             ModuleLook.register(ModuleLook(mark: .monogram(id: module.appID, name: module.name, color: module.color), style: ModuleStyle(accent: Palette.accent, accent2: Palette.accent, accentInk: .white, accentSoft: Palette.accentSoft)), for: m)
             adaptive[m] = module
+            // English only, so OWNWING_DEV_LANGUAGE=fr shows the language notice
+            directory.append(OwnWingID.AppEntry(id: module.appID, name: module.name, url: "http://127.0.0.1:9", core: false, languages: []))
             connected.insert(m)
             signedIn = true
             devMode = true
@@ -539,7 +543,7 @@ final class AppModel {
             AccountStorage.save(accounts, .standard)
         }
         person = a.user
-        language.accountChanged(a.locale)
+        setLanguage(a.locale)
         if let p = a.user, let d = try? JSONEncoder().encode(p) { UserDefaults.standard.set(d, forKey: key(AppModel.personKey)) }
         guard let apps = a.apps else { return }
         // the apps' addresses first: an extension that describes its screens becomes a module here
@@ -548,6 +552,19 @@ final class AppModel {
         allowed = mine
         UserDefaults.standard.set(mine.map(\.rawValue), forKey: key(AppModel.appsKey))
         if let open = openModule, !mine.contains(open) { goHome() }
+    }
+
+    /// The account's language (nil or "": Automatic), kept so the next launch starts in it before OwnWing answers.
+    func setLanguage(_ tag: String?) {
+        UserDefaults.standard.set(tag ?? "", forKey: key(OwnWingLanguage.key))
+        language.use(tag)
+    }
+
+    /// What each app speaks, for the language list and the notices: this app (every core app in it), then each
+    /// extension OwnWing lists with its languages.
+    var languageApps: [LanguageCoverage.App] {
+        [LanguageCoverage.App(name: "OwnWing", speaks: I18n.speaks)]
+            + directory.filter { !$0.core }.compactMap { a in a.languages.map { LanguageCoverage.App(name: a.name, tags: $0) } }
     }
 
     /// Every app this person may open on this server, with its address: OwnWing's launcher list
@@ -691,6 +708,7 @@ final class AppModel {
         person = d.data(forKey: key(AppModel.personKey)).flatMap { try? JSONDecoder().decode(OwnWingID.Person.self, from: $0) }
         directory = d.data(forKey: key(AppModel.directoryKey)).flatMap { try? JSONDecoder().decode([OwnWingID.AppEntry].self, from: $0) } ?? []
         allowed = d.stringArray(forKey: key(AppModel.appsKey))?.map(ModuleID.init(rawValue:))
+        language.use(d.string(forKey: key(OwnWingLanguage.key)))
         syncAdaptive()
         // an adaptive extension holding a session counts as connected, like any module with an address
         if signedIn { connected.formUnion(adaptive.keys.filter { store.load($0.rawValue) != nil && ServerSettings.url(for: $0) != nil }) }
@@ -719,8 +737,8 @@ final class AppModel {
             }
             let client = clients[m] ?? APIClient(module: m, baseURL: ServerSettings.url(for: m) ?? ServerSettings.unset, store: store)
             clients[m] = client
-            if let old = adaptive[m], old.client === client, old.entry == ui.entry, old.accessory == ui.accessory, old.live == ui.live { next[m] = old; continue }
-            next[m] = AdaptiveModule(appID: a.id, name: a.name, color: color, entry: ui.entry, accessory: ui.accessory, live: ui.live, client: client, person: scope) { [weak self] in
+            if let old = adaptive[m], old.client === client, old.entry == ui.entry, old.accessory == ui.accessory, old.live == ui.live, old.languages == a.languages ?? [] { next[m] = old; continue }
+            next[m] = AdaptiveModule(appID: a.id, name: a.name, color: color, entry: ui.entry, accessory: ui.accessory, live: ui.live, languages: a.languages ?? [], client: client, person: scope) { [weak self] in
                 await self?.renewAdaptive(m) ?? false
             }
         }

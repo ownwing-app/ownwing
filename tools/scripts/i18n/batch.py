@@ -2,7 +2,7 @@
 """Batch files for translator subagents: several languages share one file, so a subagent's fixed
 cost (~52k tokens before it reads a word) is paid once for 3 languages, not once each.
 
-    python3 tools/scripts/i18n/batch.py OUT_DIR [--lines 600] [--group 3] [lang ...]   # default: every language
+    python3 tools/scripts/i18n/batch.py OUT_DIR [--lines 600] [--group 3] [--app ID] lang [lang ...]   # the languages somebody asked for
 
 Each group of GROUP languages gets files OUT_DIR/bNNN.tsv: one `# == code: Language ==` section of
 `todo` guidance per language, then the union of the lines they lack (`id<TAB>English`), at most
@@ -18,14 +18,15 @@ ap = argparse.ArgumentParser()
 ap.add_argument("out")
 ap.add_argument("--lines", type=int, default=600)
 ap.add_argument("--group", type=int, default=3)
-ap.add_argument("langs", nargs="*")
+ap.add_argument("--app", help="one app's strings only (tools/i18n/apps.json, an extension's .agents/i18n.json)")
+ap.add_argument("langs", nargs="+")
 a = ap.parse_intermixed_args()
 locales = json.load(open(os.path.join(REPO, "tools", "i18n", "locales.json")))["locales"]
 names = {l["code"]: l["english"] for l in locales}
-langs = a.langs or [l["code"] for l in locales if l["code"] != "en" and not l.get("derive")]
+langs = a.langs
 todo = {}
 for code in langs:
-    t = subprocess.run([os.path.join(REPO, "tools/scripts/i18n/i18n"), "todo", code, "--limit", "1000000"],
+    t = subprocess.run([os.path.join(REPO, "tools/scripts/i18n/i18n"), "todo", code, "--limit", "1000000", *(["--app", a.app] if a.app else [])],
                        capture_output=True, text=True, cwd=REPO, check=True).stdout
     todo[code] = ([l for l in t.splitlines() if l.startswith("#")], [l for l in t.splitlines() if l and not l.startswith("#")])
 codes = [c for c in langs if todo[c][1]]

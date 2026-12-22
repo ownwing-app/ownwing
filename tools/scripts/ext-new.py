@@ -258,7 +258,7 @@ skills beside it). `tools/scripts/agent/sync-agents.sh` links its skills into `.
 | A tool or resource for coding agents (MCP) | `src/mcp.ts` (`ownwingTool` per action, a resource `ownwing://{i}/<kind>/<id>`), `test/mcp.test.ts`; the path is `mcp.path` in `ownwing-extension.json`, mounted in `src/app.ts` | `@ownwing/sdk/mcp` checks the gateway's token; a write tool is `access: "write"`; never take a person's session there; `docs/extensions.md` § Your extension in coding agents |
 | A setting | `ownwing-extension.json` `settings`, read in `src/app.ts`, `compose.yaml` | name it `{n['env']}_…`; `./ownwing ext check` |
 | Its icon | `icon.svg` (the ownwing-icons skill){f', and `{T}Module.swift`' if n['ios'] else ''} | ext remove + ext add to refresh the launcher |
-| New or changed words | `t(…)` calls, then `tools/scripts/i18n/i18n extract` and the translate loop (the ownwing-i18n skill) | never hand-edit `src/locales/` |
+| New or changed words | `t(…)` calls, then `tools/scripts/i18n/i18n extract`; English only, unless someone asked for a language (the ownwing-i18n skill) | never hand-edit `src/locales/` |
 | Its listing (the feature graphic, the captioned screenshots on the web, iPhone and Android, light and dark, the descriptions, what's new) | `store/listing.json` (its words and shots), then `tools/scripts/app-listing/make.sh extensions/{i}` (the pictures, from its demo data in `scripts/demo-data.mjs`) (the ownwing-app-listing skill) | part of finishing every change: a change to its screens (`sources`), icon, manifest or demo data makes it stale, and `checks.sh {i}` fails (`{i}-listing`) until it is made again; a new version needs its `whatsNew` |
 | The web renderer it serves, or its look | not this extension's: `packages/sdk/react` (`tools/agent/trees/ui.md`) draws every extension's screens; this one serves its build (`npm run web`, the `Dockerfile`'s `web` stage) | a look that only this extension needs is a screen made from primitives, not a fork of the renderer |{ios_rows}
 
@@ -435,7 +435,7 @@ Next:
      Roles: ownwing-extension.json auth.roles (and ROLE, hasScope(…) in src/app.ts).
      See it: npm run web && npm run build, then ./ownwing ext preview {id_} (it prints how to start the server).
   3. Its icon: icon.svg is a placeholder list; draw its own with the ownwing-icons skill{f' (and the same in {n["type"]}Module.swift)' if ios else ''}.
-  4. New strings: tools/scripts/i18n/i18n extract, then translate (the ownwing-i18n skill).
+  4. New strings: tools/scripts/i18n/i18n extract (English is enough; another language: the ownwing-i18n skill).
   5. Its listing, once its screens are real: the ownwing-app-listing skill (store/listing.json, then
      tools/scripts/app-listing/make.sh {rel}); checks.sh {id_} fails until it exists and after its screens change.
   6. Try it in a stack: ./ownwing ext add {rel}  (docs/extensions.md § 7).{'''

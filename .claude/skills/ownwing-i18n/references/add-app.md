@@ -18,6 +18,6 @@ Read when an app, extension or Swift package gets its first `t()` strings.
 2. Wire the runtime for its platform: [platforms.md](platforms.md) (React + Vite, Node, Next.js,
    Rust pages, the iPhone). An extension's iPhone package: the ownwing-extension-ios skill,
    `references/languages.md` (an extension's entry is `<id>-ios`).
-3. `tools/scripts/i18n/i18n extract` (writes `en.json`), translate (SKILL.md's loop; strings the memory
-   already knows from other apps cost nothing), `tools/scripts/i18n/i18n check`.
+3. `tools/scripts/i18n/i18n extract` (writes `en.json`), then `tools/scripts/i18n/i18n check`. English is enough.
+   A core web app also gives `notice` (its copy of the language notice) and `speaksFor` (its launcher id).
 4. Its check area runs too (`tools/scripts/agent/checks.sh i18n <area>`).

@@ -78,6 +78,7 @@ import app.ownwing.core.NotificationAction
 import app.ownwing.core.NotificationApp
 import app.ownwing.core.NotificationsRules
 import app.ownwing.core.OWNWING_APP
+import app.ownwing.core.appLocale
 import app.ownwing.core.clearNotifications
 import app.ownwing.core.markNotificationsRead
 import app.ownwing.core.notifications
@@ -468,7 +469,7 @@ fun NotificationsScreen(app: AppModel, nav: Nav, appId: String?, onBack: (() -> 
 }
 
 /** The locale times and dates are written in (as Home's date line). */
-private fun appLocale(): Locale = Locale.getDefault()
+private fun appLocale(): Locale = appLocale
 
 /**
  * This phone's alerts switch (`Alerts on this device`): wanted here, and allowed by the system; [turnOn] asks Android

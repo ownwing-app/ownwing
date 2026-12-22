@@ -9,8 +9,8 @@
 // The English sits in the code: `tools/scripts/i18n/i18n extract` copies it into the catalog's en.json, and
 // it is what shows when a language has no translation for that id yet. Never put a date, size or
 // number in a message as text: format it with `I18n.locale` (a Foundation Locale) and pass the result.
-// The language is the phone's (the per-app Language setting in iOS Settings, else the system list),
-// negotiated against the languages below. The ownwing-i18n skill explains the whole system.
+// The language is the one chosen for the person's OwnWing account, else the phone's (the per-app
+// Language setting in iOS Settings, else the system list), among those this app has a catalog for. The ownwing-i18n skill explains the whole system.
 import Foundation
 
 public struct I18nLocale: Sendable, Equatable {
@@ -82,7 +82,7 @@ public enum I18n {
     ]
     // </locales>
 
-    /// Every language OwnWing speaks, English first (the source).
+    /// Every language OwnWing knows, English first (the source); `spoken` are the ones this app has.
     public static let locales: [I18nLocale] = TABLE.map { c in
         I18nLocale(code: c.0, bcp47: c.1, name: c.2, rightToLeft: c.3 == "rtl",
                    fallback: c.4.isEmpty ? nil : c.4, aliases: c.5.isEmpty ? [] : c.5.split(separator: " ").map(String.init))
@@ -115,10 +115,49 @@ public enum I18n {
         return nil
     }
 
-    /// The first supported language among the preferences, in order, else English.
-    public static func negotiate(_ prefs: [String?]) -> String {
-        for p in prefs { if let hit = match(p) { return hit } }
+    /// Which languages this app speaks besides English, by code: the catalogs in its bundle (the
+    /// pipeline writes one only once enough of the app is translated). Tests may replace it.
+    nonisolated(unsafe) public static var speaks: @Sendable (String) -> Bool = { code in
+        Bundle.main.url(forResource: code, withExtension: "json", subdirectory: "Locales") != nil
+    }
+    /// Those languages, English first.
+    public static var spoken: [I18nLocale] { locales.filter { $0.code == sourceLocale || speaks($0.code) } }
+
+    /// A language, else the one it falls back to (`de_DE` → `de`), else English: the first the app speaks.
+    private static func nearest(_ code: String, _ speaks: (String) -> Bool) -> String {
+        var c: String? = code
+        while let now = c, now != sourceLocale {
+            if speaks(now) { return now }
+            c = info(now).fallback
+        }
         return sourceLocale
+    }
+
+    /// The language to show. `chosen`: the person's own (the account's `locale`, a BCP 47 tag): that one, or
+    /// English when the app doesn't speak it, never a third. None chosen (Automatic): the first of
+    /// `asked` (the phone's languages) the app speaks, else English.
+    public static func negotiate(chosen: String?, asked: [String], speaks: (String) -> Bool = I18n.speaks) -> String {
+        if let own = match(chosen) { return nearest(own, speaks) }
+        for code in asked.compactMap({ match($0) }) {
+            let near = nearest(code, speaks)
+            if near != sourceLocale || code.hasPrefix("en") { return near }
+        }
+        return sourceLocale
+    }
+
+    /// The language the person chose that isn't spoken here (English shows, with a notice), or nil.
+    /// Automatic is no choice, and a kind of English is served by English.
+    public static func unspoken(_ chosen: String?, speaks: (String) -> Bool = I18n.speaks) -> I18nLocale? {
+        guard let own = match(chosen), !own.hasPrefix("en"), nearest(own, speaks) == sourceLocale else { return nil }
+        return info(own)
+    }
+
+    /// The same from a list of BCP 47 tags: what OwnWing says an extension speaks (`languages` in `/api/apps`).
+    public static func speaksTags(_ tags: [String]) -> @Sendable (String) -> Bool { { tags.contains(info($0).bcp47) } }
+
+    /// The language an app that speaks `tags` (besides English) shows this person: an extension's screens.
+    public static func language(among tags: [String]) -> I18nLocale {
+        info(negotiate(chosen: chosen, asked: phoneLanguages, speaks: speaksTags(tags)))
     }
 
     /// The phone's languages, most wanted first: the app's own (iOS Settings › OwnWing › Language),
@@ -161,15 +200,19 @@ public enum I18n {
     }
 
     private static let lock = NSLock()
-    nonisolated(unsafe) private static var forced: String?
+    nonisolated(unsafe) private static var picked: String?
     nonisolated(unsafe) private static var cached: Translator?
 
-    /// The translator for the phone's language (negotiated once, then kept).
+    /// The language the person chose (`use`), whether this app speaks it or not; nil: Automatic.
+    public static var chosen: String? { lock.lock(); defer { lock.unlock() }; return picked }
+
+    /// The translator for the language in force (negotiated once, then kept).
     public static var current: Translator {
         lock.lock()
         if let cached { lock.unlock(); return cached }
-        let code = forced ?? negotiate(phoneLanguages)
+        let own = picked
         lock.unlock()
+        let code = negotiate(chosen: own, asked: phoneLanguages)
         // built outside the lock: loading the catalogs takes it again (NSLock is not recursive, so
         // building under it deadlocked the app's launch in every language but English)
         let tr = Translator(code: code)
@@ -179,10 +222,10 @@ public enum I18n {
         return tr
     }
 
-    /// Pin a language (tests, a dev route, a future "follow my account" setting); nil goes back to the phone's.
+    /// The language the person chose (their OwnWing account's; tests, a dev route); nil: Automatic, the phone's.
     public static func use(_ code: String?) {
         lock.lock(); defer { lock.unlock() }
-        forced = code.flatMap { match($0) }
+        picked = match(code).map { info($0).bcp47 }
         cached = nil
     }
 
@@ -229,7 +272,7 @@ public final class Translator: @unchecked Sendable {
     public let bcp47: String
     public let rightToLeft: Bool
     public let foundationLocale: Locale
-    private let catalog: [String: String]
+    let catalog: [String: String]
     private let lock = NSLock()
     private var parsedCache: [String: [Node]] = [:]
     private let numberFormatter: NumberFormatter

@@ -10,7 +10,8 @@ import { navigate, useLocation } from "./router";
 import { MobileTop, SideColumn, TabBar, TopBar } from "./shell";
 import { CantOpen, Leaving, Login, NoNotes } from "./SignIn";
 import { dialog, me as meStore, useVersion } from "./store";
-import { followAccount, useLocale } from "./i18n";
+import { followAccount, useLocale, speaks, useChosen } from "./i18n";
+import { LanguageNotice } from "./i18n/LanguageNotice";
 import { FolderPage, FoldersPage, Place, SearchPage, TagPage } from "./pages/Lists";
 import { Settings } from "./pages/Settings";
 import { Notifications } from "./pages/Notifications";
@@ -79,6 +80,7 @@ function NewNote() {
 }
 
 function Signed({ me }: { me: Me }) {
+  const chosen = useChosen();
   const path = useLocation();
   const route = path.split("?")[0];
   const { view, setView } = useLook();
@@ -111,6 +113,7 @@ function Signed({ me }: { me: Me }) {
         <Suspense fallback={<div className="page note-page" aria-busy />}>{page}</Suspense>
       </main>
       <TabBar />
+      <LanguageNotice app="Notes" chosen={chosen} speaks={speaks} />
       <Dialogs />
       <Toaster position="bottom-center" toastOptions={{ className: "toast" }} offset={{ bottom: 24 }} mobileOffset={{ bottom: 96 }} />
     </>

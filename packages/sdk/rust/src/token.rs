@@ -45,7 +45,7 @@ pub struct Claims {
     #[serde(default)]
     pub theme: Option<String>,
     /// their language for every app, a BCP 47 tag (the OIDC `locale` claim); absent = automatic:
-    /// follow the browser's Accept-Language ([`crate::i18n::negotiate`])
+    /// follow the browser's Accept-Language ([`crate::i18n::Messages::negotiate`])
     #[serde(default)]
     pub locale: Option<String>,
     /// the OwnWing session it came from

@@ -129,21 +129,48 @@ class IdAdminTest {
         }
     }
 
-    @Test fun language_codes() {
-        assertEquals("pt_BR", LanguageRules.codeFor("pt-BR"))
-        assertEquals("zh_CN", LanguageRules.codeFor("zh-Hans-CN"))
-        assertNull(LanguageRules.codeFor(""))
-        assertNull(LanguageRules.codeFor(null))
-        assertEquals("zh-Hant-TW", LanguageRules.tagFor("zh_TW"))
-        assertEquals("de-DE", LanguageRules.tagFor("de_DE"))
-        val files = setOf("de", "de_DE", "fr", "pt_BR", "en")
-        assertEquals("de_DE", LanguageRules.match("de-DE", files))
-        assertEquals("fr", LanguageRules.match("fr-CA", files))
-        assertEquals("pt_BR", LanguageRules.match("pt-BR", files))
-        assertNull(LanguageRules.match("en", files))
-        assertNull(LanguageRules.match("ja", files))
-        assertEquals("pt_BR", LanguageRules.matchPhone("pt", "BR", files))
-        assertEquals("de", LanguageRules.matchPhone("de", "AT", files))
-        assertNull(LanguageRules.matchPhone("en", "US", files))
+    @Test fun language_match() {
+        fun code(tag: String?) = LanguageRules.match(tag)?.code
+        assertEquals("pt_BR", code("pt-BR"))
+        assertEquals("pt_BR", code("pt"))
+        assertEquals("zh_CN", code("zh-Hans-CN"))
+        assertEquals("zh_TW", code("zh-Hant"))
+        assertEquals("de", code("de-AT"))
+        assertEquals("ar", code("ar-u-nu-latn"))
+        assertNull(code(""))
+        assertNull(code(null))
+        assertNull(code("tlh"))
+        assertEquals("zh-Hant-TW", LanguageRules.info("zh_TW").tag)
+        assertTrue(LanguageRules.info("ar").rightToLeft)
     }
+
+    /** Decision 0024, as the web's and the iPhone's tests: the chosen language or English, never a third; Automatic is the first spoken. */
+    @Test fun language_choice() {
+        val speaks = { c: String -> c in setOf("fr", "de") }
+        fun pick(chosen: String?, vararg asked: String) = LanguageRules.negotiate(chosen, asked.toList(), speaks).code
+        assertEquals("fr", pick("fr", "de"))
+        assertEquals("de", pick("de-DE"))
+        assertEquals("en", pick("ja", "fr"))
+        assertEquals("fr", pick(null, "tlh", "ja", "fr-CA"))
+        assertEquals("fr", pick("", "fr"))
+        assertEquals("en", pick(null, "en-CA", "fr"))
+        assertEquals("en", pick(null))
+        assertEquals("ja", LanguageRules.unspoken("ja", speaks)?.code)
+        assertNull(LanguageRules.unspoken("fr-CA", speaks))
+        assertNull(LanguageRules.unspoken("en-GB", speaks))
+        assertNull(LanguageRules.unspoken("", speaks))
+        assertNull(LanguageRules.unspoken("pt-BR", LanguageRules.speaksTags(listOf("pt-BR"))))
+    }
+
+    /** The language list: English, what at least one app has, and the one already chosen; each with who has it. */
+    @Test fun language_list() {
+        val apps = listOf(app.ownwing.core.LanguageApp("OwnWing", LanguageRules.speaksTags(listOf("fr", "ar"))), app.ownwing.core.LanguageApp("Sample Notes", LanguageRules.speaksTags(listOf("fr"))))
+        val list = LanguageRules.coverage(apps, "ja").associateBy { it.language.code }
+        assertEquals(setOf("en", "ar", "fr", "ja"), list.keys)
+        assertEquals(emptyList<String>(), list.getValue("fr").lacks)
+        assertEquals(listOf("Sample Notes"), list.getValue("ar").lacks)
+        assertEquals(listOf("OwnWing"), list.getValue("ar").has)
+        assertEquals(emptyList<String>(), list.getValue("ja").has)
+    }
+
 }

@@ -1,13 +1,14 @@
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { pkceChallenge } from "@ownwing/sdk";
 import { testIssuer } from "@ownwing/sdk/testing";
 import { evaluate, parseShortcut, validateAccessory, validateDocument, validateLive, type Block, type LiveDocument, type ScreenDocument } from "@ownwing/sdk/ui";
 import type { Clock } from "../src/pomodoro.js";
 import { createApp } from "../src/app.js";
 import { configFromEnv } from "../src/config.js";
+import { words } from "../src/i18n.js";
 
 // A throwaway OwnWing: its key signs the tokens our fake token endpoint answers.
 const id = testIssuer("https://ownwing.example.com");
@@ -217,13 +218,16 @@ const write = (method: string, path: string, session: string, body?: unknown, he
 
 
 /** A language's catalog, when it has been translated (until then the English shows). */
-const catalog = (code: string): Record<string, string> => {
-  try {
-    return JSON.parse(readFileSync(new URL(`../src/locales/${code}.json`, import.meta.url), "utf8")) as Record<string, string>;
-  } catch {
-    return {};
-  }
-};
+/** Languages of the tests' own, whatever Pomodoro ships: every English string between quotes, which also tries
+ * the places that put words inside an expression. French, Arabic (right to left) and Chinese (other plural forms). */
+const english = JSON.parse(readFileSync(new URL("../src/locales/en.json", import.meta.url), "utf8")) as Record<string, string>;
+const fixture = Object.fromEntries(Object.entries(english).map(([id, s]) => [id, `"${s}"`]));
+const shipped = { ...words };
+beforeAll(() => {
+  words.speaks = (code) => ["fr", "ar", "zh_CN"].includes(code);
+  words.catalog = async (code) => (code === "en" ? null : fixture);
+});
+afterAll(() => void Object.assign(words, shipped));
 
 /** GET with a session, the JSON answer. */
 const get = async (path: string, session: string) => (await app.request(path, { headers: { cookie: session } })).json();
@@ -243,14 +247,14 @@ describe("languages", () => {
   it("follows the browser until OwnWing names a language", async () => {
     const { session } = await signIn(SAM);
     expect(await timerTab(session!)).toBe("Timer");
-    const fr = catalog("fr");
-    if (fr["pomodoro.tab.timer"]) expect(await timerTab(session!, { "accept-language": "fr-CA, en;q=0.5" })).toBe(fr["pomodoro.tab.timer"]);
+    expect(await timerTab(session!, { "accept-language": "fr-CA, en;q=0.5" })).toBe('"Timer"');
+    // one it doesn't speak: the next the browser asks for
+    expect(await timerTab(session!, { "accept-language": "ja, fr;q=0.5" })).toBe('"Timer"');
   });
 
   it("the locale claim wins over the browser, and a prefs event changes it", async () => {
     const { session } = await signIn({ ...SAM, locale: "fr" });
-    const fr = catalog("fr");
-    if (fr["pomodoro.tab.timer"]) expect(await timerTab(session!, { "accept-language": "en" })).toBe(fr["pomodoro.tab.timer"]);
+    expect(await timerTab(session!, { "accept-language": "en" })).toBe('"Timer"');
     const event = (locale: string) =>
       app.request("/auth/events", { method: "POST", body: JSON.stringify({ token: id.sign({ aud: "pomodoro", sub: SAM.sub, evt: "prefs", theme: "dark", locale }) }), headers: { "content-type": "application/json" } });
     expect((await event("")).status).toBe(200); // automatic: the browser's language again
@@ -263,9 +267,13 @@ describe("languages", () => {
     const bad = await write("POST", "/api/tasks", session!, { title: "" });
     expect(bad.status).toBe(400);
     expect((await bad.json()).error).toBe("That doesn't look right. Check it and try again.");
-    const fr = catalog("fr");
     const french = await write("POST", "/api/tasks", session!, { title: "" }, { "accept-language": "fr" });
-    if (fr["pomodoro.err.invalid"]) expect((await french.json()).error).toBe(fr["pomodoro.err.invalid"]);
+    expect((await french.json()).error).toBe(`"That doesn't look right. Check it and try again."`);
+  });
+
+  it("shows English to someone whose chosen language it lacks, whatever their browser asks for", async () => {
+    const { session } = await signIn({ ...SAM, locale: "ja" });
+    expect(await timerTab(session!, { "accept-language": "fr" })).toBe("Timer");
   });
 });
 
@@ -877,8 +885,7 @@ describe("notifications", () => {
     await until(() => notes.some((n) => n.method === "POST"));
     const posted = notes.find((n) => n.method === "POST")!.body!;
     expect(posted).toMatchObject({ sub: SAM.sub, kind: "round.done", url: "/", key: "round" });
-    const fr = catalog("fr");
-    expect(posted.title).toBe(fr["pomodoro.alert.focus_done"] ?? "Focus done");
+    expect(posted.title).toBe('"Focus done"');
     notes = [];
     notePerson = { locale: "en", on: false };
     await oneRound(ANA);

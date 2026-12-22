@@ -228,10 +228,10 @@ final class UIScreenModel: UIActionHost {
         let cal = Calendar.current
         let first = cal.firstWeekday == 1 ? 7 : cal.firstWeekday - 1  // Calendar: 1 Sunday; the spec: 7 Sunday
         let formatter = DateFormatter()
-        formatter.locale = I18n.locale
+        formatter.locale = context.locale
         formatter.setLocalizedDateFormatFromTemplate("j")
         let hour12 = formatter.dateFormat.contains("a") ? true : (formatter.dateFormat.contains("H") ? false : nil)
-        let base = UIEnv(locale: I18n.current.bcp47, timeZone: UIDate.validZone(tzID) ? tzID : "UTC", now: UIScreenModel.nowString(),
+        let base = UIEnv(locale: context.language.bcp47, timeZone: UIDate.validZone(tzID) ? tzID : "UTC", now: UIScreenModel.nowString(),
                          firstWeekday: first, hour12: hour12,
                          extra: ["platform": .string("ios"), "app": .map(["id": .string(context.appID), "name": .string(context.appName), "color": .null]),
                                  "person": .map(["sub": .null, "name": .null, "username": .null])])
