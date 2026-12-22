@@ -129,12 +129,13 @@ class Extensions(unittest.TestCase):
 
     def test_paths_are_from_the_extension_folder(self):
         root = self.repo([{"id": "notes", "name": "Notes", "catalog": "web/src/locales", "code": ["web/src", "server/src"],
-                           "runtime": "server/src/i18n.rs"}], core_apps=[{"id": "id", "catalog": "apps/auth/web/src/locales", "code": ["apps/auth/web/src"]}])
+                           "runtime": "server/src/i18n.rs", "notice": "web/src/i18n/LanguageNotice.tsx"}], core_apps=[{"id": "id", "catalog": "apps/auth/web/src/locales", "code": ["apps/auth/web/src"]}])
         apps = i18n.load_apps(root)
         self.assertEqual([a["id"] for a in apps], ["id", "notes"])
         self.assertEqual(apps[1]["catalog"], "extensions/notes/web/src/locales")
         self.assertEqual(apps[1]["code"], ["extensions/notes/web/src", "extensions/notes/server/src"])
         self.assertEqual(apps[1]["runtime"], "extensions/notes/server/src/i18n.rs")
+        self.assertEqual(apps[1]["notice"], "extensions/notes/web/src/i18n/LanguageNotice.tsx")
 
     def test_an_app_id_is_unique_and_paths_stay_inside(self):
         dup = self.repo([{"id": "id", "catalog": "src/locales", "code": ["src"]}],

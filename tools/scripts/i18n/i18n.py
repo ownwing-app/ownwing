@@ -158,7 +158,7 @@ def load_apps(root):
         except ValueError as e:
             die(f"{src}: not JSON ({e})")
         if not isinstance(doc, dict) or not isinstance(doc.get("apps"), list):
-            die(f'{src}: {{"apps": [{{"id", "name", "catalog", "code": [...], "runtime"?}}]}} expected')
+            die(f'{src}: {{"apps": [{{"id", "name", "catalog", "code": [...], "runtime"?, "notice"?}}]}} expected')
 
         def inside(p):
             if not isinstance(p, str) or not p or os.path.isabs(p):
@@ -172,8 +172,9 @@ def load_apps(root):
             if not isinstance(app, dict) or not all(k in app for k in ("id", "catalog", "code")) or not isinstance(app["code"], list):
                 die(f"{src}: each app needs an id, a catalog and code (a list of folders)")
             app = dict(app, catalog=inside(app["catalog"]), code=[inside(c) for c in app["code"]], home=folder)
-            if app.get("runtime"):
-                app["runtime"] = inside(app["runtime"])
+            for copy in ("runtime", "notice"):
+                if app.get(copy):
+                    app[copy] = inside(app[copy])
             add(app, src)
     return apps
 
