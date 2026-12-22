@@ -23,8 +23,8 @@
 
 /* toolbar badges (README § 4.4) */
 .ow-tool.has-badge { position: relative; }
-.ow-badge { position: absolute; inset-block-start: 2px; inset-inline-end: 0; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--danger); color: #fff; font-size: 11px; font-weight: 650; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; box-shadow: 0 0 0 2px var(--shell); }
-.ow-badge.is-dot { min-width: 10px; width: 10px; height: 10px; padding: 0; inset-block-start: 7px; inset-inline-end: 7px; border-radius: 50%; }
+.ow-tool .ow-badge { position: absolute; inset-block-start: 2px; inset-inline-end: 0; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--danger); color: #fff; font-size: 11px; font-weight: 650; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; box-shadow: 0 0 0 2px var(--shell); }
+.ow-tool .ow-badge.is-dot { min-width: 10px; width: 10px; height: 10px; padding: 0; inset-block-start: 7px; inset-inline-end: 7px; border-radius: 50%; }
 .ow-tool:not(.is-icon) .ow-badge { position: static; box-shadow: none; }
 
 /* shortcut keys in a menu row */

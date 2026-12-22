@@ -492,7 +492,7 @@ private fun DocumentShortcuts(doc: ScreenDocument, ctx: Ctx, host: ScreenHostImp
 @Composable
 private fun ToolbarButton(item: Map<String, Any?>, ctx: Ctx) {
     val label = ctx.v(item["label"])?.let { Values.str(it) } ?: ""
-    val icon = item["icon"] as? String
+    val icon = ctx.v(item["icon"]) as? String
     val disabled = ctx.v(item["disabled"]) == true
     val menu = item["menu"] as? List<*>
     val badge = badgeText(ctx.v(item["badge"]))

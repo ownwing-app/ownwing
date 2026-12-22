@@ -176,7 +176,7 @@ button { cursor: pointer; }
 /* a page that is one column (a list, a form, a detail): its title sits on the column's edge */
 .ow-screen:has(> .ow-body > :is(.ow-list, .ow-form, .ow-detail)) > .ow-nav, .has-side .ow-screen.is-page > .ow-nav { width: 100%; max-width: var(--ow-column, 760px); margin-inline: auto; }
 .ow-nav-title { flex: 1; min-width: 0; }
-.ow-nav-title h1 { margin: 0; font-size: 22px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ow-nav-title h1 { margin: 0; font-size: 22px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
 .ow-nav.is-large .ow-nav-title h1 { font-size: 34px; letter-spacing: -0.03em; line-height: 1.12; }
 /* the tagline: 4 under an inline title, 8 under a large one, 15 px / 1.5 in the secondary text colour */
 .ow-nav-title p { margin: var(--space-xs) 0 0; max-width: 70ch; color: var(--ink-2); font-size: 15px; line-height: 1.5; }
@@ -272,6 +272,15 @@ button { cursor: pointer; }
 .ow-cell { position: relative; display: flex; align-items: stretch; }
 .ow-cell > * { flex: 1; min-width: 0; }
 .ow-cell + .ow-cell::before { content: ""; position: absolute; inset-inline: 16px 0; top: 0; height: 1px; background: var(--line); }
+/* what isn't a row of its own (a text, a button) stands inside the card, not on its edge */
+.ow-cell > :is(.ow-text, .ow-richtext) { margin: var(--space-md) var(--space-lg) !important; }
+.ow-cell:has(> .ow-btn) { padding: var(--space-md) var(--space-lg); }
+.ow-cell:has(> .ow-btn) + .ow-cell:has(> .ow-btn) { padding-block-start: 0; }
+.ow-cell:has(> .ow-btn) + .ow-cell:has(> .ow-btn)::before { display: none; }
+/* a group of buttons only is no card: they stand on the page, full width */
+.ow-card:not(:has(> .ow-cell > :not(.ow-btn))) { background: transparent; border-radius: 0; overflow: visible; }
+.ow-card:not(:has(> .ow-cell > :not(.ow-btn))) > .ow-cell { padding: 0; }
+.ow-card:not(:has(> .ow-cell > :not(.ow-btn))) > .ow-cell + .ow-cell { padding-block-start: var(--space-md); }
 .ow-row { display: flex; align-items: center; gap: var(--space-md); min-height: 52px; padding: var(--space-sm) var(--space-lg); width: 100%; text-align: start; border: 0; background: none; color: var(--ink); position: relative; }
 .ow-row.is-action { cursor: pointer; transition: background 120ms var(--ease-out); }
 .ow-row.is-action:hover { background: var(--surface-2); }
@@ -303,10 +312,14 @@ button { cursor: pointer; }
 
 /* forms */
 .ow-field { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-md); padding: var(--space-sm) var(--space-lg); min-height: 52px; background: none; }
-.ow-field > .ow-field-label { flex: 0 0 auto; }
-.ow-field-control { flex: 1 1 160px; min-width: 0; display: flex; justify-content: flex-end; }
+/* a long label folds beside its control, it never pushes it to a line of its own */
+.ow-field > .ow-field-label { flex: 0 1 auto; max-width: 62%; }
+.ow-field-control { flex: 1 1 96px; min-width: 0; display: flex; justify-content: flex-end; }
+/* a menu shows its choice whole: the label folds first */
+.ow-field:has(> .ow-field-control select) > .ow-field-label { flex: 1 1 0; min-width: 88px; max-width: none; }
+.ow-field:has(> .ow-field-control select) > .ow-field-control { flex: 0 1 auto; max-width: 68%; }
 /* a switch or a stepper keeps its row, as on the phones: a long label wraps beside it */
-.ow-field.is-compact > .ow-field-label { flex: 1 1 0; min-width: 0; }
+.ow-field.is-compact > .ow-field-label { flex: 1 1 0; min-width: 0; max-width: none; }
 .ow-field.is-compact .ow-field-control { flex: 0 0 auto; }
 .ow-field.is-stack { display: block; }
 .ow-field.is-stack { padding-block: var(--space-md); }
@@ -347,6 +360,7 @@ button { cursor: pointer; }
 .ow-files { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .ow-file-name { font-size: 13px; color: var(--ink-3); }
 .ow-form-submit { display: flex; justify-content: flex-end; max-width: 760px; width: 100%; margin-inline: auto; padding: 0 28px 28px; }
+@media (max-width: 767px) { .ow-form-submit { padding-inline: var(--gutter); } .ow-form-submit .ow-btn { width: 100%; } }
 
 /* buttons */
 .ow-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border: 1px solid transparent; border-radius: 999px; font-size: 15.5px; font-weight: 600; text-decoration: none; transition: background 150ms var(--ease-out), transform 120ms var(--ease-out), opacity 150ms; white-space: nowrap; }

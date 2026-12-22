@@ -4,6 +4,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -83,6 +84,8 @@ private sealed interface Entry {
     class Footer(val text: String, override val key: Any) : Entry
     class Item(val slot: Slot, val pos: Pos, override val key: Any) : Entry
     class Plain(val slot: Slot, override val key: Any) : Entry
+    /** Between two groups when the second has no header to make the space. */
+    class Gap(override val key: Any) : Entry
 }
 
 private fun entries(children: List<Block>, ctx: Ctx): List<Entry> {
@@ -97,8 +100,9 @@ private fun entries(children: List<Block>, ctx: Ctx): List<Entry> {
         if (s.block.type == "section") {
             flush()
             if (s.ctx.p(s.block, "if") == false) continue
-            s.ctx.str(s.block, "header")?.let { out.add(Entry.Header(it, "h:${s.key}")) }
+            val header = s.ctx.str(s.block, "header")
             val rows = expand(s.block.blocks("children"), s.ctx, "${s.key}/")
+            if (header != null) out.add(Entry.Header(header, "h:${s.key}")) else if (out.isNotEmpty() && rows.isNotEmpty()) out.add(Entry.Gap("g:${s.key}"))
             rows.forEachIndexed { i, r -> out.add(Entry.Item(r, if (rows.size == 1) Pos.Only else if (i == 0) Pos.First else if (i == rows.lastIndex) Pos.Last else Pos.Middle, r.key)) }
             s.ctx.str(s.block, "footer")?.let { out.add(Entry.Footer(it, "f:${s.key}")) }
         } else if (s.block.type == "row" || s.block.type == "field") run.add(s)
@@ -121,7 +125,8 @@ fun ListBlock(b: Block, ctx: Ctx, settings: Boolean, modifier: Modifier = Modifi
     val list = entries(b.blocks("children"), ctx)
     val unbounded = LocalUnbounded.current
     val plain = style == "plain"
-    val inset = if (plain) 0.dp else 16.dp
+    // in a page's own scroll it stands on the page's edges, as on the web: the margin around it is there already
+    val inset = if (plain || unbounded) 0.dp else 16.dp
     val onRefresh = b["onRefresh"]
     val onEnd = b["onEnd"]
     val scope = rememberCoroutineScope()
@@ -153,6 +158,7 @@ private fun EntryView(e: Entry, ctx: Ctx, settings: Boolean, plain: Boolean, ins
         is Entry.Header -> SectionHeader(e.text, Modifier.padding(horizontal = inset, vertical = 0.dp).padding(top = if (first) 0.dp else 16.dp).headingSemantics())
         is Entry.Footer -> Text(e.text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = inset + 16.dp, end = inset + 16.dp, top = 8.dp, bottom = 4.dp))
         is Entry.Plain -> RenderBlock(e.slot.block, e.slot.ctx, Modifier.fillMaxWidth().padding(horizontal = inset))
+        is Entry.Gap -> Spacer(Modifier.height(24.dp))
         is Entry.Item -> {
             val firstOf = e.pos == Pos.First || e.pos == Pos.Only
             val lastOf = e.pos == Pos.Last || e.pos == Pos.Only

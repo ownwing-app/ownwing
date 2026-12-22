@@ -24,6 +24,26 @@ export interface Point {
   s: string;
 }
 
+const DAY = 86_400_000;
+
+/** The days a chart's x runs over, every one from the first to the last, when all its points are whole days
+ * (`2026-12-21`, not a time); null otherwise. Two years at most: beyond, a bar would be thinner than a line. */
+export function dayAxis(xs: string[]): string[] | null {
+  if (!xs.length || !xs.every((v) => /^\d{4}-\d{2}-\d{2}$/.test(v))) return null;
+  const at = xs.map((v) => Date.parse(v)).sort((a, b) => a - b);
+  const n = Math.round((at[at.length - 1]! - at[0]!) / DAY) + 1;
+  if (!(n >= 1 && n <= 731)) return null;
+  return Array.from({ length: n }, (_, i) => new Date(at[0]! + i * DAY).toISOString().slice(0, 10));
+}
+
+/** Which of `n` places along the axis get a label: evenly apart, the last one always, at most `max`. */
+export function labelled(n: number, max: number): number[] {
+  const step = Math.max(1, Math.ceil(n / Math.max(1, max)));
+  const out: number[] = [];
+  for (let i = n - 1; i >= 0; i -= step) out.unshift(i);
+  return out;
+}
+
 /** Nice axis ticks covering [lo, hi]. */
 export function ticks(lo: number, hi: number, n = 4): number[] {
   if (!(hi > lo)) return [lo];
@@ -165,6 +185,7 @@ export default function Chart({ block }: BlockProps) {
     const xlo = Math.min(...xs);
     const xhi = Math.max(...xs);
     const xpos = (p: Point) => (numeric ? padL + (xhi > xlo ? ((xv(p) - xlo) / (xhi - xlo)) * plotW : plotW / 2) : padL + ((cats.indexOf(str(p.x)) + 0.5) / cats.length) * plotW);
+    const days = xType === "date" ? dayAxis(pts.map((p) => str(p.x))) : null;
     // y range
     const byX = new Map<string, number>();
     for (const p of pts) byX.set(str(p.x), (byX.get(str(p.x)) ?? 0) + p.y);
@@ -183,20 +204,30 @@ export default function Chart({ block }: BlockProps) {
       </g>
     ));
     // no point with an x (no data yet): no labels, rather than an invalid date
-    const xl = compact || !xs.length ? [] : numeric ? [0, 0.25, 0.5, 0.75, 1].map((f) => ({ f, label: fmtX(xType === "date" ? new Date(xlo + f * (xhi - xlo)).toISOString().slice(0, 10) : xlo + f * (xhi - xlo)), at: padL + f * plotW })) : cats.filter((_, i) => i % Math.ceil(cats.length / Math.max(2, Math.floor(plotW / 56))) === 0).map((c) => ({ f: 0, label: c, at: padL + ((cats.indexOf(c) + 0.5) / cats.length) * plotW }));
+    const most = Math.max(2, Math.floor(plotW / 64));
+    const slots = days ?? cats;
+    const slotAt = (i: number) => padL + ((i + 0.5) / slots.length) * plotW;
+    // whole days: a label under its own bar or point; else evenly along a number or a time, or under each category
+    const xl = compact || !xs.length ? [] : days
+      ? labelled(days.length, Math.min(5, most)).map((i) => ({ label: fmtX(days[i]!), at: kind === "bar" ? slotAt(i) : xpos({ x: days[i]! } as Point) }))
+      : numeric
+        ? [0, 0.25, 0.5, 0.75, 1].map((f) => ({ label: fmtX(xType === "date" ? new Date(xlo + f * (xhi - xlo)).toISOString().slice(0, 10) : xlo + f * (xhi - xlo)), at: padL + f * plotW }))
+        : cats.map((c, i) => ({ label: c, at: slotAt(i) })).filter((_, i) => i % Math.ceil(cats.length / Math.max(2, Math.floor(plotW / 56))) === 0);
     const labels = xl.map((l, i) => <text key={i} x={l.at} y={height - 6} textAnchor="middle" className="ow-axis">{l.label}</text>);
     const names = series.length ? series : [""];
     legend = !compact && (series.length > 1 || (series.length === 1 && series[0] !== "")) ? series.map((s, i) => ({ name: s, c: paints[i % paints.length]!.css })) : [];
     let marks: React.ReactNode;
     if (kind === "bar") {
-      const slot = plotW / Math.max(1, cats.length);
+      const slot = plotW / Math.max(1, slots.length);
+      const place = new Map(slots.map((v, i) => [v, i]));
       const bw = Math.max(2, Math.min(40, slot * 0.7 / (stacked ? 1 : names.length)));
       const acc = new Map<string, number>();
       marks = pts.map((p, i) => {
         const si = names.indexOf(p.s);
-        const cx = padL + ((cats.indexOf(str(p.x)) + 0.5) / cats.length) * plotW;
+        const cx = slotAt(place.get(str(p.x)) ?? 0);
         const base = stacked ? (acc.get(str(p.x)) ?? 0) : 0;
         if (stacked) acc.set(str(p.x), base + p.y);
+        if (p.y === 0) return null; // nothing there: no sliver on the axis
         const x0 = stacked ? cx - bw / 2 : cx - (bw * names.length) / 2 + si * bw;
         const y1 = ypos(base + Math.max(p.y, 0));
         const y0 = ypos(base + Math.min(p.y, 0));
