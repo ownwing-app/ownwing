@@ -717,7 +717,7 @@ cmd_restore() {
   for dump in "$from"/dumps/*.gz; do
     [ -f "$dump" ] || continue
     e=$(basename "$dump" .gz)
-    ext_ids | grep -qx "$e" || { warn "$e isn't added here: its database stays in $dump"; continue; }
+    ext_added "$e" || { warn "$e isn't added here: its database stays in $dump"; continue; }
     m=$(ext_dir "$e")/ownwing-extension.json
     svc=$(jq -r '.backup.service // empty' "$m")
     [ -n "$svc" ] && [ -n "$(jq -r '.backup.restore // empty' "$m")" ] || { warn "$e's manifest no longer says how to restore it: its database stays in $dump"; continue; }
@@ -860,7 +860,7 @@ cmd_doctor() {
 }
 
 port_busy() {
-  if command -v ss >/dev/null 2>&1; then ss -ltnH 2>/dev/null | awk '{ print $4 }' | grep -Eq "[:.]$1\$"
+  if command -v ss >/dev/null 2>&1; then ss -ltnH 2>/dev/null | awk -v p="[:.]$1\$" '$4 ~ p { hit = 1 } END { exit !hit }'
   elif command -v lsof >/dev/null 2>&1; then lsof -nP -iTCP:"$1" -sTCP:LISTEN >/dev/null 2>&1
   else (exec 3<>"/dev/tcp/127.0.0.1/$1") 2>/dev/null; fi
 }
@@ -885,6 +885,12 @@ ext_ids() {
   local d
   for d in $(ext_dirs); do jq -r .id "$d/ownwing-extension.json" 2>/dev/null || basename "$d"; done
 }
+
+# has_line <line> <text>: whether a line of the text is exactly this one. Not `command | grep -qx`: grep stops at
+# the first match, the command then dies of the closed pipe, and pipefail calls that a no
+has_line() { grep -qxF -- "$1" <<<"$2"; }
+# whether this install runs the extension with this id
+ext_added() { has_line "$1" "$(ext_ids)"; }
 
 ext_dir() { # ext_dir <id>: its folder (extensions/<id> when it isn't added)
   local d
@@ -937,7 +943,7 @@ write_ext_sites() {
   for f in "$dir"/ext-*.caddy; do
     [ -e "$f" ] || continue
     e=${f##*/ext-}; e=${e%.caddy}
-    ext_ids | grep -qx "$e" || rm -f "$f"
+    ext_added "$e" || rm -f "$f"
   done
   for e in $(ext_ids); do
     f=$(ext_dir "$e")/ownwing-extension.json
@@ -1335,7 +1341,7 @@ ext_update_community() { # ext_update_community <dir> <force> <yes>
   rm -rf "$dir"; mv "$tmp/new" "$dir"; rm -rf "$tmp"; CLEANUP=
   community_record "$dir" "$id" "$nrepo" "$nref" "$npath"
   good "$id is now at ${nref:0:7} ($dir)"
-  if ext_ids | grep -qx "$id"; then ext_refresh "$dir" "$id"; fi
+  if ext_added "$id"; then ext_refresh "$dir" "$id"; fi
 }
 
 ext_update_git() { # ext_update_git <dir> <force> <yes>
@@ -1365,7 +1371,7 @@ ext_update_git() { # ext_update_git <dir> <force> <yes>
   if [ -n "$force" ]; then git -C "$dir" reset -q --hard "$up"
   else git -C "$dir" merge -q --ff-only "$up" || { warn "$id has commits of its own: merge by hand in $dir."; return 1; }; fi
   good "$id is now at ${up:0:7} ($dir)"
-  if ext_ids | grep -qx "$(jq -r .id "$dir/ownwing-extension.json")"; then ext_refresh "$dir" "$(jq -r .id "$dir/ownwing-extension.json")"; fi
+  if ext_added "$(jq -r .id "$dir/ownwing-extension.json")"; then ext_refresh "$dir" "$(jq -r .id "$dir/ownwing-extension.json")"; fi
 }
 
 # an SPDX id read from a LICENSE file (the common ones; nothing when unsure)
@@ -1655,7 +1661,7 @@ ext_add() {
   reserved=" id ownwing caddy photos photos-ml files notes calendar reminders contacts mcp www "
   case $reserved in *" $id "*) die "the id $id belongs to OwnWing itself: choose another one in the manifest." ;; esac
   case $reserved in *" $(jq -r .host "$dir/ownwing-extension.json") "*) die "the host $(jq -r .host "$dir/ownwing-extension.json") belongs to OwnWing itself." ;; esac
-  ext_ids | grep -qx "$id" && die "$id is already added (./ownwing ext remove $id first to add it again)."
+  ext_added "$id" && die "$id is already added (./ownwing ext remove $id first to add it again)."
   # a folder already in extensions/ is used where it is, whatever its name (extensions/my-recipes may
   # hold recipes); one from elsewhere, or a clone, becomes extensions/<id>
   local rel=
@@ -1669,7 +1675,7 @@ ext_add() {
   svc=$(jq -r '.service | split(":")[0]' "$dir/ownwing-extension.json")
   docker compose --env-file "$ENV_FILE" -f "$dir/compose.yaml" config --services >/dev/null 2>"$ROOT/.ext-error" || { cat "$ROOT/.ext-error" >&2; rm -f "$ROOT/.ext-error"; die "its compose.yaml doesn't load (above)."; }
   rm -f "$ROOT/.ext-error"
-  docker compose --env-file "$ENV_FILE" -f "$dir/compose.yaml" config --services | grep -qx "$svc" || die "the manifest's service $svc isn't a service in its compose.yaml."
+  has_line "$svc" "$(docker compose --env-file "$ENV_FILE" -f "$dir/compose.yaml" config --services)" || die "the manifest's service $svc isn't a service in its compose.yaml."
 
   title "$(jq -r '"\(.name) \(.version)"' "$dir/ownwing-extension.json")  ($id)"
   printf '  %s\n' "$(jq -r '.description // ""' "$dir/ownwing-extension.json")"
@@ -1742,8 +1748,8 @@ ext_remove() {
   need_docker; need_jq; load
   # its id, or its folder (`ext remove my-recipes` or `extensions/my-recipes` for recipes)
   id=${id%/}; id=${id#./}; id=${id#extensions/}
-  if ! ext_ids | grep -qx "$id" && ext_dirs | grep -qx "extensions/$id"; then id=$(jq -r .id "extensions/$id/ownwing-extension.json"); fi
-  ext_ids | grep -qx "$id" || die "$id isn't added here (./ownwing ext list)."
+  if ! ext_added "$id" && has_line "extensions/$id" "$(ext_dirs)"; then id=$(jq -r .id "extensions/$id/ownwing-extension.json"); fi
+  ext_added "$id" || die "$id isn't added here (./ownwing ext list)."
   dir=$(ext_dir "$id")
   svcs=$(docker compose --env-file "$ENV_FILE" -f "$dir/compose.yaml" config --services 2>/dev/null || true)
   [ -z "$svcs" ] || dc rm -sf $svcs

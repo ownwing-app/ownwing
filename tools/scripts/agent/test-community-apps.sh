@@ -193,6 +193,13 @@ cp -R extensions/gitapp "$W/own" && rm -rf "$W/own/.git" && sed -i.bak 's/gitapp
 run ext add "$W/own" --yes >/dev/null
 out=$(run ext update ownapp --yes); has "$out" "nothing to update"
 
+step "with several apps, one that isn't the last is known too: its manifest is handed over, it can't be added twice"
+[ "$(grep -c 'path: extensions/' compose.extensions.yaml)" -ge 3 ] && [ "$(sed -n 's#^  - path: extensions/\(.*\)/compose.yaml$#\1#p' compose.extensions.yaml | tail -1)" != gitapp ] || fail "this test needs apps after gitapp"
+mkapp "$GA" gitapp 0.3.0; git -C "$GA" add -A; git -C "$GA" commit -q -m "gitapp 0.3.0"
+for _ in 1 2 3; do run ext update gitapp --yes >/dev/null; done
+[ "$(jq -r .version data/id/extensions/gitapp/ownwing-extension.json)" = 0.3.0 ] || fail "gitapp's new manifest didn't reach OwnWing"
+if out=$(run ext add "$GA" --yes); then fail "gitapp was added twice"; fi
+
 mkdir -p "$W/bin"
 cat > "$W/bin/gh" <<SH
 #!/bin/bash
