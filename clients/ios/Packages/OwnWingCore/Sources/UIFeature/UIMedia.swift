@@ -141,8 +141,14 @@ struct UIChartBlock: View {
                         .foregroundStyle(by: .value("Series", s))
                 }
             case "area":
-                AreaMark(x: .value("X", x(p)), y: .value("Value", p.y), stacking: stacking)
-                    .foregroundStyle(by: .value("Series", s)).opacity(0.35)
+                if let lo, stacking == .unstacked {
+                    // from the axis' own bottom: from zero, the fill would run out of the chart under a raised `yMin`
+                    AreaMark(x: .value("X", x(p)), yStart: .value("Value", lo), yEnd: .value("Value", max(lo, p.y)))
+                        .foregroundStyle(by: .value("Series", s)).opacity(0.35)
+                } else {
+                    AreaMark(x: .value("X", x(p)), y: .value("Value", p.y), stacking: stacking)
+                        .foregroundStyle(by: .value("Series", s)).opacity(0.35)
+                }
                 LineMark(x: .value("X", x(p)), y: .value("Value", p.y), series: .value("Series", s))
                     .foregroundStyle(by: .value("Series", s))
             default:
@@ -163,8 +169,9 @@ struct UIChartBlock: View {
                 // under the middle of its bar, or the point itself
                 AxisMarks(values: Self.labelled(days ?? []).map { kind == "bar" ? $0.addingTimeInterval(43_200) : $0 }) { v in
                     if kind != "bar" { AxisGridLine() }
-                    AxisValueLabel(anchor: .top) {
-                        if let d = v.as(Date.self) { Text(verbatim: d.formatted(Date.FormatStyle(locale: I18n.locale, timeZone: .gmt).day().month(.abbreviated))) }
+                    // whole at the last day too, where it reaches under the values' column
+                    AxisValueLabel(anchor: .top, collisionResolution: .disabled) {
+                        if let d = v.as(Date.self) { Text(verbatim: d.formatted(Date.FormatStyle(locale: I18n.locale, timeZone: .gmt).day().month(.abbreviated))).fixedSize() }
                     }
                 }
             }

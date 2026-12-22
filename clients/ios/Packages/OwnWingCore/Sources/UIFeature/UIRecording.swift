@@ -6,7 +6,7 @@ import UICore
 /// An extension's answers recorded once on its demo data (the web preview's `--record`, run by
 /// tools/scripts/app-listing/) and replayed with no server, so the listing's iPhone pictures show
 /// exactly what the web's and Android's show. GETs answer from the recording (the exact address, else the
-/// first one on the same path); writes answer `{}`; the event stream stays quiet.
+/// one on the same path that shares the most of its query); writes answer `{}`; the event stream stays quiet.
 public struct UIRecordedServer: AdaptiveTransport {
     let routes: [String: JSON]
 
@@ -20,11 +20,21 @@ public struct UIRecordedServer: AdaptiveTransport {
     public func send(_ r: AdaptiveRequest) async -> AdaptiveResponse {
         if r.method != "GET" { return AdaptiveResponse(status: 200, data: JSON.map([:]).serializedData()) }
         let path = r.path.split(separator: "?", maxSplits: 1).first.map(String.init) ?? r.path
-        let hit = routes[r.path] ?? routes.keys.sorted().first { ($0.split(separator: "?", maxSplits: 1).first.map(String.init) ?? $0) == path }.flatMap { routes[$0] }
+        let hit = routes[r.path] ?? routes.keys.sorted()
+            .filter { ($0.split(separator: "?", maxSplits: 1).first.map(String.init) ?? $0) == path }
+            .max { Self.shared($0, r.path) < Self.shared($1, r.path) }.flatMap { routes[$0] }
         guard let hit else {
             return AdaptiveResponse(status: 404, data: JSON.map(["error": .string("not in the recording: \(r.path)")]).serializedData(), headers: ["content-type": "application/json"])
         }
         return AdaptiveResponse(status: 200, data: hit["body"].serializedData(), headers: ["content-type": hit["type"].string ?? "application/json"])
+    }
+}
+
+extension UIRecordedServer {
+    /// How many of its query's pairs two addresses have in common.
+    static func shared(_ a: String, _ b: String) -> Int {
+        func pairs(_ s: String) -> Set<Substring> { Set(s.split(separator: "?", maxSplits: 1).dropFirst().first?.split(separator: "&") ?? []) }
+        return pairs(a).intersection(pairs(b)).count
     }
 }
 

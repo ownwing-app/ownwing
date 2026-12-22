@@ -133,6 +133,8 @@ extension EnvironmentValues {
 
 /// Where a block's gesture coordinates are measured: the nearest `absolute`'s space.
 private struct UISpaceKey: EnvironmentKey { static let defaultValue: String? = nil }
+/// Inside a list drawn in the page's own scroll: no `List` around the rows, so no swipe on them.
+private struct UIEmbeddedKey: EnvironmentKey { static let defaultValue = false }
 /// The axes of the scroll views around a block: a drag on one of them needs a long press first (§ 4.6).
 private struct UIScrollAxesKey: EnvironmentKey { static let defaultValue: Set<Axis> = [] }
 /// A stack's main axis, for `fill` and `grow`.
@@ -141,6 +143,10 @@ extension EnvironmentValues {
     var uiSpace: String? {
         get { self[UISpaceKey.self] }
         set { self[UISpaceKey.self] = newValue }
+    }
+    var uiEmbedded: Bool {
+        get { self[UIEmbeddedKey.self] }
+        set { self[UIEmbeddedKey.self] = newValue }
     }
     var uiScrollAxes: Set<Axis> {
         get { self[UIScrollAxesKey.self] }

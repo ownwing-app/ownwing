@@ -593,6 +593,7 @@ struct UIGridBlock: View {
 struct UIScrollBlock: View {
     let block: UIBlock
     let ctx: UICtx
+    @Environment(\.uiTabTitle) private var tabTitle
     @State private var position = ScrollPosition()
     @State private var placed = false
 
@@ -607,6 +608,7 @@ struct UIScrollBlock: View {
         let refresh = block.actions("onRefresh")
         ScrollViewReader { proxy in
             ScrollView(axes, showsIndicators: ctx.bool(block, "indicators", true)) {
+                if let tabTitle { tabTitle.view.padding(.horizontal, 16).padding(.bottom, 8) }
                 Group {
                     if axes == .horizontal {
                         if lazy { LazyHStack(spacing: spacing) { items } } else { HStack(spacing: spacing) { items } }
@@ -616,6 +618,7 @@ struct UIScrollBlock: View {
                 }
                 .uiIf(paged) { $0.scrollTargetLayout() }
             }
+            .modifier(UITabTitleScroll(title: tabTitle))
             .scrollPosition($position)
             .defaultScrollAnchor(UIDev.scrollEnd && axes == .vertical ? .bottom : nil)
             .uiIf(paged) { $0.scrollTargetBehavior(.paging) }
@@ -635,6 +638,7 @@ struct UIScrollBlock: View {
                 if r.animate && !ctx.screen.reduceMotion { withAnimation { proxy.scrollTo(r.id, anchor: anchor) } } else { proxy.scrollTo(r.id, anchor: anchor) }
             }
         }
+        .environment(\.uiTabTitle, nil)
         .environment(\.uiScrollAxes, axes == [.horizontal, .vertical] ? [.horizontal, .vertical] : (axes == .horizontal ? [.horizontal] : [.vertical]))
     }
 }
@@ -660,7 +664,9 @@ struct UIText: View {
     var body: some View {
         let s = ctx.text(block, "text") ?? ""
         let align = ctx.text(block, "align") ?? "start"
-        let lines = ctx.int(block, "lines")
+        // a short figure ("2,360", "+0.4") shrinks a little where it is tight; it never breaks in the middle
+        let figure = block["lines"] == nil && s.count <= 12 && s.contains(where: \.isNumber) && !s.contains(where: \.isWhitespace)
+        let lines = figure ? 1 : ctx.int(block, "lines")
         let trunc = ctx.text(block, "truncate") ?? "end"
         let weight = UIStyle.weight(ctx.text(block, "weight"))
         let count = block["count"] != nil ? ctx.prop(block, "count") : .null
@@ -683,6 +689,7 @@ struct UIText: View {
         .foregroundStyle(ctx.textColor(block["color"]) ?? ctx.defaultInk)
         .multilineTextAlignment(align == "center" ? .center : (align == "end" ? .trailing : .leading))
         .lineLimit(lines)
+        .minimumScaleFactor(figure ? 0.6 : 1)
         .truncationMode(trunc == "start" ? .head : (trunc == "middle" ? .middle : .tail))
         .fixedSize(horizontal: false, vertical: lines == nil)
         .uiIf(align != "start") { $0.frame(maxWidth: .infinity, alignment: align == "center" ? .center : .trailing) }

@@ -118,6 +118,7 @@ struct UIScreenView: View {
     @State private var queryTask: Task<Void, Never>?
     /// revision 4: an ambient screen's dim, Close button and own light or dark (§ 2.3)
     @State private var ambientState: UIAmbientState
+    @State private var tabTitles = UITabTitles()
 
     init(model: UIScreenModel, isRoot: Bool) {
         self.model = model
@@ -130,11 +131,17 @@ struct UIScreenView: View {
         let doc = model.document
         let ambient = model.ambientSpec(doc)
         let title = ctx.text(doc?.title) ?? ""
+        // a screen of tabs: its pages carry the large title (UITabTitle.swift)
+        let tabbed = ambient == nil && doc?.largeTitle == true && doc?.body.type == "tabs"
         content(ctx, doc, ambient: ambient)
+            .environment(\.uiTabTitles, tabbed ? tabTitles : nil)
             .navigationTitle(title)
             .navigationSubtitle(ctx.text(doc?.subtitle) ?? "")
-            .navigationBarTitleDisplayMode(doc?.largeTitle == true ? .large : .inline)
-            .toolbar { if ambient == nil { toolbar(ctx, doc) } }
+            .navigationBarTitleDisplayMode(doc?.largeTitle == true && !tabbed ? .large : .inline)
+            .toolbar {
+                if ambient == nil { toolbar(ctx, doc) }
+                if tabbed { ToolbarItem(placement: .principal) { UITabBarTitle(text: title, titles: tabTitles) } }
+            }
             .modifier(UIScreenSearch(model: model, ctx: ctx, doc: ambient == nil ? doc : nil, query: $query, queryTask: $queryTask))
             .modifier(UIScreenOverlays(model: model))
             .modifier(UIDocShortcuts(model: model, ctx: ctx))

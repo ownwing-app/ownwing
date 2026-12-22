@@ -32,6 +32,7 @@ struct UIList: View {
     let block: UIBlock
     let ctx: UICtx
     @Environment(\.uiScrollAxes) private var outerAxes
+    @Environment(\.uiTabTitle) private var tabTitle
     var body: some View {
         // A list inside a vertical scroll has no height of its own to scroll in: draw it in the flow
         if outerAxes.contains(.vertical) { UIEmbeddedList(block: block, ctx: ctx) } else { list }
@@ -45,7 +46,16 @@ struct UIList: View {
         let settings = block.type == "settings"
         ScrollViewReader { proxy in
         Group {
-            List { rows(nodes, onEnd) }.modifier(ListStyle(style: style))
+            List {
+                if let tabTitle {
+                    Section { tabTitle.view.listRowBackground(Color.clear).listRowInsets(EdgeInsets()).listRowSeparator(.hidden) }
+                        .listSectionSpacing(8)
+                }
+                rows(nodes, onEnd)
+            }
+            .modifier(ListStyle(style: style))
+            .uiIf(tabTitle != nil) { $0.contentMargins(.top, 0, for: .scrollContent) }
+            .modifier(UITabTitleScroll(title: tabTitle))
         }
         // (again as the rows arrive with the data)
         .task(id: UIDev.scrollEnd ? nodes.last?.id : nil) {
@@ -60,6 +70,8 @@ struct UIList: View {
         .uiIf(!refresh.isEmpty) { v in v.refreshable { await UIActionRunner(host: ctx.screen).run(refresh, scope: ctx.scope) } }
         .environment(\.uiInList, true)
         .environment(\.uiSettings, settings)
+        .environment(\.uiEmbedded, false)
+        .environment(\.uiTabTitle, nil)
         .environment(\.uiScrollAxes, [.vertical])
     }
 
@@ -95,9 +107,10 @@ struct UIEmbeddedList: View {
                 if n.block.type == "section" { section(n.block, n.ctx) } else { card([n]) }
             }
         }
-        .padding(.horizontal, 16)
+        // on its parent's edges, as on the web: the page around it has its margin already
         .frame(maxWidth: .infinity, alignment: .leading)
         .environment(\.uiInList, true)
+        .environment(\.uiEmbedded, true)
         .environment(\.uiSettings, settings)
     }
 
@@ -166,20 +179,36 @@ struct UIRow: View {
     let ctx: UICtx
     @Environment(\.uiSettings) private var settings
     @Environment(\.layoutDirection) private var direction
+    @Environment(\.uiEmbedded) private var embedded
 
     var body: some View {
-        let tap = block.actions("onTap")
-        let destructive = ctx.text(block, "role") == "destructive"
         let swipe = block["swipe"]?.list ?? [], lead = block["leadingSwipe"]?.list ?? []
         Group {
-            if tap.isEmpty { label(destructive) } else {
-                Button { ctx.fire(tap, owner: block.id) } label: { label(destructive).contentShape(Rectangle()) }
-                    .buttonStyle(.plain)
-            }
+            if embedded, !(swipe.isEmpty && lead.isEmpty) {
+                // `swipeActions` only works in a `List`: here the row carries a menu of the same actions, as on the web
+                HStack(spacing: 4) {
+                    main
+                    Menu { UISwipeButtons(items: lead + swipe, ctx: ctx) } label: {
+                        Image(systemName: "ellipsis").font(.system(size: 17)).foregroundStyle(Color(.secondaryLabel))
+                            .frame(width: 44, height: 28).contentShape(Rectangle().inset(by: -8))
+                    }
+                    .accessibilityLabel(t("ios.ui.more", "More"))
+                    .padding(.trailing, -12)
+                }
+            } else { main }
         }
         .listRowBackground(Palette.card)
         .uiIf(!swipe.isEmpty) { $0.swipeActions(edge: .trailing, allowsFullSwipe: true) { UISwipeButtons(items: swipe, ctx: ctx) } }
         .uiIf(!lead.isEmpty) { $0.swipeActions(edge: .leading, allowsFullSwipe: true) { UISwipeButtons(items: lead, ctx: ctx) } }
+    }
+
+    @ViewBuilder private var main: some View {
+        let tap = block.actions("onTap")
+        let destructive = ctx.text(block, "role") == "destructive"
+        if tap.isEmpty { label(destructive) } else {
+            Button { ctx.fire(tap, owner: block.id) } label: { label(destructive).contentShape(Rectangle()) }
+                .buttonStyle(.plain)
+        }
     }
 
     @ViewBuilder func label(_ destructive: Bool) -> some View {
@@ -201,18 +230,18 @@ struct UIRow: View {
                 }
             }
             if let content = block.block("content") {
-                UIBlockView(node: UINode(id: "content", block: content, ctx: ctx))
+                UIBlockView(node: UINode(id: "content", block: content, ctx: ctx)).frame(maxWidth: .infinity, alignment: .leading)
             } else {
                 VStack(alignment: .leading, spacing: 2) {
                     if let title { Text(verbatim: title).foregroundStyle(destructive ? Color(.systemRed) : Color.primary).lineLimit(2) }
                     if let subtitle, !subtitle.isEmpty { Text(verbatim: subtitle).font(.subheadline).foregroundStyle(.secondary).lineLimit(2) }
                 }
             }
-            Spacer(minLength: 8)
+            if block.block("content") == nil { Spacer(minLength: 8) }
             if let trailing = block.block("trailing") {
                 UIBlockView(node: UINode(id: "trailing", block: trailing, ctx: ctx))
             } else if let value, !value.isEmpty {
-                Text(verbatim: value).foregroundStyle(.tertiary).lineLimit(1)
+                Text(verbatim: value).foregroundStyle(.secondary).lineLimit(1)
             }
             if let badge, !badge.isEmpty {
                 Text(verbatim: badge).font(.caption.weight(.semibold)).foregroundStyle(.white).padding(.horizontal, 7).padding(.vertical, 2).background(Color(.systemRed), in: Capsule())
@@ -314,6 +343,8 @@ struct UIButtonBlock: View {
         let iconOnly = ctx.bool(block, "iconOnly", false)
         let size = ctx.text(block, "size") ?? "regular"
         let actions = block.actions("action")
+        // asked to fill its place: the button itself is that wide, not a small one in the middle of it
+        let wide = !iconOnly && ctx.text(block, "width") == "fill"
         let content = Group {
             if let icon {
                 // an icon-only button: one 20-point glyph in a 44 × 44 target, as on the web and Android
@@ -325,7 +356,7 @@ struct UIButtonBlock: View {
             } else { Text(verbatim: label) }
         }
         let button = Button(role: style == "destructive" ? .destructive : nil) { ctx.fire(actions, owner: block.id ?? label) } label: {
-            content.frame(maxWidth: inList && !iconOnly ? .infinity : nil)
+            content.frame(maxWidth: (inList && !iconOnly) || wide ? .infinity : nil)
         }
         let bg = block["background"] != nil ? ctx.fill(block["background"]) : nil
         Group {
@@ -336,7 +367,7 @@ struct UIButtonBlock: View {
                 }
                 .buttonStyle(.plain)
                 .fontWeight(style == "primary" ? .semibold : nil)
-                .foregroundStyle(style == "destructive" ? Color(.systemRed) : (style == "plain" ? Color.primary : ctx.accentText))
+                .foregroundStyle(style == "destructive" ? Color(.systemRed) : (style == "plain" && !iconOnly ? Color.primary : ctx.accentText))
             } else if let bg {
                 // a background replaces the style's fill: the button draws it, in the ink that reads on it
                 Button(role: style == "destructive" ? .destructive : nil) { ctx.fire(actions, owner: block.id ?? label) } label: {
@@ -345,7 +376,7 @@ struct UIButtonBlock: View {
                         .foregroundStyle(ctx.defaultInk)
                         .padding(.horizontal, UIControlMetrics.padding(size == "small" ? .small : (size == "large" ? .large : .regular)))
                         .frame(minHeight: UIControlMetrics.height(size == "small" ? .small : (size == "large" ? .large : .regular)))
-                        .frame(maxWidth: inList && !iconOnly ? .infinity : nil)
+                        .frame(maxWidth: (inList && !iconOnly) || wide ? .infinity : nil)
                         .background { UIFillView(fill: bg, accent: ctx.accent).clipShape(Capsule()) }
                         .contentShape(Capsule())
                 }
@@ -392,7 +423,7 @@ struct UIMenuButton: View {
             UIMenuItems(items: block["items"]?.list ?? [], ctx: ctx)
         } label: {
             if let icon {
-                if ctx.bool(block, "iconOnly", false) { Image(systemName: UIStyle.symbol(icon)) } else { Label(label, systemImage: UIStyle.symbol(icon)) }
+                if ctx.bool(block, "iconOnly", false) { Image(systemName: UIStyle.symbol(icon)).foregroundStyle(Color(.secondaryLabel)) } else { Label(label, systemImage: UIStyle.symbol(icon)) }
             } else { Text(verbatim: label) }
         }
         .accessibilityLabel(label)
@@ -408,6 +439,7 @@ struct UITabs: View {
     @State private var local: String?
     @Environment(\.uiAccessory) private var accessory
     @Environment(\.uiInSheet) private var inSheet
+    @Environment(\.uiTabTitles) private var titles
 
     var body: some View {
         let tabs = (block["tabs"]?.list ?? []).compactMap(\.map)
@@ -421,23 +453,35 @@ struct UITabs: View {
             ForEach(Array(tabs.enumerated()), id: \.offset) { i, tab in
                 Tab(ctx.text(tab["label"]) ?? "", systemImage: UIStyle.symbol(ctx.text(tab["icon"]) ?? "circle"), value: ids[i]) {
                     if let body = tab["body"].flatMap(UIBlock.init) {
-                        UIBlockView(node: UINode(id: "tab-\(i)", block: body, ctx: ctx))
-                            // a tab's page is the grouped background, as a screen's: cards of `surface` show on it
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
-                            .background(Palette.bg.ignoresSafeArea())
-                            // env.width/height: the page's own space, above the floating tab bar and its accessory (§ 5.6)
-                            .onGeometryChange(for: UIBodySize.self) { UIBodySize.of($0) } action: { ctx.screen.env.set(tabPage: .some($0)) }
-                            // the page ends 8 points above the accessory, as on the web and Android
-                            .uiIf(accessory != nil && !inSheet) { $0.safeAreaPadding(.bottom, 8) }
+                        page(i, body)
                     }
                 }
                 .badge(ctx.text(tab["badge"]).map { Text(verbatim: $0) })
             }
         }
         .tint(ctx.accent)
+        .environment(\.uiTabTitles, nil)
+        .onChange(of: selection.wrappedValue, initial: true) { _, id in titles?.current = ids.firstIndex(of: id) ?? 0 }
         .onDisappear { ctx.screen.env.set(tabPage: .some(nil)) }
         // the extension's accessory sits above the tab bar (iOS 26's bottom accessory), not floating over it
         .modifier(UITabAccessory(host: inSheet ? nil : accessory))
+    }
+
+    private func page(_ i: Int, _ body: UIBlock) -> some View {
+        let title = titles.map { UITabTitle(text: ctx.text(ctx.screen.document?.title) ?? "", tab: i, titles: $0) }
+        let nodes = ctx.resolve(body)
+        // a page that scrolls starts with the title; over any other it stands still
+        let scrolls = nodes.count == 1 && (["list", "settings"].contains(nodes[0].block.type) || (nodes[0].block.type == "scroll" && (ctx.text(nodes[0].block, "axis") ?? "vertical") == "vertical"))
+        return UIBlockView(node: UINode(id: "tab-\(i)", block: body, ctx: ctx))
+            .environment(\.uiTabTitle, scrolls ? title : nil)
+            .uiIf(title != nil && !scrolls) { $0.safeAreaInset(edge: .top, spacing: 0) { title?.view.padding(.horizontal, 16).padding(.bottom, 8) } }
+            // a tab's page is the grouped background, as a screen's: cards of `surface` show on it
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(Palette.bg.ignoresSafeArea())
+            // env.width/height: the page's own space, above the floating tab bar and its accessory (§ 5.6)
+            .onGeometryChange(for: UIBodySize.self) { UIBodySize.of($0) } action: { ctx.screen.env.set(tabPage: .some($0)) }
+            // the page ends 8 points above the accessory, as on the web and Android
+            .uiIf(accessory != nil && !inSheet) { $0.safeAreaPadding(.bottom, 8) }
     }
 }
 

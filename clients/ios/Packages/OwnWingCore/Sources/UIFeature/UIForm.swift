@@ -67,6 +67,8 @@ struct UIForm: View {
 struct UIFieldBlock: View {
     let block: UIBlock
     let ctx: UICtx
+    @Environment(\.uiInList) private var inList
+    @Environment(\.uiEmbedded) private var embedded
     @State private var local = UIBox(.null)
     @State private var picker: PhotosPickerItem?
     @State private var picking = false
@@ -128,16 +130,16 @@ struct UIFieldBlock: View {
                 TextField(ctx.text(block, "placeholder") ?? "", text: Binding(get: { b.wrappedValue.string ?? "" }, set: { b.wrappedValue = .string($0) }), axis: .vertical).lineLimit(3...8)
             }
         case "number":
-            LabeledContent(label) {
-                TextField(ctx.text(block, "placeholder") ?? "", text: Binding(
+            entry(label, least: 64) {
+                TextField(label, text: Binding(
                     get: { b.wrappedValue.number.map { JSON.esNumber($0) } ?? "" },
-                    set: { s in b.wrappedValue = Double(s.replacingOccurrences(of: ",", with: ".")).map { .number($0) } ?? .null }))
+                    set: { s in b.wrappedValue = Double(s.replacingOccurrences(of: ",", with: ".")).map { .number($0) } ?? .null }), prompt: ctx.text(block, "placeholder").map { Text(verbatim: $0) } ?? Text(verbatim: ""))
                     .keyboardType(.decimalPad).multilineTextAlignment(.trailing)
             }
         case "stepper":
             let lo = ctx.number(block, "min") ?? -1e9, hi = ctx.number(block, "max") ?? 1e9, step = ctx.number(block, "step") ?? 1
             Stepper(value: Binding(get: { b.wrappedValue.number ?? lo.clamped(to: lo...hi) }, set: { b.wrappedValue = .number($0) }), in: lo...hi, step: step) {
-                LabeledContent(label) { Text(verbatim: JSON.esNumber(b.wrappedValue.number ?? 0)).monospacedDigit() }
+                entry(label) { Text(verbatim: JSON.esNumber(b.wrappedValue.number ?? 0)).monospacedDigit().foregroundStyle(.secondary).fixedSize() }
             }
         case "slider":
             let lo = ctx.number(block, "min") ?? 0, hi = ctx.number(block, "max") ?? 1
@@ -156,13 +158,23 @@ struct UIFieldBlock: View {
         case "photo": photoControl(label, b)
         case "file": fileControl(label, b)
         default:
-            LabeledContent(label) {
-                TextField(ctx.text(block, "placeholder") ?? "", text: Binding(get: { b.wrappedValue.string ?? "" }, set: { b.wrappedValue = .string($0) }))
+            entry(label, least: 120) {
+                TextField(label, text: Binding(get: { b.wrappedValue.string ?? "" }, set: { b.wrappedValue = .string($0) }), prompt: ctx.text(block, "placeholder").map { Text(verbatim: $0) } ?? Text(verbatim: ""))
                     .multilineTextAlignment(.trailing)
                     .keyboardType(kind == "email" ? .emailAddress : (kind == "url" ? .URL : (kind == "phone" ? .phonePad : .default)))
                     .textInputAutocapitalization(kind == "text" ? .sentences : .never)
                     .autocorrectionDisabled(kind != "text")
             }
+        }
+    }
+
+    /// A label and what is typed or chosen, at its trailing edge: the label has the room it needs and wraps when there
+    /// is none left (`LabeledContent` cuts it at half the row), the value keeps `least` points.
+    private func entry(_ label: String, least: CGFloat? = nil, @ViewBuilder value: () -> some View) -> some View {
+        HStack(spacing: 8) {
+            if !label.isEmpty { Text(verbatim: label).layoutPriority(1).accessibilityHidden(least != nil) }
+            Spacer(minLength: 0)
+            value().frame(minWidth: least)
         }
     }
 
@@ -195,7 +207,24 @@ struct UIFieldBlock: View {
             }
         case "inline": Picker(label, selection: sel) { content }.pickerStyle(.inline)
         case "wheel": Picker(label, selection: sel) { content }.pickerStyle(.wheel)
-        default: Picker(label, selection: sel) { content }.pickerStyle(.menu)
+        default:
+            // outside a `List` the menu has padding of its own: taken off, its words line up with the rows around it
+            let edge: CGFloat = inList && !embedded ? 0 : -12
+            let menu = Picker(label, selection: sel) { content }.pickerStyle(.menu).labelsHidden()
+            if label.isEmpty { menu.padding(.leading, -12) } else {
+                // side by side with every word whole, else the menu under its label
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 8) {
+                        Text(verbatim: label).fixedSize().accessibilityHidden(true)
+                        Spacer(minLength: 0)
+                        menu.fixedSize().padding(.trailing, edge)
+                    }
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(verbatim: label).accessibilityHidden(true)
+                        menu.padding(.leading, -12)
+                    }
+                }
+            }
         }
     }
 
