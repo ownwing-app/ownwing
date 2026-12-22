@@ -99,6 +99,7 @@
 2o2jjk57	Các chỉnh sửa bạn đã làm kể từ khi mở trình chỉnh sửa sẽ bị bỏ. Ảnh giữ nguyên như hiện tại.
 2oddrrbs	Không có trang này.
 2oerl4zc	Bạn chưa có ổ đĩa, {name}
+2ok6ihsn	Dữ liệu đi từ iPhone này thẳng đến {app} trên máy chủ của bạn. OwnWing chỉ đọc: nó không bao giờ thay đổi dữ liệu sức khỏe của bạn.
 2oppmbbe	Ngắt kết nối {agent}
 2ordvpgf	Chọn từ thư viện
 2ork2eyx	Đang tải lên ngay
@@ -589,6 +590,7 @@
 632grd7s	Gửi
 63b3quai	Bánh sinh nhật
 63dy4biq	Tìm mọi tên trong ổ của bạn, và các từ trong tài liệu.
+63pefaoi	Buổi tập
 63ql5iuo	Tạo trên {device} · chỉ ở thiết bị đó
 63vc55hw	OwnWing trong trình duyệt
 644vz6xy	Tài khoản OwnWing của bạn
@@ -817,6 +819,7 @@
 7lbbx5bw	Chỉ dán vào tác nhân do chính bạn vừa khởi chạy.
 7mit23oz	Gửi tệp cho {owner}
 7mpmfrrp	Không có mã ở đây. Hãy bắt đầu đăng nhập lại từ tác nhân.
+7nbx4mka	{app} trả lời {status}.
 7nhxkc6n	Đổi mật mã OwnWing
 7nvr5h43	Xóa
 7ojuutsq	Chưa có ảnh nào có địa điểm
@@ -1060,6 +1063,7 @@ bc6rroo6	Ứng dụng đã tắt sẽ không gửi gì cho bạn. Những gì đ
 bco3hgac	Các tệp của bạn có thể chuyển đi đâu, và dung lượng của bạn đi đâu. Không có gì di chuyển cho đến khi bạn nói.
 bcvjr4pk	Chia sẻ của thư mục áp dụng cho mọi ghi chú bên trong.
 bcyede2x	Bạn
+bdibxewy	Năng lượng nghỉ ngơi
 bdkngms5	Xem album được chia sẻ với họ
 bdxekznc	Giao cho
 ben3ibh3	Đã khôi phục {single, select, yes {"{name}" vào {folder}} other {{count, plural, other {# mục}}}}
@@ -1418,6 +1422,7 @@ dwpbydne	Chưa có ghi chú ghim
 dwvkhdzt	Vị trí
 dww6ord4	Nội dung hiện tại của ghi chú cũng được lưu thành một phiên bản.
 dxfsmzjn	Ngừng chia sẻ với {name}
+dxr564g5	Bước
 dxx34izb	Cùng điện thoại
 dxyeiebf	Tên danh sách
 dy4w5jrv	{n, plural, other {nhắc việc đến hạn}}
@@ -1435,6 +1440,7 @@ e47g7e32	Đưa lại vào Camera Uploads
 e4tyxv35	{n, plural, other {# nhãn được giữ lại để sau: áp dụng chúng từ phần xem lại}}
 e4ywv46i	Thêm tài khoản CardDAV trong cài đặt Danh bạ hoặc Tài khoản trên điện thoại hoặc máy tính, với địa chỉ này và tên người dùng của bạn. Về mật khẩu, tạo mật khẩu ứng dụng trong OwnWing (Đăng nhập và bảo mật, Mật khẩu ứng dụng) cho Danh bạ.
 e57un7mr	Mở ngay tại đây, trong ứng dụng
+e5vdc7mu	Không thể gửi: {why}
 e5wbno35	{page} · OwnWing
 e6by5ti4	Không đọc được tệp này: {reason}
 e6n5lxyy	Trước 1 tuần
@@ -1984,6 +1990,7 @@ i5qswmlv	iris
 i6jhzmcc	Sao lưu gặp sự cố
 i7e3t2ew	Ghi chú này không ở đây, hoặc không được chia sẻ với bạn.
 i7ne4vih	Dạng lưới
+i7t3z2m7	Mỡ cơ thể
 iamv3r4h	Nhận thông báo trên iPhone này?
 iao4djk4	Phiên bản trước
 ibe6yl2d	Mục này không còn được chia sẻ với bạn
@@ -2234,6 +2241,7 @@ jypmp4un	Cả ngày
 jyputkoi	Sự kiện
 jysq2xdy	Đăng xuất sẽ xóa thư mục OwnWing khỏi PC này. Tệp của bạn vẫn ở trong OwnWing.
 jyt5oom4	Đã ẩn khỏi Trang chủ, Kỷ niệm và liên kết chia sẻ. Chạm để hoàn tác.
+jzbr225u	iPhone này đã bị khóa. Dữ liệu sẽ được gửi lần tới khi bạn mở OwnWing.
 jzj4f6df	Quên iPhone này trên OwnWing Photos?
 jzkfsyhr	Đơn vị
 jznzkxwa	2FA, xác minh hai bước, ứng dụng xác thực, mã dùng một lần, OTP, xác minh
@@ -2316,6 +2324,7 @@ kjeqau7x	Tạm dừng tài khoản của {name}?
 kjhjw2jx	Máy chủ này
 kjovyifz	{count, plural, other {Ảnh sẽ rời khỏi thư viện và thư mục của nó trên máy chủ. Tệp được giữ trong thùng rác của Photos trong {days}, sau đó xóa vĩnh viễn.}}
 kjqd7r6q	Bật sao lưu
+kjqzqc2w	{app} đọc: {kinds}.
 kky3su2r	Mở bằng {unlock}
 kl5kssrm	Thư mục chỉ mở sau {biometry}, trong mười phút. Đây là khóa, không phải mã hóa.
 klbhrfrm	Liên kết chỉ mở ở nhà và trên tailnet của bạn, không bao giờ từ internet.
@@ -2381,6 +2390,7 @@ kvmeikkq	Bạn đã bỏ qua
 kvolcmhq	Nếu cổng của chính trang được mở trên máy chủ, nó vẫn trả lời trực tiếp ở đó; OwnWing chỉ bảo vệ địa chỉ của nó.
 kvq5ktlx	Dựng lại chỉ mục
 kw5wzmlj	Gia đình
+kweyispl	Sức khỏe
 kwkdraq4	{actor} đã xóa bí mật máy khách của {app}
 kwwyn7pt	Gỡ trang
 kxoyvgxt	{kind} · {n, plural, other {# thiết bị đã đăng nhập}}
@@ -2418,7 +2428,9 @@ l7hfh4p4	Ứng dụng và dữ liệu riêng, và họ quản lý người dùng
 l7llduyx	{used} / {quota}
 l7qlz526	Đang kiểm tra những gì có trên iPhone này
 lak6fpbu	Xóa trang
+lapfkikq	Sức khỏe của Apple chưa có gì để gửi, hoặc OwnWing không được phép đọc.
 lbau52d7	Chỉ có trên iCloud
+lbqhrnap	Tổng mỗi ngày được gửi từ iPhone này đến ứng dụng trên máy chủ của bạn, khi OwnWing mở và thỉnh thoảng trong nền. Để cho phép hoặc từ chối một loại, mở ứng dụng Sức khỏe, chạm vào ảnh của bạn, rồi chạm Ứng dụng.
 lc7adzaj	Chỉ có thể xóa trang web được bảo vệ; hãy tắt ứng dụng thay thế.
 lccjftek	{actor} đã xóa trang được bảo vệ {host}
 lcfnep72	Mỗi ngày bắt đầu bằng ảnh đẹp nhất của ngày đó
@@ -3000,6 +3012,7 @@ ph5hzowx	Đăng xuất ở mọi nơi ngay
 phng2f5p	Đã khôi phục {restored, plural, other {# mục}}
 pi2invmw	Dung lượng Photos đang dùng
 picaqo5p	Cài đặt…
+piknliux	Sức khỏe của Apple, calo, năng lượng đã đốt, bước, buổi tập, cân nặng, hoạt động, đồng hồ, thể dục
 piokj33v	Pháp
 pipsva5m	Yêu thích
 pj6bsogu	Tác nhân này đang kết nối với tài khoản của người khác. Hãy kết nối lại từ máy tính của bạn.
@@ -3135,6 +3148,7 @@ qgfodnzq	Chỉ chủ sở hữu mới chia sẻ được.
 qgmo7l7f	Chọn một biểu tượng cảm xúc duy nhất.
 qgyptpdu	Sao chép tới {folder}
 qhaasuit	Ghi chú trong thư mục đã vào thùng rác
+qhjh55wv	Cân nặng
 qi2blwuu	Đã thêm {count, plural, other {# tệp}} vào {folder}
 qi7rzfyv	Mở bằng OwnWing
 qihdr2yu	Đang kết nối tới {app}…
@@ -3241,6 +3255,7 @@ rb4skebz	Người trong nhóm…
 rbbazfcn	Liên kết đăng nhập mới…
 rbe3kp5f	Không có khóa truy cập này.
 rbi2vj6q	Gộp
+rbpi6sf5	Đồng bộ ngay
 rbzzi6yw	Mọi người trong gia đình đã thấy nội dung của Gia đình.
 rc54yztx	Mỗi ngày trong tuần
 rceqnglh	Ngày Thánh Stephen
@@ -3610,6 +3625,7 @@ tzof4q27	Máy chủ của bạn không chấp nhận tệp nhận được. Bả
 tzqzx73n	Thêm vào yêu thích
 tzvnnwzb	Thông minh
 u26urhmv	Quên
+u2ja2unt	Kết nối {app} với Sức khỏe của Apple?
 u2ksbmqj	một khóa truy cập
 u2oe33hb	Dung lượng
 u2r2bnl7	Những mục này vẫn có trên iPhone nhưng không còn trong OwnWing Photos: trong thùng rác OwnWing Photos, hoặc đã xóa. Giải phóng dung lượng không ảnh hưởng đến chúng.
@@ -3686,6 +3702,7 @@ ulcrgcwa	Bản đồ, {n, plural, other {# địa điểm}}
 uljilm2s	Từ chối
 ulozzo3q	Đang xuất…
 um4fk22x	Nhãn sẽ rời khỏi các liên hệ của nó. Các liên hệ vẫn còn.
+umh2ttrl	Năng lượng hoạt động
 uml47loo	Không còn riêng tư
 umoe4b4d	{method, select, bio {{actor} đã xác nhận bằng đăng nhập nhanh trên điện thoại} other {{actor} đã xác nhận bằng mật mã trên điện thoại}}
 umohmnil	Chi tiết (I)
@@ -4091,6 +4108,7 @@ xj5pbnye	Vân tay
 xjdyrmrg	xanh lá
 xk2ihfst	{name} là thư viện Photos: nội dung bên trong có thể thay đổi, thư mục giữ tên và vị trí của nó.
 xk7j3wuf	Giờ bắt đầu
+xkekukhe	Gửi gần nhất
 xkjezkrk	{count, plural, other {Đưa lại # mục}}
 xkw564h3	Loại
 xkzi2fot	OwnWing cũng xuất hiện trong bộ chọn tệp của các ứng dụng khác, và "Lưu vào OwnWing" có trong bảng chia sẻ.

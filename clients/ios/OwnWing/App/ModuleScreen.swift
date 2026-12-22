@@ -62,6 +62,9 @@ struct ModuleScreen: View {
         .sheet(item: Bindable(app.notifications).sheet, onDismiss: app.notifications.openPending) { s in
             NavigationStack { NotificationsScreen(appID: s.app, inSheet: true) }
         }
+        // an extension that reads Apple Health asks, once, when its screens first come up
+        .task(id: app.connected.contains(module)) { if app.connected.contains(module) { app.health.opened(module) } }
+        .sheet(item: Bindable(app.health).offer) { HealthConnectSheet(link: $0.link) }
         .onChange(of: unauthorized) { _, gone in
             if gone { app.handleUnauthorized(module) }
         }

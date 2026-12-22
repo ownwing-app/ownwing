@@ -99,6 +99,7 @@
 2o2jjk57	Breytingarnar sem þú gerðir frá því að ritillinn var opnaður falla niður. Myndin helst nákvæmlega eins og hún er.
 2oddrrbs	Ekkert slíkt vefsvæði.
 2oerl4zc	Þú ert ekki með drif ennþá, {name}
+2ok6ihsn	Gögnin fara beint frá þessum iPhone til {app} á þínum eigin netþjóni. OwnWing les aðeins: heilsufarsgögnin þín breytast aldrei.
 2oppmbbe	Aftengja {agent}
 2ordvpgf	Velja úr safni
 2ork2eyx	Fer upp núna
@@ -589,6 +590,7 @@
 632grd7s	Senda
 63b3quai	Afmæliskaka
 63dy4biq	Leitaðu að öllum nöfnum á drifinu þínu, og orðum inni í skjölunum þínum.
+63pefaoi	Æfingar
 63ql5iuo	Búið til á {device} · helst á því tæki
 63vc55hw	OwnWing í vafranum þínum
 644vz6xy	OwnWing-aðgangurinn þinn
@@ -817,6 +819,7 @@
 7lbbx5bw	Límdu hann aðeins inn í agent sem þú ræstir sjálf(ur) rétt áðan.
 7mit23oz	Senda skrár til {owner}
 7mpmfrrp	Það er enginn kóði hér. Byrjaðu innskráninguna aftur frá agentinum.
+7nbx4mka	{app} svaraði {status}.
 7nhxkc6n	Breyta OwnWing lykilorði
 7nvr5h43	Eyða
 7ojuutsq	Engar myndir með stað enn
@@ -1060,6 +1063,7 @@ bc6rroo6	Forrit sem er slökkt á sendir ekkert. Það sem það sendi áður he
 bco3hgac	Hvert skrárnar þínar gætu farið, og hvert plássið þitt fer. Ekkert færist fyrr en þú segir til.
 bcvjr4pk	Deiling möppu nær til allra glósna í henni.
 bcyede2x	Þú
+bdibxewy	Hvíldarorka
 bdkngms5	Sjá albúm sem deilt er með þeim
 bdxekznc	Úthlutað til
 ben3ibh3	Endurheimti {single, select, yes {"{name}" í {folder}} other {{count, plural, one {# atriði} other {# atriði}}}}
@@ -1418,6 +1422,7 @@ dwpbydne	Engir festir minnispunktar
 dwvkhdzt	Hvar
 dww6ord4	Texti minnispunktsins eins og hann er núna er líka geymdur sem útgáfa.
 dxfsmzjn	Hætta að deila með {name}
+dxr564g5	Skref
 dxx34izb	Sami sími
 dxyeiebf	Heiti lista
 dy4w5jrv	{n, plural, one {áminning á gjalddaga} other {áminningar á gjalddaga}}
@@ -1435,6 +1440,7 @@ e47g7e32	Setja aftur í Camera Uploads
 e4tyxv35	{n, plural, one {# merki er geymt til síðar: notaðu það úr yfirferðinni} other {# merki eru geymd til síðar: notaðu þau úr yfirferðinni}}
 e4ywv46i	Bættu við CardDAV-aðgangi í Contacts- eða Aðgangs-stillingum símans eða tölvunnar þinnar, með þessu vistfangi og notandanafninu þínu. Fyrir lykilorðið skaltu búa til forritslykilorð í OwnWing (Innskráning og öryggi, Forritslykilorð) fyrir Contacts.
 e57un7mr	Opnast hér, í forritinu
+e5vdc7mu	Ekki hægt að senda: {why}
 e5wbno35	{page} · OwnWing
 e6by5ti4	Ekki var hægt að lesa þessa skrá: {reason}
 e6n5lxyy	1 viku áður
@@ -1984,6 +1990,7 @@ i5qswmlv	íris
 i6jhzmcc	Afritun lenti í vandræðum
 i7e3t2ew	Þessi glósa er ekki hér, eða hún er ekki deilt með þér.
 i7ne4vih	Reitasýn
+i7t3z2m7	Líkamsfita
 iamv3r4h	Virkja tilkynningar á þessum iPhone?
 iao4djk4	Eldri útgáfur
 ibe6yl2d	Þetta er ekki lengur deilt með þér
@@ -2234,6 +2241,7 @@ jypmp4un	Allan daginn
 jyputkoi	Viðburður
 jysq2xdy	Útskráning fjarlægir OwnWing-möppuna af þessari tölvu. Skrárnar þínar haldast í OwnWing.
 jyt5oom4	Ekki á Home, í Minningum eða deilingartenglum. Ýttu til að afturkalla.
+jzbr225u	Þessi iPhone var læstur. Gögnin fara næst þegar þú opnar OwnWing.
 jzj4f6df	Gleyma þessum iPhone í OwnWing Photos?
 jzkfsyhr	Eining
 jznzkxwa	2FA, tveggja þátta, auðkennir, einnota kóði, OTP, staðfesting
@@ -2316,6 +2324,7 @@ kjeqau7x	Setja aðgang {name} í bið?
 kjhjw2jx	Þessi þjónn
 kjovyifz	{count, plural, one {Hún fer úr safninu og möppu sinni á þjóninum. Skráin er geymd í ruslinu í Photos í {days}, og síðan eytt endanlega.} other {Þau fara úr safninu og möppum sínum á þjóninum. Skrárnar eru geymdar í ruslinu í Photos í {days}, og síðan eytt endanlega.}}
 kjqd7r6q	Kveiktu á afritun
+kjqzqc2w	{app} les: {kinds}.
 kky3su2r	Opnast með {unlock}
 kl5kssrm	Mappa sem opnast aðeins eftir {biometry}, í tíu mínútur. Læsing, ekki dulkóðun.
 klbhrfrm	Tenglar opnast aðeins heima og á tailnetinu þínu, aldrei af netinu.
@@ -2381,6 +2390,7 @@ kvmeikkq	Sleppt af þér
 kvolcmhq	Ef tengi vefsvæðisins er birt á þjóninum svarar það þar beint; OwnWing verndar aðeins vistfangið þess.
 kvq5ktlx	Endurbyggja skrána
 kw5wzmlj	Fjölskyldan
+kweyispl	Heilsa
 kwkdraq4	{actor} fjarlægði leyndarlykil biðlara fyrir {app}
 kwwyn7pt	Fjarlægja vefsvæði
 kxoyvgxt	{kind} · {n, plural, one {# innskráð tæki} other {# innskráð tæki}}
@@ -2418,7 +2428,9 @@ l7hfh4p4	Eigin forrit og gögn, og þau stjórna fólki.
 l7llduyx	{used} af {quota}
 l7qlz526	Athuga hvað er á þessum iPhone
 lak6fpbu	Fjarlægja vefsvæði
+lapfkikq	Apple Health hefur ekkert til að senda enn, eða OwnWing má ekki lesa það.
 lbau52d7	Aðeins í iCloud
+lbqhrnap	Dagsummur fara frá þessum iPhone í forritið á þínum eigin netþjóni, þegar OwnWing er opnað og öðru hverju í bakgrunni. Til að leyfa eða hafna einni tegund skaltu opna Heilsu-forritið, ýta á myndina þína og síðan á Forrit.
 lc7adzaj	Aðeins er hægt að fjarlægja varið vefsvæði; slökktu á forritinu í staðinn.
 lccjftek	{actor} fjarlægði varða vefsvæðið {host}
 lcfnep72	Hver dagur leiddur af bestu mynd sinni
@@ -3000,6 +3012,7 @@ ph5hzowx	Skrá út alls staðar núna
 phng2f5p	Sótti til baka {restored, plural, one {# atriði} other {# atriði}}
 pi2invmw	Pláss sem Photos notar
 picaqo5p	Stillingar…
+piknliux	Apple Health, hitaeiningar, brennd orka, skref, æfingar, þyngd, virkni, úr, hreysti
 piokj33v	Frakkland
 pipsva5m	Eftirlæti
 pj6bsogu	Þessi gervigreindarmiðill er tengdur við reikning einhvers annars. Tengdu hann aftur úr þinni eigin tölvu.
@@ -3135,6 +3148,7 @@ qgfodnzq	Aðeins eigandinn getur deilt henni.
 qgmo7l7f	Veldu eitt tákn (emoji).
 qgyptpdu	Afrita í {folder}
 qhaasuit	Minnispunktar möppunnar eru í ruslinu
+qhjh55wv	Þyngd
 qi2blwuu	Bætti {count, plural, one {# skrá} other {# skrám}} við {folder}
 qi7rzfyv	Opna með OwnWing
 qihdr2yu	Tengist {app}…
@@ -3241,6 +3255,7 @@ rb4skebz	Fólk í hópnum…
 rbbazfcn	Nýr innskráningartengill…
 rbe3kp5f	Enginn slíkur aðgangslykill.
 rbi2vj6q	Sameina
+rbpi6sf5	Samstilla núna
 rbzzi6yw	Öll fjölskyldan sér nú þegar það sem er í Fjölskyldunni.
 rc54yztx	Alla virka daga
 rceqnglh	Annar í jólum (St. Stephen)
@@ -3610,6 +3625,7 @@ tzof4q27	Þjónninn þinn tók ekki við skránni sem hann fékk. Upprunalega sk
 tzqzx73n	Bæta í eftirlæti
 tzvnnwzb	Snjallt
 u26urhmv	Gleyma
+u2ja2unt	Tengja {app} við Apple Health?
 u2ksbmqj	aðgangslykil
 u2oe33hb	Geymsla
 u2r2bnl7	Þessar eru á iPhone-inum þínum en ekki lengur í OwnWing Photos: í ruslinu í OwnWing Photos, eða eyddar. Losa um pláss skilur þær eftir.
@@ -3686,6 +3702,7 @@ ulcrgcwa	Kort, {n, plural, one {# staður} other {# staðir}}
 uljilm2s	Hafna
 ulozzo3q	Flyt út…
 um4fk22x	Merkið fer af tengiliðunum. Tengiliðirnir haldast.
+umh2ttrl	Virk orka
 uml47loo	Ekki lengur einkamál
 umoe4b4d	{method, select, bio {{actor} staðfesti með hraðinnskráningu í síma} other {{actor} staðfesti með aðgangskóða í síma}}
 umohmnil	Upplýsingar (I)
@@ -4091,6 +4108,7 @@ xj5pbnye	Fingrafar
 xjdyrmrg	grænn
 xk2ihfst	{name} er myndasafnið í Photos: það sem er í því getur breyst, en mappan heldur nafni sínu og staðsetningu.
 xk7j3wuf	Upphafstími
+xkekukhe	Síðast sent
 xkjezkrk	{count, plural, one {Skila # atriði} other {Skila # atriðum}}
 xkw564h3	Gerð
 xkzi2fot	OwnWing birtist líka í skráavalsgluggum annarra forrita, og „Vista í OwnWing“ er í deiliblaðinu.

@@ -324,7 +324,11 @@ final class NotificationsCenter {
 
     private static func handle(_ task: BGTask) async {
         current?.scheduleBackground()
-        let work = Task { @MainActor in await NotificationsCenter.current?.poll() }
+        let work = Task { @MainActor in
+            await NotificationsCenter.current?.poll()
+            // the same look sends the day's health totals (HealthCenter.swift)
+            await HealthCenter.current?.look(force: true)
+        }
         task.expirationHandler = { work.cancel() }
         await work.value
         task.setTaskCompleted(success: !work.isCancelled)

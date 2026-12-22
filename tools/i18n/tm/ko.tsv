@@ -99,6 +99,7 @@
 2o2jjk57	편집기를 연 뒤 한 변경 사항은 버려집니다. 사진은 그대로 유지됩니다.
 2oddrrbs	해당 사이트가 없습니다.
 2oerl4zc	{name}님, 아직 드라이브가 없습니다
+2ok6ihsn	이 iPhone에서 본인의 서버에 있는 {app}으로 바로 전송됩니다. OwnWing은 읽기만 합니다. 건강 데이터를 바꾸지 않습니다.
 2oppmbbe	{agent} 연결 끊기
 2ordvpgf	보관함에서 선택
 2ork2eyx	지금 업로드 중
@@ -589,6 +590,7 @@
 632grd7s	보내기
 63b3quai	생일 케이크
 63dy4biq	드라이브의 모든 이름과 문서 안의 단어를 검색합니다.
+63pefaoi	운동 기록
 63ql5iuo	{device}에서 만듦 · 그 기기에만 있음
 63vc55hw	브라우저의 OwnWing
 644vz6xy	내 OwnWing 계정
@@ -817,6 +819,7 @@
 7lbbx5bw	방금 직접 시작한 에이전트에만 붙여 넣으세요.
 7mit23oz	{owner}님에게 파일 보내기
 7mpmfrrp	여기에는 코드가 없습니다. 에이전트에서 다시 로그인하세요.
+7nbx4mka	{app}이(가) {status}(으)로 응답했습니다.
 7nhxkc6n	OwnWing 암호 변경
 7nvr5h43	삭제
 7ojuutsq	아직 장소가 있는 사진이 없습니다
@@ -1060,6 +1063,7 @@ bc6rroo6	꺼 둔 앱은 알림을 보내지 않습니다. 이전에 보낸 알�
 bco3hgac	파일이 어디에 있으면 좋을지, 공간이 어디로 가는지 보여 줍니다. 직접 허락하기 전에는 아무것도 옮기지 않습니다.
 bcvjr4pk	폴더의 공유 설정은 안의 모든 노트에 적용됩니다.
 bcyede2x	회원님
+bdibxewy	기초 에너지
 bdkngms5	그들과 공유된 앨범 보기
 bdxekznc	담당자
 ben3ibh3	{single, select, yes {"{name}"을(를) {folder}(으)로} other {{count, plural, other {항목 #개}}}} 복원함
@@ -1418,6 +1422,7 @@ dwpbydne	고정된 메모가 없습니다
 dwvkhdzt	위치
 dww6ord4	메모의 현재 내용도 버전으로 보관됩니다.
 dxfsmzjn	{name}과(와)의 공유 중지
+dxr564g5	걸음 수
 dxx34izb	같은 전화번호
 dxyeiebf	목록 이름
 dy4w5jrv	{n, plural, other {기한이 된 알림}}
@@ -1435,6 +1440,7 @@ e47g7e32	카메라 업로드로 되돌리기
 e4tyxv35	{n, plural, other {#개의 라벨이 나중을 위해 보관됨: 검토에서 적용하세요}}
 e4ywv46i	휴대폰이나 컴퓨터의 연락처 또는 계정 설정에서 이 주소와 사용자 이름으로 CardDAV 계정을 추가하세요. 비밀번호는 OwnWing(로그인 및 보안, 앱 비밀번호)에서 연락처용 앱 비밀번호를 만들어 쓰세요.
 e57un7mr	여기 앱 안에서 열림
+e5vdc7mu	보낼 수 없습니다: {why}
 e5wbno35	{page} · OwnWing
 e6by5ti4	이 파일을 읽을 수 없습니다: {reason}
 e6n5lxyy	1주 전
@@ -1984,6 +1990,7 @@ i5qswmlv	아이리스
 i6jhzmcc	백업에 문제가 생겼습니다
 i7e3t2ew	이 메모가 없거나 나와 공유되지 않았습니다.
 i7ne4vih	격자 보기
+i7t3z2m7	체지방
 iamv3r4h	이 iPhone에서 알림을 받으시겠습니까?
 iao4djk4	이전 버전
 ibe6yl2d	더 이상 나와 공유되지 않습니다
@@ -2234,6 +2241,7 @@ jypmp4un	종일
 jyputkoi	이벤트
 jysq2xdy	로그아웃하면 이 PC에서 OwnWing 폴더가 제거됩니다. 파일은 OwnWing에 그대로 남습니다.
 jyt5oom4	홈, 추억, 공유 링크에서 숨겨짐. 누르면 취소됩니다.
+jzbr225u	이 iPhone이 잠겨 있었습니다. 다음에 OwnWing을 열 때 전송됩니다.
 jzj4f6df	OwnWing Photos에서 이 iPhone을 잊을까요?
 jzkfsyhr	단위
 jznzkxwa	2FA, 2단계 인증, 인증 앱, 일회용 코드, OTP, 인증
@@ -2316,6 +2324,7 @@ kjeqau7x	{name}님의 계정을 일시 중지할까요?
 kjhjw2jx	이 서버
 kjovyifz	{count, plural, other {보관함과 폴더에서 빠집니다. 파일은 Photos 휴지통에 {days} 동안 보관된 후 영구 삭제됩니다.}}
 kjqd7r6q	백업 켜기
+kjqzqc2w	{app}이(가) 읽는 항목: {kinds}.
 kky3su2r	{unlock}(으)로 열림
 kl5kssrm	{biometry}로만 열리는 폴더, 10분 동안. 암호화가 아닌 잠금입니다.
 klbhrfrm	링크는 집과 tailnet에서만 열리며 인터넷에서는 열리지 않습니다.
@@ -2381,6 +2390,7 @@ kvmeikkq	직접 건너뜀
 kvolcmhq	사이트 자체 포트가 서버에 공개되어 있으면 거기서 직접 응답합니다. OwnWing은 주소만 보호합니다.
 kvq5ktlx	색인 다시 만들기
 kw5wzmlj	가족
+kweyispl	상태
 kwkdraq4	{actor}님이 {app}의 클라이언트 비밀키를 제거했습니다
 kwwyn7pt	사이트 제거
 kxoyvgxt	{kind} · {n, plural, other {로그인된 기기 #대}}
@@ -2418,7 +2428,9 @@ l7hfh4p4	자신의 앱과 데이터를 갖고, 사람을 관리합니다.
 l7llduyx	{quota} 중 {used}
 l7qlz526	이 iPhone의 항목 확인 중
 lak6fpbu	사이트 제거
+lapfkikq	Apple 건강에 아직 보낼 데이터가 없거나 OwnWing이 읽도록 허용되지 않았습니다.
 lbau52d7	iCloud에만 있음
+lbqhrnap	날마다의 합계는 OwnWing을 열 때와 가끔 백그라운드에서 이 iPhone에서 본인의 서버에 있는 앱으로 전송됩니다. 종류별로 허용하거나 거부하려면 건강 앱을 열고 사진을 누른 다음 앱을 누르세요.
 lc7adzaj	보호된 사이트만 삭제할 수 있습니다. 대신 앱을 끄세요.
 lccjftek	{actor}님이 보호된 사이트 {host}을(를) 제거했습니다
 lcfnep72	날마다 가장 좋은 사진으로 시작
@@ -3000,6 +3012,7 @@ ph5hzowx	지금 모든 곳에서 로그아웃
 phng2f5p	{restored, plural, other {항목 #개}}을(를) 복원함
 pi2invmw	Photos가 사용하는 공간
 picaqo5p	설정…
+piknliux	Apple 건강, 칼로리, 소모 에너지, 걸음, 운동, 체중, 활동, 워치, 피트니스
 piokj33v	프랑스
 pipsva5m	즐겨찾기
 pj6bsogu	이 에이전트는 다른 사람의 계정에 연결되어 있습니다. 본인 컴퓨터에서 다시 연결하세요.
@@ -3135,6 +3148,7 @@ qgfodnzq	소유자만 공유할 수 있습니다.
 qgmo7l7f	이모지를 하나만 선택하세요.
 qgyptpdu	{folder}에 복사
 qhaasuit	폴더의 메모는 휴지통에 있습니다
+qhjh55wv	체중
 qi2blwuu	{count, plural, other {파일 #개}}를 {folder}에 추가함
 qi7rzfyv	OwnWing으로 열기
 qihdr2yu	{app}에 연결하는 중…
@@ -3241,6 +3255,7 @@ rb4skebz	그룹의 사람…
 rbbazfcn	새 로그인 링크…
 rbe3kp5f	해당 패스키가 없습니다.
 rbi2vj6q	병합
+rbpi6sf5	지금 동기화
 rbzzi6yw	가족 폴더의 내용은 이미 모든 가족 구성원이 볼 수 있습니다.
 rc54yztx	평일마다
 rceqnglh	성 스테판의 날
@@ -3610,6 +3625,7 @@ tzof4q27	서버가 받은 파일을 수락하지 않았습니다. iPhone 편집�
 tzqzx73n	즐겨찾기에 추가
 tzvnnwzb	스마트
 u26urhmv	잊기
+u2ja2unt	{app}을(를) Apple 건강 앱에 연결할까요?
 u2ksbmqj	패스키
 u2oe33hb	저장 공간
 u2r2bnl7	이 항목은 iPhone에 있지만 더 이상 OwnWing Photos에 없습니다: OwnWing Photos 휴지통에 있거나 삭제되었습니다. 저장 공간 확보는 이들을 건드리지 않습니다.
@@ -3686,6 +3702,7 @@ ulcrgcwa	지도, {n, plural, other {장소 #곳}}
 uljilm2s	거절
 ulozzo3q	내보내는 중…
 um4fk22x	이 라벨은 연락처에서 빠집니다. 연락처는 그대로 남습니다.
+umh2ttrl	활성 에너지
 uml47loo	더 이상 비공개가 아님
 umoe4b4d	{method, select, bio {{actor}님이 전화에서 빠른 로그인으로 확인했습니다} other {{actor}님이 전화에서 패스코드로 확인했습니다}}
 umohmnil	상세 정보(I)
@@ -4091,6 +4108,7 @@ xj5pbnye	지문
 xjdyrmrg	초록색
 xk2ihfst	{name}은(는) Photos 보관함입니다. 내용은 바뀔 수 있으며, 폴더의 이름과 위치는 그대로 유지됩니다.
 xk7j3wuf	시작 시간
+xkekukhe	마지막 전송
 xkjezkrk	{count, plural, other {항목 #개 되돌리기}}
 xkw564h3	종류
 xkzi2fot	OwnWing은 다른 앱의 파일 선택기에도 나타나며, 공유 시트에 "OwnWing에 저장"이 있습니다.

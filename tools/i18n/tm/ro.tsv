@@ -99,6 +99,7 @@
 2o2jjk57	Modificările făcute de la deschiderea editorului sunt pierdute. Fotografia rămâne exact cum era.
 2oddrrbs	Nu există un astfel de site.
 2oerl4zc	Nu ai încă un drive, {name}
+2ok6ihsn	Datele merg de pe acest iPhone direct la {app}, pe serverul tău. OwnWing doar citește: nu modifică niciodată datele tale de sănătate.
 2oppmbbe	Deconectează {agent}
 2ordvpgf	Alege din bibliotecă
 2ork2eyx	Se încarcă acum
@@ -589,6 +590,7 @@
 632grd7s	Trimite
 63b3quai	Tort de ziua de naștere
 63dy4biq	Caută fiecare nume din unitatea ta și cuvintele din documente.
+63pefaoi	Antrenamente
 63ql5iuo	Creată pe {device} · rămâne pe acel dispozitiv
 63vc55hw	OwnWing în browserul tău
 644vz6xy	Contul tău OwnWing
@@ -817,6 +819,7 @@
 7lbbx5bw	Lipește-l doar într-un agent pe care tocmai l-ai pornit tu.
 7mit23oz	Trimite fișiere către {owner}
 7mpmfrrp	Nu există cod aici. Pornește din nou autentificarea din agent.
+7nbx4mka	{app} a răspuns {status}.
 7nhxkc6n	Schimbă parola OwnWing
 7nvr5h43	Șterge
 7ojuutsq	Nicio fotografie cu loc încă
@@ -1060,6 +1063,7 @@ bc6rroo6	O aplicație dezactivată nu trimite nimic. Ce a trimis înainte rămâ
 bco3hgac	Unde ar putea ajunge fișierele tale și unde ajunge spațiul tău. Nimic nu se mută până nu spui tu.
 bcvjr4pk	Partajarea unui dosar ajunge la fiecare notă din el.
 bcyede2x	Tu
+bdibxewy	Energie în repaus
 bdkngms5	Vezi albumele partajate cu ei
 bdxekznc	Atribuit lui
 ben3ibh3	{single, select, yes {"{name}" restaurat în {folder}} other {{count, plural, one {# element restaurat} few {# elemente restaurate} other {# de elemente restaurate}}}}
@@ -1418,6 +1422,7 @@ dwpbydne	Nicio notiță fixată
 dwvkhdzt	Unde
 dww6ord4	Textul actual al notiței se păstrează și el ca versiune.
 dxfsmzjn	Nu mai partaja cu {name}
+dxr564g5	Pași
 dxx34izb	Același telefon
 dxyeiebf	Numele listei
 dy4w5jrv	{n, plural, one {memento scadent} few {mementouri scadente} other {de mementouri scadente}}
@@ -1435,6 +1440,7 @@ e47g7e32	Pune înapoi în Încărcări din cameră
 e4tyxv35	{n, plural, one {# etichetă este păstrată pentru mai târziu: aplic-o din recenzie} few {# etichete sunt păstrate pentru mai târziu: aplic-le din recenzie} other {# de etichete sunt păstrate pentru mai târziu: aplic-le din recenzie}}
 e4ywv46i	Adaugă un cont CardDAV în setările Contacte sau Conturi ale telefonului sau calculatorului tău, cu această adresă și numele tău de utilizator. Pentru parolă, creează o parolă de aplicație în OwnWing (Conectare și securitate, Parole de aplicații) pentru Contacte.
 e57un7mr	Se deschide aici, în aplicație
+e5vdc7mu	Nu s-a putut trimite: {why}
 e5wbno35	{page} · OwnWing
 e6by5ti4	Acest fișier nu a putut fi citit: {reason}
 e6n5lxyy	cu 1 săptămână înainte
@@ -1984,6 +1990,7 @@ i5qswmlv	iris
 i6jhzmcc	Backup-ul a întâmpinat o problemă
 i7e3t2ew	Această notiță nu este aici sau nu este partajată cu tine.
 i7ne4vih	Vizualizare grilă
+i7t3z2m7	Grăsime corporală
 iamv3r4h	Primești alerte pe acest iPhone?
 iao4djk4	Versiuni anterioare
 ibe6yl2d	Acesta nu mai este partajat cu tine
@@ -2234,6 +2241,7 @@ jypmp4un	Toată ziua
 jyputkoi	Eveniment
 jysq2xdy	Deconectarea șterge folderul OwnWing de pe acest PC. Fișierele dumneavoastră rămân în OwnWing.
 jyt5oom4	În afara Acasă, a Amintirilor și a linkurilor de partajare. Atinge pentru a anula.
+jzbr225u	Acest iPhone era blocat. Datele pleacă data viitoare când deschizi OwnWing.
 jzj4f6df	Uiți acest iPhone în OwnWing Photos?
 jzkfsyhr	Unitate
 jznzkxwa	2FA, doi factori, autentificator, cod unic, OTP, verificare
@@ -2316,6 +2324,7 @@ kjeqau7x	Suspendi contul lui {name}?
 kjhjw2jx	Acest server
 kjovyifz	{count, plural, one {Iese din bibliotecă și din dosarul ei de pe serverul tău. Fișierul rămâne în coșul de gunoi Photos timp de {days}, apoi este șters definitiv.} few {Ies din bibliotecă și din dosarele lor de pe serverul tău. Fișierele rămân în coșul de gunoi Photos timp de {days}, apoi sunt șterse definitiv.} other {Ies din bibliotecă și din dosarele lor de pe serverul tău. Fișierele rămân în coșul de gunoi Photos timp de {days}, apoi sunt șterse definitiv.}}
 kjqd7r6q	Activează backup-ul
+kjqzqc2w	{app} citește: {kinds}.
 kky3su2r	Se deschide cu {unlock}
 kl5kssrm	Un dosar care se deschide doar după {biometry}, timp de zece minute. O blocare, nu criptare.
 klbhrfrm	Linkurile se deschid doar acasă și în tailnet-ul tău, niciodată de pe internet.
@@ -2381,6 +2390,7 @@ kvmeikkq	Sărite de tine
 kvolcmhq	Dacă portul site-ului este publicat pe server, acesta răspunde în continuare direct acolo; OwnWing protejează doar adresa lui.
 kvq5ktlx	Reconstruiește indexul
 kw5wzmlj	Familia
+kweyispl	Sănătate
 kwkdraq4	{actor} a eliminat secretul de client pentru {app}
 kwwyn7pt	Elimină site-ul
 kxoyvgxt	{kind} · {n, plural, one {# dispozitiv conectat} few {# dispozitive conectate} other {# de dispozitive conectate}}
@@ -2418,7 +2428,9 @@ l7hfh4p4	Propriile aplicații și date și gestionează persoane.
 l7llduyx	{used} din {quota}
 l7qlz526	Se verifică ce este pe acest iPhone
 lak6fpbu	Elimină site-ul
+lapfkikq	Sănătate nu are încă nimic de trimis, sau OwnWing nu are voie să le citească.
 lbau52d7	Doar în iCloud
+lbqhrnap	Totalurile fiecărei zile merg de pe acest iPhone la aplicația de pe serverul tău, când se deschide OwnWing și din când în când în fundal. Ca să permiți sau să refuzi un tip de date, deschide aplicația Sănătate, atinge poza ta, apoi Aplicații.
 lc7adzaj	Doar un site protejat poate fi eliminat; dezactivează aplicația în schimb.
 lccjftek	{actor} a eliminat site-ul protejat {host}
 lcfnep72	Fiecare zi condusă de cea mai bună fotografie a sa
@@ -3000,6 +3012,7 @@ ph5hzowx	Deconectează-l de peste tot acum
 phng2f5p	Readus {restored, plural, one {# element} few {# elemente} other {# de elemente}}
 pi2invmw	Spațiu folosit de Photos
 picaqo5p	Setări…
+piknliux	Sănătate, calorii, energie arsă, pași, antrenamente, greutate, activitate, ceas, fitness
 piokj33v	Franța
 pipsva5m	Favorite
 pj6bsogu	Acest agent este conectat la contul altcuiva. Conectează-l din nou de pe propriul computer.
@@ -3135,6 +3148,7 @@ qgfodnzq	Doar proprietarul ei o poate partaja.
 qgmo7l7f	Alege un singur emoji.
 qgyptpdu	Copiază în {folder}
 qhaasuit	Notițele dosarului sunt în coș
+qhjh55wv	Greutate
 qi2blwuu	Adăugat {count, plural, one {# fișier} few {# fișiere} other {# de fișiere}} în {folder}
 qi7rzfyv	Deschide cu OwnWing
 qihdr2yu	Se conectează la {app}…
@@ -3241,6 +3255,7 @@ rb4skebz	Persoane din grup…
 rbbazfcn	Link nou de conectare…
 rbe3kp5f	Cheie de acces inexistentă.
 rbi2vj6q	Unește
+rbpi6sf5	Sincronizează acum
 rbzzi6yw	Toată familia vede deja ce este în Familie.
 rc54yztx	În fiecare zi lucrătoare
 rceqnglh	Sfântul Ștefan
@@ -3610,6 +3625,7 @@ tzof4q27	Serverul dumneavoastră nu a acceptat fișierul primit. Originalul, fă
 tzqzx73n	Adaugă la favorite
 tzvnnwzb	Inteligent
 u26urhmv	Uită
+u2ja2unt	Conectezi {app} la Sănătate?
 u2ksbmqj	o cheie de acces
 u2oe33hb	Spațiu de stocare
 u2r2bnl7	Acestea sunt pe iPhone, dar nu mai sunt în OwnWing Photos: în coșul OwnWing Photos sau șterse. Eliberarea spațiului nu le atinge.
@@ -3686,6 +3702,7 @@ ulcrgcwa	Hartă, {n, plural, one {# loc} few {# locuri} other {# de locuri}}
 uljilm2s	Refuză
 ulozzo3q	Se exportă…
 um4fk22x	Eticheta părăsește contactele. Contactele rămân.
+umh2ttrl	Energie activă
 uml47loo	Nu mai este privat
 umoe4b4d	{method, select, bio {{actor} a confirmat cu conectare rapidă pe un telefon} other {{actor} a confirmat cu un cod de acces pe un telefon}}
 umohmnil	Detalii (I)
@@ -4091,6 +4108,7 @@ xj5pbnye	Amprentă
 xjdyrmrg	verde
 xk2ihfst	{name} este biblioteca Photos: conținutul se poate schimba, dosarul își păstrează numele și locul.
 xk7j3wuf	Ora de început
+xkekukhe	Trimis ultima dată
 xkjezkrk	{count, plural, one {Readu # element} few {Readu # elemente} other {Readu # de elemente}}
 xkw564h3	Tip
 xkzi2fot	OwnWing apare și în selectoarele de fișiere ale altor aplicații, iar „Salvează în OwnWing” există în foaia de partajare.

@@ -185,3 +185,31 @@ test("no terminal and no browser here: the agent is told to run --login, nothing
   assert.equal(f.seen.registered, null);
   f.close();
 });
+
+test("a session the gateway closed (404) is opened again once, and the calls go through", async () => {
+  const seen = [];
+  let live = null;
+  let n = 0;
+  const gw = await listen(async (req, res) => {
+    const msg = JSON.parse(await body(req));
+    const sid = req.headers["mcp-session-id"];
+    seen.push([msg.method, sid]);
+    const json = (o, h = {}) => res.writeHead(200, { "content-type": "application/json", ...h }).end(JSON.stringify(o));
+    if (msg.method === "initialize") return json({ jsonrpc: "2.0", id: msg.id, result: { protocolVersion: "2025-11-25" } }, { "mcp-session-id": (live = `s-${++n}`) });
+    if (sid !== live) return res.writeHead(404).end();
+    if (msg.id === undefined) return res.writeHead(202).end();
+    json({ jsonrpc: "2.0", id: msg.id, result: { ok: true } });
+  });
+  const out = [];
+  const bridge = new Bridge({ url: `${gw.url}/mcp`, token: async () => "x", write: (m) => out.push(m), log: () => {} });
+  const say = (m) => bridge.handle(JSON.stringify({ jsonrpc: "2.0", ...m }));
+  await say({ id: 1, method: "initialize", params: { clientInfo: { name: "t" } } });
+  await say({ method: "notifications/initialized" });
+  live = null; // five idle minutes later
+  await Promise.all([say({ id: 2, method: "tools/call" }), say({ id: 3, method: "tools/call" })]);
+  assert.deepEqual(out.filter((m) => m.result?.ok).map((m) => m.id).sort(), [2, 3]);
+  assert.equal(seen.filter(([m]) => m === "initialize").length, 2, "one new session for both calls");
+  assert.ok(!out.some((m) => m.id === "ownwing-reopen"), "the client never sees the second handshake");
+  assert.ok(out.some((m) => m.method === "notifications/tools/list_changed"));
+  gw.s.close();
+});

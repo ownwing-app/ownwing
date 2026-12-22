@@ -99,6 +99,7 @@
 2o2jjk57	Die Änderungen seit dem Öffnen des Editors werden verworfen. Das Foto bleibt genau, wie es ist.
 2oddrrbs	Keine solche Seite.
 2oerl4zc	Noch kein Laufwerk für dich, {name}
+2ok6ihsn	Es geht von diesem iPhone direkt zu {app} auf deinem eigenen Server. OwnWing liest nur: Deine Gesundheitsdaten werden nie verändert.
 2oppmbbe	{agent} trennen
 2ordvpgf	Aus der Mediathek wählen
 2ork2eyx	Wird jetzt hochgeladen
@@ -589,6 +590,7 @@
 632grd7s	Senden
 63b3quai	Geburtstagstorte
 63dy4biq	Durchsuche alle Namen in deinem Laufwerk und die Wörter in deinen Dokumenten.
+63pefaoi	Workouts
 63ql5iuo	Auf {device} erstellt · bleibt auf diesem Gerät
 63vc55hw	OwnWing in deinem Browser
 644vz6xy	Dein OwnWing-Konto
@@ -817,6 +819,7 @@
 7lbbx5bw	Füge ihn nur in einen Agenten ein, den du selbst gerade eben gestartet hast.
 7mit23oz	Dateien an {owner} senden
 7mpmfrrp	Hier gibt es keinen Code. Starte die Anmeldung noch einmal über den Agenten.
+7nbx4mka	{app} hat mit {status} geantwortet.
 7nhxkc6n	OwnWing-Code ändern
 7nvr5h43	Löschen
 7ojuutsq	Noch keine Fotos mit einem Ort
@@ -1060,6 +1063,7 @@ bc6rroo6	Eine ausgeschaltete App schickt dir nichts. Was sie vorher geschickt ha
 bco3hgac	Wohin deine Dateien gehören könnten und wohin dein Speicher geht. Nichts wird verschoben, bis du es sagst.
 bcvjr4pk	Die Freigabe eines Ordners gilt für alle Notizen darin.
 bcyede2x	Du
+bdibxewy	Ruheenergie
 bdkngms5	Mit ihnen geteilte Alben sehen
 bdxekznc	Zugewiesen an
 ben3ibh3	Wiederhergestellt {single, select, yes {"{name}" nach {folder}} other {{count, plural, one {# Objekt} other {# Objekte}}}}
@@ -1418,6 +1422,7 @@ dwpbydne	Keine angehefteten Notizen
 dwvkhdzt	Wo
 dww6ord4	Der aktuelle Text der Notiz wird ebenfalls als Version aufbewahrt.
 dxfsmzjn	Teilen mit {name} beenden
+dxr564g5	Schritte
 dxx34izb	Gleiches Telefon
 dxyeiebf	Listenname
 dy4w5jrv	{n, plural, one {Erinnerung fällig} other {Erinnerungen fällig}}
@@ -1435,6 +1440,7 @@ e47g7e32	Zurück in Kamera-Uploads
 e4tyxv35	{n, plural, one {# Label wird für später aufbewahrt: wende es aus der Prüfung an} other {# Labels werden für später aufbewahrt: wende sie aus der Prüfung an}}
 e4ywv46i	Füge ein CardDAV-Konto in den Kontakte- oder Accounts-Einstellungen deines Telefons oder Computers hinzu, mit dieser Adresse und deinem Benutzernamen. Für das Passwort erstelle in OwnWing (Anmeldung & Sicherheit, App-Passwörter) ein App-Passwort für Kontakte.
 e57un7mr	Öffnet sich hier, in der App
+e5vdc7mu	Es konnte nicht gesendet werden: {why}
 e5wbno35	{page} · OwnWing
 e6by5ti4	Diese Datei konnte nicht gelesen werden: {reason}
 e6n5lxyy	1 Woche vorher
@@ -1984,6 +1990,7 @@ i5qswmlv	Iris
 i6jhzmcc	Beim Backup ist ein Problem aufgetreten
 i7e3t2ew	Diese Notiz ist hier nicht oder wird nicht mit dir geteilt.
 i7ne4vih	Rasteransicht
+i7t3z2m7	Körperfett
 iamv3r4h	Benachrichtigungen auf diesem iPhone aktivieren?
 iao4djk4	Frühere Versionen
 ibe6yl2d	Das ist nicht mehr mit dir geteilt
@@ -2234,6 +2241,7 @@ jypmp4un	Ganztägig
 jyputkoi	Termin
 jysq2xdy	Beim Abmelden wird der OwnWing-Ordner von diesem PC entfernt. Deine Dateien bleiben in OwnWing.
 jyt5oom4	Aus Home, Erinnerungen und Freigabelinks entfernt. Zum Rückgängigmachen tippen.
+jzbr225u	Dieses iPhone war gesperrt. Es wird beim nächsten Öffnen von OwnWing gesendet.
 jzj4f6df	Dieses iPhone in OwnWing Photos vergessen?
 jzkfsyhr	Einheit
 jznzkxwa	2FA, Zwei-Faktor, Authenticator, Einmalcode, OTP, Bestätigung
@@ -2316,6 +2324,7 @@ kjeqau7x	Konto von {name} pausieren?
 kjhjw2jx	Dieser Server
 kjovyifz	{count, plural, one {Es verlässt die Mediathek und seinen Ordner auf deinem Server. Die Datei bleibt {days} im Papierkorb von Photos und wird danach endgültig gelöscht.} other {Sie verlassen die Mediathek und ihre Ordner auf deinem Server. Die Dateien bleiben {days} im Papierkorb von Photos und werden danach endgültig gelöscht.}}
 kjqd7r6q	Backup aktivieren
+kjqzqc2w	{app} liest: {kinds}.
 kky3su2r	Öffnet sich mit {unlock}
 kl5kssrm	Ein Ordner, der nur nach {biometry} für zehn Minuten öffnet. Eine Sperre, keine Verschlüsselung.
 klbhrfrm	Links öffnen sich nur zu Hause und in deinem Tailnet, nie aus dem Internet.
@@ -2381,6 +2390,7 @@ kvmeikkq	Von dir übersprungen
 kvolcmhq	Wenn der eigene Port der Website auf dem Server veröffentlicht ist, antwortet sie dort weiterhin direkt; OwnWing schützt nur ihre Adresse.
 kvq5ktlx	Index neu aufbauen
 kw5wzmlj	Die Familie
+kweyispl	Zustand
 kwkdraq4	{actor} hat das Client-Secret für {app} entfernt
 kwwyn7pt	Seite entfernen
 kxoyvgxt	{kind} · {n, plural, one {# angemeldetes Gerät} other {# angemeldete Geräte}}
@@ -2418,7 +2428,9 @@ l7hfh4p4	Eigene Apps und Daten, und sie verwalten Personen.
 l7llduyx	{used} von {quota}
 l7qlz526	Prüfe, was auf diesem iPhone ist
 lak6fpbu	Seite entfernen
+lapfkikq	Apple Health hat noch nichts zu senden, oder OwnWing darf es nicht lesen.
 lbau52d7	Nur in iCloud
+lbqhrnap	Die Tagessummen gehen von diesem iPhone zur App auf deinem eigenen Server, wenn OwnWing geöffnet wird und ab und zu im Hintergrund. Um eine Art zu erlauben oder abzulehnen, öffne die Health-App, tippe auf dein Bild und dann auf Apps.
 lc7adzaj	Nur eine geschützte Website kann entfernt werden; schalte stattdessen eine App aus.
 lccjftek	{actor} hat die geschützte Seite {host} entfernt
 lcfnep72	Jeder Tag, angeführt von seinem besten Foto
@@ -3000,6 +3012,7 @@ ph5hzowx	Jetzt überall abmelden
 phng2f5p	{restored, plural, one {# Element} other {# Elemente}} zurückgeholt
 pi2invmw	Von Photos belegter Speicher
 picaqo5p	Einstellungen…
+piknliux	Apple Health, Kalorien, Energieverbrauch, Schritte, Workouts, Gewicht, Aktivität, Watch, Fitness
 piokj33v	Frankreich
 pipsva5m	Favoriten
 pj6bsogu	Dieser Agent ist mit dem Konto einer anderen Person verbunden. Verbinde ihn erneut von deinem eigenen Computer aus.
@@ -3135,6 +3148,7 @@ qgfodnzq	Nur der Eigentümer kann sie teilen.
 qgmo7l7f	Wähle ein einzelnes Emoji.
 qgyptpdu	In {folder} kopieren
 qhaasuit	Die Notizen des Ordners sind im Papierkorb
+qhjh55wv	Gewicht
 qi2blwuu	{count, plural, one {# Datei} other {# Dateien}} zu {folder} hinzugefügt
 qi7rzfyv	Mit OwnWing öffnen
 qihdr2yu	Verbinde mit {app}…
@@ -3241,6 +3255,7 @@ rb4skebz	Personen in der Gruppe…
 rbbazfcn	Neuer Anmeldelink…
 rbe3kp5f	Den Passkey gibt es nicht.
 rbi2vj6q	Zusammenführen
+rbpi6sf5	Jetzt synchronisieren
 rbzzi6yw	Alle in der Familie sehen bereits, was in Familie ist.
 rc54yztx	Jeden Wochentag
 rceqnglh	Stephanstag
@@ -3610,6 +3625,7 @@ tzof4q27	Dein Server hat die erhaltene Datei nicht angenommen. Das Original ohne
 tzqzx73n	Zu Favoriten hinzufügen
 tzvnnwzb	Smart
 u26urhmv	Vergessen
+u2ja2unt	{app} mit Apple Health verbinden?
 u2ksbmqj	ein Passkey
 u2oe33hb	Speicher
 u2r2bnl7	Diese sind auf deinem iPhone, aber nicht mehr in OwnWing Photos: im Papierkorb von OwnWing Photos oder gelöscht. Speicher freigeben lässt sie in Ruhe.
@@ -3686,6 +3702,7 @@ ulcrgcwa	Karte, {n, plural, one {# Ort} other {# Orte}}
 uljilm2s	Ablehnen
 ulozzo3q	Wird exportiert…
 um4fk22x	Das Etikett verschwindet aus seinen Kontakten. Die Kontakte bleiben.
+umh2ttrl	Aktive Energie
 uml47loo	Nicht mehr privat
 umoe4b4d	{method, select, bio {{actor} hat mit der Schnellanmeldung auf einem Telefon bestätigt} other {{actor} hat mit einem Code auf einem Telefon bestätigt}}
 umohmnil	Details (I)
@@ -4091,6 +4108,7 @@ xj5pbnye	Fingerabdruck
 xjdyrmrg	Grün
 xk2ihfst	{name} ist die Photos-Mediathek: Was darin liegt, kann sich ändern, der Ordner behält seinen Namen und Ort.
 xk7j3wuf	Startzeit
+xkekukhe	Zuletzt gesendet
 xkjezkrk	{count, plural, one {# Element zurückholen} other {# Elemente zurückholen}}
 xkw564h3	Typ
 xkzi2fot	OwnWing erscheint auch in den Dateiauswahlen anderer Apps, und „In OwnWing sichern“ ist im Teilen-Menü.

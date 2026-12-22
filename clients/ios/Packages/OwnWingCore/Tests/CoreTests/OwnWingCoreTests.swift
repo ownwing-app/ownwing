@@ -109,6 +109,7 @@ final class OwnWingCoreTests: XCTestCase {
         let fixture = try XCTUnwrap(OwnWingID.decodeApps(try Fixtures.data("auth", "apps.json")))
         XCTAssertEqual(fixture.map(\.ui?.entry), [nil, "/api/ui/home"])
         XCTAssertEqual(fixture.map(\.ui?.accessory), [nil, "/api/ui/accessory"])
+        XCTAssertEqual(fixture.map(\.health), [nil, Health.Request(path: "/api/health", read: [.steps, .workouts])])
         // revision 4: `ui.live`, the live document's path, as the fixture has it (or nil)
         let raw = try JSONSerialization.jsonObject(with: try Fixtures.data("auth", "apps.json")) as? [String: Any]
         let rawApps = (raw?["apps"] as? [[String: Any]]) ?? ((raw?["data"] as? [String: Any])?["apps"] as? [[String: Any]]) ?? []

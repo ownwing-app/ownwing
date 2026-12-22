@@ -99,6 +99,7 @@
 2o2jjk57	Urejanja, narejena od odprtja urejevalnika, bodo zavržena. Fotografija ostane točno taka, kot je.
 2oddrrbs	Takega spletnega mesta ni.
 2oerl4zc	Za vas še ni diska, {name}
+2ok6ihsn	Gre iz tega iPhona naravnost v {app} na vašem lastnem strežniku. OwnWing samo bere: vaših zdravstvenih podatkov nikoli ne spreminja.
 2oppmbbe	Odklopi {agent}
 2ordvpgf	Izberi iz knjižnice
 2ork2eyx	Nalaga se zdaj
@@ -589,6 +590,7 @@
 632grd7s	Pošlji
 63b3quai	Torta za rojstni dan
 63dy4biq	Iščite vsa imena na vašem disku in besede v dokumentih.
+63pefaoi	Vadbe
 63ql5iuo	Ustvarjeno na {device} · ostane na tej napravi
 63vc55hw	OwnWing v brskalniku
 644vz6xy	Vaš račun OwnWing
@@ -817,6 +819,7 @@
 7lbbx5bw	Prilepite jo samo v agenta, ki ste ga pravkar sami zagnali.
 7mit23oz	Pošlji datoteke: {owner}
 7mpmfrrp	Tukaj ni kode. Prijavo znova začnite v agentu.
+7nbx4mka	{app} je odgovoril: {status}.
 7nhxkc6n	Spremeni geslo OwnWing
 7nvr5h43	Izbriši
 7ojuutsq	Še ni fotografij s krajem
@@ -1060,6 +1063,7 @@ bc6rroo6	Izklopljena aplikacija vam ne pošilja ničesar. Kar je poslala prej, o
 bco3hgac	Kam bi lahko šle vaše datoteke in kam gre vaš prostor. Nič se ne premakne, dokler tega ne potrdite.
 bcvjr4pk	Deljenje mape velja za vse zapiske v njej.
 bcyede2x	Vi
+bdibxewy	Energija v mirovanju
 bdkngms5	Ogled albumov, deljenih z njimi
 bdxekznc	Dodeljeno
 ben3ibh3	Obnovljeno {single, select, yes {»{name}« v {folder}} other {{count, plural, one {# element} two {# elementa} few {# elemente} other {# elementov}}}}
@@ -1418,6 +1422,7 @@ dwpbydne	Ni pripetih opomb
 dwvkhdzt	Kje
 dww6ord4	Trenutno besedilo opombe se prav tako hrani kot različica.
 dxfsmzjn	Preneha deliti z {name}
+dxr564g5	Koraki
 dxx34izb	Isti telefon
 dxyeiebf	Ime seznama
 dy4w5jrv	{n, plural, one {opomnik za izvedbo} two {opomnika za izvedbo} few {opomniki za izvedbo} other {opomnikov za izvedbo}}
@@ -1435,6 +1440,7 @@ e47g7e32	Vrni v Camera Uploads
 e4tyxv35	{n, plural, one {# oznaka je shranjena za kasneje: uporabite jo pri pregledu} two {# oznaki sta shranjeni za kasneje: uporabite ju pri pregledu} few {# oznake so shranjene za kasneje: uporabite jih pri pregledu} other {# oznak je shranjenih za kasneje: uporabite jih pri pregledu}}
 e4ywv46i	Dodajte račun CardDAV v nastavitvah Stikov ali Računov na telefonu ali računalniku s tem naslovom in vašim uporabniškim imenom. Za geslo ustvarite geslo aplikacije v OwnWing (Prijava in varnost, Gesla aplikacij) za Contacts.
 e57un7mr	Odpre se tukaj, v aplikaciji
+e5vdc7mu	Ni bilo mogoče poslati: {why}
 e5wbno35	{page} · OwnWing
 e6by5ti4	Te datoteke ni bilo mogoče prebrati: {reason}
 e6n5lxyy	1 teden prej
@@ -1984,6 +1990,7 @@ i5qswmlv	iris
 i6jhzmcc	Pri varnostnem kopiranju je prišlo do težave
 i7e3t2ew	Te opombe tukaj ni ali ni deljena z vami.
 i7ne4vih	Prikaz mreže
+i7t3z2m7	Telesna maščoba
 iamv3r4h	Želite obvestila na tem iPhonu?
 iao4djk4	Prejšnje različice
 ibe6yl2d	To z vami ni več deljeno
@@ -2234,6 +2241,7 @@ jypmp4un	Ves dan
 jyputkoi	Dogodek
 jysq2xdy	Odjava odstrani mapo OwnWing iz tega računalnika. Vaše datoteke ostanejo v OwnWingu.
 jyt5oom4	Skrito z Doma, iz Spominov in povezav za deljenje. Tapnite za razveljavitev.
+jzbr225u	Ta iPhone je bil zaklenjen. Pošlje se, ko naslednjič odprete OwnWing.
 jzj4f6df	Pozabim ta iPhone v OwnWing Photos?
 jzkfsyhr	Enota
 jznzkxwa	2FA, dvostopenjsko, overjevalnik, enkratna koda, OTP, preverjanje
@@ -2316,6 +2324,7 @@ kjeqau7x	Začasno ustaviti račun {name}?
 kjhjw2jx	Ta strežnik
 kjovyifz	{count, plural, one {Odide iz knjižnice in svoje mape na vašem strežniku. Datoteka ostane v košu Photos {days}, nato se dokončno izbriše.} two {Odideta iz knjižnice in svojih map na vašem strežniku. Datoteki ostaneta v košu Photos {days}, nato se dokončno izbrišeta.} few {Odidejo iz knjižnice in svojih map na vašem strežniku. Datoteke ostanejo v košu Photos {days}, nato se dokončno izbrišejo.} other {Odidejo iz knjižnice in svojih map na vašem strežniku. Datoteke ostanejo v košu Photos {days}, nato se dokončno izbrišejo.}}
 kjqd7r6q	Vklopi varnostno kopiranje
+kjqzqc2w	{app} bere: {kinds}.
 kky3su2r	Odpre se z {unlock}
 kl5kssrm	Mapa, ki se odpre samo po {biometry}, za deset minut. Gre za zaklepanje, ne za šifriranje.
 klbhrfrm	Povezave se odprejo samo doma in v vašem tailnetu, nikoli z interneta.
@@ -2381,6 +2390,7 @@ kvmeikkq	Izpustili ste
 kvolcmhq	Če so vrata samega spletnega mesta objavljena na strežniku, tam še vedno odgovarja neposredno; OwnWing varuje samo njegov naslov.
 kvq5ktlx	Znova zgradi indeks
 kw5wzmlj	Družina
+kweyispl	Stanje
 kwkdraq4	{actor} je odstranil skrivnost odjemalca za {app}
 kwwyn7pt	Odstrani spletno mesto
 kxoyvgxt	{kind} · {n, plural, one {# prijavljena naprava} two {# prijavljeni napravi} few {# prijavljene naprave} other {# prijavljenih naprav}}
@@ -2418,7 +2428,9 @@ l7hfh4p4	Lastne aplikacije in podatki ter upravljanje oseb.
 l7llduyx	{used} od {quota}
 l7qlz526	Preverjanje vsebine tega iPhona
 lak6fpbu	Odstrani spletno mesto
+lapfkikq	Apple Zdravje še nima ničesar za poslati ali pa OwnWing ne sme brati.
 lbau52d7	Samo v iCloud
+lbqhrnap	Dnevni seštevki gredo iz tega iPhona v aplikacijo na vašem lastnem strežniku, ko se OwnWing odpre in občasno v ozadju. Če želite dovoliti ali zavrniti eno vrsto, odprite aplikacijo Zdravje, tapnite svojo sliko in nato Aplikacije.
 lc7adzaj	Odstranite lahko le zaščiteno spletno mesto; namesto tega aplikacijo izklopite.
 lccjftek	{actor} je odstranil zaščito spletnega mesta {host}
 lcfnep72	Vsak dan se začne z njegovo najboljšo fotografijo
@@ -3000,6 +3012,7 @@ ph5hzowx	Odjavi povsod zdaj
 phng2f5p	Vrnjeno: {restored, plural, one {# element} two {# elementa} few {# elementi} other {# elementov}}
 pi2invmw	Prostor, ki ga uporablja Photos
 picaqo5p	Nastavitve…
+piknliux	Apple Zdravje, kalorije, porabljena energija, koraki, vadbe, teža, aktivnost, ura, fitnes
 piokj33v	Francija
 pipsva5m	Priljubljene
 pj6bsogu	Ta agent je povezan z računom nekoga drugega. Povežite ga znova iz svojega računalnika.
@@ -3135,6 +3148,7 @@ qgfodnzq	Samo njen lastnik jo lahko deli.
 qgmo7l7f	Izberite en emoji.
 qgyptpdu	Kopiraj v {folder}
 qhaasuit	Opombe mape so v košu
+qhjh55wv	Teža
 qi2blwuu	Dodano: {count, plural, one {# datoteka} two {# datoteki} few {# datoteke} other {# datotek}} v {folder}
 qi7rzfyv	Odpri z OwnWing
 qihdr2yu	Povezovanje z {app}…
@@ -3241,6 +3255,7 @@ rb4skebz	Ljudje v skupini…
 rbbazfcn	Nova prijavna povezava…
 rbe3kp5f	Takega ključa za dostop ni.
 rbi2vj6q	Združi
+rbpi6sf5	Sinhroniziraj zdaj
 rbzzi6yw	Vsi v družini že vidijo, kar je v Družini.
 rc54yztx	Vsak delavnik
 rceqnglh	Sveti Štefan
@@ -3610,6 +3625,7 @@ tzof4q27	Vaš strežnik ni sprejel prejete datoteke. Izvirnik brez urejanj iPhon
 tzqzx73n	Dodaj med priljubljene
 tzvnnwzb	Pametno
 u26urhmv	Pozabi
+u2ja2unt	Poveži {app} z Apple Zdravje?
 u2ksbmqj	ključ za dostop
 u2oe33hb	Shramba
 u2r2bnl7	Te so na vašem iPhonu, vendar ne več v OwnWing Photos: v košu OwnWing Photos ali izbrisane. Sprostitev prostora jih pusti pri miru.
@@ -3686,6 +3702,7 @@ ulcrgcwa	Zemljevid, {n, plural, one {# kraj} two {# kraja} few {# kraji} other {
 uljilm2s	Zavrni
 ulozzo3q	Izvoz …
 um4fk22x	Oznaka zapusti svoje stike. Stiki ostanejo.
+umh2ttrl	Aktivna energija
 uml47loo	Ni več zasebno
 umoe4b4d	{method, select, bio {{actor} je potrdil hitro prijavo na telefonu} other {{actor} je potrdil z dostopno kodo na telefonu}}
 umohmnil	Podrobnosti (I)
@@ -4091,6 +4108,7 @@ xj5pbnye	Prstni odtis
 xjdyrmrg	zelena
 xk2ihfst	{name} je knjižnica Photos: vsebina se lahko spremeni, mapa pa obdrži svoje ime in mesto.
 xk7j3wuf	Čas začetka
+xkekukhe	Nazadnje poslano
 xkjezkrk	{count, plural, one {Vrni # element} two {Vrni # elementa} few {Vrni # elemente} other {Vrni # elementov}}
 xkw564h3	Vrsta
 xkzi2fot	OwnWing se prikazuje tudi v izbirnikih datotek drugih aplikacij, »Shrani v OwnWing« pa je v listu Deli.

@@ -61,6 +61,11 @@ extension SettingsHit {
             .init(id: "appearance", title: t("ios.settings.appearance", "Appearance"), place: general, icon: .chip("circle.lefthalf.filled", .blue), page: .appearance),
             .init(id: "notifications", title: t("ios.notifications.title", "Notifications"), place: general, icon: .chip("bell.badge.fill", .red), page: .notifications),
             .init(id: "alerts", title: t("ios.notifications.alerts_device", "Alerts on this device"), place: general, icon: .chip("bell.badge.fill", .red), page: .notifications),
+        ]
+        if !app.health.links.isEmpty {
+            hits.append(.init(id: "health", title: t("ios.health.title", "Health"), place: general, icon: .chip("heart.fill", .pink), page: .health))
+        }
+        hits += [
             .init(id: "language", title: t("ios.settings.language", "Language"), place: general, icon: .chip("globe", .teal), page: .language),
             .init(id: "animations", title: t("ios.settings.animations", "Animations"), place: general, icon: .chip("sparkles", .purple), page: nil, anchor: "animations"),
             .init(id: "haptics", title: t("ios.settings.haptics", "Haptics"), place: general, icon: .chip("hand.tap.fill", .pink), page: nil, anchor: "haptics"),
@@ -124,6 +129,7 @@ enum SettingsWords {
         case "agents": t("ios.settings.words.agents", "AI, MCP, Claude, Codex, coding agent, assistant, LLM")
         case "appearance": t("ios.settings.words.appearance", "theme, dark mode, light mode, colours, animation, motion, display, look")
         case "notifications", "alerts": t("ios.settings.words.notifications", "notifications, alerts, bell, badge, push, unread, inbox, notify")
+        case "health": t("ios.settings.words.health", "Apple Health, calories, energy burned, steps, workouts, weight, activity, watch, fitness")
         case "language": t("ios.settings.words.language", "translation, locale, region, English, French, Arabic")
         case "animations": t("ios.settings.words.animations", "motion, reduce motion, effects, transitions, movement")
         case "haptics": t("ios.settings.words.haptics", "vibration, vibrate, feedback, taps, buzz")

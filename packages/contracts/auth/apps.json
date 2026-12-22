@@ -22,7 +22,14 @@
           "accessory": "/api/ui/accessory",
           "live": "/api/live"
         },
-        "mark": "https://ownwing.example.com/icons/ext/sample-notes.png"
+        "mark": "https://ownwing.example.com/icons/ext/sample-notes.png",
+        "health": {
+          "path": "/api/health",
+          "read": [
+            "steps",
+            "workouts"
+          ]
+        }
       }
     ]
   }

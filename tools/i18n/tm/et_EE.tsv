@@ -99,6 +99,7 @@
 2o2jjk57	Redaktori avamisest saadik tehtud muudatused kaovad. Foto jääb täpselt samaks.
 2oddrrbs	Sellist saiti pole.
 2oerl4zc	Sul pole veel draivi, {name}
+2ok6ihsn	See läheb sellest iPhone'ist otse rakendusse {app} sinu enda serveris. OwnWing ainult loeb: see ei muuda kunagi sinu terviseandmeid.
 2oppmbbe	Ühenda {agent} lahti
 2ordvpgf	Vali kogust
 2ork2eyx	Laadin kohe üles
@@ -589,6 +590,7 @@
 632grd7s	Saada
 63b3quai	Sünnipäevatort
 63dy4biq	Otsi oma draivist kõiki nimesid ja dokumentide sisu.
+63pefaoi	Treeningud
 63ql5iuo	Tehtud seadmel {device} · jääb sellele seadmele
 63vc55hw	OwnWing sinu brauseris
 644vz6xy	Sinu OwnWingi konto
@@ -817,6 +819,7 @@
 7lbbx5bw	Kleebi see ainult agenti, mille just ise käivitasid.
 7mit23oz	Saada failid: {owner}
 7mpmfrrp	Siin koodi pole. Alusta sisselogimist uuesti agendist.
+7nbx4mka	{app} vastas: {status}.
 7nhxkc6n	Muuda OwnWingi pääsukoodi
 7nvr5h43	Kustuta
 7ojuutsq	Kohaga fotosid pole veel
@@ -1060,6 +1063,7 @@ bc6rroo6	Väljalülitatud rakendus ei saada sulle midagi. Varem saadetu jääb a
 bco3hgac	Kuhu su failid võiksid minna ja kuhu su ruum läheb. Midagi ei liigu enne, kui sa ütled.
 bcvjr4pk	Kausta jagamine ulatub kõigi selle sees olevate märkmeteni.
 bcyede2x	Sina
+bdibxewy	Puhkeenergia
 bdkngms5	Näha neile jagatud albumeid
 bdxekznc	Määratud
 ben3ibh3	Taastatud {single, select, yes {"{name}" kausta {folder}} other {{count, plural, one {# üksus} other {# üksust}}}}
@@ -1418,6 +1422,7 @@ dwpbydne	Kinnitatud märkmeid pole
 dwvkhdzt	Kus
 dww6ord4	Märkme praegune tekst hoitakse samuti versioonina.
 dxfsmzjn	Lõpeta jagamine: {name}
+dxr564g5	Sammud
 dxx34izb	Sama telefon
 dxyeiebf	Loendi nimi
 dy4w5jrv	{n, plural, one {meeldetuletus tähtajal} other {meeldetuletused tähtajal}}
@@ -1435,6 +1440,7 @@ e47g7e32	Pane tagasi kausta Kaamera üleslaadimised
 e4tyxv35	{n, plural, one {# silt on hiljemaks alles: rakenda need ülevaatamisest} other {# silti on hiljemaks alles: rakenda need ülevaatamisest}}
 e4ywv46i	Lisa CardDAV-konto telefoni või arvuti Kontaktide või Kontode seadetes, selle aadressi ja oma kasutajanimega. Parooli jaoks tee OwnWingis rakenduse parool (Sisselogimine ja turvalisus, Rakenduste paroolid) Kontaktide jaoks.
 e57un7mr	Avaneb siin, rakenduses
+e5vdc7mu	Seda ei saanud saata: {why}
 e5wbno35	{page} · OwnWing
 e6by5ti4	Seda faili ei saanud lugeda: {reason}
 e6n5lxyy	1 nädal enne
@@ -1984,6 +1990,7 @@ i5qswmlv	iiris
 i6jhzmcc	Varundamisel tekkis probleem
 i7e3t2ew	Seda märget siin pole või see pole sinuga jagatud.
 i7ne4vih	Ruudustiku vaade
+i7t3z2m7	Keharasv
 iamv3r4h	Kas lubada teavitused sellel iPhone'is?
 iao4djk4	Varasemad versioonid
 ibe6yl2d	Seda ei jagata enam sinuga
@@ -2234,6 +2241,7 @@ jypmp4un	Kogu päev
 jyputkoi	Sündmus
 jysq2xdy	Väljalogimine eemaldab OwnWingi kausta sellelt arvutilt. Sinu failid jäävad OwnWingisse.
 jyt5oom4	Avalehelt, Mälestustest ja jagamislinkidest väljas. Puuduta tagasivõtmiseks.
+jzbr225u	See iPhone oli lukus. Saadetakse järgmine kord, kui avad OwnWingi.
 jzj4f6df	Kas unustada see iPhone rakenduses OwnWing Photos?
 jzkfsyhr	Ühik
 jznzkxwa	2FA, kaheastmeline, autentija, ühekordne kood, OTP, kinnitus
@@ -2316,6 +2324,7 @@ kjeqau7x	Kas peatada kasutaja {name} konto?
 kjhjw2jx	See server
 kjovyifz	{count, plural, one {See lahkub fotokogust ja oma kaustast su serveris. Fail jääb Photos'i prügikasti {days}, seejärel kustutatakse lõplikult.} other {Need lahkuvad fotokogust ja oma kaustadest su serveris. Failid jäävad Photos'i prügikasti {days}, seejärel kustutatakse lõplikult.}}
 kjqd7r6q	Lülita varundus sisse
+kjqzqc2w	{app} loeb: {kinds}.
 kky3su2r	Avaneb: {unlock}
 kl5kssrm	Kaust, mis avaneb kümneks minutiks ainult {biometry} abil. Lukk, mitte krüpteerimine.
 klbhrfrm	Lingid avanevad ainult kodus ja su tailnetis, mitte kunagi internetist.
@@ -2381,6 +2390,7 @@ kvmeikkq	Sinu poolt vahele jäetud
 kvolcmhq	Kui saidi enda port on serveris avaldatud, vastab see seal ikka otse; OwnWing kaitseb ainult selle aadressi.
 kvq5ktlx	Loo register uuesti
 kw5wzmlj	Pere
+kweyispl	Tervis
 kwkdraq4	{actor} eemaldas rakenduse {app} kliendisaladuse
 kwwyn7pt	Eemalda sait
 kxoyvgxt	{kind} · {n, plural, one {# sisselogitud seade} other {# sisselogitud seadet}}
@@ -2418,7 +2428,9 @@ l7hfh4p4	Nende oma rakendused ja andmed, ning nad haldavad inimesi.
 l7llduyx	{used} / {quota}
 l7qlz526	Kontrollime, mis on sellel iPhone-il
 lak6fpbu	Eemalda sait
+lapfkikq	Apple Tervisel pole veel midagi saata või OwnWingil ei ole luba seda lugeda.
 lbau52d7	Ainult iCloudis
+lbqhrnap	Iga päeva kokkuvõtted lähevad sellest iPhone'ist rakendusse sinu enda serveris, kui OwnWing avatakse ja aeg-ajalt taustal. Ühe liigi lubamiseks või keelamiseks ava rakendus Tervis, puuduta oma pilti ja seejärel Rakendused.
 lc7adzaj	Eemaldada saab ainult kaitstud saidi; rakenduse saab hoopis välja lülitada.
 lccjftek	{actor} eemaldas kaitstud saidi {host}
 lcfnep72	Iga päev juhib selle parim foto
@@ -3000,6 +3012,7 @@ ph5hzowx	Logi kohe kõikjalt välja
 phng2f5p	{restored, plural, one {# üksus tagasi toodud} other {# üksust tagasi toodud}}
 pi2invmw	Photos'i kasutatav ruum
 picaqo5p	Seaded…
+piknliux	Apple Tervis, kalorid, kulutatud energia, sammud, treeningud, kaal, aktiivsus, kell, vorm
 piokj33v	Prantsusmaa
 pipsva5m	Lemmikud
 pj6bsogu	See agent on ühendatud kellegi teise kontoga. Ühenda see uuesti oma arvutist.
@@ -3135,6 +3148,7 @@ qgfodnzq	Ainult omanik saab seda jagada.
 qgmo7l7f	Vali üks emotikon.
 qgyptpdu	Kopeeri kausta {folder}
 qhaasuit	Kausta märkmed on prügikastis
+qhjh55wv	Kaal
 qi2blwuu	{count, plural, one {# fail lisatud} other {# faili lisatud}} kausta {folder}
 qi7rzfyv	Ava OwnWingiga
 qihdr2yu	Ühendan rakendusega {app}…
@@ -3241,6 +3255,7 @@ rb4skebz	Rühma inimesed…
 rbbazfcn	Uus sisselogimislink…
 rbe3kp5f	Sellist pääsuvõtit pole.
 rbi2vj6q	Ühenda
+rbpi6sf5	Sünkrooni kohe
 rbzzi6yw	Kõik pereliikmed näevad juba, mis on kaustas Perekond.
 rc54yztx	Iga tööpäev
 rceqnglh	Stefanuse päev
@@ -3610,6 +3625,7 @@ tzof4q27	Sinu server ei võtnud vastu saadud faili. Originaal ilma iPhone-i muud
 tzqzx73n	Lisa lemmikuks
 tzvnnwzb	Nutikas
 u26urhmv	Unusta
+u2ja2unt	Ühenda {app} Apple Tervisega?
 u2ksbmqj	pääsuvõti
 u2oe33hb	Mahutavus
 u2r2bnl7	Need on sinu iPhone-is, kuid enam mitte rakenduses OwnWing Photos: kas rakenduse prügikastis või kustutatud. Ruumi vabastamine neid ei puuduta.
@@ -3686,6 +3702,7 @@ ulcrgcwa	Kaart, {n, plural, one {# koht} other {# kohta}}
 uljilm2s	Keeldu
 ulozzo3q	Eksportimine…
 um4fk22x	Silt eemaldatakse kontaktidelt. Kontaktid jäävad alles.
+umh2ttrl	Aktiivne energia
 uml47loo	Pole enam privaatne
 umoe4b4d	{method, select, bio {{actor} kinnitas telefonis kiire sisselogimisega} other {{actor} kinnitas telefonis pääsukoodiga}}
 umohmnil	Üksikasjad (I)
@@ -4091,6 +4108,7 @@ xj5pbnye	Sõrmejälg
 xjdyrmrg	roheline
 xk2ihfst	{name} on Photos'i kogu: sisu võib muutuda, kaust säilitab oma nime ja asukoha.
 xk7j3wuf	Algusaeg
+xkekukhe	Viimati saadetud
 xkjezkrk	{count, plural, one {Too tagasi # üksus} other {Too tagasi # üksust}}
 xkw564h3	Tüüp
 xkzi2fot	OwnWing ilmub ka teiste rakenduste failivalijates ning jagamislehel on „Salvesta rakendusse OwnWing“.

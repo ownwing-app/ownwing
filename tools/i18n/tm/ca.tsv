@@ -99,6 +99,7 @@
 2o2jjk57	Es descartaran les edicions que has fet des que has obert l'editor. La foto es queda exactament com és.
 2oddrrbs	No existeix aquest lloc.
 2oerl4zc	Encara no tens unitat, {name}
+2ok6ihsn	Va des d'aquest iPhone directament a {app} del teu propi servidor. OwnWing només llegeix: mai no canvia les teves dades de salut.
 2oppmbbe	Desconnecta {agent}
 2ordvpgf	Tria de la biblioteca
 2ork2eyx	Pujant ara
@@ -589,6 +590,7 @@
 632grd7s	Envia
 63b3quai	Pastís d'aniversari
 63dy4biq	Cerca tots els noms del teu disc i les paraules dins dels teus documents.
+63pefaoi	Entrenaments
 63ql5iuo	Creada a {device} · es queda en aquest dispositiu
 63vc55hw	OwnWing al vostre navegador
 644vz6xy	El teu compte d'OwnWing
@@ -817,6 +819,7 @@
 7lbbx5bw	Enganxa'l només en un agent que hagis iniciat tu mateix, just ara.
 7mit23oz	Envia fitxers a {owner}
 7mpmfrrp	Aquí no hi ha cap codi. Torna a iniciar la sessió des de l'agent.
+7nbx4mka	{app} ha respost {status}.
 7nhxkc6n	Canvia el codi d'OwnWing
 7nvr5h43	Esborra
 7ojuutsq	Encara no hi ha fotos amb un lloc
@@ -1060,6 +1063,7 @@ bc6rroo6	Una aplicació desactivada no t'envia res. El que ha enviat abans es ma
 bco3hgac	On podrien anar els vostres fitxers, i on se'n va l'espai. No es mou res fins que ho digueu.
 bcvjr4pk	La compartició d'una carpeta arriba a totes les notes que conté.
 bcyede2x	Tu
+bdibxewy	Energia en repòs
 bdkngms5	Veure àlbums compartits amb ells
 bdxekznc	Assignat a
 ben3ibh3	S'ha restaurat {single, select, yes {«{name}» a {folder}} other {{count, plural, one {# element} other {# elements}}}}
@@ -1418,6 +1422,7 @@ dwpbydne	No hi ha notes fixades
 dwvkhdzt	On
 dww6ord4	El text actual de la nota també es conserva com a versió.
 dxfsmzjn	Deixa de compartir amb {name}
+dxr564g5	Passos
 dxx34izb	Mateix telèfon
 dxyeiebf	Nom de la llista
 dy4w5jrv	{n, plural, one {recordatori pendent} other {recordatoris pendents}}
@@ -1435,6 +1440,7 @@ e47g7e32	Torna a Pujades de la càmera
 e4tyxv35	{n, plural, one {# etiqueta es guarda per més tard: aplica-la des de la revisió} other {# etiquetes es guarden per més tard: aplica-les des de la revisió}}
 e4ywv46i	Afegeix un compte de CardDAV a la configuració de Contactes o Comptes del teu telèfon o ordinador, amb aquesta adreça i el teu nom d'usuari. Per a la contrasenya, crea una contrasenya d'aplicació a OwnWing (Inici de sessió i seguretat, Contrasenyes d'aplicacions) per a Contactes.
 e57un7mr	S'obre aquí, a l'aplicació
+e5vdc7mu	No s'ha pogut enviar: {why}
 e5wbno35	{page} · OwnWing
 e6by5ti4	No s'ha pogut llegir aquest fitxer: {reason}
 e6n5lxyy	1 setmana abans
@@ -1984,6 +1990,7 @@ i5qswmlv	iris
 i6jhzmcc	La còpia de seguretat ha tingut un problema
 i7e3t2ew	Aquesta nota no és aquí, o no es comparteix amb vosaltres.
 i7ne4vih	Vista de quadrícula
+i7t3z2m7	Greix corporal
 iamv3r4h	Vols rebre avisos en aquest iPhone?
 iao4djk4	Versions anteriors
 ibe6yl2d	Això ja no es comparteix amb vosaltres
@@ -2234,6 +2241,7 @@ jypmp4un	Tot el dia
 jyputkoi	Esdeveniment
 jysq2xdy	En tancar la sessió s'elimina la carpeta OwnWing d'aquest PC. Els teus fitxers es mantenen a OwnWing.
 jyt5oom4	Fora d'Inici, Records i dels enllaços per compartir. Toca per desfer.
+jzbr225u	Aquest iPhone estava bloquejat. S'enviarà la pròxima vegada que obris OwnWing.
 jzj4f6df	Oblidar aquest iPhone a OwnWing Photos?
 jzkfsyhr	Unitat
 jznzkxwa	2FA, dos factors, autenticador, codi d'un sol ús, OTP, verificació
@@ -2316,6 +2324,7 @@ kjeqau7x	Pausar el compte de {name}?
 kjhjw2jx	Aquest servidor
 kjovyifz	{count, plural, one {Surt de la biblioteca i de la seva carpeta al servidor. El fitxer es guarda a la paperera de Photos durant {days} i després s'elimina definitivament.} other {Surten de la biblioteca i de les seves carpetes al servidor. Els fitxers es guarden a la paperera de Photos durant {days} i després s'eliminen definitivament.}}
 kjqd7r6q	Activa la còpia de seguretat
+kjqzqc2w	{app} llegeix: {kinds}.
 kky3su2r	S'obre amb {unlock}
 kl5kssrm	Una carpeta que només s'obre després de {biometry}, durant deu minuts. Un bloqueig, no xifratge.
 klbhrfrm	Els enllaços només s'obren a casa i a la vostra tailnet, mai des d'internet.
@@ -2381,6 +2390,7 @@ kvmeikkq	Saltades per tu
 kvolcmhq	Si el port propi del lloc és publicat al servidor, encara hi respon directament; OwnWing només protegeix la seva adreça.
 kvq5ktlx	Torna a construir l'índex
 kw5wzmlj	La família
+kweyispl	Salut
 kwkdraq4	{actor} ha eliminat el secret de client de {app}
 kwwyn7pt	Elimina el lloc
 kxoyvgxt	{kind} · {n, plural, one {# dispositiu amb sessió iniciada} other {# dispositius amb sessió iniciada}}
@@ -2418,7 +2428,9 @@ l7hfh4p4	Les seves pròpies aplicacions i dades, i gestionen les persones.
 l7llduyx	{used} de {quota}
 l7qlz526	Es comprova què hi ha en aquest iPhone
 lak6fpbu	Elimina el lloc
+lapfkikq	Apple Health encara no té res per enviar, o OwnWing no té permís per llegir-ho.
 lbau52d7	Només a iCloud
+lbqhrnap	Els totals de cada dia van des d'aquest iPhone a l'app del teu propi servidor, quan s'obre OwnWing i de tant en tant en segon pla. Per permetre o rebutjar un tipus, obre l'app Health, toca la teva foto i després Apps.
 lc7adzaj	Només es pot eliminar un lloc protegit; en lloc d'això, desactiva l'aplicació.
 lccjftek	{actor} ha eliminat el lloc protegit {host}
 lcfnep72	Cada dia encapçalat per la seva millor foto
@@ -3000,6 +3012,7 @@ ph5hzowx	Tanca la sessió a tot arreu ara
 phng2f5p	S'han recuperat {restored, plural, one {# element} other {# elements}}
 pi2invmw	Espai que fa servir Photos
 picaqo5p	Configuració…
+piknliux	Apple Health, calories, energia cremada, passos, entrenaments, pes, activitat, rellotge, fitness
 piokj33v	França
 pipsva5m	Preferits
 pj6bsogu	Aquest agent està connectat al compte d'una altra persona. Torneu-lo a connectar des del vostre ordinador.
@@ -3135,6 +3148,7 @@ qgfodnzq	Només el seu propietari la pot compartir.
 qgmo7l7f	Tria un únic emoji.
 qgyptpdu	Copia a {folder}
 qhaasuit	Les notes de la carpeta són a la paperera
+qhjh55wv	Pes
 qi2blwuu	S'han afegit {count, plural, one {# fitxer} other {# fitxers}} a {folder}
 qi7rzfyv	Obre amb OwnWing
 qihdr2yu	Connectant amb {app}…
@@ -3241,6 +3255,7 @@ rb4skebz	Persones del grup…
 rbbazfcn	Nou enllaç d'inici de sessió…
 rbe3kp5f	No existeix aquesta clau d'accés.
 rbi2vj6q	Fusiona
+rbpi6sf5	Sincronitza ara
 rbzzi6yw	Tota la família ja veu el que hi ha a Família.
 rc54yztx	Cada dia feiner
 rceqnglh	Sant Esteve
@@ -3610,6 +3625,7 @@ tzof4q27	El teu servidor no ha acceptat el fitxer que ha rebut. L'original, sens
 tzqzx73n	Afegeix als preferits
 tzvnnwzb	Intel·ligent
 u26urhmv	Oblida
+u2ja2unt	Vols connectar {app} amb Apple Health?
 u2ksbmqj	una clau d'accés
 u2oe33hb	Emmagatzematge
 u2r2bnl7	Són a l'iPhone però ja no a OwnWing Photos: a la paperera d'OwnWing Photos, o suprimits. Alliberar espai no els toca.
@@ -3686,6 +3702,7 @@ ulcrgcwa	Mapa, {n, plural, one {# lloc} other {# llocs}}
 uljilm2s	Refusa
 ulozzo3q	Exportant…
 um4fk22x	L'etiqueta desapareix dels contactes. Els contactes es queden.
+umh2ttrl	Energia activa
 uml47loo	Ja no és privat
 umoe4b4d	{method, select, bio {{actor} ha confirmat amb l'inici de sessió ràpid en un telèfon} other {{actor} ha confirmat amb un codi d'accés en un telèfon}}
 umohmnil	Detalls (I)
@@ -4091,6 +4108,7 @@ xj5pbnye	Empremta digital
 xjdyrmrg	verd
 xk2ihfst	{name} és la biblioteca de Photos: el que hi ha dins pot canviar; la carpeta conserva el seu nom i ubicació.
 xk7j3wuf	Hora d'inici
+xkekukhe	Últim enviament
 xkjezkrk	{count, plural, one {Recupera # element} other {Recupera # elements}}
 xkw564h3	Tipus
 xkzi2fot	OwnWing també apareix als selectors de fitxers d'altres aplicacions, i «Desa a OwnWing» és al full Comparteix.

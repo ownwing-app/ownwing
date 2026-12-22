@@ -30,6 +30,7 @@
   "mcp": {},
   "search": { "path": "/api/v1/search" },
   "notifications": { "kinds": { "note.shared": "When someone shares a note with you" } },
+  "health": { "path": "/api/health", "read": ["steps", "workouts"] },
   "ui": { "entry": "/api/ui/home", "accessory": "/api/ui/accessory", "live": "/api/live" },
   "settings": [
     { "env": "SAMPLE_NOTES_PUBLIC_URL", "label": "Its own address", "optional": true }

@@ -65,6 +65,14 @@ One screen on every system (`.claude/skills/ownwing-design/references/home.md`):
 | Today on Home: the next events and the reminders due, by time | ✅ (2026-12-06) | ✅ (2026-12-06) | ✅ (2026-12-06) | every system reads OwnWing's `GET /api/hub` (`packages/contracts/auth/hub.json`), which reads Calendar's and Reminders' `GET /api/today` (`packages/contracts/workspace/today.json`) as the person |
 | An extension in the search (`search` in its manifest, `GET <path>` on its service) | n/a (server side) | n/a (server side) | n/a (server side) | `apps/auth/server/src/extensions.rs` (`Manifest.search`), the schema, `./ownwing ext check`; SDK helpers `@ownwing/sdk/search` and `ownwing::search`; Pomodoro answers it (`extensions/pomodoro`), so every new extension starts with it; `docs/extensions.md` |
 
+## Health (what an extension reads of the phone)
+
+A manifest's `health` block; OwnWing's app asks, reads and posts (ADR 0023; contract `packages/contracts/health/README.md`).
+
+| Feature | Web | iOS | Android | Notes |
+|---|---|---|---|---|
+| Asking on first open, sending each day's totals (energy, steps, workouts, weight, body fat), Settings › Health (on, off, Sync now, last sent) | n/a (no health data in a browser; the extension's screens show what the phone sent) | ✅ (2026-12-21) | ⏳ Android later (2026-12-21): Health Connect, the same body | iOS: `OwnWingCore/Health.swift` (what to send, tested on Linux), the app's `HealthCenter.swift`, `HealthViews.swift`; the server: `Health` in `apps/auth/server/src/extensions.rs`, `health` on `/api/apps` |
+
 ## Notifications
 
 One feed in OwnWing, every app posts, every system shows it (ADR 0019; contract `packages/contracts/notifications/README.md`; screens `.claude/skills/ownwing-design/references/notifications.md`).

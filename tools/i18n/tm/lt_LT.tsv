@@ -99,6 +99,7 @@
 2o2jjk57	Pakeitimai, padaryti nuo redaktoriaus atidarymo, atmetami. Nuotrauka lieka tokia, kokia buvo.
 2oddrrbs	Tokios svetainės nėra.
 2oerl4zc	Diskas jums dar nesuteiktas, {name}
+2ok6ihsn	Duomenys iš šio iPhone siunčiami tiesiai į {app} jūsų serveryje. OwnWing tik skaito: jūsų sveikatos duomenų niekada nekeičia.
 2oppmbbe	Atjungti {agent}
 2ordvpgf	Pasirinkti iš bibliotekos
 2ork2eyx	Keliama dabar
@@ -589,6 +590,7 @@
 632grd7s	Siųsti
 63b3quai	Gimtadienio tortas
 63dy4biq	Ieškokite visų pavadinimų diske ir žodžių jūsų dokumentuose.
+63pefaoi	Treniruotės
 63ql5iuo	Sukurta {device} · lieka tame įrenginyje
 63vc55hw	OwnWing naršyklėje
 644vz6xy	Jūsų OwnWing paskyra
@@ -817,6 +819,7 @@
 7lbbx5bw	Įklijuokite jį tik į agentą, kurį ką tik paleidote patys.
 7mit23oz	Siųsti failus {owner}
 7mpmfrrp	Čia kodo nėra. Pradėkite prisijungimą iš naujo iš agento.
+7nbx4mka	{app} atsakė: {status}.
 7nhxkc6n	Keisti OwnWing kodą
 7nvr5h43	Ištrinti
 7ojuutsq	Nuotraukų su vieta dar nėra
@@ -1060,6 +1063,7 @@ bc6rroo6	Išjungta programa jums nesiunčia nieko. Anksčiau išsiųsti praneši
 bco3hgac	Kur jūsų failai galėtų būti ir kur dingsta jūsų vieta. Niekas nepersikelia, kol nepasakysite.
 bcvjr4pk	Aplanko bendrinimas taikomas visiems jame esantiems užrašams.
 bcyede2x	Jūs
+bdibxewy	Poilsio energija
 bdkngms5	Matyti albumus, bendrinamus su jais
 bdxekznc	Priskirta
 ben3ibh3	Atkurta {single, select, yes {"{name}" į {folder}} other {{count, plural, one {# elementas} few {# elementai} other {# elementų}}}}
@@ -1418,6 +1422,7 @@ dwpbydne	Prisegtų pastabų nėra
 dwvkhdzt	Kur
 dww6ord4	Dabartinis pastabos tekstas taip pat išsaugomas kaip versija.
 dxfsmzjn	Nustoti bendrinti su {name}
+dxr564g5	Žingsniai
 dxx34izb	Tas pats telefonas
 dxyeiebf	Sąrašo pavadinimas
 dy4w5jrv	{n, plural, one {priminimas laukia} few {priminimai laukia} other {priminimų laukia}}
@@ -1435,6 +1440,7 @@ e47g7e32	Grąžinti į Fotoaparato įkėlimus
 e4tyxv35	{n, plural, one {# etiketė laikoma vėlesniam laikui: pritaikykite ją peržiūroje} few {# etiketės laikomos vėlesniam laikui: pritaikykite jas peržiūroje} other {# etikečių laikoma vėlesniam laikui: pritaikykite jas peržiūroje}}
 e4ywv46i	Pridėkite CardDAV paskyrą savo telefono ar kompiuterio Kontaktų arba Paskyrų nustatymuose su šiuo adresu ir savo naudotojo vardu. Slaptažodžiui OwnWing (Prisijungimas ir sauga, Programėlių slaptažodžiai) sukurkite Kontaktų programėlės slaptažodį.
 e57un7mr	Atidaroma čia, programoje
+e5vdc7mu	Nepavyko išsiųsti: {why}
 e5wbno35	{page} · OwnWing
 e6by5ti4	Nepavyko perskaityti šio failo: {reason}
 e6n5lxyy	Prieš 1 savaitę
@@ -1984,6 +1990,7 @@ i5qswmlv	rainelė
 i6jhzmcc	Kuriant atsarginę kopiją įvyko problema
 i7e3t2ew	Šios pastabos čia nėra arba ji su jumis nebendrinama.
 i7ne4vih	Tinklelio rodinys
+i7t3z2m7	Kūno riebalai
 iamv3r4h	Gauti pranešimus šiame iPhone?
 iao4djk4	Ankstesnės versijos
 ibe6yl2d	Tai daugiau nebebendrinama su jumis
@@ -2234,6 +2241,7 @@ jypmp4un	Visą dieną
 jyputkoi	Renginys
 jysq2xdy	Atsijungus OwnWing aplankas pašalinamas iš šio kompiuterio. Jūsų failai lieka OwnWing.
 jyt5oom4	Nerodoma Pradžioje, Prisiminimuose ir bendrinimo nuorodose. Bakstelėkite, kad anuliuotumėte.
+jzbr225u	Šis iPhone buvo užrakintas. Duomenys bus išsiųsti kitą kartą atidarius OwnWing.
 jzj4f6df	Pamiršti šį iPhone OwnWing Photos?
 jzkfsyhr	Vienetas
 jznzkxwa	2FA, dviejų veiksnių, autentifikatorius, vienkartinis kodas, OTP, patvirtinimas
@@ -2316,6 +2324,7 @@ kjeqau7x	Sustabdyti {name} paskyrą?
 kjhjw2jx	Šis serveris
 kjovyifz	{count, plural, one {Ji palieka biblioteką ir savo aplanką jūsų serveryje. Failas Photos šiukšliadėžėje saugomas {days}, tada ištrinamas visam laikui.} few {Jos palieka biblioteką ir savo aplankus jūsų serveryje. Failai Photos šiukšliadėžėje saugomi {days}, tada ištrinami visam laikui.} other {Jos palieka biblioteką ir savo aplankus jūsų serveryje. Failai Photos šiukšliadėžėje saugomi {days}, tada ištrinami visam laikui.}}
 kjqd7r6q	Įjungti atsarginį kopijavimą
+kjqzqc2w	{app} skaito: {kinds}.
 kky3su2r	Atidaroma su {unlock}
 kl5kssrm	Aplankas, kuris atsidaro tik po {biometry}, dešimt minučių. Tai užraktas, o ne šifravimas.
 klbhrfrm	Nuorodos atsidaro tik namuose ir tailnet tinkle, niekada iš interneto.
@@ -2381,6 +2390,7 @@ kvmeikkq	Jūsų praleista
 kvolcmhq	Jei svetainės prievadas paskelbtas serveryje, ji vis dar atsako ten tiesiogiai; OwnWing saugo tik jos adresą.
 kvq5ktlx	Atkurti indeksą
 kw5wzmlj	Šeima
+kweyispl	Būklė
 kwkdraq4	{actor} pašalino kliento paslaptį programai {app}
 kwwyn7pt	Pašalinti svetainę
 kxoyvgxt	{kind} · {n, plural, one {# prisijungęs įrenginys} few {# prisijungę įrenginiai} other {# prisijungusių įrenginių}}
@@ -2418,7 +2428,9 @@ l7hfh4p4	Savos programėlės ir duomenys, jie tvarko žmones.
 l7llduyx	{used} iš {quota}
 l7qlz526	Tikrinama, kas yra šiame iPhone
 lak6fpbu	Pašalinti svetainę
+lapfkikq	Apple Health dar nėra ko siųsti arba OwnWing neleidžiama jų skaityti.
 lbau52d7	Tik iCloud
+lbqhrnap	Kiekvienos dienos suvestinės iš šio iPhone siunčiamos programai jūsų serveryje, kai atidaromas OwnWing, o kartais ir fone. Norėdami leisti arba uždrausti tam tikrą rūšį, atidarykite Health programą, palieskite savo nuotrauką, tada Apps.
 lc7adzaj	Pašalinti galima tik apsaugotą svetainę; vietoj to išjunkite programą.
 lccjftek	{actor} pašalino apsaugotą svetainę {host}
 lcfnep72	Kiekviena diena pradedama geriausia nuotrauka
@@ -3000,6 +3012,7 @@ ph5hzowx	Atjungti visur dabar
 phng2f5p	Grąžinta {restored, plural, one {# elementas} few {# elementai} other {# elementų}}
 pi2invmw	Photos naudojama vieta
 picaqo5p	Nustatymai…
+piknliux	Apple Health, kalorijos, sudeginta energija, žingsniai, treniruotės, svoris, aktyvumas, laikrodis, fitnesas
 piokj33v	Prancūzija
 pipsva5m	Mėgstamiausi
 pj6bsogu	Šis agentas prijungtas prie kito asmens paskyros. Prijunkite jį iš naujo iš savo kompiuterio.
@@ -3135,6 +3148,7 @@ qgfodnzq	Bendrinti gali tik savininkas.
 qgmo7l7f	Pasirinkite vieną emoji.
 qgyptpdu	Kopijuoti į {folder}
 qhaasuit	Aplanko pastabos yra šiukšlinėje
+qhjh55wv	Svoris
 qi2blwuu	Pridėta {count, plural, one {# failas} few {# failai} other {# failų}} į {folder}
 qi7rzfyv	Atidaryti su OwnWing
 qihdr2yu	Jungiamasi prie {app}…
@@ -3241,6 +3255,7 @@ rb4skebz	Grupės asmenys…
 rbbazfcn	Nauja prisijungimo nuoroda…
 rbe3kp5f	Tokio passkey nėra.
 rbi2vj6q	Sujungti
+rbpi6sf5	Sinchronizuoti dabar
 rbzzi6yw	Visi šeimoje jau mato tai, kas yra aplanke Šeima.
 rc54yztx	Kiekvieną darbo dieną
 rceqnglh	Šv. Stepono diena
@@ -3610,6 +3625,7 @@ tzof4q27	Jūsų serveris nepriėmė gauto failo. Originalas, be iPhone redagavim
 tzqzx73n	Pridėti prie mėgstamiausių
 tzvnnwzb	Išmanus
 u26urhmv	Pamiršti
+u2ja2unt	Prijungti {app} prie Apple Health?
 u2ksbmqj	prieigos raktas
 u2oe33hb	Saugykla
 u2r2bnl7	Tai yra jūsų iPhone, bet nebėra OwnWing Photos: OwnWing Photos šiukšlinėje arba ištrinta. Atlaisvinant vietą jų neliečia.
@@ -3686,6 +3702,7 @@ ulcrgcwa	Žemėlapis, {n, plural, one {# vieta} few {# vietos} other {# vietų}}
 uljilm2s	Atmesti
 ulozzo3q	Eksportuojama…
 um4fk22x	Žyma pasišalins iš jos kontaktų. Patys kontaktai lieka.
+umh2ttrl	Aktyvi energija
 uml47loo	Nebėra privatu
 umoe4b4d	{method, select, bio {{actor} patvirtino greitu prisijungimu telefone} other {{actor} patvirtino slaptažodžiu telefone}}
 umohmnil	Informacija (I)
@@ -4091,6 +4108,7 @@ xj5pbnye	Piršto atspaudas
 xjdyrmrg	žalia
 xk2ihfst	{name} yra Photos biblioteka: jos turinys gali keistis, aplankas išlaiko savo pavadinimą ir vietą.
 xk7j3wuf	Pradžios laikas
+xkekukhe	Paskutinis siuntimas
 xkjezkrk	{count, plural, one {Atkurti # elementą} few {Atkurti # elementus} other {Atkurti # elementų}}
 xkw564h3	Tipas
 xkzi2fot	OwnWing taip pat rodoma kitų programų failų parinkiklyje, o bendrinimo lape yra „Įrašyti į OwnWing“.

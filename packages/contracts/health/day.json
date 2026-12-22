@@ -1,0 +1,19 @@
+{
+  "source": "apple-health",
+  "timeZone": "Europe/Paris",
+  "days": [
+    {
+      "day": "2026-12-20",
+      "activeKcal": 640,
+      "restingKcal": 1890,
+      "steps": 9412,
+      "weightKg": 84.6,
+      "bodyFatPct": 21.4,
+      "workouts": [
+        { "id": "2F6C3C1E-4B8B-4E0B-9C57-6C1B0E3F9A11", "type": "strength", "start": "2026-12-20T17:05:00Z", "minutes": 52, "kcal": 318 },
+        { "id": "9A3D8E5B-0F1C-4D2A-8E77-1B2C3D4E5F60", "type": "walking", "start": "2026-12-20T07:40:00Z", "minutes": 24, "kcal": 96 }
+      ]
+    },
+    { "day": "2026-12-21", "activeKcal": 112, "restingKcal": 700, "steps": 1830, "workouts": [] }
+  ]
+}

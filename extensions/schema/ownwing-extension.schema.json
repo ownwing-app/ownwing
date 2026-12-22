@@ -145,6 +145,22 @@
         }
       }
     },
+    "health": {
+      "description": "It reads some of the phone's health data (Apple Health on the iPhone): the person is asked in OwnWing's app, then the phone sends each day's totals to `path` on its service with the person's own session (packages/contracts/health/README.md; docs/extensions.md § Health). Only what `read` names is ever read, and nothing is written. Needs `ui`.",
+      "type": "object",
+      "required": ["path", "read"],
+      "additionalProperties": false,
+      "properties": {
+        "path": { "description": "Where the phone posts it (/api/health).", "type": "string", "maxLength": 200, "pattern": "^/[A-Za-z0-9._~!$&'()*+,;=:@%/-]*$" },
+        "read": {
+          "description": "What it reads: the day's active and resting energy, steps, workouts, weight, body fat.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^(activeEnergy|restingEnergy|steps|workouts|weight|bodyFat)$" }
+        }
+      }
+    },
     "backup": {
       "description": "How `./ownwing backup` saves its database consistently: it runs `dump` in `service` (docker compose exec -T <service> sh -c \"<dump>\") and keeps what it prints as extensions/<id>.dump.gz, and leaves the `skip` folders out of the copy of its data folder; a restore starts `service` and pipes the dump into `restore`.",
       "type": "object",

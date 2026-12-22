@@ -43,7 +43,7 @@ dev_env() {
   DEV_ENV+=("OWNWING_DEV_UI=$(ui_examples)" "OWNWING_DEV_OPEN=${r%%/*}" "OWNWING_DEV_ROUTE=$r")
   case "$r" in
     # Home's data for the hub, the notifications' and Settings › Notifications' routes too
-    hub|hub/*|notifications|notifications/*|settings/notifications) DEV_ENV+=(OWNWING_DEV_HOME=1 "TZ=${OWNWING_DEV_TZ:-UTC}"
+    hub|hub/*|notifications|notifications/*|settings/notifications|settings/health|settings/health/ask) DEV_ENV+=(OWNWING_DEV_HOME=1 "TZ=${OWNWING_DEV_TZ:-UTC}"
       "OWNWING_DEV_NOW=${OWNWING_DEV_NOW:-2026-12-07T09:00:00Z}"
       'OWNWING_DEV_PERSON={"sub":"owner","username":"alice","name":"Alice Martin","kind":"admin"}'
       "OWNWING_DEV_APPS=$(home_apps)") ;;

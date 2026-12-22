@@ -99,6 +99,7 @@
 2o2jjk57	Perubahan yang Anda buat sejak membuka editor akan dibuang. Foto tetap seperti semula.
 2oddrrbs	Tidak ada situs seperti itu.
 2oerl4zc	Belum ada drive untuk Anda, {name}
+2ok6ihsn	Data dikirim langsung dari iPhone ini ke {app} di server Anda sendiri. OwnWing hanya membaca: data kesehatan Anda tidak pernah diubah.
 2oppmbbe	Putuskan {agent}
 2ordvpgf	Pilih dari galeri
 2ork2eyx	Sedang diunggah sekarang
@@ -589,6 +590,7 @@
 632grd7s	Kirim
 63b3quai	Kue ulang tahun
 63dy4biq	Cari setiap nama di drive-mu, dan kata-kata di dalam dokumenmu.
+63pefaoi	Latihan
 63ql5iuo	Dibuat di {device} · tetap di perangkat itu
 63vc55hw	OwnWing di browser Anda
 644vz6xy	Akun OwnWing Anda
@@ -817,6 +819,7 @@
 7lbbx5bw	Tempelkan hanya ke agen yang baru saja Anda mulai sendiri.
 7mit23oz	Kirim berkas ke {owner}
 7mpmfrrp	Tidak ada kode di sini. Mulai masuk lagi dari agen.
+7nbx4mka	{app} menjawab {status}.
 7nhxkc6n	Ubah Sandi OwnWing
 7nvr5h43	Hapus
 7ojuutsq	Belum ada foto dengan lokasi
@@ -1060,6 +1063,7 @@ bc6rroo6	Aplikasi yang nonaktif tidak mengirimkan apa pun. Yang sudah dikirim se
 bco3hgac	Tempat berkas Anda bisa pergi, dan ke mana ruang Anda pergi. Tidak ada yang bergerak sampai Anda memintanya.
 bcvjr4pk	Pembagian sebuah folder berlaku untuk setiap catatan di dalamnya.
 bcyede2x	Anda
+bdibxewy	Energi istirahat
 bdkngms5	Lihat album yang dibagikan kepada mereka
 bdxekznc	Ditugaskan kepada
 ben3ibh3	Dipulihkan {single, select, yes {"{name}" ke {folder}} other {{count, plural, other {# item}}}}
@@ -1418,6 +1422,7 @@ dwpbydne	Tidak ada catatan yang disematkan
 dwvkhdzt	Lokasi
 dww6ord4	Teks catatan saat ini juga disimpan sebagai versi.
 dxfsmzjn	Berhenti membagikan kepada {name}
+dxr564g5	Langkah
 dxx34izb	Telepon sama
 dxyeiebf	Nama Daftar
 dy4w5jrv	{n, plural, other {pengingat jatuh tempo}}
@@ -1435,6 +1440,7 @@ e47g7e32	Kembalikan ke Camera Uploads
 e4tyxv35	{n, plural, other {# label disimpan untuk nanti: terapkan dari tinjauan}}
 e4ywv46i	Tambahkan akun CardDAV di pengaturan Contacts atau Accounts di ponsel atau komputer Anda, dengan alamat ini dan nama pengguna Anda. Untuk kata sandi, buat kata sandi aplikasi di OwnWing (Masuk & keamanan, Kata sandi aplikasi) untuk Contacts.
 e57un7mr	Dibuka di sini, dalam aplikasi
+e5vdc7mu	Tidak dapat dikirim: {why}
 e5wbno35	{page} · OwnWing
 e6by5ti4	Berkas ini tidak dapat dibaca: {reason}
 e6n5lxyy	1 minggu sebelumnya
@@ -1984,6 +1990,7 @@ i5qswmlv	iris
 i6jhzmcc	Pencadangan mengalami masalah
 i7e3t2ew	Catatan ini tidak ada di sini, atau tidak dibagikan kepada Anda.
 i7ne4vih	Tampilan kisi
+i7t3z2m7	Lemak tubuh
 iamv3r4h	Aktifkan pemberitahuan di iPhone ini?
 iao4djk4	Versi sebelumnya
 ibe6yl2d	Ini tidak lagi dibagikan kepada Anda
@@ -2234,6 +2241,7 @@ jypmp4un	Sepanjang hari
 jyputkoi	Acara
 jysq2xdy	Keluar akan menghapus folder OwnWing dari PC ini. File Anda tetap ada di OwnWing.
 jyt5oom4	Tidak di Beranda, Kenangan, dan tautan bagikan. Ketuk untuk membatalkan.
+jzbr225u	iPhone ini terkunci. Data dikirim saat Anda membuka OwnWing berikutnya.
 jzj4f6df	Lupakan iPhone ini di OwnWing Photos?
 jzkfsyhr	Unit
 jznzkxwa	2FA, dua faktor, autentikator, kode sekali pakai, OTP, verifikasi
@@ -2316,6 +2324,7 @@ kjeqau7x	Jeda akun {name}?
 kjhjw2jx	Server ini
 kjovyifz	{count, plural, other {Item ini keluar dari pustaka dan folder-nya di server Anda. File disimpan di Sampah Photos selama {days}, lalu dihapus permanen.}}
 kjqd7r6q	Aktifkan pencadangan
+kjqzqc2w	{app} membaca: {kinds}.
 kky3su2r	Dibuka dengan {unlock}
 kl5kssrm	Folder yang hanya terbuka setelah {biometry}, selama sepuluh menit. Kunci, bukan enkripsi.
 klbhrfrm	Tautan hanya terbuka di rumah dan di tailnet Anda, tidak pernah dari internet.
@@ -2381,6 +2390,7 @@ kvmeikkq	Dilewati oleh Anda
 kvolcmhq	Jika port situs itu dipublikasikan di server, situs tetap menjawab langsung di sana; OwnWing hanya melindungi alamatnya.
 kvq5ktlx	Bangun ulang indeks
 kw5wzmlj	Keluarga
+kweyispl	Kesehatan
 kwkdraq4	{actor} menghapus rahasia klien untuk {app}
 kwwyn7pt	Hapus Situs
 kxoyvgxt	{kind} · {n, plural, other {# perangkat masuk}}
@@ -2418,7 +2428,9 @@ l7hfh4p4	Aplikasi dan data sendiri, dan mengelola orang.
 l7llduyx	{used} dari {quota}
 l7qlz526	Memeriksa isi iPhone ini
 lak6fpbu	Hapus situs
+lapfkikq	Apple Health belum punya data untuk dikirim, atau OwnWing tidak diizinkan membacanya.
 lbau52d7	Hanya di iCloud
+lbqhrnap	Total harian dikirim dari iPhone ini ke aplikasi di server Anda sendiri, saat OwnWing dibuka dan sesekali di latar belakang. Untuk mengizinkan atau menolak satu jenis, buka aplikasi Kesehatan, ketuk foto Anda, lalu Aplikasi.
 lc7adzaj	Hanya situs yang dilindungi yang dapat dihapus; nonaktifkan aplikasi saja.
 lccjftek	{actor} menghapus situs terlindungi {host}
 lcfnep72	Setiap hari dipimpin oleh foto terbaiknya
@@ -3000,6 +3012,7 @@ ph5hzowx	Keluarkan dari semua sekarang
 phng2f5p	{restored, plural, other {# item}} dikembalikan
 pi2invmw	Ruang yang digunakan Photos
 picaqo5p	Pengaturan…
+piknliux	Apple Health, kalori, energi terbakar, langkah, latihan, berat, aktivitas, jam tangan, kebugaran
 piokj33v	Prancis
 pipsva5m	Favorit
 pj6bsogu	Agen ini terhubung ke akun orang lain. Hubungkan kembali dari komputer Anda sendiri.
@@ -3135,6 +3148,7 @@ qgfodnzq	Hanya pemiliknya yang bisa membagikannya.
 qgmo7l7f	Pilih satu emoji.
 qgyptpdu	Salin ke {folder}
 qhaasuit	Catatan di folder itu ada di sampah
+qhjh55wv	Berat
 qi2blwuu	{count, plural, other {# berkas}} ditambahkan ke {folder}
 qi7rzfyv	Buka dengan OwnWing
 qihdr2yu	Menghubungkan ke {app}…
@@ -3241,6 +3255,7 @@ rb4skebz	Orang dalam grup…
 rbbazfcn	Tautan Masuk Baru…
 rbe3kp5f	Kunci sandi tidak ditemukan.
 rbi2vj6q	Gabungkan
+rbpi6sf5	Sinkronkan sekarang
 rbzzi6yw	Semua orang di keluarga sudah melihat isi Keluarga.
 rc54yztx	Setiap hari kerja
 rceqnglh	Hari Santo Stefanus
@@ -3610,6 +3625,7 @@ tzof4q27	Server Anda tidak menerima berkas yang diterimanya. Versi asli, tanpa s
 tzqzx73n	Tambahkan ke favorit
 tzvnnwzb	Pintar
 u26urhmv	Lupakan
+u2ja2unt	Hubungkan {app} ke Apple Health?
 u2ksbmqj	sebuah kunci sandi
 u2oe33hb	Penyimpanan
 u2r2bnl7	Ini ada di iPhone Anda tetapi tidak lagi di OwnWing Photos: di tempat sampah OwnWing Photos, atau sudah dihapus. Membebaskan ruang tidak menyentuhnya.
@@ -3686,6 +3702,7 @@ ulcrgcwa	Peta, {n, plural, other {# tempat}}
 uljilm2s	Tolak
 ulozzo3q	Mengekspor…
 um4fk22x	Label itu keluar dari kontaknya. Kontaknya tetap.
+umh2ttrl	Energi aktif
 uml47loo	Tidak lagi pribadi
 umoe4b4d	{method, select, bio {{actor} mengonfirmasi dengan masuk cepat di ponsel} other {{actor} mengonfirmasi dengan kode sandi di ponsel}}
 umohmnil	Rincian (I)
@@ -4091,6 +4108,7 @@ xj5pbnye	Sidik jari
 xjdyrmrg	hijau
 xk2ihfst	{name} adalah pustaka Photos: isinya dapat berubah, folder mempertahankan nama dan lokasinya.
 xk7j3wuf	Waktu mulai
+xkekukhe	Terakhir dikirim
 xkjezkrk	{count, plural, other {Kembalikan # item}}
 xkw564h3	Jenis
 xkzi2fot	OwnWing juga muncul di pemilih berkas aplikasi lain, dan “Simpan ke OwnWing” ada di lembar berbagi.

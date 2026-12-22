@@ -99,6 +99,7 @@
 2o2jjk57	打開編輯器後所做的編輯都會被捨棄。照片將保持原狀。
 2oddrrbs	找不到此網站。
 2oerl4zc	你暫時沒有雲端硬碟，{name}
+2ok6ihsn	資料會從這部 iPhone 直接傳到你自己伺服器上的 {app}。OwnWing 只會讀取，從不更改你的健康資料。
 2oppmbbe	中斷 {agent} 的連線
 2ordvpgf	從圖庫選擇
 2ork2eyx	正在上傳
@@ -589,6 +590,7 @@
 632grd7s	傳送
 63b3quai	生日蛋糕
 63dy4biq	搜尋雲端硬碟中的所有名稱，以及文件內的文字。
+63pefaoi	體能訓練
 63ql5iuo	在 {device} 上建立 · 只保留在該裝置上
 63vc55hw	瀏覽器中的 OwnWing
 644vz6xy	你的 OwnWing 帳號
@@ -817,6 +819,7 @@
 7lbbx5bw	只貼到你剛才自己啟動的代理程式中。
 7mit23oz	傳送檔案給 {owner}
 7mpmfrrp	這裡沒有代碼。請從代理程式重新開始登入。
+7nbx4mka	{app} 回應：{status}。
 7nhxkc6n	更改 OwnWing 密碼
 7nvr5h43	刪除
 7ojuutsq	暫時沒有帶地點的照片
@@ -1060,6 +1063,7 @@ bc6rroo6	已關閉的 App 不會傳送任何通知。之前已傳送的通知會
 bco3hgac	顯示你的檔案可以放在哪裡，以及空間用在哪裡。在你確認前，不會移動任何東西。
 bcvjr4pk	資料夾的共享設定會套用至其中的每則備忘錄。
 bcyede2x	你
+bdibxewy	靜止能量
 bdkngms5	查看與其分享的相簿
 bdxekznc	指派給
 ben3ibh3	已還原{single, select, yes {「{name}」到 {folder}} other {{count, plural, other {# 個項目}}}}
@@ -1418,6 +1422,7 @@ dwpbydne	沒有釘選的備忘錄
 dwvkhdzt	位置
 dww6ord4	備忘錄目前的內容也會保存為一個版本。
 dxfsmzjn	停止與 {name} 分享
+dxr564g5	步數
 dxx34izb	相同電話
 dxyeiebf	清單名稱
 dy4w5jrv	{n, plural, other {到期提醒}}
@@ -1435,6 +1440,7 @@ e47g7e32	放回相機上傳
 e4tyxv35	{n, plural, other {# 個標籤稍後保留：請在檢視中套用}}
 e4ywv46i	請在手機或電腦的「聯絡人」或「帳號」設定中，以此地址與你的使用者名稱新增 CardDAV 帳號。密碼請在 OwnWing（登入與安全性、應用程式密碼）中為「聯絡人」建立應用程式密碼。
 e57un7mr	在此應用程式內開啟
+e5vdc7mu	無法傳送：{why}
 e5wbno35	{page} · OwnWing
 e6by5ti4	無法讀取此檔案：{reason}
 e6n5lxyy	1 週前
@@ -1984,6 +1990,7 @@ i5qswmlv	虹膜
 i6jhzmcc	備份時發生問題
 i7e3t2ew	此筆記不在此處，或沒有與你分享。
 i7ne4vih	方格檢視
+i7t3z2m7	體脂肪
 iamv3r4h	要在這部 iPhone 接收通知嗎？
 iao4djk4	舊版本
 ibe6yl2d	此項目已不再與你分享
@@ -2234,6 +2241,7 @@ jypmp4un	全天
 jyputkoi	活動
 jysq2xdy	登出會從這台電腦移除 OwnWing 資料夾，你的檔案仍會保留在 OwnWing 中。
 jyt5oom4	已從首頁、回憶和分享連結中隱藏。輕觸即可復原。
+jzbr225u	這部 iPhone 當時已鎖定。下次開啟 OwnWing 時才會傳送。
 jzj4f6df	要在 OwnWing Photos 中忘記此 iPhone 嗎？
 jzkfsyhr	單位
 jznzkxwa	2FA、雙重驗證、驗證器、一次性驗證碼、OTP、驗證
@@ -2316,6 +2324,7 @@ kjeqau7x	要暫停 {name} 的帳號嗎？
 kjhjw2jx	此伺服器
 kjovyifz	{count, plural, other {它們會離開你伺服器上的圖庫及其資料夾。照片會保留在 Photos 垃圾桶中 {days}，之後永久刪除。}}
 kjqd7r6q	開啟備份
+kjqzqc2w	{app} 讀取：{kinds}。
 kky3su2r	以 {unlock} 開啟
 kl5kssrm	只有通過{biometry}後才會打開的資料夾，有效十分鐘。此為鎖定，並非加密。
 klbhrfrm	連結只會在家中及你的 tailnet 中開啟，不會從網際網路開啟。
@@ -2381,6 +2390,7 @@ kvmeikkq	已由你略過
 kvolcmhq	如果該網站自己的連接埠已在伺服器上公開，仍可直接在該處存取；OwnWing 只保護其位址。
 kvq5ktlx	重建索引
 kw5wzmlj	家人
+kweyispl	健康狀態
 kwkdraq4	{actor} 移除了 {app} 的用戶端密鑰
 kwwyn7pt	移除網站
 kxoyvgxt	{kind} · {n, plural, other {# 部已登入裝置}}
@@ -2418,7 +2428,9 @@ l7hfh4p4	其本人的應用程式和資料，並可管理其他人。
 l7llduyx	已用 {used}，共 {quota}
 l7qlz526	正在檢查此 iPhone 上的內容
 lak6fpbu	移除網站
+lapfkikq	Apple 健康目前沒有可傳送的資料，或 OwnWing 未獲允許讀取。
 lbau52d7	只存在於 iCloud
+lbqhrnap	每天的總計會在 OwnWing 開啟時，以及在背景不時從這部 iPhone 傳到你自己伺服器上的 App。要允許或拒絕某一類資料，請打開「健康」App，點選你的大頭照，再點選「App」。
 lc7adzaj	只能移除受保護的網站；請改為關閉應用程式。
 lccjftek	{actor} 移除了受保護的網站 {host}
 lcfnep72	每天以當天最佳照片開場
@@ -3000,6 +3012,7 @@ ph5hzowx	立即在所有地方登出
 phng2f5p	已還原{restored, plural, other {# 個項目}}
 pi2invmw	Photos 使用的空間
 picaqo5p	設定…
+piknliux	Apple 健康, 卡路里, 消耗能量, 步數, 體能訓練, 體重, 活動, 手錶, 健身
 piokj33v	法國
 pipsva5m	最愛
 pj6bsogu	此代理程式已連接到其他人的帳號。請從你自己的電腦重新連接。
@@ -3135,6 +3148,7 @@ qgfodnzq	只有其擁有者可以分享它。
 qgmo7l7f	請選擇單一表情符號。
 qgyptpdu	複製到 {folder}
 qhaasuit	此資料夾中的備忘錄已在垃圾桶中
+qhjh55wv	體重
 qi2blwuu	已將{count, plural, other {# 個檔案}}新增到 {folder}
 qi7rzfyv	以 OwnWing 開啟
 qihdr2yu	正在連接 {app}…
@@ -3241,6 +3255,7 @@ rb4skebz	群組中的人…
 rbbazfcn	新增登入連結…
 rbe3kp5f	沒有此密碼金鑰。
 rbi2vj6q	合併
+rbpi6sf5	立即同步
 rbzzi6yw	家庭中的所有人已可看到「家庭」內的內容。
 rc54yztx	每個平日
 rceqnglh	聖司提反節
@@ -3610,6 +3625,7 @@ tzof4q27	你的伺服器未接受所收到的檔案。不含 iPhone 編輯的原
 tzqzx73n	加入最愛
 tzvnnwzb	智慧
 u26urhmv	忘記
+u2ja2unt	將 {app} 連接至 Apple 健康？
 u2ksbmqj	一個密碼金鑰
 u2oe33hb	儲存空間
 u2r2bnl7	這些項目仍在你的 iPhone 上，但已不在 OwnWing Photos 中：位於 OwnWing Photos 垃圾桶，或已刪除。「釋放空間」不會處理這些項目。
@@ -3686,6 +3702,7 @@ ulcrgcwa	地圖，{n, plural, other {# 個地點}}
 uljilm2s	拒絕
 ulozzo3q	正在匯出…
 um4fk22x	此標籤會從其聯絡人中移除，聯絡人本身保留。
+umh2ttrl	活動能量
 uml47loo	已取消私人
 umoe4b4d	{method, select, bio {{actor} 已在手機上以快速登入確認} other {{actor} 已在手機上以密碼確認}}
 umohmnil	詳細資料（I）
@@ -4091,6 +4108,7 @@ xj5pbnye	指紋
 xjdyrmrg	綠色
 xk2ihfst	{name} 是 Photos 圖庫：內容可能會改變，但資料夾會保留其名稱和位置。
 xk7j3wuf	開始時間
+xkekukhe	上次傳送
 xkjezkrk	{count, plural, other {還原 # 個項目}}
 xkw564h3	類型
 xkzi2fot	OwnWing 也會出現在其他應用程式的檔案選擇器中，而「儲存至 OwnWing」則位於分享表單中。

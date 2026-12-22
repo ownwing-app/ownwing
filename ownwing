@@ -985,10 +985,17 @@ manifest_problems() {
     need(.search // {}; type == "object" and (keys - ["path"] | length == 0) and ((.path // "/api/search") | type == "string" and test("^/[A-Za-z0-9._~!$&'"'"'()*+,;=:@%/-]*$")); "search: an object with an optional path, e.g. {\"path\": \"/api/search\"}"),
     need(.ui // {"entry": "/"}; type == "object" and (keys - ["entry", "accessory", "live"] | length == 0) and all(.entry, (.accessory // "/"), (.live // "/"); type == "string" and test("^/[A-Za-z0-9._~!$&'"'"'()*+,;=:@%/-]*$")); "ui: an object with the path of its first screen and, optionally, of its accessory and its live document, e.g. {\"entry\": \"/api/ui/home\", \"accessory\": \"/api/ui/accessory\", \"live\": \"/api/live\"}"),
     need(.notifications // {"kinds": {"x": "x"}}; type == "object" and (keys - ["kinds"] | length == 0) and (.kinds | type == "object" and length >= 1 and length <= 32 and all(to_entries[]; (.key | test("^[a-z0-9][a-z0-9._-]{0,39}$")) and (.value | type == "string" and length >= 1 and length <= 120))); "notifications: {\"kinds\": {\"<kind>\": \"<when it is sent>\"}}, 1-32 kinds, each lowercase a-z, 0-9, . _ and - (up to 40), said in 1-120 characters"),
+    need(.health // {"path": "/", "read": ["steps"]}; type == "object" and (keys - ["path", "read"] | length == 0) and (.path | type == "string" and test("^/[A-Za-z0-9._~!$&'"'"'()*+,;=:@%/-]*$")) and (.read | type == "array" and length >= 1 and (unique | length) == length and all(.[]; IN("activeEnergy", "restingEnergy", "steps", "workouts", "weight", "bodyFat"))); "health: {\"path\": \"/api/health\", \"read\": [\"activeEnergy\", \"steps\"]}, from activeEnergy, restingEnergy, steps, workouts, weight, bodyFat"),
+    need((has("health") | not) or has("ui"); . == true; "health: needs ui (the phones send it for the extensions they draw)"),
     need(.backup // {}; type == "object" and ((has("service") | not) or (.service | type == "string" and test("^[a-z0-9][a-z0-9_.-]*$"))); "backup.service: one of its compose services"),
     need(.backup // {"service": "x", "dump": "x", "restore": "x"}; (.service | type == "string") and (.dump | type == "string" and length > 0) and (.restore | type == "string" and length > 0); "backup: a service, a dump and a restore command"),
     need(.backup.skip // []; type == "array" and all(.[]; type == "string" and test("^[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$") and (split("/") | index("..") | not)); "backup.skip: folders inside its data folder")
   ' "$1" 2>/dev/null || echo "not valid JSON"
+}
+
+# what an extension reads of a person's health data, once they agree on their phone; nothing: no line
+ext_health() { # ext_health <manifest>
+  jq -r '.health.read // [] | map({activeEnergy: "active energy", restingEnergy: "resting energy", steps: "steps", workouts: "workouts", weight: "weight", bodyFat: "body fat"}[.]) | if length > 0 then "  health data: \(join(", "))" else empty end' "$1" 2>/dev/null
 }
 
 # what an extension's compose file asks of this machine, in plain words: every way it reaches the
@@ -1227,6 +1234,8 @@ ext_review() { # ext_review <old dir> <new dir>
     title "What it asks of this machine changed (- before, + now)"
     diff <(printf '%s\n' "$a") <(printf '%s\n' "$b") | sed -n 's/^< /  - /p;s/^> /  + /p'
   fi
+  a=$(ext_health "$1/ownwing-extension.json"); b=$(ext_health "$2/ownwing-extension.json")
+  [ "$a" = "$b" ] || { title "What it asks of each person's phone changed"; printf '  - %s\n  + %s\n' "${a:-  nothing}" "${b:-  nothing}"; }
   a=$(jq -c '[(.auth.roles // {} | keys), (.settings // [] | map(.env))]' "$1/ownwing-extension.json")
   b=$(jq -c '[(.auth.roles // {} | keys), (.settings // [] | map(.env))]' "$2/ownwing-extension.json")
   [ "$a" = "$b" ] || printf '  roles and settings (before): %s\n  roles and settings (now):    %s\n' "$a" "$b"
@@ -1667,6 +1676,8 @@ ext_add() {
   printf '  at %s, signing in with OwnWing; roles: %s\n' "$(url_of "$id" "$(jq -r .host "$dir/ownwing-extension.json")")" "$(jq -r '.auth.roles | keys | join(", ")' "$dir/ownwing-extension.json")"
   title "What it asks of this machine"
   ext_asks "$dir/compose.yaml"
+  p=$(ext_health "$dir/ownwing-extension.json")
+  [ -z "$p" ] || { title "What it asks of each person's phone (they say yes or no there)"; printf '%s\n' "$p"; }
   p=$(jq -r '.settings // [] | .[] | "  \(.env)\(if .optional then "" else " (required)" end): \(.label)"' "$dir/ownwing-extension.json")
   [ -z "$p" ] || { title "Its settings (in .env)"; printf '%s\n' "$p"; }
   if [ -z "$yes" ]; then

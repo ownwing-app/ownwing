@@ -99,6 +99,7 @@
 2o2jjk57	Editorea ireki zenetik egindako aldaketak galtzen dira. Argazkia zehazki bere horretan geratzen da.
 2oddrrbs	Ez dago webgune hori.
 2oerl4zc	Oraindik ez duzu unitaterik, {name}
+2ok6ihsn	Gailu honetako iPhonetik zuzenean {app}-era doa, zure zerbitzarian. OwnWingek irakurtzen besterik ez du egiten: ez du inoiz aldatzen zure osasun-datuak.
 2oppmbbe	Deskonektatu {agent}
 2ordvpgf	Aukeratu liburutegitik
 2ork2eyx	Igotzen orain
@@ -589,6 +590,7 @@
 632grd7s	Bidali
 63b3quai	Urtebetetze-tarta
 63dy4biq	Bilatu zure unitateko izen guztiak eta dokumentuen barruko hitzak.
+63pefaoi	Entrenamenduak
 63ql5iuo	{device}-n egina · gailu horretan geratzen da
 63vc55hw	OwnWing zure arakatzailean
 644vz6xy	Zure OwnWing kontua
@@ -817,6 +819,7 @@
 7lbbx5bw	Itsatsi agente bakarrik, zuk orain berehala abiarazi duzuna.
 7mit23oz	Bidali fitxategiak {owner}-ri
 7mpmfrrp	Hemen ez dago kodeik. Hasi saioa berriro agentetik.
+7nbx4mka	{app}-ek {status} erantzun du.
 7nhxkc6n	Aldatu OwnWing pasahitza
 7nvr5h43	Ezabatu
 7ojuutsq	Oraindik ez dago lekua duen argazkirik
@@ -1060,6 +1063,7 @@ bc6rroo6	Desaktibatutako aplikazio batek ez dizu ezer bidaltzen. Lehen bidali ze
 bco3hgac	Non joan litezkeen zure fitxategiak eta non doan zure tokia. Ezer ez da mugitzen esaten duzun arte.
 bcvjr4pk	Karpeta baten partekatzeak bertan dauden ohar guztiak hartzen ditu.
 bcyede2x	Zu
+bdibxewy	Atseden-energia
 bdkngms5	Haiekin partekatutako albumak ikustea
 bdxekznc	Esleituta
 ben3ibh3	Berreskuratuta: {single, select, yes {"{name}" {folder} karpetara} other {{count, plural, one {# elementu} other {# elementu}}}}
@@ -1418,6 +1422,7 @@ dwpbydne	Finkatutako oharrik ez
 dwvkhdzt	Non
 dww6ord4	Oharraren uneko testua bertsio gisa ere gordetzen da.
 dxfsmzjn	Utzi {name}-rekin partekatzeari
+dxr564g5	Urratsak
 dxx34izb	Telefono bera
 dxyeiebf	Zerrendaren izena
 dy4w5jrv	{n, plural, one {epean dagoen oroigarria} other {epean dauden oroigarriak}}
@@ -1435,6 +1440,7 @@ e47g7e32	Itzuli Kamera-igoeretara
 e4tyxv35	{n, plural, one {# etiketa gorde da geroagorako: aplikatu berrikuspenetik} other {# etiketa gorde dira geroagorako: aplikatu berrikuspenetik}}
 e4ywv46i	Gehitu CardDAV kontu bat telefonoaren edo ordenagailuaren Kontaktuak edo Kontuak ezarpenetan, helbide honekin eta zure erabiltzaile-izenarekin. Pasahitzerako, egin aplikazio-pasahitz bat OwnWingen (Sarrera eta segurtasuna, Aplikazio-pasahitzak) Kontaktuentzat.
 e57un7mr	Hemen irekitzen da, aplikazioan
+e5vdc7mu	Ezin izan da bidali: {why}
 e5wbno35	{page} · OwnWing
 e6by5ti4	Fitxategi hau ezin izan da irakurri: {reason}
 e6n5lxyy	Aste 1 lehenago
@@ -1984,6 +1990,7 @@ i5qswmlv	iris
 i6jhzmcc	Arazo bat izan da babeskopiarekin
 i7e3t2ew	Ohar hau ez dago hemen, edo ez da zurekin partekatzen.
 i7ne4vih	Sareta ikuspegia
+i7t3z2m7	Gorputz-koipea
 iamv3r4h	Alertak jaso nahi dituzu iPhone honetan?
 iao4djk4	Aurreko bertsioak
 ibe6yl2d	Hau ez da jada zurekin partekatzen
@@ -2234,6 +2241,7 @@ jypmp4un	Egun osoa
 jyputkoi	Gertaera
 jysq2xdy	Saioa ixteak OwnWing karpeta kentzen du PC honetatik. Zure fitxategiak OwnWing-en geratzen dira.
 jyt5oom4	Hasierako orritik, Oroitzapenetatik eta partekatze-estekatik kanpo. Sakatu desegiteko.
+jzbr225u	iPhone hau blokeatuta zegoen. Hurrengo aldian OwnWing irekitzen duzunean bidaliko da.
 jzj4f6df	iPhone hau OwnWing Photos-en ahaztu?
 jzkfsyhr	Unitatea
 jznzkxwa	2FA, bi faktore, autentifikatzailea, behin-behineko kodea, OTP, egiaztapena
@@ -2316,6 +2324,7 @@ kjeqau7x	{name}-ren kontua eten?
 kjhjw2jx	Zerbitzari hau
 kjovyifz	{count, plural, one {Liburutegitik eta zure zerbitzariko karpetatik irteten da. Fitxategia Photos-en zakarrontzian mantenduko da {days} egunez, gero betiko ezabatuko da.} other {Liburutegitik eta zure zerbitzariko karpetetatik irteten dira. Fitxategiak Photos-en zakarrontzian mantenduko dira {days} egunez, gero betiko ezabatuko dira.}}
 kjqd7r6q	Aktibatu babeskopia
+kjqzqc2w	{app}-ek irakurtzen du: {kinds}.
 kky3su2r	{unlock}-rekin irekitzen da
 kl5kssrm	Hamar minutuz soilik {biometry} bidez irekitzen den karpeta. Blokeoa, ez zifratzea.
 klbhrfrm	Estekak etxean eta zure tailnet-ean bakarrik irekitzen dira, inoiz ez internetetik.
@@ -2381,6 +2390,7 @@ kvmeikkq	Zuk saltatuta
 kvolcmhq	Gunearen portua zerbitzarian argitaratuta badago, bertan zuzenean erantzuten jarraituko du; OwnWingek bere helbidea bakarrik babesten du.
 kvq5ktlx	Berreraiki indizea
 kw5wzmlj	Familia
+kweyispl	Osasuna
 kwkdraq4	{actor}-ek {app}-ren bezero-sekretua kendu du
 kwwyn7pt	Kendu gunea
 kxoyvgxt	{kind} · {n, plural, one {gailu # saioa hasita} other {# gailu saioa hasita}}
@@ -2418,7 +2428,9 @@ l7hfh4p4	Beren aplikazio eta datu propioak, eta pertsonak kudeatzen dituzte.
 l7llduyx	{used} / {quota}
 l7qlz526	iPhone honetan dagoena egiaztatzen
 lak6fpbu	Kendu webgunea
+lapfkikq	Apple Osasunak ez du oraindik ezer bidaltzeko, edo OwnWingek ez du irakurtzeko baimenik.
 lbau52d7	iCloud-en bakarrik
+lbqhrnap	Egun bakoitzeko batuketak iPhone honetatik zure zerbitzariko aplikaziora doaz, OwnWing irekitzen denean eta noizbehinka atzealdean. Mota bat baimentzeko edo ukatzeko, ireki Osasuna aplikazioa, sakatu zure argazkia eta gero Aplikazioak.
 lc7adzaj	Babestutako gunea bakarrik kendu daiteke; aplikazioa itzali beharrean.
 lccjftek	{actor}-ek {host} babestutako webgunea kendu du
 lcfnep72	Egun bakoitza bere argazki onenak gidatzen du
@@ -3000,6 +3012,7 @@ ph5hzowx	Atera orain leku guztietatik
 phng2f5p	{restored, plural, one {elementu # berreskuratuta} other {# elementu berreskuratuta}}
 pi2invmw	Photos-ek erabilitako espazioa
 picaqo5p	Ezarpenak…
+piknliux	Apple Osasuna, kaloriak, gastatutako energia, urratsak, entrenamenduak, pisua, jarduera, erlojua, fitness
 piokj33v	Frantzia
 pipsva5m	Gogokoak
 pj6bsogu	Agente hau beste norbaiten kontuarekin konektatuta dago. Konektatu berriro zure ordenagailutik.
@@ -3135,6 +3148,7 @@ qgfodnzq	Jabeak bakarrik partekatu dezake.
 qgmo7l7f	Aukeratu emoji bakar bat.
 qgyptpdu	Kopiatu {folder} karpetara
 qhaasuit	Karpetako oharrak zakarrontzian daude
+qhjh55wv	Pisua
 qi2blwuu	{count, plural, one {fitxategi # gehitu} other {# fitxategi gehitu}} {folder} karpetara
 qi7rzfyv	Ireki OwnWingekin
 qihdr2yu	{app}-era konektatzen…
@@ -3241,6 +3255,7 @@ rb4skebz	Taldeko pertsonak…
 rbbazfcn	Sarrera-esteka berria…
 rbe3kp5f	Ez dago horrelako pasagakorik.
 rbi2vj6q	Batu
+rbpi6sf5	Sinkronizatu orain
 rbzzi6yw	Familiako guztiek jada ikusten dute Familia-n dagoena.
 rc54yztx	Astegun laborable guztietan
 rceqnglh	Done Estebanen eguna
@@ -3610,6 +3625,7 @@ tzof4q27	Zure zerbitzariak jasotako fitxategia ez du onartu. Jatorrizkoak, iPhon
 tzqzx73n	Gehitu gogokoetara
 tzvnnwzb	Adimendun
 u26urhmv	Ahaztu
+u2ja2unt	{app} Apple Osasunarekin konektatu?
 u2ksbmqj	pasa-gako bat
 u2oe33hb	Biltegiratzea
 u2r2bnl7	iPhone-n daude, baina OwnWing Photos-en ez: OwnWing Photos-en zakarrontzian daude, edo ezabatuta. Lekua askatzeak ez ditu ukitzen.
@@ -3686,6 +3702,7 @@ ulcrgcwa	Mapa, {n, plural, one {# leku} other {# leku}}
 uljilm2s	Ukatu
 ulozzo3q	Esportatzen…
 um4fk22x	Etiketa haren kontaktuetatik kenduko da. Kontaktuak gelditu egiten dira.
+umh2ttrl	Energia aktiboa
 uml47loo	Ez da jada pribatua
 umoe4b4d	{method, select, bio {{actor}-k saio-hasiera azkarrarekin berretsi zuen telefono batean} other {{actor}-k sarbide-kodearekin berretsi zuen telefono batean}}
 umohmnil	Xehetasunak (I)
@@ -4091,6 +4108,7 @@ xj5pbnye	Hatz-marka
 xjdyrmrg	berdea
 xk2ihfst	{name} Photos liburutegia da: barruko edukia alda daiteke; karpetak bere izena eta lekua mantentzen ditu.
 xk7j3wuf	Hasiera ordua
+xkekukhe	Azkenekoz bidalia
 xkjezkrk	{count, plural, one {Berreskuratu # elementu} other {Berreskuratu # elementu}}
 xkw564h3	Mota
 xkzi2fot	OwnWing beste aplikazioen fitxategi-hautatzaileetan ere agertzen da, eta partekatzeko orrian "Gorde OwnWingen" dago.

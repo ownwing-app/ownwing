@@ -99,6 +99,7 @@
 2o2jjk57	De bewerkingen die je hebt gedaan sinds je de editor opende, vervallen. De foto blijft precies zoals hij is.
 2oddrrbs	Geen zo'n site.
 2oerl4zc	Nog geen schijf voor jou, {name}
+2ok6ihsn	Het gaat van deze iPhone rechtstreeks naar {app} op je eigen server. OwnWing leest alleen: het wijzigt je gezondheidsgegevens nooit.
 2oppmbbe	{agent} verbreken
 2ordvpgf	Kies uit bibliotheek
 2ork2eyx	Wordt nu geüpload
@@ -589,6 +590,7 @@
 632grd7s	Verzenden
 63b3quai	Verjaardagstaart
 63dy4biq	Zoek elke naam op je drive en de woorden in je documenten.
+63pefaoi	Trainingen
 63ql5iuo	Gemaakt op {device} · blijft op dat apparaat
 63vc55hw	OwnWing in je browser
 644vz6xy	Je OwnWing-account
@@ -817,6 +819,7 @@
 7lbbx5bw	Plak hem alleen in een agent die je zelf zojuist hebt gestart.
 7mit23oz	Bestanden naar {owner} sturen
 7mpmfrrp	Er staat hier geen code. Start de aanmelding opnieuw vanuit de agent.
+7nbx4mka	{app} antwoordde {status}.
 7nhxkc6n	OwnWing-toegangscode wijzigen
 7nvr5h43	Verwijderen
 7ojuutsq	Nog geen foto's met een plaats
@@ -1060,6 +1063,7 @@ bc6rroo6	Een app die uit staat, stuurt je niets. Wat die eerder stuurde, blijft 
 bco3hgac	Waar je bestanden naartoe zouden kunnen en waar je ruimte naartoe gaat. Er wordt niets verplaatst tot je het zegt.
 bcvjr4pk	Het delen van een map geldt voor elke notitie erin.
 bcyede2x	Jij
+bdibxewy	Rustenergie
 bdkngms5	Albums zien die met hen zijn gedeeld
 bdxekznc	Toegewezen aan
 ben3ibh3	{single, select, yes {"{name}" hersteld naar {folder}} other {{count, plural, one {# item} other {# items}} hersteld}}
@@ -1418,6 +1422,7 @@ dwpbydne	Geen vastgezette notities
 dwvkhdzt	Waar
 dww6ord4	De tekst van de notitie nu wordt ook als versie bewaard.
 dxfsmzjn	Delen met {name} stoppen
+dxr564g5	Stappen
 dxx34izb	Zelfde telefoon
 dxyeiebf	Lijstnaam
 dy4w5jrv	{n, plural, one {herinnering vandaag} other {herinneringen vandaag}}
@@ -1435,6 +1440,7 @@ e47g7e32	Terugzetten in Camera-uploads
 e4tyxv35	{n, plural, one {# label bewaard voor later: pas hem toe vanuit het overzicht} other {# labels bewaard voor later: pas ze toe vanuit het overzicht}}
 e4ywv46i	Voeg een CardDAV-account toe in de Contacts- of Accounts-instellingen van je telefoon of computer, met dit adres en je gebruikersnaam. Maak voor het wachtwoord een app-wachtwoord in OwnWing (Aanmelding en beveiliging, App-wachtwoorden) voor Contacts.
 e57un7mr	Opent hier, in de app
+e5vdc7mu	Het kon niet worden verstuurd: {why}
 e5wbno35	{page} · OwnWing
 e6by5ti4	Dit bestand kon niet gelezen worden: {reason}
 e6n5lxyy	1 week ervoor
@@ -1984,6 +1990,7 @@ i5qswmlv	iris
 i6jhzmcc	Back-up liep op een probleem
 i7e3t2ew	Deze notitie is hier niet, of hij is niet met jou gedeeld.
 i7ne4vih	Rasterweergave
+i7t3z2m7	Lichaamsvet
 iamv3r4h	Meldingen ontvangen op deze iPhone?
 iao4djk4	Eerdere versies
 ibe6yl2d	Dit is niet meer met je gedeeld
@@ -2234,6 +2241,7 @@ jypmp4un	Hele dag
 jyputkoi	Gebeurtenis
 jysq2xdy	Afmelden verwijdert de OwnWing-map van deze pc. Je bestanden blijven in OwnWing.
 jyt5oom4	Uit Home, Herinneringen en deellinks. Tik om ongedaan te maken.
+jzbr225u	Deze iPhone was vergrendeld. Het gaat de volgende keer dat je OwnWing opent.
 jzj4f6df	Deze iPhone vergeten in OwnWing Photos?
 jzkfsyhr	Eenheid
 jznzkxwa	2FA, tweestapsverificatie, authenticator, eenmalige code, OTP, verificatie
@@ -2316,6 +2324,7 @@ kjeqau7x	Account van {name} pauzeren?
 kjhjw2jx	Deze server
 kjovyifz	{count, plural, one {Hij verdwijnt uit de bibliotheek en zijn map op je server. Het bestand blijft {days} in de prullenbak van Photos staan en wordt daarna definitief verwijderd.} other {Ze verdwijnen uit de bibliotheek en hun mappen op je server. De bestanden blijven {days} in de prullenbak van Photos staan en worden daarna definitief verwijderd.}}
 kjqd7r6q	Zet back-up aan
+kjqzqc2w	{app} leest: {kinds}.
 kky3su2r	Opent met {unlock}
 kl5kssrm	Een map die pas opent na {biometry}, tien minuten lang. Een slot, geen versleuteling.
 klbhrfrm	Links openen alleen thuis en op je tailnet, nooit vanaf internet.
@@ -2381,6 +2390,7 @@ kvmeikkq	Door jou overgeslagen
 kvolcmhq	Als de eigen poort van de site op de server is opengesteld, reageert hij daar nog steeds rechtstreeks; OwnWing bewaakt alleen het adres.
 kvq5ktlx	Index opnieuw opbouwen
 kw5wzmlj	Het gezin
+kweyispl	Gezondheid
 kwkdraq4	{actor} heeft het clientgeheim voor {app} verwijderd
 kwwyn7pt	Site verwijderen
 kxoyvgxt	{kind} · {n, plural, one {# aangemeld apparaat} other {# aangemelde apparaten}}
@@ -2418,7 +2428,9 @@ l7hfh4p4	Hun eigen apps en gegevens, en ze beheren personen.
 l7llduyx	{used} van {quota}
 l7qlz526	Controleren wat er op deze iPhone staat
 lak6fpbu	Site verwijderen
+lapfkikq	Gezondheid heeft nog niets om te versturen, of OwnWing mag het niet lezen.
 lbau52d7	Alleen in iCloud
+lbqhrnap	De totalen per dag gaan van deze iPhone naar de app op je eigen server, wanneer OwnWing opent en af en toe op de achtergrond. Om één soort toe te staan of te weigeren, open je de app Gezondheid, tik op je foto en dan op Apps.
 lc7adzaj	Alleen een beschermde site kan worden verwijderd; zet een app liever uit.
 lccjftek	{actor} heeft de beschermde site {host} verwijderd
 lcfnep72	Elke dag geleid door de beste foto
@@ -3000,6 +3012,7 @@ ph5hzowx	Nu overal afmelden
 phng2f5p	{restored, plural, one {# item} other {# items}} teruggezet
 pi2invmw	Ruimte gebruikt door Photos
 picaqo5p	Instellingen…
+piknliux	Gezondheid, calorieën, verbrande energie, stappen, trainingen, gewicht, activiteit, horloge, fitness
 piokj33v	Frankrijk
 pipsva5m	Favorieten
 pj6bsogu	Deze agent is verbonden met het account van iemand anders. Verbind hem opnieuw vanaf je eigen computer.
@@ -3135,6 +3148,7 @@ qgfodnzq	Alleen de eigenaar kan hem delen.
 qgmo7l7f	Kies één emoji.
 qgyptpdu	Kopiëren naar {folder}
 qhaasuit	De notities van de map staan in de prullenbak
+qhjh55wv	Gewicht
 qi2blwuu	{count, plural, one {# bestand} other {# bestanden}} toegevoegd aan {folder}
 qi7rzfyv	Openen met OwnWing
 qihdr2yu	Verbinden met {app}…
@@ -3241,6 +3255,7 @@ rb4skebz	Personen in de groep…
 rbbazfcn	Nieuwe aanmeldlink…
 rbe3kp5f	Onbekende passkey.
 rbi2vj6q	Samenvoegen
+rbpi6sf5	Nu synchroniseren
 rbzzi6yw	Iedereen in het gezin ziet al wat er in Familie staat.
 rc54yztx	Elke werkdag
 rceqnglh	Sint-Stefanusdag
@@ -3610,6 +3625,7 @@ tzof4q27	Je server heeft het ontvangen bestand niet geaccepteerd. Het origineel,
 tzqzx73n	Toevoegen aan favorieten
 tzvnnwzb	Slim
 u26urhmv	Vergeten
+u2ja2unt	Verbind {app} met Gezondheid?
 u2ksbmqj	een passkey
 u2oe33hb	Opslag
 u2r2bnl7	Deze staan op je iPhone maar niet meer in OwnWing Photos: in de prullenbak van OwnWing Photos, of verwijderd. Vrijmaken van ruimte laat ze met rust.
@@ -3686,6 +3702,7 @@ ulcrgcwa	Kaart, {n, plural, one {# plek} other {# plekken}}
 uljilm2s	Weigeren
 ulozzo3q	Exporteren…
 um4fk22x	Het label verdwijnt uit zijn contacten. De contacten blijven bestaan.
+umh2ttrl	Actieve energie
 uml47loo	Niet langer privé
 umoe4b4d	{method, select, bio {{actor} heeft bevestigd met snelle aanmelding op een telefoon} other {{actor} heeft bevestigd met een toegangscode op een telefoon}}
 umohmnil	Details (I)
@@ -4091,6 +4108,7 @@ xj5pbnye	Vingerafdruk
 xjdyrmrg	groen
 xk2ihfst	{name} is de Photos-bibliotheek: wat erin zit kan veranderen, de map houdt zijn naam en plek.
 xk7j3wuf	Starttijd
+xkekukhe	Laatst verstuurd
 xkjezkrk	{count, plural, one {# item terugzetten} other {# items terugzetten}}
 xkw564h3	Type
 xkzi2fot	OwnWing verschijnt ook in de bestandskiezers van andere apps, en "Opslaan in OwnWing" staat in het deelvenster.

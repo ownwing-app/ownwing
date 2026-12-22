@@ -46,6 +46,26 @@ struct UIChartBlock: View {
         }
     }
 
+    /// A document's days are wall-clock days, held in UTC here: every use of them says so, or a phone west of
+    /// Greenwich would write the day before under them.
+    static let utc: Calendar = { var c = Calendar(identifier: .gregorian); c.timeZone = .gmt; return c }()
+
+    /// The days of the axis when every point is a whole day (not a time), in order; nil otherwise.
+    static func days(_ pts: [Point]) -> [Date]? {
+        var out = Set<Date>()
+        for p in pts {
+            guard case .date? = UIDate.parse(p.x) else { return nil }
+            out.insert(date(p.x))
+        }
+        return out.isEmpty ? nil : out.sorted()
+    }
+
+    /// At most five of them, evenly apart, the last one always there.
+    static func labelled(_ days: [Date]) -> [Date] {
+        let step = max(1, Int((Double(days.count) / 5).rounded(.up)))
+        return stride(from: days.count - 1, through: 0, by: -step).map { days[$0] }.reversed()
+    }
+
     var body: some View {
         let kind = ctx.text(block, "kind") ?? "line"
         if kind == "gauge" { UIGaugeBlock(block: block, ctx: ctx) } else { chart(kind) }
@@ -90,7 +110,7 @@ struct UIChartBlock: View {
                 }
                 .chartForegroundStyleScale(domain: categories, range: colors)
             } else if xType == "date" {
-                cartesian(pts, kind, categories, colors) { Self.date($0.x) }
+                cartesian(pts, kind, categories, colors, days: Self.days(pts)) { Self.date($0.x) }
             } else if xType == "number" {
                 cartesian(pts, kind, categories, colors) { $0.x.number ?? 0 }
             } else {
@@ -103,7 +123,7 @@ struct UIChartBlock: View {
         .frame(height: height)
     }
 
-    @ViewBuilder func cartesian<X: Plottable>(_ pts: [Point], _ kind: String, _ categories: [String], _ colors: [AnyShapeStyle], x: @escaping (Point) -> X) -> some View {
+    @ViewBuilder func cartesian<X: Plottable>(_ pts: [Point], _ kind: String, _ categories: [String], _ colors: [AnyShapeStyle], days: [Date]? = nil, x: @escaping (Point) -> X) -> some View {
         let yOpts = ctx.prop(block, "yFormat").map ?? JSONMap()
         let locale = ctx.screen.env.snapshot.locale
         let stacking: MarkStackingMethod = ctx.bool(block, "stacked", false) ? .standard : .unstacked
@@ -112,8 +132,14 @@ struct UIChartBlock: View {
             let s = p.series.isEmpty ? "·" : p.series
             switch kind {
             case "bar":
-                BarMark(x: .value("X", x(p)), y: .value("Value", p.y), stacking: stacking)
-                    .foregroundStyle(by: .value("Series", s))
+                if days != nil {
+                    // a bar a day wide, less its gap
+                    BarMark(x: .value("X", Self.date(p.x), unit: .day, calendar: Self.utc), y: .value("Value", p.y), width: .ratio(0.7), stacking: stacking)
+                        .foregroundStyle(by: .value("Series", s))
+                } else {
+                    BarMark(x: .value("X", x(p)), y: .value("Value", p.y), stacking: stacking)
+                        .foregroundStyle(by: .value("Series", s))
+                }
             case "area":
                 AreaMark(x: .value("X", x(p)), y: .value("Value", p.y), stacking: stacking)
                     .foregroundStyle(by: .value("Series", s)).opacity(0.35)
@@ -130,6 +156,17 @@ struct UIChartBlock: View {
             AxisMarks { v in
                 AxisGridLine()
                 AxisValueLabel { if let d = v.as(Double.self) { Text(verbatim: UIFormatting.number(d, options: yOpts, locale: locale) ?? "") } }
+            }
+        }
+        .uiIf(days != nil && !ctx.bool(block, "compact", false)) { chart in
+            chart.chartXAxis {
+                // under the middle of its bar, or the point itself
+                AxisMarks(values: Self.labelled(days ?? []).map { kind == "bar" ? $0.addingTimeInterval(43_200) : $0 }) { v in
+                    if kind != "bar" { AxisGridLine() }
+                    AxisValueLabel(anchor: .top) {
+                        if let d = v.as(Date.self) { Text(verbatim: d.formatted(Date.FormatStyle(locale: I18n.locale, timeZone: .gmt).day().month(.abbreviated))) }
+                    }
+                }
             }
         }
         .uiIf(lo != nil || hi != nil) { $0.chartYScale(domain: (lo ?? 0)...(hi ?? max(1, pts.map(\.y).max() ?? 1))) }

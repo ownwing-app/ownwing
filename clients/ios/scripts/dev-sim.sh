@@ -8,7 +8,7 @@
 #   sso|appearance|server|certificate|about> settings/two-step/setup settings/groups/group-<id|first|new>
 #   settings/sso/sso-app-<id> settings/sso/sso-site-<id> settings/sso/sso-app-<id>/sso-role-<id>
 #   settings/end settings/at-<apps|security|people|general|server>
-#   notifications (the inbox) notifications/app-<id> (an app's own place over its module) settings/notifications
+#   notifications (the inbox) notifications/app-<id> (an app's own place over its module) settings/notifications settings/health settings/health/ask
 #   (OWNWING_DEV_ADMIN=1 shows the admin groups; OWNWING_DEV_BACKUP_DEMO=1 signs in to a demo Photos,
 #   no server needed); <module>/entry-settings opens a module at its own settings
 #   photos/home photos/library photos/memories photos/people photos/more photos/search photos/settings …

@@ -99,6 +99,7 @@
 2o2jjk57	Caitear na heagarthaí a rinne tú ó oscailt an eagarthóra. Fanann an grianghraf díreach mar a bhí.
 2oddrrbs	Níl a leithéid de shuíomh ann.
 2oerl4zc	Níl diosca agat fós, {name}
+2ok6ihsn	Téann sé ón iPhone seo go díreach chuig {app} ar do fhreastalaí féin. Ní léann OwnWing ach: ní athraíonn sé do shonraí sláinte riamh.
 2oppmbbe	Dínasc {agent}
 2ordvpgf	Roghnaigh ón leabharlann
 2ork2eyx	Ag dul suas anois
@@ -589,6 +590,7 @@
 632grd7s	Seol
 63b3quai	Cáca breithlae
 63dy4biq	Cuardaigh gach ainm ar do thiomántán, agus na focail laistigh de do cháipéisí.
+63pefaoi	Cleachtaí
 63ql5iuo	Déanta ar {device} · fanann ar an ngléas sin
 63vc55hw	OwnWing i do bhrabhsálaí
 644vz6xy	Do chuntas OwnWing
@@ -817,6 +819,7 @@
 7lbbx5bw	Greamaigh é in aon ghníomhaire amháin a thosaigh tú féin, díreach anois.
 7mit23oz	Seol comhaid chuig {owner}
 7mpmfrrp	Níl aon chód anseo. Tosaigh an logáil isteach arís ón ngníomhaire.
+7nbx4mka	Fhreagair {app} {status}.
 7nhxkc6n	Athraigh Pasfhocal OwnWing
 7nvr5h43	Scrios
 7ojuutsq	Gan grianghraif le háit fós
@@ -1060,6 +1063,7 @@ bc6rroo6	Ní sheolann aip atá múchta aon rud chugat. Fanann an méid a seoladh
 bco3hgac	Cá bhféadfadh do chuid comhad dul, agus cá dtéann do spás. Ní bhogann aon rud go dtí go ndeirir.
 bcvjr4pk	Sroicheann roinnt fillteáin gach nóta laistigh de.
 bcyede2x	Tusa
+bdibxewy	Fuinneamh scíthe
 bdkngms5	Féach ar albaim roinnte leo
 bdxekznc	Sannta do
 ben3ibh3	Athchóiríodh {single, select, yes {"{name}" go {folder}} other {{count, plural, one {# mhír} two {# mhír} few {# mír} many {# mír} other {# mír}}}}
@@ -1418,6 +1422,7 @@ dwpbydne	Gan nótaí pionnáilte
 dwvkhdzt	Cá
 dww6ord4	Coinnítear téacs an nóta anois mar leagan freisin.
 dxfsmzjn	Stop ag roinnt le {name}
+dxr564g5	Céimeanna
 dxx34izb	Guthán céanna
 dxyeiebf	Ainm an Liosta
 dy4w5jrv	{n, plural, one {meabhrúchán dlite} two {dhá mheabhrúchán dlite} few {meabhrúcháin dlite} many {meabhrúcháin dlite} other {meabhrúcháin dlite}}
@@ -1435,6 +1440,7 @@ e47g7e32	Cuir ar ais in Uaslódálacha Ceamara
 e4tyxv35	{n, plural, one {Coinnítear # lipéad don todhchaí: cuir i bhfeidhm ón athbhreithniú iad} two {Coinnítear # lipéad don todhchaí: cuir i bhfeidhm ón athbhreithniú iad} few {Coinnítear # lipéid don todhchaí: cuir i bhfeidhm ón athbhreithniú iad} many {Coinnítear # lipéad don todhchaí: cuir i bhfeidhm ón athbhreithniú iad} other {Coinnítear # lipéad don todhchaí: cuir i bhfeidhm ón athbhreithniú iad}}
 e4ywv46i	Cuir cuntas CardDAV leis i socruithe Contacts nó Accounts ar do fhón nó ríomhaire, leis an seoladh seo agus le hainm úsáideora. Maidir leis an bpasfhocal, déan pasfhocal aipe in OwnWing (Logáil isteach & slándáil, Pasfhocail aipe) do Contacts.
 e57un7mr	Osclaítear anseo, san aip
+e5vdc7mu	Níorbh fhéidir é a sheoladh: {why}
 e5wbno35	{page} · OwnWing
 e6by5ti4	Níorbh fhéidir an comhad seo a léamh: {reason}
 e6n5lxyy	1 sheachtain roimh
@@ -1984,6 +1990,7 @@ i5qswmlv	iris
 i6jhzmcc	Bhí fadhb ag an gcúltacaíocht
 i7e3t2ew	Níl an nóta seo anseo, nó níl sé roinnte leat.
 i7ne4vih	Radharc greille
+i7t3z2m7	Saill choirp
 iamv3r4h	Fáil fógraí ar an iPhone seo?
 iao4djk4	Leaganacha níos luaithe
 ibe6yl2d	Níl sé seo roinnte leat a thuilleadh
@@ -2234,6 +2241,7 @@ jypmp4un	Lá iomlán
 jyputkoi	Imeacht
 jysq2xdy	Bainfidh logáil amach fillteán OwnWing ón PC seo. Fanfaidh do chomhaid in OwnWing.
 jyt5oom4	As Baile, Cuimhní agus naisc roinnte. Tapáil chun cealú.
+jzbr225u	Bhí an iPhone seo faoi ghlas. Téann sé an chéad uair eile a osclaíonn tú OwnWing.
 jzj4f6df	Dearmad a dhéanamh den iPhone seo in OwnWing Photos?
 jzkfsyhr	Aonad
 jznzkxwa	2FA, dhá fhactar, fíoraitheoir, cód aonuaire, OTP, fíorú
@@ -2316,6 +2324,7 @@ kjeqau7x	Cuirfear cuntas {name} ar sos?
 kjhjw2jx	An freastalaí seo
 kjovyifz	{count, plural, one {Fágann sé an leabharlann agus a fhillteán ar do fhreastalaí. Coimeádtar an comhad i mbruscar Photos ar feadh {days}, agus ansin scriostar go deo é.} two {Fágann an dá cheann an leabharlann agus a bhfillteáin ar do fhreastalaí. Coimeádtar na comhaid i mbruscar Photos ar feadh {days}, agus ansin scriostar go deo iad.} few {Fágann siad an leabharlann agus a bhfillteáin ar do fhreastalaí. Coimeádtar na comhaid i mbruscar Photos ar feadh {days}, agus ansin scriostar go deo iad.} many {Fágann siad an leabharlann agus a bhfillteáin ar do fhreastalaí. Coimeádtar na comhaid i mbruscar Photos ar feadh {days}, agus ansin scriostar go deo iad.} other {Fágann siad an leabharlann agus a bhfillteáin ar do fhreastalaí. Coimeádtar na comhaid i mbruscar Photos ar feadh {days}, agus ansin scriostar go deo iad.}}
 kjqd7r6q	Cas ar an gcúltacaíocht
+kjqzqc2w	Léann {app}: {kinds}.
 kky3su2r	Oscailte le {unlock}
 kl5kssrm	Fillteán a osclaíonn ach tar éis {biometry}, ar feadh deich nóiméad. Glas é, ní criptiú.
 klbhrfrm	Oscailtear Links sa bhaile agus ar do tailnet amháin, riamh ón idirlíon.
@@ -2381,6 +2390,7 @@ kvmeikkq	Scipeáilte agat
 kvolcmhq	Má fhoilsítear port an tsuímh ar an bhfreastalaí, freagraíonn sé ansin go díreach fós; ní chosnaíonn OwnWing ach a seoladh.
 kvq5ktlx	Atógáil an innéacs
 kw5wzmlj	An teaghlach
+kweyispl	Sláinte
 kwkdraq4	Bhain {actor} rún cliant {app} de
 kwwyn7pt	Bain Suíomh
 kxoyvgxt	{kind} · {n, plural, one {# gléas logáilte isteach} two {# ghléas logáilte isteach} few {# gléas logáilte isteach} many {# gléas logáilte isteach} other {# gléas logáilte isteach}}
@@ -2418,7 +2428,9 @@ l7hfh4p4	A bhfeidhmchláir agus a sonraí féin, agus bainistíonn siad daoine.
 l7llduyx	{used} as {quota}
 l7qlz526	Ag seiceáil cad atá ar an iPhone seo
 lak6fpbu	Bain an suíomh
+lapfkikq	Níl aon rud ag Sláinte Apple le seoladh fós, nó níl cead ag OwnWing é a léamh.
 lbau52d7	Ar iCloud amháin
+lbqhrnap	Téann suimeanna gach lae ón iPhone seo chuig an aip ar do fhreastalaí féin, nuair a osclaítear OwnWing agus anois is arís sa chúlra. Chun cineál amháin a cheadú nó a dhiúltú, oscail aip Sláinte, tapáil do phictiúr, ansin Aipeanna.
 lc7adzaj	Ní féidir ach suíomh cosanta a bhaint; cas aip as ina ionad.
 lccjftek	Bhain {actor} an suíomh cosanta {host}
 lcfnep72	Gach lá ar a gceann an grianghraf is fearr
@@ -3000,6 +3012,7 @@ ph5hzowx	Logáil amach i ngach áit anois
 phng2f5p	Tugadh ar ais {restored, plural, one {# mhír} two {# mhír} few {# mír} many {# mír} other {# mír}}
 pi2invmw	Spás a úsáideann Photos
 picaqo5p	Socruithe…
+piknliux	Sláinte Apple, calraí, fuinneamh dóite, céimeanna, cleachtaí, meáchan, gníomhaíocht, faire, fitneas
 piokj33v	An Fhrainc
 pipsva5m	Ceanúlacha
 pj6bsogu	Tá an gníomhaire nasctha le cuntas duine eile. Nasc arís é ó do ríomhaire féin.
@@ -3135,6 +3148,7 @@ qgfodnzq	Ní féidir ach lena úinéir é a roinnt.
 qgmo7l7f	Roghnaigh emoji amháin.
 qgyptpdu	Cóipeáil go {folder}
 qhaasuit	Tá nótaí an fhillteáin sa bhruscar
+qhjh55wv	Meáchan
 qi2blwuu	Cuireadh {count, plural, one {# comhad} two {# chomhad} few {# comhad} many {# comhad} other {# comhad}} le {folder}
 qi7rzfyv	Oscail le OwnWing
 qihdr2yu	Ag ceangal le {app}…
@@ -3241,6 +3255,7 @@ rb4skebz	Daoine sa ghrúpa…
 rbbazfcn	Nasc Logála Isteach Nua…
 rbe3kp5f	Níl eochair phas den sórt sin ann.
 rbi2vj6q	Cumaisc
+rbpi6sf5	Sioncronaigh anois
 rbzzi6yw	Feiceann gach duine sa teaghlach cheana féin cad atá sa Teaghlach.
 rc54yztx	Gach lá oibre
 rceqnglh	Lá Fhéile Stiofáin
@@ -3610,6 +3625,7 @@ tzof4q27	Níor ghlac do fhreastalaí leis an gcomhad a fuair sé. Is minic a éi
 tzqzx73n	Cuir le ceanáin
 tzvnnwzb	Cliste
 u26urhmv	Déan dearmad
+u2ja2unt	Nasc {app} le Sláinte Apple?
 u2ksbmqj	eochair phasfhocail
 u2oe33hb	Stóras
 u2r2bnl7	Tá siad seo ar do iPhone ach níl siad in OwnWing Photos a thuilleadh: i mbruscar OwnWing Photos, nó scriosta. Ní chuireann Saor-spás isteach orthu.
@@ -3686,6 +3702,7 @@ ulcrgcwa	Léarscáil, {n, plural, one {# áit} two {# áit} few {# áiteanna} ma
 uljilm2s	Diúltaigh
 ulozzo3q	Ag easpórtáil…
 um4fk22x	Fágann an lipéad a theagmhálacha. Fanann na teagmhálacha.
+umh2ttrl	Fuinneamh gníomhach
 uml47loo	Níl sé príobháideach a thuilleadh
 umoe4b4d	{method, select, bio {Dhearbhaigh {actor} le logáil isteach thapa ar fhón} other {Dhearbhaigh {actor} le cód pas ar fhón}}
 umohmnil	Sonraí (I)
@@ -4091,6 +4108,7 @@ xj5pbnye	Méarloiceadh
 xjdyrmrg	glas
 xk2ihfst	Is leabharlann Photos é {name}: is féidir an rud atá istigh ann a athrú, coinníonn an fillteán a ainm agus a áit.
 xk7j3wuf	Am tosaithe
+xkekukhe	Seolta go deireanach
 xkjezkrk	{count, plural, one {Tabhair ar ais # mír} two {Tabhair ar ais dhá mhír} few {Tabhair ar ais # mír} many {Tabhair ar ais # mír} other {Tabhair ar ais # mír}}
 xkw564h3	Cineál
 xkzi2fot	Taispeántar OwnWing i roghnóirí comhad aipeanna eile freisin, agus tá “Sábháil chuig OwnWing” sa luaschárta roinnte.

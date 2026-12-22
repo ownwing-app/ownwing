@@ -27,6 +27,8 @@ extension OwnWingID {
         /// an adaptive extension's screens (packages/contracts/ui/README.md): the path of its first one on `url`;
         /// nil when it describes none
         public let ui: AdaptiveUI?
+        /// what it reads of this phone's health data, once the person says yes (packages/contracts/health/README.md)
+        public let health: Health.Request?
 
         /// `ui` on `/api/apps`: `{entry, accessory?, live?}`, the path of the first screen document, of
         /// the accessory drawn on every screen, and of the live document (revision 4: what runs, shown on the Lock
@@ -45,10 +47,11 @@ extension OwnWingID {
             }
         }
 
-        public init(id: String, name: String, url: String, icon: String? = nil, color: String? = nil, mark: String? = nil, core: Bool? = nil, ui: AdaptiveUI? = nil) {
+        public init(id: String, name: String, url: String, icon: String? = nil, color: String? = nil, mark: String? = nil, core: Bool? = nil, ui: AdaptiveUI? = nil, health: Health.Request? = nil) {
             self.id = id; self.name = name; self.url = url; self.icon = icon; self.color = color; self.mark = mark
             self.core = core ?? OwnWingID.isCoreApp(id)
             self.ui = ui
+            self.health = health
         }
 
         public init(from decoder: Decoder) throws {
@@ -61,6 +64,7 @@ extension OwnWingID {
             mark = (try? c.decodeIfPresent(String.self, forKey: .mark)).flatMap { $0.isEmpty ? nil : $0 }
             core = (try? c.decodeIfPresent(Bool.self, forKey: .core)) ?? OwnWingID.isCoreApp(id)
             ui = try? c.decodeIfPresent(AdaptiveUI.self, forKey: .ui)
+            health = try? c.decodeIfPresent(Health.Request.self, forKey: .health)
         }
     }
 

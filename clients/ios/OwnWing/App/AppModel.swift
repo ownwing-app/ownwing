@@ -60,6 +60,8 @@ final class AppModel {
     private(set) var contacts: ContactsModel
     /// OwnWing's notifications: the counts, this device's alerts, the polling (NotificationsCenter.swift).
     let notifications = NotificationsCenter()
+    /// Apple Health for the extensions that read some of it (HealthCenter.swift).
+    let health = HealthCenter()
     /// Each module held through `OwnWingModule`, by id: the core ones that use it (`coreModules`)
     /// and each extension's native module this build holds (clients/ios/OwnWing/App/Extensions.swift).
     private(set) var extensions: [ModuleID: any OwnWingModule] = [:]
@@ -172,6 +174,7 @@ final class AppModel {
         }
         syncFilesProvider()
         notifications.attach(self)
+        health.attach(self)
     }
 
     /// A step-up token for a module's server (packages/contracts/auth § Step-up). Face ID with this

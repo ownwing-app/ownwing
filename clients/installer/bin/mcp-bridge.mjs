@@ -271,6 +271,8 @@ export class Bridge {
     this.log = log;
     this.session = null;
     this.version = null;
+    this.init = null; // the client's own initialize, sent again when the gateway forgets the session
+    this.reopening = null;
     this.abort = new AbortController();
   }
 
@@ -293,10 +295,13 @@ export class Bridge {
     } catch {
       return this.log("ownwing mcp: ignored a line that is not JSON");
     }
+    if (msg.method === "initialize") this.init = msg;
     let r;
     try {
-      r = await this.post(msg, await this.token({}));
-      if (r.status === 401) r = await this.post(msg, await this.token({ force: true }));
+      const used = this.session;
+      r = await this.send(msg);
+      // 404 with a session: the gateway closed it (idle, or restarted); the transport says to start another
+      if (r.status === 404 && used && msg.method !== "initialize" && (await this.reopen(used))) r = await this.send(msg);
     } catch (e) {
       return this.fail(msg, e.signIn ? e.message : `the OwnWing gateway is not reachable: ${e.message}`);
     }
@@ -307,6 +312,31 @@ export class Bridge {
     const type = r.headers.get("content-type") || "";
     if (type.includes("text/event-stream")) await this.stream(r, msg);
     else this.emit(await r.json(), msg);
+  }
+
+  async send(msg) {
+    const r = await this.post(msg, await this.token({}));
+    return r.status === 401 ? this.post(msg, await this.token({ force: true })) : r;
+  }
+
+  /** A new session in place of `old`, once however many calls found it gone; the client never notices. */
+  reopen(old) {
+    if (this.reopening) return this.reopening;
+    if (this.session !== old) return Promise.resolve(!!this.session);
+    if (!this.init) return Promise.resolve(false);
+    this.reopening ??= (async () => {
+      this.session = null;
+      const r = await this.send({ ...this.init, id: "ownwing-reopen" });
+      const sid = r.headers.get("mcp-session-id");
+      await r.text();
+      if (!r.ok || !sid) return false;
+      this.session = sid;
+      await (await this.send({ jsonrpc: "2.0", method: "notifications/initialized" })).text();
+      // the apps may have changed meanwhile (one added, a grant edited)
+      this.write({ jsonrpc: "2.0", method: "notifications/tools/list_changed" });
+      return true;
+    })().finally(() => (this.reopening = null));
+    return this.reopening;
   }
 
   post(msg, bearer) {
@@ -345,7 +375,7 @@ export class Bridge {
       try {
         const bearer = await this.token({});
         const r = await this.fetch(this.url, { method: "GET", headers: { ...this.headers(bearer), accept: "text/event-stream" }, signal: this.abort.signal });
-        if (r.status === 405 || r.status === 404) return;
+        if (r.status === 405) return;
         if (r.ok && r.body) await this.stream(r, null);
       } catch {}
       await new Promise((ok) => setTimeout(ok, 2000));

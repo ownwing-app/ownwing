@@ -99,6 +99,7 @@
 2o2jjk57	Muokkaukset, jotka teit editorin avaamisen jälkeen, hylätään. Kuva pysyy täsmälleen ennallaan.
 2oddrrbs	Sivustoa ei ole.
 2oerl4zc	Sinulla ei ole vielä asemaa, {name}
+2ok6ihsn	Tieto kulkee tältä iPhonelta suoraan palvelimellasi olevaan appiin {app}. OwnWing vain lukee: se ei koskaan muuta terveystietojasi.
 2oppmbbe	Katkaise yhteys: {agent}
 2ordvpgf	Valitse kirjastosta
 2ork2eyx	Lähtee nyt
@@ -589,6 +590,7 @@
 632grd7s	Lähetä
 63b3quai	Syntymäpäiväkakku
 63dy4biq	Hae kaikki nimet tallennustilastasi sekä asiakirjojesi sisältämät sanat.
+63pefaoi	Treenit
 63ql5iuo	Luotu laitteella {device} · pysyy tällä laitteella
 63vc55hw	OwnWing selaimessasi
 644vz6xy	OwnWing-tilisi
@@ -817,6 +819,7 @@
 7lbbx5bw	Liitä se vain agenttiin, jonka itse juuri käynnistit.
 7mit23oz	Lähetä tiedostoja henkilölle {owner}
 7mpmfrrp	Täällä ei ole koodia. Aloita kirjautuminen uudelleen agentista.
+7nbx4mka	{app} vastasi: {status}.
 7nhxkc6n	Vaihda OwnWing-pääsykoodi
 7nvr5h43	Poista
 7ojuutsq	Ei vielä kuvia paikoilla
@@ -1060,6 +1063,7 @@ bc6rroo6	Sovellus, joka on pois päältä, ei lähetä sinulle mitään. Aiemmin
 bco3hgac	Minne tiedostosi voisivat mennä ja mihin tilasi menee. Mitään ei siirretä ennen kuin sanot.
 bcvjr4pk	Kansion jakaminen koskee kaikkia sen muistiinpanoja.
 bcyede2x	Sinä
+bdibxewy	Lepoenergia
 bdkngms5	Nähdä heille jaetut albumit
 bdxekznc	Vastuuhenkilö
 ben3ibh3	Palautettu {single, select, yes {”{name}” kansioon {folder}} other {{count, plural, one {# kohde} other {# kohdetta}}}}
@@ -1418,6 +1422,7 @@ dwpbydne	Ei kiinnitettyjä muistiinpanoja
 dwvkhdzt	Sijainti
 dww6ord4	Muistiinpanon nykyinen teksti säilytetään myös versiona.
 dxfsmzjn	Lopeta jakaminen henkilölle {name}
+dxr564g5	Askeleet
 dxx34izb	Sama puhelin
 dxyeiebf	Listan nimi
 dy4w5jrv	{n, plural, one {muistutus erääntyy} other {muistutusta erääntyy}}
@@ -1435,6 +1440,7 @@ e47g7e32	Palauta Kamerarullaan
 e4tyxv35	{n, plural, one {# tunniste säilytetään myöhempää käyttöä varten: ota se käyttöön tarkistuksesta} other {# tunnistetta säilytetään myöhempää käyttöä varten: ota ne käyttöön tarkistuksesta}}
 e4ywv46i	Lisää CardDAV-tili puhelimesi tai tietokoneesi Contacts- tai Accounts-asetuksissa tällä osoitteella ja käyttäjänimelläsi. Salasanaa varten luo OwnWingissä sovellussalasana (Sign-in & security, App passwords) Contacts-sovellukselle.
 e57un7mr	Avautuu tässä, sovelluksessa
+e5vdc7mu	Sitä ei voitu lähettää: {why}
 e5wbno35	{page} · OwnWing
 e6by5ti4	Tätä tiedostoa ei voitu lukea: {reason}
 e6n5lxyy	1 viikko ennen
@@ -1984,6 +1990,7 @@ i5qswmlv	iiris
 i6jhzmcc	Varmuuskopioinnissa tapahtui virhe
 i7e3t2ew	Tätä muistiinpanoa ei ole täällä tai sitä ei ole jaettu kanssasi.
 i7ne4vih	Ruudukkonäkymä
+i7t3z2m7	Rasva
 iamv3r4h	Otetaanko ilmoitukset käyttöön tässä iPhonessa?
 iao4djk4	Aiemmat versiot
 ibe6yl2d	Tätä ei enää jaeta kanssasi
@@ -2234,6 +2241,7 @@ jypmp4un	Koko päivän
 jyputkoi	Tapahtuma
 jysq2xdy	Uloskirjautuminen poistaa OwnWing-kansion tältä tietokoneelta. Tiedostosi säilyvät OwnWingissä.
 jyt5oom4	Poissa Kotinäkymästä, Muistoista ja jakolinkeistä. Kumoa napauttamalla.
+jzbr225u	Tämä iPhone oli lukittuna. Tieto lähtee, kun avaat OwnWingin seuraavan kerran.
 jzj4f6df	Unohdetaanko tämä iPhone OwnWing Photosissa?
 jzkfsyhr	Yksikkö
 jznzkxwa	2FA, kaksivaiheinen, todennussovellus, kertakäyttökoodi, OTP, vahvistus
@@ -2316,6 +2324,7 @@ kjeqau7x	Keskeytetäänkö {name}n tili?
 kjhjw2jx	Tämä palvelin
 kjovyifz	{count, plural, one {Se poistuu kirjastosta ja kansiostaan palvelimellasi. Tiedosto säilytetään Photos-roskakorissa {days}, minkä jälkeen se poistetaan lopullisesti.} other {Ne poistuvat kirjastosta ja kansioistaan palvelimellasi. Tiedostot säilytetään Photos-roskakorissa {days}, minkä jälkeen ne poistetaan lopullisesti.}}
 kjqd7r6q	Ota varmuuskopiointi käyttöön
+kjqzqc2w	{app} lukee: {kinds}.
 kky3su2r	Avautuu {unlock}-lukolla
 kl5kssrm	Kansio, joka aukeaa vain {biometry}-tunnistuksen jälkeen kymmeneksi minuutiksi. Lukitus, ei salaus.
 klbhrfrm	Linkit avautuvat vain kotona ja tailnetissäsi, eivät koskaan internetistä.
@@ -2381,6 +2390,7 @@ kvmeikkq	Ohitettu sinun toimestasi
 kvolcmhq	Jos sivuston oma portti on julkaistu palvelimella, se vastaa siellä edelleen suoraan; OwnWing suojaa vain sen osoitetta.
 kvq5ktlx	Rakenna hakemisto uudelleen
 kw5wzmlj	Perhe
+kweyispl	Kunto
 kwkdraq4	{actor} poisti kohteen {app} asiakassalaisuuden
 kwwyn7pt	Poista sivusto
 kxoyvgxt	{kind} · {n, plural, one {# sisäänkirjautunut laite} other {# sisäänkirjautunutta laitetta}}
@@ -2418,7 +2428,9 @@ l7hfh4p4	Omat sovellukset ja tiedot, ja he hallitsevat henkilöitä.
 l7llduyx	{used} / {quota}
 l7qlz526	Tarkistetaan, mitä tässä iPhonessa on
 lak6fpbu	Poista sivusto
+lapfkikq	Apple Terveydellä ei ole vielä mitään lähetettävää, tai OwnWingillä ei ole lupaa lukea sitä.
 lbau52d7	Vain iCloudissa
+lbqhrnap	Kunkin päivän yhteissummat kulkevat tältä iPhonelta palvelimellasi olevaan appiin, kun OwnWing avataan ja silloin tällöin taustalla. Yhden tyypin sallimiseksi tai estämiseksi avaa Terveys-sovellus, napauta kuvaasi ja sitten Sovellukset.
 lc7adzaj	Vain suojatun sivuston voi poistaa; sovelluksen voi sen sijaan poistaa käytöstä.
 lccjftek	{actor} poisti suojatun sivuston {host}
 lcfnep72	Jokainen päivä, jota johtaa sen paras kuva
@@ -3000,6 +3012,7 @@ ph5hzowx	Kirjaa ulos kaikkialta nyt
 phng2f5p	Palautettiin {restored, plural, one {# kohde} other {# kohdetta}}
 pi2invmw	Photosin käyttämä tila
 picaqo5p	Asetukset…
+piknliux	Apple Terveys, kalorit, kulutettu energia, askeleet, treenit, paino, aktiivisuus, kello, kunto
 piokj33v	Ranska
 pipsva5m	Suosikit
 pj6bsogu	Tämä agentti on yhdistetty jonkun toisen tiliin. Yhdistä se uudelleen omasta tietokoneestasi.
@@ -3135,6 +3148,7 @@ qgfodnzq	Vain omistaja voi jakaa sen.
 qgmo7l7f	Valitse yksi emoji.
 qgyptpdu	Kopioi kansioon {folder}
 qhaasuit	Kansion muistiinpanot ovat roskakorissa
+qhjh55wv	Paino
 qi2blwuu	Lisättiin {count, plural, one {# tiedosto} other {# tiedostoa}} kansioon: {folder}
 qi7rzfyv	Avaa OwnWingillä
 qihdr2yu	Yhdistetään sovellukseen {app}…
@@ -3241,6 +3255,7 @@ rb4skebz	Ryhmän henkilöt…
 rbbazfcn	Uusi kirjautumislinkki…
 rbe3kp5f	Pääsyavainta ei ole.
 rbi2vj6q	Yhdistä
+rbpi6sf5	Synkronoi nyt
 rbzzi6yw	Kaikki perheessä näkevät jo, mitä Perheessä on.
 rc54yztx	Joka arkipäivä
 rceqnglh	Tapaninpäivä
@@ -3610,6 +3625,7 @@ tzof4q27	Palvelimesi ei hyväksynyt vastaanotettua tiedostoa. Alkuperäinen ilma
 tzqzx73n	Lisää suosikkeihin
 tzvnnwzb	Älykäs
 u26urhmv	Unohda
+u2ja2unt	Yhdistetäänkö {app} Apple Terveyteen?
 u2ksbmqj	avainkoodi
 u2oe33hb	Tallennustila
 u2r2bnl7	Nämä ovat iPhonessasi, mutta eivät enää OwnWing Photosissa: OwnWing Photosin roskakorissa tai poistettuina. Tilan vapauttaminen ei koske niihin.
@@ -3686,6 +3702,7 @@ ulcrgcwa	Kartta, {n, plural, one {# paikka} other {# paikkaa}}
 uljilm2s	Hylkää
 ulozzo3q	Viedään…
 um4fk22x	Nimike poistuu yhteystiedoistaan. Yhteystiedot pysyvät.
+umh2ttrl	Aktiivinen energia
 uml47loo	Ei enää yksityinen
 umoe4b4d	{method, select, bio {{actor} vahvisti pikakirjautumisella puhelimella} other {{actor} vahvisti pääsykoodilla puhelimella}}
 umohmnil	Tiedot (I)
@@ -4091,6 +4108,7 @@ xj5pbnye	Sormenjälki
 xjdyrmrg	vihreä
 xk2ihfst	{name} on Photos-kirjasto: sisältö voi muuttua, kansio säilyttää nimensä ja paikkansa.
 xk7j3wuf	Alkamisaika
+xkekukhe	Viimeksi lähetetty
 xkjezkrk	{count, plural, one {Palauta # kohde} other {Palauta # kohdetta}}
 xkw564h3	Tyyppi
 xkzi2fot	OwnWing näkyy myös muiden sovellusten tiedostovalitsimissa, ja ”Tallenna OwnWingiin” on jakonäkymässä.

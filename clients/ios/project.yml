@@ -187,6 +187,7 @@ targets:
         OwnWingAppBundleID: $(PRODUCT_BUNDLE_IDENTIFIER)
         OwnWingKeychainGroup: $(OWNWING_KEYCHAIN_GROUP)
         OwnWingAppGroup: $(OWNWING_APP_GROUP)
+        NSHealthShareUsageDescription: OwnWing sends each day's totals (such as energy burned, steps, workouts and weight) to the app of yours that asked for them, on your own server. It only reads.
         NSFaceIDUsageDescription: OwnWing checks it's you before it opens, so your photos, files and everything else stay yours.
         NSLocalNetworkUsageDescription: OwnWing talks to your own server (Photos, Files and your other apps) when it is on your network.
         NSAppTransportSecurity:

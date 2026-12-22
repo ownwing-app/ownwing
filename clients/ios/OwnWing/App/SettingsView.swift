@@ -31,6 +31,8 @@ enum SettingsPage: Hashable {
     case appearance
     /// Notifications: this device's alerts, and each app on or off.
     case notifications
+    /// Health: the extensions that read Apple Health, on or off.
+    case health
     case language
     case ownwingID
     case certificate
@@ -54,6 +56,7 @@ enum SettingsPage: Hashable {
         case "sso": .sso
         case "appearance": .appearance
         case "notifications": .notifications
+        case "health": .health
         case "language": .language
         case "server", "ownwingid": .ownwingID
         case "certificate": .certificate
@@ -205,6 +208,7 @@ struct SettingsScreen: View {
         case .ssoRole(let id, let a): SSORolePage(id: id, app: a)
         case .appearance: AppearancePage()
         case .notifications: NotificationsSettingsPage()
+        case .health: HealthSettingsPage()
         case .language: LanguagePage()
         case .ownwingID: OwnWingIDPage()
         case .certificate: CertificatePage()
@@ -399,6 +403,13 @@ struct SettingsScreen: View {
             }
             .id("notifications")
             .accessibilityIdentifier("settings.notifications")
+            if !app.health.links.isEmpty {
+                NavigationLink(value: SettingsPage.health) {
+                    SettingLabel(t("ios.health.title", "Health")) { IconChip("heart.fill", .pink) }
+                }
+                .id("health")
+                .accessibilityIdentifier("settings.health")
+            }
             NavigationLink(value: SettingsPage.language) {
                 SettingLabel(t("ios.settings.language", "Language"), value: app.language.current.name) { IconChip("globe", .teal) }
             }

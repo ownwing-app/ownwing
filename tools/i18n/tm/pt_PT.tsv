@@ -99,6 +99,7 @@
 2o2jjk57	As edições feitas desde a abertura do editor são descartadas. A fotografia mantém-se exatamente como está.
 2oddrrbs	Site inexistente.
 2oerl4zc	Ainda não tem um drive, {name}
+2ok6ihsn	Os dados seguem deste iPhone diretamente para {app} no seu próprio servidor. O OwnWing só lê: nunca altera os seus dados de saúde.
 2oppmbbe	Desligar {agent}
 2ordvpgf	Escolher da biblioteca
 2ork2eyx	A carregar agora
@@ -589,6 +590,7 @@
 632grd7s	Enviar
 63b3quai	Bolo de aniversário
 63dy4biq	Pesquise todos os nomes na sua drive e as palavras dentro dos seus documentos.
+63pefaoi	Treinos
 63ql5iuo	Criada em {device} · fica nesse dispositivo
 63vc55hw	OwnWing no seu navegador
 644vz6xy	A sua conta OwnWing
@@ -817,6 +819,7 @@
 7lbbx5bw	Cola-o apenas num agente que tenhas iniciado tu, agora mesmo.
 7mit23oz	Enviar ficheiros para {owner}
 7mpmfrrp	Não há código aqui. Inicia de novo o início de sessão a partir do agente.
+7nbx4mka	{app} respondeu {status}.
 7nhxkc6n	Alterar o código do OwnWing
 7nvr5h43	Eliminar
 7ojuutsq	Ainda nenhuma foto com lugar
@@ -1060,6 +1063,7 @@ bc6rroo6	Uma app desativada não lhe envia nada. O que enviou antes mantém-se a
 bco3hgac	Para onde podem ir os seus ficheiros, e para onde vai o seu espaço. Nada se move até que o diga.
 bcvjr4pk	A partilha de uma pasta chega a todas as notas dentro dela.
 bcyede2x	Você
+bdibxewy	Energia em repouso
 bdkngms5	Ver álbuns partilhados com eles
 bdxekznc	Atribuído a
 ben3ibh3	{single, select, yes {"{name}" reposto em {folder}} other {{count, plural, one {# item reposto} other {# itens repostos}}}}
@@ -1418,6 +1422,7 @@ dwpbydne	Sem notas fixadas
 dwvkhdzt	Onde
 dww6ord4	O texto atual da nota também fica guardado como versão.
 dxfsmzjn	Deixar de partilhar com {name}
+dxr564g5	Passos
 dxx34izb	Mesmo telefone
 dxyeiebf	Nome da lista
 dy4w5jrv	{n, plural, one {lembrete pendente} other {lembretes pendentes}}
@@ -1435,6 +1440,7 @@ e47g7e32	Devolver às Cargas da Câmara
 e4tyxv35	{n, plural, one {# etiqueta fica guardada para mais tarde: aplique-a na revisão} other {# etiquetas ficam guardadas para mais tarde: aplique-as na revisão}}
 e4ywv46i	Adicione uma conta CardDAV nas definições de Contactos ou Contas do seu telefone ou computador, com este endereço e o seu nome de utilizador. Para a palavra-passe, crie uma palavra-passe de aplicação no OwnWing (Início de sessão e segurança, Palavras-passe de aplicações) para Contactos.
 e57un7mr	Abre aqui, na app
+e5vdc7mu	Não foi possível enviar: {why}
 e5wbno35	{page} · OwnWing
 e6by5ti4	Não foi possível ler este ficheiro: {reason}
 e6n5lxyy	1 semana antes
@@ -1984,6 +1990,7 @@ i5qswmlv	íris
 i6jhzmcc	A cópia de segurança teve um problema
 i7e3t2ew	Esta nota não está aqui, ou não está partilhada consigo.
 i7ne4vih	Vista de grelha
+i7t3z2m7	Gordura corporal
 iamv3r4h	Receber alertas neste iPhone?
 iao4djk4	Versões anteriores
 ibe6yl2d	Isto já não está partilhado consigo
@@ -2234,6 +2241,7 @@ jypmp4un	Dia inteiro
 jyputkoi	Evento
 jysq2xdy	Terminar sessão remove a pasta OwnWing deste PC. Os seus ficheiros continuam no OwnWing.
 jyt5oom4	Fora do Início, das Memórias e das ligações de partilha. Toque para anular.
+jzbr225u	Este iPhone estava bloqueado. Os dados seguem na próxima vez que abrir o OwnWing.
 jzj4f6df	Esquecer este iPhone no OwnWing Photos?
 jzkfsyhr	Unidade
 jznzkxwa	2FA, dois fatores, autenticador, código de utilização única, OTP, verificação
@@ -2316,6 +2324,7 @@ kjeqau7x	Suspender a conta de {name}?
 kjhjw2jx	Este servidor
 kjovyifz	{count, plural, one {Sai da biblioteca e da pasta no seu servidor. O ficheiro fica no lixo do Photos durante {days} e depois é eliminado de forma definitiva.} other {Saem da biblioteca e das pastas no seu servidor. Os ficheiros ficam no lixo do Photos durante {days} e depois são eliminados de forma definitiva.}}
 kjqd7r6q	Ativar cópia de segurança
+kjqzqc2w	{app} lê: {kinds}.
 kky3su2r	Abre com {unlock}
 kl5kssrm	Uma pasta que só abre depois de {biometry}, durante dez minutos. Um bloqueio, não encriptação.
 klbhrfrm	As ligações só abrem em casa e na sua tailnet, nunca a partir da internet.
@@ -2381,6 +2390,7 @@ kvmeikkq	Ignoradas por si
 kvolcmhq	Se a porta do site estiver publicada no servidor, continua a responder diretamente aí; o OwnWing protege apenas o endereço dele.
 kvq5ktlx	Reconstruir o índice
 kw5wzmlj	A família
+kweyispl	Estado de saúde
 kwkdraq4	{actor} removeu o segredo de cliente de {app}
 kwwyn7pt	Remover site
 kxoyvgxt	{kind} · {n, plural, one {# dispositivo com sessão} other {# dispositivos com sessão}}
@@ -2418,7 +2428,9 @@ l7hfh4p4	As próprias aplicações e dados, e gerem pessoas.
 l7llduyx	{used} de {quota}
 l7qlz526	A verificar o que há neste iPhone
 lak6fpbu	Remover site
+lapfkikq	A Saúde ainda não tem nada para enviar, ou o OwnWing não tem permissão para a ler.
 lbau52d7	Apenas no iCloud
+lbqhrnap	Os totais de cada dia seguem deste iPhone para a app no seu servidor, quando o OwnWing abre e de vez em quando em segundo plano. Para permitir ou recusar um tipo, abra a app Saúde, toque na sua fotografia e depois em Apps.
 lc7adzaj	Só um site protegido pode ser removido; desative a app em vez disso.
 lccjftek	{actor} removeu o site protegido {host}
 lcfnep72	Cada dia encabeçado pela sua melhor fotografia
@@ -3000,6 +3012,7 @@ ph5hzowx	Terminar sessão em todo o lado agora
 phng2f5p	Repostos: {restored, plural, one {# item} other {# itens}}
 pi2invmw	Espaço usado pelo Photos
 picaqo5p	Definições…
+piknliux	Saúde, calorias, energia gasta, passos, treinos, peso, atividade, relógio, fitness
 piokj33v	França
 pipsva5m	Favoritos
 pj6bsogu	Este agente está ligado à conta de outra pessoa. Ligue-o de novo a partir do seu próprio computador.
@@ -3135,6 +3148,7 @@ qgfodnzq	Só o proprietário a pode partilhar.
 qgmo7l7f	Escolha um único emoji.
 qgyptpdu	Copiar para {folder}
 qhaasuit	As notas da pasta estão no lixo
+qhjh55wv	Peso
 qi2blwuu	{count, plural, one {# ficheiro adicionado} other {# ficheiros adicionados}} a {folder}
 qi7rzfyv	Abrir com o OwnWing
 qihdr2yu	A ligar a {app}…
@@ -3241,6 +3255,7 @@ rb4skebz	Pessoas no grupo…
 rbbazfcn	Novo link de início de sessão…
 rbe3kp5f	Chave de acesso inexistente.
 rbi2vj6q	Unir
+rbpi6sf5	Sincronizar agora
 rbzzi6yw	Toda a família já vê o que está em Família.
 rc54yztx	Todos os dias úteis
 rceqnglh	Dia de Santo Estêvão
@@ -3610,6 +3625,7 @@ tzof4q27	O seu servidor não aceitou o ficheiro que recebeu. O original, sem as 
 tzqzx73n	Adicionar aos favoritos
 tzvnnwzb	Inteligente
 u26urhmv	Esquecer
+u2ja2unt	Ligar {app} à Saúde?
 u2ksbmqj	uma chave de acesso
 u2oe33hb	Armazenamento
 u2r2bnl7	Estas estão no seu iPhone mas já não estão no OwnWing Photos: no lixo do OwnWing Photos, ou apagadas. Libertar espaço não as toca.
@@ -3686,6 +3702,7 @@ ulcrgcwa	Mapa, {n, plural, one {# local} other {# locais}}
 uljilm2s	Recusar
 ulozzo3q	A exportar…
 um4fk22x	A etiqueta sai dos seus contactos. Os contactos mantêm-se.
+umh2ttrl	Energia ativa
 uml47loo	Deixou de ser privado
 umoe4b4d	{method, select, bio {{actor} confirmou com início de sessão rápido num telemóvel} other {{actor} confirmou com um código de acesso num telemóvel}}
 umohmnil	Detalhes (I)
@@ -4091,6 +4108,7 @@ xj5pbnye	Impressão digital
 xjdyrmrg	verde
 xk2ihfst	{name} é a biblioteca do Photos: o conteúdo pode mudar, mas a pasta mantém o nome e o lugar.
 xk7j3wuf	Hora de início
+xkekukhe	Último envio
 xkjezkrk	{count, plural, one {Repor # item} other {Repor # itens}}
 xkw564h3	Tipo
 xkzi2fot	O OwnWing também aparece nos seletores de ficheiros de outras apps, e «Guardar no OwnWing» está na folha de partilha.

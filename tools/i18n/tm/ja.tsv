@@ -99,6 +99,7 @@
 2o2jjk57	エディタを開いてからの編集内容は破棄されます。写真はそのままです。
 2oddrrbs	そのようなサイトはありません。
 2oerl4zc	{name} さん、まだドライブがありません
+2ok6ihsn	このiPhoneから、お使いのサーバー上の{app}へ直接送られます。OwnWingは読み取るだけで、健康データを変更することはありません。
 2oppmbbe	{agent} を切断
 2ordvpgf	ライブラリから選択
 2ork2eyx	今すぐアップロード中
@@ -589,6 +590,7 @@
 632grd7s	送信
 63b3quai	バースデーケーキ
 63dy4biq	ドライブのすべての名前と、ドキュメント内の言葉を検索します。
+63pefaoi	ワークアウト
 63ql5iuo	{device}で作成 · その端末に保存
 63vc55hw	ブラウザのOwnWing
 644vz6xy	あなたのOwnWingアカウント
@@ -817,6 +819,7 @@
 7lbbx5bw	ご自身で今起動したエージェントにだけ貼り付けてください。
 7mit23oz	{owner}にファイルを送る
 7mpmfrrp	コードがありません。エージェントからサインインをやり直してください。
+7nbx4mka	{app} の応答: {status}。
 7nhxkc6n	OwnWingパスコードを変更
 7nvr5h43	削除
 7ojuutsq	場所のある写真はまだありません
@@ -1060,6 +1063,7 @@ bc6rroo6	オフのアプリからは何も届きません。それまでに届�
 bco3hgac	ファイルの移動先候補と、容量の内訳です。あなたが指示するまで何も移動しません。
 bcvjr4pk	フォルダの共有は、その中のすべてのメモに及びます。
 bcyede2x	あなた
+bdibxewy	安静時エネルギー
 bdkngms5	共有されたアルバムを見る
 bdxekznc	担当者
 ben3ibh3	{single, select, yes {"{name}" を {folder} に復元しました} other {{count, plural, other {# 件の項目}}を復元しました}}
@@ -1418,6 +1422,7 @@ dwpbydne	ピン留めしたメモはありません
 dwvkhdzt	場所
 dww6ord4	メモの現在の本文もバージョンとして保存されます。
 dxfsmzjn	{name}との共有を停止
+dxr564g5	歩数
 dxx34izb	同じ電話番号
 dxyeiebf	リスト名
 dy4w5jrv	{n, plural, other {期限のリマインダー}}
@@ -1435,6 +1440,7 @@ e47g7e32	カメラアップロードに戻す
 e4tyxv35	{n, plural, other {# 件のラベルを後のために保持しています。レビューから適用してください}}
 e4ywv46i	この住所とユーザー名を使って、電話またはコンピューターの連絡先またはアカウント設定で CardDAV アカウントを追加してください。パスワードは、OwnWing（サインインとセキュリティ、アプリパスワード）で連絡先用のアプリパスワードを作成してください。
 e57un7mr	アプリ内で開きます
+e5vdc7mu	送信できませんでした: {why}
 e5wbno35	{page} · OwnWing
 e6by5ti4	このファイルを読めませんでした：{reason}
 e6n5lxyy	1週間前
@@ -1984,6 +1990,7 @@ i5qswmlv	アイリス
 i6jhzmcc	バックアップで問題が発生しました
 i7e3t2ew	このメモはここにないか、あなたと共有されていません。
 i7ne4vih	グリッド表示
+i7t3z2m7	体脂肪
 iamv3r4h	このiPhoneで通知を受け取りますか?
 iao4djk4	以前のバージョン
 ibe6yl2d	これはもう共有されていません
@@ -2234,6 +2241,7 @@ jypmp4un	終日
 jyputkoi	イベント
 jysq2xdy	サインアウトすると、このPCから OwnWing フォルダが削除されます。ファイルは OwnWing に残ります。
 jyt5oom4	ホーム、メモリー、共有リンクには表示されません。タップすると元に戻せます。
+jzbr225u	このiPhoneはロックされていました。次回OwnWingを開いたときに送られます。
 jzj4f6df	OwnWing PhotosでこのiPhoneを忘れますか？
 jzkfsyhr	単位
 jznzkxwa	2FA, 二要素, 認証アプリ, ワンタイムコード, OTP, 確認
@@ -2316,6 +2324,7 @@ kjeqau7x	{name}のアカウントを一時停止しますか？
 kjhjw2jx	このサーバー
 kjovyifz	{count, plural, other {これらはサーバー上のライブラリとそのフォルダから削除されます。ファイルは Photos のゴミ箱に {days} 保管された後、完全に削除されます。}}
 kjqd7r6q	バックアップをオン
+kjqzqc2w	{app} が読み取るもの: {kinds}。
 kky3su2r	{unlock}で開く
 kl5kssrm	{biometry} の後にだけ開く、10分間のフォルダ。ロックであり、暗号化ではありません。
 klbhrfrm	リンクは自宅とtailnet内でのみ開き、インターネットからは開きません。
@@ -2381,6 +2390,7 @@ kvmeikkq	自分でスキップ
 kvolcmhq	サイトのポートがサーバーで公開されている場合、そこでは直接応答し続けます。OwnWingが守るのはアドレスだけです。
 kvq5ktlx	インデックスを再構築
 kw5wzmlj	家族
+kweyispl	状態
 kwkdraq4	{actor}が{app}のクライアントシークレットを削除しました
 kwwyn7pt	サイトを削除
 kxoyvgxt	{kind} · {n, plural, other {サインイン中のデバイス#台}}
@@ -2418,7 +2428,9 @@ l7hfh4p4	自分のアプリとデータを持ち、ユーザーを管理しま�
 l7llduyx	{quota}中{used}
 l7qlz526	このiPhoneにあるものを確認中
 lak6fpbu	サイトを削除
+lapfkikq	Apple Health には、まだ送るデータがないか、OwnWingによる読み取りが許可されていません。
 lbau52d7	iCloudにのみ存在
+lbqhrnap	1日ごとの合計は、OwnWingを開いたときと、バックグラウンドで時々、このiPhoneからお使いのサーバー上のアプリへ送られます。種類ごとに許可または拒否するには、ヘルスケアアプリを開き、写真をタップして、「アプリ」を選んでください。
 lc7adzaj	削除できるのは保護されたサイトだけです。代わりにアプリをオフにしてください。
 lccjftek	{actor}が保護サイト{host}を削除しました
 lcfnep72	日ごとに、その日のベストな写真を先頭に表示
@@ -3000,6 +3012,7 @@ ph5hzowx	今すぐすべての場所からサインアウト
 phng2f5p	{restored, plural, other {# 件の項目}} を戻しました
 pi2invmw	Photos が使用している容量
 picaqo5p	設定…
+piknliux	Apple Health、カロリー、消費エネルギー、歩数、ワークアウト、体重、アクティビティ、ウォッチ、フィットネス
 piokj33v	フランス
 pipsva5m	お気に入り
 pj6bsogu	このエージェントは他の人のアカウントに接続されています。ご自身のコンピューターから再接続してください。
@@ -3135,6 +3148,7 @@ qgfodnzq	共有できるのは所有者だけです。
 qgmo7l7f	絵文字を 1 つ選んでください。
 qgyptpdu	{folder} にコピー
 qhaasuit	フォルダのメモはゴミ箱にあります
+qhjh55wv	体重
 qi2blwuu	{count, plural, other {# 件のファイル}} を {folder} に追加しました
 qi7rzfyv	OwnWing で開く
 qihdr2yu	{app} に接続しています…
@@ -3241,6 +3255,7 @@ rb4skebz	グループ内の人…
 rbbazfcn	新しいサインインリンク…
 rbe3kp5f	そのようなパスキーはありません。
 rbi2vj6q	統合
+rbpi6sf5	今すぐ同期
 rbzzi6yw	家族全員がすでに「家族」の中身を見られます。
 rc54yztx	毎平日
 rceqnglh	聖ステファノの日
@@ -3610,6 +3625,7 @@ tzof4q27	サーバーが受け取ったファイルを受け付けませんで�
 tzqzx73n	お気に入りに追加
 tzvnnwzb	スマート
 u26urhmv	忘れる
+u2ja2unt	{app} を Apple Health と連携しますか?
 u2ksbmqj	パスキー
 u2oe33hb	ストレージ
 u2r2bnl7	これらはこのiPhoneにありますが、OwnWing Photosにはもうありません。OwnWing Photosのゴミ箱にあるか、削除されています。空き容量を確保しても、これらはそのままです。
@@ -3686,6 +3702,7 @@ ulcrgcwa	マップ、{n, plural, other {# か所}}
 uljilm2s	辞退
 ulozzo3q	書き出し中…
 um4fk22x	ラベルは連絡先から外れます。連絡先は残ります。
+umh2ttrl	アクティブエネルギー
 uml47loo	非公開を解除しました
 umoe4b4d	{method, select, bio {{actor} がスマホでクイックサインインで確認しました} other {{actor} がスマホでパスコードで確認しました}}
 umohmnil	詳細 (I)
@@ -4091,6 +4108,7 @@ xj5pbnye	指紋
 xjdyrmrg	グリーン
 xk2ihfst	{name} はPhotosのライブラリです。中身は変わることがあり、フォルダの名前と場所はそのままです。
 xk7j3wuf	開始時刻
+xkekukhe	最終送信
 xkjezkrk	{count, plural, other {#件を戻す}}
 xkw564h3	種類
 xkzi2fot	OwnWing は他のアプリのファイル選択画面にも表示され、共有シートには “OwnWing に保存” があります。

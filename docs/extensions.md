@@ -99,6 +99,7 @@ how to show it. `ext new` writes it; this is Pomodoro's:
 | `mcp` | Only with an MCP server for coding agents (step 11): `{ "path": "/mcp" }`, where it answers on your service (`path` defaults to `/mcp`). |
 | `search` | Only to show up in the Home search (step 12): `{ "path": "/api/search" }`. |
 | `notifications` | Only to post notifications (step 13): `{ "kinds": { "<kind>": "<when it's sent>" } }`, 1 to 32 kinds. |
+| `health` | Only to read some of the phone's health data (step 14): `{ "path": "/api/health", "read": ["activeEnergy", "steps"] }`. Needs `ui`. |
 | `backup` | Only with a database of your own: how `./ownwing backup` saves it consistently (step 7). |
 | `settings` | Environment variables the installer lists for the owner. |
 | `ios` | Only with a native iPhone module (step 10): `{ "module": "…Module", "product": "…Feature" }`. |
@@ -903,6 +904,30 @@ Notifications, `test/app.test.ts` § notifications); `./ownwing ext new` copies 
 OwnWing with a fake `fetch` that answers `/internal/notifications/person` and records the posts, as Pomodoro's
 tests do.
 
+## 14. Health: what the person burned, walked and weighs
+
+An extension can read some of Apple Health from the person's iPhone, without any code there. Declare what you read:
+
+```json
+"health": { "path": "/api/health", "read": ["activeEnergy", "restingEnergy", "steps", "workouts", "weight"] }
+```
+
+The first time the person opens your extension on their iPhone, OwnWing's app says what it reads and asks; then iOS
+asks for each kind. From then on the app posts each day's totals to `path`, on the person's session, when it comes to
+the front and now and then in the background. A day replaces the one sent before:
+
+```ts
+app.post("/api/health", async (c) => {
+  const body = HealthInput.parse(await c.req.json());   // source, timeZone, days: check every number
+  for (const day of body.days) await store.healthDay(c.get("session").usr, day);
+  return c.json({ days: body.days.length });
+});
+```
+
+`activeKcal` already includes the workouts: don't add them again. A field that isn't there has no data, or the person
+said no (iOS doesn't tell which). The kinds, the body and the rules: `packages/contracts/health/README.md`. `./ownwing ext add` tells the owner what
+you read, and `ext update` when it changes. Android doesn't send it yet.
+
 ## Get apps from Community apps
 
 Community apps is a public list of apps people built for their homes: open source, each pinned to an exact commit
@@ -1002,5 +1027,6 @@ family, money, food, health, media, productivity, education, utilities, develope
       person may see, a path `url`.
 - [ ] Does it tell people things? `notifications.kinds` in the manifest, posts in the person's language with
       `@ownwing/sdk/notify` (or `ownwing::notify`), the `/api/notifications` relay for its own place.
+- [ ] Does it read health data? `health` in the manifest with the least it needs, and a `POST` that checks every number.
 - [ ] An MCP server for coding agents? `mcp` in the manifest, only the gateway's token accepted,
       write tools refused for `access: "read"`, the person's own data only.

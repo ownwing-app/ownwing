@@ -99,6 +99,7 @@
 2o2jjk57	Tahrirlagich ochilganidan beri qilgan o‘zgartirishlar bekor qilinadi. Fotosurat o‘z holicha qoladi.
 2oddrrbs	Bunday sayt yo'q.
 2oerl4zc	Hali sizda disk yo'q, {name}
+2ok6ihsn	Ma'lumot bu iPhone'dan to'g'ridan-to'g'ri sizning serveringizdagi {app}ga boradi. OwnWing faqat o'qiydi: sog'liq ma'lumotlaringizni hech qachon o'zgartirmaydi.
 2oppmbbe	{agent} ni uzish
 2ordvpgf	Galereyadan tanlash
 2ork2eyx	Hozir yuklanmoqda
@@ -589,6 +590,7 @@
 632grd7s	Yuborish
 63b3quai	Tug‘ilgan kun torti
 63dy4biq	Diskingizdagi har bir nomni va hujjatlaringiz ichidagi so'zlarni qidiring.
+63pefaoi	Mashqlar
 63ql5iuo	{device} da yaratilgan · shu qurilmada qoladi
 63vc55hw	OwnWing brauzerda
 644vz6xy	Sizning OwnWing hisobingiz
@@ -817,6 +819,7 @@
 7lbbx5bw	Uni faqat o‘zingiz hozirgina ishga tushirgan agentga joylang.
 7mit23oz	{owner} ga fayllar yuborish
 7mpmfrrp	Bu yerda kod yo‘q. Kirishni agentdan qaytadan boshlang.
+7nbx4mka	{app} javob berdi: {status}.
 7nhxkc6n	OwnWing parol kodini o'zgartirish
 7nvr5h43	O‘chirish
 7ojuutsq	Hali joyli suratlar yo'q
@@ -1060,6 +1063,7 @@ bc6rroo6	O'chirilgan ilova hech narsa yubormaydi. Oldin yuborilganlari tozalanma
 bco3hgac	Fayllaringiz qayerga joylashishi mumkin va joyingiz qayerga ketayotgani. Siz aytmaguningizcha hech narsa ko‘chirilmaydi.
 bcvjr4pk	Papkaning ulashilishi undagi har bir eslatmaga tegadi.
 bcyede2x	Siz
+bdibxewy	Dam olish energiyasi
 bdkngms5	Ular bilan ulashilgan albomlarni ko'rish
 bdxekznc	Biriktirilgan
 ben3ibh3	{single, select, yes {«{name}» {folder} ga qaytarildi} other {{count, plural, one {# ta element} other {# ta element}} qaytarildi}}
@@ -1418,6 +1422,7 @@ dwpbydne	Mahkamlangan yozuvlar yoʻq
 dwvkhdzt	Joylashuv
 dww6ord4	Yozuvning hozirgi matni ham versiya sifatida saqlanadi.
 dxfsmzjn	{name} bilan ulashishni to‘xtatish
+dxr564g5	Qadamlar
 dxx34izb	Bir xil telefon
 dxyeiebf	Roʻyxat nomi
 dy4w5jrv	{n, plural, one {eslatma muddati keldi} other {eslatmalar muddati keldi}}
@@ -1435,6 +1440,7 @@ e47g7e32	Kamera yuklashlariga qaytarish
 e4tyxv35	{n, plural, one {# ta yorliq saqlanadi, keyinroq ko'rib chiqishdan qo'llang} other {# ta yorliq saqlanadi, keyinroq ko'rib chiqishdan qo'llang}}
 e4ywv46i	Telefon yoki kompyuteringizning Kontaktlar yoki Hisoblar sozlamalarida shu manzil va foydalanuvchi nomingiz bilan CardDAV hisobini qoʻshing. Parol uchun OwnWing da (Kirish va xavfsizlik, Ilova parollari) Kontaktlar uchun ilova parolini yarating.
 e57un7mr	Bu yerda, ilovaning ichida ochiladi
+e5vdc7mu	Yuborib bo'lmadi: {why}
 e5wbno35	{page} · OwnWing
 e6by5ti4	Bu fayl o‘qib bo‘lmadi: {reason}
 e6n5lxyy	1 hafta oldin
@@ -1984,6 +1990,7 @@ i5qswmlv	iris
 i6jhzmcc	Zaxira nusxasida muammo yuz berdi
 i7e3t2ew	Bu eslatma bu yerda emas yoki siz bilan ulashilmagan.
 i7ne4vih	Panjara koʻrinishi
+i7t3z2m7	Tana yog'i
 iamv3r4h	Ushbu iPhone'da bildirishnomalar olinsinmi?
 iao4djk4	Oldingi versiyalar
 ibe6yl2d	Bu endi sizga ulashilmagan
@@ -2234,6 +2241,7 @@ jypmp4un	Kun boʻyi
 jyputkoi	Tadbir
 jysq2xdy	Chiqish bu PC'dan OwnWing papkasini olib tashlaydi. Fayllaringiz OwnWing'da qoladi.
 jyt5oom4	Uyda, Xotiralarda va ulashish havolalarida ko‘rsatilmaydi. Bekor qilish uchun bosing.
+jzbr225u	Bu iPhone qulflangan edi. OwnWing'ni keyingi safar ochganingizda yuboriladi.
 jzj4f6df	OwnWing Photos da bu iPhone ni unutilsinmi?
 jzkfsyhr	Birlik
 jznzkxwa	2FA, ikki bosqichli tekshiruv, autentifikator, bir martalik kod, OTP, tasdiqlash
@@ -2316,6 +2324,7 @@ kjeqau7x	{name} hisobi to'xtatilsinmi?
 kjhjw2jx	Bu server
 kjovyifz	{count, plural, one {Bu fotosurat kutubxonadan va serveringizdagi papkasidan chiqadi. Fayl {days} davomida Photos axlatida saqlanadi, keyin butunlay o‘chiriladi.} other {Ular kutubxonadan va serveringizdagi papkalaridan chiqadi. Fayllar {days} davomida Photos axlatida saqlanadi, keyin butunlay o‘chiriladi.}}
 kjqd7r6q	Zaxira nusxani yoqish
+kjqzqc2w	{app} o'qiydi: {kinds}.
 kky3su2r	{unlock} bilan ochiladi
 kl5kssrm	{biometry} orqali faqat o‘n daqiqaga ochiladigan papka. Qulf, shifrlash emas.
 klbhrfrm	Havolalar faqat uyda va tailnetingizda ochiladi, internetdan hech qachon emas.
@@ -2381,6 +2390,7 @@ kvmeikkq	Siz o'tkazib yuborgansiz
 kvolcmhq	Agar saytning o'z porti serverda ochiq bo'lsa, u o'sha yerda to'g'ridan-to'g'ri javob beradi; OwnWing faqat uning manzilini himoya qiladi.
 kvq5ktlx	Indeksni qayta qurish
 kw5wzmlj	Oila
+kweyispl	Holat
 kwkdraq4	{actor} {app} uchun mijoz sirini olib tashladi
 kwwyn7pt	Saytni olib tashlash
 kxoyvgxt	{kind} · {n, plural, one {# kirilgan qurilma} other {# kirilgan qurilma}}
@@ -2418,7 +2428,9 @@ l7hfh4p4	O'zining ilovalari va ma'lumotlari, shuningdek odamlarni boshqaradi.
 l7llduyx	{quota} dan {used}
 l7qlz526	Ushbu iPhone'dagi narsalar tekshirilmoqda
 lak6fpbu	Saytni olib tashlash
+lapfkikq	Apple Salomatlikda hali yuboriladigan narsa yo'q yoki OwnWing'ga o'qishga ruxsat berilmagan.
 lbau52d7	Faqat iCloud da
+lbqhrnap	Har kunlik yig'indilar OwnWing ochilganda va orada fonda, bu iPhone'dan sizning serveringizdagi ilovaga boradi. Bir turiga ruxsat berish yoki rad etish uchun Health ilovasini oching, rasmingizni bosing, so'ng Ilovalar'ni bosing.
 lc7adzaj	Faqat himoyalangan saytni o'chirish mumkin; buning o'rniga ilovani o'chiring.
 lccjftek	{actor} himoyalangan {host} saytini olib tashladi
 lcfnep72	Har kun eng yaxshi fotosurat bilan boshlanadi
@@ -3000,6 +3012,7 @@ ph5hzowx	Hozir hamma joydan chiqish
 phng2f5p	{restored, plural, one {# ta element} other {# ta element}} qaytarildi
 pi2invmw	Photos egallagan joy
 picaqo5p	Sozlamalar…
+piknliux	Apple Salomatlik, kaloriya, sarflangan energiya, qadam, mashq, vazn, faollik, soat, fitness
 piokj33v	Fransiya
 pipsva5m	Sevimlilar
 pj6bsogu	Bu agent boshqa birovning hisobiga ulangan. Uni o‘z kompyuteringizdan qayta ulang.
@@ -3135,6 +3148,7 @@ qgfodnzq	Faqat egasi uni ulashishi mumkin.
 qgmo7l7f	Bitta emoji tanlang.
 qgyptpdu	{folder} papkasiga nusxalash
 qhaasuit	Jilddagi yozuvlar axlat qutisida
+qhjh55wv	Vazn
 qi2blwuu	{folder} papkasiga {count, plural, one {# ta fayl} other {# ta fayl}} qo'shildi
 qi7rzfyv	OwnWing bilan ochish
 qihdr2yu	{app}ga ulanmoqda…
@@ -3241,6 +3255,7 @@ rb4skebz	Guruhdagi odamlar…
 rbbazfcn	Yangi kirish havolasi…
 rbe3kp5f	Bunday kalit (passkey) yo'q.
 rbi2vj6q	Birlashtirish
+rbpi6sf5	Hozir sinxronlash
 rbzzi6yw	Oiladagi hamma Oila’dagi narsalarni allaqachon ko‘radi.
 rc54yztx	Har ish kuni
 rceqnglh	Avliyo Stiven kuni
@@ -3610,6 +3625,7 @@ tzof4q27	Serveringiz olgan faylni qabul qilmadi. iPhone tahrirlarisiz asl nusxa 
 tzqzx73n	Sevimlilarga qoʻshish
 tzvnnwzb	Aqlli
 u26urhmv	Unutish
+u2ja2unt	{app}ni Apple Salomatlik bilan bog'lansinmi?
 u2ksbmqj	kirish kaliti
 u2oe33hb	Xotira
 u2r2bnl7	Bular shu iPhone'da, lekin endi OwnWing Photos'da emas: OwnWing Photos savatida yoki o'chirilgan. Joyni bo'shatish ularga tegmaydi.
@@ -3686,6 +3702,7 @@ ulcrgcwa	Xarita, {n, plural, one {# joy} other {# joy}}
 uljilm2s	Rad etish
 ulozzo3q	Eksport qilinmoqda…
 um4fk22x	Belgi kontaktlaridan chiqadi. Kontaktlar qoladi.
+umh2ttrl	Faol energiya
 uml47loo	Endi maxfiy emas
 umoe4b4d	{method, select, bio {{actor} telefonda tezkor kirish orqali tasdiqladi} other {{actor} telefonda maxfiy kod orqali tasdiqladi}}
 umohmnil	Batafsil (I)
@@ -4091,6 +4108,7 @@ xj5pbnye	Barmoq izi
 xjdyrmrg	yashil
 xk2ihfst	{name} — Photos kutubxonasi: ichidagi narsalar o'zgarishi mumkin, papka o'z nomi va joyini saqlaydi.
 xk7j3wuf	Boshlanish vaqti
+xkekukhe	Oxirgi yuborilgan
 xkjezkrk	{count, plural, one {# ta narsani qaytarish} other {# ta narsani qaytarish}}
 xkw564h3	Tur
 xkzi2fot	OwnWing boshqa ilovalarning fayl tanlagichlarida ham ko'rinadi, "OwnWing ga saqlash" esa ulashish varag'ida bo'ladi.

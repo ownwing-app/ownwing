@@ -76,7 +76,21 @@ pub struct Extension {
     /// `ui.live`: the path of the live document, what runs outside the app and its alerts (README § 2.2)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ui_live: Option<String>,
+    /// `health`: what it reads of the phone's health data and where the phone posts it (packages/contracts/health/README.md)
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub health: Option<Health>,
 }
+
+/// The manifest's `health`: the phone asks the person, then posts each day's totals to `path`.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct Health {
+    pub path: String,
+    /// some of `HEALTH_KINDS`
+    pub read: Vec<String>,
+}
+
+/// What an extension may ask to read (packages/contracts/health/README.md § What can be read).
+pub const HEALTH_KINDS: &[&str] = &["activeEnergy", "restingEnergy", "steps", "workouts", "weight", "bodyFat"];
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
 pub struct Preset {
@@ -227,6 +241,7 @@ pub fn parse(text: &str, folder: &Path) -> anyhow::Result<Manifest> {
         ui: o.get("ui").and_then(|u| u.get("entry")).and_then(Value::as_str).map(str::to_string),
         ui_accessory: o.get("ui").and_then(|u| u.get("accessory")).and_then(Value::as_str).map(str::to_string),
         ui_live: o.get("ui").and_then(|u| u.get("live")).and_then(Value::as_str).map(str::to_string),
+        health: o.get("health").and_then(|h| Some(Health { path: h.get("path")?.as_str()?.to_string(), read: words(h.get("read")) })),
     };
     let mcp = o.get("mcp").and_then(Value::as_object).map(|m| m.get("path").and_then(Value::as_str).unwrap_or("/mcp").to_string());
     let search = o.get("search").and_then(Value::as_object).map(|m| m.get("path").and_then(Value::as_str).unwrap_or("/api/search").to_string());
@@ -426,7 +441,7 @@ fn role_list(v: &Value, path: &str, min: usize) -> anyhow::Result<()> {
 
 /// The rules of `extensions/schema/ownwing-extension.schema.json`.
 pub fn validate(v: &Value) -> anyhow::Result<()> {
-    let o = object(v, "", &["$schema", "id", "name", "description", "version", "ownwing", "host", "service", "auth", "launcher", "storage", "mcp", "search", "notifications", "backup", "settings", "ios", "ui"])?;
+    let o = object(v, "", &["$schema", "id", "name", "description", "version", "ownwing", "host", "service", "auth", "launcher", "storage", "mcp", "search", "notifications", "health", "backup", "settings", "ios", "ui"])?;
     text(o, "", "$schema", false, 0, 512, any, "is too long")?;
     text(o, "", "id", true, 2, 24, valid_ext_id, "is 2–24 lowercase letters, digits or hyphens, starting with a letter")?;
     text(o, "", "name", true, 1, 40, any, "is 1–40 characters")?;
@@ -495,6 +510,18 @@ pub fn validate(v: &Value) -> anyhow::Result<()> {
             let len = what.as_str().map(|w| w.chars().count()).ok_or_else(|| anyhow!("notifications.kinds.{k} says when it is sent, as a string"))?;
             ensure!((1..=120).contains(&len), "notifications.kinds.{k} is 1–120 characters");
         }
+    }
+    // the phone's health data it reads (packages/contracts/health/README.md)
+    if let Some(v) = o.get("health") {
+        let h = object(v, "health", &["path", "read"])?;
+        text(h, "health", "path", true, 1, 200, valid_path, "isn't a path on its address (/api/health)")?;
+        let read = h.get("read").and_then(Value::as_array).ok_or_else(|| anyhow!("health.read is a list of what it reads"))?;
+        ensure!(!read.is_empty(), "health.read names at least one of {}", HEALTH_KINDS.join(", "));
+        for (i, k) in read.iter().enumerate() {
+            ensure!(k.as_str().is_some_and(|k| HEALTH_KINDS.contains(&k)), "health.read[{i}] isn't one of {}", HEALTH_KINDS.join(", "));
+            ensure!(!read[..i].contains(k), "health.read names {k} twice");
+        }
+        ensure!(o.contains_key("ui"), "health needs ui: the phones send it for the extensions they draw");
     }
     // its adaptive screens (packages/contracts/ui/README.md): the path of the first one on its service
     if let Some(v) = o.get("ui") {
@@ -838,11 +865,23 @@ pub mod tests {
         assert_eq!(parse(&v.to_string(), &folder).unwrap().ext.ui_accessory.as_deref(), Some("/api/ui/accessory"));
         assert_eq!(parse(&v.to_string(), &folder).unwrap().ext.ui_live.as_deref(), Some("/api/live"));
         v.as_object_mut().unwrap().remove("ui");
+        v.as_object_mut().unwrap().remove("health");
         assert_eq!(parse(&v.to_string(), &folder).unwrap().ext.ui, None, "not adaptive");
         for bad in [json!(true), json!({}), json!({ "entry": "home" }), json!({ "entry": "/a b" }), json!({ "entry": "/x", "web": true }), json!({ "entry": "/x", "accessory": "acc" }), json!({ "entry": "/x", "accessory": "/a b" }), json!({ "entry": "/x", "live": "live" }), json!({ "entry": "/x", "live": "/a b" })] {
             v["ui"] = bad;
             assert!(parse(&v.to_string(), &folder).unwrap_err().to_string().contains("ui"));
         }
+    }
+
+    #[test]
+    fn health_names_what_is_read_and_where_it_goes() {
+        let folder = sample_notes_folder();
+        let v: Value = serde_json::from_str(&std::fs::read_to_string(folder.join(MANIFEST)).unwrap()).unwrap();
+        let h = parse(&v.to_string(), &folder).unwrap().ext.health.unwrap();
+        assert_eq!((h.path.as_str(), h.read), ("/api/health", vec!["steps".to_string(), "workouts".to_string()]));
+        let mut alone = v.clone();
+        alone.as_object_mut().unwrap().remove("ui");
+        assert!(parse(&alone.to_string(), &folder).unwrap_err().to_string().contains("needs ui"), "no screens on the phone: nothing sends it");
     }
 
     #[test]
@@ -1078,7 +1117,8 @@ pub mod tests {
         with(&base, &["mcp"], json!({ "path": "/agents/mcp" }), true);
         with(&base, &["search"], json!({}), true);
         with(&base, &["search"], json!({ "path": "/api/v1/search" }), true);
-        with(&base, &["ui"], Value::Null, true);
+        with(&base, &["health"], Value::Null, true);
+        with(&base, &["health", "read"], json!(HEALTH_KINDS), true);
         with(&base, &["ui", "entry"], json!("/ui/screens/start"), true);
         with(&base, &["ui", "accessory"], json!("/ui/screens/accessory"), true);
         with(&base, &["ui", "live"], json!("/ui/live"), true);
@@ -1156,6 +1196,13 @@ pub mod tests {
             (&["notifications", "kinds"], json!({ "Bad Kind": "When" })),
             (&["notifications", "kinds"], json!({ "ok": "" })),
             (&["notifications", "push"], json!(true)),
+            (&["health"], json!({})),
+            (&["health"], json!({ "path": "/api/health" })),
+            (&["health", "path"], json!("api/health")),
+            (&["health", "read"], json!([])),
+            (&["health", "read"], json!(["heartRate"])),
+            (&["health", "read"], json!(["steps", "steps"])),
+            (&["health", "write"], json!(["steps"])),
             (&["ui"], json!({})),
             (&["ui"], json!("/api/ui/home")),
             (&["ui", "entry"], json!("api/ui/home")),

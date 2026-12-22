@@ -99,6 +99,7 @@
 2o2jjk57	De ændringer, du har lavet siden du åbnede editoren, bliver kasseret. Fotoet forbliver præcis som det er.
 2oddrrbs	Intet sådant websted.
 2oerl4zc	Du har ikke et drev endnu, {name}
+2ok6ihsn	Det går fra denne iPhone direkte til {app} på din egen server. OwnWing læser kun: det ændrer aldrig dine sundhedsdata.
 2oppmbbe	Afbryd forbindelsen til {agent}
 2ordvpgf	Vælg fra biblioteket
 2ork2eyx	Uploader nu
@@ -589,6 +590,7 @@
 632grd7s	Send
 63b3quai	Fødselsdagskage
 63dy4biq	Søg i alle navne på dit drev og i ordene inde i dine dokumenter.
+63pefaoi	Træning
 63ql5iuo	Oprettet på {device} · bliver på den enhed
 63vc55hw	OwnWing i din browser
 644vz6xy	Din OwnWing-konto
@@ -817,6 +819,7 @@
 7lbbx5bw	Indsæt det kun i en agent, du selv har startet, lige nu.
 7mit23oz	Send filer til {owner}
 7mpmfrrp	Der er ingen kode her. Start login igen fra agenten.
+7nbx4mka	{app} svarede {status}.
 7nhxkc6n	Skift OwnWing-adgangskode
 7nvr5h43	Slet
 7ojuutsq	Ingen fotos med et sted endnu
@@ -1060,6 +1063,7 @@ bc6rroo6	En app, der er slået fra, sender dig intet. Det, den har sendt før, b
 bco3hgac	Hvor dine filer kunne ligge, og hvor din plads går hen. Intet flyttes, før du siger det.
 bcvjr4pk	En mappes deling gælder for alle noter i den.
 bcyede2x	Du
+bdibxewy	Hvileenergi
 bdkngms5	Se album, der deles med dem
 bdxekznc	Tildelt
 ben3ibh3	Gendannede {single, select, yes {"{name}" til {folder}} other {{count, plural, one {# element} other {# elementer}}}}
@@ -1418,6 +1422,7 @@ dwpbydne	Ingen fastgjorte noter
 dwvkhdzt	Hvor
 dww6ord4	Notens tekst nu gemmes også som en version.
 dxfsmzjn	Stop deling med {name}
+dxr564g5	Skridt
 dxx34izb	Samme telefon
 dxyeiebf	Listenavn
 dy4w5jrv	{n, plural, one {påmindelse forfalder} other {påmindelser forfalder}}
@@ -1435,6 +1440,7 @@ e47g7e32	Læg tilbage i Kameraupload
 e4tyxv35	{n, plural, one {# mærkat gemmes til senere: anvend den fra gennemgangen} other {# mærkater gemmes til senere: anvend dem fra gennemgangen}}
 e4ywv46i	Tilføj en CardDAV-konto i indstillingerne for Kontakter eller Konti på din telefon eller computer, med denne adresse og dit brugernavn. Til adgangskoden: lav en app-adgangskode i OwnWing (Login og sikkerhed, App-adgangskoder) til Kontakter.
 e57un7mr	Åbnes her, i appen
+e5vdc7mu	Det kunne ikke sendes: {why}
 e5wbno35	{page} · OwnWing
 e6by5ti4	Denne fil kunne ikke læses: {reason}
 e6n5lxyy	1 uge før
@@ -1984,6 +1990,7 @@ i5qswmlv	iris
 i6jhzmcc	Der opstod et problem med sikkerhedskopien
 i7e3t2ew	Denne note er ikke her, eller den er ikke delt med dig.
 i7ne4vih	Gittervisning
+i7t3z2m7	Kropsfedt
 iamv3r4h	Vil du have notifikationer på denne iPhone?
 iao4djk4	Tidligere versioner
 ibe6yl2d	Dette er ikke længere delt med dig
@@ -2234,6 +2241,7 @@ jypmp4un	Hele dagen
 jyputkoi	Begivenhed
 jysq2xdy	Når du logger ud, fjernes OwnWing-mappen fra denne pc. Dine filer bliver i OwnWing.
 jyt5oom4	Væk fra Hjem, Erindringer og delingslinks. Tryk for at fortryde.
+jzbr225u	Denne iPhone var låst. Det sendes næste gang du åbner OwnWing.
 jzj4f6df	Glem denne iPhone i OwnWing Photos?
 jzkfsyhr	Enhed
 jznzkxwa	2FA, to-faktor, authenticator, engangskode, OTP, verifikation
@@ -2316,6 +2324,7 @@ kjeqau7x	Sæt {name}s konto på pause?
 kjhjw2jx	Denne server
 kjovyifz	{count, plural, one {Den forlader biblioteket og sin mappe på din server. Filen gemmes i Photos' papirkurv i {days} og slettes derefter for altid.} other {De forlader biblioteket og deres mapper på din server. Filerne gemmes i Photos' papirkurv i {days} og slettes derefter for altid.}}
 kjqd7r6q	Slå sikkerhedskopi til
+kjqzqc2w	{app} læser: {kinds}.
 kky3su2r	Åbnes med {unlock}
 kl5kssrm	En mappe, der kun åbnes efter {biometry}, i ti minutter. En lås, ikke kryptering.
 klbhrfrm	Links åbnes kun hjemme og på dit tailnet, aldrig fra internettet.
@@ -2381,6 +2390,7 @@ kvmeikkq	Sprunget over af dig
 kvolcmhq	Hvis sitets egen port er udgivet på serveren, svarer den stadig direkte der; OwnWing beskytter kun dets adresse.
 kvq5ktlx	Genopbyg indekset
 kw5wzmlj	Familien
+kweyispl	Helbred
 kwkdraq4	{actor} fjernede klienthemmeligheden til {app}
 kwwyn7pt	Fjern side
 kxoyvgxt	{kind} · {n, plural, one {# enhed logget ind} other {# enheder logget ind}}
@@ -2418,7 +2428,9 @@ l7hfh4p4	Deres egne apps og data, og de administrerer personer.
 l7llduyx	{used} af {quota}
 l7qlz526	Tjekker, hvad der er på denne iPhone
 lak6fpbu	Fjern websted
+lapfkikq	Apple Sundhed har endnu intet at sende, eller OwnWing må ikke læse det.
 lbau52d7	Kun i iCloud
+lbqhrnap	Hver dags totaler går fra denne iPhone til appen på din egen server, når OwnWing åbnes, og nu og da i baggrunden. For at tillade eller afvise én slags, åbn appen Sundhed, tryk på dit billede og derefter Apps.
 lc7adzaj	Kun et beskyttet websted kan fjernes; slå i stedet en app fra.
 lccjftek	{actor} fjernede det beskyttede websted {host}
 lcfnep72	Hver dag ledet af sit bedste foto
@@ -3000,6 +3012,7 @@ ph5hzowx	Log ud alle steder nu
 phng2f5p	{restored, plural, one {# element} other {# elementer}} hentet tilbage
 pi2invmw	Plads brugt af Photos
 picaqo5p	Indstillinger…
+piknliux	Apple Sundhed, kalorier, forbrændt energi, skridt, træning, vægt, aktivitet, ur, fitness
 piokj33v	Frankrig
 pipsva5m	Favoritter
 pj6bsogu	Denne agent er forbundet til en anden persons konto. Forbind den igen fra din egen computer.
@@ -3135,6 +3148,7 @@ qgfodnzq	Kun ejeren kan dele den.
 qgmo7l7f	Vælg en enkelt emoji.
 qgyptpdu	Kopiér til {folder}
 qhaasuit	Mappens noter er i papirkurven
+qhjh55wv	Vægt
 qi2blwuu	{count, plural, one {# fil} other {# filer}} tilføjet til {folder}
 qi7rzfyv	Åbn med OwnWing
 qihdr2yu	Forbinder til {app}…
@@ -3241,6 +3255,7 @@ rb4skebz	Personer i gruppen…
 rbbazfcn	Nyt login-link…
 rbe3kp5f	Ingen sådan adgangsnøgle.
 rbi2vj6q	Flet
+rbpi6sf5	Synkronisér nu
 rbzzi6yw	Alle i familien ser allerede, hvad der er i Familie.
 rc54yztx	Hver hverdag
 rceqnglh	2. juledag
@@ -3610,6 +3625,7 @@ tzof4q27	Din server accepterede ikke filen, den fik. Originalen uden iPhone-redi
 tzqzx73n	Føj til favoritter
 tzvnnwzb	Smart
 u26urhmv	Glem
+u2ja2unt	Forbind {app} til Apple Sundhed?
 u2ksbmqj	en adgangsnøgle
 u2oe33hb	Lager
 u2r2bnl7	Disse er på din iPhone, men er ikke længere i OwnWing Photos: i OwnWing Photos' papirkurv, eller slettet. Frigør plads lader dem være.
@@ -3686,6 +3702,7 @@ ulcrgcwa	Kort, {n, plural, one {# sted} other {# steder}}
 uljilm2s	Afvis
 ulozzo3q	Eksporterer…
 um4fk22x	Etiketten forlader sine kontakter. Kontakterne bliver.
+umh2ttrl	Aktiv energi
 uml47loo	Ikke længere privat
 umoe4b4d	{method, select, bio {{actor} bekræftede med hurtigt login på en telefon} other {{actor} bekræftede med adgangskode på en telefon}}
 umohmnil	Detaljer (I)
@@ -4091,6 +4108,7 @@ xj5pbnye	Fingeraftryk
 xjdyrmrg	grøn
 xk2ihfst	{name} er Photos-biblioteket: indholdet kan ændres, mappen beholder sit navn og sin placering.
 xk7j3wuf	Starttid
+xkekukhe	Sidst sendt
 xkjezkrk	{count, plural, one {Hent # ting tilbage} other {Hent # ting tilbage}}
 xkw564h3	Type
 xkzi2fot	OwnWing vises også i andre apps' filvælgere, og „Gem i OwnWing" findes i delingsarket.

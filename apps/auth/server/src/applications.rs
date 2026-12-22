@@ -320,7 +320,7 @@ impl Application {
     }
 
     /// Its tile in the launcher (`GET /api/apps`, tools/agent/design/extensions.md): `{id, name, url, icon,
-    /// color, core, ui?}`, `url` its public origin, `ui` an adaptive extension's first screen (and its accessory and live document). `issuer`: where OwnWing's own icons are; `ext`: the
+    /// color, core, ui?, health?}`, `url` its public origin, `ui` an adaptive extension's first screen (and its accessory and live document), `health` what it reads of the phone's health data. `issuer`: where OwnWing's own icons are; `ext`: the
     /// extension's entry, for an extension (its own icon and colour). An admin's icon or colour wins.
     pub fn launcher(&self, issuer: &str, ext: Option<&crate::extensions::Extension>) -> Value {
         let known = crate::users::core(&self.id).and_then(|c| ICONS.iter().find(|(k, _)| *k == c.key));
@@ -346,6 +346,10 @@ impl Application {
             if let Some(live) = ext.and_then(|e| e.ui_live.as_deref()) {
                 v["ui"]["live"] = json!(live);
             }
+        }
+        // what it reads of the phone's health data, once the person says so there (packages/contracts/health/README.md)
+        if let Some(health) = ext.and_then(|e| e.health.as_ref()) {
+            v["health"] = json!(health);
         }
         v
     }

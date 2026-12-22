@@ -99,6 +99,7 @@
 2o2jjk57	Düzenleyiciyi açtığınızdan beri yaptığınız düzenlemeler atılır. Fotoğraf olduğu gibi kalır.
 2oddrrbs	Böyle bir site yok.
 2oerl4zc	{name}, henüz sizin için bir sürücü yok
+2ok6ihsn	Veriler bu iPhone'dan doğrudan kendi sunucunuzdaki {app} uygulamasına gider. OwnWing yalnızca okur: sağlık verilerinizi asla değiştirmez.
 2oppmbbe	{agent} bağlantısını kes
 2ordvpgf	Kitaplıktan seç
 2ork2eyx	Şimdi yükleniyor
@@ -589,6 +590,7 @@
 632grd7s	Gönder
 63b3quai	Doğum günü pastası
 63dy4biq	Sürücündeki her adı ve belgelerin içindeki kelimeleri ara.
+63pefaoi	Antrenmanlar
 63ql5iuo	{device} üzerinde oluşturuldu · yalnızca o cihazda kalır
 63vc55hw	Tarayıcınızda OwnWing
 644vz6xy	OwnWing hesabınız
@@ -817,6 +819,7 @@
 7lbbx5bw	Yalnızca az önce kendiniz başlattığınız bir ajana yapıştırın.
 7mit23oz	{owner} kişisine dosya gönder
 7mpmfrrp	Burada kod yok. Oturum açmayı ajandan yeniden başlatın.
+7nbx4mka	{app} yanıtladı: {status}.
 7nhxkc6n	OwnWing parolasını değiştir
 7nvr5h43	Sil
 7ojuutsq	Henüz yeri olan fotoğraf yok
@@ -1060,6 +1063,7 @@ bc6rroo6	Kapalı bir uygulama size hiçbir şey göndermez. Daha önce gönderdi
 bco3hgac	Dosyalarınızın nereye gidebileceği ve alanınızın nereye harcandığı. Siz söylemedikçe hiçbir şey taşınmaz.
 bcvjr4pk	Bir klasörün paylaşımı içindeki her nota uygulanır.
 bcyede2x	Siz
+bdibxewy	Dinlenme enerjisi
 bdkngms5	Onlarla paylaşılan albümleri görme
 bdxekznc	Atanan kişi
 ben3ibh3	{single, select, yes {"{name}" öğesi {folder} konumuna} other {{count, plural, one {# öğe} other {# öğe}}}} geri yüklendi
@@ -1418,6 +1422,7 @@ dwpbydne	Sabitlenmiş not yok
 dwvkhdzt	Konum
 dww6ord4	Notun şu anki metni de bir sürüm olarak saklanır.
 dxfsmzjn	{name} ile paylaşmayı durdur
+dxr564g5	Adım
 dxx34izb	Aynı telefon
 dxyeiebf	Liste adı
 dy4w5jrv	{n, plural, one {vadesi gelmiş hatırlatma} other {vadesi gelmiş hatırlatmalar}}
@@ -1435,6 +1440,7 @@ e47g7e32	Kamera Yüklemeleri'ne geri koy
 e4tyxv35	{n, plural, one {# etiket sonraya saklandı: incelemeden uygulayın} other {# etiket sonraya saklandı: incelemeden uygulayın}}
 e4ywv46i	Telefonunuzun ya da bilgisayarınızın Kişiler veya Hesaplar ayarlarında bu adres ve kullanıcı adınızla bir CardDAV hesabı ekleyin. Parola için OwnWing'de (Oturum açma ve güvenlik, Uygulama parolaları) Kişiler için bir uygulama parolası oluşturun.
 e57un7mr	Burada, uygulamada açılır
+e5vdc7mu	Gönderilemedi: {why}
 e5wbno35	{page} · OwnWing
 e6by5ti4	Bu dosya okunamadı: {reason}
 e6n5lxyy	1 hafta önce
@@ -1984,6 +1990,7 @@ i5qswmlv	iris
 i6jhzmcc	Yedeklemede bir sorun çıktı
 i7e3t2ew	Bu not burada değil veya sizinle paylaşılmamış.
 i7ne4vih	Izgara görünümü
+i7t3z2m7	Vücut yağı
 iamv3r4h	Bu iPhone'da bildirim alınsın mı?
 iao4djk4	Önceki sürümler
 ibe6yl2d	Bu artık sizinle paylaşılmıyor
@@ -2234,6 +2241,7 @@ jypmp4un	Tüm gün
 jyputkoi	Etkinlik
 jysq2xdy	Oturumu kapatmak, OwnWing klasörünü bu PC'den kaldırır. Dosyalarınız OwnWing'de kalır.
 jyt5oom4	Ana sayfa, Anılar ve paylaşım bağlantılarının dışında. Geri almak için dokunun.
+jzbr225u	Bu iPhone kilitliydi. Bir sonraki OwnWing açılışınızda gider.
 jzj4f6df	OwnWing Photos'ta bu iPhone unutulsun mu?
 jzkfsyhr	Birim
 jznzkxwa	2FA, iki adımlı doğrulama, kimlik doğrulayıcı, tek kullanımlık kod, OTP, doğrulama
@@ -2316,6 +2324,7 @@ kjeqau7x	{name} hesabı askıya alınsın mı?
 kjhjw2jx	Bu sunucu
 kjovyifz	{count, plural, one {Kitaplıktan ve klasöründen sunucunuzda çıkar. Dosya {days} boyunca Photos'un çöp kutusunda tutulur, ardından kalıcı olarak silinir.} other {Kitaplıktan ve klasörlerinden sunucunuzda çıkarlar. Dosyalar {days} boyunca Photos'un çöp kutusunda tutulur, ardından kalıcı olarak silinir.}}
 kjqd7r6q	Yedeklemeyi aç
+kjqzqc2w	{app} okur: {kinds}.
 kky3su2r	{unlock} ile açılır
 kl5kssrm	Yalnızca on dakika boyunca {biometry} sonrası açılan bir klasör. Bir kilit, şifreleme değil.
 klbhrfrm	Bağlantılar yalnızca evde ve tailnet'inizde açılır, internetten asla.
@@ -2381,6 +2390,7 @@ kvmeikkq	Sen atladın
 kvolcmhq	Sitenin kendi bağlantı noktası sunucuda yayınlanıyorsa, oraya doğrudan yanıt vermeye devam eder; OwnWing yalnızca adresini korur.
 kvq5ktlx	Dizini yeniden oluştur
 kw5wzmlj	Aile
+kweyispl	Sağlık
 kwkdraq4	{actor}, {app} istemci gizli anahtarını kaldırdı
 kwwyn7pt	Siteyi Kaldır
 kxoyvgxt	{kind} · {n, plural, one {# oturum açık cihaz} other {# oturum açık cihaz}}
@@ -2418,7 +2428,9 @@ l7hfh4p4	Kendi uygulamaları ve verileri; kişileri yönetirler.
 l7llduyx	{quota} içinden {used}
 l7qlz526	Bu iPhone'da ne olduğu denetleniyor
 lak6fpbu	Siteyi kaldır
+lapfkikq	Apple Sağlık henüz gönderecek bir şey yok ya da OwnWing'in okumasına izin verilmemiş.
 lbau52d7	Yalnızca iCloud'da
+lbqhrnap	Her günün toplamları, OwnWing açıldığında ve arada bir arka planda, bu iPhone'dan kendi sunucunuzdaki uygulamaya gider. Bir türe izin vermek ya da reddetmek için Sağlık uygulamasını açın, resminize dokunun, sonra Uygulamalar'a dokunun.
 lc7adzaj	Yalnızca korumalı bir site kaldırılabilir; bunun yerine bir uygulamayı kapatın.
 lccjftek	{actor}, {host} sitesinin korumasını kaldırdı
 lcfnep72	Her gün en iyi fotoğrafıyla başlar
@@ -3000,6 +3012,7 @@ ph5hzowx	Şimdi her yerden oturumu kapat
 phng2f5p	{restored, plural, one {# öğe} other {# öğe}} geri getirildi
 pi2invmw	Photos'un kullandığı alan
 picaqo5p	Ayarlar…
+piknliux	Apple Sağlık, kalori, yakılan enerji, adım, antrenman, kilo, etkinlik, saat, fitness
 piokj33v	Fransa
 pipsva5m	Favoriler
 pj6bsogu	Bu temsilci başka birinin hesabına bağlı. Kendi bilgisayarınızdan yeniden bağlayın.
@@ -3135,6 +3148,7 @@ qgfodnzq	Yalnızca sahibi paylaşabilir.
 qgmo7l7f	Tek bir emoji seçin.
 qgyptpdu	{folder} klasörüne kopyala
 qhaasuit	Klasörün notları çöp kutusunda
+qhjh55wv	Kilo
 qi2blwuu	{count, plural, one {# dosya} other {# dosya}} {folder} klasörüne eklendi
 qi7rzfyv	OwnWing ile aç
 qihdr2yu	{app} bağlanıyor…
@@ -3241,6 +3255,7 @@ rb4skebz	Gruptaki kişiler…
 rbbazfcn	Yeni giriş bağlantısı…
 rbe3kp5f	Böyle bir geçiş anahtarı yok.
 rbi2vj6q	Birleştir
+rbpi6sf5	Şimdi eşitle
 rbzzi6yw	Ailedeki herkes zaten Aile'de olanları görüyor.
 rc54yztx	Her hafta içi
 rceqnglh	Aziz Stephen Günü
@@ -3610,6 +3625,7 @@ tzof4q27	Sunucunuz aldığı dosyayı kabul etmedi. iPhone düzenlemeleri olmaya
 tzqzx73n	Favorilere ekle
 tzvnnwzb	Akıllı
 u26urhmv	Unut
+u2ja2unt	{app}, Apple Sağlık'a bağlansın mı?
 u2ksbmqj	bir geçiş anahtarı
 u2oe33hb	Depolama
 u2r2bnl7	Bunlar iPhone'unuzda ama artık OwnWing Photos'ta değil: OwnWing Photos çöp kutusunda ya da silinmiş. Yer aç bunlara dokunmaz.
@@ -3686,6 +3702,7 @@ ulcrgcwa	Harita, {n, plural, one {# yer} other {# yer}}
 uljilm2s	Reddet
 ulozzo3q	Dışa aktarılıyor…
 um4fk22x	Etiket kişilerden çıkar. Kişiler kalır.
+umh2ttrl	Aktif enerji
 uml47loo	Artık özel değil
 umoe4b4d	{method, select, bio {{actor} telefonda hızlı oturum açma ile onayladı} other {{actor} telefonda şifreyle onayladı}}
 umohmnil	Ayrıntılar (I)
@@ -4091,6 +4108,7 @@ xj5pbnye	Parmak izi
 xjdyrmrg	yeşil
 xk2ihfst	{name}, Photos kitaplığıdır: içindekiler değişebilir, klasör adını ve yerini korur.
 xk7j3wuf	Başlangıç saati
+xkekukhe	Son gönderim
 xkjezkrk	{count, plural, one {# öğeyi geri getir} other {# öğeyi geri getir}}
 xkw564h3	Tür
 xkzi2fot	OwnWing diğer uygulamaların dosya seçicilerinde de görünür; “OwnWing'e kaydet” paylaş sayfasında yer alır.

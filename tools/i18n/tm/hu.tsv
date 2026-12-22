@@ -99,6 +99,7 @@
 2o2jjk57	A szerkesztő megnyitása óta tett módosítások elvésznek. A fotó pontosan olyan marad, amilyen.
 2oddrrbs	Nincs ilyen webhely.
 2oerl4zc	Még nincs meghajtója, {name}
+2ok6ihsn	Ez az iPhone közvetlenül a saját szerveren lévő {app} alkalmazásba küldi az adatokat. Az OwnWing csak olvas: soha nem módosítja az egészségügyi adataidat.
 2oppmbbe	{agent} leválasztása
 2ordvpgf	Választás a gyűjteményből
 2ork2eyx	Feltöltés most
@@ -589,6 +590,7 @@
 632grd7s	Küldés
 63b3quai	Születésnapi torta
 63dy4biq	Keress meg minden nevet a meghajtódon, és a dokumentumaidban lévő szavakat is.
+63pefaoi	Edzések
 63ql5iuo	Készült ezen: {device} · ezen az eszközön marad
 63vc55hw	OwnWing a böngészőben
 644vz6xy	Az OwnWing-fiókja
@@ -817,6 +819,7 @@
 7lbbx5bw	Csak ahhoz az ügynökhöz illessze be, amelyet éppen most indított el.
 7mit23oz	Fájlok küldése ide: {owner}
 7mpmfrrp	Itt nincs kód. Kezdje újra a bejelentkezést az ügynöktől.
+7nbx4mka	A(z) {app} ezzel válaszolt: {status}.
 7nhxkc6n	OwnWing jelkód módosítása
 7nvr5h43	Törlés
 7ojuutsq	Még nincsenek helyhez tartozó fotók
@@ -1060,6 +1063,7 @@ bc6rroo6	A kikapcsolt alkalmazás nem küld semmit. Ami korábban érkezett, az 
 bco3hgac	Ahová a fájljai kerülhetnének, és ahová a helye megy. Semmi sem mozdul, amíg nem mondja.
 bcvjr4pk	A mappa megosztása minden benne lévő jegyzetre kiterjed.
 bcyede2x	Ön
+bdibxewy	Nyugalmi energia
 bdkngms5	Megosztott albumok megtekintése
 bdxekznc	Hozzárendelve
 ben3ibh3	Visszaállítva: {single, select, yes {„{name}” ide: {folder}} other {{count, plural, one {# elem} other {# elem}}}}
@@ -1418,6 +1422,7 @@ dwpbydne	Nincs rögzített jegyzet
 dwvkhdzt	Hely
 dww6ord4	A jegyzet jelenlegi szövege is verzióként mentődik.
 dxfsmzjn	Megosztás megszüntetése vele: {name}
+dxr564g5	Lépések
 dxx34izb	Ugyanaz a telefon
 dxyeiebf	Lista neve
 dy4w5jrv	{n, plural, one {esedékes emlékeztető} other {esedékes emlékeztetők}}
@@ -1435,6 +1440,7 @@ e47g7e32	Visszaküldés a Camera Uploads mappába
 e4tyxv35	{n, plural, one {# címke megmarad későbbre: alkalmazza az áttekintésből} other {# címke marad későbbre: alkalmazza az áttekintésből}}
 e4ywv46i	Adj hozzá CardDAV-fiókot a telefonod vagy számítógéped Contacts vagy Fiókok beállításaiban, ezzel a címmel és a felhasználóneveddel. A jelszóhoz készíts alkalmazásjelszót az OwnWingben (Bejelentkezés és biztonság, Alkalmazásjelszavak) a Contacts-hoz.
 e57un7mr	Itt nyílik meg, az alkalmazásban
+e5vdc7mu	Nem sikerült elküldeni: {why}
 e5wbno35	{page} · OwnWing
 e6by5ti4	Ezt a fájlt nem lehetett beolvasni: {reason}
 e6n5lxyy	1 héttel korábban
@@ -1984,6 +1990,7 @@ i5qswmlv	íriszszín
 i6jhzmcc	A mentés problémába ütközött
 i7e3t2ew	Ez a jegyzet nincs itt, vagy nincs Önnel megosztva.
 i7ne4vih	Rácsnézet
+i7t3z2m7	Testzsír
 iamv3r4h	Értesítések engedélyezése ezen az iPhone-on?
 iao4djk4	Korábbi verziók
 ibe6yl2d	Ez már nincs megosztva Önnel
@@ -2234,6 +2241,7 @@ jypmp4un	Egész napos
 jyputkoi	Esemény
 jysq2xdy	A kijelentkezés eltávolítja az OwnWing mappát erről a PC-ről. A fájlaid az OwnWingben maradnak.
 jyt5oom4	Kikerült a Kezdőlapról, az Emlékekből és a megosztási hivatkozásokból. Koppints a visszavonáshoz.
+jzbr225u	Ez az iPhone zárolva volt. A következő alkalommal megy, amikor megnyitod az OwnWing-et.
 jzj4f6df	Elfelejti ezt az iPhone-t az OwnWing Photosban?
 jzkfsyhr	Egység
 jznzkxwa	2FA, kétfaktoros, hitelesítő, egyszer használatos kód, OTP, ellenőrzés
@@ -2316,6 +2324,7 @@ kjeqau7x	Szüneteltetja {name} fiókját?
 kjhjw2jx	Ez a kiszolgáló
 kjovyifz	{count, plural, one {A fotó kilép a könyvtárból és a mappájából a kiszolgálón. A fájl {days} ideig a Photos kukájában marad, utána véglegesen törlődik.} other {Ezek kilépnek a könyvtárból és a mappáikból a kiszolgálón. A fájlok {days} ideig a Photos kukájában maradnak, utána véglegesen törlődnek.}}
 kjqd7r6q	Mentés bekapcsolása
+kjqzqc2w	A(z) {app} ezeket olvassa: {kinds}.
 kky3su2r	{unlock} segítségével nyílik
 kl5kssrm	Olyan mappa, amely csak {biometry} után nyílik meg tíz percre. Zár, nem titkosítás.
 klbhrfrm	A hivatkozások csak otthon és a tailneten nyílnak meg, az internetről soha.
@@ -2381,6 +2390,7 @@ kvmeikkq	Ön kihagyta
 kvolcmhq	Ha a webhely saját portja közzé van téve a kiszolgálón, ott továbbra is közvetlenül válaszol; az OwnWing csak a címét védi.
 kvq5ktlx	Index újraépítése
 kw5wzmlj	A család
+kweyispl	Állapot
 kwkdraq4	{actor} eltávolította a kliens titkos kulcsot ehhez: {app}
 kwwyn7pt	Webhely eltávolítása
 kxoyvgxt	{kind} · {n, plural, one {# bejelentkezett eszköz} other {# bejelentkezett eszköz}}
@@ -2418,7 +2428,9 @@ l7hfh4p4	Saját alkalmazások és adatok, és kezelik az embereket.
 l7llduyx	{used} / {quota}
 l7qlz526	Az iPhone-on lévő tartalom ellenőrzése
 lak6fpbu	Webhely eltávolítása
+lapfkikq	Az Apple Egészségben még nincs mit küldeni, vagy az OwnWing nem olvashatja.
 lbau52d7	Csak az iCloudban
+lbqhrnap	A napi összesítések erről az iPhone-ról mennek a saját szerveren lévő alkalmazásba, amikor az OwnWing megnyílik, illetve időnként a háttérben. Egy típus engedélyezéséhez vagy megtagadásához nyisd meg az Egészség appot, koppints a fényképedre, majd az Alkalmazások pontra.
 lc7adzaj	Csak védett webhely távolítható el; inkább kapcsolja ki az alkalmazást.
 lccjftek	{actor} eltávolította a védett webhelyet: {host}
 lcfnep72	Minden nap a legjobb fotójával kezdődik
@@ -3000,6 +3012,7 @@ ph5hzowx	Kijelentkeztetés mindenhol most
 phng2f5p	{restored, plural, one {# elem} other {# elem}} visszaállítva
 pi2invmw	A Photos által használt hely
 picaqo5p	Beállítások…
+piknliux	Apple Egészség, kalória, elégetett energia, lépés, edzés, testsúly, aktivitás, óra, fitnesz
 piokj33v	Franciaország
 pipsva5m	Kedvencek
 pj6bsogu	Ez az ügynök valaki más fiókjához kapcsolódik. Csatlakoztassa újra a saját számítógépéről.
@@ -3135,6 +3148,7 @@ qgfodnzq	Csak a tulajdonosa oszthatja meg.
 qgmo7l7f	Válasszon egyetlen emojit.
 qgyptpdu	Másolás ide: {folder}
 qhaasuit	A mappa jegyzetei a kukában vannak
+qhjh55wv	Súly
 qi2blwuu	{count, plural, one {# fájl} other {# fájl}} hozzáadva ide: {folder}
 qi7rzfyv	Megnyitás az OwnWinggel
 qihdr2yu	Csatlakozás ehhez: {app}…
@@ -3241,6 +3255,7 @@ rb4skebz	Személyek a csoportban…
 rbbazfcn	Új bejelentkezési hivatkozás…
 rbe3kp5f	Nincs ilyen jelszókulcs.
 rbi2vj6q	Egyesítés
+rbpi6sf5	Szinkronizálás most
 rbzzi6yw	Mindenki a családban már látja, ami a Családban van.
 rc54yztx	Minden hétköznap
 rceqnglh	Szent István napja
@@ -3610,6 +3625,7 @@ tzof4q27	A szervere nem fogadta el a kapott fájlt. Az eredeti, iPhone-szerkeszt
 tzqzx73n	Hozzáadás a kedvencekhez
 tzvnnwzb	Okos
 u26urhmv	Elfelejtés
+u2ja2unt	Összekapcsolja a(z) {app} alkalmazást az Apple Egészséggel?
 u2ksbmqj	egy jelszókulcs
 u2oe33hb	Tárhely
 u2r2bnl7	Ezek az iPhone-on vannak, de már nincsenek az OwnWing Photos-ban: az OwnWing Photos kukájában vannak, vagy törölve lettek. A helyfelszabadítás nem érinti őket.
@@ -3686,6 +3702,7 @@ ulcrgcwa	Térkép, {n, plural, one {# hely} other {# hely}}
 uljilm2s	Elutasítás
 ulozzo3q	Exportálás…
 um4fk22x	A címke kikerül a névjegyekből. A névjegyek maradnak.
+umh2ttrl	Aktív energia
 uml47loo	Már nem privát
 umoe4b4d	{method, select, bio {{actor} gyors bejelentkezéssel erősítette meg telefonon} other {{actor} jelkóddal erősítette meg telefonon}}
 umohmnil	Részletek (I)
@@ -4091,6 +4108,7 @@ xj5pbnye	Ujjlenyomat
 xjdyrmrg	zöld
 xk2ihfst	A(z) {name} a Photos-könyvtár: tartalma változhat, a mappa a nevét és helyét megtartja.
 xk7j3wuf	Kezdés időpontja
+xkekukhe	Utoljára küldve
 xkjezkrk	{count, plural, one {# elem visszahozása} other {# elem visszahozása}}
 xkw564h3	Típus
 xkzi2fot	Az OwnWing más appok fájlválasztóiban is megjelenik, a megosztási lapon pedig ott a „Mentés az OwnWingbe”.

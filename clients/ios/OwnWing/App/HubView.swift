@@ -59,6 +59,8 @@ struct HubView: View {
             .onChange(of: app.notifications.inboxRequests) { inbox = true }
             // OwnWing's notifications: every 60 s while open, the counts and the alerts
             .task { await app.notifications.watch() }
+            // Apple Health to the extensions that read it: now, then when the app comes to the front
+            .task { await app.health.watch() }
         }
     }
 

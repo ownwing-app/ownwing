@@ -99,6 +99,7 @@
 2o2jjk57	Mabadiliko uliyofanya tangu ulipofungua kihariri yatatupwa. Picha inabaki kama ilivyo.
 2oddrrbs	Hakuna tovuti kama hiyo.
 2oerl4zc	Huna diski bado, {name}
+2ok6ihsn	Inatoka kwenye iPhone hii moja kwa moja hadi {app} kwenye seva yako mwenyewe. OwnWing husoma tu: haibadilishi data zako za afya kamwe.
 2oppmbbe	Tenganisha {agent}
 2ordvpgf	Chagua kutoka maktaba
 2ork2eyx	Inapakia sasa
@@ -589,6 +590,7 @@
 632grd7s	Tuma
 63b3quai	Keki ya siku ya kuzaliwa
 63dy4biq	Tafuta kila jina kwenye hifadhi yako, na maneno ndani ya hati zako.
+63pefaoi	Mazoezi
 63ql5iuo	Imetengenezwa kwenye {device} · inabaki kwenye kifaa hicho
 63vc55hw	OwnWing kwenye kivinjari chako
 644vz6xy	Akaunti yako ya OwnWing
@@ -817,6 +819,7 @@
 7lbbx5bw	Ibandike tu kwa wakala uliyemwanzisha mwenyewe, sasa hivi.
 7mit23oz	Tuma faili kwa {owner}
 7mpmfrrp	Hakuna msimbo hapa. Anzisha tena kuingia kutoka kwa wakala.
+7nbx4mka	{app} alijibu {status}.
 7nhxkc6n	Badilisha Nambari ya Siri ya OwnWing
 7nvr5h43	Futa
 7ojuutsq	Bado hakuna picha zenye eneo
@@ -1060,6 +1063,7 @@ bc6rroo6	Programu iliyozimwa haikutumii chochote. Arifa zilizotumwa awali zinaba
 bco3hgac	Faili zako zinaweza kwenda wapi, na nafasi yako inakwenda wapi. Hakuna kitakachohamishwa hadi useme.
 bcvjr4pk	Ushiriki wa folda unafika kwenye kila dokezo lililo ndani yake.
 bcyede2x	Wewe
+bdibxewy	Nishati ya kupumzika
 bdkngms5	Ona albamu zilizoshirikiwa nao
 bdxekznc	Amepewa
 ben3ibh3	Imerejeshwa {single, select, yes {"{name}" kwenda {folder}} other {{count, plural, one {# kipengee} other {# vipengee}}}}
@@ -1418,6 +1422,7 @@ dwpbydne	Hakuna madokezo yaliyobandikwa
 dwvkhdzt	Wapi
 dww6ord4	Maandishi ya dokezo kwa sasa nayo yanahifadhiwa kama toleo.
 dxfsmzjn	Acha kushiriki na {name}
+dxr564g5	Hatua
 dxx34izb	Simu sawa
 dxyeiebf	Jina la Orodha
 dy4w5jrv	{n, plural, one {kikumbusho kimefika} other {vikumbusho vimefika}}
@@ -1435,6 +1440,7 @@ e47g7e32	Rudisha kwenye Upakiaji wa Kamera
 e4tyxv35	{n, plural, one {Lebo # imehifadhiwa kwa baadaye: itumie kutoka kwenye ukaguzi} other {Lebo # zimehifadhiwa kwa baadaye: zitumie kutoka kwenye ukaguzi}}
 e4ywv46i	Ongeza akaunti ya CardDAV kwenye mipangilio ya Contacts au Accounts ya simu au kompyuta yako, kwa anwani hii na jina lako la mtumiaji. Kwa nenosiri, tengeneza nenosiri la programu katika OwnWing (Kuingia na usalama, Nenosiri za programu) kwa Contacts.
 e57un7mr	Inafunguka hapa, ndani ya programu
+e5vdc7mu	Haikuweza kutumwa: {why}
 e5wbno35	{page} · OwnWing
 e6by5ti4	Faili hii haikuweza kusomwa: {reason}
 e6n5lxyy	Wiki 1 kabla
@@ -1984,6 +1990,7 @@ i5qswmlv	iris
 i6jhzmcc	Hifadhi nakala imekumbana na tatizo
 i7e3t2ew	Dokezo hili halipo hapa, au halishirikiwi nawe.
 i7ne4vih	Mwonekano wa gridi
+i7t3z2m7	Mafuta mwilini
 iamv3r4h	Pata arifa kwenye iPhone hii?
 iao4djk4	Matoleo ya awali
 ibe6yl2d	Hiki hakishirikiwi nawe tena
@@ -2234,6 +2241,7 @@ jypmp4un	Siku nzima
 jyputkoi	Tukio
 jysq2xdy	Kutoka kunaondoa folda ya OwnWing kwenye PC hii. Faili zako zinabaki kwenye OwnWing.
 jyt5oom4	Mbali na Nyumbani, Kumbukumbu na viungo vya kushiriki. Gusa kutendua.
+jzbr225u	iPhone hii ilikuwa imefungwa. Itatumwa mara ijayo utakapofungua OwnWing.
 jzj4f6df	Sahau iPhone hii kwenye OwnWing Photos?
 jzkfsyhr	Kitengo
 jznzkxwa	2FA, hatua mbili, kithibitishaji, msimbo wa mara moja, OTP, uthibitisho
@@ -2316,6 +2324,7 @@ kjeqau7x	Usitishe akaunti ya {name}?
 kjhjw2jx	Seva hii
 kjovyifz	{count, plural, one {Inatoka maktaba na folda yake kwenye seva yako. Faili huhifadhiwa kwenye tupio la Photos kwa {days}, kisha hufutwa kabisa.} other {Zinatoka maktaba na folda zao kwenye seva yako. Faili huhifadhiwa kwenye tupio la Photos kwa {days}, kisha hufutwa kabisa.}}
 kjqd7r6q	Washa hifadhi nakala
+kjqzqc2w	{app} husoma: {kinds}.
 kky3su2r	Hufunguka kwa {unlock}
 kl5kssrm	Folda inayofunguka tu baada ya {biometry}, kwa dakika kumi. Kufuli, si usimbaji fiche.
 klbhrfrm	Viungo hufunguka nyumbani na kwenye tailnet yako tu, kamwe kutoka mtandao.
@@ -2381,6 +2390,7 @@ kvmeikkq	Imeruka na wewe
 kvolcmhq	Ikiwa mlango wa tovuti umechapishwa kwenye seva, bado unajibu hapo moja kwa moja; OwnWing inalinda anwani yake tu.
 kvq5ktlx	Jenga upya faharasa
 kw5wzmlj	Familia
+kweyispl	Afya
 kwkdraq4	{actor} ameondoa siri ya mteja kwa {app}
 kwwyn7pt	Ondoa Tovuti
 kxoyvgxt	{kind} · {n, plural, one {# kifaa kilichoingia} other {# vifaa vilivyoingia}}
@@ -2418,7 +2428,9 @@ l7hfh4p4	Programu na data zao wenyewe, na wanasimamia watu.
 l7llduyx	{used} kati ya {quota}
 l7qlz526	Inakagua kilichopo kwenye iPhone hii
 lak6fpbu	Ondoa tovuti
+lapfkikq	Apple Health bado haina cha kutuma, au OwnWing hairuhusiwi kuisoma.
 lbau52d7	Iko kwenye iCloud pekee
+lbqhrnap	Jumla za kila siku hutoka kwenye iPhone hii hadi programu kwenye seva yako mwenyewe, OwnWing inapofunguliwa na mara kwa mara chinichini. Ili kuruhusu au kukataa aina moja, fungua programu ya Health, gusa picha yako, kisha Programu.
 lc7adzaj	Tovuti iliyolindwa pekee ndiyo inaweza kuondolewa; zima programu badala yake.
 lccjftek	{actor} ameondoa tovuti iliyolindwa {host}
 lcfnep72	Kila siku inaongozwa na picha yake bora
@@ -3000,6 +3012,7 @@ ph5hzowx	Toka kila mahali sasa
 phng2f5p	Imerejesha {restored, plural, one {# kipengee} other {# vipengee}}
 pi2invmw	Nafasi inayotumiwa na Photos
 picaqo5p	Mipangilio…
+piknliux	Apple Health, kalori, nishati iliyochomwa, hatua, mazoezi, uzito, shughuli, saa, siha
 piokj33v	Ufaransa
 pipsva5m	Vipendwa
 pj6bsogu	Wakala huyu ameunganishwa kwenye akaunti ya mtu mwingine. Mwunganishe tena kutoka kwenye kompyuta yako mwenyewe.
@@ -3135,6 +3148,7 @@ qgfodnzq	Mmiliki pekee ndiye anayeweza kulishiriki.
 qgmo7l7f	Chagua emoji moja.
 qgyptpdu	Nakili kwenda {folder}
 qhaasuit	Madokezo ya folda yako yako kwenye tupio
+qhjh55wv	Uzito
 qi2blwuu	Imeongeza {count, plural, one {# faili} other {# faili}} kwenye {folder}
 qi7rzfyv	Fungua kwa OwnWing
 qihdr2yu	Inaunganishwa na {app}…
@@ -3241,6 +3255,7 @@ rb4skebz	Watu katika kikundi…
 rbbazfcn	Kiungo Kipya cha Kuingia…
 rbe3kp5f	Hakuna passkey kama hiyo.
 rbi2vj6q	Unganisha
+rbpi6sf5	Sawazisha sasa
 rbzzi6yw	Kila mtu katika familia tayari anaona kilichomo kwenye Familia.
 rc54yztx	Kila siku ya kazi
 rceqnglh	Siku ya Stefano
@@ -3610,6 +3625,7 @@ tzof4q27	Seva yako haikukubali faili ililopokea. Asili, bila mabadiliko ya iPhon
 tzqzx73n	Ongeza kwenye vipendwa
 tzvnnwzb	Mahiri
 u26urhmv	Sahau
+u2ja2unt	Unganisha {app} na Apple Health?
 u2ksbmqj	ufunguo wa kufikia
 u2oe33hb	Hifadhi
 u2r2bnl7	Hivi viko kwenye iPhone yako lakini havimo tena kwenye OwnWing Photos: viko kwenye pipa la taka la OwnWing Photos, au vimefutwa. Kufungua nafasi hakuvigusi.
@@ -3686,6 +3702,7 @@ ulcrgcwa	Ramani, {n, plural, one {# eneo} other {# maeneo}}
 uljilm2s	Kataa
 ulozzo3q	Inasafirisha…
 um4fk22x	Lebo hiyo inaondoka kwenye anwani zake. Anwani zinabaki.
+umh2ttrl	Nishati hai
 uml47loo	Si binafsi tena
 umoe4b4d	{method, select, bio {{actor} amethibitisha kwa kuingia kwa haraka kwenye simu} other {{actor} amethibitisha kwa nambari ya siri kwenye simu}}
 umohmnil	Maelezo (I)
@@ -4091,6 +4108,7 @@ xj5pbnye	Alama ya kidole
 xjdyrmrg	kijani
 xk2ihfst	{name} ni maktaba ya Photos: yaliyomo yanaweza kubadilika, folda inabaki na jina na mahali pake.
 xk7j3wuf	Muda wa kuanza
+xkekukhe	Iliyotumwa mwisho
 xkjezkrk	{count, plural, one {Rejesha kipengee #} other {Rejesha vipengee #}}
 xkw564h3	Aina
 xkzi2fot	OwnWing pia inaonekana kwenye vichagua faili vya programu nyingine, na “Hifadhi kwenye OwnWing” iko kwenye karatasi ya kushiriki.

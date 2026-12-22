@@ -99,6 +99,7 @@
 2o2jjk57	Úpravy, které jste provedli od otevření editoru, se zahodí. Fotka zůstane přesně beze změny.
 2oddrrbs	Takový web neexistuje.
 2oerl4zc	Pro vás zatím není disk, {name}
+2ok6ihsn	Data jdou z tohoto iPhonu přímo do {app} na vašem vlastním serveru. OwnWing pouze čte: vaše zdravotní data nikdy nemění.
 2oppmbbe	Odpojit {agent}
 2ordvpgf	Vybrat z knihovny
 2ork2eyx	Nahrává se nyní
@@ -589,6 +590,7 @@
 632grd7s	Odeslat
 63b3quai	Narozeninový dort
 63dy4biq	Hledejte všechna jména na disku a slova uvnitř dokumentů.
+63pefaoi	Tréninky
 63ql5iuo	Vytvořeno na {device} · zůstává na tomto zařízení
 63vc55hw	OwnWing v prohlížeči
 644vz6xy	Váš účet OwnWing
@@ -817,6 +819,7 @@
 7lbbx5bw	Vložte ho jen do agenta, kterého jste sami právě spustili.
 7mit23oz	Poslat soubory uživateli {owner}
 7mpmfrrp	Žádný kód tu není. Spusťte přihlášení znovu od agenta.
+7nbx4mka	{app} odpověděl: {status}.
 7nhxkc6n	Změnit přístupový kód OwnWing
 7nvr5h43	Smazat
 7ojuutsq	Zatím žádné fotky s místem
@@ -1060,6 +1063,7 @@ bc6rroo6	Aplikace, která je vypnutá, vám nic neposílá. Co poslala dříve, 
 bco3hgac	Kam by mohly vaše soubory patřit a kam mizí vaše místo. Nic se nepřesune, dokud to neřeknete.
 bcvjr4pk	Sdílení složky platí pro každou poznámku v ní.
 bcyede2x	Vy
+bdibxewy	Klidová energie
 bdkngms5	Vidět alba sdílená s nimi
 bdxekznc	Přiřazeno
 ben3ibh3	Obnoveno {single, select, yes {„{name}“ do {folder}} other {{count, plural, one {# položka} few {# položky} other {# položek}}}}
@@ -1418,6 +1422,7 @@ dwpbydne	Žádné připnuté poznámky
 dwvkhdzt	Kde
 dww6ord4	Aktuální text poznámky se také uchová jako verze.
 dxfsmzjn	Přestat sdílet s {name}
+dxr564g5	Kroky
 dxx34izb	Stejný telefon
 dxyeiebf	Název seznamu
 dy4w5jrv	{n, plural, one {připomínka ke splnění} few {připomínky ke splnění} other {připomínek ke splnění}}
@@ -1435,6 +1440,7 @@ e47g7e32	Vrátit do Nahrávání z fotoaparátu
 e4tyxv35	{n, plural, one {# štítek je uložen na později: použij ho z revize} few {# štítky jsou uloženy na později: použij je z revize} other {# štítků je uloženo na později: použij je z revize}}
 e4ywv46i	Přidejte účet CardDAV v nastavení Kontakty nebo Účty ve vašem telefonu nebo počítači, se službou této adresy a vaším uživatelským jménem. Jako heslo vytvořte v OwnWingu heslo pro aplikaci (Přihlášení a zabezpečení, Hesla pro aplikace) pro Kontakty.
 e57un7mr	Otevře se zde, v aplikaci
+e5vdc7mu	Nepodařilo se odeslat: {why}
 e5wbno35	{page} · OwnWing
 e6by5ti4	Tento soubor nelze přečíst: {reason}
 e6n5lxyy	1 týden předem
@@ -1984,6 +1990,7 @@ i5qswmlv	iris
 i6jhzmcc	Při zálohování došlo k potížím
 i7e3t2ew	Tato poznámka tu není, nebo s vámi není sdílena.
 i7ne4vih	Zobrazení mřížky
+i7t3z2m7	Tělesný tuk
 iamv3r4h	Chcete na tomto iPhonu dostávat upozornění?
 iao4djk4	Starší verze
 ibe6yl2d	Toto s vámi už není sdíleno
@@ -2234,6 +2241,7 @@ jypmp4un	Celodenní
 jyputkoi	Událost
 jysq2xdy	Odhlášení odebere složku OwnWing z tohoto PC. Vaše soubory zůstanou v OwnWing.
 jyt5oom4	Skryto z Domova, Vzpomínek a odkazů ke sdílení. Klepnutím vrátíte zpět.
+jzbr225u	Tento iPhone byl zamčený. Odešle se, až příště otevřete OwnWing.
 jzj4f6df	Zapomenout tento iPhone v OwnWing Photos?
 jzkfsyhr	Jednotka
 jznzkxwa	2FA, dvoufaktorové, autentizátor, jednorázový kód, OTP, ověření
@@ -2316,6 +2324,7 @@ kjeqau7x	Pozastavit účet uživatele {name}?
 kjhjw2jx	Tento server
 kjovyifz	{count, plural, one {Opustí knihovnu i svou složku na serveru. Soubor zůstane v koši Photos po dobu {days}, poté bude trvale smazán.} few {Opustí knihovnu i své složky na serveru. Soubory zůstanou v koši Photos po dobu {days}, poté budou trvale smazány.} other {Opustí knihovnu i své složky na serveru. Soubory zůstanou v koši Photos po dobu {days}, poté budou trvale smazány.}}
 kjqd7r6q	Zapnout zálohování
+kjqzqc2w	{app} čte: {kinds}.
 kky3su2r	Otevírá se pomocí {unlock}
 kl5kssrm	Složka, která se otevře jen po {biometry}, na deset minut. Zámek, ne šifrování.
 klbhrfrm	Odkazy se otevírají jen doma a ve vašem tailnetu, nikdy z internetu.
@@ -2381,6 +2390,7 @@ kvmeikkq	Přeskočeno tebou
 kvolcmhq	Pokud je vlastní port webu na serveru zveřejněn, odpovídá i tam přímo; OwnWing chrání jen jeho adresu.
 kvq5ktlx	Znovu sestavit index
 kw5wzmlj	Rodina
+kweyispl	Stav
 kwkdraq4	{actor} odstranil(a) klientský tajný klíč pro {app}
 kwwyn7pt	Odebrat web
 kxoyvgxt	{kind} · {n, plural, one {# přihlášené zařízení} few {# přihlášená zařízení} other {# přihlášených zařízení}}
@@ -2418,7 +2428,9 @@ l7hfh4p4	Vlastní aplikace a data a spravují lidi.
 l7llduyx	{used} z {quota}
 l7qlz526	Kontroluji, co je na tomto iPhonu
 lak6fpbu	Odstranit web
+lapfkikq	Apple Health zatím nemá co odeslat, nebo OwnWing nemá povolení to číst.
 lbau52d7	Jen v iCloudu
+lbqhrnap	Denní součty jdou z tohoto iPhonu do aplikace na vašem vlastním serveru, když se otevře OwnWing a občas na pozadí. Chcete-li jeden druh povolit nebo odmítnout, otevřete aplikaci Health, klepněte na svou fotku a pak na Aplikace.
 lc7adzaj	Odstranit lze jen chráněný web; místo toho aplikaci vypněte.
 lccjftek	{actor} odstranil(a) chráněný web {host}
 lcfnep72	Každý den v čele s nejlepší fotkou
@@ -3000,6 +3012,7 @@ ph5hzowx	Odhlásit všude hned
 phng2f5p	Vráceno: {restored, plural, one {# položka} few {# položky} other {# položek}}
 pi2invmw	Místo, které Photos využívá
 picaqo5p	Nastavení…
+piknliux	Apple Health, kalorie, spálená energie, kroky, tréninky, váha, aktivita, hodinky, fitness
 piokj33v	Francie
 pipsva5m	Oblíbené
 pj6bsogu	Tento agent je připojen k cizímu účtu. Připojte ho znovu z vlastního počítače.
@@ -3135,6 +3148,7 @@ qgfodnzq	Sdílet ji může jen její vlastník.
 qgmo7l7f	Vyberte jediný emoji.
 qgyptpdu	Kopírovat do {folder}
 qhaasuit	Poznámky ze složky jsou v koši
+qhjh55wv	Hmotnost
 qi2blwuu	Přidáno {count, plural, one {# soubor} few {# soubory} other {# souborů}} do {folder}
 qi7rzfyv	Otevřít pomocí OwnWing
 qihdr2yu	Připojování k {app}…
@@ -3241,6 +3255,7 @@ rb4skebz	Lidé ve skupině…
 rbbazfcn	Nový přihlašovací odkaz…
 rbe3kp5f	Takový přístupový klíč neexistuje.
 rbi2vj6q	Sloučit
+rbpi6sf5	Synchronizovat
 rbzzi6yw	Celá rodina už vidí, co je v Rodině.
 rc54yztx	Každý pracovní den
 rceqnglh	Den svatého Štěpána
@@ -3610,6 +3625,7 @@ tzof4q27	Váš server nepřijal soubor, který dostal. Originál bez úprav z iP
 tzqzx73n	Přidat k oblíbeným
 tzvnnwzb	Chytré
 u26urhmv	Zapomenout
+u2ja2unt	Připojit {app} k Apple Health?
 u2ksbmqj	přístupový klíč
 u2oe33hb	Úložiště
 u2r2bnl7	Tyto jsou na iPhonu, ale už nejsou v OwnWing Photos: v koši OwnWing Photos, nebo smazané. Uvolnění místa je nechá být.
@@ -3686,6 +3702,7 @@ ulcrgcwa	Mapa, {n, plural, one {# místo} few {# místa} other {# míst}}
 uljilm2s	Odmítnout
 ulozzo3q	Exportování…
 um4fk22x	Štítek zmizí z kontaktů. Kontakty zůstanou.
+umh2ttrl	Aktivní energie
 uml47loo	Už není soukromé
 umoe4b4d	{method, select, bio {{actor} potvrdil(a) rychlé přihlášení na telefonu} other {{actor} potvrdil(a) přístupovým kódem na telefonu}}
 umohmnil	Podrobnosti (I)
@@ -4091,6 +4108,7 @@ xj5pbnye	Otisk prstu
 xjdyrmrg	zelená
 xk2ihfst	{name} je knihovna Photos: obsah se může měnit, složka si zachová svůj název a místo.
 xk7j3wuf	Čas začátku
+xkekukhe	Naposledy odesláno
 xkjezkrk	{count, plural, one {Vrátit # položku} few {Vrátit # položky} other {Vrátit # položek}}
 xkw564h3	Typ
 xkzi2fot	OwnWing se objevuje i ve výběru souborů jiných aplikací a „Uložit do OwnWing“ je v nabídce Sdílet.
