@@ -2,7 +2,7 @@
 // an agent sends the browser to (`/agent`, a brand page), and Sign-in & security › Connected agents,
 // where each one is listed with what it may do, when it last acted and on what, edited or
 // disconnected. The iPhone has the same page (clients/ios/OwnWing/App/AgentsView.swift).
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { ago, call, safeReturn } from "./api";
 import { AppMark } from "./marks";
 import { Copy, CopyDone } from "./icons";
@@ -223,8 +223,8 @@ export function AgentsRow() {
   return <Row icon={<Chip glyph="code" color="blue" />} title={t("agents.title", "Connected agents")} value={data ? String(data.agents.length) : undefined} href="/security/agents" />;
 }
 
-/** A change that Save sent to a fresh sign-in (`call` leaves the page): kept for this tab, ten minutes, so the sheet
- * comes back as it was left. Never saved by itself: the person presses Save again. */
+/** A change that Save sent to a fresh sign-in (`call` leaves the page): kept for this tab, ten minutes, and saved when
+ * they are back. They pressed Save, then confirmed it's them for it: there is nothing left to ask. */
 const pendingEdit = {
   key: "ownwing.agents.edit",
   keep(id: string, grant: Grant) {
@@ -253,8 +253,24 @@ export function Agents() {
   useEffect(() => {
     document.title = t("ui.doc", "{page} · OwnWing", { page: t("agents.title", "Connected agents") });
   }, []);
-  // back from confirming it's them: the sheet they were on, with what they had chosen
-  const shown = editing ?? (left && data?.agents.find((a) => a.id === left.id)) ?? null;
+  // back from confirming it's them: the Save they pressed goes through, once; refused, its sheet comes back as they left it
+  const [refused, setRefused] = useState(false);
+  const resumed = useRef(false);
+  useEffect(() => {
+    if (!left || resumed.current) return;
+    resumed.current = true;
+    pendingEdit.forget();
+    void call("PATCH", `/api/account/agents/${encodeURIComponent(left.id)}`, left.grant).then((r) => {
+      if (r.ok) {
+        setLeft(null);
+        void reload();
+      } else {
+        setMsg(r.error);
+        setRefused(true);
+      }
+    });
+  }, [left, reload]);
+  const shown = editing ?? (refused && left && data?.agents.find((a) => a.id === left.id)) ?? null;
   const edit = (a: Agent | null) => {
     pendingEdit.forget();
     setLeft(null);
@@ -279,7 +295,7 @@ export function Agents() {
           <Row key={a.id} icon={<Chip glyph="code" color="blue" />} title={a.name} sub={`${summary(a, data.apps)} · ${lastSeen(a, data.apps)}`} onClick={() => edit(a)} chevron />
         ))}
       </Group>
-      {shown && data && <EditSheet key={shown.id} agent={shown} left={left?.grant ?? null} apps={data.apps} canAdmin={data.canAdmin} onClose={() => edit(null)} onSaved={() => { edit(null); void reload(); }} onDisconnect={() => disconnect(shown)} />}
+      {shown && data && <EditSheet key={shown.id} agent={shown} left={editing ? null : (left?.grant ?? null)} apps={data.apps} canAdmin={data.canAdmin} onClose={() => edit(null)} onSaved={() => { edit(null); void reload(); }} onDisconnect={() => disconnect(shown)} />}
       {dialog}
     </>
   );
