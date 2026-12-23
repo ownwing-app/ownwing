@@ -37,10 +37,16 @@ export function watchModals(f: () => void): () => void {
 
 export function Modal({ open, onClose, className, labelledBy, style, children }: { open: boolean; onClose: () => void; className?: string; labelledBy?: string; style?: React.CSSProperties; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
+  // where the press that ends in a click began: on the backdrop, inside, or before this dialog was here. A finger's tap
+  // acts when it lifts, so the click the browser sends right after lands on whatever that tap has just opened.
+  const press = useRef<"backdrop" | "inside" | null>(null);
+  const shownAt = useRef(0);
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
     if (open && !d.open) {
+      press.current = null;
+      shownAt.current = performance.now();
       d.showModal();
       forget(d);
       shown.push(d);
@@ -69,12 +75,19 @@ export function Modal({ open, onClose, className, labelledBy, style, children }:
         e.preventDefault();
         onClose();
       }}
+      onPointerDownCapture={(e) => void (press.current = e.target === e.currentTarget ? "backdrop" : "inside")}
       onPointerDown={(e) => e.stopPropagation()}
       onPointerUp={(e) => e.stopPropagation()}
       onContextMenu={(e) => e.stopPropagation()}
+      onClickCapture={(e) => {
+        // the opening tap's own click (a keyboard's has detail 0)
+        if (press.current || !e.detail || performance.now() - shownAt.current > 500) return;
+        e.preventDefault();
+        e.stopPropagation();
+      }}
       onClick={(e) => {
         e.stopPropagation();
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget && press.current === "backdrop") onClose();
       }}
     >
       {open ? children : null}

@@ -55,6 +55,18 @@ await test("planner: dragging an event moves it and calls the move action", asyn
   assert.ok(Math.abs(after.x - (box.x + colW)) < 4, "it stays on Tuesday after the refresh");
 });
 
+await test("sheets: a finger's tap opens one and it stays open; a tap on the backdrop closes it", async ({ page, open }) => {
+  await open("/api/ui/planner/week");
+  await page.getByRole("button", { name: /^Design review/ }).tap();
+  const sheet = page.locator("dialog.ow-sheet[open]");
+  await sheet.waitFor();
+  // the browser's own click comes right after the tap, on what is in front by then
+  await page.waitForTimeout(700);
+  assert.equal(await sheet.count(), 1, "the tap that opened it doesn't close it");
+  await page.touchscreen.tap(195, 20);
+  await sheet.waitFor({ state: "detached" });
+}, { context: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } });
+
 await test("planner: a tap opens the event in a sheet; the + opens the form and adds", async ({ page, srv, open }) => {
   await open("/api/ui/planner/week");
   await page.getByRole("button", { name: /^Design review/ }).click();
