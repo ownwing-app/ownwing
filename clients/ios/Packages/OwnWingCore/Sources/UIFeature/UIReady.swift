@@ -213,8 +213,8 @@ struct UIRow: View {
 
     @ViewBuilder func label(_ destructive: Bool) -> some View {
         let title = ctx.text(block, "title"), subtitle = ctx.text(block, "subtitle"), value = ctx.text(block, "value")
-        let icon = ctx.text(block, "icon"), iconColor = ctx.color(block["iconColor"]) ?? ctx.accent
-        let glyphColor = ctx.textColor(block["iconColor"]) ?? ctx.accentText
+        let icon = ctx.text(block, "icon"), iconColor = ctx.color(block["iconColor"]) ?? (destructive ? Color(.systemRed) : ctx.accent)
+        let glyphColor = ctx.textColor(block["iconColor"]) ?? (destructive ? Color(.systemRed) : ctx.accentText)
         let badge = ctx.text(block, "badge"), accessory = ctx.text(block, "accessory") ?? "none"
         let image = 40.0
         HStack(spacing: 12) {
@@ -232,10 +232,13 @@ struct UIRow: View {
             if let content = block.block("content") {
                 UIBlockView(node: UINode(id: "content", block: content, ctx: ctx)).frame(maxWidth: .infinity, alignment: .leading)
             } else {
+                // as long as the words need, as on the web and Android: a cooking step cut short is no use
                 VStack(alignment: .leading, spacing: 2) {
-                    if let title { Text(verbatim: title).foregroundStyle(destructive ? Color(.systemRed) : Color.primary).lineLimit(2) }
-                    if let subtitle, !subtitle.isEmpty { Text(verbatim: subtitle).font(.subheadline).foregroundStyle(.secondary).lineLimit(2) }
+                    if let title { Text(verbatim: title).foregroundStyle(destructive ? Color(.systemRed) : Color.primary) }
+                    if let subtitle, !subtitle.isEmpty { Text(verbatim: subtitle).font(.subheadline).foregroundStyle(.secondary) }
                 }
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
             }
             if block.block("content") == nil { Spacer(minLength: 8) }
             if let trailing = block.block("trailing") {
@@ -334,6 +337,7 @@ struct UIButtonBlock: View {
     let block: UIBlock
     let ctx: UICtx
     @Environment(\.uiInList) private var inList
+    @Environment(\.uiParentAxis) private var parentAxis
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
@@ -344,7 +348,8 @@ struct UIButtonBlock: View {
         let size = ctx.text(block, "size") ?? "regular"
         let actions = block.actions("action")
         // asked to fill its place: the button itself is that wide, not a small one in the middle of it
-        let wide = !iconOnly && ctx.text(block, "width") == "fill"
+        let grows = parentAxis == .horizontal && (ctx.number(block, "grow") ?? 0) > 0
+        let wide = !iconOnly && (ctx.text(block, "width") == "fill" || grows)
         let content = Group {
             if let icon {
                 // an icon-only button: one 20-point glyph in a 44 × 44 target, as on the web and Android

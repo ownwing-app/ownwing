@@ -218,6 +218,8 @@ fun ImageBlock(b: Block, ctx: Ctx, modifier: Modifier) {
 object ImageLoader {
     private val cache = object : android.util.LruCache<String, androidx.compose.ui.graphics.ImageBitmap>(48) {}
 
+    fun cached(src: String): androidx.compose.ui.graphics.ImageBitmap? = cache.get(src)
+
     suspend fun load(src: String, t: Transport): androidx.compose.ui.graphics.ImageBitmap? {
         cache.get(src)?.let { return it }
         return withContext(Dispatchers.IO) {
@@ -238,10 +240,10 @@ object ImageLoader {
     }
 }
 
-/** An image of the extension (or an `https://` address) once loaded; null until then. */
+/** An image of the extension (or an `https://` address): at once when it was loaded before, else null until it is. */
 @Composable
 fun rememberImage(src: String?, transport: Transport): androidx.compose.ui.graphics.ImageBitmap? {
-    var bmp by remember(src) { mutableStateOf<androidx.compose.ui.graphics.ImageBitmap?>(null) }
+    var bmp by remember(src) { mutableStateOf(src?.let { ImageLoader.cached(it) }) }
     androidx.compose.runtime.LaunchedEffect(src) { bmp = if (src.isNullOrEmpty()) null else ImageLoader.load(src, transport) }
     return bmp
 }

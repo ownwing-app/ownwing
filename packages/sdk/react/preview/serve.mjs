@@ -11,8 +11,8 @@
 // makes to /api/… or /auth/… goes to <target> with that session as its bearer. Start your extension
 // with the two variables this prints; it needs nothing else (no OwnWing, no browser cookies).
 //
-// --record keeps every JSON answer to a GET under /api/ (screens and the data they read) in a recording
-// file, at the address the page asked for; --replay answers from such a file with no extension running
+// --record keeps every JSON answer and picture a GET under /api/ was given (screens, the data they read, the
+// images they show, those as base64) in a recording file, at the address the page asked for; --replay answers from such a file with no extension running
 // (writes answer {}, the event stream stays open and quiet). The listing's pictures are drawn this
 // way on the web, the iPhone and Android from one recording (tools/scripts/app-listing/).
 import { createServer, request as httpRequest } from "node:http";
@@ -110,15 +110,20 @@ function replay(req, res) {
     return res.end("{}");
   }
   const hit = recorded(req.url);
+  if (hit?.base64) {
+    res.writeHead(200, { "Content-Type": hit.type });
+    return res.end(Buffer.from(hit.base64, "base64"));
+  }
   res.writeHead(hit ? 200 : 404, { "Content-Type": hit?.type ?? "application/json" });
   res.end(JSON.stringify(hit ? hit.body : { error: `not in the recording: ${req.url}` }));
 }
 
 function keep(req, status, headers, body) {
   const type = String(headers["content-type"] ?? "");
-  if (req.method !== "GET" || status !== 200 || !/json/.test(type) || !new URL(req.url, "http://x").pathname.startsWith("/api/")) return;
+  if (req.method !== "GET" || status !== 200 || !/json|^image\//.test(type) || !new URL(req.url, "http://x").pathname.startsWith("/api/")) return;
   try {
-    recording.routes[req.url] = { type: type.split(";")[0], body: JSON.parse(body.toString("utf8")) };
+    const kind = type.split(";")[0];
+    recording.routes[req.url] = kind.startsWith("image/") ? { type: kind, base64: body.toString("base64") } : { type: kind, body: JSON.parse(body.toString("utf8")) };
   } catch {
     return;
   }
@@ -205,7 +210,7 @@ createServer(async (req, res) => {
     console.log(`\nReplay of ${manifest.name ?? manifest.id}: http://127.0.0.1:${port}/   (answers from ${replayFrom}, recorded ${new Date(recording.now).toISOString()})`);
     return;
   }
-  if (recordTo) console.log(`Recording every JSON answer to ${recordTo}`);
+  if (recordTo) console.log(`Recording every JSON answer and picture to ${recordTo}`);
   console.log(`\nPreview of ${manifest.name ?? manifest.id}: http://127.0.0.1:${port}/   (entry ${manifest.ui.entry}; ?entry=/api/ui/other opens another screen, ?theme=dark)`);
   console.log(`Extension dev server: ${target.origin}`);
   console.log(`\nStart your extension with:\n  OWNWING_ID_ISSUER=${ISSUER} OWNWING_ID_PUBLIC_KEY=${publicKey}\n(that key signs the preview's sign-in; it is the same on every run and trusted by nothing else)\n`);

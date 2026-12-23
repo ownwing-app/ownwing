@@ -17,6 +17,8 @@ import java.io.File
 
 /** A fake extension server: path (without its query) → answer; every call is recorded. */
 class FakeTransport(private val routes: Map<String, String>, var down: Boolean = false) : Transport {
+    /** What an image is answered with: path → its bytes. */
+    var images: Map<String, ByteArray> = emptyMap()
     val calls = ArrayList<String>()
     val sent = ArrayList<Triple<String, String, Any?>>()
     val sentHeaders = ArrayList<Map<String, String>>()
@@ -50,7 +52,7 @@ class FakeTransport(private val routes: Map<String, String>, var down: Boolean =
     }
 
     override fun events(path: String): Flow<String> = emptyFlow()
-    override suspend fun bytes(path: String): ByteArray = ByteArray(0)
+    override suspend fun bytes(path: String): ByteArray = images[path] ?: ByteArray(0)
 
     /** Files of the extension: path → (Content-Type, bytes). */
     val files = HashMap<String, Pair<String, ByteArray>>()

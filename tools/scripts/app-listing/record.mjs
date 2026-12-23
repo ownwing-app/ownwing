@@ -6,7 +6,7 @@
 // It starts the extension (built already) on throwaway folders seeded with its demo data, signed in through the
 // web preview (packages/sdk/react/preview/serve.mjs --record), opens every screen the listing shows at a phone's and
 // a desktop's width so the renderer asks for everything those screens read, then stops it all. What it keeps,
-// <work>/recording.json, is every JSON answer by address plus the listing's shots and the moment it was made: the
+// <work>/recording.json, is every JSON answer and picture by address plus the listing's shots and the moment it was made: the
 // web (serve.mjs --replay), the iPhone (the listing/<n> route) and Android (ListingShotsTest) draw from it with no server.
 //
 // How the extension starts and gets its demo data: the listing's `record` (`start`, `demo`: shell commands run in its
@@ -79,6 +79,8 @@ try {
       await page.goto(`http://127.0.0.1:${previewPort}/?entry=${encodeURIComponent(shot.screen)}`);
       await page.waitForSelector(".ow-body *, .ow-ambient *", { timeout: 15_000 });
       await page.waitForTimeout(2500); // every source answered (the event stream never goes idle)
+      // every picture too, those below the fold included: a phone's screen may show more of the page
+      await page.evaluate(() => Promise.all([...document.images].map((i) => ((i.loading = "eager"), i.decode().catch(() => {})))));
       await page.close();
     }
     await ctx.close();

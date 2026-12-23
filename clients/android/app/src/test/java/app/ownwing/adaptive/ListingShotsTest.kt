@@ -14,6 +14,7 @@ import app.ownwing.adaptive.model.Phase
 import app.ownwing.adaptive.model.ScreenModel
 import app.ownwing.adaptive.ui.AccessoryHost
 import app.ownwing.adaptive.ui.AdaptiveScreen
+import app.ownwing.adaptive.ui.ImageLoader
 import app.ownwing.adaptive.ui.LocalPreview
 import app.ownwing.adaptive.ui.ScreenHostImpl
 import app.ownwing.ui.OwnWingTheme
@@ -35,6 +36,7 @@ import org.junit.Rule
 import org.junit.Test
 import java.io.File
 import java.time.Instant
+import java.util.Base64
 
 /**
  * The listing's Android pictures (tools/scripts/app-listing/): an extension's answers recorded once on its demo
@@ -69,7 +71,11 @@ object ListingShots {
         val info = ExtensionInfo(id, name, hex, emptyMap())
         val now = Instant.ofEpochMilli(rec["now"]!!.jsonPrimitive.long).toString()
         val tz = rec["timeZone"]?.jsonPrimitive?.contentOrNull ?: "Europe/Paris"
-        val routes = (rec["routes"] as JsonObject).mapValues { (_, v) -> v.jsonObject["body"].toString() }
+        val answers = (rec["routes"] as JsonObject).mapValues { (_, v) -> v.jsonObject }
+        val routes = answers.filterValues { "body" in it }.mapValues { (_, v) -> v["body"].toString() }
+        // the recorded pictures, loaded before a screen is drawn: a snapshot is one frame and waits for none
+        val pictures = FakeTransport(emptyMap()).also { t -> t.images = answers.filterValues { "base64" in it }.mapValues { (_, v) -> Base64.getDecoder().decode(v["base64"]!!.jsonPrimitive.content) } }
+        runBlocking { pictures.images.keys.forEach { ImageLoader.load(it, pictures) } }
         val accessoryPath = rec["accessory"]?.jsonPrimitive?.contentOrNull
         rec["shots"]!!.jsonArray.map { it.jsonObject }.filter { it["platform"]?.jsonPrimitive?.content == "android" }.forEach { shot ->
             val n = shot["n"]!!.jsonPrimitive.int

@@ -21,6 +21,12 @@ public actor ImageLoader {
 
     public nonisolated func cached(_ url: URL) -> UIImage? { cache.object(forKey: url as NSURL) }
 
+    /// Puts an image already at hand in the memory cache, as if it had been loaded from `url`.
+    public nonisolated func keep(_ data: Data, for url: URL, maxPixel: CGFloat) {
+        guard let img = Self.downsample(data, maxPixel: maxPixel) else { return }
+        cache.setObject(img, forKey: url as NSURL, cost: Int(img.size.width * img.size.height * img.scale * img.scale * 4))
+    }
+
     /// Forgets every image, in memory and on disk: on sign-out, so the next person on this phone
     /// never sees the last one's photos (ADR 0006).
     public func removeAll() {

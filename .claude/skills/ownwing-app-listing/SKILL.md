@@ -64,7 +64,7 @@ tools/scripts/app-listing/make.sh extensions/<id> --from compose   # again from 
 | Step | What happens | Needs |
 |---|---|---|
 | `build` | the web renderer (`packages/sdk/react`) and the extension (`npm ci && npm run build`) | Node |
-| `record` | the extension starts on throwaway folders with its demo data, signed in through the preview (`serve.mjs --record`); every shot's screen is opened at a phone's and a desktop's width; every JSON answer is kept in `~/.cache/ownwing-agent/store/<id>/recording.json`; then everything stops | Node, Chromium (Playwright) |
+| `record` | the extension starts on throwaway folders with its demo data, signed in through the preview (`serve.mjs --record`); every shot's screen is opened at a phone's and a desktop's width; every JSON answer and picture is kept in `~/.cache/ownwing-agent/store/<id>/recording.json`; then everything stops | Node, Chromium (Playwright) |
 | `web` | the built renderer draws the web shots from the recording (`serve.mjs --replay`, no extension running), 1440 × 900 at 2×, the clock where it was recorded | Playwright |
 | `iphone` | the simulator draws the iPhone shots natively from the recording (the `listing/<n>` dev route, `UIRecordedServer`): `tools/scripts/agent/mac.sh sim`, light then `--dark` | the Mac (`mac.sh host`) |
 | `android` | Paparazzi draws the Android shots (`ListingShotsTest` reads `clients/android/app/build/listing/recording.json`), light and dark | Docker (`tools/scripts/agent/android.sh`) |
@@ -73,8 +73,8 @@ tools/scripts/app-listing/make.sh extensions/<id> --from compose   # again from 
 
 All three platforms draw the **same recorded answers**: one moment, one set of data, so the slides agree. The
 Mac asleep: say so, run `--from android`, and make the iPhone step when it answers (never ship a listing whose
-iPhone slides show another platform's shot). Images in screens (an `image` block from the app) aren't recorded
-yet: choose screens without them, or note the gap. The web and Android stand at the recorded moment; the iPhone
+iPhone slides show another platform's shot). Pictures the screens show (an `image`
+block from the app) are recorded with them. The web and Android stand at the recorded moment; the iPhone
 draws on the simulator's clock, so a running timer reads a few minutes on there (each slide is its own moment).
 The worktree has no `local/`: give `mac.sh` the Mac with `MAC_HOST=user@host` when its list isn't there.
 

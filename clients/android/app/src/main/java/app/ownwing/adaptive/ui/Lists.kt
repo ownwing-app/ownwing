@@ -189,11 +189,11 @@ fun RowBlock(b: Block, ctx: Ctx) {
     val subtitle = ctx.str(b, "subtitle")?.takeIf { it.isNotEmpty() }
     val value = ctx.str(b, "value")?.takeIf { it.isNotEmpty() }
     val icon = ctx.str(b, "icon")
-    val iconColor = ctx.color(b, "iconColor", p, accent)!!
     val image = ctx.str(b, "image")
     val badge = ctx.str(b, "badge")
     val accessory = ctx.str(b, "accessory") ?: "none"
     val destructive = ctx.str(b, "role") == "destructive"
+    val iconColor = ctx.color(b, "iconColor", p, if (destructive) p.error else accent)!!
     val tappable = b["onTap"] != null
     val leadingBlock = b.block("leading")
     val contentBlock = b.block("content")
@@ -211,7 +211,7 @@ fun RowBlock(b: Block, ctx: Ctx) {
         } }
         // a settings-like row's circle and a content row's tile: the document's colour as a tonal pair, never a saturated fill with a white glyph
         icon != null && chips -> { { val (c, on) = tonal(iconColor); SettingsIcon(AdaptiveIcons.of(icon), c, on) } }
-        icon != null && b.has("iconColor") -> { { val (c, on) = tonal(iconColor); IconTile(AdaptiveIcons.of(icon), container = c, content = on) } }
+        icon != null && (b.has("iconColor") || destructive) -> { { val (c, on) = tonal(iconColor); IconTile(AdaptiveIcons.of(icon), container = c, content = on) } }
         icon != null -> { { IconTile(AdaptiveIcons.of(icon), container = p.primaryContainer, content = p.onPrimaryContainer) } }
         else -> null
     }

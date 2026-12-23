@@ -30,8 +30,9 @@ dev_env() {
   DEV_ENV=()
   # every OWNWING_DEV_* set here reaches the app (a module's dev server, an extension's own variables)
   for v in $(compgen -v | grep '^OWNWING_DEV_' || true); do DEV_ENV+=("$v=${!v}"); done
-  # the listing/<n> routes: an extension's recorded answers (tools/scripts/app-listing/), from the file mac.sh copied
-  if [ -n "${OWNWING_DEV_RECORDING_FILE:-}" ]; then DEV_ENV+=("OWNWING_DEV_RECORDING=$(tr -d '\n' < "$OWNWING_DEV_RECORDING_FILE")"); fi
+  # the listing/<n> routes: an extension's recorded answers (tools/scripts/app-listing/), by the path of the file mac.sh copied (with
+  # its pictures it is too long for a variable)
+  if [ -n "${OWNWING_DEV_RECORDING_FILE:-}" ]; then DEV_ENV+=("OWNWING_DEV_RECORDING=$(cd "$(dirname "$OWNWING_DEV_RECORDING_FILE")" && pwd)/$(basename "$OWNWING_DEV_RECORDING_FILE")"); fi
   local contract=../../packages/contracts/auth
   for c in ACCOUNT:account PEOPLE:people CATALOG:catalog ACTIVITY:activity GROUPS:groups SSO:applications TOTP:totp \
     APPS:apps APP_PASSWORDS:app-passwords AGENTS:agents STORAGE:storage ERASE:erase HUB:hub SEARCH:search; do

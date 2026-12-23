@@ -138,7 +138,7 @@ function Row({ block }: BlockProps) {
   const badge = block.badge === undefined ? "" : str(x.val(block.badge));
   const accessory = String(x.val(block.accessory) ?? "none");
   const destructive = x.val(block.role) === "destructive";
-  const iconColor = color(x.val(block.iconColor)) ?? "var(--accent)";
+  const iconColor = color(x.val(block.iconColor)) ?? (destructive ? "var(--danger)" : "var(--accent)");
   const iconName = block.icon === undefined ? null : str(x.val(block.icon));
   const img = block.image === undefined ? null : srcOf(x.val(block.image));
   type Swipe = { label: string; icon?: string; role?: string; action?: unknown };

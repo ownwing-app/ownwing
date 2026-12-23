@@ -16,6 +16,7 @@ let extBase = "";
 let key = "";
 const seen: { path: string; auth?: string; ui?: string }[] = [];
 const verdicts: string[] = [];
+const PICTURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0xff, 0x00, 0xfe]);
 
 beforeAll(async () => {
   const dir = mkdtempSync(join(tmpdir(), "ow-preview-"));
@@ -41,6 +42,7 @@ beforeAll(async () => {
       }
       if (path === "/__forget") return void ((current = ""), res.end("{}"));
       if (!current || req.headers.authorization !== `Bearer ${current}`) return void res.writeHead(401).end(JSON.stringify({ error: "signed out" }));
+      if (path === "/api/pictures/a.png") return void res.setHeader("Content-Type", "image/png").end(PICTURE);
       res.end(JSON.stringify({ version: 1, title: "Home", body: { type: "spacer" } }));
     });
   });
@@ -96,7 +98,7 @@ describe("ext preview", () => {
   });
 });
 
-// --record keeps every JSON answer by address; --replay answers from that file with no extension running
+// --record keeps every JSON answer and picture by address; --replay answers from that file with no extension running
 // (the listing's pictures on the web, the iPhone and Android: tools/scripts/app-listing/)
 describe("ext preview --record and --replay", () => {
   const dir = mkdtempSync(join(tmpdir(), "ow-replay-"));
@@ -121,7 +123,9 @@ describe("ext preview --record and --replay", () => {
     const rec = await serve(["--target", extBase, "--record", file]);
     await fetch(`${extBase}/__forget`);
     expect((await fetch(`${rec}/api/ui/home?tab=b`)).status).toBe(200);
+    expect((await fetch(`${rec}/api/pictures/a.png`)).status).toBe(200);
     const recording = JSON.parse(readFileSync(file, "utf8"));
+    expect(recording.routes["/api/pictures/a.png"]).toEqual({ type: "image/png", base64: PICTURE.toString("base64") });
     expect(recording).toMatchObject({ version: 1, app: { id: "demo", color: "#13A898" }, entry: "/api/ui/home" });
     expect(recording.routes["/api/ui/home?tab=b"].body.title).toBe("Home");
     expect(typeof recording.now).toBe("number");
@@ -133,6 +137,10 @@ describe("ext preview --record and --replay", () => {
     // another query on a recorded path: the recorded answer; an address never recorded: 404
     expect((await fetch(`${rep}/api/ui/home?tz=Europe%2FParis`)).status).toBe(200);
     expect((await fetch(`${rep}/api/elsewhere`)).status).toBe(404);
+    // a picture comes back as its own bytes
+    const pic = await fetch(`${rep}/api/pictures/a.png`);
+    expect(pic.headers.get("content-type")).toBe("image/png");
+    expect(Buffer.from(await pic.arrayBuffer())).toEqual(PICTURE);
     // writes are answered and change nothing
     const w = await fetch(`${rep}/api/ui/home`, { method: "POST", body: "{}" });
     expect(await w.json()).toEqual({});

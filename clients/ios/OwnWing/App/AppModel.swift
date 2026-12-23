@@ -391,11 +391,11 @@ final class AppModel {
             signedIn = true
             devMode = true
             open(m)
-        } else if route.hasPrefix("listing/"), let json = env["OWNWING_DEV_RECORDING"], let rec = try? JSON.parse(json),
+        } else if route.hasPrefix("listing/"), let file = env["OWNWING_DEV_RECORDING"], let json = try? String(contentsOfFile: file, encoding: .utf8), let rec = try? JSON.parse(json),
                   let n = Int(route.dropFirst(8)), let shots = rec["shots"].list, shots.indices.contains(n),
                   let entry = shots[n]["screen"].string, let id = rec["app"]["id"].string, let routes = rec["routes"].map {
             // `listing/<n>`: the listing's picture n, drawn from an extension's recorded answers
-            // (tools/scripts/app-listing/; `OWNWING_DEV_RECORDING` holds the recording)
+            // (tools/scripts/app-listing/; `OWNWING_DEV_RECORDING` is its path on the Mac, which the simulator reads)
             var table: [String: JSON] = [:]
             for (k, v) in routes.entries { table[k] = v }
             let name = rec["app"]["name"].string ?? id
