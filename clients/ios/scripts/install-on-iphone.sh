@@ -29,7 +29,22 @@ else
   echo "· no Config.xcconfig: team $TEAM, bundle id $PREFIX.ownwing"
   SETTINGS+=(DEVELOPMENT_TEAM="$TEAM" OWNWING_BUNDLE_PREFIX="$PREFIX")
 fi
-DEVICE=${DEVICE:-$(xcrun xctrace list devices 2>/dev/null | grep -v -i simulator | sed -n 's/^.*iPhone.*(\([0-9A-F-]\{20,\}\))$/\1/p' | head -1)}
+# the paired iPhone this Mac reaches now, the last one connected first (an old phone stays in the list, unavailable)
+reachable() {
+  local list; list=$(mktemp)
+  xcrun devicectl list devices --json-output "$list" >/dev/null 2>&1
+  /usr/bin/python3 - "$list" <<'PY'
+import json, sys
+found = []
+for d in json.load(open(sys.argv[1]))["result"]["devices"]:
+    h, c = d["hardwareProperties"], d["connectionProperties"]
+    if h.get("reality") == "physical" and h.get("deviceType") == "iPhone" and c.get("pairingState") == "paired" and c.get("tunnelState") != "unavailable":
+        found.append((c.get("lastConnectionDate", ""), h["udid"]))
+print(max(found)[1] if found else "")
+PY
+  rm -f "$list"
+}
+DEVICE=${DEVICE:-$(reachable)}
 [ -n "$DEVICE" ] || { echo "No iPhone found: connect it (cable or same Wi-Fi), unlock it and trust this Mac."; exit 1; }
 echo "· iPhone $DEVICE"
 
