@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, statSync } from "node:fs";
+import { spawn } from "node:child_process";
+import { mkdirSync, mkdtempSync, readdirSync, statSync, utimesSync } from "node:fs";
 import http from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -123,6 +124,59 @@ test("discovery, dynamic registration and the code flow with PKCE, then the toke
   assert.equal(f.seen.token[1].refresh_token, "rt-1");
   assert.equal(store.load().refresh_token, "rt-2");
   f.close();
+});
+
+// OwnWing's own rule: a refresh token works once, a second use ends the sign-in
+async function strictId() {
+  const seen = { live: "rt-0", n: 0, ended: false, away: false };
+  const id = await listen(async (req, res) => {
+    const p = Object.fromEntries(new URLSearchParams(await body(req)));
+    const send = (o, status = 200) => res.writeHead(status, { "content-type": "application/json" }).end(JSON.stringify(o));
+    if (seen.away) return send({ error: "away" }, 502);
+    if (seen.ended || p.refresh_token !== seen.live) { seen.ended = true; return send({ error: "invalid_grant" }, 400); }
+    seen.live = `rt-${++seen.n}`;
+    const answer = { access_token: `at-${seen.n}`, refresh_token: seen.live, expires_in: 600 };
+    setTimeout(() => send(answer), 100);
+  });
+  return { id, seen };
+}
+
+test("many agent sessions on one machine renew the shared sign-in once, never twice with one token", async (t) => {
+  const { id, seen } = await strictId();
+  t.after(() => id.s.close());
+  const dir = mkdtempSync(join(tmpdir(), "ownwing-mcp-"));
+  const store = new TokenStore({ name: "t", dir, keychain: false });
+  const saved = { client_id: "a", token_endpoint: `${id.url}/token`, resource: id.url, access_token: "at-0", refresh_token: "rt-0" };
+  store.save({ ...saved, expires_at: 0 });
+  // real processes, as real sessions are
+  const code = `import { TokenStore, accessToken } from ${JSON.stringify(new URL("../bin/mcp-bridge.mjs", import.meta.url).href)};
+    const store = new TokenStore({ name: "t", dir: ${JSON.stringify(dir)}, keychain: false });
+    process.stdout.write(await accessToken({ gatewayUrl: "http://127.0.0.1:1/mcp", store, browser: false }));`;
+  const run = () => new Promise((ok) => {
+    let out = "";
+    const p = spawn(process.execPath, ["--input-type=module", "-e", code], { stdio: ["ignore", "pipe", "inherit"] });
+    p.stdout.on("data", (d) => (out += d));
+    p.on("close", () => ok(out));
+  });
+  assert.deepEqual(await Promise.all(Array.from({ length: 8 }, run)), Array(8).fill("at-1"));
+  assert.equal(seen.n, 1);
+
+  // two sessions whose token the gateway refused: the second takes what the first renewed
+  const force = () => accessToken({ gatewayUrl: "http://127.0.0.1:1/mcp", store, browser: false, force: true, rejected: "at-1" });
+  assert.deepEqual(await Promise.all([force(), force()]), ["at-2", "at-2"]);
+
+  // OwnWing restarting is no reason to sign in again: the sign-in is kept
+  seen.away = true;
+  await assert.rejects(accessToken({ gatewayUrl: "http://127.0.0.1:1/mcp", store, browser: false, force: true, rejected: "at-2" }), (e) => e.status === 502 && !e.signIn);
+  seen.away = false;
+  assert.equal(await accessToken({ gatewayUrl: "http://127.0.0.1:1/mcp", store, browser: false, force: true, rejected: "at-2" }), "at-3");
+
+  // a session killed while it held the lock doesn't block the others for good
+  mkdirSync(`${store.file}.lock`);
+  const old = new Date(Date.now() - 60_000);
+  utimesSync(`${store.file}.lock`, old, old);
+  assert.equal(await store.locked(async () => "in"), "in");
+  assert.deepEqual(readdirSync(dir), ["mcp-t.json"]);
 });
 
 test("a gateway that does not answer becomes a JSON-RPC error for the request, not a crash", async () => {

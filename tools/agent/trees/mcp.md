@@ -21,7 +21,7 @@ OwnWing), then the MCP Inspector against `/mcp` with a token from OwnWing.
 | A gateway tool (`ownwing_*`) | `server/src/tools.rs` (`defs`, `run`), its test in `tests.rs`, then `UPDATE_MCP_SNAPSHOT=1 tools/scripts/agent/cargo.sh apps/mcp/server test the_gateway_tool_list` (rewrites `packages/contracts/mcp/gateway.json`; the test fails on a stale file) | built only from the apps' tools, never their data; the tool names and arguments it calls are the apps' contract (`apps/mcp/AGENTS.md`). `ownwing_validate_screen` calls no app: it runs `ownwing::ui::validate_document` (`packages/sdk/rust`, feature `ui`; the image gets the SDK as the `sdk` build context in `compose.yaml`) |
 | An app going down / coming back | `core.rs` `mark_down`, `conn`, `list_changed` | the agent's sessions get `list_changed`; the log line says which app and why |
 | Caddy, the profile, the image | `Caddyfile` (`mcp` site; `handle /mcp*` in snippet `site` refuses it on every other host), `compose.yaml` `mcp`, `apps/mcp/Dockerfile`, `ownwing` (`load`, `init`, `print_urls`) | no data folder: nothing to back up |
-| The stdio bridge | `clients/installer/bin/mcp-bridge.mjs`, `clients/installer/test/mcp-bridge.test.mjs`, `clients/installer/bin/ownwing.mjs` (`mcp`) | stdout is the MCP channel: messages for a person go to stderr; no dependencies |
+| The stdio bridge | `clients/installer/bin/mcp-bridge.mjs`, `clients/installer/test/mcp-bridge.test.mjs`, `clients/installer/bin/ownwing.mjs` (`mcp`) | every session on a machine is its own bridge on one saved sign-in: a refresh happens only inside `TokenStore.locked` (a refresh token used twice ends the sign-in); stdout is the MCP channel: messages for a person go to stderr; no dependencies |
 
 ## Files
 

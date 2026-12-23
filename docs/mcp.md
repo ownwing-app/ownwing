@@ -53,7 +53,7 @@ a loopback address), keeps its tokens in the macOS Keychain or the Linux secret 
 file only you can read (`~/.config/ownwing/`), and forwards every message to the gateway. It finds the
 gateway from OwnWing's `.env` when started in its folder (or `~/ownwing`); elsewhere give
 `--url https://mcp.<domain>/mcp` or set `OWNWING_MCP_URL`. `npx ownwing mcp --logout` forgets the
-sign-in on that machine. The local certificate above applies here too (`NODE_EXTRA_CA_CERTS`).
+sign-in on that machine. Every agent session on a machine shares that one sign-in, as many as you open. The local certificate above applies here too (`NODE_EXTRA_CA_CERTS`).
 
 **An agent on another computer** (a server you reach over SSH, a machine with no screen): the
 browser can't come back to its loopback address. Run `npx ownwing mcp --login` in a terminal there:

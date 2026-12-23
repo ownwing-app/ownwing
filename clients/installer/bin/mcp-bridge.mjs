@@ -9,7 +9,7 @@
 // No dependencies: Node's own modules and its global fetch.
 import { spawn, spawnSync } from "node:child_process";
 import { createHash, randomBytes } from "node:crypto";
-import { chmodSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import http from "node:http";
 import { homedir, hostname } from "node:os";
 import { join } from "node:path";
@@ -91,9 +91,46 @@ export class TokenStore {
       if (spawnSync("secret-tool", ["store", `--label=OwnWing MCP (${this.name})`, "service", KEYCHAIN, "account", this.name], { input: json, stdio: ["pipe", "ignore", "ignore"] }).status === 0) return "keychain";
     }
     mkdirSync(this.dir, { recursive: true, mode: 0o700 });
-    writeFileSync(this.file, json, { mode: 0o600 });
-    chmodSync(this.file, 0o600);
+    // whole or not at all: another bridge may be reading it
+    const part = `${this.file}.${process.pid}.part`;
+    writeFileSync(part, json, { mode: 0o600 });
+    chmodSync(part, 0o600);
+    renameSync(part, this.file);
     return this.file;
+  }
+  /**
+   * One bridge at a time: every agent session on this machine runs its own bridge on this one sign-in,
+   * and a refresh token works once (OwnWing takes a second use for theft and signs the agent out).
+   * A lock whose holder died is taken over after `staleMs`.
+   */
+  async locked(run, { staleMs = 45_000 } = {}) {
+    const lock = `${this.file}.lock`;
+    mkdirSync(this.dir, { recursive: true, mode: 0o700 });
+    for (;;) {
+      try {
+        mkdirSync(lock);
+        break;
+      } catch (e) {
+        if (e.code !== "EEXIST") throw e;
+      }
+      try {
+        if (Date.now() - statSync(lock).mtimeMs > staleMs) {
+          const gone = `${lock}.${process.pid}`;
+          renameSync(lock, gone); // only one of those waiting can
+          rmSync(gone, { recursive: true, force: true });
+          continue;
+        }
+      } catch (e) {
+        if (e.code !== "ENOENT") throw e;
+        continue;
+      }
+      await new Promise((f) => setTimeout(f, 50 + Math.random() * 100));
+    }
+    try {
+      return await run();
+    } finally {
+      rmSync(lock, { recursive: true, force: true });
+    }
   }
   clear() {
     if (this.keychain === "security") spawnSync("security", ["delete-generic-password", "-s", KEYCHAIN, "-a", this.name], { stdio: "ignore" });
@@ -106,7 +143,7 @@ export class TokenStore {
 
 async function json(fetchFn, url, init) {
   const r = await fetchFn(url, init);
-  if (!r.ok) throw new Error(`${url}: ${r.status} ${(await r.text()).slice(0, 200)}`);
+  if (!r.ok) throw Object.assign(new Error(`${url}: ${r.status} ${(await r.text()).slice(0, 200)}`), { status: r.status });
   return r.json();
 }
 
@@ -235,24 +272,34 @@ export async function login({ gatewayUrl, fetchFn = fetch, open = openBrowser, l
 }
 
 async function tokenRequest(fetchFn, meta, params) {
-  const t = await json(fetchFn, meta.token_endpoint, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded", accept: "application/json" }, body: new URLSearchParams(params) });
+  const t = await json(fetchFn, meta.token_endpoint, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded", accept: "application/json" }, body: new URLSearchParams(params), signal: AbortSignal.timeout(30_000) });
   return { access_token: t.access_token, refresh_token: t.refresh_token, expires_at: Math.floor(Date.now() / 1000) + (t.expires_in || 600) };
 }
 
-/** A token that is good for at least a minute: refreshed (the refresh token rotates), else a new sign-in. */
-export async function accessToken({ gatewayUrl, store, fetchFn = fetch, force = false, ...rest }) {
+/**
+ * A token that is good for at least a minute: refreshed (the refresh token rotates), else a new sign-in.
+ * `rejected`: the token the gateway just refused; another bridge may already have saved a newer one.
+ */
+export async function accessToken({ gatewayUrl, store, fetchFn = fetch, force = false, rejected = null, ...rest }) {
+  const good = (x) => x?.access_token && x.expires_at - 60 > Date.now() / 1000 && (!force || (rejected !== null && x.access_token !== rejected));
   let t = store.load();
-  const fresh = (x) => x && x.access_token && x.expires_at - 60 > Date.now() / 1000;
-  if (!force && fresh(t)) return t.access_token;
+  if (good(t)) return t.access_token;
   if (t?.refresh_token) {
-    try {
-      const r = await tokenRequest(fetchFn, t, { grant_type: "refresh_token", refresh_token: t.refresh_token, client_id: t.client_id, resource: t.resource });
-      t = { ...t, ...r, refresh_token: r.refresh_token || t.refresh_token };
-      store.save(t);
-      return t.access_token;
-    } catch (e) {
-      console.error(`The saved sign-in is no longer good (${e.message.split("\n")[0]}): signing in again.`);
-    }
+    const renewed = await store.locked(async () => {
+      t = store.load(); // what the bridge before this one saved
+      if (good(t)) return t.access_token;
+      if (!t?.refresh_token) return null;
+      try {
+        const r = await tokenRequest(fetchFn, t, { grant_type: "refresh_token", refresh_token: t.refresh_token, client_id: t.client_id, resource: t.resource });
+        store.save({ ...t, ...r, refresh_token: r.refresh_token || t.refresh_token });
+        return r.access_token;
+      } catch (e) {
+        if (!(e.status >= 400 && e.status < 500 && e.status !== 429)) throw e; // OwnWing is away: the sign-in may still be good
+        console.error(`The saved sign-in is no longer good (${e.message.split("\n")[0]}): signing in again.`);
+        return null;
+      }
+    });
+    if (renewed) return renewed;
   }
   t = await login({ gatewayUrl, fetchFn, ...rest });
   store.save(t);
@@ -265,7 +312,7 @@ export async function accessToken({ gatewayUrl, store, fetchFn = fetch, force = 
 export class Bridge {
   constructor({ url, token, fetchFn = fetch, write, log = (s) => console.error(s) }) {
     this.url = url;
-    this.token = token; // async ({force}) => access token
+    this.token = token; // async ({force, rejected}) => access token
     this.fetch = fetchFn;
     this.write = write;
     this.log = log;
@@ -315,8 +362,9 @@ export class Bridge {
   }
 
   async send(msg) {
-    const r = await this.post(msg, await this.token({}));
-    return r.status === 401 ? this.post(msg, await this.token({ force: true })) : r;
+    const bearer = await this.token({});
+    const r = await this.post(msg, bearer);
+    return r.status === 401 ? this.post(msg, await this.token({ force: true, rejected: bearer })) : r;
   }
 
   /** A new session in place of `old`, once however many calls found it gone; the client never notices. */
@@ -395,7 +443,7 @@ export async function runMcp(o) {
     console.error(`Signed out of ${gatewayUrl} on this machine. Revoke the agent for good in OwnWing › Connected agents.`);
     return;
   }
-  const token = ({ force } = {}) => accessToken({ gatewayUrl, store, force });
+  const token = ({ force, rejected } = {}) => accessToken({ gatewayUrl, store, force, rejected });
   if (o.login) {
     // a terminal: the code page too, for a browser on another computer
     const paste = process.stdin.isTTY ? { input: process.stdin, output: process.stderr } : null;
