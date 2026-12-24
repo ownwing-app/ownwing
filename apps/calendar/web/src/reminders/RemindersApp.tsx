@@ -1,6 +1,6 @@
 // Reminders: the smart lists (Today, Scheduled, Flagged, All, Completed), your lists, the family's and
 // those shared with you; a list as To do and Done, each row with a round completion button and the title
-// edited in place, a new one added under To do (Enter adds the next); Today's progress as joined pieces on
+// edited in place, a new one added under To do (Enter adds the next); Today's progress as a row of bars on
 // the paint; the details beside it (a sheet on phones). Paths: /today … /all, /list/<owner>/<slug>,
 // /lists (the phone's), /settings, /search.
 import { useEffect, useRef, useState, type CSSProperties } from "react";

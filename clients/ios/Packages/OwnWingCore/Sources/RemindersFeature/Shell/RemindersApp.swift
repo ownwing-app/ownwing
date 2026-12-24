@@ -307,14 +307,14 @@ struct ReminderListScreen: View {
     }
 }
 
-/// "3 of 7 done" under the title, a piece of the row in place for each.
+/// "3 of 7 done" under the title, a bar of the row filled for each.
 struct DayDone: View {
     let done: Int
     let total: Int
     var body: some View {
         HStack(spacing: 14) {
             Text(t("ios.reminders.n_done", "{done} of {total} done", ["done": done, "total": total])).typeface(.label).fixedSize()
-            if total <= 14 { PuzzleSteps(done: done, total: total, width: 220) } else { Meter(Double(done) / Double(total), track: Brand.surface).frame(maxWidth: 220) }
+            if total <= 14 { Steps(done: done, total: total).frame(maxWidth: 220) } else { Meter(Double(done) / Double(total), track: Brand.surface).frame(maxWidth: 220) }
         }
         .accessibilityElement(children: .combine)
     }

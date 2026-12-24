@@ -27,6 +27,8 @@ screen said OwnWing, and the web, the iPhone and Android each held their own cop
 - **Water, waves and liquid edges** on the paint: tried in the design and refused by the owner.
 - **Puzzle pieces as app icons**: tried and refused; an app needs a real logo.
 - **The puzzle house as Home's launcher**: built, then replaced on 2026-12-24 at the owner's word by a real app library (logos, names, unread counts).
-  The house stays a picture: the sign-in, the website, films.
+  The house stays a picture: the website and films.
+- **Puzzle pieces inside the apps** (Pomodoro's rounds, Reminders' day, a backup): built, then refused by the owner on
+  2026-12-24 ("they look ugly"). A count is a row of plain bars; the sign-in's house has straight rooms.
 - **Birds in lists, forms, settings and menus**: they are for quiet pages, films and the website.
 - **Keeping the old look as a theme**: one look, and what it replaced is gone in the same change.

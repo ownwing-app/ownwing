@@ -36,8 +36,8 @@ export const WORD='M1.8 -34Q1.8 -41.8 4.3 -48.2Q6.8 -54.7 11.5 -59.4Q16.1 -64.2 
 export const logoFiles=()=>{const S=(v,o)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${v}">${o}</svg>`,lock=c=>S('9 19 334 82',logo()+`<g transform="translate(125 82.500) scale(.5)"><path d="${WORD}" fill="${c}"/></g>`);
  return{'ownwing-mark.svg':S(FREE,logo()),'ownwing-icon.svg':S('0 0 120 120',logo({tile:'#3B6CFF'})),'ownwing-mark-ink.svg':S(FREE,mono('#14183D')),'ownwing-mark-white.svg':S(FREE,mono('#fff')),'ownwing-logo.svg':lock('#14183D'),'ownwing-logo-dark.svg':lock('#F3F5FF')}};
 
-/* an amount, as a row of joined pieces: the first ones are in place */
-export const steps=(done,total,w=280,h=34)=>{const W=(w-6)/total,R=Math.min(6,h*.18);return`<svg class="ow-steps" viewBox="-3 -3 ${w} ${h+6}" style="width:${w}px;max-width:100%;height:auto" role="img" aria-label="${done} of ${total}">${[...Array(total)].map((_,i)=>`<path class="${i<done?'in':''}" transform="translate(${(i*W).toFixed(1)} 0)" d="${F.jig(+W.toFixed(1),h,{r:i<total-1?1:0,l:i?-1:0},{R,N:R*.6})}"/>`).join('')}</svg>`};
+/* an amount you can count, as a row of plain bars: the first ones are filled */
+export const steps=(done,total,w=280,h=10)=>{const G=total>8?4:6,W=(w-G*(total-1))/total;return`<svg class="ow-steps" viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;height:auto" role="img" aria-label="${done} of ${total}">${[...Array(total)].map((_,i)=>`<rect class="${i<done?'in':''}" x="${(i*(W+G)).toFixed(1)}" width="${W.toFixed(1)}" height="${h}" rx="${h/2}"/>`).join('')}</svg>`};
 
 /* the house, as big as a home needs: rows of pieces under one roof. items: app ids, 'door' or 'open' */
 export const house=(items,{cols=3,W=110,H=92,peak=100,over=16,names={}}={})=>{const rows=Math.ceil(items.length/cols),TW=cols*W,J={R:11,N:6.5,x:W/2,y:H*.36};let s='';
@@ -53,7 +53,7 @@ export const house=(items,{cols=3,W=110,H=92,peak=100,over=16,names={}}={})=>{co
 
 /* a bird, placed in a box */
 export const BOX={owen:'-272 -420 510 430',sit:'-90 -470 420 480',bill:'-272 -476 660 486',luna:'-190 -390 380 400',tap:'-272 -460 570 470',nest:'-420 -400 830 410',mabel:'-300 -410 490 420'};
-export const bird=(name,h,{draw,label,st=''}={})=>{const b=BOX[name].split(' ').map(Number);return svg(BOX[name],own(draw??F[name]()),'ow-bird',`height:${h}px;width:${(h*b[2]/b[3]).toFixed(0)}px;${st}`,label)};
+export const bird=(name,h,{draw,label,st=''}={})=>{const b=BOX[name].split(' ').map(Number);return svg(BOX[name],own(draw??F.straight(F[name])),'ow-bird',`height:${h}px;width:${(h*b[2]/b[3]).toFixed(0)}px;${st}`,label)};
 
 /* icons: Solar on the web and as a stand-in for SF Symbols, Material Symbols on Android. Read from the apps */
 const solar={},mat={};

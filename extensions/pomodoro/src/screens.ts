@@ -1,5 +1,5 @@
 import {
-  absolute, accessory, act, button, chart, empty, expr, field, form, hstack, icon, list, path, repeat, row, scroll, screen, section, settings, shape, spacer, switchOn, tabs, text, timer, vstack, when,
+  accessory, act, button, chart, empty, expr, field, form, hstack, icon, list, repeat, row, scroll, screen, section, settings, shape, spacer, switchOn, tabs, text, timer, vstack, when,
   type AccessoryDocument, type Action, type Block, type Expr, type ScreenDocument,
 } from "@ownwing/sdk/ui";
 import type { Translator } from "@ownwing/sdk/i18n";
@@ -46,39 +46,19 @@ const ROUND = `if(${T}.phase == 'focus', min(${T}.round + 1, data.s.settings.lon
 const roundText = (t: Translator): Expr =>
   `=replace(replace(${lit(t.t("pomodoro.round_of", "Round {round} of {rounds}", { round: "{round}", rounds: "{rounds}" }))}, "{round}", formatNumber(${ROUND})), "{rounds}", formatNumber(data.s.settings.longEvery))`;
 
-/** One puzzle piece of the row, `w` by PIECE: a tab on its end side unless it is the last, a hole on its start side
- * unless it is the first (the brand's joined pieces, docs/brand/system/draw.mjs `steps`). */
-const PIECE = 44;
-const SHOWN = 0.6;
-const piece = (w: number, hole: boolean, tab: boolean): string => {
-  const r = Math.min(6, w / 6);
-  const [a, b] = [PIECE / 2 - r * 0.6, PIECE / 2 + r * 0.6];
-  return `M0 0H${w}${tab ? `V${a}A${r} ${r} 0 1 1 ${w} ${b}` : ""}V${PIECE}H0${hole ? `V${b}A${r} ${r} 0 1 0 0 ${a}` : ""}Z`;
-};
-
-/** The set's rounds as joined pieces, filled when done: 187 across for 4, 6 or 12 rounds. */
-function pieces(): Block {
+/** The set's rounds as a row of bars, filled when done: 184 across for 4 rounds, about the same for 6 or 12. */
+function bars(): Block {
   const n = "coalesce(data.s.settings.longEvery, 4)";
-  // drawn on a 44-high grid, shown at 0.6 of it
-  const wide = `if(${n} <= 4, 78, if(${n} <= 6, 52, 26)) * ${SHOWN}`;
-  const d = (w: number) => `if(part == 0, ${lit(piece(w, false, true))}, if(part == ${n} - 1, ${lit(piece(w, true, false))}, ${lit(piece(w, true, true))}))`;
-  return absolute(
+  return hstack(
     [
       repeat({
         items: expr(`range(${n})`),
-        key: expr("part"),
-        as: "part",
-        template: path({
-          d: `=if(${n} <= 4, ${d(78)}, if(${n} <= 6, ${d(52)}, ${d(26)}))`,
-          viewBox: [78, PIECE],
-          fill: `=if(part < min(${T}.round, ${n}), 'accent', 'canvas')`,
-          stroke: "ink",
-          strokeWidth: 3,
-          frame: { x: `=part * ${wide}`, y: 0, width: 78 * SHOWN, height: PIECE * SHOWN },
-        }),
+        key: expr("bar"),
+        as: "bar",
+        template: shape({ shape: "capsule", width: `=if(${n} <= 4, 40, if(${n} <= 6, 26, 11))`, height: 8, fill: `=if(bar < min(${T}.round, ${n}), 'accent', 'surface3')` }),
       }),
     ],
-    { width: `=${n} * ${wide}`, height: PIECE * SHOWN, a11y: { hidden: true } },
+    { spacing: `=if(${n} <= 6, 'sm', 'xs')`, a11y: { hidden: true } },
   );
 }
 
@@ -247,7 +227,7 @@ function todayCard(t: Translator): Block {
 function timerTab(t: Translator): Block {
   // the ring: 280 across at most, and small enough that the phase, the rounds and the controls stay on the first page
   const across = "max(168, min(280, coalesce(env.width, 360) - 96, coalesce(env.height, 800) - 300))";
-  const status = vstack([pieces(), text(roundText(t), { style: "footnote", color: "ink2" })], { spacing: "sm", align: "center" });
+  const status = vstack([bars(), text(roundText(t), { style: "footnote", color: "ink2" })], { spacing: "sm", align: "center" });
   const upright = card([phasePicker(t), ring(t, `=${across}`, `=(${across}) / 4.4`, 12), status, controls(t), notificationsAsk(t)], { spacing: "lg", align: "center", padding: { horizontal: "lg", vertical: "xl" } });
   // a phone on its side (wider than tall, under 500 points tall): the ring on the leading side, the rest beside it
   const sideways = "min(240, max(120, coalesce(env.height, 400) - 136))";

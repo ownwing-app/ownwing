@@ -53,4 +53,4 @@ Each app has a real logo: one symbol on a tile of the app's colour. `assets/Apps
 
 ## In the house
 
-Only the house is a puzzle, and the house is a picture: the sign-in, the website, films. Home shows the apps as their logos. In the house an app is a room, cut as a piece, with the same symbol and its name in the middle, clear of the joints. A loose piece appears only on its way into a house, in a bird's beak or in a film.
+Only the house is a puzzle, and only on the website and in films. In the apps (the sign-in) the same house has straight rooms, with no joints. Home shows the apps as their logos. In the house an app is a room, cut as a piece, with the same symbol and its name in the middle, clear of the joints. A loose piece appears only on its way into a house, in a bird's beak or in a film.

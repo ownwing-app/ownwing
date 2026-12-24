@@ -435,9 +435,8 @@
                                     "align": "center",
                                     "children": [
                                       {
-                                        "type": "absolute",
-                                        "width": "=coalesce(data.s.settings.longEvery, 4) * if(coalesce(data.s.settings.longEvery, 4) <= 4, 78, if(coalesce(data.s.settings.longEvery, 4) <= 6, 52, 26)) * 0.6",
-                                        "height": 26.4,
+                                        "type": "hstack",
+                                        "spacing": "=if(coalesce(data.s.settings.longEvery, 4) <= 6, 'sm', 'xs')",
                                         "a11y": {
                                           "hidden": true
                                         },
@@ -445,24 +444,14 @@
                                           {
                                             "type": "repeat",
                                             "items": "=range(coalesce(data.s.settings.longEvery, 4))",
-                                            "key": "=part",
-                                            "as": "part",
+                                            "key": "=bar",
+                                            "as": "bar",
                                             "template": {
-                                              "type": "path",
-                                              "d": "=if(coalesce(data.s.settings.longEvery, 4) <= 4, if(part == 0, \"M0 0H78V18.4A6 6 0 1 1 78 25.6V44H0Z\", if(part == coalesce(data.s.settings.longEvery, 4) - 1, \"M0 0H78V44H0V25.6A6 6 0 1 0 0 18.4Z\", \"M0 0H78V18.4A6 6 0 1 1 78 25.6V44H0V25.6A6 6 0 1 0 0 18.4Z\")), if(coalesce(data.s.settings.longEvery, 4) <= 6, if(part == 0, \"M0 0H52V18.4A6 6 0 1 1 52 25.6V44H0Z\", if(part == coalesce(data.s.settings.longEvery, 4) - 1, \"M0 0H52V44H0V25.6A6 6 0 1 0 0 18.4Z\", \"M0 0H52V18.4A6 6 0 1 1 52 25.6V44H0V25.6A6 6 0 1 0 0 18.4Z\")), if(part == 0, \"M0 0H26V19.4A4.333333333333333 4.333333333333333 0 1 1 26 24.6V44H0Z\", if(part == coalesce(data.s.settings.longEvery, 4) - 1, \"M0 0H26V44H0V24.6A4.333333333333333 4.333333333333333 0 1 0 0 19.4Z\", \"M0 0H26V19.4A4.333333333333333 4.333333333333333 0 1 1 26 24.6V44H0V24.6A4.333333333333333 4.333333333333333 0 1 0 0 19.4Z\"))))",
-                                              "viewBox": [
-                                                78,
-                                                44
-                                              ],
-                                              "fill": "=if(part < min(data.s.timer.round, coalesce(data.s.settings.longEvery, 4)), 'accent', 'canvas')",
-                                              "stroke": "ink",
-                                              "strokeWidth": 3,
-                                              "frame": {
-                                                "x": "=part * if(coalesce(data.s.settings.longEvery, 4) <= 4, 78, if(coalesce(data.s.settings.longEvery, 4) <= 6, 52, 26)) * 0.6",
-                                                "y": 0,
-                                                "width": 46.8,
-                                                "height": 26.4
-                                              }
+                                              "type": "shape",
+                                              "shape": "capsule",
+                                              "width": "=if(coalesce(data.s.settings.longEvery, 4) <= 4, 40, if(coalesce(data.s.settings.longEvery, 4) <= 6, 26, 11))",
+                                              "height": 8,
+                                              "fill": "=if(bar < min(data.s.timer.round, coalesce(data.s.settings.longEvery, 4)), 'accent', 'surface3')"
                                             }
                                           }
                                         ]
@@ -736,9 +725,8 @@
                                               "align": "center",
                                               "children": [
                                                 {
-                                                  "type": "absolute",
-                                                  "width": "=coalesce(data.s.settings.longEvery, 4) * if(coalesce(data.s.settings.longEvery, 4) <= 4, 78, if(coalesce(data.s.settings.longEvery, 4) <= 6, 52, 26)) * 0.6",
-                                                  "height": 26.4,
+                                                  "type": "hstack",
+                                                  "spacing": "=if(coalesce(data.s.settings.longEvery, 4) <= 6, 'sm', 'xs')",
                                                   "a11y": {
                                                     "hidden": true
                                                   },
@@ -746,24 +734,14 @@
                                                     {
                                                       "type": "repeat",
                                                       "items": "=range(coalesce(data.s.settings.longEvery, 4))",
-                                                      "key": "=part",
-                                                      "as": "part",
+                                                      "key": "=bar",
+                                                      "as": "bar",
                                                       "template": {
-                                                        "type": "path",
-                                                        "d": "=if(coalesce(data.s.settings.longEvery, 4) <= 4, if(part == 0, \"M0 0H78V18.4A6 6 0 1 1 78 25.6V44H0Z\", if(part == coalesce(data.s.settings.longEvery, 4) - 1, \"M0 0H78V44H0V25.6A6 6 0 1 0 0 18.4Z\", \"M0 0H78V18.4A6 6 0 1 1 78 25.6V44H0V25.6A6 6 0 1 0 0 18.4Z\")), if(coalesce(data.s.settings.longEvery, 4) <= 6, if(part == 0, \"M0 0H52V18.4A6 6 0 1 1 52 25.6V44H0Z\", if(part == coalesce(data.s.settings.longEvery, 4) - 1, \"M0 0H52V44H0V25.6A6 6 0 1 0 0 18.4Z\", \"M0 0H52V18.4A6 6 0 1 1 52 25.6V44H0V25.6A6 6 0 1 0 0 18.4Z\")), if(part == 0, \"M0 0H26V19.4A4.333333333333333 4.333333333333333 0 1 1 26 24.6V44H0Z\", if(part == coalesce(data.s.settings.longEvery, 4) - 1, \"M0 0H26V44H0V24.6A4.333333333333333 4.333333333333333 0 1 0 0 19.4Z\", \"M0 0H26V19.4A4.333333333333333 4.333333333333333 0 1 1 26 24.6V44H0V24.6A4.333333333333333 4.333333333333333 0 1 0 0 19.4Z\"))))",
-                                                        "viewBox": [
-                                                          78,
-                                                          44
-                                                        ],
-                                                        "fill": "=if(part < min(data.s.timer.round, coalesce(data.s.settings.longEvery, 4)), 'accent', 'canvas')",
-                                                        "stroke": "ink",
-                                                        "strokeWidth": 3,
-                                                        "frame": {
-                                                          "x": "=part * if(coalesce(data.s.settings.longEvery, 4) <= 4, 78, if(coalesce(data.s.settings.longEvery, 4) <= 6, 52, 26)) * 0.6",
-                                                          "y": 0,
-                                                          "width": 46.8,
-                                                          "height": 26.4
-                                                        }
+                                                        "type": "shape",
+                                                        "shape": "capsule",
+                                                        "width": "=if(coalesce(data.s.settings.longEvery, 4) <= 4, 40, if(coalesce(data.s.settings.longEvery, 4) <= 6, 26, 11))",
+                                                        "height": 8,
+                                                        "fill": "=if(bar < min(data.s.timer.round, coalesce(data.s.settings.longEvery, 4)), 'accent', 'surface3')"
                                                       }
                                                     }
                                                   ]

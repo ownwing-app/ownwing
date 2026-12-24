@@ -67,6 +67,7 @@ Chromium; `CHROME=<path>` picks one). It rewrites every copy on every system.
 
 - No glass, gradient, glow, texture or water; no shadow but `--shadow-float` under what floats.
 - No logo in a box: only a phone's or a Mac's home-screen icon has the blue ground.
-- No puzzle piece outside the house and the row of steps; an app's logo is a tile.
+- No puzzle piece inside an app: a count is a row of plain bars (`Steps`), an app's logo is a tile, and the sign-in's
+  house has straight rooms. The puzzle house belongs to the website and films.
 - No second avatar, menu order, search field, button or empty state: the shared one.
 - No navigation in the top row; no settings page that is one long form.

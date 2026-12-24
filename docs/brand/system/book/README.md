@@ -26,7 +26,7 @@ Everything we draw comes from that one sentence:
 1. **One house.** Every app looks like a room of the same house. Same frame, same words, same places for things.
 2. **One colour at a time.** A screen has ink, white, sky and one app colour. OwnWing itself is blue. Gold is only for keys, light, doors and the one thing that matters in a logo.
 3. **Things are drawn in line. Rooms are flat colour.** The logo, birds, houses, keys and pieces have an ink outline. The wall has none, and its edges are straight.
-4. **Progress is a piece clicking in.** Things you can count fill a row of puzzle pieces: reminders done, rounds of a timer, a backup.
+4. **Progress is plain.** Things you can count fill a row of bars: reminders done, rounds of a timer, a backup.
 5. **Content is calm.** Lists, forms and reading sit on a plain sheet. The colour stays around the content, never behind long text.
 6. **Drawn once.** A key, a cloud, a wing or an app's symbol has one master drawing. Place it, turn it, resize it. Never redraw it.
 7. **At home on every system.** The same structure, words and logic on the web, iPhone and Android, with each system's own controls.

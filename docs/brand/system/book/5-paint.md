@@ -24,7 +24,7 @@ Every app is a room of the house. Its **wall** is the app's pale tone, calm enou
 
 ## Amounts
 
-The colour never shows an amount. An amount you can count is a row of puzzle pieces (`Steps`): reminders done today, rounds of a timer, tenths of a backup. Anything else is a `Meter`. The numbers are always written next to it.
+The colour never shows an amount. An amount you can count is a row of plain bars (`Steps`): reminders done today, rounds of a timer, tenths of a backup. Anything else is a `Meter`. The numbers are always written next to it.
 
 ## Motion
 

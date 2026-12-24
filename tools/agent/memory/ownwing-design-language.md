@@ -9,7 +9,7 @@ The owner asked for a full rebrand on 2026-12-23 and approved it design first, t
 `docs/brand/system/book/`, every value `docs/brand/system/tokens.mjs`, the how-to the `ownwing-design` and `ownwing-icons` skills.
 
 What the owner refused on the way, so nobody brings it back: any water, wave or liquid effect ("I don't like the water effect"); app logos
-cut as puzzle pieces (only the house is a puzzle, app logos are real tiles); the puzzle house as Home's launcher (Home is an app library since 2026-12-24); a symbol that comes out of its shape; the OwnWing logo in a box;
+cut as puzzle pieces (app logos are real tiles); puzzle pieces anywhere inside an app (progress is plain bars, the sign-in's house has straight rooms; only the website's and the films' house is a puzzle); the puzzle house as Home's launcher (Home is an app library since 2026-12-24); a symbol that comes out of its shape; the OwnWing logo in a box;
 birds with human mouths; abstract or loud pictures with too many colours; glass. The elements of the logo (cloud, folder with a keyhole, wing) are
 the owner's and stay.
 

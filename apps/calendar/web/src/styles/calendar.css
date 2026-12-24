@@ -185,9 +185,9 @@
 /* ---------- Reminders ---------- */
 .rem-page .page-head { min-height: 76px; }
 .rem-page .page-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
-.steps { max-width: 100%; height: auto; }
-.steps path { fill: var(--surface); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
-.steps .in { fill: var(--piece); }
+.steps { display: flex; gap: 5px; width: 220px; max-width: 100%; height: 10px; }
+.steps span { flex: 1; border-radius: 99px; background: var(--surface); }
+.steps .in { background: var(--accent-text); }
 .rem-meter { width: min(300px, 100%); background: var(--surface); }
 .rem-meter span { background: var(--accent-text); }
 .rem-column { max-width: 760px; margin-inline: auto; }

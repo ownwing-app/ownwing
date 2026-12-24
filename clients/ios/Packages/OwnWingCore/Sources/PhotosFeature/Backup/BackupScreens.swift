@@ -222,7 +222,7 @@ struct BackupStatusCard: View {
                 }
                 if backup.settings.enabled, backup.counts.pending > 0 {
                     let total = backup.counts.done + backup.counts.pending
-                    if total <= 12 { PuzzleSteps(done: backup.counts.done, total: total) } else { Meter(backup.counts.fraction, track: Brand.surface) }
+                    if total <= 14 { Steps(done: backup.counts.done, total: total) } else { Meter(backup.counts.fraction, track: Brand.surface) }
                 }
                 if backup.running, let name = backup.currentName {
                     HStack(spacing: 10) {

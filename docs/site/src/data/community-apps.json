@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-24T12:51:10Z",
+  "generated": "2026-12-24T14:49:50Z",
   "apps": [
     {
       "id": "nutrition",
@@ -8,7 +8,7 @@
       "summary": "Track food, calories and nutrients privately, with a coach that adapts",
       "description": "Log what you eat by meal from the USDA food database, your own foods and recipes, or a barcode, and see calories, protein, carbs, fat and 40 more nutrients against your targets. Weigh in, measure, add water and exercise, or let your iPhone bring energy burned, steps, workouts and weight from Apple Health, and run intermittent fasts with a live countdown on the Lock Screen and Android's notification.\n\nBrowse a gallery of recipes with pictures: what to buy, how to cook, how long each keeps, for as many portions as you like. Put them on your week, or cook once for several days: a meal prep multiplies the amounts, writes the shopping list, orders the steps so the oven and the pots work side by side, and says what goes in the fridge and what in the freezer.\n\nThe coach works out what you really burn from what you eat and weigh, and moves your targets once a week toward your goal, never by more than 300 kcal.\n\nYour AI app can log a meal from a photo or a sentence through OwnWing's connection for agents; Nutrition itself runs no model and asks Open Food Facts only when you look a product up.\n\nSigns in with OwnWing, keeps your diary on your machine, and draws its screens natively on the web, iPhone and Android.\n",
       "repo": "https://github.com/ownwing-app/ownwing-nutrition",
-      "ref": "68511d47d4882ddc8a37974a2278137564dba54f",
+      "ref": "eaea872a0ed95560ad649b85f38496a18e432817",
       "path": ".",
       "author": {
         "name": "anasdorbani",
@@ -20,8 +20,8 @@
         "health"
       ],
       "needs": [],
-      "commit": "68511d47d4882ddc8a37974a2278137564dba54f",
-      "updated": "2026-12-24T09:44:21-03:00",
+      "commit": "eaea872a0ed95560ad649b85f38496a18e432817",
+      "updated": "2026-12-24T11:25:19-03:00",
       "version": "0.5.0",
       "color": "#FF9A3D",
       "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTIwIDEyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB4PSIyLjMwMCIgeT0iMi4zMDAiIHdpZHRoPSIxMTUuNDAwIiBoZWlnaHQ9IjExNS40MDAiIHJ4PSIyOCIgZmlsbD0iI0ZGOUEzRCIgc3Ryb2tlPSIjMTQxODNEIiBzdHJva2Utd2lkdGg9IjQuNiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwIDYwKSByb3RhdGUoMCkgc2NhbGUoMSAxKSI+PGcgdHJhbnNmb3JtPSJzY2FsZSgxKSI+PHBhdGggZD0iTTAgLTE0Qy05IC0yMyAtMzQgLTIxIC0zNCA3Qy0zNCAyNyAtMTUgNDAgMCAzM0MxNSA0MCAzNCAyNyAzNCA3QzM0IC0yMSA5IC0yMyAwIC0xNFoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzE0MTgzRCIgc3Ryb2tlLXdpZHRoPSI0LjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xIC0xN0MwIC0zMiAxMSAtNDAgMjUgLTQwQzI2IC0yNiAxNiAtMTYgMSAtMTdaIiBmaWxsPSIjMkRCRThEIiBzdHJva2U9IiMxNDE4M0QiIHN0cm9rZS13aWR0aD0iNC42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L2c+PC9nPjwvc3ZnPgo=",
@@ -57,7 +57,7 @@
       "summary": "A focus timer with tasks, goals and stats, on every device",
       "description": "Work in focused rounds with short and long breaks, follow your tasks and daily goal, and see your streaks and history. A timer started on the phone runs on the web too.\n\nThe Lock Screen, the Dynamic Island and Android's notification show it with pause, resume and skip, and an idle mode turns the phone or tablet into a desk clock.\n\nSigns in with OwnWing, keeps its data on your machine, and draws its screens natively on the web, iPhone and Android. This is the example extension that ships with OwnWing: copy it to start your own app.\n",
       "repo": "https://github.com/ownwing-app/ownwing",
-      "ref": "b5e946da26c8a93a39df7273313e63fcf64cecb7",
+      "ref": "20199ae83c4a35ad609f9eee29ec966f8e2165a7",
       "path": "extensions/pomodoro",
       "author": {
         "name": "OwnWing",
@@ -68,8 +68,8 @@
         "productivity"
       ],
       "needs": [],
-      "commit": "b5e946da26c8a93a39df7273313e63fcf64cecb7",
-      "updated": "2026-12-24T09:50:47-03:00",
+      "commit": "20199ae83c4a35ad609f9eee29ec966f8e2165a7",
+      "updated": "2026-12-24T11:49:16-03:00",
       "version": "0.1.0",
       "color": "#EE5596",
       "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTIwIDEyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB4PSIyLjMwMCIgeT0iMi4zMDAiIHdpZHRoPSIxMTUuNDAwIiBoZWlnaHQ9IjExNS40MDAiIHJ4PSIyOCIgZmlsbD0iI0VFNTU5NiIgc3Ryb2tlPSIjMTQxODNEIiBzdHJva2Utd2lkdGg9IjQuNiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwIDYwKSByb3RhdGUoMCkgc2NhbGUoMSAxKSI+PGcgdHJhbnNmb3JtPSJzY2FsZSgxKSI+PHBhdGggZD0iTS00IC00MUg0UTcgLTQxIDcgLTM4Vi0zMFE3IC0yNyA0IC0yN0gtNFEtNyAtMjcgLTcgLTMwVi0zOFEtNyAtNDEgLTQgLTQxWiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMTQxODNEIiBzdHJva2Utd2lkdGg9IjQuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTI3IC0yNUwzMyAtMzEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE0MTgzRCIgc3Ryb2tlLXdpZHRoPSI3LjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjAiIGN5PSI1IiByPSIzMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMTQxODNEIiBzdHJva2Utd2lkdGg9IjQuNiIvPjxwYXRoIGQ9Ik0wIDVWLTE4QTIzIDIzIDAgMCAxIDE5LjkwMCAxNi41MDBaIiBmaWxsPSIjRkZDODNEIiBzdHJva2U9IiMxNDE4M0QiIHN0cm9rZS13aWR0aD0iNC42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIwIiBjeT0iNSIgcj0iNCIgZmlsbD0iIzE0MTgzRCIgLz48L2c+PC9nPjwvc3ZnPgo=",

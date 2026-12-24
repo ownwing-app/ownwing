@@ -366,7 +366,7 @@ describe("screens", () => {
     const timer = (doc.body as unknown as { tabs: { body: { background?: string } }[] }).tabs[0]!.body;
     expect(timer.background).toBeUndefined();
     expect(JSON.stringify(timer)).toContain('"ring":{"total":"=coalesce(data.s.timer.total, 0)"');
-    expect(JSON.stringify(timer)).toContain('"type":"path"');
+    expect(JSON.stringify(timer)).toContain('"shape":"capsule","width":"=if(coalesce(data.s.settings.longEvery, 4)');
     // the three phases are on the page, and the choice reads the timer; +5 min is in the "…" menu, on the timer's tab only
     for (const phase of ["focus", "short", "long"]) expect(JSON.stringify(timer)).toContain(`"body":{"phase":"${phase}"}`);
     expect(doc.toolbar!.filter((i) => i.placement === "secondary").map((i) => [i.id, i.if])).toEqual([["extend", "=state.tab == 'timer'"]]);

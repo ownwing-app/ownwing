@@ -114,6 +114,7 @@ import app.ownwing.ui.InkButton
 import app.ownwing.ui.InputChip
 import app.ownwing.ui.LoadingState
 import app.ownwing.ui.MaxSteps
+import app.ownwing.ui.Steps
 import app.ownwing.ui.Meter
 import app.ownwing.ui.ModuleAccountMenu
 import app.ownwing.ui.ModuleGate
@@ -128,7 +129,6 @@ import app.ownwing.ui.PimBar
 import app.ownwing.ui.PimField
 import app.ownwing.ui.PimPage
 import app.ownwing.ui.PlainIcon
-import app.ownwing.ui.PuzzleSteps
 import app.ownwing.ui.RoomPage
 import app.ownwing.ui.RoomScaffold
 import app.ownwing.ui.RootTopBar
@@ -499,13 +499,13 @@ internal fun RoundCheck(checked: Boolean, color: Color, onToggle: () -> Unit, la
     }
 }
 
-/** How far a list is, under its title: "3 of 7 done" and its pieces, a meter past twelve. */
+/** How far a list is, under its title: "3 of 7 done" and a bar for each, a meter past fourteen. */
 @Composable
 private fun DoneSteps(done: Int, total: Int) {
     val room = MaterialTheme.room
     Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         Text(t("android.reminders.done_of", "{done} of {total} done", mapOf("done" to done, "total" to total)), style = MaterialTheme.typography.titleMedium, color = room.ink)
-        if (total <= MaxSteps) PuzzleSteps(done, total, Modifier.weight(1f))
+        if (total <= MaxSteps) Steps(done, total, Modifier.weight(1f))
         else Meter(done.toFloat() / total, Modifier.weight(1f), track = MaterialTheme.colorScheme.surface, color = MaterialTheme.colorScheme.primary)
     }
 }

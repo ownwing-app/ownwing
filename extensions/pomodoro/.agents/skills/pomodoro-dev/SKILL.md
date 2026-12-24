@@ -17,7 +17,7 @@ What its screens keep, on the web, the iPhone and Android alike:
   screen's `tabs`. The page is named by the open place in a large title (the document's `title` follows
   `state.tab`, `largeTitle`), as OwnWing's pages are. `ownwing-design` `references/brand.md` § 9 is the checklist.
 - **Content stands on the sheet, in cards.** The timer is a card: the three phases, the ring with the digits in it, the
-  rounds as joined pieces, then Reset, Start and Skip (+5 min is in the "…" menu). From 900 points wide the page is two
+  rounds as a row of bars, then Reset, Start and Skip (+5 min is in the "…" menu). From 900 points wide the page is two
   columns: today, the current task and the next ones stand beside the timer; below that they follow it. Tasks and Stats
   are laid out the same way. Only a phone on its side (wider than tall and under 500 points tall) puts the ring beside
   the controls. Nothing is pinned to a far edge with empty space between.

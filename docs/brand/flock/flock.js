@@ -31,8 +31,10 @@ const key=()=>p('M0 -47H232V-29H66V-8H48V-29H34V0H14V-29H0Z',y)+p('M230 0V-64L27
 // the same key held in a beak: (0,0) is where the beak grips the shaft
 const held=(z=.8,grip=100)=>size(z,()=>at(-grip,38,key(),0,'key'));
 // Every app is a puzzle piece. jig cuts one: t r b l are 1 (a tab), -1 (a socket) or 0 (flat); R and N are the
-// joint's round and neck, x and y where it sits along the edge
-const jig=(W,H,{t=0,r=0,b:bo=0,l:le=0},{R=12,N=7,x=W/2,y=H/2}={})=>{const a=(s,X,Y)=>`A${R} ${R} 0 1 ${s>0?1:0} ${X} ${Y}`;
+// joint's round and neck, x and y where it sits along the edge. straight(draw) is a drawing with no joints: the apps
+// carry no puzzle (the owner, 2026-12-24), only the website and the films do
+let joints=true;const straight=draw=>{joints=false;try{return draw()}finally{joints=true}};
+const jig=(W,H,{t=0,r=0,b:bo=0,l:le=0},{R=12,N=7,x=W/2,y=H/2}={})=>{if(!joints)t=r=bo=le=0;const a=(s,X,Y)=>`A${R} ${R} 0 1 ${s>0?1:0} ${X} ${Y}`;
  return'M0 0'+(t?`H${x-N}${a(t,x+N,0)}`:'')+`H${W}`+(r?`V${y-N}${a(r,W,y+N)}`:'')+`V${H}`+(bo?`H${x+N}${a(bo,x-N,H)}`:'')+'H0'+(le?`V${y+N}${a(le,0,y-N)}`:'')+'Z'};
 // Every app has one symbol, drawn like everything else: an ink line, flat colours, white first and gold for the one
 // thing that matters. (0,0) is its middle and it is about 72 wide. It goes on the app's tile and on its room
@@ -128,6 +130,6 @@ const slot=()=>at(...spot(3,1),`<path d="${jig(CW,CH,{t:-1,l:-1},joint)}" fill="
 const house=({lit=true,app}={})=>[0,1,2].map(i=>at(129,-394,o(0,0,10+i*2,w,4),0,'smoke s'+i)).join('')+p('M108 -330V-402H150V-298Z')+f('M102 -412H156V-396H102Z')
  +slot()+ROOMS.map(([,c,r])=>at(...spot(c,r),tile(c,r,m))).join('')+at(...spot(1,1),tile(1,1,w))+at(-50,0,size(.8,()=>f('M-40 0V-78A40 40 0 0 1 40 -78V0Z')+at(-40,0,p('M0 0V-78A40 40 0 0 1 80 -78V0Z',y)+o(62,-44,5,k),0,'door')))
  +(lit?ROOMS.map(a=>placed(...a)).join(''):'')+(app?placed(app,3,1,'win own'):'')
- +p('M-232 -250L0 -434L232 -250'+[150,50,-50,-150].map(x=>`H${x+7}A12 12 0 1 0 ${x-7} -250`).join('')+'Z',b)+at(-72,-284,size(.45,()=>key()));
-return{SIL,FRONT,body,petal,up,tuft,legs,jig,SYMBOL,symbol,icon,within,round4,ROOMS,spot,tile,room,owen,sit,poses,fly,bill,tap,luna,chick,mabel,nest,magnus,box,cloud,house,key,held,size,side,tail,card,p,f,l,o,at,T,eye,beak,k,w,b,d,lb,m,y,g,k2,APP};
+ +p('M-232 -250L0 -434L232 -250'+(joints?[150,50,-50,-150]:[]).map(x=>`H${x+7}A12 12 0 1 0 ${x-7} -250`).join('')+'Z',b)+at(-72,-284,size(.45,()=>key()));
+return{SIL,FRONT,body,petal,up,tuft,legs,jig,straight,SYMBOL,symbol,icon,within,round4,ROOMS,spot,tile,room,owen,sit,poses,fly,bill,tap,luna,chick,mabel,nest,magnus,box,cloud,house,key,held,size,side,tail,card,p,f,l,o,at,T,eye,beak,k,w,b,d,lb,m,y,g,k2,APP};
 })();

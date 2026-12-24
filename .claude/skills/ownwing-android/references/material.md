@@ -53,7 +53,7 @@ puts the whole frame on `ground`, and the paint is then only the floor its bird 
 | Actions on a selection, an editor's tools, a viewer's tools | `HorizontalFloatingToolbar` in ink (`roomToolbarColors`), at the bottom, above the navigation bar | a bottom sheet of icons |
 | Tags, filters | `FilterChip` (ours, `ui/Controls.kt`: chosen = the room's paint, no check), `AssistChip`, `InputChip` | coloured text pills |
 | Navigation between a module's places | `OwnWingNavigationBar` (3–5 places, the chosen one on a pill of paint); from 600 dp `OwnWingNavigationRail` on the wall | tab bars with tinted icons only |
-| Loading | `LoadingState` (`LoadingIndicator`), `OwnWingRefresh`; a known amount is a `Meter`, a small count (up to `MaxSteps`) `PuzzleSteps`: joined pieces filling in | a wavy line, a spinner over a grey box |
+| Loading | `LoadingState` (`LoadingIndicator`), `OwnWingRefresh`; a known amount is a `Meter`, a small count (up to `MaxSteps`) `Steps`: plain bars filling in | a wavy line, a spinner over a grey box |
 | Choosing among few | `ModalBottomSheet` with a drag handle, a title and rows; a dialog (`AlertDialog`, `BasicAlertDialog`) only to confirm something destructive, with its icon | iOS action sheets |
 | A date or time | `DatePickerDialog`, `DateRangePicker`, `TimePicker` (dial or input) | wheels |
 | Feedback | `Snackbar` (with **Undo** after a delete, move or archive), from the screen's `SnackbarHost` | toasts |
@@ -123,7 +123,7 @@ inside cards. Touch targets 48 dp.
   "New event" FAB; from 600 dp a FAB with a drop-down). Event details and the editor lead each row with a `PlainIcon`
   (schedule, repeat, location_on, notifications, group, subject for the description, palette tinted with the calendar's
   colour); date and time are `AssistChip`s with 18 dp glyphs opening the M3 `DatePickerDialog` / `TimePickerDialog`.
-- **Reminders** (Google Tasks): smart lists as a grid of tonal cards (Today, Scheduled, Flagged, All, Completed: an `IconTile`, the count in Gabarito); Today counts what is done, "2 of 5 done", in joined pieces, and
+- **Reminders** (Google Tasks): smart lists as a grid of tonal cards (Today, Scheduled, Flagged, All, Completed: an `IconTile`, the count in Gabarito); Today counts what is done, "2 of 5 done", in a row of bars, and
   ends on "That's today done"; a list's tasks with round checkboxes that fill in
   the list's colour with a spring; a quick-add bottom sheet; "Add list" is a row with a `PlainIcon` add. The editor is flat:
   title, details and URL as outlined fields (`FormSection` with a `PlainIcon` in the gutter), then chips with 18 dp glyphs

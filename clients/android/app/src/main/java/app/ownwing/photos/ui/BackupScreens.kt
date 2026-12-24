@@ -76,13 +76,13 @@ import app.ownwing.ui.FloorScene
 import app.ownwing.ui.InkButton
 import app.ownwing.ui.LoadingState
 import app.ownwing.ui.MaxSteps
+import app.ownwing.ui.Steps
 import app.ownwing.ui.Meter
 import app.ownwing.ui.OwnWingGroup
 import app.ownwing.ui.OwnWingRow
 import app.ownwing.ui.OwnWingSwitch
 import app.ownwing.ui.OwnWingTile
 import app.ownwing.ui.PlainIcon
-import app.ownwing.ui.PuzzleSteps
 import app.ownwing.ui.room
 import app.ownwing.ui.symbols.Sym
 import kotlinx.coroutines.Dispatchers
@@ -308,7 +308,7 @@ fun BackupPage(
             val on = LocalContentColor.current
             Text(java.text.NumberFormat.getIntegerInstance(appLocale).format(done), style = MaterialTheme.typography.displayLarge, color = on)
             Text(t("android.photos.backup.home", "of {total, plural, one {# photo is home} other {# photos are home}}", mapOf("total" to total)), style = MaterialTheme.typography.titleLarge, color = on, textAlign = TextAlign.Center)
-            if (total <= MaxSteps) PuzzleSteps(done, total, Modifier.padding(vertical = 8.dp))
+            if (total <= MaxSteps) Steps(done, total, Modifier.padding(vertical = 12.dp), color = MaterialTheme.room.ink)
             else Meter(done.toFloat() / total, Modifier.padding(vertical = 12.dp).fillMaxWidth(), track = MaterialTheme.colorScheme.surface, color = MaterialTheme.room.ink)
             if (current != null) Text(current, color = on, style = MaterialTheme.typography.bodySmall, maxLines = 1)
             if (warning != null) Text(warning, color = on, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
