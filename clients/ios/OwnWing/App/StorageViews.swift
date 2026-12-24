@@ -97,7 +97,7 @@ struct PersonStorageSection: View {
             if let report = storage.report {
                 StorageRows(report: report)
                 NavigationLink {
-                    QuotaPage(sub: sub, name: name, quota: report.quotaBytes) { Task { await storage.load(app, sub: sub) } }
+                    QuotaPage(sub: sub, name: name, quota: report.quotaBytes) { Task { await storage.load(app, sub: sub) } }.roomPage()
                 } label: {
                     SettingLabel(t("ios.settings.storage.limit", "Storage Limit"), value: report.quotaBytes.map { Format.bytes(Double($0)) } ?? t("ios.settings.storage.no_limit", "None")) { IconChip("gauge.with.dots.needle.67percent", color: Palette.warning) }
                 }

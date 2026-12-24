@@ -33,7 +33,7 @@ final class PhotosFolderBreadcrumbUITests: XCTestCase {
         XCTAssertTrue(current("Camera").waitForExistence(timeout: 6), "landed on Camera")
         XCTAssertTrue(app.buttons["Go to folder Photos"].exists)
         XCTAssertFalse(app.buttons["Go to folder 2024"].exists, "2024 was popped")
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.navigationBars.buttons["Back"].firstMatch.tap()
         XCTAssertTrue(app.staticTexts["Folders"].waitForExistence(timeout: 6), "Back goes to the root folders")
     }
 
@@ -52,7 +52,7 @@ final class PhotosFolderBreadcrumbUITests: XCTestCase {
         root.tap()
         XCTAssertTrue(app.staticTexts["Folders"].waitForExistence(timeout: 6), "landed on the root folders")
         XCTAssertFalse(app.buttons["Go to folder Photos"].exists, "the root has no path")
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.navigationBars.buttons["Back"].firstMatch.tap()
         XCTAssertTrue(app.buttons["More actions"].waitForExistence(timeout: 6), "Back returns to the photo")
     }
 }

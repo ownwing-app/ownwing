@@ -106,7 +106,7 @@ struct UISearchablePicker: View {
         // the chosen option's label, even when the current results don't contain it: the last one seen
         let shown = value.isNull ? placeholder : (opts.items.first { $0.id == current }?.label ?? seen[current] ?? current)
         NavigationLink {
-            UIPickerList(label: label, block: block, ctx: ctx, value: $value, remember: { seen[$0.id] = $0.label })
+            UIPickerList(label: label, block: block, ctx: ctx, value: $value, remember: { seen[$0.id] = $0.label }).modifier(PushedPage())
         } label: {
             LabeledContent(label) { Text(verbatim: shown).foregroundStyle(value.isNull ? Brand.ink3 : Brand.ink2).multilineTextAlignment(.trailing) }
         }
@@ -114,6 +114,12 @@ struct UISearchablePicker: View {
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isSearchField)
     }
+}
+
+/// A page pushed by a form: the room's on a page, the system's in a sheet.
+private struct PushedPage: ViewModifier {
+    @Environment(\.uiInSheet) private var inSheet
+    func body(content: Content) -> some View { if inSheet { content } else { content.roomPage() } }
 }
 
 struct UIPickerList: View {

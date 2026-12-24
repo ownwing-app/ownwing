@@ -50,7 +50,7 @@ struct PhotosHomeScreen: View {
 
     func recently(_ days: [HomeFeed.Day]) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            SectionHead(t("ios.photos.recently", "Recently")) { NavigationLink(t("ios.photos.library_link", "Library")) { LibraryScreen() } }
+            SectionHead(t("ios.photos.recently", "Recently")) { NavigationLink(t("ios.photos.library_link", "Library")) { LibraryScreen().roomPage() } }
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 12) {
                     ForEach(days.prefix(4), id: \.from) { d in
@@ -124,7 +124,7 @@ struct PhotosHomeScreen: View {
 
     func peopleRow(_ people: [Memory]) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            SectionHead(t("ios.photos.people", "People")) { NavigationLink(t("ios.photos.see_all", "See all")) { PeopleScreen() } }
+            SectionHead(t("ios.photos.people", "People")) { NavigationLink(t("ios.photos.see_all", "See all")) { PeopleScreen().roomPage() } }
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 14) {
                     ForEach(people) { p in
@@ -144,12 +144,12 @@ struct PhotosHomeScreen: View {
 
     func placesRow(_ places: [HomeFeed.PlaceCard]) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            SectionHead(t("ios.photos.places_you_have_been", "Places you have been")) { NavigationLink(t("ios.photos.map", "Map")) { PlacesScreen() } }
+            SectionHead(t("ios.photos.places_you_have_been", "Places you have been")) { NavigationLink(t("ios.photos.map", "Map")) { PlacesScreen().roomPage() } }
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 12) {
                     ForEach(places, id: \.name) { p in
                         NavigationLink {
-                            PhotoListScreen(query: p.timeline, title: p.name) { PageHead(p.name, note: [p.country, PhotosFormat.count(p.count, "photo")].compactMap { $0 }.joined(separator: " · ")) }
+                            PhotoListScreen(query: p.timeline, title: p.name) { PageHead(p.name, note: [p.country, PhotosFormat.count(p.count, "photo")].compactMap { $0 }.joined(separator: " · ")) }.roomPage()
                         } label: {
                             VStack(alignment: .leading, spacing: 6) {
                                 CoverMosaic(covers: Array(p.covers.prefix(1))).frame(width: 150, height: 150)
@@ -374,11 +374,11 @@ struct BrowseTileView: View {
     @Environment(\.photos) private var style
     var body: some View {
         NavigationLink {
-            switch (tile.recent, tile.route) {
+            Group { switch (tile.recent, tile.route) {
             case (true, _): PhotoListScreen(query: .library, title: t("ios.photos.recent", "Recent")) { PageHead(t("ios.photos.recent", "Recent"), note: tile.note) }
             case (_, .people): PeopleScreen()
             default: RouteView(route: tile.route)
-            }
+            } }.roomPage()
         } label: {
             VStack(alignment: .leading, spacing: 8) {
                 ZStack {

@@ -20,7 +20,7 @@ struct AgentsPage: View {
                     }
                     ForEach(list.agents) { a in
                         NavigationLink {
-                            AgentPage(agent: a, apps: list.apps, canAdmin: list.canAdmin) { Task { await load() } }
+                            AgentPage(agent: a, apps: list.apps, canAdmin: list.canAdmin) { Task { await load() } }.roomPage()
                         } label: {
                             SettingLabel(a.name, subtitle: "\(AgentText.summary(a, list.apps)) · \(AgentText.lastSeen(a, list.apps))") { IconChip("chevron.left.forwardslash.chevron.right") }
                         }

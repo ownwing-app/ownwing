@@ -34,7 +34,7 @@ struct BackupScreen: View {
                 Section {
                     FreeUpRow()
                     NavigationLink {
-                        BackupLocalScreen(backup: backup)
+                        BackupLocalScreen(backup: backup).roomPage()
                     } label: {
                         HStack {
                             Label(t("ios.photos.on_this_iphone", "On this iPhone"), systemImage: "iphone")
@@ -44,7 +44,7 @@ struct BackupScreen: View {
                     }
                     .accessibilityIdentifier("backup.local")
                     NavigationLink {
-                        BackupIssuesScreen(backup: backup)
+                        BackupIssuesScreen(backup: backup).roomPage()
                     } label: {
                         HStack {
                             Label(t("ios.photos.needs_a_look", "Needs a look"), systemImage: "exclamationmark.triangle")
@@ -87,7 +87,7 @@ struct BackupScreen: View {
                     Toggle(t("ios.photos.photos", "Photos"), isOn: bind(\.photos))
                     Toggle(t("ios.photos.videos", "Videos"), isOn: bind(\.videos))
                     NavigationLink {
-                        BackupAlbumsScreen(backup: backup)
+                        BackupAlbumsScreen(backup: backup).roomPage()
                     } label: {
                         LabeledContent(t("ios.photos.albums", "Albums"), value: s.albums.isEmpty ? t("ios.photos.all_photos", "All photos") : t("ios.photos.n_chosen", "{n} chosen", ["n": s.albums.count]))
                     }

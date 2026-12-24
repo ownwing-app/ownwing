@@ -99,7 +99,7 @@ final class BackupSettingsUITests: XCTestCase {
         let trip = app.buttons["backup.album.Trip to Rabat"]
         XCTAssertTrue(trip.waitForExistence(timeout: 5), "the albums are listed")
         trip.tap()
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.navigationBars["Albums"].buttons["Back"].tap() // Home's bar is behind the app: name this one
         let row = reveal(app.buttons["backup.albums"])
         XCTAssertTrue(row.label.contains("1 chosen"), row.label)
     }
