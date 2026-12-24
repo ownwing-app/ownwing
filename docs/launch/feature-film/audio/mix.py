@@ -32,7 +32,7 @@ CUES = [("whoosh-short", 2.75, -23), ("click", 3.04, -12), ("whoosh-short", 3.86
         ("pop", 15.64, -15), ("whoosh-short", 15.86, -20), ("click-soft", 16.02, -8), ("chime", 16.2, -19), ("whoosh-short", 17.42, -19), ("pop", 17.65, -18),
         ("click", 18.92, -9), ("whoosh-short", 19.08, -18), ("pop", 19.66, -13), ("impact-bass-1", 20.0, -13), ("whoosh", 20.05, -17), ("whoosh-short", 21.08, -19), ("whoosh-short", 21.2, -21),
         ("whoosh-short", 22.06, -18), ("whoosh-short", 22.28, -19), ("pop", 22.5, -12), ("whoosh", 23.74, -15), ("whoosh-short", 24.14, -20),
-        ("click-soft", 24.5, -10), ("click-soft", 24.75, -10), ("click-soft", 25.25, -10), ("pop", 25.52, -14)]
+        ("click-soft", 24.5, -10), ("click-soft", 24.75, -10), ("click-soft", 25.0, -10), ("pop", 25.52, -14)]
 CUES += [("pop", 6.42 + (i * 0.055 + 0.08) / BAR, -22 + (i % 2)) for i in range(7)] + [("pop", 8.2 + i * 0.075, -24) for i in range(6)] + [("pop", 9.82 + i * 0.075, -25) for i in range(5)]
 # every sentence that is typed, key by key: (words, from, to)
 for text, a, z in [("re do your photos live?", 0.04, 0.74), ("x" * 7, 1.4, 1.54), ("On somebody else's computer.", 1.6, 2.28), ("your own", 3.12, 3.4), ("Move the design review to Friday", 13.02, 13.9), ("Build me a focus timer", 17.95, 18.62)]:

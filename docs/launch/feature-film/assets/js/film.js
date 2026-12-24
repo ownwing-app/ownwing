@@ -61,11 +61,11 @@ window.Reveal = (stage) => {
   const write = el("write", `<div class="chosen"></div><div class="t"></div><div class="t"></div><div class="t"></div>`), [chosen, w1, w2, w3] = write.children, caret = el("cursor");
   const cmd = el("cmd", "<s>$ </s>npx ownwing install");
 
-  // ---- lines of title ----
+  // ---- lines of title: word by word; a no-break space keeps two words in one move ----
   const line = (text, fs, y, a, z = 99, { gap = 0.075, color = INK } = {}) => { const e = el("line", text.split(" ").map((w) => `<span>${w}</span>`).join(" ")), w = [...e.children]; Object.assign(e.style, { fontSize: fs + "px", top: y - fs / 2 + "px", color });
     return (t) => { if (!show(e, t > a && t < z + 0.4)) return; w.forEach((s, i) => { const p = U(t, a + i * gap, 0.42, out), q = U(t, z + i * 0.015, 0.22, inn); s.style.opacity = (p * (1 - q)).toFixed(3); s.style.transform = `translateY(${(((1 - p) * 0.42 - q * 0.3) * fs).toFixed(2)}px)`; s.style.filter = p < 1 || q > 0 ? `blur(${(9 * (1 - p) + 8 * q).toFixed(1)}px)` : "none"; }); }; };
   const lines = [line("Your agentic private cloud", 88, 742, B(5), B(5.72)), line("Just ask.", 176, 330, B(12.62), B(14.22)), line("Missing an app?", 156, 330, B(17.62), B(18.95)), line("Built for you", 116, 122, B(20.15), B(21.84)),
-    line("Free. Open source. Yours.", 138, 520, B(24.5), 99, { gap: BAR / 4 }), line("ownwing.app", 52, 912, B(26))];
+    line("Free. Open\u00a0source. Yours.", 138, 520, B(24.5), 99, { gap: BAR / 4 }), line("ownwing.app", 52, 912, B(26))];
   // "Every …": the first word stays, the last one turns
   const EV = { fs: 116, y: 122, a: B(8.25), z: B(12.3), words: [["photo", B(8.25)], ["file", B(9.75)], ["device", B(11)]] }, wd = (s) => (WIDE[s].at(-1) * EV.fs) / 100;
   const ev = el("t", "Every "), roll = el("mask", EV.words.map(([w]) => `<div class="t">${w}</div>`).join("")), evX = path(EV.words.map(([w, a]) => [a, CX - (wd("Every ") + wd(w)) / 2]));
