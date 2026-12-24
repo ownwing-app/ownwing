@@ -13,7 +13,7 @@ const HERO=ph=>{const g0=GROUND.hero(ph)+14;return{O:ph?[133,g0,.47]:[752,g0,.6]
 // where the house's chimney is in the hero, for the page to keep it clear of the bar
 const chimney=ph=>{const[x,yy,z]=HERO(ph).H;return[x-168*z,yy-428*z]};
 const hero=ph=>{const{O,H}=HERO(ph);
- return svg(ph?'0 20 800 640':'0 0 1600 1180',(ph?drift(120,120,.8,1)+drift(730,190,.6,2):drift(1500,250,.9,2))
+ return svg(ph?'40 176 740 484':'0 0 1600 1180',(ph?drift(130,270,.7,1)+drift(730,250,.55,2):drift(1500,250,.9,2))
  +put(...H,()=>F.house())+put(H[0]+F.LEDGE[0]*H[2],H[1]+F.LEDGE[1]*H[2]+4,.42,()=>G('luna',F.luna()),-1)
  +G('perched',put(...O,()=>F.owen({hold:1})))+G('arriving',put(O[0],O[1]-150*O[2]/.62,O[2],()=>F.fly())),'Owen holds his key up to the door of the OwnWing house, Luna on the roof','scene')};
 
@@ -82,7 +82,7 @@ const tap=()=>svg('40 126 1190 634',put(TX,740,TZ,()=>F.house())+`<g id="tower">
 // the new app: a lit window with its first letter
 const fitted=color=>`<g transform="translate(${TX} 740)">`+size(TZ,()=>at(...OPEN,G('fresh',F.pane(F.WIN.open,color,T('',0,12,34).replace('<text','<text class="ini"')))))+'</g>';
 
-const street=ph=>{const N=ph?3:5,s=ph?.5:.6,step=ph?270:330;return svg(ph?'0 0 800 400':'0 0 1640 400',[...Array(N)].map((_,i)=>put((ph?118:142)+i*step,366,s,()=>F.house({app:'timer'}))).join('')+G('postie',put(ph?430:600,ph?120:96,ph?.34:.36,()=>F.fly({c:lb,wc:b,load:size(1.5,()=>at(-20,-10,card('timer')))}))),'A chick carries one app down the street, and it lights a window in every house')};
+const street=ph=>{const N=ph?3:5,s=ph?.5:.6,step=ph?270:330;return svg(ph?'-20 0 840 400':'0 0 1640 400',[...Array(N)].map((_,i)=>put((ph?118:142)+i*step,366,s,()=>F.house({app:'timer'}))).join('')+G('postie',put(ph?430:600,ph?120:96,ph?.34:.36,()=>F.fly({c:lb,wc:b,load:size(1.5,()=>at(-20,-10,card('timer')))}))),'A chick carries one app down the street, and it lights a window in every house')};
 
 const night=()=>svg('0 0 420 330',put(210,322,.8,()=>F.luna()),'Luna the owl with her lantern');
 const family=()=>svg('-300 -300 760 310',put(0,0,.8,()=>G('hop h1',F.mabel()))+put(230,0,.8,()=>G('hop h2',F.chick(0,.42)))+put(-250,0,.8,()=>G('hop h3',F.chick(0,.34,'happy'))),'Mabel and the chicks, each with a key');

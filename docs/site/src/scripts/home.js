@@ -131,7 +131,7 @@ const draw=()=>{
   on('plumbing',q=>{const view=$('.view').dataset.at,D=k=>(i,e)=>+e.dataset[k]||0,S=$$('.says>*'),turn=(i,t)=>snap&&q.to(S[i-1],{opacity:0,y:-18,duration:.25,ease:'power2.in'},t).set(S[i-1],{visibility:'hidden'},t+.25).set(S[i],{visibility:'visible'},t+.2).fromTo(S[i],{opacity:0,y:22},{opacity:1,y:0,duration:.45,ease:'power3.out'},t+.2);
     if(snap)q.set(S.slice(1),{opacity:0,visibility:'hidden'},0);q.set('.mess,.main,.riser',{strokeDasharray:'1 1.2',strokeDashoffset:1.06},0).set('.box',{opacity:0,scale:.6},0).set('.more',{opacity:0},0).set('.lead,.owenby',{x:D('x')},0).set('.box',{y:D('y')},0)
      .fromTo('.lead',{y:-420},{y:0,duration:LAND,ease:land},.1).addLabel('s0','>');
-    turn(1,'s0');q.fromTo('.view',{scale:ph?1.25:1.2,svgOrigin:view},{scale:1,svgOrigin:view,duration:1,ease:'power3.inOut'},'s0');q.fromTo('.mess',{strokeDashoffset:1.06},{strokeDashoffset:0,duration:1.5,stagger:.16,ease:'power1.inOut',immediateRender:false},'s0+=.2').to('.box',{opacity:1,scale:1,duration:.5,stagger:.16,ease:land},'s0+=1.1').addLabel('s1','>');
+    turn(1,'s0');q.fromTo('.view',{scale:ph?1.55:1.2,svgOrigin:view},{scale:1,svgOrigin:view,duration:1,ease:'power3.inOut'},'s0');q.fromTo('.mess',{strokeDashoffset:1.06},{strokeDashoffset:0,duration:1.5,stagger:.16,ease:'power1.inOut',immediateRender:false},'s0+=.2').to('.box',{opacity:1,scale:1,duration:.5,stagger:.16,ease:land},'s0+=1.1').addLabel('s1','>');
     turn(2,'s1');q.to('.mess',{strokeDashoffset:1.06,duration:.55,stagger:.03,ease:'power2.in'},'s1').to('.box',{y:0,duration:.7,stagger:.05,ease:'power3.inOut'},'s1+=.45').to('.lead,.owenby',{x:0,duration:.8,ease:'power3.inOut'},'s1+=.45')
      .to('.main',{strokeDashoffset:0,duration:1,ease:'power2.inOut'},'s1+=.6').to('.riser',{strokeDashoffset:0,duration:.4,stagger:.08,ease:'power2.out'},'s1+=1.2')
      .fromTo('.more',{y:-420,opacity:0},{y:0,opacity:1,duration:LAND,stagger:.12,ease:land,immediateRender:false},'s1+=1.5').addLabel('s2','>')});
@@ -187,15 +187,11 @@ addEventListener('wheel',e=>{if(!snap||e.ctrlKey||e.shiftKey||Math.abs(e.deltaX)
   const t=performance.now(),d=e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?innerHeight:1),a=Math.abs(d),fresh=t-last>160||a>size*1.8+12;last=t;size=size*.6+a*.4;
   if(t<held){if(!fresh||t<held-350)return}else if(!fresh&&sum===Infinity)return;
   if(fresh)sum=0;sum+=d;if(Math.abs(sum)<18)return;const way=Math.sign(sum);sum=Infinity;held=t+850;by(way)},{passive:false});
-// a finger: as soon as it has clearly gone up or down, that is the step. Left alone: two fingers, a page zoomed in,
-// sideways moves, the light's handle, and pulling down at the very top (that reloads the page)
-let hold=null;
-addEventListener('touchstart',e=>{const t=e.touches[0];hold=snap&&e.touches.length===1&&!(visualViewport?.scale>1.01)&&!e.target.closest('input,textarea,[role=slider],.menu')?{x:t.clientX,y:t.clientY,done:false}:null},{passive:true});
-addEventListener('touchmove',e=>{if(!hold||e.touches.length>1)return;const t=e.touches[0],dx=t.clientX-hold.x,dy=hold.y-t.clientY;if(!hold.done&&(Math.abs(dx)>Math.abs(dy)||(dy<0&&nearest()===0&&!tween))){if(Math.abs(dx)>8||dy<-8)hold=null;return}
-  if(e.cancelable)e.preventDefault();if(!hold.done&&Math.abs(dy)>24){hold.done=true;by(Math.sign(dy))}},{passive:false});
+// a finger scrolls the page itself, and the browser snaps it to the next stop; one that lands while the page is moving stops that move
+addEventListener('touchstart',()=>{if(!tween)return;tween.kill();tween=null;root.style.scrollSnapType=root.style.scrollBehavior=''},{passive:true});
 addEventListener('keydown',e=>{if(!snap||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,textarea,[role=slider]')||(e.key===' '&&e.target.closest('a,button,summary')))return;
   const d={ArrowDown:1,PageDown:1,' ':e.shiftKey?-1:1,ArrowUp:-1,PageUp:-1}[e.key];if(d){e.preventDefault();by(d)}else if(e.key==='Home'||e.key==='End'){e.preventDefault();go(e.key==='Home'?0:stops.length-1,true)}});
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"],a[href^="/#"]');if(!a||!snap)return;const el=document.getElementById(a.hash.slice(1));if(!el)return;e.preventDefault();const n=el.dataset.scene||'hero',i=stopOf(n);history.pushState(null,'',a.hash);go(i,Math.abs(i-here)>4);$('.menu')?.removeAttribute('open')});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"],a[href^="/#"]');if(!a||!snap)return;const el=document.getElementById(a.hash.slice(1));if(!el)return;e.preventDefault();const n=el.dataset.scene||'hero',i=stopOf(n);history.pushState(null,'',a.hash);go(i,Math.abs(i-here)>4);});
 addEventListener('scroll',()=>{if(!stops.length)return;if(!snap)return look();const i=nearest();if(i!==here)enter(i)},{passive:true});
 // without the snap: a section plays once, all of it, when it comes into view
 const played=new Set,look=()=>sections.forEach(e=>{const r=e.getBoundingClientRect(),n=name(e);if(r.top<innerHeight*.6&&r.bottom>innerHeight*.4){nav.dataset.tone='dark';if(moves&&!played.has(n)){played.add(n);if(T[n])T[n].play(0);else if(n!=='night'||!touched)step(n,n==='night'?1:0,true)}}});
@@ -204,8 +200,8 @@ const shape=()=>{const at=stops[here];snap=moves&&innerHeight>=(phone.matches?52
   draw();measure();if(!snap){here=-1;played.clear();look();return}
   const i=at?Math.max(0,stopOf(at.n,Math.min(at.k,(stops.find(q=>q.n===at.n)?.of||1)-1))):-1;if(i>=0&&at.n!=='foot')scrollTo({top:stops[i].y,behavior:'instant'});here=-1;enter(nearest())};
 let w0=innerWidth,h0=innerHeight,later;
-// a phone's address bar comes and goes: that is not a new shape
-addEventListener('resize',()=>{const small=innerWidth===w0&&phone.matches&&Math.abs(innerHeight-h0)<130;if(small)return;clearTimeout(later);later=setTimeout(()=>{w0=innerWidth;h0=innerHeight;shape()},160)});
+// a phone's address bar and its keyboard come and go: that is not a new shape
+addEventListener('resize',()=>{const small=innerWidth===w0&&phone.matches&&(Math.abs(innerHeight-h0)<130||document.activeElement?.matches('input'));if(small)return;clearTimeout(later);later=setTimeout(()=>{w0=innerWidth;h0=innerHeight;shape()},160)});
 (document.fonts?.ready??Promise.resolve()).then(()=>{shape();const el=location.hash&&document.getElementById(location.hash.slice(1));if(el&&snap&&el.dataset.scene)go(stopOf(el.dataset.scene),true)});
 addEventListener('load',()=>{if(stops.length){level();measure()}});
 $('.next').addEventListener('click',()=>snap?by(1):$('#ask').scrollIntoView());

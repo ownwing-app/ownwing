@@ -88,6 +88,10 @@ const canonical = new URL(path, Astro.site);
       <p>Free and open source under the MIT License. It runs on your machine.</p>
     </footer>
     <script>
+      // the phone's menu closes when you go somewhere, touch the page or press Escape
+      const menu = document.querySelector<HTMLDetailsElement>(".nav .menu")!;
+      document.addEventListener("click", (e) => { const t = e.target as Element; if (menu.open && (!menu.contains(t) || t.closest("nav a"))) menu.open = false; });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary")!.focus(); } });
       // a command copies itself
       document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) =>
         b.addEventListener("click", async () => {
