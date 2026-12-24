@@ -52,9 +52,8 @@ By hand, for one app (leave `--app pomodoro` out for all of them), here Italian 
    tools/scripts/i18n/i18n apply it --app pomodoro < todo-it.tsv
    ```
 
-4. Check, then build the apps with it: `tools/scripts/i18n/i18n check`, then `./ownwing up --build`. For an
-   extension, run `./ownwing ext remove <id>` and `./ownwing ext add <id>` too (its data stays), so OwnWing reads the
-   languages its manifest now lists. The phones get their own words with the next build of the app.
+4. Check, then build the apps with it: `tools/scripts/i18n/i18n check`, then `./ownwing up --build` (OwnWing reads the
+   languages an extension's manifest now lists, too). The phones get their own words with the next build of the app.
 
 Until December 2026 OwnWing came in 53 languages. Their translations are still in its git history, so an agent
 asked for one of them starts from there and has little left to translate.

@@ -201,6 +201,28 @@ for _ in 1 2 3; do run ext update gitapp --yes >/dev/null; done
 if out=$(run ext add "$GA" --yes); then fail "gitapp was added twice"; fi
 
 mkdir -p "$W/bin"
+step "a changed icon or manifest reaches a running OwnWing on every up, with no Caddy (your own proxy): once, then nothing"
+# a docker that says OwnWing runs and Caddy doesn't, and records what it was asked to do
+cat > "$W/bin/docker" <<SH
+#!/bin/bash
+case "\$*" in
+  *"ps -q id") echo running ;;
+  *"ps -q"*|*" ps -a "*) ;;
+  *" config"*|"compose version"*) exec "$(command -v docker)" "\$@" ;;
+  *"rm -sf id") echo restarted >> "$W/docker.log" ;;
+esac
+SH
+chmod +x "$W/bin/docker"
+mkdir -p users data/secrets/id; echo key > data/secrets/id/signing_key; sed -i.bak '/^OWNWING_ID_PUBLIC_KEY=/d;/^OWNWING_PROXY_/d' .env; rm .env.bak
+printf 'OWNWING_ID_PUBLIC_KEY=x\nOWNWING_PROXY_NETWORK=proxy\nOWNWING_PROXY_HOST=proxy\n' >> .env
+up() { : > "$W/docker.log"; PATH=$W/bin:$PATH OWNWING_WAIT=2 run up || true; }
+up >/dev/null
+echo '<svg/>' > extensions/ownapp/icon.svg
+out=$(up); has "$out" "ownapp: its manifest or icon changed"; [ "$(cat "$W/docker.log")" = restarted ] || fail "OwnWing wasn't restarted to read it"
+cmp -s extensions/ownapp/icon.svg data/id/extensions/ownapp/icon.svg || fail "the new icon didn't reach OwnWing"
+out=$(up); hasnt "$out" "icon changed"; [ ! -s "$W/docker.log" ] || fail "OwnWing was restarted for nothing"
+rm "$W/bin/docker"
+
 cat > "$W/bin/gh" <<SH
 #!/bin/bash
 echo "gh \$*" >> "$W/gh.log"

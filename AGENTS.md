@@ -191,8 +191,8 @@ script finds extensions in `extensions/*/` (an extension's simulator ports: its 
   by `./ownwing`. The Xcode project comes from `clients/ios/project.yml`.
 - **A new `.env.example` variable** gets a row in `docs/configuration.md`, in the same order
   (`tools/scripts/agent/config-docs.py`, in the `stack` check).
-- **A changed extension manifest or icon** needs `./ownwing ext remove <id>` and `ext add` again
-  (`up` doesn't refresh them; the data stays).
+- **A changed extension manifest or icon** reaches an install with its next `./ownwing up` or `update`, which
+  hands it to OwnWing again and restarts it (`ext_send_changed`).
 - **Never `git stash`, `git checkout` or `git reset` a shared working tree**: other agents keep
   uncommitted work there. Separate work goes in a worktree under `.claude/worktrees/`, and runs
   that worktree's own `tools/scripts/agent/*`.

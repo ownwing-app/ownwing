@@ -124,6 +124,8 @@ trap '[ -z "$CLEANUP" ] || rm -rf "$CLEANUP"' EXIT
 # --- docker ---------------------------------------------------------------------------------------
 
 dc() { docker compose "$@"; }
+# whether this install is up: OwnWing itself, which every one runs (Caddy isn't there behind your own proxy)
+running() { [ -n "$(dc ps -q id 2>/dev/null)" ]; }
 
 need_docker() {
   command -v docker >/dev/null 2>&1 || die "Docker isn't installed: https://docs.docker.com/get-docker/ (Docker Desktop on a Mac)."
@@ -522,12 +524,12 @@ cmd_up() {
   { [ -s "$ID_SECRETS/signing_key" ] || sealed "$ID_SECRETS"; } && [ -n "$(env_get OWNWING_ID_PUBLIC_KEY)" ] || die "the secrets aren't made yet: run ./ownwing init."
   make_service_keys
   proxy_host_check || true
-  [ -z "$(ext_dirs)" ] || { need_jq; write_ext_file $(ext_dirs); write_ext_sites; }
+  [ -z "$(ext_dirs)" ] || { need_jq; write_ext_file $(ext_dirs); write_ext_sites; ext_send_changed; }
   base_images "$build"
   local caddy_was_up=
   [ -z "$(dc ps -q caddy 2>/dev/null)" ] || caddy_was_up=1
-  # OwnWing reads the extensions' manifests only as it starts: after ext add/remove, a new one
-  if [ -n "${RELOAD_ID:-}" ] && [ -n "$(dc ps -q id 2>/dev/null)" ]; then
+  # OwnWing reads the extensions' manifests only as it starts: after ext add/remove or a changed one, a new one
+  if [ -n "${RELOAD_ID:-}" ] && running; then
     say "restarting OwnWing so it reads the extensions' manifests"
     dc rm -sf id >/dev/null 2>&1
   fi
@@ -1247,11 +1249,9 @@ ext_review() { # ext_review <old dir> <new dir>
   [ "$a" = "$b" ] || printf '  roles and settings (before): %s\n  roles and settings (now):    %s\n' "$a" "$b"
 }
 
-# the new code is in place: hand its manifest to OwnWing again and rebuild
-ext_refresh() { # ext_refresh <extensions/folder> <id>
-  ext_send_manifest "$2" "$ROOT/$1" || die "couldn't put $2's manifest in OwnWing's folder $ID_DATA."
-  write_ext_file $(ext_dirs); sync_env; write_ext_sites
-  if [ -n "$(dc ps -q caddy 2>/dev/null)" ]; then RELOAD_ID=1 cmd_up --build; else say "start it: ./ownwing up --build"; fi
+# the new code is in place: rebuild (up hands OwnWing its manifest and icon again)
+ext_refresh() {
+  if running; then cmd_up --build; else ext_send_changed; say "start it: ./ownwing up --build"; fi
 }
 
 ext_update() {
@@ -1341,7 +1341,7 @@ ext_update_community() { # ext_update_community <dir> <force> <yes>
   rm -rf "$dir"; mv "$tmp/new" "$dir"; rm -rf "$tmp"; CLEANUP=
   community_record "$dir" "$id" "$nrepo" "$nref" "$npath"
   good "$id is now at ${nref:0:7} ($dir)"
-  if ext_added "$id"; then ext_refresh "$dir" "$id"; fi
+  if ext_added "$id"; then ext_refresh; fi
 }
 
 ext_update_git() { # ext_update_git <dir> <force> <yes>
@@ -1371,7 +1371,7 @@ ext_update_git() { # ext_update_git <dir> <force> <yes>
   if [ -n "$force" ]; then git -C "$dir" reset -q --hard "$up"
   else git -C "$dir" merge -q --ff-only "$up" || { warn "$id has commits of its own: merge by hand in $dir."; return 1; }; fi
   good "$id is now at ${up:0:7} ($dir)"
-  if ext_added "$(jq -r .id "$dir/ownwing-extension.json")"; then ext_refresh "$dir" "$(jq -r .id "$dir/ownwing-extension.json")"; fi
+  if ext_added "$(jq -r .id "$dir/ownwing-extension.json")"; then ext_refresh; fi
 }
 
 # an SPDX id read from a LICENSE file (the common ones; nothing when unsure)
@@ -1716,19 +1716,43 @@ ext_add() {
     || { write_ext_file $before; sync_env; die "couldn't put $id's manifest in OwnWing's folder $ID_DATA."; }
   write_ext_sites
   good "added $id: compose.extensions.yaml, data/caddy/sites/ext-$id.caddy, data/id/extensions/$id/"
-  if [ -n "$(dc ps -q caddy 2>/dev/null)" ]; then RELOAD_ID=1 cmd_up; else say "start it: ./ownwing up"; fi
+  if running; then RELOAD_ID=1 cmd_up; else say "start it: ./ownwing up"; fi
 }
 
 # OwnWing reads the manifest (and its icon) from data/id/extensions/<id>/: sent as a tar on
 # stdin (OwnWing's container may not be allowed to read the extension's folder)
 ext_send_manifest() { # ext_send_manifest <id> <absolute folder>
-  local id=$1 dir=$2 icon
-  icon=$(jq -r '.launcher.icon // empty' "$dir/ownwing-extension.json")
-  [ -n "$icon" ] && [ -f "$dir/$icon" ] || icon=
-  set -- ownwing-extension.json ${icon:+"$icon"}
-  [ -f "$dir/icon.svg" ] && [ "$icon" != icon.svg ] && set -- "$@" icon.svg
+  local id=$1 dir=$2 f files=()
+  while IFS= read -r f; do files+=("$f"); done < <(ext_manifest_files "$dir")
   # shellcheck disable=SC2016 # $D and $ID are id_data_sh's
-  ( cd "$dir" && tar -cf - "$@" ) | ID=$id id_data_sh 'rm -rf "$D/extensions/$ID" && mkdir -p "$D/extensions/$ID" && tar -C "$D/extensions/$ID" -xf -'
+  ( cd "$dir" && tar -cf - "${files[@]}" ) | ID=$id id_data_sh 'rm -rf "$D/extensions/$ID" && mkdir -p "$D/extensions/$ID" && tar -C "$D/extensions/$ID" -xf -'
+}
+
+# the files OwnWing reads of an extension, one a line: its manifest and its icon
+ext_manifest_files() { # ext_manifest_files <folder>
+  local icon
+  icon=$(jq -r '.launcher.icon // empty' "$1/ownwing-extension.json")
+  [ -n "$icon" ] && [ -f "$1/$icon" ] || icon=
+  printf '%s\n' ownwing-extension.json ${icon:+"$icon"}
+  if [ -f "$1/icon.svg" ] && [ "$icon" != icon.svg ]; then echo icon.svg; fi
+}
+
+# Every up: an extension whose manifest or icon isn't the one OwnWing has (an update moved it, its owner
+# edited it) is sent again, and OwnWing restarts to read it
+ext_send_changed() {
+  local have id dir f sum
+  # shellcheck disable=SC2016
+  have=$(id_data_sh 'cd "$D/extensions" 2>/dev/null || exit 0; find . -type f -exec cksum {} +' < /dev/null) || have=
+  for id in $(ext_ids); do
+    dir=$ROOT/$(ext_dir "$id")
+    while IFS= read -r f; do
+      sum=$(cksum < "$dir/$f")
+      ! has_line "$sum ./$id/$f" "$have" || continue
+      ext_send_manifest "$id" "$dir" || { warn "couldn't put $id's manifest in OwnWing's folder $ID_DATA: it keeps the one it has."; break; }
+      say "$id: its manifest or icon changed, OwnWing has the new one"
+      RELOAD_ID=1; break
+    done < <(ext_manifest_files "$dir")
+  done
 }
 
 # id_data_sh <sh>: runs <sh> with $D = OwnWing's folder, the variable ID passed on and stdin
@@ -1761,7 +1785,7 @@ ext_remove() {
   ID=$id id_data_sh 'rm -rf "$D/extensions/$ID"' < /dev/null || warn "$id's manifest stays in $ID_DATA/extensions/$id: remove it by hand."
   good "removed $id from the stack"
   # OwnWing forgets its address and manifest (a new start), Caddy its site
-  if [ -n "$(dc ps -q caddy 2>/dev/null)" ]; then RELOAD_ID=1 cmd_up; fi
+  if running; then RELOAD_ID=1 cmd_up; fi
   printf '  %sIts code stays in %s and its data in %s; delete them yourself if you want them gone.%s\n' "$D" "$dir" "$DATA/extensions/$id" "$N"
   printf '  %sOwnWing keeps its application until you remove it in OwnWing › Apps.%s\n' "$D" "$N"
 }

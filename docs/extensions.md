@@ -406,9 +406,8 @@ the way the iPhone does (a throwaway key, trusted by nothing but your own dev se
 (set them in `.env`), asks before going on (`--yes` skips the question once you've read it, for a
 script), adds it to the stack, and restarts OwnWing if the stack is running so it registers the
 app (otherwise `./ownwing up` does). Open `https://pomodoro.<domain>`, or tap Pomodoro in
-the launcher. Later: `./ownwing ext list`, `ext remove pomodoro`; new code is `./ownwing up --build`;
-a changed manifest or icon needs `ext remove` and `ext add` again (its data stays), because
-`ext add` is what hands them to OwnWing. A manifest that breaks the schema is skipped by
+the launcher. Later: `./ownwing ext list`, `ext remove pomodoro`; new code is `./ownwing up --build`,
+which also hands OwnWing a changed manifest or icon. A manifest that breaks the schema is skipped by
 OwnWing with only a line in its log, so run `ext check` first.
 
 **Backups.** `./ownwing backup` saves every extension's data folder,

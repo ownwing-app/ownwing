@@ -86,9 +86,8 @@ folders Docker creates for it belong to root.
 - On a non-443 port, sites behind the outpost (`ownwing_protect`) still get a callback address
   without the port: `apps/auth/server/src/outpost.rs` builds `https://{host}` from the Host header
   minus its port.
-- An extension's manifest and icon reach OwnWing only through `ext add` (copied to
-  `data/id/extensions/<id>/`); `up` doesn't refresh them, so a changed manifest needs `ext remove`
-  and `ext add` again.
+- OwnWing reads a copy of each extension's manifest and icon (`data/id/extensions/<id>/`), only as it starts:
+  every `up` compares the copy (`ext_send_changed`), sends what changed and restarts `id`.
 - Photos runs without its models unless `PHOTOS_MODELS` holds them (no search, faces, places, map).
 - Caddy's generated site for an extension routes only its manifest's `service`: an extension
   with more paths behind other containers (sidecars behind its own `forward_auth` check) needs

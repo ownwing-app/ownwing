@@ -125,7 +125,7 @@ size cap and a type check by the file's first bytes (not its name); serve them o
 through the app (`Content-Type` from that check, `X-Content-Type-Options: nosniff`, never from a
 public folder). The phone uploads with `client.raw` and a multipart body and loads images through
 the module's signed-in client, not a plain URL. Photos does all of this at scale (`apps/photos`
-`fileops.rs`, `media.rs`): read it for patterns, don't copy its catalogue. A changed manifest or icon needs `ext remove <id>` and `ext add`.
+`fileops.rs`, `media.rs`): read it for patterns, don't copy its catalogue. A changed manifest or icon reaches the install with `./ownwing up`.
 The generator itself is tested by the `ext-new` checks area (`tools/scripts/agent/test-ext-new.sh`).
 
 ## Don'ts
