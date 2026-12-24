@@ -531,7 +531,7 @@ async fn same_app(State(gw): St, req: Request, next: axum::middleware::Next) -> 
 /// What a signed-out browser may load: the app shell's own files (from the owner's library, the
 /// same for everyone). Every other page a signed-out browser opens gets the shell itself.
 fn shell_path(path: &str) -> bool {
-    let file = matches!(path, "/" | "/index.html" | "/manifest.webmanifest" | "/sw.js" | "/favicon.ico") || path.starts_with("/assets/") || path.starts_with("/icons/");
+    let file = matches!(path, "/" | "/index.html" | "/manifest.webmanifest" | "/sw.js" | "/favicon.ico") || path.starts_with("/assets/") || path.starts_with("/icons/") || path.starts_with("/flock/");
     file && !path.split('/').any(|s| s == ".." || s == ".")
 }
 
@@ -1410,11 +1410,11 @@ pub(crate) mod tests {
         fake_library(o.clone(), "owner").await;
         gw.fixed.insert("owner".into(), o);
         let gw = Arc::new(gw);
-        for (path, what) in [("/", "/"), ("/index.html", "/index.html"), ("/assets/app-1.js", "/assets/app-1.js"), ("/icons/192.png", "/icons/192.png"), ("/sw.js", "/sw.js"), ("/manifest.webmanifest", "/manifest.webmanifest")] {
+        for (path, what) in [("/", "/"), ("/index.html", "/index.html"), ("/assets/app-1.js", "/assets/app-1.js"), ("/icons/192.png", "/icons/192.png"), ("/flock/offline.svg", "/flock/offline.svg"), ("/sw.js", "/sw.js"), ("/manifest.webmanifest", "/manifest.webmanifest")] {
             assert_eq!(call(&gw, "GET", path, None, None).await.1, json!(format!("shell from owner: {what}")), "{path}");
         }
         // any other page gets the shell itself; the library never sees the path
-        for path in ["/library", "/s/abc", "/albums/3", "/full/1", "/original/1", "/video/1", "/assets/../api/settings", "/robots.txt"] {
+        for path in ["/library", "/s/abc", "/albums/3", "/full/1", "/original/1", "/video/1", "/assets/../api/settings", "/flock/../api/settings", "/robots.txt"] {
             assert_eq!(call(&gw, "GET", path, None, None).await.1, json!("shell from owner: /"), "{path}");
         }
         // the server's own paths, and anything but reading, need a session

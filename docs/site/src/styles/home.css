@@ -66,7 +66,7 @@ input{flex:1 1 180px;min-height:52px;padding:0 22px;border:0;border-radius:99px;
 .moves section:not(.on) *{animation-play-state:paused!important}
 .moves .drift{animation:drift 16s ease-in-out infinite alternate}.moves .d2{animation-duration:23s;animation-direction:alternate-reverse}.moves .d3{animation-duration:19s}
 .moves .smoke{animation:smoke 4.5s linear infinite}.moves .s1{animation-delay:1.5s}.moves .s2{animation-delay:3s}
-.moves .eye{animation:blink 5.3s infinite}.moves .hop .eye,.moves .luna .eye{animation-delay:1.7s}
+.moves .eye{transform-box:fill-box;transform-origin:center;animation:blink 5.3s infinite}.moves .hop .eye,.moves .luna .eye{animation-delay:1.7s}
 .moves .hop{animation:hop 3.4s var(--out) infinite}.moves .h2{animation-delay:.5s}.moves .h3{animation-delay:.9s}
 .moves .perched .tail,.moves .bill .tail{animation:wag 2.8s ease-in-out infinite alternate}
 .moves .arriving .wing,.moves .postie .wing,.moves .cross .wing{animation:flap .34s ease-in-out infinite alternate}
