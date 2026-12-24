@@ -27,15 +27,17 @@ bed *= 10 ** (-3 / 20)
 
 # (effect, bar, dB) ; db is the effect's peak against full scale
 CUES = [("whoosh-short", 2.75, -23), ("click", 3.04, -12), ("whoosh-short", 3.86, -18), ("impact-bass-1", 4.0, -9), ("whoosh", 4.03, -17), ("whoosh-short", 4.68, -20),
-        ("whoosh", 6.22, -15), ("click", 7.98, -9), ("whoosh-short", 8.06, -17), ("whoosh", 9.78, -18), ("whoosh-short", 11.05, -19), ("whoosh-short", 11.2, -21),
-        ("whoosh-short", 12.38, -19), ("pop", 12.63, -14), ("pop", 12.9, -18), ("click", 14.2, -9), ("whoosh", 14.42, -18), ("whoosh-short", 15.05, -20),
-        ("pop", 15.64, -15), ("whoosh-short", 15.86, -20), ("click-soft", 16.02, -8), ("chime", 16.2, -19), ("whoosh-short", 17.42, -19), ("pop", 17.65, -18),
+        ("whoosh", 6.22, -15), ("click", 7.98, -9), ("whoosh-short", 8.06, -17), ("whoosh", 9.33, -18), ("whoosh-short", 10.33, -19),
+        ("pop", 10.54, -14), ("pop", 10.76, -18), ("click", 11.88, -9), ("whoosh", 12.12, -18), ("whoosh-short", 12.42, -21), ("whoosh-short", 12.86, -22), ("chime", 12.97, -19),
+        ("click", 14.36, -9), ("whoosh", 14.48, -18), ("pop", 14.88, -15), ("whoosh-short", 15.08, -20), ("click-soft", 15.24, -8), ("chime", 15.29, -20),
+        ("click", 16.38, -9), ("whoosh", 16.5, -18), ("pop", 16.76, -15), ("pop", 16.845, -14), ("pop", 16.93, -13), ("pop", 17.015, -12), ("chime", 17.05, -20), ("whoosh-short", 17.56, -19),
         ("click", 18.92, -9), ("whoosh-short", 19.08, -18), ("pop", 19.66, -13), ("impact-bass-1", 20.0, -13), ("whoosh", 20.05, -17), ("whoosh-short", 21.08, -19), ("whoosh-short", 21.2, -21),
         ("whoosh-short", 22.06, -18), ("whoosh-short", 22.28, -19), ("pop", 22.5, -12), ("whoosh", 23.74, -15), ("whoosh-short", 24.14, -20),
         ("click-soft", 24.5, -10), ("click-soft", 24.75, -10), ("click-soft", 25.0, -10), ("pop", 25.52, -14)]
-CUES += [("pop", 6.42 + (i * 0.055 + 0.08) / BAR, -22 + (i % 2)) for i in range(7)] + [("pop", 8.2 + i * 0.075, -24) for i in range(6)] + [("pop", 9.82 + i * 0.075, -25) for i in range(5)]
+CUES += [("pop", 6.42 + (i * 0.055 + 0.08) / BAR, -22 + (i % 2)) for i in range(7)] + [("pop", 8.2 + i * 0.075, -24) for i in range(6)] + [("pop", 9.38 + i * 0.075, -25) for i in range(5)]
 # every sentence that is typed, key by key: (words, from, to)
-for text, a, z in [("re do your photos live?", 0.04, 0.74), ("x" * 7, 1.4, 1.54), ("On somebody else's computer.", 1.6, 2.28), ("your own", 3.12, 3.4), ("Move the design review to Friday", 13.02, 13.9), ("Build me a focus timer", 17.95, 18.62)]:
+for text, a, z in [("re did I put that?", 0.04, 0.74), ("x" * 7, 1.4, 1.54), ("Look in somebody else's cloud.", 1.6, 2.28), ("Ask your own", 3.1, 3.42), ("What size are the kitchen shelves?", 10.9, 11.62), ("Move the design review to Friday", 13.72, 14.26),
+                   ("Make reminders from my meeting notes", 15.74, 16.28), ("Build me a focus timer", 17.98, 18.62)]:
     CUES += [("key-press", a + (i + 1) * (z - a) / len(text), -21 - 2 * (i * 7 % 3)) for i, c in enumerate(text) if c != " "]
 fx = np.zeros((n, 2)); got = {}
 for name, bar, db in CUES:

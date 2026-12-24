@@ -9,11 +9,10 @@ const copy = (from, to) => { mkdirSync(film + to.replace(/[^/]+$/, ""), { recurs
 copy(`${brand}ownwing-logo.svg`, "assets/brand/ownwing-logo.svg");
 for (const f of ["gabarito", "geist", "geist-mono"]) copy(`${launch}gallery/fonts/${f}-latin-wght-normal.woff2`, `assets/fonts/${f}.woff2`);
 cpSync(film + "screens", film + "assets/shots", { recursive: true });
-copy(`${launch}gallery/shots/and-calendar.webp`, "assets/shots/calendar-android.webp");
 for (const id of ["pomodoro"]) copy(`${film}../../../extensions/${id}/icon.svg`, `assets/brand/${id}.svg`);
 
 // how wide each line is after every letter, at 100 px
-const title = ["Where do your photos live?", "On ", "somebody else’s", "your own", " computer.", "Every ", "photo", "file", "device"], text = ["Move the design review to Friday", "Build me a focus timer", "Done. Friday at 10:00"];
+const title = ["Where did I put that?", "Look in somebody else’s", "Ask your own", " cloud.", "Every ", "photo", "file"], text = ["What size are the kitchen shelves?", "Move the design review to Friday", "Make reminders from my meeting notes", "Build me a focus timer"];
 const face = (n, f) => `@font-face{font-family:${n};src:url(data:font/woff2;base64,${readFileSync(`${film}assets/fonts/${f}.woff2`).toString("base64")});font-weight:100 900}`;
 const b = await chromium.launch({ ...(process.env.CHROME ? { executablePath: process.env.CHROME } : {}) }), p = await b.newPage();
 await p.setContent(`<style>${face("G", "gabarito")}${face("S", "geist")}span{white-space:pre;position:absolute}.g{font:800 100px/1 G;letter-spacing:-.035em}.s{font:600 100px/1 S;letter-spacing:-.03em}</style>${title.map((w) => `<span class="g">${w}</span>`).join("")}${text.map((w) => `<span class="s">${w}</span>`).join("")}`);

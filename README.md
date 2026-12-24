@@ -8,8 +8,9 @@
 <h3 align="center">Your agentic private cloud</h3>
 
 <p align="center">
-  Photos, files, calendar, reminders, contacts and notes on your own server.<br>
-  Your coding agent sets it up and builds the apps your family needs. Your AI agents use it.
+  Photos, files, calendar, reminders, contacts and notes on your own server, all open source.<br>
+  <b>Stop looking, just ask:</b> your AI agent finds the note, moves the meeting, writes the list.<br>
+  <b>Missing an app? Describe it:</b> your coding agent builds it into your cloud.
 </p>
 
 <p align="center">
@@ -45,6 +46,24 @@ sync, a phone app. The idea took a weekend; the plumbing took a month.
 So I built the thing underneath. **OwnWing does the plumbing once**, so you (and your coding agent)
 only build the app. It started as my family's setup; it's open source now so we can all make useful
 little apps for our homes instead of fighting setup.
+
+## Stop looking, just ask
+
+You shouldn't have to remember which folder, which album or which list. Connect the AI agent you
+already use, and ask:
+
+> *"What size are the kitchen shelves?"* · *"Move the design review to Friday."* · *"Make reminders from my meeting notes."*
+
+It finds, moves and writes in your own apps, through OwnWing's **MCP gateway** and the same rules and
+audit log as the apps. You sign in once and choose, app by app, what the agent may read or change;
+the Vault and locked notes are never reachable.
+
+```bash
+claude mcp add --transport http ownwing https://mcp.<your domain>/mcp
+```
+
+Your data stays on your server. What the agent reads goes to the model it runs on, so pick one you
+trust, or one that runs at home. Guide: [docs/mcp.md](docs/mcp.md).
 
 ## What you get
 
@@ -100,15 +119,15 @@ Needs Docker with Compose 2.24+, `bash` and `git`, about 10 GB of disk, and port
 `./ownwing doctor` checks it all. Full guide: [docs/install.md](docs/install.md).
 </details>
 
-## Build the apps your family needs
+## Missing an app? Describe it
 
-The core apps are a start. Describe what's missing, and your coding agent builds it as an OwnWing
-**extension**:
+The core apps are a start. Say what's missing in your own words, and your coding agent builds it as an
+OwnWing **extension**:
 
 > *"A recipes app for our family."* · *"A chores board for the kids."* · *"A tracker for our car's maintenance."*
 
-Sign-in, roles, storage and backups are already there, and the screens are described as data, so the
-new app shows up natively on the web, the iPhone and Android without writing a phone app.
+Sign-in, roles, storage and backups are already there, so the agent only builds the part that's yours.
+The screens are described as data, so the new app shows up natively on the web, the iPhone and Android without writing a phone app.
 
 ```bash
 ./ownwing ext new recipes        # starts from Pomodoro, the example extension
@@ -116,18 +135,6 @@ new app shows up natively on the web, the iPhone and Android without writing a p
 ```
 
 Guide: [docs/extensions.md](docs/extensions.md).
-
-## Let your AI agents use it
-
-OwnWing has an **MCP gateway**: connect Claude Code (or any MCP client), sign in with OwnWing, and
-choose app by app what the agent may read or change. Then ask about your photos, files, calendar and
-notes from the agent, through the same rules and audit log as the apps.
-
-```bash
-claude mcp add --transport http ownwing https://mcp.<your domain>/mcp
-```
-
-Guide: [docs/mcp.md](docs/mcp.md).
 
 ## On your devices
 

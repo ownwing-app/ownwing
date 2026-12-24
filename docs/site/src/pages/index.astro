@@ -1,5 +1,5 @@
 ---
-// ownwing.app's home: the page is a moving day, ten sections. You arrive at a house, see why you'd leave the
+// ownwing.app's home: the page is a moving day, eleven sections. You arrive at a house, ask it something, see why you'd leave the
 // old one, move in, find out what holds it up, see every app light a window, add one, share it with the street,
 // sleep well, give everyone a key, and start. Each has one bird, one idea and one movement that shows it.
 // The drawings: src/scripts/scenes.js (from docs/brand/flock); the movement: src/scripts/home.js. With
@@ -9,15 +9,28 @@ import "../styles/home.css";
 import { DISCORD, INTRO, INSTALL, RELEASES } from "../lib/site";
 ---
 
-<Base home title="OwnWing: your agentic private cloud" description="Photos, files, calendar and notes in a house of your own, on the web and in native iPhone and Android apps. Missing an app? Your coding agent builds it. Free and open source.">
+<Base home title="OwnWing: your agentic private cloud" description="Photos, files, calendar and notes on your own server, on the web, iPhone and Android. Stop looking and just ask: your AI agent finds it or does it. Missing an app? Describe it, and your coding agent builds it. Free and open source.">
 <section class="hero" data-scene="hero">
   <h1><span>Your agentic</span> <span>private</span> <span>cloud.</span></h1>
   <div class="art" id="s-hero"></div>
   <div class="copy">
-    <p>Photos, files, calendar and notes in a house of your own. Missing an app? Your coding agent builds it.</p>
+    <p>Everything you keep, on your own server. Ask, and your agent finds it or does it. Missing an app? Describe it, and it gets built. All open source.</p>
     <div class="row"><button type="button" class="cmd" data-copy={INSTALL}><span>{INSTALL}</span><b>Copy</b></button><a class="btn" href={DISCORD}>Join us on Discord</a></div>
     <p class="fine"><a href={INTRO.youtube}>Watch the introduction ({INTRO.length})</a><a href="/docs/install/">An ongoing project: keep it off the internet for now</a></p>
   </div>
+</section>
+
+<section class="ask two" id="ask" data-scene="ask">
+  <div class="copy"><h2>Stop looking. Just ask.</h2><p>Your AI agent finds the note, moves the meeting and writes the list, in the apps on your own server.</p>
+    <p class="asked done"><span>What size are the kitchen shelves?</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i></p>
+    <div class="ideas" role="group" aria-label="Things to ask"><button type="button" aria-pressed="true" data-ask="What size are the kitchen shelves?">Find something</button><button type="button" aria-pressed="false" data-ask="Move the design review to Friday">Move a meeting</button><button type="button" aria-pressed="false" data-ask="Make reminders from my meeting notes">Make a list</button></div>
+    <p class="fine"><span>Use the agent you already have, or a model that runs at home. It sees only the apps you allow. <a href="/docs/mcp/">How it works</a></span></p>
+  </div>
+  <div class="art fetch"><div class="bird" aria-hidden="true"></div><div class="answers">
+    <div class="answer note"><p><img src="/marks/notes.svg" alt="" width="32" height="32">Notes</p><h3>Kitchen</h3><p>Shelves: <mark>82 × 30 cm</mark></p><p>Wood: oiled oak</p></div>
+    <div class="answer cal" hidden><p><img src="/marks/calendar.svg" alt="" width="32" height="32">Calendar</p><h3>Design review</h3><p><s>Thursday, 10:00</s></p><p><b>Friday, 10:00</b></p></div>
+    <div class="answer todo" hidden><p><img src="/marks/reminders.svg" alt="" width="32" height="32">Reminders</p><ul><li>Send Bob the new logo</li><li>Book the room</li><li>Reply to the printer</li><li>Pick three photos</li></ul></div>
+  </div></div>
 </section>
 
 <section class="rent two" data-scene="rent">
@@ -56,7 +69,7 @@ import { DISCORD, INTRO, INSTALL, RELEASES } from "../lib/site";
 </section>
 
 <section class="make two" id="yours" data-scene="make">
-  <div class="copy"><h2>Add the app nobody sells.</h2><p>Describe it to your coding agent. It builds the app; sign-in and storage are already there.</p>
+  <div class="copy"><h2>Missing an app? Describe it.</h2><p>Tell your coding agent what you want, in your own words. Sign-in, storage and backups are already there, so it only builds the part that’s yours.</p>
     <form id="make"><label for="idea">What would you add?</label><div class="row"><input id="idea" maxlength="14" autocomplete="off" placeholder="Chores"><button class="btn blue">Build it</button></div></form>
     <div class="ideas" role="group" aria-label="Ideas"><button type="button">Chores</button><button type="button">Garden log</button><button type="button">Setlists</button><button type="button">Wine cellar</button></div>
     <div class="log" aria-live="polite"><code>$ ./ownwing ext new <span id="slug">chores</span></code><ul><li>Sign-in and roles</li><li>Storage and backups</li><li>Screens on the web, iPhone and Android</li></ul></div>

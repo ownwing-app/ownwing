@@ -14,6 +14,11 @@ Every name, the product's and each app's, is the one in § Names; `names.md` map
 >
 > **Your agentic private cloud.**
 
+Every introduction (the website, the README, a film) says both halves, private and agentic, and then that it grows (owner,
+2026-12-24): **you stop looking and ask** (find a note, move a meeting, write a list), **on your own server, open source**, and
+**a missing app is described to your coding agent**, which builds it. Never claim that nothing leaves the server: what an agent
+reads goes to the model it runs on, which the person chooses, a model at home included.
+
 ## Names
 
 | Thing | Name | Notes |

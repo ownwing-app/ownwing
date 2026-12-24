@@ -5,9 +5,9 @@ and the rules are in `DIRECTION.md`; read it before changing a picture. The narr
 
 ## How it is built
 - One stage (`compositions/stage.html`), drawn whole for any second by `assets/js/film.js`. Times are bars of the music (`B(4)` is
-  the drop): `sentence` types and corrects the opening line, `dive` goes through the mark's door, `lay` and `inside` draw a page and its camera.
+  the drop): `sentence` types and corrects the opening line, `dive` goes through the mark's door, `lay` and `inside` draw a page and its camera, `ASKS` is what is asked for, when it is sent and what comes back.
 - `screens/` holds the product's real screens, 1440×900 at 2x, on made-up data (its photos are CC0:
-  `docs/site/public/shots/credits.txt`). Parts that move are rectangles of a screen, listed in `film.js` (`APPS`, `GRID`, `CARDS`, `THU`, `FRI`): a
+  `docs/site/public/shots/credits.txt`). Parts that move are rectangles of a screen, listed in `film.js` (`APPS`, `GRID`, `CARDS`, `KITCHEN`, `THU`, `NEXT`…): a
   new screenshot needs them measured again. The running time is the one thing drawn over the screens, so that every device shows the same second.
 - `node tools/assets.mjs` copies the screens, the logo and the fonts in (git-ignored copies: change them where they are made) and
   measures the sentences letter by letter into `assets/js/words.js`. Run it after changing a word.

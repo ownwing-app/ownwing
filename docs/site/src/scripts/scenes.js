@@ -56,6 +56,8 @@ const eaves=(W,H,E)=>{const c=W/2,gw=Math.min(W*.27,190),gy=H-8,s=Math.min(1,H/1
  +p(gable(30*s,3),b)+p(`M${r(c-gw+12*s)} ${H-3}L${c} ${r(H*.27)}L${r(c+gw-12*s)} ${H-3}Z`)+at(c,H*.68,size(1.15*s,()=>o(0,0,26,y,5)+o(0,-6,8.5,k)+f('M-4 -4H4L8.5 15H-8.5Z')))+'</svg>'};
 const door=()=>`<svg viewBox="-70 -150 140 156" aria-hidden="true">`+p('M-46 -8V-98A46 46 0 0 1 46 -98V-8Z',k2)+at(-46,-8,p('M0 0V-90A46 46 0 0 1 92 -90V0Z',y)+l('M20 -12V-86A26 26 0 0 1 72 -86V-12',F.y2,4)+o(74,-52,5.5,k),0,'door')+p(F.round4(-64,-11,128,15,5),m)+'</svg>';
 const perch=()=>svg('-270 -470 540 474',F.poses.cheer(),'');
+// Owen by himself, for the page to fly about: his feet on the last line, his beak at the right edge
+const fetch=()=>svg('-222 -404 436 412',F.owen(),'');
 
 // Tap's hammer lands on the frame of the open window. HIT is how far his wing turns to strike it
 const TX=390,TZ=1.4,HIT=52,OPEN=F.spot('open');
@@ -70,5 +72,5 @@ const family=()=>svg('-300 -300 760 310',put(0,0,.8,()=>G('hop h1',F.mabel()))+p
 const gathered=ph=>svg(ph?'0 60 800 330':'0 60 1400 330',(ph?[[120,.4,F.luna,1],[290,.42,()=>F.owen({eye:'happy',open:1}),1],[455,.36,F.mabel,-1],[585,.42,()=>F.chick(0,.42),-1],[700,.38,F.tap,-1]]:[[130,.52,F.bill,1],[415,.5,F.luna,1],[620,.58,()=>F.owen({eye:'happy',open:1}),1],[870,.48,F.mabel,-1],[1010,.5,()=>F.chick(0,.42),-1],[1090,.5,()=>F.chick(0,.34,'happy'),-1],[1275,.5,F.tap,-1]]).map(([x,z,draw,fl])=>at(x,386,G('lands',put(0,0,z,()=>draw(),fl)))).join(''),'The whole flock, side by side');
 const leaving=()=>svg('-330 -450 760 460',put(0,0,.9,()=>F.magnus())+put(330,0,.9,()=>F.box()),'Magnus with his box');
 const feather=()=>svg('-40 -110 80 120',F.petal(b,100));
-return{eaves,door,perch,hero,chimney,rent,moving,plumbing,rooms,tap,fitted,HIT,street,night,family,gathered,GROUND,leaving,key:()=>svg('-6 -114 328 120',F.key()),feather};
+return{eaves,door,perch,fetch,hero,chimney,rent,moving,plumbing,rooms,tap,fitted,HIT,street,night,family,gathered,GROUND,leaving,key:()=>svg('-6 -114 328 120',F.key()),feather};
 })();

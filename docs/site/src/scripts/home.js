@@ -18,11 +18,11 @@ const sheet='<svg viewBox="0 0 48 58" aria-hidden="true"><path d="M4 4H31L44 17V
 $('#wall').innerHTML=`<ul>${FILES.map(f=>`<li><img src="/photos/${f[0]}.webp" alt="" width="320" height="320"></li>`).join('')}</ul><ul class="files">${FILES.map(f=>`<li>${sheet}<span>${f[1]}</span><small>${f[2]}</small></li>`).join('')}</ul>`;
 $('#wall').insertAdjacentHTML('beforeend','<p class="path"><code>/users/alice/Photos/2026/03 Lisbon/</code></p>');
 $$('[data-room]').forEach(e=>e.innerHTML=Scenes.rooms[e.dataset.room]());
-$('#s-make').innerHTML=Scenes.tap();$('#s-night').innerHTML=Scenes.night();$('#s-family').innerHTML=Scenes.family();$('#s-rent').innerHTML=Scenes.rent();
+$('#s-make').innerHTML=Scenes.tap();$('.fetch .bird').innerHTML=Scenes.fetch();$('#s-night').innerHTML=Scenes.night();$('#s-family').innerHTML=Scenes.family();$('#s-rent').innerHTML=Scenes.rent();
 
 /* the paint: one flat colour per section, with a straight edge */
 const scene=n=>$(`[data-scene=${n}]`),hostOf=n=>$('.stick',scene(n))||scene(n),paint={};
-for(const[n,c]of[['hero',BLUE],['rent','#C8CDDC'],['moving',BLUE],['plumbing',PALE],['rooms',BLUE],['make','#FF9A3D'],['street',PALE],['night',GOLD],['start',BLUE]])paint[n]=Paint.on(hostOf(n),c);
+for(const[n,c]of[['hero',BLUE],['ask','#9A7BFF'],['rent','#C8CDDC'],['moving',BLUE],['plumbing',PALE],['rooms',BLUE],['make','#FF9A3D'],['street',PALE],['night',GOLD],['start',BLUE]])paint[n]=Paint.on(hostOf(n),c);
 $$('.night [data-cut]').forEach(paint.night.cut);
 // from a scene's own units to pixels of its section
 const place=(n,x,y)=>{const m=$('#s-'+n+' svg').getScreenCTM(),r=hostOf(n).getBoundingClientRect();return{x:x*m.a+m.e-r.left,y:y*m.d+m.f-r.top,k:m.a}};
@@ -40,7 +40,18 @@ const mid=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)retur
 /* what is on screen */
 const seen=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'0px'});$$('section').forEach(s=>seen.observe(s));
 
-/* 6: Tap builds the app you type */
+/* 2: ask, and Owen flies off and comes back with the answer. The ground takes the colour of the app it came from */
+const asks=$$('[data-ask]'),answers=$$('.answer'),asked=$('.asked span'),fetch=$('.fetch'),ROOM=['#9A7BFF','#FF6152','#2DBE8D'];let asking,round=0;
+const answer=i=>{answers.forEach((e,k)=>{e.hidden=k!==i});paint.ask.color(ROOM[i])};
+const ask=i=>{asking?.kill();asks.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));const q=asks[i].dataset.ask,o={n:0};
+  if(!moves){asked.textContent=q;return answer(i)}
+  asked.textContent='\u00a0';fetch.classList.remove('fly');
+  asking=G.timeline().to(o,{n:q.length,duration:q.length*.024,ease:'none',onUpdate:()=>{asked.textContent=q.slice(0,Math.round(o.n))||'\u00a0'}},.1)
+   .call(()=>fetch.classList.add('fly')).to(fetch,{x:innerWidth*.7,y:-220,rotation:-12,duration:.6,ease:'power2.in'})
+   .call(()=>answer(i)).set(fetch,phone.matches?{x:-innerWidth,y:-60,rotation:8}:{x:-140,y:-scene('ask').offsetHeight,rotation:16}).to(fetch,{x:0,y:0,rotation:0,duration:.9,ease:'power3.out'},'>.05').call(()=>fetch.classList.remove('fly'),null,'>-.25')};
+asks.forEach((b,i)=>b.addEventListener('click',()=>{round=9;$('.answers').setAttribute('aria-live','polite');ask(i)}));
+
+/* 7: Tap builds the app you type */
 const tower=$('#tower'),TINT=['#FF9A3D','#A9C4FF','#EE5596'];let built=0,job;
 const build=name=>{
   job?.progress(1);const tint=TINT[built++%3],big=$('.make .giant'),old=tower.firstElementChild;
@@ -60,9 +71,9 @@ const build=name=>{
 };
 if(moves)G.set('.chips path',{opacity:0});else $('.chips')?.remove();
 $('#make').addEventListener('submit',e=>{e.preventDefault();const i=$('#idea'),v=i.value.trim();build(v||'Chores');i.value=''});
-$$('.ideas button').forEach(b=>b.addEventListener('click',()=>build(b.textContent)));
+$$('.make .ideas button').forEach(b=>b.addEventListener('click',()=>build(b.textContent)));
 
-/* 5: the house, seen from the front. The page builds its walls and windows; the roof is drawn to their width */
+/* 6: the house, seen from the front. The page builds its walls and windows; the roof is drawn to their width */
 const home=$('.home'),all=$$('.home li'),windows=all.filter(e=>Object.keys(NAME).some(n=>e.classList.contains(n)));$('.perch').innerHTML=Scenes.perch();$('.home .door').innerHTML=Scenes.door();
 const roof=()=>{const top=$('.top');top.innerHTML=Scenes.eaves(Math.round(home.clientWidth),top.clientHeight,home.clientWidth<480?12:34)};
 const named=$('.named');named.innerHTML='<b></b>';
@@ -71,7 +82,7 @@ const call=e=>{const k=e&&Object.keys(NAME).find(n=>e.classList.contains(n));pai
 let ready=!moves;windows.forEach(e=>{e.addEventListener('pointerenter',v=>v.pointerType==='mouse'&&ready&&call(e));e.addEventListener('pointerleave',v=>v.pointerType==='mouse'&&ready&&call(null));e.addEventListener('click',v=>v.pointerType!=='mouse'&&ready&&call(e))});
 roof();let wide=innerWidth;addEventListener('resize',()=>{if(innerWidth!==wide){wide=innerWidth;roof();level()}});document.fonts?.ready.then(()=>level());
 
-/* 8: the light. The gold is the lantern's; its edge is the control, and the photos under it show their files */
+/* 9: the light. The gold is the lantern's; its edge is the control, and the photos under it show their files */
 const wall=$('#wall'),pull=$('.pull'),files=$('.files'),glow={f:.5};paint.night.cuts.push({el:files,u:files});
 const lightY=f=>{const r=wall.getBoundingClientRect(),h=files.getBoundingClientRect().height,t=r.top-scene('night').getBoundingClientRect().top;return t+h+34-(h+74)*f};
 const light=(f,snap)=>{glow.f=clamp(f,0,1);const n=Math.round(glow.f*12);paint.night.to(lightY(glow.f),snap||!!drag);if(+pull.getAttribute('aria-valuenow')!==n||!pull.dataset.on){pull.dataset.on=1;pull.setAttribute('aria-valuenow',n);pull.setAttribute('aria-valuetext',`${n} of 12 shown as files`);roll('.count',n);if(drag)navigator.vibrate?.(8)}
@@ -92,6 +103,7 @@ const level=()=>{const art=$('#s-hero');art.style.transform='';if(!phone.matches
   // on a small screen the house gets smaller, so that its chimney stays clear of the bar
   const z=tip.x+left<dock.right+20?clamp((want-dock.height-28)/(g0-tip.y),.6,1):1;art.style.transformOrigin=`100% ${g0.toFixed(1)}px`;art.style.transform=`translateY(${(want-g0).toFixed(1)}px) scale(${z.toFixed(3)})`}paint.night.grip=null;
   for(const n of['hero','rent','moving','plumbing','make','street','start'])paint[n].to(ground(n),true);
+  const b=$('.fetch .bird');paint.ask.to(fetch.offsetTop+b.offsetTop-(b.offsetParent===fetch?0:fetch.offsetTop)+b.offsetHeight-8,true);
   paint.rooms.to(home.getBoundingClientRect().bottom-scene('rooms').getBoundingClientRect().top-12,true);Paint.measure();light(glow.f,true)};
 const draw=()=>{
   ctx?.revert();const ph=phone.matches;
@@ -111,47 +123,50 @@ const draw=()=>{
     }
     G.fromTo('.hero .copy>*',{y:64},{y:0,duration:LAND,ease:land,stagger:.045,delay:1});
 
-    /* 2 */
+    /* 2: the three asks, once each; then it waits for yours */
+    ScrollTrigger.create({trigger:'.ask',start:'top 45%',once:true,onEnter:()=>{const next=()=>{if(round<3){ask(round++);G.delayedCall(5,next)}};next()}});
+
+    /* 3 */
     G.fromTo('.unroll',{y:-560},{y:0,ease:'none',scrollTrigger:scrub('.rent','top 70%','bottom 75%')});
     G.timeline({scrollTrigger:once('.rent'),repeat:-1,repeatDelay:1.6}).fromTo('.rattle',{x:0},{x:5,duration:.06,repeat:9,yoyo:true,stagger:.12,ease:'none'});
     G.fromTo('#s-rent .paper',{rotation:-4},{rotation:4,duration:1.6,repeat:-1,yoyo:true,ease:'sine.inOut',scrollTrigger:{trigger:'.rent',toggleActions:'play pause resume pause'}});
 
-    /* 3 */
+    /* 4 */
     let landed=0;const word=$('.moving .giant'),F6=['photo','file','cal','note','todo','who'],count=()=>{const n=F6.filter((_,i)=>m.time()>=1.98+i*.62).length;if(n!==landed)say(word,n?NAME[F6[(landed=n)-1]]:(landed=0,''))};
     const m=G.timeline({scrollTrigger:scrub('.moving'),onUpdate:count});m.fromTo('.bill',{x:ph?-420:-760},{x:0,duration:1,ease:'power2.out'},0);
     $$('.load').forEach((e,i)=>{const t=1+i*.62;m.fromTo(e,{x:+e.dataset.x},{x:0,duration:1,ease:'none'},t).fromTo(e,{y:+e.dataset.y},{keyframes:[{y:Math.min(+e.dataset.y,0)-(ph?90:190),ease:'power2.out',duration:.5},{y:0,ease:'power2.in',duration:.5}]},t)
       .fromTo(e,{rotation:-40,scale:.55},{rotation:0,scale:1,duration:1,ease:'power1.inOut'},t).fromTo(e,{opacity:0},{opacity:1,duration:.06},t)});
     $$('.cargo').forEach((e,i)=>m.fromTo(e,{opacity:1},{opacity:0,duration:.06},1.05+[3,0,2,1][i]*.62));m.fromTo('.cheer',{x:ph?200:760},{x:0,duration:.7,ease:'power2.out'},4.8).to({},{duration:.7});
 
-    /* 4 */
+    /* 5 */
     const q=G.timeline({scrollTrigger:scrub('.plumbing')}),D=(e,k)=>+e.dataset[k];q.to({},{duration:.35});
     q.fromTo('.brick',{x:(i,e)=>D(e,'x'),y:(i,e)=>D(e,'y'),rotation:(i,e)=>D(e,'r')},{x:0,y:0,rotation:0,duration:1.3,ease:'power2.inOut',stagger:.025},.35)
      .fromTo('.early',{x:(i,e)=>D(e,'x'),y:(i,e)=>D(e,'y')},{x:0,y:0,duration:1.2,ease:'power2.inOut'},.7).fromTo('.bar',{y:70},{y:0,duration:.5,ease:'power2.out'},1.7).fromTo('.bar',{opacity:0},{opacity:1,duration:.05},1.7)
      .to('.swap span:first-child',{opacity:0,y:-14,duration:.3},1.5).fromTo('.swap span:last-child',{opacity:0,y:14},{opacity:1,y:0,duration:.35},1.75)
      .fromTo('.late',{y:-260,opacity:0},{y:0,opacity:1,duration:LAND,stagger:.14,ease:land},2.1).fromTo('.owenland',{x:-900,y:-200},{x:0,y:0,duration:.8,ease:'power2.out'},2.3).to({},{duration:.5});
 
-    /* 5: the roof comes down on the walls, Owen lands on it, and the windows light one by one */
+    /* 6: the roof comes down on the walls, Owen lands on it, and the windows light one by one */
     const j=G.timeline({scrollTrigger:once('.home',ph?'top 45%':'top 58%')});ready=false;say(named,'Home');
     j.fromTo('.top',{y:-90},{y:0,duration:LAND,ease:land},0).fromTo('.perch',{x:-420,y:-190,opacity:0},{x:0,y:0,opacity:1,duration:.8,ease:'power3.out'},.35);
     windows.forEach((e,i)=>{const t=.7+i*.34,c=getComputedStyle(e).getPropertyValue('--c').trim();
       j.fromTo($('.pane',e),{backgroundColor:'#323B78'},{backgroundColor:c,duration:.12,ease:'none'},t).fromTo($('.pane svg',e),{opacity:0,scale:.7},{opacity:1,scale:1,duration:LAND,ease:land},t).call(()=>call(e),null,t+.02)});
     const t=.7+windows.length*.34;j.call(()=>{call(null);ready=true},null,t+.35).fromTo('.home .door .door',{scaleX:1},{scaleX:.32,duration:.6,ease:'power3.inOut'},t+.1).fromTo('.slot .pane',{scale:1},{scale:1.05,duration:.45,repeat:3,yoyo:true,ease:'sine.inOut'},t+.5);
 
-    /* 6 */
+    /* 7 */
     ScrollTrigger.create({trigger:'.make',start:'top 45%',once:true,onEnter:()=>built||build('Chores')});
 
-    /* 7 */
+    /* 8 */
     const B0=ph?430:600,W=ph?960:1860,N=ph?3:5,st=ph?270:330,x0=ph?118:142,w=$$('#s-street .own');G.set(w,{opacity:0});
     const p=G.timeline({scrollTrigger:{trigger:'.street .art',start:'top 72%',toggleActions:'play pause resume reset'},repeat:-1,repeatDelay:3});p.set(w,{opacity:0},0).fromTo('.postie',{x:-160-B0},{x:W-B0,duration:N*1.1,ease:'none'},0).fromTo('.postie',{y:0},{y:-34,duration:.55,repeat:N*2-1,yoyo:true,ease:'sine.inOut'},0);
     w.slice(0,N).forEach((e,i)=>p.fromTo(e,{opacity:0,scale:.6},{opacity:1,scale:1,duration:.5,ease:land},(x0+i*st+(ph?112:134))/(W+160)*N*1.1));p.to({},{duration:2});
 
-    /* 8 */
+    /* 9 */
     if(!touched){light(0,true);ScrollTrigger.create({trigger:'#wall',start:'top 55%',once:true,onEnter:()=>{if(!touched){light(.5)}}})}
 
-    /* 9: the key turns, and the blind over each screen rolls up */
+    /* 10: the key turns, and the blind over each screen rolls up */
     const c=G.timeline({scrollTrigger:once('.devices',ph?'top 70%':'top 60%')});$$('.lock').forEach((e,i)=>{const key=$('.k',e),t=i*.4;c.fromTo(e,{yPercent:0},{yPercent:-101,duration:.8,ease:'power3.inOut'},1.15+t).fromTo(key,{x:-90,rotation:0,opacity:0},{x:0,opacity:1,duration:LAND,ease:land},.2+t).to(key,{rotation:-14,duration:.16,repeat:1,yoyo:true},.85+t)});
 
-    /* 10 */
+    /* 11 */
     const z10=G.timeline({scrollTrigger:once('.start','top 45%')});
     $$('.lands').forEach((e,i)=>z10.fromTo(e,{y:-460,x:i%2?120:-120,opacity:0},{y:0,x:0,opacity:1,duration:.6,ease:'power3.out'},.2+i*.14));
   });

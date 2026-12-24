@@ -1,4 +1,4 @@
-/* ownwing.app's home: ten sections, each on one flat colour, each with one bird and one movement (page story: docs/brand/system/book).
+/* ownwing.app's home: eleven sections, each on one flat colour, each with one bird and one movement (page story: docs/brand/system/book).
    site.css has the frame; src/scripts/home.js moves things. Always by day: the scenes are drawn in ink. */
 body{font:500 18px/1.5 var(--display);--land:cubic-bezier(.34,1.56,.64,1)}
 html{scroll-padding-top:0}
@@ -19,6 +19,14 @@ h1 .under,h2 .under{display:block}.copy.mid>[data-cut]{justify-self:stretch;max-
 .hero{min-height:min(100svh,980px);padding-block:clamp(104px,19svh,200px) 64px;display:grid;grid-template-rows:auto 1fr;overflow:clip;background:var(--sky)}
 h1>span,h1 .under>span{display:block}.hero h1{z-index:2;justify-self:start}.hero .copy{z-index:2;align-self:end;color:#fff;max-width:none;gap:18px;padding-top:36px}.hero .copy>p:not(.fine){max-width:44ch}
 .hero .art{position:absolute;inset:0;z-index:1}.hero .art svg{width:100%;height:100%}.hero .btn{background:#fff;color:#14183D}.hero :focus-visible{outline-color:#fff}
+.ask{background:#fff;padding-bottom:0;overflow:clip}.ask>.copy{padding-bottom:160px}
+.copy>.asked{display:flex;align-items:center;gap:12px;justify-content:space-between;min-height:68px;padding:8px 8px 8px 26px;border-radius:99px;background:var(--mist);max-width:none;line-height:1.25}.asked i{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:99px;background:var(--blue);color:#fff}
+.ask .ideas button{background:var(--mist)}.ask .ideas button[aria-pressed=true]{background:var(--ink);color:#fff}
+/* Owen holds the answer by its corner: the card starts at his beak */
+.fetch{display:grid;grid-template-columns:48% 52%;align-self:end;padding-bottom:110px}.fetch .bird{position:relative;z-index:1;line-height:0}.fetch .bird svg{width:100%;height:auto}
+.answers{display:grid;align-self:start;height:0;margin:36% 0 0 -7%}.answer{grid-area:1/1;display:grid;gap:4px;align-content:start;padding:clamp(16px,1.9vw,26px);border-radius:22px;background:var(--t);font-size:clamp(16px,1.35vw,20px);line-height:1.35;transform:rotate(3deg);transform-origin:0 0}.answer[hidden]{display:none}
+.answer>p:first-child{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;margin-bottom:6px}.answer h3{font-size:clamp(22px,2vw,30px)}.answer mark{background:var(--gold);color:inherit;border-radius:6px;padding:1px 6px}.answer s{color:#4A5180}
+.answer.note{--t:#EDE6FF}.answer.cal{--t:#FEE3E1}.answer.todo{--t:#D8F3E9}.answer ul{display:grid;gap:8px}.answer li{display:flex;gap:10px;align-items:center;font-weight:500}.answer li::before{content:"";flex:none;width:20px;height:20px;border-radius:99px;background:#fff}
 .rent{background:#EDEFF6}.rent .art{align-self:end;max-width:680px}
 .tall{padding:0;height:300svh}.stick{isolation:isolate;position:sticky;top:0;height:100svh;overflow:clip;display:flex;flex-direction:column;padding:clamp(92px,13svh,136px) 0 0}
 .stick .copy{flex:none;padding-inline:var(--gut);gap:14px}.stick h2{font-size:clamp(38px,min(6.2vw,9.4svh),92px)}.moving .giant{top:41%;font-size:min(20vw,40svh)}.stick .art{flex:1;min-height:0;margin-top:12px}.stick .art svg{height:100%}
@@ -69,7 +77,7 @@ input{flex:1 1 180px;min-height:52px;padding:0 22px;border:0;border-radius:99px;
 .moves .eye{transform-box:fill-box;transform-origin:center;animation:blink 5.3s infinite}.moves .hop .eye,.moves .luna .eye{animation-delay:1.7s}
 .moves .hop{animation:hop 3.4s var(--out) infinite}.moves .h2{animation-delay:.5s}.moves .h3{animation-delay:.9s}
 .moves .perched .tail,.moves .bill .tail{animation:wag 2.8s ease-in-out infinite alternate}
-.moves .arriving .wing,.moves .postie .wing,.moves .cross .wing{animation:flap .34s ease-in-out infinite alternate}
+.moves .fly .wing,.moves .arriving .wing,.moves .postie .wing,.moves .cross .wing{animation:flap .34s ease-in-out infinite alternate}
 .moves .sun{animation:sun 9s var(--out) infinite}.moves .cross{animation:cross 9s linear infinite}
 .moves .drop{animation:into 6s var(--out) infinite}.moves .q1{animation-delay:.25s}.moves .q2{animation-delay:.5s}
 .moves .today{animation:today 7.5s steps(1) infinite}
@@ -100,6 +108,6 @@ input{flex:1 1 180px;min-height:52px;padding:0 22px;border:0;border-radius:99px;
 .hero{min-height:0;display:block;padding-block:88px 72px}h1{font-size:min(15.6vw,124px)}.hero .art{position:relative;inset:auto;margin:-6vw calc(var(--gut)*-1) 0}.hero .copy{padding-top:72px}.hero .art svg{height:auto}
 .steps,.get{grid-template-columns:minmax(0,1fr)!important;gap:28px!important}.wall ul{grid-template-columns:repeat(3,minmax(0,1fr))}
 .devices{grid-template-columns:minmax(0,1fr) 27%;gap:12px}.devices .art{width:78%;margin:-10px auto 0}.phone .frame{border-width:4px;border-radius:18px}
-.make>.art{margin-inline:-8px;padding-bottom:calc(21vw + 92px)}.start .art{margin-inline:calc(var(--gut)*-1)}}
+.ask>.copy{padding-bottom:0}.fetch{padding-bottom:136px;grid-template-columns:44% 56%}.answers{margin:30% 0 0 -5%}.make>.art{margin-inline:-8px;padding-bottom:calc(21vw + 92px)}.start .art{margin-inline:calc(var(--gut)*-1)}}
 @media(max-width:560px){.home{margin-inline:4px}.home ul{gap:30px 24px;padding:30px 18px 26px}.home .door>svg{margin-bottom:-32px}.pane{height:112px;padding:9px;margin-bottom:24px;border-width:4px}.pane::after{left:-10px;right:-10px}.home h3{font-size:21px}.home p{font-size:15px}.home small{font-size:14px}.cmd,.hero .btn{width:100%;justify-content:space-between}.hero .btn{justify-content:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
