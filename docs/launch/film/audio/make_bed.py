@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Writes audio/bed.json for product-motion's music_bed.py from the placed narration (assets/js/plan.js):
 "Inspired" from its bar 0 on the film's beat 0, then the track's own ending (its last bars and final hit) joined on a
-bar line so the hit lands 5.5 s before the end, on the logo's wing beat (the last « OwnWing »). Nothing is stretched (120.0 BPM both)."""
+bar line so the hit lands 5.5 s before the end, as the flock stands at the door. Nothing is stretched (120.0 BPM both)."""
 import json, os, re
 here = os.path.dirname(os.path.abspath(__file__))
 plan = json.loads(re.search(r"window\.PLAN = (\{.*\});", open(os.path.join(here, "..", "assets", "js", "plan.js")).read()).group(1))

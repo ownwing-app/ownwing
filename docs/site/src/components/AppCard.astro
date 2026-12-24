@@ -1,13 +1,14 @@
 ---
-// One community app: a card in its own colour, with its logo, name, summary and who made it.
-import { PLATFORMS, roomOf, type CommunityApp } from "../lib/community-apps";
+// One community app: a card in its own colour, with its feature graphic (or its logo), name, summary and who made it.
+import { PLATFORMS, listingOf, roomOf, type CommunityApp } from "../lib/community-apps";
 interface Props { app: CommunityApp }
 const { app } = Astro.props;
+const feature = listingOf(app)?.feature;
 const text = [app.name, app.summary, app.author.name, app.author.github, ...(app.categories ?? [])].join(" ").toLowerCase();
 ---
 
 <li class="card" data-app data-text={text} data-cats={(app.categories ?? []).join(" ")} style={roomOf(app).style}>
-  <span class="logo-tile">{app.icon ? <img src={app.icon} alt="" width="88" height="88" loading="lazy" /> : <b aria-hidden="true">{app.name.charAt(0)}</b>}</span>
+  {feature ? <picture class="feature"><source srcset={feature.dark} media="not all" data-dark /><img src={feature.light} alt="" width="1024" height="500" loading="lazy" decoding="async" /></picture> : <span class="logo-tile">{app.icon ? <img src={app.icon} alt="" width="88" height="88" loading="lazy" /> : <b aria-hidden="true">{app.name.charAt(0)}</b>}</span>}
   <h2><a href={`/apps/${app.id}/`}>{app.name}</a></h2>
   <p>{app.summary}</p>
   <p class="meta">{[app.author.name, app.license, (app.platforms ?? []).map((p) => PLATFORMS[p] ?? p).join(", ")].filter(Boolean).join(" · ")}</p>
@@ -16,6 +17,8 @@ const text = [app.name, app.summary, app.author.name, app.author.github, ...(app
 <style>
   .card { position: relative; display: grid; align-content: start; justify-items: start; gap: 10px; padding: 24px; border-radius: var(--r-sheet); background: var(--room); color: var(--on-room); transition: transform .35s var(--spring); }
   @media (hover: hover) and (pointer: fine) { .card:hover { transform: translateY(-4px); } }
+  /* the graphic is painted in the same colour, so it is the card's own top */
+  .feature { width: calc(100% + 48px); margin: -24px -24px 0; } .feature img { display: block; width: 100%; height: auto; border-radius: var(--r-sheet) var(--r-sheet) 0 0; }
   .logo-tile { display: grid; place-items: center; width: 88px; height: 88px; margin-bottom: 6px; }
   .logo-tile b { display: grid; place-items: center; width: 100%; height: 100%; border: 4px solid #14183D; border-radius: 22px; background: var(--piece); color: #14183D; font: 800 44px/1 var(--display); }
   h2 { font-size: 30px; }

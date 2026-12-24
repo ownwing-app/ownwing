@@ -1,0 +1,34 @@
+<template>
+  <div data-composition-id="build" data-width="1920" data-height="1080">
+    <div class="part"></div>
+    <script>
+      // 5. One more room: the open slot, a sentence, a woodpecker, and the real app on every device
+      Film.part("build", ({ box, tl, $, at, tip, lands, pop, leaves, nod, blink, F }) => {
+        const { svg, put, g, icon, laptop, phone, say } = Film, FLOOR = 900, H = [1140, FLOOR, 1.5], IDEA = "A focus timer, with rounds, breaks and a daily streak";
+        const [sx, sy] = F.spot(3, 1), X = H[0] + H[2] * (sx + 50), Y = H[1] + H[2] * (sy + 62);
+        box.innerHTML = `<div class="flood" style="position:absolute;inset:0"><div class="ground" style="background:var(--sky)"></div>${svg(`<rect y="${FLOOR}" width="1920" height="${1080 - FLOOR}" fill="var(--orange)"/>`)}</div>`
+          + svg(put(...H, () => g("house", F.house())) + `<rect class="open" x="${X - 75}" y="${Y - 93}" width="150" height="187" rx="10" fill="none" stroke="${F.y}" stroke-width="12"/>`
+            + put(1660, FLOOR, 0.98, () => g("tap", F.tap()), -1) + `<g transform="translate(${X} ${Y})">${g("fresh", F.size(H[2], () => F.at(-50, -62, F.tile(3, 1, F.APP.timer) + F.symbol("timer", 50, 72, 0.72))))}</g>`)
+          + say("t1", ["Missing", "an app?"], 110, 110) + say("t2", ["Describe it"], 110, 110)
+          + `<div class="ask" style="position:absolute;left:110px;top:330px;width:640px;height:330px;border:6px solid var(--ink);border-radius:40px;background:#fff;padding:40px 44px;font:500 50px/1.3 Geist;letter-spacing:-.015em"><span class="typed"></span><span class="caret" style="display:inline-block;width:5px;height:54px;background:var(--blue);vertical-align:-10px;margin-left:4px"></span></div>`
+          + `<div class="after" style="position:absolute;inset:0">${svg(`<g transform="translate(${X} ${Y})"><g class="tile"><path d="${F.jig(150, 187.5, { t: -1, l: -1 }, { R: 18, N: 10.5, y: 48 })}" transform="translate(-75 -93)" fill="${F.APP.timer}" stroke="${F.k}" stroke-width="6"/></g></g>`)}`
+          + `<div class="logo-t" style="position:absolute;left:110px;top:110px">${icon("timer", 150)}</div>${say("t3", "Pomodoro", 296, 96, "font-size:172px")}${say("t4", ["One sentence,", "every device"], 110, 420, "font-size:88px")}${laptop("l1", "pomodoro-web.png", 760, 330, 900)}${phone("p1", "pomodoro-ios.png", 1310, 400, 300)}${phone("p2 android", "pomodoro-and.png", 1580, 440, 270)}</div>`;
+        const tB = at("e3", "builds"), tH = at("e3", "right"), a = at("e2", "a"), z = at("e2", "streak", { edge: 1 });
+        gsap.set($(".tile,.fresh"), { svgOrigin: "0 0" });
+        tl.fromTo($(".flood"), { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.5, ease: "power3.inOut" }, 0.02);
+        lands(".house", 0.3, { y: 900 }); lands(".tap", at("e1", "always") - 0.2, { x: -700 }, { duration: 0.8, ease: "power3.out" });
+        tip(".t1", at("e1", "missing"), at("e1", "describe") - 0.5);
+        gsap.set($(".open"), { opacity: 0 }); tl.set($(".open"), { opacity: 1 }, at("e1", "space")).fromTo($(".open"), { scale: 1.5, transformOrigin: "50% 50%" }, { scale: 1, duration: Film.LAND, ease: Film.land }, at("e1", "space")).set($(".open"), { opacity: 0 }, at("e1", "describe"));
+        tip(".t2", at("e1", "describe") - 0.05, tH - 0.3); lands(".ask", at("e1", "describe") - 0.1, { y: 900 });
+        // typed as it is said
+        const typed = $(".typed")[0], n = { v: 0 }; tl.to(n, { v: IDEA.length, duration: z - a, ease: "none", onUpdate: () => (typed.textContent = IDEA.slice(0, Math.round(n.v))) }, a);
+        tl.fromTo($(".tap"), { rotation: 0, svgOrigin: "0 0" }, { rotation: 10, duration: 0.08, repeat: 13, yoyo: true, ease: "power1.inOut", immediateRender: false }, tB - 0.95);
+        gsap.set($(".fresh"), { opacity: 0 }); tl.set($(".fresh"), { opacity: 1 }, tB - 0.4).fromTo($(".fresh"), { x: 420, y: -560, rotation: 60 }, { x: 0, y: 0, rotation: 0, duration: 0.45, ease: "power3.in" }, tB - 0.4).fromTo($(".house"), { x: 0 }, { x: -8, duration: 0.07, repeat: 1, yoyo: true, immediateRender: false }, tB + 0.05).fromTo($(".fresh"), { scale: 1 }, { scale: 1.1, duration: 0.09, repeat: 1, yoyo: true, immediateRender: false }, tB + 0.05);
+        // the new room grows into the page
+        gsap.set($(".tile"), { opacity: 0 }); tl.set($(".tile"), { opacity: 1 }, tH - 0.3).fromTo($(".tile"), { scale: 1 }, { scale: 30, duration: 0.55, ease: "power3.in" }, tH - 0.3);
+        tl.set($(".ask"), { opacity: 0 }, tH + 0.26);
+        const t = tH + 0.28; pop(".logo-t", t); tip(".t3", t); lands(".l1", t + 0.05, { y: 900 }); lands(".p1", at("e3", "every") - 0.25, { y: 900, rotation: 8 }); lands(".p2", at("e3", "every") + 0.02, { y: 900, rotation: 8 }); tip(".t4", at("e3", "every") - 0.05, null);
+      });
+    </script>
+  </div>
+</template>

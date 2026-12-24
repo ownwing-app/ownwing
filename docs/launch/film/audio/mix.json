@@ -10,113 +10,73 @@
   "words": "vo/words.json",
   "order": [
    [
-    "q01",
-    0.5
+    "a1",
+    0.55
    ],
    [
-    "m01",
-    0.25
+    "a2",
+    0.7
    ],
    [
-    "q02",
-    0.3
+    "a3",
+    0.7
    ],
    [
-    "q03",
-    0.25
+    "b1",
+    1.2
    ],
    [
-    "m02",
-    0.25
+    "b2",
+    0.9
    ],
    [
-    "q04",
-    0.25
+    "c1",
+    0.95
    ],
    [
-    "m03",
+    "c2",
+    0.95
+   ],
+   [
+    "c3",
+    0.95
+   ],
+   [
+    "c4",
+    0.95
+   ],
+   [
+    "d1",
+    1.1
+   ],
+   [
+    "d2",
+    0.95
+   ],
+   [
+    "e1",
+    1.1
+   ],
+   [
+    "e2",
+    0.7
+   ],
+   [
+    "e3",
     0.8
    ],
    [
-    "m04",
-    0.3
+    "f1",
+    1.6
    ],
    [
-    "m05",
-    0.35
-   ],
-   [
-    "m06",
-    0.2
-   ],
-   [
-    "m07",
-    0.35
-   ],
-   [
-    "m08",
-    0.2
-   ],
-   [
-    "m09",
-    0.2
-   ],
-   [
-    "m10",
-    0.2
-   ],
-   [
-    "m11",
-    0.35
-   ],
-   [
-    "m12",
-    0.3
-   ],
-   [
-    "m13",
-    0.3
-   ],
-   [
-    "m14",
-    0.3
-   ],
-   [
-    "m15",
-    0.3
-   ],
-   [
-    "m16",
-    0.4
-   ],
-   [
-    "q05",
-    0.25
-   ],
-   [
-    "m17",
-    0.3
-   ],
-   [
-    "m18",
-    0.2
-   ],
-   [
-    "m19",
-    0.4
-   ],
-   [
-    "m20",
-    0.3
-   ],
-   [
-    "m21",
-    0.5
+    "f2",
+    0.85
    ]
   ],
   "min_gap": 0.15,
   "word_offset": 0.0,
-  "tail": 3.4,
+  "tail": 4.4,
   "chain": "highpass=f=70,acompressor=threshold=-26dB:ratio=4:attack=3:release=80:makeup=6dB,alimiter=limit=0.35:attack=2:release=30:level=disabled",
   "anchors": "vo/anchors.json"
  },
@@ -132,11 +92,54 @@
   "curve": [
    [
     0,
-    -5.0
+    -9
+   ],
+   [
+    {
+     "line": "a3",
+     "edge": "at"
+    },
+    -9
+   ],
+   [
+    {
+     "word": [
+      "a3",
+      "locked",
+      1
+     ],
+     "plus": 0,
+     "edge": 0
+    },
+    -13
+   ],
+   [
+    {
+     "word": [
+      "b1",
+      "key",
+      1
+     ],
+     "plus": -0.1,
+     "edge": 0
+    },
+    -13
+   ],
+   [
+    {
+     "word": [
+      "b1",
+      "key",
+      1
+     ],
+     "plus": 0.1,
+     "edge": 0
+    },
+    -5
    ],
    [
     "total",
-    -5.0
+    -5
    ]
   ]
  },
@@ -144,49 +147,264 @@
   "dir": "~/.claude/plugins/cache/hyperframes/hyperframes/0.8.195/skills/media-use/audio/assets/sfx",
   "cues": [
    {
-    "name": "riser",
+    "name": "pop",
     "at": {
      "word": [
-      "m03",
-      "meet",
+      "a1",
+      "photos",
       1
      ],
-     "plus": -0.1
+     "plus": 0,
+     "edge": 0
     },
     "db": -24
    },
    {
-    "name": "whoosh-cinematic",
+    "name": "pop",
     "at": {
      "word": [
-      "m03",
-      "ownwing",
+      "a1",
+      "files",
       1
      ],
-     "plus": -0.05
+     "plus": 0,
+     "edge": 0
     },
-    "db": -20
+    "db": -24
    },
    {
-    "name": "impact-bass-2",
+    "name": "pop",
     "at": {
      "word": [
-      "m03",
-      "ownwing",
+      "a1",
+      "calendar",
       1
      ],
-     "plus": 0.05
+     "plus": 0,
+     "edge": 0
     },
-    "db": -17
+    "db": -24
+   },
+   {
+    "name": "whoosh-short",
+    "at": {
+     "word": [
+      "a1",
+      "live",
+      1
+     ],
+     "plus": 0,
+     "edge": 0
+    },
+    "db": -26
+   },
+   {
+    "name": "click",
+    "at": {
+     "word": [
+      "a2",
+      "going",
+      1
+     ],
+     "plus": 0.1,
+     "edge": 0
+    },
+    "db": -27,
+    "repeat": 9,
+    "every": 0.11
    },
    {
     "name": "whoosh",
     "at": {
      "word": [
-      "m21",
+      "a3",
+      "one",
+      2
+     ],
+     "plus": 0,
+     "edge": 0
+    },
+    "db": -25
+   },
+   {
+    "name": "impact-bass-2",
+    "at": {
+     "word": [
+      "a3",
+      "locked",
+      1
+     ],
+     "plus": 0.02,
+     "edge": 0
+    },
+    "db": -16
+   },
+   {
+    "name": "pop",
+    "at": {
+     "word": [
+      "a3",
+      "twelve",
+      1
+     ],
+     "plus": 0.3,
+     "edge": 0
+    },
+    "db": -30
+   },
+   {
+    "name": "pop",
+    "at": {
+     "word": [
+      "a3",
+      "twelve",
+      1
+     ],
+     "plus": 0.66,
+     "edge": 0
+    },
+    "db": -30
+   },
+   {
+    "name": "pop",
+    "at": {
+     "word": [
+      "a3",
+      "twelve",
+      1
+     ],
+     "plus": 1.02,
+     "edge": 0
+    },
+    "db": -30
+   },
+   {
+    "name": "riser",
+    "at": {
+     "word": [
+      "b1",
+      "key",
+      1
+     ],
+     "plus": -0.15,
+     "edge": 0
+    },
+    "db": -25
+   },
+   {
+    "name": "impact-bass-1",
+    "at": {
+     "word": [
+      "b1",
+      "key",
+      1
+     ],
+     "plus": 0.08,
+     "edge": 0
+    },
+    "db": -15
+   },
+   {
+    "name": "chime",
+    "at": {
+     "word": [
+      "b1",
+      "key",
+      1
+     ],
+     "plus": 0.12,
+     "edge": 0
+    },
+    "db": -24
+   },
+   {
+    "name": "whoosh",
+    "at": {
+     "word": [
+      "b1",
+      "house",
+      1
+     ],
+     "plus": 0,
+     "edge": 0
+    },
+    "db": -27
+   },
+   {
+    "name": "click",
+    "at": {
+     "word": [
+      "b2",
       "ownwing",
       1
-     ]
+     ],
+     "plus": 0.07,
+     "edge": 0
+    },
+    "db": -22
+   },
+   {
+    "name": "click",
+    "at": {
+     "word": [
+      "b2",
+      "ownwing",
+      1
+     ],
+     "plus": 0.19,
+     "edge": 0
+    },
+    "db": -22
+   },
+   {
+    "name": "click",
+    "at": {
+     "word": [
+      "b2",
+      "ownwing",
+      1
+     ],
+     "plus": 0.31,
+     "edge": 0
+    },
+    "db": -22
+   },
+   {
+    "name": "click",
+    "at": {
+     "word": [
+      "b2",
+      "ownwing",
+      1
+     ],
+     "plus": 0.43,
+     "edge": 0
+    },
+    "db": -22
+   },
+   {
+    "name": "click",
+    "at": {
+     "word": [
+      "b2",
+      "ownwing",
+      1
+     ],
+     "plus": 0.55,
+     "edge": 0
+    },
+    "db": -22
+   },
+   {
+    "name": "click",
+    "at": {
+     "word": [
+      "b2",
+      "ownwing",
+      1
+     ],
+     "plus": 0.6699999999999999,
+     "edge": 0
     },
     "db": -22
    },
@@ -194,13 +412,464 @@
     "name": "impact-bass-1",
     "at": {
      "word": [
-      "m21",
+      "b2",
       "ownwing",
       1
      ],
-     "plus": 0.08
+     "plus": 0.08,
+     "edge": 0
+    },
+    "db": -20
+   },
+   {
+    "name": "whoosh",
+    "at": {
+     "word": [
+      "c1",
+      "every",
+      1
+     ],
+     "plus": -0.15,
+     "edge": 0
+    },
+    "db": -24
+   },
+   {
+    "name": "pop",
+    "at": {
+     "word": [
+      "c1",
+      "faces",
+      1
+     ],
+     "plus": 0,
+     "edge": 0
+    },
+    "db": -25,
+    "repeat": 3,
+    "every": 0.16
+   },
+   {
+    "name": "whoosh-short",
+    "at": {
+     "word": [
+      "c2",
+      "files",
+      1
+     ],
+     "plus": -0.25,
+     "edge": 0
+    },
+    "db": -25
+   },
+   {
+    "name": "click",
+    "at": {
+     "word": [
+      "c2",
+      "files",
+      1
+     ],
+     "plus": 0,
+     "edge": 0
+    },
+    "db": -17
+   },
+   {
+    "name": "whoosh-short",
+    "at": {
+     "word": [
+      "c3",
+      "calendar",
+      1
+     ],
+     "plus": -0.25,
+     "edge": 0
+    },
+    "db": -25
+   },
+   {
+    "name": "click",
+    "at": {
+     "word": [
+      "c3",
+      "calendar",
+      1
+     ],
+     "plus": 0,
+     "edge": 0
+    },
+    "db": -17
+   },
+   {
+    "name": "whoosh-short",
+    "at": {
+     "word": [
+      "c4",
+      "notes",
+      1
+     ],
+     "plus": -0.25,
+     "edge": 0
+    },
+    "db": -25
+   },
+   {
+    "name": "click",
+    "at": {
+     "word": [
+      "c4",
+      "notes",
+      1
+     ],
+     "plus": 0,
+     "edge": 0
+    },
+    "db": -17
+   },
+   {
+    "name": "pop",
+    "at": {
+     "word": [
+      "c2",
+      "finder",
+      1
+     ],
+     "plus": 0,
+     "edge": 0
+    },
+    "db": -27
+   },
+   {
+    "name": "pop",
+    "at": {
+     "word": [
+      "c2",
+      "explorer",
+      1
+     ],
+     "plus": -0.25,
+     "edge": 0
+    },
+    "db": -27
+   },
+   {
+    "name": "pop",
+    "at": {
+     "word": [
+      "c2",
+      "version",
+      1
+     ],
+     "plus": 0,
+     "edge": 0
+    },
+    "db": -27
+   },
+   {
+    "name": "pop",
+    "at": {
+     "word": [
+      "c3",
+      "sync",
+      1
+     ],
+     "plus": 0.1,
+     "edge": 0
+    },
+    "db": -27
+   },
+   {
+    "name": "pop",
+    "at": {
+     "word": [
+      "c4",
+      "together",
+      1
+     ],
+     "plus": 0,
+     "edge": 0
+    },
+    "db": -27
+   },
+   {
+    "name": "pop",
+    "at": {
+     "word": [
+      "c4",
+      "offline",
+      1
+     ],
+     "plus": 0,
+     "edge": 0
+    },
+    "db": -27
+   },
+   {
+    "name": "whoosh",
+    "at": {
+     "word": [
+      "d1",
+      "home",
+      1
+     ],
+     "plus": -0.25,
+     "edge": 0
+    },
+    "db": -25
+   },
+   {
+    "name": "whoosh-short",
+    "at": {
+     "word": [
+      "d1",
+      "together",
+      1
+     ],
+     "plus": 0,
+     "edge": 0
+    },
+    "db": -26
+   },
+   {
+    "name": "click-soft",
+    "at": {
+     "word": [
+      "d1",
+      "apps",
+      1
+     ],
+     "plus": 0,
+     "edge": 0
+    },
+    "db": -24
+   },
+   {
+    "name": "click-soft",
+    "at": {
+     "word": [
+      "d1",
+      "today",
+      1
+     ],
+     "plus": 0,
+     "edge": 0
+    },
+    "db": -24
+   },
+   {
+    "name": "click-soft",
+    "at": {
+     "word": [
+      "d1",
+      "search",
+      1
+     ],
+     "plus": 0,
+     "edge": 0
+    },
+    "db": -24
+   },
+   {
+    "name": "whoosh-short",
+    "at": {
+     "word": [
+      "d2",
+      "whole",
+      1
+     ],
+     "plus": -0.1,
+     "edge": 0
+    },
+    "db": -26
+   },
+   {
+    "name": "pop",
+    "at": {
+     "word": [
+      "d2",
+      "web",
+      1
+     ],
+     "plus": 0,
+     "edge": 0
+    },
+    "db": -26
+   },
+   {
+    "name": "pop",
+    "at": {
+     "word": [
+      "d2",
+      "iphone",
+      1
+     ],
+     "plus": 0,
+     "edge": 0
+    },
+    "db": -26
+   },
+   {
+    "name": "pop",
+    "at": {
+     "word": [
+      "d2",
+      "android",
+      1
+     ],
+     "plus": 0,
+     "edge": 0
+    },
+    "db": -26
+   },
+   {
+    "name": "whoosh",
+    "at": {
+     "word": [
+      "e1",
+      "missing",
+      1
+     ],
+     "plus": -0.25,
+     "edge": 0
+    },
+    "db": -25
+   },
+   {
+    "name": "ping",
+    "at": {
+     "word": [
+      "e1",
+      "space",
+      1
+     ],
+     "plus": 0,
+     "edge": 0
+    },
+    "db": -26
+   },
+   {
+    "name": "key-press",
+    "at": {
+     "word": [
+      "e2",
+      "a",
+      1
+     ],
+     "plus": 0,
+     "edge": 0
+    },
+    "db": -30,
+    "repeat": 26,
+    "every": 0.11
+   },
+   {
+    "name": "click",
+    "at": {
+     "word": [
+      "e3",
+      "builds",
+      1
+     ],
+     "plus": -0.95,
+     "edge": 0
+    },
+    "db": -25,
+    "repeat": 7,
+    "every": 0.16
+   },
+   {
+    "name": "impact-bass-1",
+    "at": {
+     "word": [
+      "e3",
+      "builds",
+      1
+     ],
+     "plus": 0.05,
+     "edge": 0
     },
     "db": -19
+   },
+   {
+    "name": "whoosh",
+    "at": {
+     "word": [
+      "e3",
+      "right",
+      1
+     ],
+     "plus": 0,
+     "edge": 0
+    },
+    "db": -22
+   },
+   {
+    "name": "whoosh-short",
+    "at": {
+     "word": [
+      "f1",
+      "moving",
+      1
+     ],
+     "plus": -0.25,
+     "edge": 0
+    },
+    "db": -26
+   },
+   {
+    "name": "key-press",
+    "at": {
+     "word": [
+      "f1",
+      "one",
+      1
+     ],
+     "plus": -0.1,
+     "edge": 0
+    },
+    "db": -28,
+    "repeat": 10,
+    "every": 0.095
+   },
+   {
+    "name": "whoosh",
+    "at": {
+     "word": [
+      "f2",
+      "free",
+      1
+     ],
+     "plus": 0,
+     "edge": 0
+    },
+    "db": -24
+   },
+   {
+    "name": "whoosh-cinematic",
+    "at": {
+     "word": [
+      "f2",
+      "ownwing",
+      1
+     ],
+     "plus": 0,
+     "edge": 0
+    },
+    "db": -24
+   },
+   {
+    "name": "impact-bass-1",
+    "at": {
+     "word": [
+      "f2",
+      "ownwing",
+      1
+     ],
+     "plus": 0.05,
+     "edge": 0
+    },
+    "db": -18
    }
   ]
  },

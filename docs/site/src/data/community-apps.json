@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-23T11:28:07Z",
+  "generated": "2026-12-24T12:47:40Z",
   "apps": [
     {
       "id": "nutrition",
@@ -8,7 +8,7 @@
       "summary": "Track food, calories and nutrients privately, with a coach that adapts",
       "description": "Log what you eat by meal from the USDA food database, your own foods and recipes, or a barcode, and see calories, protein, carbs, fat and 40 more nutrients against your targets. Weigh in, measure, add water and exercise, or let your iPhone bring energy burned, steps, workouts and weight from Apple Health, and run intermittent fasts with a live countdown on the Lock Screen and Android's notification.\n\nBrowse a gallery of recipes with pictures: what to buy, how to cook, how long each keeps, for as many portions as you like. Put them on your week, or cook once for several days: a meal prep multiplies the amounts, writes the shopping list, orders the steps so the oven and the pots work side by side, and says what goes in the fridge and what in the freezer.\n\nThe coach works out what you really burn from what you eat and weigh, and moves your targets once a week toward your goal, never by more than 300 kcal.\n\nYour AI app can log a meal from a photo or a sentence through OwnWing's connection for agents; Nutrition itself runs no model and asks Open Food Facts only when you look a product up.\n\nSigns in with OwnWing, keeps your diary on your machine, and draws its screens natively on the web, iPhone and Android.\n",
       "repo": "https://github.com/ownwing-app/ownwing-nutrition",
-      "ref": "34f958f44b435ab02852f5033c5325d54590def5",
+      "ref": "68511d47d4882ddc8a37974a2278137564dba54f",
       "path": ".",
       "author": {
         "name": "anasdorbani",
@@ -20,11 +20,11 @@
         "health"
       ],
       "needs": [],
-      "commit": "34f958f44b435ab02852f5033c5325d54590def5",
-      "updated": "2026-12-23T06:09:46-03:00",
+      "commit": "68511d47d4882ddc8a37974a2278137564dba54f",
+      "updated": "2026-12-24T09:44:21-03:00",
       "version": "0.5.0",
-      "color": "#2C8140",
-      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KICA8IS0tIE51dHJpdGlvbjogYSB3aG9sZSBhcHBsZSB3aXRoIGl0cyBzdGVtLCB0aGUgbGVhZiBvbiB0aGUgc3RlbSB0aGUgcGFsZSBhY2NlbnQsIGEgc2hpbmUgY3V0IG91dCBvZiBpdHMgc2hvdWxkZXIuCiAgICAgICBUaGUgZmFtaWx5J3MgcnVsZXM6IHRoZSBvd253aW5nLWljb25zIHNraWxsLiAtLT4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ251dHJpdGlvbiIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzYyQzE3MyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzMxN0QzRiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bWFzayBpZD0ic2hpbmUiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTM4IDYyQzM4IDU2IDQxIDUyIDQ2IDUwIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+PC9tYXNrPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcng9IjI4IiBmaWxsPSJ1cmwoI2dudXRyaXRpb24pIi8+CiAgPHBhdGggbWFzaz0idXJsKCNzaGluZSkiIGZpbGw9IiNGRkZGRkYiIGQ9Ik02MCA0OEM1MiA0MiA0MCA0MCAzMiA0NkMyMiA1NCAyMSA3MCAyNiA4MkMzMSA5NSA0MSAxMDQgNTEgMTAzQzU1IDEwMi41IDU3IDEwMSA2MCAxMDFDNjMgMTAxIDY1IDEwMi41IDY5IDEwM0M3OSAxMDQgODkgOTUgOTQgODJDOTkgNzAgOTggNTQgODggNDZDODAgNDAgNjggNDIgNjAgNDhaIi8+CiAgPHBhdGggZD0iTTYwIDQ2QzYwIDM4IDYwLjUgMzMgNjIgMjciIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBkPSJNNjQgMzBDNjcgMjEgNzYgMTYgODggMTdDODYgMjggNzcgMzMgNjQgMzBaIiBmaWxsPSIjRDhGM0REIi8+Cjwvc3ZnPgo=",
+      "color": "#FF9A3D",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTIwIDEyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB4PSIyLjMwMCIgeT0iMi4zMDAiIHdpZHRoPSIxMTUuNDAwIiBoZWlnaHQ9IjExNS40MDAiIHJ4PSIyOCIgZmlsbD0iI0ZGOUEzRCIgc3Ryb2tlPSIjMTQxODNEIiBzdHJva2Utd2lkdGg9IjQuNiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwIDYwKSByb3RhdGUoMCkgc2NhbGUoMSAxKSI+PGcgdHJhbnNmb3JtPSJzY2FsZSgxKSI+PHBhdGggZD0iTTAgLTE0Qy05IC0yMyAtMzQgLTIxIC0zNCA3Qy0zNCAyNyAtMTUgNDAgMCAzM0MxNSA0MCAzNCAyNyAzNCA3QzM0IC0yMSA5IC0yMyAwIC0xNFoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzE0MTgzRCIgc3Ryb2tlLXdpZHRoPSI0LjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xIC0xN0MwIC0zMiAxMSAtNDAgMjUgLTQwQzI2IC0yNiAxNiAtMTYgMSAtMTdaIiBmaWxsPSIjMkRCRThEIiBzdHJva2U9IiMxNDE4M0QiIHN0cm9rZS13aWR0aD0iNC42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L2c+PC9nPjwvc3ZnPgo=",
       "roles": {
         "use": "Keep their own food diary, foods, recipes, weight and targets"
       },
@@ -57,7 +57,7 @@
       "summary": "A focus timer with tasks, goals and stats, on every device",
       "description": "Work in focused rounds with short and long breaks, follow your tasks and daily goal, and see your streaks and history. A timer started on the phone runs on the web too.\n\nThe Lock Screen, the Dynamic Island and Android's notification show it with pause, resume and skip, and an idle mode turns the phone or tablet into a desk clock.\n\nSigns in with OwnWing, keeps its data on your machine, and draws its screens natively on the web, iPhone and Android. This is the example extension that ships with OwnWing: copy it to start your own app.\n",
       "repo": "https://github.com/ownwing-app/ownwing",
-      "ref": "4c741d3e8d2b431fd87a18f40203bb5d2b3f088f",
+      "ref": "b874788d6dd37bea3806b78bc58efb1f847d5ab5",
       "path": "extensions/pomodoro",
       "author": {
         "name": "OwnWing",
@@ -68,11 +68,11 @@
         "productivity"
       ],
       "needs": [],
-      "commit": "4c741d3e8d2b431fd87a18f40203bb5d2b3f088f",
-      "updated": "2026-12-23T06:11:14-03:00",
+      "commit": "b874788d6dd37bea3806b78bc58efb1f847d5ab5",
+      "updated": "2026-12-24T01:06:21-03:00",
       "version": "0.1.0",
       "color": "#EE5596",
-      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KICA8IS0tIFBvbW9kb3JvOiBhIHJvdW5kIHRpbWVyIHdpdGggaXRzIGNyb3duLCB0aGUgdGltZSBsZWZ0IGEgcGFsZSB3ZWRnZS4gT3duV2luZyBpY29uIHN0eWxlOiAuY2xhdWRlL3NraWxscy9vd253aW5nLWljb25zIC0tPgogIDxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZ3BvbW9kb3JvIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRkY3QUI0Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRTIzQTdFIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIyOCIgZmlsbD0idXJsKCNncG9tb2Rvcm8pIi8+PHJlY3QgeD0iNTAiIHk9IjEzIiB3aWR0aD0iMjAiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjRkZGRkZGIi8+PGNpcmNsZSBjeD0iNjAiIGN5PSI2NSIgcj0iMzQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIxMCIvPjxwYXRoIGQ9Ik02MCA2NSBMNjAgNDMgQTIyIDIyIDAgMCAxIDc5LjA1IDc2IFoiIGZpbGw9IiNGRkQ2RTgiIHN0cm9rZT0iI0ZGRDZFOCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+Cg==",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTIwIDEyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB4PSIyLjMwMCIgeT0iMi4zMDAiIHdpZHRoPSIxMTUuNDAwIiBoZWlnaHQ9IjExNS40MDAiIHJ4PSIyOCIgZmlsbD0iI0VFNTU5NiIgc3Ryb2tlPSIjMTQxODNEIiBzdHJva2Utd2lkdGg9IjQuNiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwIDYwKSByb3RhdGUoMCkgc2NhbGUoMSAxKSI+PGcgdHJhbnNmb3JtPSJzY2FsZSgxKSI+PHBhdGggZD0iTS00IC00MUg0UTcgLTQxIDcgLTM4Vi0zMFE3IC0yNyA0IC0yN0gtNFEtNyAtMjcgLTcgLTMwVi0zOFEtNyAtNDEgLTQgLTQxWiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMTQxODNEIiBzdHJva2Utd2lkdGg9IjQuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTI3IC0yNUwzMyAtMzEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE0MTgzRCIgc3Ryb2tlLXdpZHRoPSI3LjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjAiIGN5PSI1IiByPSIzMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMTQxODNEIiBzdHJva2Utd2lkdGg9IjQuNiIvPjxwYXRoIGQ9Ik0wIDVWLTE4QTIzIDIzIDAgMCAxIDE5LjkwMCAxNi41MDBaIiBmaWxsPSIjRkZDODNEIiBzdHJva2U9IiMxNDE4M0QiIHN0cm9rZS13aWR0aD0iNC42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIwIiBjeT0iNSIgcj0iNCIgZmlsbD0iIzE0MTgzRCIgLz48L2c+PC9nPjwvc3ZnPgo=",
       "roles": {
         "use": "Use the timer and keep their own tasks and history"
       },

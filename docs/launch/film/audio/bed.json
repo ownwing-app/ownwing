@@ -1,7 +1,7 @@
 {
  "out": "audio/music/bed.wav",
  "sr": 48000,
- "total": 155.14,
+ "total": 89.82,
  "grid": {
   "bpm": 120,
   "phase": 0.156
@@ -12,7 +12,7 @@
    "src": "audio/music/sources/Inspired.mp3",
    "src_beat0": 0.012,
    "from_bar": 0,
-   "to_bar": 71,
+   "to_bar": 39,
    "at_beat": 0,
    "pre": 0.0,
    "shelf": {
@@ -26,7 +26,7 @@
    "src": "audio/music/sources/Inspired.mp3",
    "src_from": 264.012,
    "src_to": "end",
-   "at": 142.156,
+   "at": 78.156,
    "fade": 0.004
   }
  ]

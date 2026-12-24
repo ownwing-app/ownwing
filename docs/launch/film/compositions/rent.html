@@ -1,0 +1,52 @@
+<template>
+  <div data-composition-id="rent" data-width="1920" data-height="1080">
+    <div class="part"></div>
+    <script>
+      // 1. Somebody else's house: Magnus, his locked boxes, a bill that keeps getting longer, and a door that shuts
+      Film.part("rent", ({ box, tl, $, at, tip, pop, leaves, nod, blink, F }) => {
+        const { svg, put, g, say } = Film, FLOOR = 900;
+        const rows = ["Photos", "Files", "Calendar", "Notes"], row = (i) => F.T(rows[i % 4], -38, 0, 18, F.k, "start") + F.l("M-38 12H38", F.g, 3);
+        const paper = `<g class="unroll" data-layout-ignore>` + ( F.p("M-52 0H52V640L39 628L26 640L13 628L0 640L-13 628L-26 640L-39 628L-52 640Z") + F.T("RENT", 0, 66, 32) + [...Array(11)].map((_, i) => F.at(0, 118 + i * 46, row(i))).join("")) + "</g>";
+        const cards = [["photo", 640], ["file", 760], ["cal", 880]];
+        box.innerHTML = `<div class="ground day" style="background:var(--sky)"></div><div class="ground dark" style="background:var(--dusk)"></div>`
+          + svg(`<rect class="floor" y="${FLOOR}" width="1920" height="${1080 - FLOOR}" fill="${F.g}"/>`
+            + g("theirs", put(1230, FLOOR, 1.5, () => g("shake b0", F.box())) + put(1520, FLOOR, 1.5, () => g("shake b1", F.box())) + put(1370, FLOOR - 171, 1.5, () => g("shake b2", F.box()))
+              + `<clipPath id="slit"><rect x="-70" y="8" width="140" height="720"/></clipPath>` + put(1385, FLOOR - 342, 1, () => g("magnus", F.magnus({ paper: `<g clip-path="url(#slit)">${paper}</g>` }))))
+            + cards.map(([a, x], i) => put(x, FLOOR - 58, 1.5, () => g("card c" + i, F.at(-32, -37, F.card(a))))).join("")
+            + put(350, FLOOR, 0.92, () => g("owen", F.owen()))
+            + put(1330, FLOOR + 40, 4.9, () => g("wall", F.box())) + put(330, FLOOR, 0.92, () => g("outside", F.owen({ eye: "up" }))) + put(330, FLOOR, 0.92, () => g("alone", F.owen({ eye: "shut" }))))
+          + say("t1", ["Somebody", "else’s house"], 110, 100) + say("t2", ["The rent", "goes up"], 110, 100) + say("t3", ["And they", "hold the key"], 110, 100) + say("t4", ["Locked", "out"], 110, 100, "color:#fff");
+        const tUp = at("a2", "going"), tKey = at("a2", "key"), tFlag = at("a3", "one", { nth: 2 }), tOut = at("a3", "locked"), tDoor = at("a3", "other");
+        // a1: his things hop out, one word each, then into the boxes
+        ["photos", "files", "calendar"].forEach((w, i) => { const t = at("a1", w) - 0.12, go = at("a1", "live") - 0.1 + i * 0.2, X = [590, 610, 640][i] / 1.5, Y = [0, -171, 0][i] / 1.5;
+          pop(".c" + i, t);
+          tl.to(".c" + i, { x: X, duration: 0.62, ease: "none" }, go).to(".c" + i, { keyframes: [{ y: -260 + Y / 2, duration: 0.31, ease: "power2.out" }, { y: Y, duration: 0.31, ease: "power2.in" }] }, go).to(".c" + i, { rotation: 200, scale: 0.55, transformOrigin: "50% 50%", duration: 0.62, ease: "power1.in" }, go).set(".c" + i, { opacity: 0 }, go + 0.62)
+            .fromTo(".b" + [0, 2, 1][i], { x: 0 }, { x: 6, duration: 0.05, repeat: 5, yoyo: true, ease: "none", immediateRender: false }, go + 0.62); });
+        gsap.set($(".magnus"), { svgOrigin: "0 0" });
+        tl.fromTo($(".unroll"), { y: -540 }, { y: -540, duration: 0.01 }, 0);
+        nod(".owen", 0.2, 6); nod(".magnus", 0.6, Math.floor((tKey - 0.7) / 0.9), 0.9, 1.4); blink(".owen", [1.3, 4.2]);
+        tip(".t1", at("a1", "somebody"), at("a2", "you") - 0.3);
+        // a2: the bill
+        tip(".t2", at("a2", "rent"), tKey - 0.6);
+        tl.to($(".unroll"), { y: -330, duration: 0.5, ease: "power3.out" }, at("a2", "pay")).to($(".unroll"), { y: 0, duration: at("a2", "up", { edge: 1 }) - tUp + 0.35, ease: "steps(9)" }, tUp - 0.1);
+        tl.fromTo($(".shake"), { rotation: 0, svgOrigin: "0 0" }, { rotation: 1.6, duration: 0.06, repeat: 9, yoyo: true, stagger: 0.09, ease: "none", immediateRender: false }, tUp + 0.2);
+        tip(".t3", tKey - 0.3, tFlag - 0.35);
+        tl.to($(".magnus"), { rotation: 9, duration: 0.5, ease: Film.land }, tKey).fromTo($(".magnus"), { rotation: 9 }, { rotation: 6, duration: 0.45, repeat: 5, yoyo: true, ease: "sine.inOut", immediateRender: false }, tKey + 0.6)
+          .to($(".owen"), { x: -36, duration: 0.4, ease: "power2.out" }, at("a2", "walk"));
+        // a3: night, one box as big as a wall
+        tl.fromTo($(".dark"), { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 0.45, ease: "power3.inOut" }, tFlag - 0.1).to($(".floor"), { fill: F.k, duration: 0.45 }, tFlag - 0.1);
+        leaves(".theirs", tFlag - 0.25, { x: 1100 }); tl.set($(".owen"), { opacity: 0 }, tFlag);
+        gsap.set($(".outside,.alone"), { opacity: 0 }); tl.set($(".outside"), { opacity: 1 }, tFlag);
+        tl.fromTo($(".wall"), { y: -330 }, { y: 0, duration: 0.4, ease: "power4.in" }, tOut - 0.36);
+        tl.fromTo($(".outside"), { y: 0 }, { y: -40, duration: 0.14, repeat: 1, yoyo: true, ease: "power2.out", immediateRender: false }, tOut + 0.04);
+        tl.fromTo(box, { y: 0 }, { y: 12, duration: 0.05, repeat: 5, yoyo: true, ease: "none", immediateRender: false }, tOut + 0.04);
+        // he hops up to it, knocks, and nothing opens
+        const tYears = at("a3", "twelve");
+        [0, 1, 2].forEach((i) => tl.to($(".outside"), { x: 110 * (i + 1), duration: 0.3, ease: "power1.inOut" }, tYears + i * 0.36).fromTo($(".outside"), { y: 0 }, { y: -56, duration: 0.15, repeat: 1, yoyo: true, ease: "power2.out", immediateRender: false }, tYears + i * 0.36));
+        gsap.set($(".alone"), { x: 330 });
+        tip(".t4", tOut, null);
+        tl.set($(".outside"), { opacity: 0 }, tDoor).set($(".alone"), { opacity: 1 }, tDoor).fromTo($(".alone"), { rotation: 0, svgOrigin: "0 0" }, { rotation: 5, duration: 0.7, ease: "power2.out", immediateRender: false }, tDoor);
+      });
+    </script>
+  </div>
+</template>

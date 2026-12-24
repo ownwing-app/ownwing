@@ -2,7 +2,7 @@
 // How to list an app in Community apps: build it, check it, open a pull request; and what the review is.
 import Base from "../../../layouts/Base.astro";
 import Command from "../../../components/Command.astro";
-import { COMMUNITY_REPO } from "../../../lib/community-apps";
+import { COMMUNITY_REPO, SKY } from "../../../lib/community-apps";
 
 const steps = [
   { t: "Build your app", d: "Describe it to your coding agent: it writes an extension (its screens are data, so the web, iPhone and Android draw them with no app update). Run it on your own OwnWing until it does what you want." },
@@ -25,8 +25,8 @@ const looks = [
 ];
 ---
 
-<Base title="Publish your app · Community apps" description="List your OwnWing app in Community apps: build it with your agent, run one command, and a reviewed pull request adds it.">
-  <div class="room">
+<Base title="Publish your app · Community apps" description="List your OwnWing app in Community apps: build it with your agent, run one command, and a reviewed pull request adds it." paint={SKY.paint}>
+  <div class="room" style={SKY.style}>
     <header class="head has-bird">
       <p class="crumb"><a href="/apps/">Community apps</a><span aria-hidden="true">/</span>Publish</p>
       <h1>Publish your app</h1>

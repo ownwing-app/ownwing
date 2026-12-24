@@ -8,8 +8,10 @@ assets/audio/*.wav
 vo/takes/
 vo/*.json.tmp
 vo/__pycache__/
-vo/voices/*-design-s*
 vo/mix-check.wav
 vo/plan-check.js
-vo/auditions/*.wav
-vo/auditions/work/
+# copies: tools/assets.mjs brings them in
+assets/brand/
+assets/fonts/
+assets/shots/
+.qc/

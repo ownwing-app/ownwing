@@ -11,6 +11,7 @@ Everything that looks like OwnWing starts here. Change the source, generate, loo
 | `components.mjs` | Each part's preview and guideline |
 | `book/` | The brand book |
 | `draw.mjs`, `../flock/flock.js` | The master drawings: the logo, the flock, the pieces, the house |
+| `community.mjs` | The banner on the community apps repository's page (`node community.mjs <out.png>`) |
 | `screens.mjs`, `screens.css` | The approved app previews: what each screen should look like on each system |
 
 - `node assets.mjs` writes everything the products use (`node assets.mjs <id>…`: only an extension's).

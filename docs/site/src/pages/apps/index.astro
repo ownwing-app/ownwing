@@ -3,13 +3,13 @@
 // HTML; the search box and the category chips are added by the script below and only hide cards.
 import Base from "../../layouts/Base.astro";
 import AppCard from "../../components/AppCard.astro";
-import { apps, categoryLabel } from "../../lib/community-apps";
+import { apps, categoryLabel, SKY } from "../../lib/community-apps";
 
 const cats = [...new Set(apps.flatMap((a) => a.categories ?? []))].sort();
 ---
 
-<Base title="Community apps" description="Apps people built for their homes, open source: add one to your OwnWing in one command.">
-  <div class="room">
+<Base title="Community apps" description="Apps people built for their homes, open source: add one to your OwnWing in one command." paint={SKY.paint}>
+  <div class="room" style={SKY.style}>
     <header class="head has-bird">
       <h1>Community apps</h1>
       <p class="lede">Apps people built for their homes, with a coding agent or by hand. Each is open source, runs on your own server and keeps its data there.</p>
@@ -79,8 +79,8 @@ const cats = [...new Set(apps.flatMap((a) => a.categories ?? []))].sort();
   .chips { display: flex; flex-wrap: wrap; gap: 4px; }
   .chips button { min-height: 50px; padding: 0 18px; border: 0; border-radius: 99px; background: transparent; color: inherit; font: 800 16px/1 var(--display); cursor: pointer; }
   .chips button[aria-pressed="true"] { background: #14183D; color: #fff; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; }
-  .slot { position: relative; display: grid; align-content: center; justify-items: center; gap: 10px; min-height: 220px; padding: 24px; border: 4px dotted var(--edge); border-radius: var(--r-sheet); text-align: center; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 16px; }
+  .slot { grid-column: 1 / -1; position: relative; display: grid; align-content: center; justify-items: center; gap: 10px; min-height: 180px; padding: 24px; border: 4px dotted var(--edge); border-radius: var(--r-sheet); text-align: center; }
   .slot p { max-width: 28ch; color: var(--ink-2); } .slot a { text-decoration: none; } .slot a::after { content: ""; position: absolute; inset: 0; }
   .empty { padding-top: 32px; font-size: 18px; } .count { margin-top: 16px; color: var(--ink-3); font-size: 15px; } .count:empty { display: none; }
 </style>

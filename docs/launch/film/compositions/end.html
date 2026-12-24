@@ -1,0 +1,32 @@
+<template>
+  <div data-composition-id="end" data-width="1920" data-height="1080">
+    <div class="part"></div>
+    <script>
+      // 6. One command, then the whole flock at the door
+      Film.part("end", ({ box, tl, $, at, tip, lands, pop, leaves, nod, blink, F }) => {
+        const { svg, put, g, say } = Film, FLOOR = 880, CMD = "npx ownwing install";
+        const flock = [[190, 0.62, () => F.bill(), 1], [520, 0.6, () => F.luna(), 1], [800, 0.72, () => F.owen({ eye: "happy", open: 1 }), 1], [1150, 0.6, () => F.mabel(), -1], [1340, 0.62, () => F.chick(0, 0.46), -1], [1450, 0.62, () => F.chick(0, 0.36, "happy"), -1], [1700, 0.62, () => F.tap(), -1]];
+        box.innerHTML = `<div class="flood" style="position:absolute;inset:0;background:var(--sky)"></div>`
+          + say("t1", ["Moving in takes", "one command"], 0, 90, "left:0;width:1920px;text-align:center;font-size:150px")
+          + `<div class="cmd" style="position:absolute;left:460px;top:440px;width:1000px;height:150px;border-radius:75px;background:var(--ink);color:#fff;font:600 60px/150px 'Geist Mono';text-align:center;white-space:pre"><span style="color:var(--gold)">$ </span><span class="typed"></span></div>`
+          + say("t2", "Your agent does the rest", 0, 936, "left:0;width:1920px;text-align:center;font-size:80px;color:#fff;z-index:2")
+          + `<div class="blue" style="position:absolute;left:0;right:0;top:${FLOOR}px;bottom:0;background:var(--blue)"></div>`
+          + svg(put(-260, FLOOR + 6, 0.5, () => g("mover", F.bill())) + flock.map(([x, z, d, fl]) => put(x, FLOOR + 6, z, () => g("bird", d()), fl)).join(""))
+          + `<img class="logo" src="assets/brand/ownwing-logo.svg" alt="" style="position:absolute;left:530px;top:110px;width:860px">`
+          + say("t0", "Free. Open source. Yours.", 0, 220, "left:0;width:1920px;text-align:center;font-size:150px") + say("t3", "Come on in", 0, 350, "left:0;width:1920px;text-align:center;font-size:120px") + `<div class="url" style="position:absolute;left:0;right:0;top:940px;text-align:center;color:#fff;font:800 60px Gabarito;letter-spacing:-.01em">ownwing.app</div>`;
+        const tF = at("f2", "free"), tO = at("f2", "ownwing"), a = at("f1", "one") - 0.1;
+        tl.fromTo($(".flood"), { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 0.5, ease: "power3.inOut" }, 0.02);
+        tip(".t1", at("f1", "moving"), tF - 0.35, 0.05); lands(".cmd", at("f1", "takes") - 0.1, { y: 700 });
+        const typed = $(".typed")[0], n = { v: 0 }; tl.to(n, { v: CMD.length, duration: 0.95, ease: "none", onUpdate: () => (typed.textContent = CMD.slice(0, Math.round(n.v))) }, a);
+        tip(".t2", at("f1", "agent") - 0.05, tF - 0.35, 0.05); leaves(".cmd", tF - 0.4); tip(".t0", tF, tO - 0.4, 0.22);
+        tl.fromTo($(".blue"), { y: 240 }, { y: 0, duration: 0.5, ease: "power3.out" }, 0.3);
+        // Bill carries everything over, hop by hop, while the agent does the rest
+        const go = at("f1", "command") - 0.2, hops = 9, step = (tF - 0.1 - go) / hops;
+        for (let i = 0; i < hops; i++) tl.to($(".mover"), { x: ((2440 / 0.5) * (i + 1)) / hops, duration: step, ease: "sine.inOut" }, go + i * step).fromTo($(".mover"), { y: 0 }, { y: -90, duration: step / 2, repeat: 1, yoyo: true, ease: "power2.out", immediateRender: false }, go + i * step);
+        lands(".bird", tF - 0.05, { y: -1300 }, { duration: 0.7, ease: "bounce.out", stagger: 0.13 });
+        lands(".logo", tO - 0.12, { y: -460 }); tip(".t3", at("f2", "come") - 0.03, null); pop(".url", at("f2", "in", { edge: 1 }) + 0.1);
+        nod(".bird", tO + 0.6, 6, 0.7, 2); blink(".bird", [tO + 1.4, tO + 3.1]);
+      });
+    </script>
+  </div>
+</template>

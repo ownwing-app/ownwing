@@ -1,0 +1,33 @@
+<template>
+  <div data-composition-id="home" data-width="1920" data-height="1080">
+    <div class="part"></div>
+    <script>
+      // 4. Home brings it together, then the family comes with its keys
+      Film.part("home", ({ box, tl, $, at, tip, lands, pop, leaves, nod, blink, F }) => {
+        const { svg, put, g, laptop, phone, say } = Film, FLOOR = 900, L = [350, 60, 1060], u = (L[2] - 16) / 1600;
+        const ring = (cls, [x, y, w, h], r) => `<rect class="ring ${cls}" x="${L[0] + 8 + x * u}" y="${L[1] + 8 + y * u}" width="${w * u}" height="${h * u}" rx="${r}" fill="none" stroke="${F.y}" stroke-width="12" pathLength="1" stroke-dasharray="1 1"/>`;
+        const label = (cls, t, x, y) => `<div class="chip ${cls}" style="left:${x}px;top:${y}px;transform-origin:50% 100%">${t}</div>`;
+        box.innerHTML = `<div class="flood" style="position:absolute;inset:0"><div class="ground" style="background:var(--sky)"></div>${svg(`<rect class="floor" y="${FLOOR}" width="1920" height="${1080 - FLOOR}" fill="var(--blue)"/>`)}</div>`
+          + `<div class="cam" style="position:absolute;inset:0">${laptop("l1", "web-home.webp", ...L)}${svg(ring("r1", [30, 442, 1030, 500], 30) + ring("r2", [1085, 442, 480, 440], 30) + ring("r3", [48, 280, 730, 94], 44))}</div>`
+          + phone("p1", "ios-hub.webp", 990, 330, 262) + phone("p2 android", "and-hub.webp", 1300, 344, 254)
+          + svg(put(1590, FLOOR + 40, 0.62, () => g("fam", F.mabel()), -1) + put(1800, FLOOR + 40, 0.62, () => g("fam", F.chick(0, 0.52)), -1) + put(880, FLOOR + 40, 0.62, () => g("fam", F.chick(0, 0.46, "happy"))) + put(1690, FLOOR, 0.8, () => g("owen", F.sit()), -1))
+          + say("t1", "Home", 110, 380, "font-size:230px") + say("t2", "One sign-in for the whole family", 0, 84, "left:0;width:1920px;text-align:center;font-size:112px")
+          + label("k1", "Web", 440, 236) + label("k2", "iPhone", 1032, 236) + label("k3", "Android", 1326, 236);
+        const tH = at("d1", "home"), tF = at("d2", "whole") - 0.35;
+        tl.fromTo($(".flood"), { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 0.5, ease: "power3.inOut" }, 0.02);
+        tip(".t1", tH, at("d1", "together") - 0.1);
+        lands(".l1", at("d1", "together") - 0.25, { y: 1100 });
+        [["r1", "apps"], ["r2", "today"], ["r3", "search"]].forEach(([r, w], i, all) => { const t = at("d1", w) - 0.12, end = i < 2 ? at("d1", all[i + 1][1]) - 0.2 : at("d1", "everything", { edge: 1 });
+          gsap.set($("." + r), { opacity: 0 }); tl.set($("." + r), { opacity: 1 }, t).fromTo($("." + r), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, t).set($("." + r), { opacity: 0 }, end); });
+        lands(".owen", tH - 0.1, { y: -900 }, { duration: 0.75, ease: "bounce.out" }); nod(".owen", tH + 0.9, 5); blink(".owen", [tH + 1.6, tH + 3.4]); leaves(".owen", tF - 0.3, { y: -1700 });
+        // the laptop makes room for the others
+        tl.to($(".cam"), { x: -186, y: 330, scale: 0.68, transformOrigin: "0 0", duration: 0.6, ease: "power3.inOut" }, tF);
+        tip(".t2", at("d2", "signs") - 0.2, null, 0.05);
+        lands(".fam", at("d2", "family") - 0.15, { y: -900 }, { duration: 0.75, ease: "bounce.out", stagger: 0.14 });
+        lands(".p1", at("d2", "iphone") - 0.3, { y: 900 }); lands(".p2", at("d2", "android") - 0.3, { y: 900 });
+        pop(".k1", at("d2", "web") - 0.1); pop(".k2", at("d2", "iphone") - 0.05); pop(".k3", at("d2", "android") - 0.05);
+        nod(".fam", at("d2", "family") + 0.9, 7);
+      });
+    </script>
+  </div>
+</template>
