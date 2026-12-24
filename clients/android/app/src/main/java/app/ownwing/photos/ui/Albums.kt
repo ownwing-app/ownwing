@@ -1,34 +1,32 @@
 package app.ownwing.photos.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.FilledTonalIconButton
-import androidx.compose.material3.SmallFloatingActionButton
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.itemsIndexed
-import app.ownwing.photos.MapCluster
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.SmallFloatingActionButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -44,21 +42,23 @@ import app.ownwing.core.t
 import app.ownwing.photos.Album
 import app.ownwing.photos.Grant
 import app.ownwing.photos.Grantee
+import app.ownwing.photos.MapCluster
 import app.ownwing.photos.MapPoint
 import app.ownwing.photos.MemoryCover
 import app.ownwing.photos.SharedAlbum
 import app.ownwing.photos.SharedAlbumDetail
 import app.ownwing.photos.SharingPeople
 import app.ownwing.photos.TimelineQuery
+import app.ownwing.ui.AlertDialog
+import app.ownwing.ui.Avatar
+import app.ownwing.ui.Bird
+import app.ownwing.ui.DropdownMenu
 import app.ownwing.ui.EmptyState
 import app.ownwing.ui.FabAction
 import app.ownwing.ui.LoadingState
 import app.ownwing.ui.OwnWingFab
 import app.ownwing.ui.OwnWingFabMenu
-import app.ownwing.ui.OwnWingGroup
-import app.ownwing.ui.OwnWingRow
-import app.ownwing.ui.Avatar
-import androidx.compose.material3.ModalBottomSheet
+import app.ownwing.ui.room
 import app.ownwing.ui.symbols.Sym
 
 // --- Albums, mine and shared ---
@@ -91,11 +91,11 @@ fun AlbumsScreen(model: PhotosModel, push: Push, back: () -> Unit) {
 @Composable
 fun AlbumsContent(model: PhotosModel, albums: List<Album>, shared: List<SharedAlbum>, push: Push) {
     if (albums.isEmpty() && shared.isEmpty()) {
-        EmptyState(Sym.PhotoAlbum, t("android.photos.no_albums", "No albums yet"), t("android.photos.empty.albums_text", "Select photos in your library and choose Add to an album."), Modifier.fillMaxSize())
+        EmptyState(t("android.photos.no_albums", "No albums yet"), t("android.photos.empty.albums_text", "Select photos in your library and choose Add to an album."), Modifier.fillMaxSize())
         return
     }
     LazyVerticalGrid(
-        GridCells.Adaptive(156.dp), Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 96.dp),
+        GridCells.Adaptive(156.dp), Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 96.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         items(albums, key = { "a" + it.id }) { a ->
@@ -148,7 +148,7 @@ fun AlbumScreen(model: PhotosModel, album: Album, open: OpenViewer, back: () -> 
 fun AlbumBody(model: PhotosModel, items: List<app.ownwing.photos.TimelineItem>?, selection: Selection, open: OpenViewer, sharedAlbum: Long? = null) {
     when {
         items == null -> LoadingState(Modifier.fillMaxSize())
-        items.isEmpty() -> EmptyState(Sym.PhotoAlbum, t("android.photos.empty_album", "This album is empty"), t("android.photos.empty.album_text", "Select photos in the library and choose Add to an album."), Modifier.fillMaxSize())
+        items.isEmpty() -> EmptyState(t("android.photos.empty_album", "This album is empty"), t("android.photos.empty.album_text", "Select photos in the library and choose Add to an album."), Modifier.fillMaxSize(), if (sharedAlbum != null) Bird.Nest else Bird.Owen)
         else -> PhotoGrid(model, items, selection, byDay = false, onOpen = { open(items, it, sharedAlbum) }, sharedAlbum = sharedAlbum)
     }
 }
@@ -205,7 +205,7 @@ fun SharedAlbumScreen(model: PhotosModel, id: Long, name: String, open: OpenView
                     Modifier.fillMaxWidth().clip(MaterialTheme.shapes.large).clickable { invite = false; model.act { model.api.grant(id, Grant(Grantee("person", person.sub), "editor")); model.bump() } }.padding(12.dp),
                     verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
-                    Avatar(who, person.sub)
+                    Avatar(who)
                     Text(who, style = MaterialTheme.typography.bodyLarge, color = p.onSurface)
                 }
             }
@@ -227,7 +227,7 @@ fun PlacesScreen(model: PhotosModel, open: OpenViewer, push: Push, back: () -> U
         val pts = points
         when {
             pts == null -> LoadingState(Modifier.fillMaxSize())
-            pts.isEmpty() -> EmptyState(Sym.LocationOn, t("android.photos.no_photos_with_place", "No photos with a place yet"), modifier = Modifier.fillMaxSize())
+            pts.isEmpty() -> EmptyState(t("android.photos.no_photos_with_place", "No photos with a place yet"), modifier = Modifier.fillMaxSize())
             else -> Box(Modifier.fillMaxSize()) {
                 PlacesMap(model, pts, controller) { pin = it }
                 PlacesOverlay(pts.size, controller)
@@ -243,11 +243,11 @@ fun PlacesScreen(model: PhotosModel, open: OpenViewer, push: Push, back: () -> U
 fun BoxScope.PlacesOverlay(count: Int, controller: MapController) {
     Text(
         t("android.photos.photos_with_place", "{photos} with a place", mapOf("photos" to countText(count))),
-        style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSecondaryContainer,
-        modifier = Modifier.align(androidx.compose.ui.Alignment.TopStart).padding(12.dp).clip(androidx.compose.foundation.shape.CircleShape).background(MaterialTheme.colorScheme.secondaryContainer).padding(horizontal = 14.dp, vertical = 8.dp),
+        style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onPrimaryContainer,
+        modifier = Modifier.align(androidx.compose.ui.Alignment.TopStart).padding(12.dp).clip(androidx.compose.foundation.shape.CircleShape).background(MaterialTheme.colorScheme.primaryContainer).padding(horizontal = 14.dp, vertical = 8.dp),
     )
     Column(Modifier.align(androidx.compose.ui.Alignment.BottomEnd).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = androidx.compose.ui.Alignment.End) {
-        SmallFloatingActionButton(onClick = controller::showAll) { Icon(Sym.MyLocation, t("android.photos.show_all_places", "Show all places")) }
+        SmallFloatingActionButton(onClick = controller::showAll, containerColor = MaterialTheme.room.piece, contentColor = MaterialTheme.room.onPiece) { Icon(Sym.MyLocation, t("android.photos.show_all_places", "Show all places")) }
         FilledTonalIconButton(onClick = controller::zoomIn) { Icon(Sym.Add, t("android.photos.zoom_in", "Zoom in")) }
         FilledTonalIconButton(onClick = controller::zoomOut) { Icon(Sym.Remove, t("android.photos.zoom_out", "Zoom out")) }
     }

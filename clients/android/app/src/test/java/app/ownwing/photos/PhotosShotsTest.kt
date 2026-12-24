@@ -96,6 +96,18 @@ object PhotosScenes {
         }
     }
 
+    /** A backup under way: Bill, the number that is home and the pieces that are in, above the settings. */
+    @Composable
+    fun BackupHome() {
+        val model = PhotosShots.model()
+        PhotosScreen("Backup", {}) {
+            BackupPage(
+                model, BackupSettings(enabled = true), "Backing up…", "", true, 0.4f, "IMG_2041.jpg", null,
+                true, 0, emptyList(), {}, {}, {}, {}, {}, {}, {}, home = 48 to 120,
+            )
+        }
+    }
+
     /** Backup is off: the red card with its fix, above the settings. */
     @Composable
     fun BackupOff() {
@@ -192,6 +204,7 @@ class PhotosLightShotsTest {
     @Test fun viewer() = paparazzi.snapshot("viewer_light") { PhotosShots.Frame("light") { PhotosScenes.ViewerScene() } }
     @Test fun desk() = paparazzi.snapshot("desk_light") { PhotosShots.Frame("light") { PhotosScenes.Desk() } }
     @Test fun backup() = paparazzi.snapshot("backup_light") { PhotosShots.Frame("light") { PhotosScenes.Backup() } }
+    @Test fun backupHome() = paparazzi.snapshot("backup_home_light") { PhotosShots.Frame("light") { PhotosScenes.BackupHome() } }
     @Test fun backupOff() = paparazzi.snapshot("backup_off_light") { PhotosShots.Frame("light") { PhotosScenes.BackupOff() } }
     @Test fun editor() = paparazzi.snapshot("editor_light") { PhotosShots.Frame("light") { PhotosScenes.Editor() } }
     @Test fun moreSheet() = paparazzi.snapshot("more_sheet_light") { PhotosShots.Frame("light") { PhotosScenes.MoreSheet() } }
@@ -210,6 +223,7 @@ class PhotosDarkShotsTest {
     @Test fun viewer() = paparazzi.snapshot("viewer_dark") { PhotosShots.Frame("dark") { PhotosScenes.ViewerScene() } }
     @Test fun desk() = paparazzi.snapshot("desk_dark") { PhotosShots.Frame("dark") { PhotosScenes.Desk() } }
     @Test fun backup() = paparazzi.snapshot("backup_dark") { PhotosShots.Frame("dark") { PhotosScenes.Backup() } }
+    @Test fun backupHome() = paparazzi.snapshot("backup_home_dark") { PhotosShots.Frame("dark") { PhotosScenes.BackupHome() } }
     @Test fun backupOff() = paparazzi.snapshot("backup_off_dark") { PhotosShots.Frame("dark") { PhotosScenes.BackupOff() } }
     @Test fun editor() = paparazzi.snapshot("editor_dark") { PhotosShots.Frame("dark") { PhotosScenes.Editor() } }
     @Test fun moreSheet() = paparazzi.snapshot("more_sheet_dark") { PhotosShots.Frame("dark") { PhotosScenes.MoreSheet() } }

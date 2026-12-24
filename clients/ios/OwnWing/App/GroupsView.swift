@@ -17,7 +17,7 @@ struct GroupsPage: View {
                 }
                 ForEach(admin.groups) { g in
                     NavigationLink(value: SettingsPage.group(g.id)) {
-                        SettingLabel(g.name, subtitle: apps(g), value: t("ios.settings.groups.people", "{n, plural, one {# person} other {# people}}", ["n": g.members.count])) { IconChip("person.3.fill", .indigo) }
+                        SettingLabel(g.name, subtitle: apps(g), value: t("ios.settings.groups.people", "{n, plural, one {# person} other {# people}}", ["n": g.members.count])) { IconChip("person.3") }
                     }
                     .accessibilityIdentifier("settings.group.\(g.id)")
                 }
@@ -72,7 +72,7 @@ struct GroupPage: View {
     }
 
     var body: some View {
-        Form {
+        GroupedList {
             if !isNew && existing == nil {
                 Section {
                     Text(!admin.loaded ? t("ios.settings.asking", "Asking OwnWing…") : t("ios.settings.groups.gone", "This group is gone.")).foregroundStyle(Palette.label2)
@@ -94,9 +94,7 @@ struct GroupPage: View {
                                     .labelStyle(SettingLabelStyle())
                             }
                         }
-                    } header: {
-                        Text(t("ios.settings.groups.apps", "Apps it gives"))
-                    }
+                    } header: { SectionHead(t("ios.settings.groups.apps", "Apps it gives")) }
                 }
                 Section {
                     ForEach(admin.people.filter { $0.status != "suspended" }) { p in
@@ -104,7 +102,7 @@ struct GroupPage: View {
                             members = on ? members + [p.sub] : members.filter { $0 != p.sub }
                         })) {
                             HStack(spacing: 12) {
-                                Avatar(name: p.name, seed: p.sub, size: 32)
+                                OwnWingAvatar(name: p.name, size: 32)
                                 VStack(alignment: .leading, spacing: 1) {
                                     Text(p.name).foregroundStyle(Palette.label)
                                     Text(t("ios.settings.people.row", "@{username} · {kind}", ["username": p.username, "kind": AccountKind.label(p.kind, owner: p.owner)]))
@@ -114,14 +112,12 @@ struct GroupPage: View {
                         }
                         .accessibilityLabel(t("ios.settings.groups.member_toggle", "{name} in the group", ["name": p.name]))
                     }
-                } header: {
-                    Text(t("ios.settings.groups.members", "Who is in it"))
-                } footer: {
+                } header: { SectionHead(t("ios.settings.groups.members", "Who is in it")) } footer: {
                     Text(t("ios.settings.groups.members_footer", "Saving signs everyone whose access changes in again, everywhere, with their new apps."))
                 }
                 if existing != nil {
                     Section {
-                        Button(t("ios.settings.groups.delete", "Delete Group"), role: .destructive) { askDelete = true }
+                        Button(t("ios.settings.groups.delete", "Delete Group"), role: .destructive) { askDelete = true }.foregroundStyle(Palette.danger)
                             .frame(maxWidth: .infinity)
                             .foregroundStyle(Palette.danger)
                             .disabled(busy)

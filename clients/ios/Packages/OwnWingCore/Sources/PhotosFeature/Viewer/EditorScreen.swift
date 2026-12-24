@@ -112,7 +112,7 @@ struct EditorScreen: View {
 
     var body: some View {
         ZStack {
-            PhotosTokens.Dark.bg.ignoresSafeArea()
+            Darkroom.bg.ignoresSafeArea()
             VStack(spacing: 0) {
                 header
                 photo.frame(maxHeight: .infinity)
@@ -175,7 +175,7 @@ struct EditorScreen: View {
     var header: some View {
         HStack(spacing: 6) {
             Button(t("ios.photos.cancel", "Cancel")) { if dirty { confirmCancel = true } else { dismiss() } }
-                .padding(.horizontal, 14).frame(height: 38).glassEffect(.regular.interactive(), in: Capsule())
+                .padding(.horizontal, 14).frame(height: 38).background(Darkroom.bg2, in: Capsule())
             Spacer()
             Button { at -= 1; edit = history[at]; Haptics.tap() } label: { Image(systemName: "arrow.uturn.backward") }.disabled(at == 0).iconButton()
             Button { at += 1; edit = history[at]; Haptics.tap() } label: { Image(systemName: "arrow.uturn.forward") }.disabled(at >= history.count - 1).iconButton()
@@ -187,11 +187,11 @@ struct EditorScreen: View {
                 if busy { ProgressView() } else { Text(t("ios.photos.save", "Save")).fontWeight(.semibold) }
             }
             .padding(.horizontal, 16).frame(height: 38)
-            .foregroundStyle(style.accent.ink)
-            .background(style.accent.accent, in: Capsule())
+            .foregroundStyle(style.room.on)
+            .background(style.room.paint, in: Capsule())
             .disabled(busy || effective.isIdentity && asset?.edited != true)
         }
-        .foregroundStyle(PhotosTokens.Dark.ink)
+        .foregroundStyle(Darkroom.ink)
         .padding(.horizontal, 14).padding(.top, 6)
     }
 
@@ -214,11 +214,11 @@ struct EditorScreen: View {
                         CropShade(crop: c, imageSize: size, box: g.size)
                     }
                 } else if failed {
-                    Text(t("ios.photos.the_photo_couldn_t_be", "The photo couldn't be loaded for editing.")).font(.subheadline).foregroundStyle(PhotosTokens.Dark.ink2)
+                    Text(t("ios.photos.the_photo_couldn_t_be", "The photo couldn't be loaded for editing.")).font(.subheadline).foregroundStyle(Darkroom.ink2)
                 } else {
                     ProgressView().tint(.white)
                 }
-                if holding { Text(t("ios.photos.original", "Original")).font(.caption.weight(.semibold)).padding(.horizontal, 10).frame(height: 26).glassEffect(.regular, in: Capsule()).frame(maxHeight: .infinity, alignment: .top).padding(.top, 8) }
+                if holding { Text(t("ios.photos.original", "Original")).font(.caption.weight(.semibold)).padding(.horizontal, 10).frame(height: 26).background(Darkroom.bg2, in: Capsule()).frame(maxHeight: .infinity, alignment: .top).padding(.top, 8) }
             }
             .contentShape(Rectangle())
             .onLongPressGesture(minimumDuration: 0.25, maximumDistance: 30, perform: {}, onPressingChanged: { down in
@@ -255,7 +255,7 @@ struct EditorScreen: View {
         }
         .padding(.top, 10)
         .padding(.bottom, 14)
-        .foregroundStyle(PhotosTokens.Dark.ink)
+        .foregroundStyle(Darkroom.ink)
         .ownwingSensory(.selection, trigger: mode)
     }
 
@@ -263,7 +263,7 @@ struct EditorScreen: View {
         VStack(spacing: 16) {
             if let p = tool.path {
                 Text(t("ios.photos.tool_value", "{tool}  {value}", ["tool": tool.label, "value": Int((edit[keyPath: p] * 100).rounded())])).font(.system(size: 13, weight: .semibold)).monospacedDigit()
-                    .foregroundStyle(muted.contains(tool) ? PhotosTokens.Dark.ink2 : PhotosTokens.Dark.ink)
+                    .foregroundStyle(muted.contains(tool) ? Darkroom.ink2 : Darkroom.ink)
                 Ruler(value: Binding(get: { edit[keyPath: p] * 100 }, set: { v in muted.remove(tool); edit[keyPath: p] = v / 100 }), range: -100...100, onCommit: commit, label: t("ios.photos.adjust_strength", "Adjust strength"))
                     .frame(height: 44)
             } else {
@@ -278,7 +278,7 @@ struct EditorScreen: View {
                             if tool == t { if muted.contains(t) { muted.remove(t) } else if v != 0 { muted.insert(t) } } else { tool = t }
                             Haptics.selection()
                         } label: {
-                            ToolDial(symbol: t.symbol, value: v, active: tool == t, muted: muted.contains(t), accent: style.accent.accent)
+                            ToolDial(symbol: t.symbol, value: v, active: tool == t, muted: muted.contains(t), accent: style.room.paint)
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel(t.label)
@@ -302,11 +302,11 @@ struct EditorScreen: View {
                             VStack(spacing: 5) {
                                 Group {
                                     if let img = filterThumbs[f.id ?? "none"] { Image(uiImage: img).resizable().scaledToFill() }
-                                    else { PhotosTokens.Dark.bg3 }
+                                    else { Darkroom.bg3 }
                                 }
                                 .frame(width: 62, height: 62)
-                                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                                .overlay { RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(edit.filter == f.id ? style.accent.accent : .clear, lineWidth: 2.5) }
+                                .clipShape(RoundedRectangle(cornerRadius: 10))
+                                .overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(edit.filter == f.id ? style.room.paint : .clear, lineWidth: 2.5) }
                                 Text(f.label).font(.system(size: 11, weight: .medium)).lineLimit(1)
                             }
                             .frame(width: 70)
@@ -360,8 +360,8 @@ struct EditorScreen: View {
                         Button(a.label) { if aspect != a.r { Haptics.selection() }; aspect = a.r; if a.r != nil { edit.crop = nil; commit() } }
                             .font(.system(size: 13, weight: .semibold))
                             .padding(.horizontal, 12).frame(height: 32)
-                            .background(aspect == a.r ? AnyShapeStyle(style.accent.accent) : AnyShapeStyle(PhotosTokens.Dark.bg3), in: Capsule())
-                            .foregroundStyle(aspect == a.r ? style.accent.ink : PhotosTokens.Dark.ink)
+                            .background(aspect == a.r ? AnyShapeStyle(style.room.paint) : AnyShapeStyle(Darkroom.bg3), in: Capsule())
+                            .foregroundStyle(aspect == a.r ? style.room.on : Darkroom.ink)
                     }
                     Button { portrait.toggle(); Haptics.tap() } label: { Image(systemName: portrait ? "rectangle.portrait" : "rectangle") }.iconButton()
                     Button { change { $0.flip.toggle() }; Haptics.impact(.medium) } label: { Image(systemName: "arrow.left.and.right.righttriangle.left.righttriangle.right") }.iconButton().accessibilityLabel(t("ios.photos.flip", "Flip"))
@@ -414,7 +414,7 @@ struct EditorScreen: View {
 
 private extension View {
     func iconButton() -> some View {
-        font(.system(size: 16, weight: .semibold)).frame(width: 38, height: 38).glassEffect(.regular.interactive(), in: Circle())
+        font(.system(size: 16, weight: .semibold)).frame(width: 38, height: 38).background(Darkroom.bg2, in: Circle())
     }
 }
 
@@ -427,18 +427,18 @@ private struct ToolDial: View {
     let accent: Color
     var body: some View {
         ZStack {
-            Circle().stroke(PhotosTokens.Dark.bg3, lineWidth: 2.5)
+            Circle().stroke(Darkroom.bg3, lineWidth: 2.5)
             if value != 0 {
                 Circle().trim(from: 0, to: min(1, abs(value)))
-                    .stroke(muted ? PhotosTokens.Dark.ink2 : accent, style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
+                    .stroke(muted ? Darkroom.ink2 : accent, style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
                     .rotationEffect(.degrees(-90))
                     .scaleEffect(x: value < 0 ? -1 : 1)
             }
             Image(systemName: symbol).font(.system(size: 17, weight: .medium))
-                .foregroundStyle(active ? PhotosTokens.Dark.ink : PhotosTokens.Dark.ink2)
+                .foregroundStyle(active ? Darkroom.ink : Darkroom.ink2)
         }
         .frame(width: 52, height: 52)
-        .background(active ? PhotosTokens.Dark.bg3 : .clear, in: Circle())
+        .background(active ? Darkroom.bg3 : .clear, in: Circle())
         .opacity(muted ? 0.55 : 1)
     }
 }
@@ -470,7 +470,7 @@ struct Ruler: View {
                 }
             }
             .overlay {
-                Capsule().fill(style.accent.accent).frame(width: 3, height: 30)
+                Capsule().fill(style.room.paint).frame(width: 3, height: 30)
             }
             .contentShape(Rectangle())
             .gesture(
@@ -490,7 +490,7 @@ struct Ruler: View {
                     }
                     .onEnded { _ in start = nil; onCommit() }
             )
-            .mask(LinearGradient(colors: [.clear, .black, .black, .clear], startPoint: .leading, endPoint: .trailing))
+            .clipped()
         }
         .padding(.horizontal, 20)
         .accessibilityElement()

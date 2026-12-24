@@ -33,7 +33,8 @@ var products: [Product] = [
 let uiTargets: [Target] = []
 #else
 let uiTargets: [Target] = [
-    .target(name: "OwnWingUI", dependencies: ["OwnWingCore"]),
+    // Resources: Gabarito, the display face (Typeface.swift)
+    .target(name: "OwnWingUI", dependencies: ["OwnWingCore"], resources: [.process("Resources")]),
     .target(name: "PhotosFeature", dependencies: ["OwnWingUI", "PhotosCore"]),
     .target(name: "FilesFeature", dependencies: ["OwnWingUI", "FilesCore"]),
     .target(name: "NotesFeature", dependencies: ["OwnWingUI", "NotesCore"]),

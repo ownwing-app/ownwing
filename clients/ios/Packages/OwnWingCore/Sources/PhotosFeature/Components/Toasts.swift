@@ -58,18 +58,10 @@ struct ToastHost: ViewModifier {
     func body(content: Content) -> some View {
         content.overlay(alignment: .bottom) {
             if let toast = toaster.current {
-                HStack(spacing: 12) {
-                    if toast.isError { Image(systemName: "exclamationmark.circle.fill").foregroundStyle(PhotosTokens.danger) }
-                    Text(toast.text).font(.subheadline.weight(.medium)).lineLimit(2)
-                    if toast.undo != nil {
-                        Spacer(minLength: 8)
-                        Button(t("ios.photos.undo", "Undo")) { toaster.runUndo() }.font(.subheadline.weight(.bold)).foregroundStyle(style.accent.text)
-                    }
+                ToastBar(toast.text, symbol: toast.isError ? "exclamationmark.circle.fill" : nil) {
+                    if toast.undo != nil { Button(t("ios.photos.undo", "Undo")) { toaster.runUndo() }.buttonStyle(ToastButtonStyle()) }
                 }
-                .padding(.horizontal, 18)
-                .padding(.vertical, 14)
-                .glassEffect(.regular, in: Capsule())
-                .padding(.horizontal, 16)
+                .padding(.horizontal, 14)
                 .padding(.bottom, 92)
                 .transition(.move(edge: .bottom).combined(with: .opacity))
                 .onTapGesture { toaster.dismiss() }

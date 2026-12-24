@@ -9,6 +9,7 @@ const set = require("@iconify-json/solar/icons.json");
 const { version } = require("@iconify-json/solar/package.json");
 
 const MAP = {
+  ChatRound: "chat-round-line",
   // the frame
   SidebarCollapse: "panel-left-close", SidebarExpand: "panel-left-open", ArrowUpRight: "arrow-right-up", MagnifyingGlass: "magnifer",
   Keyboard: "keyboard", Gear: "settings", UserCircle: "user-circle", GridFour: "widget", SignOut: "logout-2", Users: "users-group-rounded",

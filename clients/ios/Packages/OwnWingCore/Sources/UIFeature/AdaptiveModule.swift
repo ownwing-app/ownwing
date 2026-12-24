@@ -11,7 +11,7 @@ import UICore
 public final class AdaptiveModule {
     public let appID: String
     public let name: String
-    public let color: Color?
+    public let color: UInt32?
     /// the path of its first screen (`ui.entry`)
     public private(set) var entry: String
     /// the path of the accessory document drawn on every screen (`ui.accessory`, revision 3), if it has one
@@ -30,12 +30,12 @@ public final class AdaptiveModule {
 
     /// `person`: whose offline screens these are (the account's `sub`); `renew` trades a fresh OwnWing
     /// token for a new session (the app gives it), true when it worked.
-    public init(appID: String, name: String, color: Color?, entry: String, accessory: String? = nil, live: String? = nil, languages: [String] = [], client: APIClient, person: String, cacheRoot: URL? = AdaptiveModule.defaultCacheRoot, transport: AdaptiveTransport? = nil, stepUp: (@Sendable (String) async throws -> String)? = nil, renew: @escaping @Sendable () async -> Bool) {
+    public init(appID: String, name: String, color: UInt32?, entry: String, accessory: String? = nil, live: String? = nil, languages: [String] = [], client: APIClient, person: String, cacheRoot: URL? = AdaptiveModule.defaultCacheRoot, transport: AdaptiveTransport? = nil, stepUp: (@Sendable (String) async throws -> String)? = nil, renew: @escaping @Sendable () async -> Bool) {
         self.appID = appID; self.name = name; self.color = color; self.entry = entry; self.accessory = accessory; self.live = live; self.languages = languages; self.client = client; self.person = person; self.cacheRoot = cacheRoot
         let transport = transport ?? ClientTransport(client: client, languages: languages, renew: renew)
         let cache = cacheRoot.map { UIScreenCache(root: $0, person: person, ext: appID) }
         let persist = cacheRoot.map { UIPersistStore(root: $0, person: person, ext: appID) }
-        context = AdaptiveContext(appID: appID, appName: name, accent: color ?? Palette.accent, languages: languages, transport: transport, cache: cache, persist: persist, stepUp: stepUp ?? { reason in
+        context = AdaptiveContext(appID: appID, appName: name, accent: color.map { ModuleStyle($0).paint } ?? Palette.accent, languages: languages, transport: transport, cache: cache, persist: persist, stepUp: stepUp ?? { reason in
             try await OwnWingStepUp.token(for: ModuleID(rawValue: appID), reason: reason)
         })
         context.unauthorized = { [weak self] in self?.unauthorized = true }
@@ -64,7 +64,7 @@ public final class AdaptiveModule {
         if let cacheRoot { UIScreenCache.removeAll(root: cacheRoot, person: person) }
     }
 
-    public func rootView() -> AnyView { AnyView(AdaptiveRootView(module: self)) }
+    public func rootView() -> AnyView { AnyView(AdaptiveRootView(module: self).room(color.map(ModuleStyle.init) ?? .ownwing)) }
 
     /// Opens `path` (a screen of this extension) on top of its entry: now when its screens are drawn, else when they are.
     public func open(path: String) {
@@ -86,7 +86,7 @@ public final class AdaptiveModule {
     public static func dev(examples: [String: JSON], route: String, accessory: String? = nil, appID: String = "ui-demo", name: String = "UI examples") -> AdaptiveModule {
         let client = APIClient(module: ModuleID(rawValue: appID), baseURL: URL(string: "http://127.0.0.1:9")!, store: MemoryCredentialStore([:]))
         // the simulator has no Secure Enclave: a step-up is granted
-        let m = AdaptiveModule(appID: appID, name: name, color: Color(hex: 0x1068F0), entry: route, accessory: accessory, client: client, person: "dev", cacheRoot: nil, transport: UIFakeServer(examples: examples), stepUp: { _ in "dev" }) { false }
+        let m = AdaptiveModule(appID: appID, name: name, color: 0x3B6CFF, entry: route, accessory: accessory, client: client, person: "dev", cacheRoot: nil, transport: UIFakeServer(examples: examples), stepUp: { _ in "dev" }) { false }
         m.context.dev = true
         return m
     }

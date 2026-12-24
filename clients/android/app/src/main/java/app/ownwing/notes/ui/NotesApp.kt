@@ -1,28 +1,20 @@
 package app.ownwing.notes.ui
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.layout.statusBars
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationRail
-import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -31,7 +23,6 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
@@ -48,8 +39,14 @@ import app.ownwing.ui.ErrorBanner
 import app.ownwing.ui.LoadingState
 import app.ownwing.ui.OwnWingFab
 import app.ownwing.ui.OwnWingNavigationBar
+import app.ownwing.ui.OwnWingNavigationItem
+import app.ownwing.ui.OwnWingNavigationRail
+import app.ownwing.ui.OwnWingRailItem
 import app.ownwing.ui.OwnWingSnackbarHost
 import app.ownwing.ui.PushedTopBar
+import app.ownwing.ui.RoomPane
+import app.ownwing.ui.RoomRow
+import app.ownwing.ui.RoomScaffold
 import app.ownwing.ui.rememberOwnWingSnackbar
 import app.ownwing.ui.symbols.Sym
 import kotlinx.coroutines.delay
@@ -135,7 +132,7 @@ fun NotesApp(app: AppModel, nav: Nav) {
 
     CompositionLocalProvider(LocalAttachments provides { id -> ctl.api.attachment(id) }) {
         if (!connected) {
-            Scaffold(containerColor = MaterialTheme.colorScheme.surface, topBar = { PushedTopBar(t("android.notes.title", "Notes"), nav.pop) }) { pad ->
+            RoomScaffold(topBar = { PushedTopBar(t("android.notes.title", "Notes"), nav.pop) }) { pad ->
                 Column(Modifier.padding(pad).padding(24.dp)) {
                     val err = app.connectErrors[ModuleID.NOTES]
                     if (err != null) ErrorBanner(err) else LoadingState()
@@ -170,23 +167,21 @@ fun NotesShell(wide: Boolean, tab: Int, onTab: (Int) -> Unit, showBar: Boolean, 
     val c = MaterialTheme.colorScheme
     val tabs = NotesTab.entries
     if (wide) {
-        Row(Modifier.fillMaxSize().background(c.surface).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))) {
-            NavigationRail(
-                containerColor = c.surface, windowInsets = WindowInsets.statusBars,
+        RoomRow {
+            OwnWingNavigationRail(
                 header = { if (newNote != null) OwnWingFab(t("android.notes.new_note", "New note"), Sym.Edit, newNote, expanded = false, modifier = Modifier.testTag("notes.new")) },
             ) {
-                for (tb in tabs) NavigationRailItem(tab == tb.ordinal, { onTab(tb.ordinal) }, { Icon(tb.icon(tab == tb.ordinal), null) }, label = { Text(tb.label) }, modifier = Modifier.testTag("notes.tab.${tb.name.lowercase()}"))
+                for (tb in tabs) OwnWingRailItem(tab == tb.ordinal, { onTab(tb.ordinal) }, { Icon(tb.icon(tab == tb.ordinal), null) }, label = { Text(tb.label) }, modifier = Modifier.testTag("notes.tab.${tb.name.lowercase()}"))
             }
             Box(Modifier.width(400.dp).fillMaxHeight()) { list() }
-            VerticalDivider(color = c.outlineVariant)
-            Box(Modifier.weight(1f).fillMaxHeight()) { if (detail != null) detail() else NothingOpen() }
+            RoomPane(Modifier.weight(1f).padding(start = 12.dp)) { if (detail != null) detail() else NothingOpen() }
         }
     } else {
         Scaffold(
             containerColor = c.surface, contentWindowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
             bottomBar = {
                 if (showBar) OwnWingNavigationBar {
-                    for (tb in tabs) NavigationBarItem(tab == tb.ordinal, { onTab(tb.ordinal) }, { Icon(tb.icon(tab == tb.ordinal), null) }, label = { Text(tb.label) }, modifier = Modifier.testTag("notes.tab.${tb.name.lowercase()}"))
+                    for (tb in tabs) OwnWingNavigationItem(tab == tb.ordinal, { onTab(tb.ordinal) }, { Icon(tb.icon(tab == tb.ordinal), null) }, label = { Text(tb.label) }, modifier = Modifier.testTag("notes.tab.${tb.name.lowercase()}"))
                 }
             },
         ) { pad -> Box(Modifier.padding(pad).fillMaxSize()) { if (detail != null) detail() else list() } }

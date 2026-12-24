@@ -8,15 +8,13 @@ import OwnWingCore
 final class BrowserReturn: @unchecked Sendable {
     private let listener: NWListener
     /// The OwnWing the person signs in to, for the page's footnote.
-    private let host: String
     private let queue = DispatchQueue(label: "app.ownwing.drive.loopback")
     private var waiting: CheckedContinuation<URL?, Never>?
     private var done = false
     private var started = false
 
     /// Listens; `port` once ready.
-    init(host: String) throws {
-        self.host = host
+    init() throws {
         let p = NWParameters.tcp
         p.requiredLocalEndpoint = .hostPort(host: "127.0.0.1", port: .any)
         listener = try NWListener(using: p)
@@ -74,7 +72,7 @@ final class BrowserReturn: @unchecked Sendable {
             let port = self.listener.port?.rawValue ?? 0
             if target.hasPrefix("/auth/callback"), let url = URL(string: "http://127.0.0.1:\(port)\(target)") {
                 let ok = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.contains { $0.name == "code" } ?? false
-                self.respond(conn, "200 OK", Self.page(ok: ok, host: self.host)) { self.finish(url) }
+                self.respond(conn, "200 OK", Self.page(ok: ok)) { self.finish(url) }
             } else {
                 self.respond(conn, "404 Not Found", "") {}
             }
@@ -90,9 +88,8 @@ final class BrowserReturn: @unchecked Sendable {
         })
     }
 
-    /// "You're signed in" (or not) as OwnWing's brand moment: clients/drive/page.html with OwnWing's
-    /// tile, in the person's language, light or dark.
-    static func page(ok: Bool, host: String) -> String {
+    /// "You're signed in" (or not) as OwnWing's quiet page: clients/drive/page.html, in the person's language, light or dark.
+    static func page(ok: Bool) -> String {
         let (title, text) = ok
             ? (t("drive.signin.done", "You're signed in"), t("drive.signin.close", "You can close this window. OwnWing Drive is connecting your files."))
             : (t("drive.signin.failed", "Sign-in didn't finish"), t("drive.signin.again", "Close this window and choose Sign in with OwnWing again."))
@@ -105,9 +102,7 @@ final class BrowserReturn: @unchecked Sendable {
         let lang = I18n.info(I18n.current.code)
         let fill: [(String, String)] = [
             ("{{lang}}", lang.bcp47), ("{{dir}}", lang.rightToLeft ? "rtl" : "ltr"),
-            ("{{title}}", esc(title)), ("{{body}}", esc(text)), ("{{badge}}", ok ? "ok" : "failed"), ("{{content}}", ""),
-            ("{{foot}}", esc(t("drive.page.foot", "OwnWing · {host} · private to your server", ["host": host]))),
-            ("{{mark}}", file("ownwing-icon", "svg")),
+            ("{{title}}", esc(title)), ("{{body}}", esc(text)), ("{{state}}", ok ? "ok" : "failed"), ("{{content}}", ""),
         ]
         var page = file("page", "html")
         if page.isEmpty { return "<!doctype html><meta charset=utf-8><title>OwnWing Drive</title><h1>\(esc(title))</h1><p>\(esc(text))</p>" }

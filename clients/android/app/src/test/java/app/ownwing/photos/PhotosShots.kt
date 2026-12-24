@@ -1,14 +1,8 @@
 package app.ownwing.photos
 
 import android.graphics.Bitmap
-import android.graphics.Canvas
-import android.graphics.LinearGradient
-import android.graphics.Paint
-import android.graphics.Path
-import android.graphics.Shader
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
@@ -30,10 +24,11 @@ import app.ownwing.photos.ui.PhotosTab
 import app.ownwing.photos.ui.RAIL_FROM_DP
 import app.ownwing.ui.OwnWingSnackbar
 import app.ownwing.ui.OwnWingTheme
+import app.ownwing.ui.RoomRow
+import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import okhttp3.HttpUrl.Companion.toHttpUrl
-import java.io.File
 
 /**
  * Photos' screens as still pictures (`app/src/test/snapshots/images/`): fixture data from packages/contracts/photos/ and
@@ -72,24 +67,18 @@ object PhotosShots {
         return android.graphics.Color.HSVToColor(hsv).toLong() and 0xFFFFFF
     }
 
-    /** A generated picture for a path: a sky gradient, a sun, two hills. Deterministic. */
+    /** One of the website's demo photos (docs/site/public/photos, CC0) for a path: always the same one. */
     fun placeholder(path: String): Bitmap {
-        val h = path.hashCode().toLong() and 0x7fffffff
-        val bmp = Bitmap.createBitmap(192, 192, Bitmap.Config.ARGB_8888)
-        val c = Canvas(bmp)
-        fun hsv(hue: Float, s: Float, v: Float) = android.graphics.Color.HSVToColor(floatArrayOf(hue, s, v))
-        val hue = (h % 360).toFloat()
-        val p = Paint(Paint.ANTI_ALIAS_FLAG)
-        p.shader = LinearGradient(0f, 0f, 0f, 192f, hsv(hue, 0.35f, 0.95f), hsv((hue + 40) % 360, 0.5f, 0.75f), Shader.TileMode.CLAMP)
-        c.drawRect(0f, 0f, 192f, 192f, p)
-        p.shader = null
-        p.color = hsv((hue + 60) % 360, 0.15f, 1f)
-        c.drawCircle(40f + (h % 100), 50f + (h / 7 % 40), 22f, p)
-        p.color = hsv((hue + 180) % 360, 0.5f, 0.45f)
-        c.drawPath(Path().apply { moveTo(0f, 192f); lineTo(0f, 120f + (h % 20)); quadTo(70f, 80f, 130f, 130f); lineTo(192f, 100f); lineTo(192f, 192f); close() }, p)
-        p.color = hsv((hue + 200) % 360, 0.6f, 0.3f)
-        c.drawPath(Path().apply { moveTo(0f, 192f); lineTo(0f, 160f); quadTo(90f, 120f, 192f, 165f); lineTo(192f, 192f); close() }, p)
-        return bmp
+        val n = (path.hashCode().toLong() and 0x7fffffff) % photos.size
+        return photos[n.toInt()]
+    }
+
+    /** Small JPEG copies: the test renderer reads no WebP. */
+    private val photos: List<Bitmap> by lazy {
+        List(16) { i ->
+            val name = "photos/p%02d.jpg".format(i + 1)
+            PhotosShots::class.java.classLoader!!.getResourceAsStream(name)!!.use { android.graphics.BitmapFactory.decodeStream(it) }
+        }
     }
 
     /** The theme of Photos (its orange), [appearance] light or dark, the placeholder pictures on, and the module's chrome around [content]. */
@@ -108,12 +97,12 @@ object PhotosShots {
     @Composable
     fun Shell(tab: PhotosTab, content: @Composable () -> Unit) {
         val rail = LocalConfiguration.current.screenWidthDp >= RAIL_FROM_DP
-        Row(Modifier.fillMaxSize()) {
-            if (rail) PhotosRail(tab) {}
-            Column(Modifier.weight(1f)) {
-                Box(Modifier.weight(1f)) { content() }
-                if (!rail) PhotosNavigationBar(tab) {}
-            }
+        if (rail) RoomRow {
+            PhotosRail(tab) {}
+            Box(Modifier.weight(1f)) { content() }
+        } else Column(Modifier.fillMaxSize()) {
+            Box(Modifier.weight(1f)) { content() }
+            PhotosNavigationBar(tab) {}
         }
     }
 

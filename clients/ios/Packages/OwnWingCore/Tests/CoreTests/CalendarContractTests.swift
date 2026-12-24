@@ -354,6 +354,18 @@ final class CalendarContractTests: XCTestCase {
         XCTAssertNil(ReminderRules.moved(list, from: tIdx + 1, to: 0), "a subtask isn't dragged by itself")
     }
 
+    /// Today's progress: what was completed since midnight, once.
+    func testDoneToday() throws {
+        func r(_ id: String, _ at: String?) throws -> Reminder {
+            let ms = try at.map { try XCTUnwrap(CalDates.moment($0)).timeIntervalSince1970 * 1000 }
+            return try JSONDecoder().decode(Reminder.self, from: Data(#"{"id":"\#(id)","uid":"\#(id)","title":"\#(id)","completed":\#(at != nil),"completedAt":\#(ms.map { String(Int64($0)) } ?? "null")}"#.utf8))
+        }
+        let now = try XCTUnwrap(CalDates.moment("2026-12-03T17:00:00Z"))
+        let completed = try [r("late yesterday", "2026-12-03T04:59:00Z"), r("this morning", "2026-12-03T13:00:00Z"), r("still listed", "2026-12-03T14:00:00Z")]
+        let today = try [r("open", nil), r("still listed", "2026-12-03T14:00:00Z")]
+        XCTAssertEqual(ReminderRules.doneToday(completed: completed, today: today, now: now, calendar: toronto).map(\.id), ["this morning"])
+    }
+
     func testSmartLists() throws {
         var list = try fixture("reminders.json", as: RemindersAnswer.self).reminders
         // and one done, as the Completed list answers it

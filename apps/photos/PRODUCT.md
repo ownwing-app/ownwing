@@ -48,11 +48,11 @@ Unlike Immich (which owns an upload library, cannot rename files, and whose edit
 ## Brand Commitments
 
 - Name: Photos ("OwnWing Photos" where it stands alone), the suite's photo app (owner's decision, 2026-12-01; it was Photos from 2026-11-26, and the code keeps that name). Shown as "Photos" on the iPhone and Android home screens.
-- The design quality of the suite's best web app, built with the Impeccable skill, matched: considered, calm, motion that explains change, light and dark both first-class.
+- OwnWing's look (`docs/brand/system/book/`): Photos is the pink room; the pictures lead, the colour stays around them, light and dark both first-class.
 
 ## Evidence on Hand
 
-A person's real library is the content: no sample data is needed except in automated tests, which use made-up or reflinked copies (never the real library). No logo or brand asset exists beyond the mark in `web/public/icons/`.
+A person's real library is the content: no sample data is needed except in automated tests, which use made-up or reflinked copies (never the real library).
 
 ## Product Principles
 

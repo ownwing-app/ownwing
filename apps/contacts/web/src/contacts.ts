@@ -62,13 +62,6 @@ export function initialsOf(c: Pick<Contact, "name" | "displayName" | "company">)
   return (w.length > 1 ? [w[0], w[w.length - 1]] : w).map((x) => [...x][0]!.toLocaleUpperCase()).join("") || "?";
 }
 
-/** A soft colour from a name, the same one everywhere (avatars with no photo). */
-export function hueOf(s: string) {
-  let h = 0;
-  for (const ch of s) h = (h * 31 + ch.codePointAt(0)!) % 360;
-  return h;
-}
-
 // ---------- labels ----------
 
 export type LabelKind = "phones" | "emails" | "addresses" | "urls" | "dates" | "relations" | "social";

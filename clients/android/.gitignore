@@ -8,3 +8,4 @@ app/build/
 *.iml
 .idea/
 captures/
+app/src/test/snapshots/images/*_StoreShotsTest_*

@@ -6,24 +6,25 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -41,14 +42,16 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import app.ownwing.core.ModuleID
 import app.ownwing.core.t
 import app.ownwing.files.FilesNode
 import app.ownwing.files.FilesRules
+import app.ownwing.ui.Button
 import app.ownwing.ui.ErrorBanner
 import app.ownwing.ui.IconTile
 import app.ownwing.ui.LoadingState
 import app.ownwing.ui.OwnWingRow
+import app.ownwing.ui.PlainIcon
+import app.ownwing.ui.RoomPage
 import app.ownwing.ui.symbols.Sym
 
 /** Presents whatever sheet or dialog [FilesController.sheet] holds: the same host for every screen. */
@@ -85,9 +88,8 @@ fun FolderPicker(ctl: FilesController, title: String, confirm: String, excluded:
     val here = stack.last()
     val state = rememberLoad(ctl, "picker:${here.first}:$reload") { ctl.api.children(here.first) }
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Column(Modifier.fillMaxSize().background(p.surface).safeDrawingPadding()) {
-            TopBar(title, onDismiss)
-            Text(stack.joinToString(" › ") { it.second }, color = p.onSurfaceVariant, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp))
+        RoomPage({ TopBar(title, onDismiss) }, Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))) {
+            Text(stack.joinToString(" › ") { it.second }, color = p.onSurfaceVariant, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(16.dp))
             Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 16.dp)) {
                 val folders = state.value?.items?.filter { it.folder && it.id !in excluded }?.let { FilesRules.sorted(it, FilesRules.SortKey.NAME, false) }
                 when {
@@ -97,8 +99,7 @@ fun FolderPicker(ctl: FilesController, title: String, confirm: String, excluded:
                     else -> LazyColumn(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         if (stack.size > 1) item { OwnWingRow(stack[stack.size - 2].second, icon = { IconTile(Sym.KeyboardArrowLeft) }, onClick = { stack = stack.dropLast(1) }) }
                         items(folders, key = { it.id }) { f ->
-                            val tone = folderColor(f.color)?.let { folderTone(it) } ?: typeTone(app.ownwing.files.FilesKind.FOLDER)
-                            OwnWingRow(f.name, icon = { IconTile(Sym.Folder, container = tone.container, content = tone.content) }, onClick = { stack = stack + (f.id to f.name) })
+                            OwnWingRow(f.name, icon = { PlainIcon(Sym.FolderFill, folderColor(f.color) ?: p.primary) }, onClick = { stack = stack + (f.id to f.name) })
                         }
                         if (folders.isEmpty()) item { Text(t("android.files.picker.no_folders", "No folders here."), color = p.onSurfaceVariant, modifier = Modifier.padding(16.dp)) }
                     }
@@ -122,7 +123,7 @@ fun FolderPicker(ctl: FilesController, title: String, confirm: String, excluded:
 private fun ColourDialog(ctl: FilesController, n: FilesNode, close: () -> Unit) {
     val p = MaterialTheme.colorScheme
     var emoji by remember { mutableStateOf(n.emoji ?: "") }
-    androidx.compose.material3.AlertDialog(
+    app.ownwing.ui.AlertDialog(
         onDismissRequest = close,
         title = { Text(t("android.files.menu.colour", "Colour and emoji")) },
         text = {

@@ -5,7 +5,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -29,10 +28,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FloatingToolbarDefaults
@@ -42,15 +37,12 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.IconToggleButton
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -77,7 +69,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.input.OffsetMapping
@@ -94,12 +85,24 @@ import app.ownwing.notes.NotesEditing
 import app.ownwing.notes.NotesPeer
 import app.ownwing.notes.NotesRun
 import app.ownwing.notes.NotesSummary
+import app.ownwing.ui.AlertDialog
+import app.ownwing.ui.Bird
+import app.ownwing.ui.Brand
+import app.ownwing.ui.DropdownMenu
 import app.ownwing.ui.ErrorBanner
+import app.ownwing.ui.FloorScene
 import app.ownwing.ui.IconTile
+import app.ownwing.ui.InkButton
 import app.ownwing.ui.LoadingState
+import app.ownwing.ui.MomentText
+import app.ownwing.ui.RoomPage
+import app.ownwing.ui.barGround
+import app.ownwing.ui.room
+import app.ownwing.ui.roomBarColors
+import app.ownwing.ui.roomToolbarColors
 import app.ownwing.ui.symbols.Sym
-import kotlinx.coroutines.launch
 import java.io.File
+import kotlinx.coroutines.launch
 
 /** The text colours the editor offers (the web's palette, contract `color`). */
 private val TEXT_COLOURS: List<Pair<String, String>> by lazy {
@@ -312,11 +315,11 @@ private fun shareExport(context: android.content.Context, bytes: ByteArray, titl
 @Composable
 private fun PeerDot(peer: NotesPeer, overlap: Boolean) {
     val c = MaterialTheme.colorScheme
-    val bg = parseColor(peer.color) ?: c.tertiaryContainer
+    val bg = parseColor(peer.color) ?: MaterialTheme.room.piece
     Box(
-        Modifier.offset(x = if (overlap) (-8).dp else 0.dp).size(32.dp).clip(CircleShape).background(bg).border(2.dp, c.surface, CircleShape),
+        Modifier.offset(x = if (overlap) (-8).dp else 0.dp).size(32.dp).clip(CircleShape).background(bg).border(2.dp, barGround, CircleShape),
         contentAlignment = Alignment.Center,
-    ) { Text(peer.name.take(1).uppercase(), style = MaterialTheme.typography.labelLarge, color = if (bg.luminance() > 0.45f) Color.Black else Color.White) }
+    ) { Text(peer.name.take(1).uppercase(), style = MaterialTheme.typography.labelLarge, color = if (bg.luminance() > 0.179f) Brand.ink.day else Color.White) }
 }
 
 /** The editor, stateless: the top bar, then the note (or why it isn't there), the floating toolbar over the keyboard. */
@@ -326,17 +329,17 @@ fun NoteEditorContent(ui: EditorUi, ops: EditorOps, chrome: EditorChrome, snackb
     val c = MaterialTheme.colorScheme
     var menu by remember { mutableStateOf(false) }
     val s = ui.summary
-    Column(Modifier.fillMaxSize().background(c.surface)) {
+    RoomPage({
         TopAppBar(
-            title = { if (ui.status.isNotEmpty()) Text(ui.status, style = MaterialTheme.typography.labelLarge, color = c.onSurfaceVariant) },
+            title = { if (ui.status.isNotEmpty()) Text(ui.status, style = MaterialTheme.typography.labelLarge) },
             navigationIcon = { IconButton(chrome.back) { Icon(Sym.ArrowBack, t("android.notes.back", "Back")) } },
             actions = {
                 if (ui.peers.isNotEmpty()) Row(Modifier.padding(end = 4.dp).semantics { contentDescription = t("android.notes.peers", "Also here: {names}", mapOf("names" to ui.peers.joinToString(", ") { it.name })) }, verticalAlignment = Alignment.CenterVertically) {
                     ui.peers.take(3).forEachIndexed { i, p -> PeerDot(p, i > 0) }
                 }
                 if (ui.menu && s != null) {
-                    if (ui.isOwner) IconToggleButton(s.pinned, { chrome.pin() }) {
-                        Icon(if (s.pinned) Sym.PushPinFill else Sym.PushPin, if (s.pinned) t("android.notes.menu.unpin", "Unpin") else t("android.notes.menu.pin", "Pin"), tint = if (s.pinned) c.primary else c.onSurfaceVariant)
+                    if (ui.isOwner) IconButton({ chrome.pin() }) {
+                        Icon(if (s.pinned) Sym.PushPinFill else Sym.PushPin, if (s.pinned) t("android.notes.menu.unpin", "Unpin") else t("android.notes.menu.pin", "Pin"))
                     }
                     Box {
                         IconButton({ menu = true }) { Icon(Sym.MoreVert, t("android.notes.more", "More")) }
@@ -352,8 +355,9 @@ fun NoteEditorContent(ui: EditorUi, ops: EditorOps, chrome: EditorChrome, snackb
                     }
                 }
             },
-            colors = TopAppBarDefaults.topAppBarColors(containerColor = c.surface, scrolledContainerColor = c.surface),
+            colors = roomBarColors(),
         )
+    }) {
         when (ui.phase) {
             NoteEditorModel.Phase.LOADING -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { LoadingState() }
             NoteEditorModel.Phase.FAILED -> ErrorBanner(ui.message, Modifier.padding(16.dp))
@@ -368,22 +372,12 @@ fun NoteEditorContent(ui: EditorUi, ops: EditorOps, chrome: EditorChrome, snackb
     }
 }
 
-/** A locked note: a `MaterialShapes` lock, why, and the fingerprint. */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+/** A locked note: Luna at the door, why, and the fingerprint. */
 @Composable
 fun LockedHero(unlock: () -> Unit) {
-    val c = MaterialTheme.colorScheme
-    Column(Modifier.fillMaxSize().padding(horizontal = 32.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically)) {
-        Box(Modifier.size(160.dp).clip(MaterialShapes.Cookie12Sided.toShape()).background(c.primaryContainer), contentAlignment = Alignment.Center) {
-            Icon(Sym.Lock, null, tint = c.onPrimaryContainer, modifier = Modifier.size(72.dp))
-        }
-        Text(t("android.notes.locked_title", "This note is locked"), style = MaterialTheme.typography.headlineSmall, color = c.onSurface)
-        Text(t("android.notes.locked_note", "Confirm it's you with your fingerprint or face unlock. A lock, not encryption: the server can read your notes."), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-        Button(unlock, Modifier.heightIn(min = ButtonDefaults.MediumContainerHeight).testTag("notes.unlock"), contentPadding = ButtonDefaults.contentPaddingFor(ButtonDefaults.MediumContainerHeight)) {
-            Icon(Sym.Fingerprint, null, Modifier.size(ButtonDefaults.iconSizeFor(ButtonDefaults.MediumContainerHeight)))
-            Box(Modifier.width(ButtonDefaults.iconSpacingFor(ButtonDefaults.MediumContainerHeight)))
-            Text(t("android.notes.unlock", "Unlock"), style = MaterialTheme.typography.titleMedium)
-        }
+    FloorScene(Bird.Luna, Modifier.fillMaxSize(), level = 0.44f, birdHeight = 230.dp) {
+        MomentText(t("android.notes.locked_title", "This note is locked"), t("android.notes.locked_note", "Confirm it's you with your fingerprint or face unlock. A lock, not encryption: the server can read your notes."))
+        InkButton(t("android.notes.unlock", "Unlock"), unlock, Modifier.padding(top = 12.dp).testTag("notes.unlock"), icon = Sym.Fingerprint)
     }
 }
 
@@ -403,7 +397,7 @@ private fun Editor(ui: EditorUi, ops: EditorOps) {
         out
     }
     val listState = rememberLazyListState()
-    LazyColumn(Modifier.fillMaxSize().testTag("notes.editor"), state = listState, contentPadding = PaddingValues(start = 24.dp, end = 24.dp, top = 4.dp, bottom = 140.dp)) {
+    LazyColumn(Modifier.fillMaxSize().testTag("notes.editor"), state = listState, contentPadding = PaddingValues(start = 24.dp, end = 24.dp, top = 16.dp, bottom = 140.dp)) {
         itemsIndexed(items, key = { _, it -> it.id }) { i, it -> BlockView(ui, ops, it, numbers[i]) }
         item {
             val s = ui.summary
@@ -422,7 +416,7 @@ private fun BlockView(ui: EditorUi, ops: EditorOps, ei: EditorItem, number: Int)
     when (b.type) {
         "divider" -> HorizontalDivider(Modifier.padding(vertical = 12.dp), color = c.outlineVariant)
         "image" -> b.attachment?.let { a -> Attachment(a, Modifier.fillMaxWidth().padding(vertical = 8.dp).clip(MaterialTheme.shapes.large), ContentScale.FillWidth, 1400) }
-        "file" -> Row(Modifier.fillMaxWidth().padding(vertical = 6.dp).clip(MaterialTheme.shapes.large).background(c.surfaceContainerLow).padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        "file" -> Row(Modifier.fillMaxWidth().padding(vertical = 6.dp).clip(MaterialTheme.shapes.large).background(c.surfaceContainer).padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             IconTile(Sym.AttachFile)
             Column(Modifier.weight(1f)) {
                 Text(b.name ?: "", style = type.bodyLarge, color = c.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -452,7 +446,7 @@ private fun BlockView(ui: EditorUi, ops: EditorOps, ei: EditorItem, number: Int)
             LaunchedEffect(ui.focusRequest) { if (ui.focusRequest == ei.id) { runCatching { requester.requestFocus() }; ops.focusConsumed() } }
             val transformation = if (b.type == "code" || b.runs == null) VisualTransformation.None else remember(b.runs, c.surfaceContainerHigh, c.primary) { RunsTransformation(b.runs, c.surfaceContainerHigh, c.primary) }
             var layout by remember { mutableStateOf<androidx.compose.ui.text.TextLayoutResult?>(null) }
-            val accent = c.tertiary
+            val accent = c.primary
             val here = ui.cursors.filter { it.item == ei.id }
             // tell the others where the cursor is when it moves, or the keyboard comes or goes
             val focusedHere = ui.focused == ei.id
@@ -502,16 +496,17 @@ private fun EditorToolbar(ops: EditorOps, ei: EditorItem, chrome: EditorChrome) 
     var insert by remember { mutableStateOf(false) }
     var linking by remember { mutableStateOf(false) }
     val b = ei.block
+    val paint = MaterialTheme.room
     if (linking) LinkDialog(ops.linkAt(ei), { linking = false }) { url -> linking = false; ops.link(ei, url) }
     @Composable fun Tool(icon: ImageVector, label: String, on: Boolean = false, enabled: Boolean = true, click: () -> Unit) =
-        IconToggleButton(on, { click() }, enabled = enabled, colors = IconButtonDefaults.iconToggleButtonColors(checkedContainerColor = c.secondaryContainer, checkedContentColor = c.onSecondaryContainer)) { Icon(icon, label) }
+        IconToggleButton(on, { click() }, enabled = enabled, colors = IconButtonDefaults.iconToggleButtonColors(contentColor = paint.onBar, disabledContentColor = paint.onBar.copy(alpha = 0.4f), checkedContainerColor = paint.paint, checkedContentColor = paint.onPaint)) { Icon(icon, label) }
     BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 16.dp), contentAlignment = Alignment.BottomCenter) {
         val room = maxWidth
         HorizontalFloatingToolbar(
-            expanded = true,
+            expanded = true, colors = roomToolbarColors(),
             floatingActionButton = {
                 Box {
-                    FloatingToolbarDefaults.StandardFloatingActionButton({ insert = true }) { Icon(Sym.Add, t("android.notes.insert", "Insert")) }
+                    FloatingToolbarDefaults.StandardFloatingActionButton({ insert = true }, containerColor = paint.piece, contentColor = paint.onPiece) { Icon(Sym.Add, t("android.notes.insert", "Insert")) }
                     DropdownMenu(insert, { insert = false }) {
                         NoteMenuItem(t("android.notes.fmt.table", "Insert a table"), Sym.TableChart) { insert = false; ops.insertTable(ei) }
                         NoteMenuItem(t("android.notes.fmt.picture", "Add a picture"), Sym.AddPhotoAlternate) { insert = false; chrome.pictures() }

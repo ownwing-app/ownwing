@@ -164,8 +164,8 @@ describe("the timer's ring and size (README § 4.7)", () => {
       expect(Number(arc.dash.split(" ")[0])).toBeCloseTo(f * arc.c, 6);
     });
   }
-  it("defaults: width 8 (1–40), accent on surface3, remaining; no positive total draws the track alone", () => {
-    expect(ringOf({ total: 1000 })).toEqual({ total: 1000, width: 8, color: "accent", track: "var(--surface-3)", show: "remaining" });
+  it("defaults: width 8 (1–40), accent on the line colour, remaining; no positive total draws the track alone", () => {
+    expect(ringOf({ total: 1000 })).toEqual({ total: 1000, width: 8, color: "accent", track: "var(--line)", show: "remaining" });
     expect(ringOf({ total: 0 })!.total).toBeNull();
     expect(ringOf({ total: 1000, width: 99 })!.width).toBe(40);
     expect(ringOf({ total: 1000, width: 0 })!.width).toBe(1);

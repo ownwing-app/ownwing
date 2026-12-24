@@ -22,10 +22,7 @@ iOS.
 Other names, if the owner prefers:
 - **Cove:** a sheltered place.
 
-The accent follows the one-accent-per-module rule (memory `ownwing-design-language`). Photos is
-yellow and other apps already orange and cyan, so Files takes **iris blue**: about
-`oklch(0.58 0.19 268)`→`oklch(0.50 0.21 270)`, with white ink. It is tuned beside the others in
-light and dark during the build.
+Its colour is in `docs/brand/system/tokens.mjs`.
 
 ## 2. What the big products do, and where it lands here
 
@@ -377,14 +374,7 @@ spoken words (P4b); the natural-language chips parser.
 
 ## 8. The web app
 
-In the OwnWing look, from Photos' `DESIGN.md` and the suite's design records:
-- a grey shell with white 24 px cards, black pills and the sliding black "where you are" marker;
-- one iris accent card a screen; light, dark and system appearance;
-- GSAP rises and View Transitions;
-- French greetings ("Bonsoir, Alice");
-- no glass.
-
-The `impeccable`, `apple-design` and `emil-design-eng` skills guide the polish.
+In OwnWing's look (`docs/brand/system/book/`): Files is the sky-blue room.
 
 - **Left column:**
   - Home: a greeting, suggested files, the storage card, and the Desk once P4 lands;

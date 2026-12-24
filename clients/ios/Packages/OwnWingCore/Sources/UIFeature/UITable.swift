@@ -192,7 +192,7 @@ struct UITableBlock: View {
                         if n < rows.count - 1 { Divider().padding(.leading, 16) }
                     }
                 }
-                .background(Palette.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .background(Palette.card, in: RoundedRectangle(cornerRadius: Metrics.cardRadius))
             }
             if let f = footer(cols, rows) {
                 VStack(spacing: 0) {
@@ -207,7 +207,7 @@ struct UITableBlock: View {
                         if n < entries.count - 1 { Divider().padding(.leading, 16) }
                     }
                 }
-                .background(Palette.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .background(Palette.card, in: RoundedRectangle(cornerRadius: Metrics.cardRadius))
             }
         }
     }
@@ -304,9 +304,9 @@ struct UITableBlock: View {
                 direction == .rightToLeft ? -(max(0, g.contentSize.width - g.containerSize.width - g.contentOffset.x)) : max(0, g.contentOffset.x + g.contentInsets.leading)
             } action: { _, new in stickyX = new }
             .frame(height: height.map { CGFloat($0) })
-            .background(Palette.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Color(.separator), lineWidth: 0.5))
+            .background(Palette.card, in: RoundedRectangle(cornerRadius: 12))
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+            .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Palette.separator, lineWidth: 0.5))
             .accessibilityElement(children: .contain)
         }
 
@@ -326,7 +326,7 @@ struct UITableBlock: View {
                 ForEach(Array(cols.enumerated()), id: \.element.id) { i, c in
                     let cell = headerCell(c, ws[i], height: height, font: font, resizable: resizable)
                     if i == 0 {
-                        pinned(Color(.tertiarySystemBackground)) {
+                        pinned(Palette.card2) {
                             if leading > 0 { Color.clear.frame(width: leading, height: height) }
                             cell
                         }
@@ -334,8 +334,8 @@ struct UITableBlock: View {
                 }
                 if trailing > 0 { Color.clear.frame(width: trailing, height: height) }
             }
-            .background(Color(.tertiarySystemBackground))
-            .overlay(alignment: .bottom) { Rectangle().fill(Color(.separator)).frame(height: 0.5) }
+            .background(Palette.card2)
+            .overlay(alignment: .bottom) { Rectangle().fill(Palette.separator).frame(height: 0.5) }
         }
 
         private func headerCell(_ c: Col, _ w: Double, height: CGFloat, font: Font, resizable: Bool) -> some View {
@@ -351,7 +351,7 @@ struct UITableBlock: View {
                 .accessibilityAddTraits(.isHeader)
                 if resizable {
                     Color.clear.frame(width: 24).contentShape(Rectangle())
-                        .overlay(alignment: .trailing) { Rectangle().fill(Color(.separator)).frame(width: 0.5, height: height * 0.5) }
+                        .overlay(alignment: .trailing) { Rectangle().fill(Palette.separator).frame(width: 0.5, height: height * 0.5) }
                         .gesture(DragGesture(minimumDistance: 2).onChanged { g in
                             let dx = Double(direction == .rightToLeft ? -g.translation.width : g.translation.width)
                             live[c.id] = min(UITable.maxColumnWidth, max(max(20, c.minWidth), w + dx))
@@ -402,7 +402,7 @@ struct UITableBlock: View {
                 }
             }
             .background(bg)
-            .overlay(alignment: .bottom) { Rectangle().fill(Color(.separator)).frame(height: 0.5) }
+            .overlay(alignment: .bottom) { Rectangle().fill(Palette.separator).frame(height: 0.5) }
             .contentShape(Rectangle())
             .onTapGesture { owner.tap(r) }
             .contextMenu { if !items.isEmpty { UIMenuItems(items: items, ctx: c) } }
@@ -413,7 +413,7 @@ struct UITableBlock: View {
         }
 
         private func footerRow(_ f: (label: String?, cells: [String]), _ ws: [Double], leading: Double, trailing: Double, height: CGFloat, font: Font) -> some View {
-            let bg = Color(.tertiarySystemBackground)
+            let bg = Palette.card2
             return HStack(spacing: 0) {
                 ForEach(Array(cols.enumerated()), id: \.element.id) { i, col in
                     let text = !f.cells[i].isEmpty ? f.cells[i] : (i == 0 ? (f.label ?? "") : "")
@@ -424,7 +424,7 @@ struct UITableBlock: View {
                 if trailing > 0 { Color.clear.frame(width: trailing, height: height) }
             }
             .background(bg)
-            .overlay(alignment: .top) { Rectangle().fill(Color(.separator)).frame(height: 0.5) }
+            .overlay(alignment: .top) { Rectangle().fill(Palette.separator).frame(height: 0.5) }
         }
 
         private var ctx: UICtx { owner.ctx }

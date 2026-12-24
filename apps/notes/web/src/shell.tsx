@@ -1,16 +1,15 @@
-// The app frame, the same in every OwnWing web app (.claude/skills/ownwing-design/references/app-shell.md):
-// a rounded shell on a darker canvas; along the top the brand pill (the sidebar's toggle, the mark,
-// the wordmark) and search, last; a sidebar that opens (248px) and closes (a 56px rail): New, the
-// places with a sliding black pill, the folders and tags, and you at the foot. Settings, the OwnWing
-// account and Sign out live in the avatar menu. Phones get a slim header, a floating tab bar and a
-// round New button.
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+// The room, the same in every OwnWing web app: the page is painted in Notes' colour; along the top the app's icon
+// and name, search and the bell; a sidebar on the paint that opens and closes (a rail of icons): New, the places
+// with a sliding ink capsule, the folders and tags, and you at the foot; the title on the paint and one sheet
+// under it. Settings, the OwnWing account and Sign out live in the avatar menu. Phones get a slim header, a
+// floating ink bar with the open tab as a drop of the app's colour, and a round New button.
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import * as Dropdown from "@radix-ui/react-dropdown-menu";
 import { OWNWING_ID_ACCOUNT, OWNWING_ID_APPS, signOut, type Folder, type Me } from "./api";
 import * as act from "./actions";
 import { ArrowUpRight, Bell, CaretDown, CaretRight, Clock, DotsThree, Folder as FolderIcon, FolderAdd, Gear, GridFour, Hashtag, Import, Lock, MagnifyingGlass, Notes, Pin, Plus, SidebarCollapse, SidebarExpand, SignOut, Trash, UserCircle, Users, X } from "./icons";
 import { toggleSidebar, useSidebar } from "./look";
-import { BlurText, useSlideIndicator } from "./motion";
+import { RiseText, useSlideIndicator } from "./motion";
 import { link, leaveSearch, navigate, useLocation } from "./router";
 import { dialog, useFolders, useResource } from "./store";
 import { collate } from "./format";
@@ -26,7 +25,6 @@ export const places = () =>
     { path: "/shared", label: t("notes.place.shared", "Shared with me"), icon: Users },
     { path: "/locked", label: t("notes.place.locked", "Locked"), icon: Lock },
     { path: "/trash", label: t("notes.place.trash", "Trash"), icon: Trash },
-    { path: "/notifications", label: t("notes.notifications.title", "Notifications"), icon: Bell },
   ] as const;
 
 /** The phone's tab bar: fewer places; folders and tags have their own page. */
@@ -41,30 +39,12 @@ const tabs = () =>
 const isOn = (path: string, p: string) => (p === "/" ? path === "/" : path === p || path.startsWith(`${p}/`));
 const activeOf = (path: string, list: readonly { path: string }[]) => list.find((s) => isOn(path, s.path))?.path ?? "";
 
-/** Notes' mark (docs/brand/notes-mark.svg, the OwnWing icon style: .claude/skills/ownwing-icons): a
- *  white page with three lines cut through it, under a pale binding, on the orange tile. */
+/** Notes' icon (docs/brand/system: the generator writes it). */
 export function Mark({ size = 34 }: { size?: number }) {
-  const id = `nm${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
-  return (
-    <svg className="mark" viewBox="0 0 120 120" width={size} height={size} aria-hidden>
-      <defs>
-        <linearGradient id={`${id}g`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#FFA05C" />
-          <stop offset="1" stopColor="#F2711C" />
-        </linearGradient>
-      </defs>
-      <rect width="120" height="120" rx="28" fill={`url(#${id}g)`} />
-      <path d="M43 20 H77 A7 7 0 0 1 77 34 H43 A7 7 0 0 1 43 20 Z" fill="#FFE2CC" />
-      <path
-        fillRule="evenodd"
-        fill="#FFFFFF"
-        d="M39 28 H81 A11 11 0 0 1 92 39 V87 A11 11 0 0 1 81 98 H39 A11 11 0 0 1 28 87 V39 A11 11 0 0 1 39 28 Z M43.5 48 H76.5 A3.5 3.5 0 0 1 76.5 55 H43.5 A3.5 3.5 0 0 1 43.5 48 Z M43.5 61 H76.5 A3.5 3.5 0 0 1 76.5 68 H43.5 A3.5 3.5 0 0 1 43.5 61 Z M43.5 74 H62.5 A3.5 3.5 0 0 1 62.5 81 H43.5 A3.5 3.5 0 0 1 43.5 74 Z"
-      />
-    </svg>
-  );
+  return <img className="mark" src="/icons/icon.svg" width={size} height={size} alt="" />;
 }
 
-/** The black New pill: a note (in the folder on screen), a folder, an import. */
+/** New: a note (in the folder on screen), a folder, an import. */
 export function NewMenu({ round = false }: { round?: boolean }) {
   return (
     <Dropdown.Root dir={dir()} modal={false}>
@@ -74,8 +54,8 @@ export function NewMenu({ round = false }: { round?: boolean }) {
             <Plus size={26} weight="bold" />
           </button>
         ) : (
-          <button className="new-pill pill pressable" aria-label={t("notes.new", "New")} title={t("notes.new", "New")}>
-            <Plus size={20} weight="bold" /> <span className="new-label">{t("notes.new", "New")}</span>
+          <button className="new-pill pill pressable" aria-label={t("notes.action.new_note", "New note")} title={t("notes.action.new_note", "New note")}>
+            <Plus size={20} weight="bold" /> <span className="new-label">{t("notes.action.new_note", "New note")}</span>
           </button>
         )}
       </Dropdown.Trigger>
@@ -120,7 +100,7 @@ export function SearchPill({ phone = false }: { phone?: boolean }) {
     return () => clearTimeout(timer);
   }, [q]);
   return (
-    <label className="search-pill pill panel">
+    <label className="search-pill pill">
       <MagnifyingGlass size={18} />
       <input
         ref={input}
@@ -156,15 +136,6 @@ export function SearchPill({ phone = false }: { phone?: boolean }) {
   );
 }
 
-/** The unread count: a small pill at an item's end (a corner badge on the closed rail). */
-function Count({ n }: { n: number }) {
-  return (
-    <span className="side-count figures accent" aria-hidden>
-      {n > 99 ? "99+" : n}
-    </span>
-  );
-}
-
 /** The first letters of the first and last names, else the username's first letter. */
 export function initials(p: { name: string; username?: string }) {
   const words = p.name.split(/\s+/).filter(Boolean);
@@ -173,16 +144,17 @@ export function initials(p: { name: string; username?: string }) {
   return letters || [...(p.username ?? "")][0]?.toUpperCase() || "?";
 }
 
-/** Wide screens' top bar: the brand pill at the start, search last at the end. */
+/** Wide screens' top bar: the app's icon and name (home) with the sidebar's toggle, whose icon says what it will
+ *  do (collapse, or expand); search and the bell at the end. */
 export function TopBar() {
   const open = useSidebar() === "open";
   const label = open ? t("notes.sidebar.hide", "Hide the sidebar") : t("notes.sidebar.show", "Show the sidebar");
   const Icon = open ? SidebarCollapse : SidebarExpand;
   return (
     <header className="top">
-      <div className="logo-pill pill panel">
+      <div className="logo-pill">
         <a href="/" className="brand" onClick={(e) => link(e, "/")} aria-label={t("notes.home.label", "Notes, all notes")}>
-          <Mark size={30} />
+          <Mark size={46} />
           <span className="wordmark">Notes</span>
         </a>
         <button className="side-toggle pressable" onClick={toggleSidebar} aria-expanded={open} aria-controls="sidebar" aria-label={label} title={label}>
@@ -190,7 +162,24 @@ export function TopBar() {
         </button>
       </div>
       <SearchPill />
+      <BellLink />
     </header>
+  );
+}
+
+/** What's new, with how many are unread: the place Notifications, in the top bar and the phone's header. */
+function BellLink() {
+  const unread = useUnread();
+  const on = useLocation().split("?")[0] === "/notifications";
+  return (
+    <a href="/notifications" className="bell round pressable" onClick={(e) => link(e, "/notifications")} aria-label={unreadLabel(unread)} aria-current={on ? "page" : undefined}>
+      <Bell size={22} weight={on ? "fill" : "regular"} />
+      {unread > 0 && (
+        <span className="count figures" aria-hidden>
+          {unread > 99 ? "99+" : unread}
+        </span>
+      )}
+    </a>
   );
 }
 
@@ -211,7 +200,7 @@ export function FolderTree({ folders, active, compact = false }: { folders: Fold
       const kids = byParent.has(f.id);
       const open = !closed.has(f.id);
       rows.push(
-        <div key={f.id} className="tree-row" data-active={active === `/folder/${f.id}`} style={{ paddingInlineStart: 17 + depth * 16 }}>
+        <div key={f.id} className="tree-row" data-active={active === `/folder/${f.id}`} style={{ paddingInlineStart: depth * 16 }}>
           <a href={`/folder/${f.id}`} className="tree-link" onClick={(e) => link(e, `/folder/${f.id}`)}>
             <FolderIcon size={20} weight={active === `/folder/${f.id}` ? "fill" : "regular"} />
             <span className="tree-name">{f.name}</span>
@@ -248,7 +237,7 @@ export function FolderMenu({ folder, big = false }: { folder: Folder; big?: bool
   return (
     <Dropdown.Root dir={dir()} modal={false}>
       <Dropdown.Trigger asChild>
-        <button className={big ? "tool-btn round panel" : "tree-more"} aria-label={t("notes.folder.more", "More for {name}", { name: folder.name })}>
+        <button className={big ? "tool-btn round" : "tree-more"} aria-label={t("notes.folder.more", "More for {name}", { name: folder.name })}>
           <DotsThree size={big ? 20 : 16} weight="bold" />
         </button>
       </Dropdown.Trigger>
@@ -277,58 +266,49 @@ export function TagList({ active }: { active: string }) {
   );
 }
 
-/** Wide screens' sidebar: New, the places (the open one under a sliding black pill), the folders,
- *  the tags, and you at the foot. Open (248px, labels) or closed (a 56px rail of round buttons). */
+/** Wide screens' sidebar: New, the places (the open one on a sliding ink capsule), the folders, the tags, and you
+ *  at the foot. Open (labels) or closed (a rail of icons). */
 export function SideColumn({ me }: { me: Me }) {
   const path = useLocation().split("?")[0];
   const active = activeOf(path, places());
   const { container, indicator } = useSlideIndicator<HTMLDivElement, HTMLSpanElement>(active);
   const open = useSidebar() === "open";
   const folders = useFolders();
-  const unread = useUnread();
+  const pinned = useResource<{ notes: unknown[] }>("/api/notes?view=pinned").data?.notes.length ?? 0;
   return (
     <aside className="side" id="sidebar">
       <NewMenu />
-      <nav className="side-nav panel" aria-label={t("notes.places", "Places")}>
-        <div className="slide-col" ref={container} data-slide>
-          <span className="slide-ind" ref={indicator} />
-          {places().map((s) => (
-            <a
-              key={s.path}
-              href={s.path}
-              className="side-item"
-              data-active={active === s.path}
-              aria-current={active === s.path ? "page" : undefined}
-              onClick={(e) => link(e, s.path)}
-              title={open ? undefined : s.label}
-              aria-label={s.path === "/notifications" ? unreadLabel(unread) : undefined}
-            >
-              <s.icon size={20} weight={active === s.path ? "fill" : "regular"} />
-              <span className="side-label">{s.label}</span>
-              {s.path === "/notifications" && unread > 0 && <Count n={unread} />}
-            </a>
-          ))}
-        </div>
-      </nav>
-      {open && (
-        <div className="side-scroll">
-          <div className="side-section">
-            <div className="side-section-head">
-              <span>{t("notes.folders", "Folders")}</span>
-              <button className="icon-btn small" onClick={() => act.newFolder(null)} aria-label={t("notes.action.new_folder", "New folder")} title={t("notes.action.new_folder", "New folder")}>
-                <Plus size={15} />
-              </button>
-            </div>
-            {folders && folders.length > 0 ? <FolderTree folders={folders} active={path} /> : <p className="side-empty">{t("notes.folders.none", "No folders yet")}</p>}
+      <div className="side-places">
+        <nav className="side-nav" aria-label={t("notes.places", "Places")}>
+          <div className="slide-col" ref={container} data-slide>
+            <span className="slide-ind" ref={indicator} />
+            {places().map((s) => (
+              <a key={s.path} href={s.path} className="side-item" data-active={active === s.path} aria-current={active === s.path ? "page" : undefined} onClick={(e) => link(e, s.path)} title={open ? undefined : s.label}>
+                <s.icon size={20} weight={active === s.path ? "fill" : "regular"} />
+                <span className="side-label">{s.label}</span>
+                {s.path === "/pinned" && pinned > 0 && <span className="side-count">{pinned}</span>}
+              </a>
+            ))}
           </div>
-          <div className="side-section">
-            <div className="side-section-head">
-              <span>{t("notes.tags", "Tags")}</span>
+        </nav>
+        {open && (
+          <>
+            <div className="side-section">
+              <div className="side-section-head">
+                <h2 className="side-title">{t("notes.folders", "Folders")}</h2>
+                <button className="icon-btn small" onClick={() => act.newFolder(null)} aria-label={t("notes.action.new_folder", "New folder")} title={t("notes.action.new_folder", "New folder")}>
+                  <Plus size={16} />
+                </button>
+              </div>
+              {folders && folders.length > 0 ? <FolderTree folders={folders} active={path} /> : <p className="side-empty">{t("notes.folders.none", "No folders yet")}</p>}
             </div>
-            <TagList active={path} />
-          </div>
-        </div>
-      )}
+            <div className="side-section">
+              <h2 className="side-title">{t("notes.tags", "Tags")}</h2>
+              <TagList active={path} />
+            </div>
+          </>
+        )}
+      </div>
       <div className="side-foot">
         <UserMenu me={me} side />
       </div>
@@ -347,7 +327,7 @@ function UserMenu({ me, side = false }: { me: Me; side?: boolean }) {
             <span className="avatar">{initials(me.person)}</span>
           </button>
         ) : (
-          <button className="user-pill pill panel pressable" aria-label={t("notes.account.named", "Your account: {name}", { name: me.person.name })} title={t("notes.account", "Your account")}>
+          <button className="user-pill pressable" aria-label={t("notes.account.named", "Your account: {name}", { name: me.person.name })} title={t("notes.account", "Your account")}>
             <span className="avatar">{initials(me.person)}</span>
             <span className="user-text">
               <span className="user-name">{me.person.name}</span>
@@ -388,31 +368,24 @@ function UserMenu({ me, side = false }: { me: Me; side?: boolean }) {
 export const openAccount = () => void window.open(OWNWING_ID_ACCOUNT, "_blank", "noopener");
 export const openApps = () => void window.open(OWNWING_ID_APPS, "_blank", "noopener");
 
-/** Phones' header: the brand, then a round search button and the avatar. */
+/** Phones' header: the brand, then a round search button, the bell and the avatar. On the search page the
+ *  search field takes the brand's place. */
 export function MobileTop({ me }: { me: Me }) {
   const onSearch = useLocation().startsWith("/search");
-  const unread = useUnread();
   return (
     <header className="mobile-top">
       {onSearch ? (
         <SearchPill phone />
       ) : (
         <>
-          <a href="/" className="m-logo pill panel" onClick={(e) => link(e, "/")} aria-label={t("notes.home.label", "Notes, all notes")}>
-            <Mark size={28} />
+          <a href="/" className="m-logo" onClick={(e) => link(e, "/")} aria-label={t("notes.home.label", "Notes, all notes")}>
+            <Mark size={38} />
             <span className="wordmark">Notes</span>
           </a>
-          <button className="m-search round panel pressable" onClick={() => navigate("/search")} aria-label={t("notes.search", "Search")}>
+          <button className="m-search round pressable" onClick={() => navigate("/search")} aria-label={t("notes.search", "Search")}>
             <MagnifyingGlass size={20} />
           </button>
-          <button className="m-bell round panel pressable" onClick={() => navigate("/notifications")} aria-label={unreadLabel(unread)}>
-            <Bell size={20} />
-            {unread > 0 && (
-              <span className="m-bell-count figures" aria-hidden>
-                {unread > 99 ? "99+" : unread}
-              </span>
-            )}
-          </button>
+          <BellLink />
         </>
       )}
       <UserMenu me={me} />
@@ -427,7 +400,7 @@ export function TabBar() {
   const { container, indicator } = useSlideIndicator<HTMLDivElement, HTMLSpanElement>(active);
   return (
     <>
-      <nav className="tab-bar pill panel" aria-label={t("notes.places", "Places")}>
+      <nav className="tab-bar pill" aria-label={t("notes.places", "Places")}>
         <div className="slide-row" ref={container} data-slide>
           <span className="slide-ind" ref={indicator} />
           {list.map((s) => (
@@ -445,13 +418,13 @@ export function TabBar() {
   );
 }
 
-/** A page's title row: an optional line above, the title rising out of a blur, tools on the right. */
+/** A page's title on the paint: an optional line above, the count beside it, tools at the end. */
 export function PageHead({ kicker, title, sub, tools }: { kicker?: ReactNode; title: string; sub?: ReactNode; tools?: ReactNode }) {
   return (
     <div className="page-head">
       <div className="page-head-text">
         {kicker && <div className="kicker">{kicker}</div>}
-        <BlurText as="h1" className="page-title" text={title} />
+        <RiseText as="h1" className="page-title" text={title} />
         {sub && <p className="page-sub">{sub}</p>}
       </div>
       {tools && <div className="page-tools">{tools}</div>}

@@ -1,30 +1,23 @@
-# Each app's colours, and the other grounds
+# Colours of the logos
 
-Read when drawing a mark, picking a new app's hue, or making the dark, tinted or bare variant.
+The values live in `docs/brand/system/tokens.mjs`; the paint, text and soft tones are worked out from the one
+bright colour, and a pair that fails contrast stops the build.
 
-| App | Top → bottom | Pale accent | Glyph |
+| App | Colour | Symbol | Gold is |
 |---|---|---|---|
-| OwnWing (the sign-in, the iPhone app) | `#4A94FF` → `#1060F0` | `#CFE2FF` (the wing) | the owner's drawing |
-| Photos | `#FFD54A` → `#FF9F0A` | `#FFF1C4` (the sun) | a rounded frame, two hills |
-| Files | `#8A93FF` → `#4B57F0` | `#DADDFF` (the sheet) | OwnWing's folder, a slot cut out |
-| Notes | `#FFA05C` → `#F2711C` | `#FFE2CC` (the binding) | a page, three lines cut out |
-| Calendar | `#FF7A6B` → `#E5383B` | `#FFDAD5` (the header) | a page on two rings, the days and today cut out |
-| Reminders | `#4FD8C4` → `#0FA394` | `#CDF5EF` (the ticked circle) | a checklist, the tick cut out |
-| Contacts | `#A6B4CA` → `#5A6A84` | `#E2E8F1` (the index tabs) | a card, a person cut out |
-| Pomodoro (the example extension; launcher `#EE5596`) | `#FF7AB4` → `#E23A7E` | `#FFD6E8` (the time left) | a round timer with its crown |
+| OwnWing | `#3B6CFF` (home-screen ground, the roof) | cloud, folder, wing | the folder |
+| Photos | `#FF7FA8` | a picture of hills | the sun |
+| Files | `#36A9FF` | an open folder with a page | the folder |
+| Notes | `#9A7BFF` | a page and a feather | nothing: the feather is pale blue |
+| Calendar | `#FF6152` | a page with two rings | the marked day |
+| Reminders | `#2DBE8D` | a round tick | the tick |
+| Contacts | `#17B8C4` | an address book | its first tab |
+| Pomodoro | `#EE5596` | a stopwatch | the time that is left |
 
-Other extensions keep their colours in their own manifest (`launcher.color`) and folder; the
-marks in `docs/brand/` and their `docs/brand/README.md` include them, so check both before picking.
-A new app picks a hue no one uses (purple, green, brown are free; Contacts' slate is bluer than the graphite of `app` and `plain`), a top colour
-about 15 % lighter than the bottom, and a pale accent near white in the same hue. Write it into
-this table and `docs/brand/README.md`.
+**Free for a new app or extension**: food `#FF9A3D`, lime `#A3D43B`, clay `#D9A066`, orchid `#D986EA`, steel
+`#8FA9CC`. An extension's manifest names its colour in `launcher.color`; a colour too dark for ink is lightened
+until ink reads on it. An app without a known logo gets four squares on steel; an extension without an icon, its
+first letter in ink on its colour.
 
-## Other grounds
-
-- **Dark app icon** (`ownwing-icon-dark.svg`): the ink ground `#26272C` → `#121316`, the glyph
-  off-white `#F4F2EE`, the accent in the app's full colour.
-- **Tinted icon** (iOS 18+): black ground, white glyph, the accent `#BDBDBD`.
-- **The full logo** (`ownwing-logo*.svg`): the symbol above the lowercase wordmark; `#1D1D1F` on
-  light grounds, white on dark, the wing in the blue gradient. Only OwnWing itself has a wordmark.
-- **Bare marks** (a header next to the name): the glyph alone in `currentColor`, no tile; the
-  accent in `currentColor` at half strength (opacity 0.5), so it still reads as the second part.
+The line and the symbol: ink `#14183D`, white, gold `#FFC83D`, pale blue `#A9C4FF`; blue `#3B6CFF` and its deep
+`#2347D9` sparingly inside a symbol.

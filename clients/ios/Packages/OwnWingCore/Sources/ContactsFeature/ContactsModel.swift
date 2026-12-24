@@ -175,7 +175,7 @@ public final class ContactsModel {
         }
     }
 
-    func color(of book: String) -> Color { Color(css: self.book(book)?.color ?? "") ?? Palette.ink3 }
+    func color(of book: String) -> Color { Color(css: self.book(book)?.color ?? "") ?? Color(css: PickedColors.fallback)! }
 
     func photoURL(_ c: ConContact) -> URL? {
         guard c.hasPhoto, let baseURL else { return nil }
@@ -393,19 +393,6 @@ struct ContactsDeletion {
     let id: String
     let name: String
     init(_ c: ConContact) { id = c.id; name = c.shownName }
-}
-
-/// Contacts' slate, the web's accent (its mark's; white text on it 4.8:1 or more).
-enum ConTokens {
-    static let accent = Color(light: 0x5B6983, dark: 0x63728C)
-    /// the accent as text or a glyph (4.5:1 in both modes; `AccentText`)
-    static let accentText = Color(accentText: 0x5B6983)
-    static let accentSoft = Color(light: 0xECEFF4, dark: 0x232831)
-}
-
-/// The colours an address book can take (the web's swatches).
-enum ConSwatches {
-    static let all: [String] = ["#ff3b30", "#ff9f0a", "#ffd60a", "#30d158", "#64d2ff", "#0a84ff", "#5e5ce6", "#bf5af2", "#ff375f", "#a2845e", "#8e8e93"]
 }
 
 /// Labels in the person's language: the contract's keywords, or their own text as written.

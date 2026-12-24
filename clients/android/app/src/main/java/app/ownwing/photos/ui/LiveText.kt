@@ -1,11 +1,9 @@
 package app.ownwing.photos.ui
 
-import androidx.compose.material3.MaterialTheme
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
@@ -16,10 +14,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -31,16 +29,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import app.ownwing.core.t
 import app.ownwing.photos.Asset
 import app.ownwing.photos.PhotosAPI
@@ -74,7 +68,7 @@ fun LiveTextSheet(model: PhotosModel, item: TimelineItem, asset: Asset, onDismis
     val picked = remember(item.id) { mutableStateListOf<Int>() }
     LaunchedEffect(item.id) { if (asset.lines == true) lines = runCatching { model.api.textLines(item.id) }.getOrDefault(emptyList()) }
     val ls = lines
-    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = p.surfaceContainer) {
+    ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 28.dp).verticalScroll(rememberScrollState()), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp)) {
             Text(t("android.photos.text_in_this_photo", "Text in this photo"), color = p.onSurface, style = MaterialTheme.typography.titleLarge)
             if (ls == null) { app.ownwing.ui.LoadingState(); return@Column }

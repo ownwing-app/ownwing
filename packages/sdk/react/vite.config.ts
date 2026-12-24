@@ -20,7 +20,9 @@ const pdfFonts = {
 export default defineConfig({
   plugins: [react(), pdfFonts],
   resolve: { alias: { "@ownwing/sdk/ui": ui } },
-  build: { target: "es2022", outDir: "dist", sourcemap: false, assetsInlineLimit: 0 },
+  // the colours are `light-dark()` as written (the room's are set at run time, an ambient screen has a scheme of its own):
+  // compiled for older browsers they would all be fixed at the root
+  build: { target: "es2022", cssTarget: ["chrome123", "firefox120", "safari17.5"], outDir: "dist", sourcemap: false, assetsInlineLimit: 0 },
   server: { host: "127.0.0.1", port: 5188 },
   test: { environment: "jsdom", include: ["test/**/*.test.{ts,tsx}"], server: { deps: { inline: [/typescript\/src/] } } },
 });

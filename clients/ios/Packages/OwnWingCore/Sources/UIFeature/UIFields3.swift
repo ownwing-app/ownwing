@@ -132,7 +132,7 @@ struct UIPickerList: View {
         // without `search` the list filters itself; with it the server did
         let q = UITokens.fold(query.trimmingCharacters(in: .whitespaces))
         let items = searchBind != nil || q.isEmpty ? opts.items : opts.items.filter { UITokens.fold($0.label).contains(q) || UITokens.fold($0.subtitle ?? "").contains(q) }
-        List {
+        GroupedList {
             if opts.loading && opts.items.isEmpty {
                 HStack { Spacer(); ProgressView(); Spacer() }.listRowBackground(Color.clear)
             }
@@ -178,7 +178,7 @@ struct UIPickerList: View {
                 if !Task.isCancelled { ctx.screen.setState([(searchBind, .string(text))], animate: nil) }
             }
         }
-        .tint(ctx.accent)
+        .tint(ctx.accentText)
     }
 }
 
@@ -275,9 +275,9 @@ struct UITokensField: View {
                 .buttonStyle(.borderless)
                 .accessibilityLabel(t("ios.ui.remove_token", "Remove {item}", ["item": token]))
         }
-        .foregroundStyle(valid ? Color.primary : Color(.systemRed))
+        .foregroundStyle(valid ? Color.primary : Palette.danger)
         .padding(.leading, 10).padding(.trailing, 6).padding(.vertical, 5)
-        .background((valid ? Color(.tertiarySystemFill) : Color(.systemRed).opacity(0.15)), in: Capsule())
+        .background((valid ? Palette.card2 : Brand.dangerSoft), in: Capsule())
         .accessibilityElement(children: .combine)
         .accessibilityAction(named: t("ios.ui.remove", "Remove")) { set(list.filter { $0 != token }) }
     }

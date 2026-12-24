@@ -269,7 +269,7 @@ export function ContactEditor({ contact, books, groups, defaultBook, defaultGrou
 
   return (
     <form
-      className="ct-card panel page ct-edit"
+      className="ct-card ct-edit"
       onSubmit={(e) => {
         e.preventDefault();
         void save();
@@ -312,7 +312,7 @@ export function ContactEditor({ contact, books, groups, defaultBook, defaultGrou
           }}
         />
         {(photo || (contact?.hasPhoto && !photoGone)) && (
-          <button type="button" className="ow-text-btn" onClick={() => (setPhoto(null), setPhotoGone(true))}>
+          <button type="button" className="link-btn" onClick={() => (setPhoto(null), setPhotoGone(true))}>
             {t("contacts.edit.photo_remove", "Remove the photo")}
           </button>
         )}
@@ -339,7 +339,7 @@ export function ContactEditor({ contact, books, groups, defaultBook, defaultGrou
           </div>
         )}
         {person && !phonetic && (
-          <button type="button" className="ow-text-btn ct-more" onClick={() => setPhonetic(true)}>
+          <button type="button" className="link-btn ct-more" onClick={() => setPhonetic(true)}>
             {t("contacts.edit.phonetic_add", "Add phonetic names")}
           </button>
         )}

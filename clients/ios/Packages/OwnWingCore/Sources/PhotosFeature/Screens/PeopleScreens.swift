@@ -41,7 +41,7 @@ struct PeopleScreen: View {
                 }
                 if !pairs.isEmpty && !merging { suggestions }
                 if people.value != nil {
-                    if visible.isEmpty { PhotosEmpty(text: t("ios.photos.no_people_yet_faces_appear", "No people yet. Faces appear here as photos are scanned."), symbol: "person.crop.circle") }
+                    if visible.isEmpty { PhotosEmpty(text: t("ios.photos.no_people_yet_faces_appear", "No people yet. Faces appear here as photos are scanned.")) }
                     if !named.isEmpty { grid(named) }
                     if !unnamed.isEmpty {
                         SectionHead(t("ios.photos.not_named_yet", "Not named yet"))
@@ -56,9 +56,8 @@ struct PeopleScreen: View {
             .padding(.bottom, 100)
         }
         .scrollIndicators(.hidden)
+        .names(page: t("ios.photos.people", "People"))
         .photosPage()
-        .navigationTitle(t("ios.photos.people", "People"))
-        .navigationBarTitleDisplayMode(.inline)
         .task(id: model.generation) { await load() }
         .refreshable { await load() }
         .confirmationDialog(t("ios.photos.merge_people_into_one", "Merge {n} people into one?", ["n": picked.count]), isPresented: $confirmMerge, titleVisibility: .visible) {
@@ -97,8 +96,8 @@ struct PeopleScreen: View {
                         PhotosCard {
                             VStack(spacing: 12) {
                                 HStack(spacing: -10) {
-                                    FaceCircle(face: pair.a.face, size: 64).overlay(Circle().stroke(PhotosTokens.surface, lineWidth: 3))
-                                    FaceCircle(face: pair.b.face, size: 64).overlay(Circle().stroke(PhotosTokens.surface, lineWidth: 3))
+                                    FaceCircle(face: pair.a.face, size: 64).overlay(Circle().stroke(Palette.card2, lineWidth: 3))
+                                    FaceCircle(face: pair.b.face, size: 64).overlay(Circle().stroke(Palette.card2, lineWidth: 3))
                                 }
                                 HStack(spacing: 8) {
                                     Button(t("ios.photos.not_the_same", "Not the same")) { Task { try? await model.api.notSamePerson(pair.a.id, pair.b.id); pairs.removeAll { $0 == pair } } }
@@ -151,16 +150,16 @@ struct PersonCard: View {
     var body: some View {
         VStack(spacing: 8) {
             FaceCircle(face: person.face, size: 76)
-                .overlay { if picked { Circle().strokeBorder(style.accent.accent, lineWidth: 4) } }
+                .overlay { if picked { Circle().strokeBorder(style.room.paint, lineWidth: 4) } }
                 .opacity(person.hidden == true ? 0.5 : 1)
             Text((person.name ?? "").isEmpty ? t("ios.photos.add_a_name", "Add a name") : person.name!)
-                .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle((person.name ?? "").isEmpty ? PhotosTokens.ink3 : PhotosTokens.ink).lineLimit(1)
-            Text(PhotosFormat.number(person.count ?? 0)).font(PhotosType.meta).foregroundStyle(PhotosTokens.ink3)
+                .typeface(.label)
+                .foregroundStyle((person.name ?? "").isEmpty ? Palette.label2 : Palette.label).lineLimit(1)
+            Text(PhotosFormat.number(person.count ?? 0)).font(PhotosType.meta).foregroundStyle(Palette.label2)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 14)
-        .background(PhotosTokens.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .background(Palette.card2, in: RoundedRectangle(cornerRadius: Metrics.cardRadius))
     }
 }
 
@@ -177,14 +176,14 @@ struct PersonScreen: View {
     var body: some View {
         PhotoListScreen(query: .person(person.id), title: person.displayName) {
             VStack(alignment: .leading, spacing: 14) {
-                FaceCircle(face: person.face, size: 120).shadow(color: .black.opacity(0.12), radius: 12, y: 6)
+                FaceCircle(face: person.face, size: 120)
                 TextField(t("ios.photos.add_a_name", "Add a name"), text: $name)
-                    .font(.system(size: 34, weight: .bold)).tracking(-1)
+                    .typeface(.number(32))
                     .focused($editing)
                     .submitLabel(.done)
                     .onSubmit { Task { await saveName() } }
                     .onChange(of: editing) { _, now in if !now { Task { await saveName() } } }
-                Text(PhotosFormat.count(person.count ?? 0, "photo")).font(PhotosType.meta).foregroundStyle(PhotosTokens.ink3)
+                Text(PhotosFormat.count(person.count ?? 0, "photo")).font(PhotosType.meta).foregroundStyle(Palette.label2)
                 Button(hidden ? t("ios.photos.show_in_people", "Show in People") : t("ios.photos.hide_this_person", "Hide this person")) { Task { await toggleHidden() } }.buttonStyle(.photos(.secondary, compact: true))
                 if !maybe.isEmpty { maybeRow }
             }

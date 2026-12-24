@@ -211,6 +211,17 @@ class PimTest {
         assertEquals("!!!", ReminderRules.priorityMarks(1))
     }
 
+    @Test fun today_counts_what_was_completed_since_midnight() {
+        val list = fx<RemindersAnswer>("calendar/reminders.json").reminders
+        val now = CalDates.instant("2026-12-03T15:00:00Z", utc)!!
+        val midnight = CalDates.instant("2026-12-03T00:00:00Z", utc)!!.toEpochMilli()
+        val open = list.take(1)
+        fun done(id: String, at: Long?) = list[1].copy(id = id, completed = true, completedAt = at)
+        val all = ReminderRules.today(open, listOf(done("now", midnight), done("yesterday", midnight - 1), done("unknown", null), done(open[0].id, midnight)), utc, now)
+        assertEquals(listOf(open[0].id, "now"), all.map { it.id })
+        assertEquals(1, all.count { it.completed })
+    }
+
     @Test fun reminder_patch_sends_only_what_it_is_given_and_nulls() {
         val b = ReminderPatch().title("Milk").due(null).flagged(true).parent("uid").body
         assertEquals(setOf("title", "due", "flagged", "parent"), b.keys)

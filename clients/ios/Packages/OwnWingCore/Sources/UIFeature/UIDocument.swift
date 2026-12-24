@@ -97,7 +97,7 @@ struct UIDocumentBlock: View {
     // MARK: states
 
     @ViewBuilder private func placeholder<C: View>(@ViewBuilder _ content: () -> C) -> some View {
-        content().frame(maxWidth: .infinity).frame(height: 240).background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        content().frame(maxWidth: .infinity).frame(height: 240).background(Palette.card2, in: RoundedRectangle(cornerRadius: 14))
     }
 
     private func reason(_ p: UIDocLimits.Problem) -> String {
@@ -118,7 +118,7 @@ struct UIDocumentBlock: View {
                 Image(systemName: UIStyle.symbol("doc")).font(.title).foregroundStyle(.secondary)
                 Text(t("ios.ui.doc_cant_show", "Can't show this document")).font(.headline)
                 Text(reason(p)).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
-                Button(t("ios.ui.retry", "Retry")) { Task { await load(request()) } }.buttonStyle(.bordered).controlSize(.small)
+                Button(t("ios.ui.retry", "Retry")) { Task { await load(request()) } }.buttonStyle(.pill)
             }
             .padding(16)
         }
@@ -154,8 +154,8 @@ struct UIDocumentBlock: View {
             .frame(maxWidth: .infinity)
             .frame(height: viewerHeight(doc, isFit: isFit, spec: heightSpec))
             .frame(maxHeight: heightSpec.string == "fill" ? .infinity : nil)
-            .background(Color(.tertiarySystemFill))
-            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .background(Palette.card2)
+            .clipShape(RoundedRectangle(cornerRadius: 8))
             // as tall as its pages, the screen scrolls: the page is the one under a line a third down the screen
             .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minY } action: { top in
                 guard isFit, let pdf = doc.pdf, let bind = pageBind, let h = contentHeight, h > 0 else { return }
@@ -212,7 +212,7 @@ struct UIDocumentBlock: View {
         }
         .labelStyle(.iconOnly)
         .buttonStyle(.borderless)
-        .tint(ctx.accent)
+        .tint(ctx.accentText)
         .padding(.horizontal, 4)
         .frame(minHeight: 36)
     }

@@ -4,8 +4,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -17,7 +15,8 @@ import app.ownwing.core.LanguageRules
 import app.ownwing.core.t
 import app.ownwing.ui.LanguageNotice
 import app.ownwing.ui.OwnWingTheme
-import app.ownwing.ui.TonalPushedTopBar
+import app.ownwing.ui.PushedTopBar
+import app.ownwing.ui.RoomScaffold
 import org.junit.Rule
 import org.junit.Test
 
@@ -33,10 +32,9 @@ private object LanguageShots {
     fun Page(dark: Boolean) {
         HubShots
         OwnWingTheme(if (dark) "dark" else "light") {
-            Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+            RoomScaffold(topBar = { PushedTopBar(t("android.settings.language", "Language"), onBack = {}) }) {
                 Box(Modifier.fillMaxSize()) {
                     Column {
-                        TonalPushedTopBar(t("android.settings.language", "Language"), onBack = {}, scrollBehavior = null, container = MaterialTheme.colorScheme.surface)
                         Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) { LanguageList("fr", LanguageRules.coverage(apps, "fr"), null) {} }
                     }
                     LanguageNotice("Sample Notes", LanguageRules.match("fr")!!, Modifier.align(Alignment.BottomCenter).padding(16.dp)) {}

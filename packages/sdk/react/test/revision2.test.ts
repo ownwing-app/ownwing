@@ -82,7 +82,7 @@ describe("fills", () => {
     expect(fillCss(r, false)).toBeUndefined(); // the box is not known yet
   });
   it("gives a solid colour as its token's variable or the hex", () => {
-    expect(fillCss(readFill("surface2"), false)).toBe("var(--surface-2)");
+    expect(fillCss(readFill("surface2"), false)).toBe("var(--well)");
     expect(fillCss(readFill("#1068F080"), false)).toBe("#1068F080");
   });
   it("puts the first colour on one corner and the last on the opposite one (CSS's rule)", () => {

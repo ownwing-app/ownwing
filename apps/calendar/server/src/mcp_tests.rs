@@ -518,7 +518,7 @@ async fn today_answers_the_next_events_and_reminders_due() {
     let items = events["items"].as_array().unwrap();
     assert_eq!(items.iter().map(|i| i["title"].as_str().unwrap()).collect::<Vec<_>>(), ["Soon"]);
     let soon = &items[0];
-    assert_eq!((soon["kind"].as_str(), soon["subtitle"].as_str(), soon["allDay"].as_bool(), soon["color"].as_str()), (Some("event"), Some("Main St"), Some(false), Some("#0a84ff")));
+    assert_eq!((soon["kind"].as_str(), soon["subtitle"].as_str(), soon["allDay"].as_bool(), soon["color"].as_str()), (Some("event"), Some("Main St"), Some(false), Some("#ff6152")));
     assert!(soon["url"].as_str().unwrap().starts_with("/event/alice/calendar/") && soon["start"].as_i64().unwrap() < soon["end"].as_i64().unwrap());
     let reminders = api_get(&t, &tok, "/api/today", "reminders.example.com").await;
     assert_eq!(reminders["app"], "reminders");

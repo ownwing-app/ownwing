@@ -24,6 +24,20 @@ export function store<T>(initial: T) {
   };
 }
 
+/** Nothing here: a bird on the sheet, a line. */
+export function Empty({ bird = "owen", title, text, children }: { bird?: "owen" | "owen-think" | "owen-cheer"; title: string; text?: string; children?: ReactNode }) {
+  return (
+    <div className="empty">
+      <div className="empty-art" aria-hidden>
+        <img src={`/flock/${bird}.svg`} alt="" />
+      </div>
+      <strong>{title}</strong>
+      {text && <p>{text}</p>}
+      {children && <div className="empty-actions">{children}</div>}
+    </div>
+  );
+}
+
 type Render = (close: () => void) => ReactNode;
 const open = store<{ render: Render; title: string; wide?: boolean; onClose?: () => void } | null>(null);
 

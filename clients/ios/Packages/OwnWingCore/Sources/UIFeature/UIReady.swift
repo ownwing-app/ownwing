@@ -11,7 +11,7 @@ private struct UIInSheetKey: EnvironmentKey { static let defaultValue = false }
 extension EnvironmentValues {
     /// drawn inside a `List` or `Form`: a button becomes a full-width row
     var uiInList: Bool { get { self[UIInListKey.self] } set { self[UIInListKey.self] = newValue } }
-    /// a `settings` block: rows' icons are 29 pt chips
+    /// a `settings` block: rows' icons are soft chips
     var uiSettings: Bool { get { self[UISettingsKey.self] } set { self[UISettingsKey.self] = newValue } }
     /// shown in a sheet: a form's submit goes to the toolbar
     var uiInSheet: Bool { get { self[UIInSheetKey.self] } set { self[UIInSheetKey.self] = newValue } }
@@ -46,15 +46,10 @@ struct UIList: View {
         let settings = block.type == "settings"
         ScrollViewReader { proxy in
         Group {
-            List {
-                if let tabTitle {
-                    Section { tabTitle.view.listRowBackground(Color.clear).listRowInsets(EdgeInsets()).listRowSeparator(.hidden) }
-                        .listSectionSpacing(8)
-                }
+            GroupedList {
                 rows(nodes, onEnd)
             }
             .modifier(ListStyle(style: style))
-            .uiIf(tabTitle != nil) { $0.contentMargins(.top, 0, for: .scrollContent) }
             .modifier(UITabTitleScroll(title: tabTitle))
         }
         // (again as the rows arrive with the data)
@@ -119,7 +114,7 @@ struct UIEmbeddedList: View {
 
     private func section(_ b: UIBlock, _ c: UICtx) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            if let h = c.text(b, "header") { Text(verbatim: h).font(.footnote).foregroundStyle(.secondary).padding(.horizontal, Self.inset).accessibilityAddTraits(.isHeader) }
+            if let h = c.text(b, "header") { SectionHead(h) }
             card(c.expand(b.children))
             if let f = c.text(b, "footer") { Text(verbatim: f).font(.footnote).foregroundStyle(.secondary).padding(.horizontal, Self.inset) }
         }
@@ -132,7 +127,7 @@ struct UIEmbeddedList: View {
                 if i < nodes.count - 1 { Divider().padding(.leading, Self.inset) }
             }
         }
-        .background(Palette.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .background(Palette.card, in: RoundedRectangle(cornerRadius: Metrics.cardRadius))
     }
 }
 
@@ -167,7 +162,7 @@ struct UISection: View {
         Section {
             ForEach(ctx.expand(block.children)) { UIListChild(node: $0) }
         } header: {
-            if let header { Text(verbatim: header).accessibilityAddTraits(.isHeader) }
+            if let header { SectionHead(header) }
         } footer: {
             if let footer { Text(verbatim: footer) }
         }
@@ -189,7 +184,7 @@ struct UIRow: View {
                 HStack(spacing: 4) {
                     main
                     Menu { UISwipeButtons(items: lead + swipe, ctx: ctx) } label: {
-                        Image(systemName: "ellipsis").font(.system(size: 17)).foregroundStyle(Color(.secondaryLabel))
+                        Image(systemName: "ellipsis").font(.system(size: 17)).foregroundStyle(Brand.ink2)
                             .frame(width: 44, height: 28).contentShape(Rectangle().inset(by: -8))
                     }
                     .accessibilityLabel(t("ios.ui.more", "More"))
@@ -197,7 +192,6 @@ struct UIRow: View {
                 }
             } else { main }
         }
-        .listRowBackground(Palette.card)
         .uiIf(!swipe.isEmpty) { $0.swipeActions(edge: .trailing, allowsFullSwipe: true) { UISwipeButtons(items: swipe, ctx: ctx) } }
         .uiIf(!lead.isEmpty) { $0.swipeActions(edge: .leading, allowsFullSwipe: true) { UISwipeButtons(items: lead, ctx: ctx) } }
     }
@@ -213,8 +207,8 @@ struct UIRow: View {
 
     @ViewBuilder func label(_ destructive: Bool) -> some View {
         let title = ctx.text(block, "title"), subtitle = ctx.text(block, "subtitle"), value = ctx.text(block, "value")
-        let icon = ctx.text(block, "icon"), iconColor = ctx.color(block["iconColor"]) ?? (destructive ? Color(.systemRed) : ctx.accent)
-        let glyphColor = ctx.textColor(block["iconColor"]) ?? (destructive ? Color(.systemRed) : ctx.accentText)
+        let icon = ctx.text(block, "icon"), iconColor = ctx.color(block["iconColor"]) ?? (destructive ? Palette.danger : ctx.accentText)
+        let glyphColor = ctx.textColor(block["iconColor"]) ?? (destructive ? Palette.danger : ctx.accentText)
         let badge = ctx.text(block, "badge"), accessory = ctx.text(block, "accessory") ?? "none"
         let image = 40.0
         HStack(spacing: 12) {
@@ -223,7 +217,7 @@ struct UIRow: View {
                 UIBlockView(node: UINode(id: "leading", block: leading, ctx: ctx)).frame(maxWidth: image, maxHeight: image).clipped()
             } else if let src = ctx.text(block, "image"), !src.isEmpty {
                 UIImageBlock(block: UIBlock(type: "image", props: ["src": .string(src), "decorative": .bool(true)]), ctx: ctx)
-                    .frame(width: image, height: image).clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+                    .frame(width: image, height: image).clipShape(RoundedRectangle(cornerRadius: 9))
             } else if let icon {
                 if settings { IconChip(UIStyle.symbol(icon), color: iconColor) } else {
                     Image(systemName: UIStyle.symbol(icon)).font(.system(size: 20)).foregroundStyle(glyphColor).frame(width: 28)
@@ -234,7 +228,7 @@ struct UIRow: View {
             } else {
                 // as long as the words need, as on the web and Android: a cooking step cut short is no use
                 VStack(alignment: .leading, spacing: 2) {
-                    if let title { Text(verbatim: title).foregroundStyle(destructive ? Color(.systemRed) : Color.primary) }
+                    if let title { Text(verbatim: title).foregroundStyle(destructive ? Palette.danger : Color.primary) }
                     if let subtitle, !subtitle.isEmpty { Text(verbatim: subtitle).font(.subheadline).foregroundStyle(.secondary) }
                 }
                 .multilineTextAlignment(.leading)
@@ -247,7 +241,7 @@ struct UIRow: View {
                 Text(verbatim: value).foregroundStyle(.secondary).lineLimit(1)
             }
             if let badge, !badge.isEmpty {
-                Text(verbatim: badge).font(.caption.weight(.semibold)).foregroundStyle(.white).padding(.horizontal, 7).padding(.vertical, 2).background(Color(.systemRed), in: Capsule())
+                Text(verbatim: badge).font(.caption.weight(.bold)).foregroundStyle(Brand.night).padding(.horizontal, 7).padding(.vertical, 2).background(Brand.gold, in: Capsule())
             }
             switch accessory {
             case "chevron": Image(systemName: "chevron.forward").font(.system(size: 13, weight: .semibold)).foregroundStyle(.tertiary).accessibilityHidden(true)
@@ -291,10 +285,10 @@ struct UIDetail: View {
                             UIImageBlock(block: UIBlock(type: "image", props: ["src": .string(image), "decorative": .bool(true)]), ctx: ctx)
                                 .frame(width: 84, height: 84).clipShape(Circle())
                         } else if let icon {
-                            Image(systemName: UIStyle.symbol(icon)).font(.system(size: 34)).foregroundStyle(.white)
-                                .frame(width: 72, height: 72).background(ctx.color(block["iconColor"]) ?? ctx.accent, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                            Image(systemName: UIStyle.symbol(icon)).font(.system(size: 34, weight: .semibold)).foregroundStyle((ctx.color(block["iconColor"]) ?? ctx.accent).room.text)
+                                .frame(width: 72, height: 72).background((ctx.color(block["iconColor"]) ?? ctx.accent).room.soft, in: RoundedRectangle(cornerRadius: 22))
                         }
-                        if let title { Text(verbatim: title).font(.title2.weight(.bold)).multilineTextAlignment(.center) }
+                        if let title { Text(verbatim: title).typeface(.title).multilineTextAlignment(.center) }
                         if let subtitle, !subtitle.isEmpty { Text(verbatim: subtitle).font(.subheadline).foregroundStyle(.secondary) }
                     }
                     .frame(maxWidth: .infinity)
@@ -338,7 +332,6 @@ struct UIButtonBlock: View {
     let ctx: UICtx
     @Environment(\.uiInList) private var inList
     @Environment(\.uiParentAxis) private var parentAxis
-    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
         let label = ctx.text(block, "label") ?? ""
@@ -372,12 +365,12 @@ struct UIButtonBlock: View {
                 }
                 .buttonStyle(.plain)
                 .fontWeight(style == "primary" ? .semibold : nil)
-                .foregroundStyle(style == "destructive" ? Color(.systemRed) : (style == "plain" && !iconOnly ? Color.primary : ctx.accentText))
+                .foregroundStyle(style == "destructive" ? Palette.danger : (style == "plain" && !iconOnly ? Color.primary : ctx.accentText))
             } else if let bg {
                 // a background replaces the style's fill: the button draws it, in the ink that reads on it
                 Button(role: style == "destructive" ? .destructive : nil) { ctx.fire(actions, owner: block.id ?? label) } label: {
                     content
-                        .font(size == "small" ? .subheadline.weight(.semibold) : .body.weight(.semibold))
+                        .typeface(size == "small" ? .label : .button)
                         .foregroundStyle(ctx.defaultInk)
                         .padding(.horizontal, UIControlMetrics.padding(size == "small" ? .small : (size == "large" ? .large : .regular)))
                         .frame(minHeight: UIControlMetrics.height(size == "small" ? .small : (size == "large" ? .large : .regular)))
@@ -388,16 +381,16 @@ struct UIButtonBlock: View {
                 .buttonStyle(.plain)
             } else {
             switch style {
-            case "primary": button.uiProminent(accent: ctx.accent, ink: ctx.accentInk(scheme))
+            case "primary": button.uiProminent(accent: ctx.accent, ink: ctx.accent.room.on)
             // `plain` and `link` are the accent's text, as on the web and Android
             case "plain", "link": button.buttonStyle(.plain).foregroundStyle(ctx.accentText)
-            case "destructive": button.buttonStyle(.bordered).tint(Color(.systemRed))
-            default: button.buttonStyle(.bordered)
+            case "destructive": button.buttonStyle(UICapsuleButtonStyle(ground: Brand.dangerSoft, ink: Brand.danger))
+            default: button.buttonStyle(UICapsuleButtonStyle(ground: ctx.accent.room.soft, ink: ctx.accentText))
             }
             }
         }
         .controlSize(size == "small" ? .small : (size == "large" ? .large : .regular))
-        .tint(style == "destructive" ? Color(.systemRed) : ctx.accent)
+        .tint(style == "destructive" ? Palette.danger : ctx.accentText)
         .accessibilityLabel(label)
         .modifier(UIShortcutModifier(keys: ctx.text(block, "shortcut")))
         .uiIf(inList && bg != nil) { $0.listRowBackground(Color.clear) }
@@ -428,11 +421,11 @@ struct UIMenuButton: View {
             UIMenuItems(items: block["items"]?.list ?? [], ctx: ctx)
         } label: {
             if let icon {
-                if ctx.bool(block, "iconOnly", false) { Image(systemName: UIStyle.symbol(icon)).foregroundStyle(Color(.secondaryLabel)) } else { Label(label, systemImage: UIStyle.symbol(icon)) }
+                if ctx.bool(block, "iconOnly", false) { Image(systemName: UIStyle.symbol(icon)).foregroundStyle(Brand.ink2) } else { Label(label, systemImage: UIStyle.symbol(icon)) }
             } else { Text(verbatim: label) }
         }
         .accessibilityLabel(label)
-        .tint(ctx.accent)
+        .tint(ctx.accentText)
     }
 }
 
@@ -458,33 +451,32 @@ struct UITabs: View {
             ForEach(Array(tabs.enumerated()), id: \.offset) { i, tab in
                 Tab(ctx.text(tab["label"]) ?? "", systemImage: UIStyle.symbol(ctx.text(tab["icon"]) ?? "circle"), value: ids[i]) {
                     if let body = tab["body"].flatMap(UIBlock.init) {
-                        page(i, body)
+                        page(i, body).roomTab()
                     }
                 }
-                .badge(ctx.text(tab["badge"]).map { Text(verbatim: $0) })
             }
         }
-        .tint(ctx.accent)
+        .tint(ctx.accentText)
         .environment(\.uiTabTitles, nil)
         .onChange(of: selection.wrappedValue, initial: true) { _, id in titles?.current = ids.firstIndex(of: id) ?? 0 }
         .onDisappear { ctx.screen.env.set(tabPage: .some(nil)) }
-        // the extension's accessory sits above the tab bar (iOS 26's bottom accessory), not floating over it
+        // the extension's accessory sits right above the bar
         .modifier(UITabAccessory(host: inSheet ? nil : accessory))
+        .roomBar(tabs.enumerated().map { i, tab in
+            RoomPlace(ids[i], ctx.text(tab["label"]) ?? "", symbol: UIStyle.symbol(ctx.text(tab["icon"]) ?? "circle"), note: ctx.text(tab["badge"]))
+        }, selection: selection)
     }
 
     private func page(_ i: Int, _ body: UIBlock) -> some View {
         let title = titles.map { UITabTitle(text: ctx.text(ctx.screen.document?.title) ?? "", tab: i, titles: $0) }
-        let nodes = ctx.resolve(body)
-        // a page that scrolls starts with the title; over any other it stands still
-        let scrolls = nodes.count == 1 && (["list", "settings"].contains(nodes[0].block.type) || (nodes[0].block.type == "scroll" && (ctx.text(nodes[0].block, "axis") ?? "vertical") == "vertical"))
         return UIBlockView(node: UINode(id: "tab-\(i)", block: body, ctx: ctx))
-            .environment(\.uiTabTitle, scrolls ? title : nil)
-            .uiIf(title != nil && !scrolls) { $0.safeAreaInset(edge: .top, spacing: 0) { title?.view.padding(.horizontal, 16).padding(.bottom, 8) } }
-            // a tab's page is the grouped background, as a screen's: cards of `surface` show on it
+            .environment(\.uiTabTitle, title)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Palette.bg.ignoresSafeArea())
-            // env.width/height: the page's own space, above the floating tab bar and its accessory (§ 5.6)
+            // env.width/height: the page's own space, under its title and above the floating bar and its accessory (§ 5.6)
             .onGeometryChange(for: UIBodySize.self) { UIBodySize.of($0) } action: { ctx.screen.env.set(tabPage: .some($0)) }
+            .modifier(UITabTitleZone(title: title))
+            // a tab's page is the sheet, as a screen's: cards of `surface` show on it. A page of one colour goes on under the bar
+            .background { Group { if let fill = ctx.fill(body["background"]) { UIFillView(fill: fill, accent: ctx.accent) } else { Palette.bg } }.ignoresSafeArea() }
             // the page ends 8 points above the accessory, as on the web and Android
             .uiIf(accessory != nil && !inSheet) { $0.safeAreaPadding(.bottom, 8) }
     }
@@ -498,37 +490,38 @@ struct UISegmented: View {
         let bind = block["bind"]?.string ?? ""
         let current = Expr.str(ctx.screen.box(bind).value)
         let onChange = block.actions("onChange")
-        Picker("", selection: Binding<String>(
+        SegmentedPicker("", selection: Binding<String>(
             get: { current },
             set: { key in
                 let v = options.first { Expr.str($0["value"] ?? .null) == key }?["value"] ?? .string(key)
                 ctx.screen.setState([(bind, v)], animate: nil)
                 ctx.fire(onChange, locals: ["event": .map(["value": v])])
-            })) {
-            ForEach(Array(options.enumerated()), id: \.offset) { _, o in
-                Text(verbatim: o["label"]?.string ?? "").tag(Expr.str(o["value"] ?? .null))
-            }
-        }
-        .pickerStyle(.segmented)
-        .labelsHidden()
+            }), options: options.map { (Expr.str($0["value"] ?? .null), $0["label"]?.string ?? "") })
     }
 }
 
 struct UIEmpty: View {
     let block: UIBlock
     let ctx: UICtx
-    @Environment(\.colorScheme) private var scheme
+    /// the whole screen is this: a bird on the floor; else a card among other blocks
+    @Environment(\.uiWholePage) private var whole
     var body: some View {
         let title = ctx.text(block, "title") ?? "", message = ctx.text(block, "message")
         let button = block["button"]?.map
-        ContentUnavailableView {
-            Label(title, systemImage: UIStyle.symbol(ctx.text(block, "icon") ?? "circle"))
-        } description: {
-            if let message { Text(verbatim: message) }
-        } actions: {
-            if let button { Button(ctx.text(button["label"]) ?? "") { ctx.fire(UIScreenAction.list(button["action"])) }.uiProminent(accent: ctx.accent, ink: ctx.accentInk(scheme)) }
+        let act = { if let button { ctx.fire(UIScreenAction.list(button["action"])) } }
+        if whole {
+            Moment(.owen, title: title, message: message) {
+                if let button { Button(ctx.text(button["label"]) ?? "", action: act).buttonStyle(.room(.ink)) }
+            }
+        } else {
+            MessageView(.owen, title: title, message: message, action: button.map { (label: ctx.text($0["label"]) ?? "", run: act) })
         }
     }
+}
+
+private struct UIWholePageKey: EnvironmentKey { static let defaultValue = false }
+extension EnvironmentValues {
+    var uiWholePage: Bool { get { self[UIWholePageKey.self] } set { self[UIWholePageKey.self] = newValue } }
 }
 
 struct UIProgressBlock: View {
@@ -548,7 +541,7 @@ struct UIProgressBlock: View {
             }
         }
         .frame(maxWidth: bar ? .infinity : nil)
-        .tint(ctx.accent)
+        .tint(ctx.accentText)
     }
 }
 
@@ -608,20 +601,27 @@ struct UIToolbarContent: ToolbarContent {
         items.compactMap(\.map).filter { ctx.eval($0["if"]).isNull || ctx.eval($0["if"]).truthy }
     }
 
+    /// on the paint (a screen's own bar); a sheet's bar is the system's
+    var painted = false
+
     var body: some ToolbarContent {
-        ToolbarItem(placement: .topBarLeading) {
-            if !close.isEmpty {
-                Button(t("ios.ui.close", "Close")) { ctx.fire(close) }
-            }
+        if !close.isEmpty {
+            ToolbarItem(placement: .topBarLeading) { Button(t("ios.ui.close", "Close")) { ctx.fire(close) } }
         }
-        ToolbarItemGroup(placement: .topBarTrailing) {
-            ForEach(Array(visible.filter { ctx.text($0["placement"]) != "secondary" }.enumerated()), id: \.offset) { _, i in UIToolbarButton(item: i, ctx: ctx) }
-            let secondary = visible.filter { ctx.text($0["placement"]) == "secondary" }
-            if !secondary.isEmpty {
-                Menu {
-                    ForEach(Array(secondary.enumerated()), id: \.offset) { _, i in UIToolbarButton(item: i, ctx: ctx, inMenu: true) }
-                } label: { Image(systemName: "ellipsis").accessibilityLabel(t("ios.ui.more", "More")) }
-            }
+        if painted {
+            RoomTool { HStack(spacing: 2) { tools.frame(minWidth: 40, minHeight: 44) } }
+        } else {
+            ToolbarItemGroup(placement: .topBarTrailing) { tools }
+        }
+    }
+
+    @ViewBuilder private var tools: some View {
+        ForEach(Array(visible.filter { ctx.text($0["placement"]) != "secondary" }.enumerated()), id: \.offset) { _, i in UIToolbarButton(item: i, ctx: ctx) }
+        let secondary = visible.filter { ctx.text($0["placement"]) == "secondary" }
+        if !secondary.isEmpty {
+            Menu {
+                ForEach(Array(secondary.enumerated()), id: \.offset) { _, i in UIToolbarButton(item: i, ctx: ctx, inMenu: true) }
+            } label: { Image(systemName: "ellipsis").accessibilityLabel(t("ios.ui.more", "More")) }
         }
     }
 }
@@ -654,17 +654,17 @@ struct UIToolbarButton: View {
     }
 }
 
-/// A toolbar item's badge: a red capsule with the number, or a dot.
+/// A toolbar item's badge: a gold capsule with the number, or a dot.
 struct UIBadgeView: View {
     let badge: UIBadge
     var body: some View {
         switch badge {
         case .dot:
-            Circle().fill(Color(.systemRed)).frame(width: 9, height: 9).accessibilityHidden(true)
+            Circle().fill(Brand.gold).frame(width: 9, height: 9).accessibilityHidden(true)
         case .text(let s):
-            Text(verbatim: s).font(.system(size: 11, weight: .bold).monospacedDigit()).foregroundStyle(.white)
-                .padding(.horizontal, 5).frame(minWidth: 16, minHeight: 16)
-                .background(Color(.systemRed), in: Capsule())
+            Text(verbatim: s).font(.system(size: 11, weight: .bold).monospacedDigit()).foregroundStyle(Brand.night)
+                .padding(.horizontal, 5).frame(minWidth: 18, minHeight: 18)
+                .background(Brand.gold, in: Capsule())
                 .accessibilityHidden(true)
         }
     }
@@ -672,27 +672,30 @@ struct UIBadgeView: View {
 
 
 extension View {
-    /// A `primary` button: `UIProminentButtonStyle`.
+    /// A `primary` button: `UICapsuleButtonStyle`.
     @ViewBuilder func uiProminent(accent: Color, ink: Color) -> some View {
-        buttonStyle(UIProminentButtonStyle(accent: accent, ink: ink))
+        buttonStyle(UICapsuleButtonStyle(ground: accent, ink: ink))
     }
 }
 
-/// A filled capsule in the accent, its label in the ink the ink rule picks for it (§ 3: dark above 0.179 luminance), so a light
-/// `accent` doesn't carry white text.
-struct UIProminentButtonStyle: ButtonStyle {
-    let accent: Color
+/// A filled capsule. In the accent, its label is the ink the ink rule picks for it (§ 3: dark above 0.179 luminance), so a
+/// light `accent` doesn't carry white text.
+struct UICapsuleButtonStyle: ButtonStyle {
+    let ground: Color
     let ink: Color
     @Environment(\.controlSize) private var size
     @Environment(\.isEnabled) private var enabled
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(size == .small ? .subheadline.weight(.semibold) : .body.weight(.semibold))
+            .typeface(size == .small ? .label : .button)
             .foregroundStyle(ink)
             .padding(.horizontal, UIControlMetrics.padding(size))
             .frame(minHeight: UIControlMetrics.height(size))
-            .background(accent.opacity(enabled ? (configuration.isPressed ? 0.8 : 1) : 0.35), in: Capsule())
+            .background(ground, in: Capsule())
+            .opacity(enabled ? 1 : 0.45)
             .contentShape(Capsule())
+            .scaleEffect(configuration.isPressed ? 0.97 : 1)
+            .animation(OwnWingMotion.everyday, value: configuration.isPressed)
     }
 }

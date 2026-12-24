@@ -9,7 +9,7 @@ import UICore
 @MainActor @Observable
 final class UIAccessoryHost {
     let model: UIScreenModel
-    /// the tab views on screen that draw it (`.tabViewBottomAccessory`): while any is, the floating capsule stays away
+    /// the tab views on screen that draw it above their bar: while any is, the floating capsule stays away
     var tabViews = 0
     /// ambient screens on top (revision 4, § 2.3): while any is, the accessory isn't drawn
     var ambientScreens = 0
@@ -47,8 +47,6 @@ extension EnvironmentValues {
 /// The accessory's body, one line at most 52 points tall (taller is clipped), one accessibility element.
 struct UIAccessoryContent: View {
     let host: UIAccessoryHost
-    /// the floating capsule: its own material; in a tab view the system draws the bar
-    var capsule = false
 
     var body: some View {
         let nodes = host.nodes()
@@ -58,24 +56,22 @@ struct UIAccessoryContent: View {
                 ForEach(nodes) { UIBlockView(node: $0) }
             }
             .environment(\.uiCtx, ctx)
-            .tint(ctx.accent)
+            .tint(ctx.accentText)
             // the pill's own inset (`sm`, 8), the same on the web and Android; the document spaces its parts
             .padding(.horizontal, 8)
-            .frame(maxWidth: .infinity, minHeight: capsule ? 44 : nil, maxHeight: UIAccessoryHost.maxHeight)
+            .frame(maxWidth: .infinity, minHeight: 44, maxHeight: UIAccessoryHost.maxHeight)
             .clipped()
-            .uiIf(capsule) {
-                $0.background(.regularMaterial, in: Capsule())
-                    .overlay(Capsule().strokeBorder(Color(.separator).opacity(0.5), lineWidth: 0.5))
-                    .shadow(color: .black.opacity(0.12), radius: 10, y: 2)
-                    .padding(.horizontal, 16)
-                    .padding(.bottom, 8)
-            }
+            .background(Brand.surface, in: Capsule())
+            .overlay(Capsule().strokeBorder(Palette.separator, lineWidth: 1))
+            .floats()
+            .padding(.horizontal, 14)
+            .padding(.bottom, 8)
             .accessibilityElement(children: .contain)
         }
     }
 }
 
-/// Over the whole container: the capsule above the home indicator, unless a tab view on screen draws it as its bottom accessory.
+/// Over the whole container: the capsule above the home indicator, unless a tab view on screen draws it above its bar.
 struct UIAccessoryInset: ViewModifier {
     let host: UIAccessoryHost?
 
@@ -83,7 +79,7 @@ struct UIAccessoryInset: ViewModifier {
         content
             .environment(\.uiAccessory, host)
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                if let host, host.tabViews == 0, host.ambientScreens == 0 { UIAccessoryContent(host: host, capsule: true) }
+                if let host, host.tabViews == 0, host.ambientScreens == 0 { UIAccessoryContent(host: host) }
             }
             .background {
                 if let host {
@@ -95,19 +91,14 @@ struct UIAccessoryInset: ViewModifier {
     }
 }
 
-/// A tab view's own place for it: iOS 26's bottom accessory, enabled only while the accessory draws something.
+/// A tab view's own place for it: right above the floating bar.
 struct UITabAccessory: ViewModifier {
     let host: UIAccessoryHost?
 
     func body(content: Content) -> some View {
         if let host {
-            let visible = !host.nodes().isEmpty && host.ambientScreens == 0
-            Group {
-                if #available(iOS 26.1, *) {
-                    content.tabViewBottomAccessory(isEnabled: visible) { UIAccessoryContent(host: host) }
-                } else {
-                    content.tabViewBottomAccessory { UIAccessoryContent(host: host) }
-                }
+            content.safeAreaInset(edge: .bottom, spacing: 0) {
+                if host.ambientScreens == 0 { UIAccessoryContent(host: host) }
             }
             .onAppear { host.tabViews += 1 }
             .onDisappear { host.tabViews -= 1 }

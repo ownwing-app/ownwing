@@ -1,6 +1,5 @@
 package app.ownwing.adaptive
 
-import androidx.compose.ui.graphics.Color
 import app.cash.paparazzi.DeviceConfig
 import app.cash.paparazzi.Paparazzi
 import app.ownwing.adaptive.expr.AndroidCldr
@@ -40,13 +39,13 @@ object Shots {
         app.ownwing.adaptive.FrameBudget.main.newFrame()
         val accessory = accessoryPath?.let { ap ->
             val m = Fixtures.open(ap, transport)
-            val h = app.ownwing.adaptive.ui.ScreenHostImpl(m, kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Unconfined), NoNav, NoEnv, null, "Sample", androidx.compose.material3.SnackbarHostState(), java.io.File(System.getProperty("java.io.tmpdir")))
+            val h = app.ownwing.adaptive.ui.ScreenHostImpl(m, kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Unconfined), NoNav, NoEnv, "Sample", androidx.compose.material3.SnackbarHostState(), java.io.File(System.getProperty("java.io.tmpdir")))
             app.ownwing.adaptive.ui.AccessoryHost(m, h)
         }
         p.snapshot(name) {
-            OwnWingTheme(if (dark) "dark" else "light") {
+            OwnWingTheme(if (dark) "dark" else "light", mark = { h -> app.ownwing.ui.MonogramMark("Sample", null, h) }) {
               androidx.compose.runtime.CompositionLocalProvider(app.ownwing.adaptive.ui.LocalPreview provides true) {
-                AdaptiveScreen(model, NoNav, NoEnv, null, "Sample", isRoot = true, inSheet = false, onClose = {}, accessory = accessory)
+                AdaptiveScreen(model, NoNav, NoEnv, "Sample", isRoot = true, inSheet = false, onClose = {}, accessory = accessory)
               }
             }
         }

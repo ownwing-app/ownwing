@@ -3,69 +3,8 @@ import OwnWingCore
 import OwnWingUI
 import FilesCore
 
-/// Files' design tokens, the same numbers as apps/files/web/src/styles/tokens.css: Photos' Calm
-/// Console (grey canvas, lighter shell, white cards, black for structure) with one accent, iris.
-/// Light or dark is the app's (`ownwing.appearance`, OwnWing's Settings › General › Appearance).
-enum FilesTokens {
-    static let canvas = Color(light: OKLCH(0.925, 0.004, 300), dark: OKLCH(0.13, 0.004, 285))
-    static let shell = Color(light: OKLCH(0.962, 0.003, 300), dark: OKLCH(0.165, 0.004, 285))
-    static let surface = Color(light: OKLCH(0.996, 0.001, 300), dark: OKLCH(0.205, 0.005, 285))
-    static let surface2 = Color(light: OKLCH(0.955, 0.003, 300), dark: OKLCH(0.245, 0.005, 285))
-    static let surface3 = Color(light: OKLCH(0.925, 0.004, 300), dark: OKLCH(0.29, 0.006, 285))
-    static let line = Color(light: OKLCH(0.915, 0.004, 300), dark: OKLCH(0.285, 0.006, 285))
-    static let ink = Color(light: OKLCH(0.2, 0.006, 285), dark: OKLCH(0.965, 0.002, 285))
-    static let ink2 = Color(light: OKLCH(0.44, 0.008, 285), dark: OKLCH(0.8, 0.005, 285))
-    static let ink3 = Color(light: OKLCH(0.54, 0.008, 285), dark: OKLCH(0.68, 0.006, 285))
-    /// black in light mode, near-white in dark: where you are, what you do next
-    static let primary = Color(light: OKLCH(0.2, 0.006, 285), dark: OKLCH(0.965, 0.002, 285))
-    static let primaryInk = Color(light: OKLCH(0.99, 0, 0), dark: OKLCH(0.18, 0.005, 285))
-    static let up = Color(light: OKLCH(0.55, 0.15, 150), dark: OKLCH(0.76, 0.15, 150))
-    static let danger = Color(light: OKLCH(0.56, 0.2, 25), dark: OKLCH(0.72, 0.17, 25))
-    static let dangerSoft = Color(light: OKLCH(0.95, 0.035, 25), dark: OKLCH(0.3, 0.07, 25))
-
-    /// The viewer is always a darkroom.
-    enum Dark {
-        static let bg = Color(oklch: 0.1, 0.003, 285)
-        static let bg2 = Color(oklch: 0.165, 0.004, 285)
-        static let bg3 = Color(oklch: 0.22, 0.005, 285)
-        static let ink = Color(oklch: 0.965, 0.002, 285)
-        static let ink2 = Color(oklch: 0.76, 0.005, 285)
-    }
-
-    static let rControl: CGFloat = 14
-    static let rCard: CGFloat = 24
-}
-
-/// Iris, Files' one accent (tokens.css `--accent*`, light and dark). Fixed, like the web's.
-enum Iris {
-    static let accent = Color(light: OKLCH(0.58, 0.19, 268), dark: OKLCH(0.66, 0.17, 268))
-    static let accent2 = Color(light: OKLCH(0.5, 0.21, 272), dark: OKLCH(0.58, 0.19, 272))
-    static let ink = Color(oklch: 0.99, 0, 0)
-    static let soft = Color(light: OKLCH(0.955, 0.035, 268), dark: OKLCH(0.3, 0.076, 268))
-    static let text = Color(light: OKLCH(0.5, 0.19, 268), dark: OKLCH(0.8, 0.12, 268))
-    static var gradient: LinearGradient {
-        LinearGradient(colors: [accent, accent2], startPoint: .topLeading, endPoint: .bottomTrailing)
-    }
-}
-
-/// How each family of file looks (the web's filelook.tsx: a hue per family, a quiet wash tile).
+/// How each family of file looks (the web's filelook.tsx): its icon, in the app's colour.
 extension FilesKind {
-    var hue: Double? {
-        switch self {
-        case .folder: 268
-        case .image: 330
-        case .video: 20
-        case .audio: 300
-        case .pdf: 25
-        case .doc: 255
-        case .sheet: 150
-        case .slides: 55
-        case .code: 200
-        case .archive: 80
-        case .text, .other: nil
-        }
-    }
-
     var symbol: String {
         switch self {
         case .folder: "folder.fill"
@@ -104,8 +43,8 @@ extension FilesKind {
 
 /// A folder's colour (the web's FOLDER_COLORS: shown in Files only, the folder on the NAS keeps its name).
 enum FolderColor {
-    static let all: [(name: String, hue: Double)] = [("red", 25), ("orange", 55), ("yellow", 95), ("green", 150), ("teal", 190), ("blue", 250), ("iris", 268), ("pink", 350), ("grey", -1)]
-    static func hue(_ name: String?) -> Double? { all.first { $0.name == name }?.hue }
+    static let all: [(name: String, color: UInt32)] = [("red", 0xFF6152), ("orange", 0xFF9A3D), ("yellow", 0xFFC83D), ("green", 0x2DBE8D), ("teal", 0x17B8C4), ("blue", 0x36A9FF), ("iris", 0x9A7BFF), ("pink", 0xFF7FA8), ("grey", 0x8FA9CC)]
+    static func color(_ name: String?) -> UInt32? { all.first { $0.name == name }?.color }
     /// A colour's name for VoiceOver (the stored name stays as the server knows it).
     static func label(_ name: String) -> String {
         switch name {
@@ -121,8 +60,12 @@ enum FolderColor {
         default: name
         }
     }
-    static func swatch(_ hue: Double) -> Color { hue < 0 ? Color(oklch: 0.6, 0.01, 285) : Color(oklch: 0.66, 0.15, hue) }
     static let emoji = ["📁", "📄", "📷", "🎬", "🎵", "💼", "🏠", "🧾", "💶", "🏦", "✈️", "🎓", "🩺", "🚗", "👶", "❤️", "⭐", "🔒", "🗂️", "📦", "🛠️", "🎨", "📚", "🌍"]
+}
+
+extension FilesNode {
+    /// Its colours: a folder's own, else the app's.
+    var look: ModuleStyle { folder ? FolderColor.color(color).map(ModuleStyle.of) ?? .files : .files }
 }
 
 /// Sizes and dates the way the web writes them (format.ts).

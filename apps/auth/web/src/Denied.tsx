@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { appName, call } from "./api";
-import { AppMark, Glyph } from "./marks";
+import { AppMark } from "./marks";
 import { ErrorView } from "./ui";
 import { t } from "./i18n";
 
 /** `/denied?app=<id>&why=noaccess|notready`: signed in, but this app (or protected site) isn't
- * theirs (no token was made). Not a failure: the app's mark with a padlock, what to do. */
+ * theirs (no token was made). Not a failure: Luna at the door with the app's mark, what to do. */
 export function Denied() {
   const q = new URLSearchParams(location.search);
   const app = q.get("app") ?? "";
@@ -23,12 +23,8 @@ export function Denied() {
   }, [app]);
   return (
     <ErrorView
-      art={
-        <span className="badge-wrap">
-          <AppMark id={app} size={64} site={found?.site} />
-          <span className="badge"><Glyph kind={notReady ? "clock" : "lock"} size={16} weight={2.2} /></span>
-        </span>
-      }
+      bird={notReady ? "owen-think" : "luna"}
+      badge={<AppMark id={app} size={56} site={found?.site} />}
       title={notReady ? t("denied.soon.title", "{app} is coming soon", { app: cap(name) }) : t("denied.title", "You don't have {app}", { app: name })}
       text={notReady ? t("denied.soon.text", "{app} doesn't keep everyone's things apart yet, so for now only the owner can open it.", { app: cap(name) }) : t("denied.text", "Ask your OwnWing admin to give you {app}.", { app: name })}
       action={{ label: t("denied.back", "Back to OwnWing"), href: "/" }}

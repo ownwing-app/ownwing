@@ -1,6 +1,7 @@
 import SwiftUI
 import UIKit
 import UserNotifications
+import OwnWingUI
 import PhotosFeature
 
 @main
@@ -22,6 +23,7 @@ struct OwnWingApp: App {
 /// upload sessions while the app was closed; the live activities' controls find their handler.
 final class AppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        RoomBarLook.install()
         PhotosBackup.shared.launch()
         // OwnWing's notifications: background app refresh looks for new ones (NotificationsCenter.swift)
         NotificationsCenter.registerBackground()

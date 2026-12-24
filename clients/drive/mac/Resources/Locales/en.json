@@ -15,7 +15,6 @@
   "drive.menu.signed_out": "Not signed in",
   "drive.menu.signin": "Sign in…",
   "drive.menu.web": "Open Files on the web",
-  "drive.page.foot": "OwnWing · {host} · private to your server",
   "drive.settings.account": "Account",
   "drive.settings.account.foot": "This Mac is listed with your devices in OwnWing. Signing out takes OwnWing out of Finder, with the files it downloaded.",
   "drive.settings.address": "OwnWing address",

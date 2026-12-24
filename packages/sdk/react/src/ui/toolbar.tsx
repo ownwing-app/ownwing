@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 import type { ToolbarItem } from "@ownwing/sdk/ui";
 import { str } from "@ownwing/sdk/ui";
 import { truthyJson } from "../runtime/values.ts";
@@ -7,14 +8,20 @@ import { Menu, resolveMenu, useMenuState } from "./menu.tsx";
 import { useEval } from "./context.tsx";
 import { useRun } from "./frame.tsx";
 import { MenuShortcuts, Shortcut, shortcutInfo } from "./shortcuts.tsx";
+import { useCompact } from "./compact.ts";
+import type { PlacesHost } from "./places.tsx";
 import { t } from "../i18n/index.ts";
 
-/** A screen's or sheet's toolbar: primary items as buttons, secondary ones in the "…" menu (README § 4.4). */
-export function Toolbar({ items }: { items: ToolbarItem[] | undefined }) {
+/** A screen's or sheet's toolbar: primary items as buttons, secondary ones in the "…" menu (README § 4.4).
+ * Beside a sidebar, the first page's own "add" (one that is always there, so the places never jump) is the button over the
+ * places, as in every OwnWing app; the phone and the pages above it keep it in the bar. */
+export function Toolbar({ items, places, page = false }: { items: ToolbarItem[] | undefined; places?: PlacesHost | null; page?: boolean }) {
   const x = useEval();
   const run = useRun("toolbar");
+  const wide = !useCompact();
   const shown = (items ?? []).filter((i) => i.if === undefined || truthyJson(x.val(i.if)));
-  const primary = shown.filter((i) => (i.placement ?? "primary") === "primary");
+  const add = places?.add ? shown.find((i) => i.icon === "add" && i.placement !== "secondary" && !i.menu && i.if === undefined) : undefined;
+  const primary = shown.filter((i) => i !== add && (i.placement ?? "primary") === "primary");
   const secondary = shown.filter((i) => i.placement === "secondary");
   const more = useMenuState();
   const off = (i: ToolbarItem) => i.disabled !== undefined && truthyJson(x.val(i.disabled));
@@ -23,7 +30,8 @@ export function Toolbar({ items }: { items: ToolbarItem[] | undefined }) {
     <div className="ow-toolbar" role="toolbar">
       {shown.filter((i) => i.shortcut !== undefined && !i.menu).map(keys)}
       {shown.filter((i) => i.menu).map((i) => <MenuShortcuts key={`m${i.id ?? i.label}`} items={resolveMenu(i.menu, x.val)} run={(a) => void run(a)} />)}
-      {primary.map((i, n) => (i.menu ? <ItemMenu key={i.id ?? n} item={i} /> : <Tool key={i.id ?? n} item={i} />))}
+      {add ? createPortal(<NewButton item={add} places={places!} />, places!.add!) : null}
+      {primary.map((i, n) => (i.menu ? <ItemMenu key={i.id ?? n} item={i} /> : page && wide && i.icon === "add" && i.badge === undefined ? <NewButton key={i.id ?? n} item={i} /> : <Tool key={i.id ?? n} item={i} />))}
       {secondary.length ? (
         <>
           <button type="button" className="ow-tool is-icon" title={t("ui.more", "More")} aria-label={t("ui.more", "More")} aria-haspopup="menu" aria-expanded={!!more.anchor} onClick={(e) => more.openAt({ el: e.currentTarget })}>
@@ -40,6 +48,33 @@ export function Toolbar({ items }: { items: ToolbarItem[] | undefined }) {
         </>
       ) : null}
     </div>
+  );
+}
+
+/** The page's New button, a capsule with its words: over the sidebar's places, or in the bar of a page wide enough for them.
+ * In the sidebar, from a page above the first one, it goes back there first: its action is that page's. */
+function NewButton({ item: i, places }: { item: ToolbarItem; places?: PlacesHost }) {
+  const x = useEval();
+  const run = useRun("toolbar");
+  const label = str(x.val(i.label));
+  const keys = shortcutInfo(i.shortcut);
+  return (
+    <button
+      type="button"
+      className="ow-new"
+      title={keys.glyphs ? `${label} (${keys.glyphs})` : label}
+      aria-label={label}
+      aria-keyshortcuts={keys.aria}
+      disabled={i.disabled !== undefined && truthyJson(x.val(i.disabled))}
+      onClick={() => {
+        if (!places?.covered) return void run(i.action);
+        window.addEventListener("popstate", () => setTimeout(() => void run(i.action)), { once: true });
+        places.toRoot();
+      }}
+    >
+      <Icon name="add" size={20} />
+      <span className="ow-place-label">{label}</span>
+    </button>
   );
 }
 

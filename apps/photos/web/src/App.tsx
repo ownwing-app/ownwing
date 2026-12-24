@@ -10,7 +10,7 @@ import { PhotoList } from "./pages/PhotoList";
 import { link, navigate, useLocation } from "./router";
 import { gsap, isBooting, markBooted, reduced, useEnter } from "./motion";
 import { getPrefs, setTrashDays, useTrashDays } from "./prefs";
-import { MobileTop, PageHead, SideColumn, TabBar, ToTop, TopBar, setTheme, type Account } from "./shell";
+import { Empty, MobileTop, PageHead, SideColumn, TabBar, ToTop, TopBar, setTheme, type Account } from "./shell";
 import { num, shortDate } from "./format";
 import { followAccount, t, speaks, useChosen } from "./i18n";
 import { LanguageNotice } from "./i18n/LanguageNotice";
@@ -165,10 +165,12 @@ export function App() {
   else if (path === "/notifications") page = <Notifications />;
   else if (path === "/settings") page = <SettingsPage account={account} onSignOut={signOut} />;
   else if (path === "/backup") page = (
-    <div className="settings">
-      <PageHead title={t("photos.backup.title", "Backup")} note={t("photos.backup.note", "Phones that back up their camera roll here, from the OwnWing app on the iPhone (Photos › Backup). Pause, rename or forget one here.")} />
-      <div className="set-card backup-page"><BackupSection /></div>
-    </div>
+    <>
+      <PageHead title={t("photos.backup.title", "Backup")} note={t("photos.backup.note", "Phones that back up their camera roll here, from the OwnWing app on the iPhone (Photos › Backup). Pause, rename or forget one here.")}>
+        <img className="head-bird" src="/flock/bill.svg" alt="" />
+      </PageHead>
+      <BackupSection />
+    </>
   );
   else if (path === "/library") page = <LibraryPage status={status} />;
   else if (path === "/memories") page = <MemoriesPage />;
@@ -183,8 +185,8 @@ export function App() {
   else if (path === "/similar") page = <SimilarPage />;
   else if (path === "/pets") page = <PhotoList query="view=pets" head={<PageHead title={t("photos.pets.title", "Pets")} note={t("photos.pets.note", "Cats and dogs, as the image model sees them in your photos.")} />} emptyText={t("photos.pets.empty", "No pets found yet.")} />;
   else if (path.startsWith("/like/")) page = <PhotoList query={`view=similar&id=${Number(path.split("/")[2])}`} flat head={<PageHead title={t("photos.like.title", "More like this")} note={t("photos.like.note", "The photos the image model finds closest to this one, closest first.")} />} />;
-  else if (path === "/private") page = <PhotoList query="view=private" head={<PageHead title={t("photos.private.title", "Private")} note={t("photos.private.note", "ID documents, cards and other photos found by Photos or marked by you: they stay in their folders, but never show on Home, in Memories or in a share link.")} />} emptyText={t("photos.private.empty", "Nothing private yet. Photos marks ID documents and cards it reads; you can mark any photo from its details.")} />;
-  else if (path === "/trash") page = <PhotoList query="view=trash" trash head={<TrashHead />} emptyText={t("photos.trash.empty", "The trash is empty.")} />;
+  else if (path === "/private") page = <PhotoList query="view=private" emptyBird="luna" head={<PageHead title={t("photos.private.title", "Private")} note={t("photos.private.note", "ID documents, cards and other photos found by Photos or marked by you: they stay in their folders, but never show on Home, in Memories or in a share link.")} />} emptyText={t("photos.private.empty", "Nothing private yet. Photos marks ID documents and cards it reads; you can mark any photo from its details.")} />;
+  else if (path === "/trash") page = <PhotoList query="view=trash" trash emptyBird="owen-cheer" head={<TrashHead />} emptyText={t("photos.trash.empty", "The trash is empty.")} />;
   else if (path.startsWith("/folders")) page = <Folders path={decodeURIComponent(path.slice("/folders".length).replace(/^\//, ""))} />;
   else if (path === "/albums") page = <Albums />;
   else if (path === "/search") {
@@ -203,13 +205,16 @@ export function App() {
   else if (path.startsWith("/people/")) page = <PersonPage id={Number(path.split("/")[2])} />;
   else if (path.startsWith("/albums/")) page = <AlbumPage id={Number(path.split("/")[2])} />;
   else if (path.startsWith("/shared/")) page = <SharedAlbumPage id={Number(path.split("/")[2])} />;
-  else page = <PageHead title={t("photos.notfound.title", "Not found")} note={t("photos.notfound.note", "That page does not exist.")} />;
-
+  else page = (
+    <>
+      <PageHead title={t("photos.notfound.title", "Not found")} />
+      <Empty bird="owen-think" title={t("photos.notfound.note", "That page does not exist.")} />
+    </>
+  );
 
   const isPlaces = path === "/places" || path === "/places/area";
   return (
     <ActionsProvider>
-      <div className="frame-edge" aria-hidden />
       <TopBar path={path} status={status} />
       <SideColumn path={path} status={status} account={account} onSignOut={signOut} />
       <div className={`page-area${isPlaces ? " is-map" : ""}`}>
@@ -219,7 +224,7 @@ export function App() {
             <Warning size={18} weight="fill" /> {t("photos.guard", "A scan found {missing} of {present} photos gone at once, so Photos paused instead of removing them. Check that the drive holding the library is mounted.", { missing: num.format(status.scan_guard.would_miss), present: num.format(status.scan_guard.present) })}
           </div>
         )}
-        <PageMain className={`page${isPlaces ? " page-map" : ""}`} key={isPlaces ? "/places" : path === "/search" ? searchKey(loc) : path}><Suspense fallback={<GridSkeleton />}>{page}</Suspense></PageMain>
+        <PageMain className={`page${isPlaces ? " page-map" : COLUMN.has(path) ? " settings" : path === "/notifications" ? " notif-page" : ""}`} key={isPlaces ? "/places" : path === "/search" ? searchKey(loc) : path}><Suspense fallback={<GridSkeleton />}>{page}</Suspense></PageMain>
       </div>
       <ToTop path={path} />
       <TabBar path={path} status={status} />
@@ -228,6 +233,9 @@ export function App() {
     </ActionsProvider>
   );
 }
+
+/** Pages that read as one centred column. */
+const COLUMN = new Set(["/settings", "/backup"]);
 
 /** A search page is one page per query and order; the open photo (?photo=) is not part of it, so
  *  opening or closing a photo never rebuilds the results. */
@@ -272,13 +280,12 @@ function TrashHead() {
   };
   return (
     <PageHead title={t("photos.trash.title", "Trash")} note={t("photos.trash.note", "{days, plural, one {Files here are kept apart from the library and deleted for good after # day. Restore puts them back in their folder.} other {Files here are kept apart from the library and deleted for good after # days. Restore puts them back in their folder.}}", { days })}>
-      <button className="btn ghost danger" onClick={empty}>{t("photos.trash.empty_button", "Empty the trash")}</button>
+      <button className="btn danger" onClick={empty}>{t("photos.trash.empty_button", "Empty the trash")}</button>
     </PageHead>
   );
 }
 
 
-/** The library's opening: the whole timeline, newest first. */
 /** The library: your own photos, the family library's, or both (Personal, Family, Both). */
 function LibraryPage({ status }: { status: Status | null }) {
   const space = useSpace();
@@ -293,7 +300,7 @@ function LibraryHead({ status, space }: { status: Status | null; space: string }
     ? t("photos.family.note", "Everyone in the family sees these photos and can add to them.")
     : space === "both"
       ? t("photos.family.both_note", "Your photos and the family library's, together.")
-      : total ? t("photos.library.note", "{count, plural, one {# photo or video, newest first. Pinch or use the views to change the size.} other {# photos and videos, newest first. Pinch or use the views to change the size.}}", { count: total }) : undefined;
+      : total ? <span className="lib-count figures">{t("photos.library.count", "{count, plural, one {# photo or video} other {# photos and videos}}", { count: total })}</span> : undefined;
   return <PageHead title={t("photos.library.title", "Library")} note={note}><SpaceSwitch /></PageHead>;
 }
 
@@ -308,13 +315,13 @@ function Folders({ path }: { path: string }) {
     ? <>{t("photos.folders.note", "The real folders of your library, exactly as they are on your server.")}</>
     : list && <span className="figures">{[subs && t("photos.folders.subfolders", "{count, plural, one {# folder} other {# folders}}", { count: subs }), list.count && t("photos.folders.items_here", "{count, plural, one {# item here} other {# items here}}", { count: list.count })].filter(Boolean).join(" · ") || t("photos.folders.empty_folder", "Empty folder")}</span>;
   return (
-    <div ref={ref}>
+    <>
       <PageHead title={path ? <FolderPath path={path} /> : t("photos.folders.title", "Folders")} note={note} />
       {!list && <CardsSkeleton count={6} />}
       {list && list.folders.length > 0 && (
-        <div className="cards folders">
+        <div ref={ref} className="cards folders">
           {list.folders.map((f) => (
-            <a key={f.path} data-enter className="panel card panel-hover" href={href(f.path)} onClick={(e) => link(e, href(f.path))}>
+            <a key={f.path} data-enter className="card" href={href(f.path)} onClick={(e) => link(e, href(f.path))}>
               <span className="card-photo" style={f.cover ? { backgroundImage: `url(/t/${f.cover}/m)` } : undefined} />
               <span className="card-text">
                 <span className="card-title" dir="auto">{f.name}</span>
@@ -325,7 +332,7 @@ function Folders({ path }: { path: string }) {
         </div>
       )}
       {list && list.count > 0 && <PhotoList query={`view=folder&folder=${encodeURIComponent(path)}`} />}
-    </div>
+    </>
   );
 }
 
@@ -341,21 +348,21 @@ function FolderPath({ path }: { path: string }) {
   const shown = parts.map((name, i) => ({ name, i })).slice(hidden.length);
   const go = (e: React.MouseEvent, to: string) => link(e, folderHref(to));
   return (
-    <h1 className="folder-path">
+    <h1 className="page-title folder-path">
       <nav aria-label={t("photos.folders.path", "Folder path")}>
         <ol>
           <li>
-            <a className="fp-part fp-root" href="/folders" onClick={(e) => go(e, "")} title={t("photos.nav.library", "Library")}>
+            <a className="fp-part" href="/folders" onClick={(e) => go(e, "")} title={t("photos.nav.library", "Library")}>
               <Folder size={22} weight="regular" className="fp-icon" /> {t("photos.folders.root", "Photos")}
             </a>
           </li>
           {hidden.length > 0 && (
             <li>
-              <CaretRight size={18} className="fp-sep rtl-flip" aria-hidden />
+              <CaretRight size={18} className="fp-sep" aria-hidden />
               <Dropdown.Root modal={false}>
-                <Dropdown.Trigger className="fp-part fp-more" aria-label={t("photos.folders.more", "{count, plural, one {# more folder} other {# more folders}}", { count: hidden.length })}><DotsThree size={22} weight="bold" /></Dropdown.Trigger>
+                <Dropdown.Trigger className="fp-part" aria-label={t("photos.folders.more", "{count, plural, one {# more folder} other {# more folders}}", { count: hidden.length })}><DotsThree size={22} weight="bold" /></Dropdown.Trigger>
                 <Dropdown.Portal>
-                  <Dropdown.Content className="menu-pop" align="start" sideOffset={8}>
+                  <Dropdown.Content className="menu" align="start" sideOffset={8} collisionPadding={12}>
                     {hidden.map((h, i) => (
                       <Dropdown.Item key={h.to} className="menu-item" style={{ paddingInlineStart: 12 + i * 14 }} onSelect={() => navigate(folderHref(h.to))}>
                         <Folder size={18} /> <span dir="auto">{h.name}</span>
@@ -370,9 +377,9 @@ function FolderPath({ path }: { path: string }) {
             const last = i === parts.length - 1;
             return (
               <li key={i}>
-                <CaretRight size={18} className="fp-sep rtl-flip" aria-hidden />
+                <CaretRight size={18} className="fp-sep" aria-hidden />
                 {last ? (
-                  <span className="fp-part fp-here" aria-current="page" dir="auto"><FolderOpen size={22} weight="fill" className="fp-icon" /> <span className="fp-name">{name}</span></span>
+                  <span className="fp-part" aria-current="page" dir="auto"><FolderOpen size={22} weight="fill" className="fp-icon" /> <span className="fp-name">{name}</span></span>
                 ) : (
                   <a className="fp-part" href={folderHref(at(i))} onClick={(e) => go(e, at(i))} dir="auto" title={name}><span className="fp-name">{name}</span></a>
                 )}
@@ -395,15 +402,15 @@ function Albums() {
     navigate(`/albums/${r.id}`);
   };
   return (
-    <div ref={ref}>
+    <>
       <PageHead title={t("photos.albums.title", "Albums")} note={t("photos.albums.note", "Albums gather photos from any folder; the files stay where they are.")}>
         <button className="btn primary" onClick={create}><Plus size={17} weight="bold" /> {t("photos.albums.new", "New album")}</button>
       </PageHead>
       {!albums && <CardsSkeleton count={3} className="albums" />}
-      {albums && albums.length === 0 && <p className="grid-empty">{t("photos.albums.empty", "No albums yet. Select photos in the library and choose Add to an album.")}</p>}
-      <div className="cards albums">
+      {albums && albums.length === 0 && <Empty title={t("photos.albums.none", "No albums yet")}><p>{t("photos.albums.empty_hint", "Select photos in the library and choose Add to an album.")}</p></Empty>}
+      <div ref={ref} className="cards albums">
         {albums?.map((a) => (
-          <a key={a.id} data-enter className="panel card panel-hover" href={`/albums/${a.id}`} onClick={(e) => link(e, `/albums/${a.id}`)}>
+          <a key={a.id} data-enter className="card" href={`/albums/${a.id}`} onClick={(e) => link(e, `/albums/${a.id}`)}>
             <span className="card-photo" style={{ backgroundImage: a.cover ? `url(/t/${a.cover}/l)` : undefined, backgroundColor: hex(a.color) }} />
             <span className="card-text">
               <span className="card-title" dir="auto">{a.name}</span>
@@ -413,7 +420,7 @@ function Albums() {
         ))}
       </div>
       <SharedAlbums />
-    </div>
+    </>
   );
 }
 
@@ -442,8 +449,8 @@ function AlbumPage({ id }: { id: number }) {
     <PhotoList query={`view=album&album=${id}`} head={
       <PageHead title={album?.name ?? t("photos.albums.default_name", "Album")} note={album?.description ?? undefined}>
         <ShareAlbumButton id={id} title={album?.name} />
-        <button className="btn ghost" onClick={rename}>{t("photos.common.rename", "Rename")}</button>
-        <button className="btn ghost danger" onClick={remove}>{t("photos.albums.delete", "Delete album")}</button>
+        <button className="btn" onClick={rename}>{t("photos.common.rename", "Rename")}</button>
+        <button className="btn danger" onClick={remove}>{t("photos.albums.delete", "Delete album")}</button>
       </PageHead>
     } emptyText={t("photos.albums.empty_one", "This album is empty. Select photos in the library and choose Add to an album.")} />
   );
@@ -451,5 +458,5 @@ function AlbumPage({ id }: { id: number }) {
 
 function ShareAlbumButton({ id, title }: { id: number; title?: string }) {
   const actions = useActions();
-  return <button className="btn ghost" onClick={() => actions.open({ kind: "share", albumId: id, title })}>{t("photos.common.share", "Share")}</button>;
+  return <button className="btn" onClick={() => actions.open({ kind: "share", albumId: id, title })}>{t("photos.common.share", "Share")}</button>;
 }

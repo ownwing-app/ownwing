@@ -39,7 +39,7 @@ const me = {
     signedIn: true, authTime: 1792940000, amr: "passkey", hasPasskeys: true, admin: true, theme: "system", locale: "en", mfa: false,
     user: { sub: "owner", username: "alice", name: "Alice Martin", kind: "admin" },
     // the same apps, in the same order, as the iPhone's and Android's screenshots
-    apps: [app("photos", "Photos", "#F4CE23"), app("files", "Files", "#5B6CFF"), app("notes", "Notes", "#BF4E0A"), app("calendar", "Calendar", "#C8282E"), app("reminders", "Reminders", "#008474"), app("contacts", "Contacts", "#5B6983"), app("pomodoro", "Pomodoro", "#EE5596", false)],
+    apps: [app("photos", "Photos", "#FF7FA8"), app("files", "Files", "#36A9FF"), app("notes", "Notes", "#9A7BFF"), app("calendar", "Calendar", "#FF6152"), app("reminders", "Reminders", "#2DBE8D"), app("contacts", "Contacts", "#17B8C4"), app("pomodoro", "Pomodoro", "#EE5596", false)],
     sites: [],
   },
 };
@@ -119,7 +119,7 @@ for (const scheme of ["light", "dark"]) {
     await page.screenshot({ path: `${out}/web-${width}-${scheme}-search.png` });
     // the inbox and Settings › Notifications, through the page's own links
     await page.fill(".home-search input", "");
-    await page.click(".home-bell");
+    await page.click(".bell");
     await page.waitForSelector(".notif-day");
     await settle();
     await page.screenshot({ path: `${out}/web-${width}-${scheme}-notifications.png`, fullPage: true });

@@ -1,11 +1,13 @@
 ---
 // The link-preview card (public/og.png, 1200×630), drawn here and photographed: see README.md.
+import "@fontsource-variable/gabarito";
 import "../styles/site.css";
+import Scenes from "../scripts/scenes.js";
 import { INSTALL } from "../lib/site";
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="robots" content="noindex" />
@@ -13,24 +15,18 @@ import { INSTALL } from "../lib/site";
   </head>
   <body>
     <div class="card">
-      <div class="brand"><img src="/favicon.svg" alt="" width="56" height="56" />OwnWing</div>
-      <div class="head">
-        <h1>Your agentic private cloud</h1>
-        <p>Your coding agent installs it. Your AI agents use it through MCP.</p>
-      </div>
-      <div class="cmd"><code><span class="prompt">$</span>{INSTALL}</code></div>
+      <span class="logo"><img src="/favicon.svg" alt="" width="72" height="56" />OwnWing</span>
+      <h1>Your agentic private cloud.</h1>
+      <div class="art" set:html={Scenes.hero(true)} />
+      <div class="cmd"><span>{INSTALL}</span></div>
     </div>
   </body>
 </html>
 
-<style>
-  body { background: var(--canvas); }
-  .card { width: 1200px; height: 630px; padding: 72px 80px; display: grid; align-content: space-between; }
-  .brand { font-size: 32px; gap: 16px; }
-  .brand img { width: 56px; height: 56px; }
-  .head { display: grid; gap: 20px; }
-  h1 { font-size: 76px; letter-spacing: -0.04em; line-height: 1; max-width: 16ch; }
-  p { font-size: 30px; color: var(--ink-2); }
-  .cmd { font-size: 26px; padding: 8px 32px; justify-self: start; }
-  .cmd .prompt { margin-inline-end: 16px; }
+<style is:global>
+  .card { position: relative; width: 1200px; height: 630px; padding: 52px 64px; overflow: hidden; background: linear-gradient(var(--sky) 78%, var(--paint) 78%); }
+  .card .logo { font-size: 34px; } .card .logo img { width: 72px; }
+  .card h1 { margin-top: 34px; max-width: 6.3em; font-size: 92px; letter-spacing: -.045em; line-height: .9; }
+  .card .art { position: absolute; right: -14px; bottom: 124px; width: 590px; } .card .arriving, .card .smoke { display: none; }
+  .card .cmd { position: absolute; left: 64px; bottom: 36px; padding: 0 28px; font-size: 24px; } .card .cmd span { font-size: 24px; }
 </style>

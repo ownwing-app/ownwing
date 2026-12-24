@@ -1,7 +1,7 @@
 package app.ownwing.photos.ui
 
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -10,9 +10,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -24,9 +24,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import app.ownwing.core.t
 import app.ownwing.photos.MaybeFace
 import app.ownwing.photos.Person
@@ -69,17 +67,17 @@ fun MaybeRow(model: PhotosModel, person: Person, displayName: String) {
 fun SharedMembers(model: PhotosModel, albumId: Long, d: app.ownwing.photos.SharedAlbumDetail, owner: Boolean) {
     val p = MaterialTheme.colorScheme
     fun role(r: String) = when (r) { "owner" -> t("android.photos.role.owner", "Owner"); "editor" -> t("android.photos.role.editor", "Contributor"); else -> t("android.photos.role.viewer", "Viewer") }
-    @Composable fun row(who: String, seed: String, r: String, added: Int, remove: (() -> Unit)?) = app.ownwing.ui.OwnWingRow(
+    @Composable fun row(who: String, r: String, added: Int, remove: (() -> Unit)?) = app.ownwing.ui.OwnWingRow(
         who, supporting = if (added > 0) role(r) + " · " + t("android.photos.shared_added", "added {count}", mapOf("count" to added)) else role(r),
-        icon = { app.ownwing.ui.Avatar(who, seed) },
+        icon = { app.ownwing.ui.Avatar(who) },
         trailing = if (remove != null) ({ IconButton(onClick = remove) { Icon(Sym.Close, t("android.photos.remove_person", "Remove {name}", mapOf("name" to who)), tint = p.error) } }) else null,
     )
     Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
         app.ownwing.ui.OwnWingGroup {
-            row(d.name(d.owner) ?: d.owner, d.owner, "owner", d.added[d.owner] ?: 0, null)
+            row(d.name(d.owner) ?: d.owner, "owner", d.added[d.owner] ?: 0, null)
             d.grants.forEach { g ->
                 val who = if (g.grantee.kind == "family") t("android.photos.family", "Family") else d.name(g.grantee.sub) ?: g.grantee.sub
-                row(who, g.grantee.sub, g.role, d.added[g.grantee.sub] ?: 0, if (owner) ({ model.act { model.api.revoke(albumId, g.grantee); model.bump() } }) else null)
+                row(who, g.role, d.added[g.grantee.sub] ?: 0, if (owner) ({ model.act { model.api.revoke(albumId, g.grantee); model.bump() } }) else null)
             }
         }
     }

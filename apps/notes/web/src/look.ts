@@ -1,7 +1,7 @@
 // Light or dark is the suite's, set once in OwnWing (packages/contracts/auth § Light or dark): Notes has no
 // switch of its own. The page paints first from this browser's copy (`ownwing-theme`, public/theme.js),
 // then takes the value the server keeps for the person (`theme` in /api/me). List or grid stays
-// Files' own, per browser; so does whether the sidebar is open (`ownwing-sidebar`, the same key in
+// Notes' own, per browser; so does whether the sidebar is open (`ownwing-sidebar`, the same key in
 // every OwnWing app, written to <html data-sidebar> before first paint by public/theme.js).
 import { useSyncExternalStore } from "react";
 import { transition } from "./motion";
@@ -28,16 +28,21 @@ const asMode = (t: unknown): Mode => (t === "light" || t === "dark" ? t : "syste
 
 let mode: Mode = asMode(read("ownwing-theme"));
 
+/** The browser's own bar takes the colour of the room's paint. */
+export function paintBar() {
+  const paint = getComputedStyle(document.documentElement).backgroundColor;
+  document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((el) => {
+    el.media = "all";
+    el.content = paint;
+  });
+}
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paintBar);
+
 function apply(m: Mode) {
   const root = document.documentElement;
   if (m === "system") delete root.dataset.theme;
   else root.dataset.theme = m;
-  const dark = m === "dark" || (m === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
-  document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((el) => {
-    el.dataset.media ??= el.media;
-    el.media = m === "system" ? el.dataset.media : "all";
-    el.content = (m === "system" ? el.dataset.media.includes("dark") : dark) ? "#18171a" : "#f2f1f3";
-  });
+  paintBar();
 }
 apply(mode);
 
@@ -47,11 +52,11 @@ export function applyTheme(t: unknown) {
   if (next === mode) return;
   mode = next;
   write("ownwing-theme", next);
-  transition(() => apply(next), "fade");
+  transition(() => apply(next));
 }
 
 const listeners = new Set<() => void>();
-let view: View = read("notes-view") === "grid" ? "grid" : "list";
+let view: View = read("notes-view") === "list" ? "list" : "grid";
 
 export function useLook() {
   const v = useSyncExternalStore(

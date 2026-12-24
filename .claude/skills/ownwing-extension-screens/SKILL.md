@@ -81,19 +81,18 @@ week planner built only from primitives, a diet and gym app: `fitness-*.json`, a
 ## Rules that save a round trip
 
 - **The frame is the renderer's.** On the web your screens sit in OwnWing's app shell, the same as OwnWing's and
-  Files' (`ownwing-design` `references/app-shell.md`): the brand pill with your mark and name and the sidebar toggle,
+  Files', painted in your colour (`launcher.color`; `ownwing-design` `references/app-shell.md`): your logo and name and the sidebar toggle on the paint,
   your first screen's `tabs` as the sidebar's places (a place with id `settings` also opens from the avatar menu),
-  you at the sidebar's foot, the phone's header and floating tab bar. Don't draw a frame, a title bar or a menu of
+  you at the sidebar's foot, your content on the sheet, the phone's header and floating bar. Don't draw a frame, a title bar or a menu of
   your own; name each place's page with the document's `title` (it can follow the open tab). Don't draw a
-  notifications screen either: with `notifications` in the manifest the frame adds a Notifications place under
-  yours (a bell in the top bar at phone width or without places), read through your `/api/notifications`
+  notifications screen either: with `notifications` in the manifest the frame adds the bell to the top row, read through your `/api/notifications`
   relay (`docs/extensions.md` § Notifications).
 - **The phone's shell below 768 wide** (the layout follows the width only, as OwnWing and Files do): a
-  transparent header with the brand pill, a round 44 search button when the screen has `search`, and the avatar;
-  the places in the floating tab bar (the first four and **More**, a sheet of the rest, when there are more than
-  five); the page ends above the tab bar and the accessory. Every target is 44 at least.
-- **OwnWing's type and parts on the web**: body 15 / 1.5 in Geist, page titles 34 / 650 (28 on phones; set
-  `largeTitle` for a place's page), the segmented control 40 tall with a 4 inset, toasts as a black pill at the
+  header with your logo, a round 44 search button when the screen has `search`, the bell and the avatar;
+  the places in the floating ink bar (the first four and **More**, a sheet of the rest, when there are more than
+  four); the page ends above the tab bar and the accessory. Every target is 44 at least.
+- **OwnWing's type and parts on the web**: body 15 / 1.5 in Geist, page titles in Gabarito 40 / 800 (32 on phones; set
+  `largeTitle` for a place's page), the segmented control 40 tall with a 4 inset, toasts in ink at the
   bottom, menus and the spinner as OwnWing's. `ownwing-design` `references/brand.md` is the measure: pass its
   § 9 checklist beside OwnWing and Files before a screen is done.
 - **Content is centred.** A page is a centred column (a `list` or `form` is one already; a stack of cards gets

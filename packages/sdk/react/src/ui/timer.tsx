@@ -58,7 +58,7 @@ export function ringOf(v: Json | undefined): TimerRing | null {
   if (!isMap(v)) return null;
   const total = typeof v.total === "number" && Number.isFinite(v.total) && v.total > 0 ? v.total : null;
   const w = typeof v.width === "number" && Number.isFinite(v.width) ? Math.min(40, Math.max(1, v.width)) : 8;
-  return { total, width: w, color: v.color ?? "accent", track: color(v.track ?? "surface3") ?? "var(--surface-3)", show: v.show === "elapsed" ? "elapsed" : "remaining" };
+  return { total, width: w, color: v.color ?? "accent", track: color(v.track ?? "surface3") ?? "var(--line)", show: v.show === "elapsed" ? "elapsed" : "remaining" };
 }
 
 /** The digits' scale so `natural` px fit in `available` px: at most 1, never below 30 % (README § 4.7, `size`). */
@@ -167,7 +167,8 @@ function Timer({ block }: BlockProps) {
     setSpoken(`${a11yLabel ? `${a11yLabel}, ` : ""}${value}${block.a11y?.value !== undefined ? "" : paused}`);
   };
 
-  const ts = textStyle(x, block, "body");
+  // big digits are a title: the display face, unless a lighter weight is asked for
+  const ts = textStyle(x, size !== null && size >= 24 && block.style === undefined ? { ...block, style: "title" } : block, "body");
   const aligned = (x.val(block.align) === "center" || x.val(block.align) === "end") && layout.axis === "col";
   const baseSize = size ?? (typeof ts.fontSize === "number" ? ts.fontSize : 17);
   const digits = useRef<HTMLSpanElement | null>(null);

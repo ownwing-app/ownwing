@@ -1,34 +1,10 @@
 package app.ownwing.files.ui
 
-import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.material3.FilterChipDefaults
-import androidx.compose.material3.InputChipDefaults
-
-import androidx.compose.material3.AssistChip
-import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDialog
-import androidx.compose.material3.InputChip
-import androidx.compose.material3.MaterialShapes
-import androidx.compose.material3.SelectableDates
-import androidx.compose.material3.rememberDatePickerState
-import androidx.compose.material3.toShape
-import androidx.compose.material3.FilledTonalButton
-import app.ownwing.ui.EmptyState
-import app.ownwing.ui.IconTile
-import app.ownwing.ui.LoadingState
-import app.ownwing.ui.OwnWingGroup
-import app.ownwing.ui.OwnWingRow
-import app.ownwing.ui.OwnWingSwitch
-import app.ownwing.ui.OwnWingTile
-
-import app.ownwing.ui.extended
-import androidx.compose.material3.MaterialTheme
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -41,20 +17,19 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.LoadingIndicator
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.InputChipDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -65,8 +40,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.ownwing.app.sentence
@@ -79,9 +54,23 @@ import app.ownwing.files.FilesNode
 import app.ownwing.files.FilesRules
 import app.ownwing.files.FilesSharedItem
 import app.ownwing.files.FilesSpace
+import app.ownwing.ui.AssistChip
 import app.ownwing.ui.Avatar
+import app.ownwing.ui.Bird
+import app.ownwing.ui.DropdownMenu
+import app.ownwing.ui.EmptyState
 import app.ownwing.ui.ErrorBanner
-import app.ownwing.ui.ModuleLook
+import app.ownwing.ui.FilterChip
+import app.ownwing.ui.FloorScene
+import app.ownwing.ui.IconTile
+import app.ownwing.ui.InkButton
+import app.ownwing.ui.InputChip
+import app.ownwing.ui.LoadingState
+import app.ownwing.ui.MomentText
+import app.ownwing.ui.OwnWingGroup
+import app.ownwing.ui.OwnWingRow
+import app.ownwing.ui.OwnWingSwitch
+import app.ownwing.ui.RoomPage
 import app.ownwing.ui.symbols.Sym
 
 private fun roleName(role: String) = if (role == "editor") t("android.files.role.editor", "Can edit") else t("android.files.role.viewer", "Can view")
@@ -129,14 +118,14 @@ fun ShareBody(
             if (choices.isNotEmpty()) Section(t("android.files.share.add", "Add people")) {
                 var role by remember { mutableStateOf("viewer") }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilterChip(role == "viewer", { role = "viewer" }, { Text(roleName("viewer")) }, leadingIcon = if (role == "viewer") ({ Icon(Sym.Check, null, Modifier.size(FilterChipDefaults.IconSize)) }) else null)
-                    FilterChip(role == "editor", { role = "editor" }, { Text(roleName("editor")) }, leadingIcon = if (role == "editor") ({ Icon(Sym.Check, null, Modifier.size(FilterChipDefaults.IconSize)) }) else null)
+                    FilterChip(role == "viewer", { role = "viewer" }, { Text(roleName("viewer")) })
+                    FilterChip(role == "editor", { role = "editor" }, { Text(roleName("editor")) })
                 }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     for (c in choices) InputChip(
                         selected = false, onClick = { onGrant(c, role) },
                         label = { Text(if (c.kind == "family") t("android.files.share.family", "Family") else c.name ?: c.sub) },
-                        avatar = { if (c.kind == "family") Icon(Sym.Groups, null, Modifier.size(InputChipDefaults.AvatarSize)) else Avatar(c.name ?: "?", c.sub, InputChipDefaults.AvatarSize) },
+                        avatar = { if (c.kind == "family") Icon(Sym.Groups, null, Modifier.size(InputChipDefaults.AvatarSize)) else Avatar(c.name ?: "?", InputChipDefaults.AvatarSize) },
                     )
                 }
             }
@@ -154,7 +143,7 @@ private fun GrantRow(g: FilesGrant, canShare: Boolean, onRole: (String) -> Unit,
     var menu by remember { mutableStateOf(false) }
     OwnWingRow(
         if (g.grantee.kind == "family") t("android.files.share.family", "Family") else g.grantee.name ?: g.grantee.sub,
-        icon = { if (g.grantee.kind == "family") IconTile(Sym.Groups) else Avatar(g.grantee.name ?: "?", g.grantee.sub, 40.dp) },
+        icon = { if (g.grantee.kind == "family") IconTile(Sym.Groups) else Avatar(g.grantee.name ?: "?", 40.dp) },
         trailing = {
             Box {
                 TextButton(onClick = { menu = true }, enabled = canShare) { Text(roleName(g.role)) }
@@ -186,7 +175,7 @@ private fun NewLinkDialog(ctl: FilesController, node: FilesNode, close: () -> Un
     var picking by remember { mutableStateOf(false) }
     var password by remember { mutableStateOf("") }
     var downloads by remember { mutableStateOf(true) }
-    androidx.compose.material3.AlertDialog(
+    app.ownwing.ui.AlertDialog(
         onDismissRequest = close,
         title = { Text(t("android.files.share.new_link", "Make a link")) },
         text = {
@@ -231,7 +220,7 @@ private fun NewLinkDialog(ctl: FilesController, node: FilesNode, close: () -> Un
 private fun LinkMadeDialog(l: FilesLink, close: () -> Unit) {
     val context = LocalContext.current
     val url = l.url ?: ""
-    androidx.compose.material3.AlertDialog(
+    app.ownwing.ui.AlertDialog(
         onDismissRequest = close,
         title = { Text(t("android.files.link.made", "Your link")) },
         text = { Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { Text(url, fontSize = 14.sp); Text(t("android.files.link.once", "This address is shown only once. Copy it now."), fontSize = 12.sp) } },
@@ -250,13 +239,12 @@ private fun LinkMadeDialog(l: FilesLink, close: () -> Unit) {
 fun LinksScreen(ctl: FilesController, nav: FilesNav) {
     var again by remember { mutableIntStateOf(0) }
     val state = rememberLoad(ctl, "links:$again") { ctl.api.links() }
-    Column(Modifier.fillMaxSize()) {
-        TopBar(t("android.files.links", "Links"), nav.pop)
+    RoomPage({ TopBar(t("android.files.links", "Links"), nav.pop) }) {
         state.error?.let { ErrorBanner(it, Modifier.padding(horizontal = 16.dp)) }
         val links = state.value
         if (links == null && state.error == null) LoadingState(Modifier.fillMaxSize())
-        if (links != null && links.isEmpty()) EmptyState(Sym.Link, t("android.files.links.none", "No links yet. Make one from an item's Share sheet."), modifier = Modifier.weight(1f))
-        Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
+        if (links != null && links.isEmpty()) EmptyState(t("android.files.links.none", "No links yet. Make one from an item's Share sheet."), modifier = Modifier.weight(1f), bird = Bird.Nest)
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp)) {
             links?.groupBy { it.node?.id }?.values?.forEach { group ->
                 OwnWingGroup(group.first().node?.name ?: "") { group.forEach { l -> LinkRow(l) { ctl.launch { ctl.api.removeLink(l.id); again++ } } } }
             }
@@ -269,21 +257,22 @@ fun LinksScreen(ctl: FilesController, nav: FilesNav) {
 fun SharedScreen(ctl: FilesController, nav: FilesNav) {
     val state = rememberLoad(ctl, "shared") { ctl.api.shared() }
     val scroll = app.ownwing.ui.rememberRootScrollBehavior()
-    Column(Modifier.fillMaxSize().nestedScroll(scroll.nestedScrollConnection)) {
+    RoomPage({
         app.ownwing.ui.RootTopBar(t("android.files.tab.shared", "Shared"), scrollBehavior = scroll, actions = {
-            TextButton(onClick = { nav.push(FilesRoute.Links) }) { Text(t("android.files.links", "Links")) }
+            app.ownwing.ui.BarButton(t("android.files.links", "Links"), { nav.push(FilesRoute.Links) })
             app.ownwing.app.NotificationsBell(app.ownwing.core.ModuleID.FILES.id)
             app.ownwing.ui.ModuleAccountMenu(settings = { nav.push(FilesRoute.Settings) })
         })
+    }, Modifier.nestedScroll(scroll.nestedScrollConnection)) {
         state.error?.let { ErrorBanner(it, Modifier.padding(horizontal = 16.dp)) }
         val shared = state.value
-        if (shared == null) { if (state.error == null) LoadingState(Modifier.fillMaxSize()); return@Column }
-        if (!shared.family && shared.items.isEmpty()) { EmptyState(Sym.Group, t("android.files.shared.none", "Nothing has been shared with you yet."), modifier = Modifier.weight(1f)); return@Column }
-        Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp)) {
+        if (shared == null) { if (state.error == null) LoadingState(Modifier.fillMaxSize()); return@RoomPage }
+        if (!shared.family && shared.items.isEmpty()) { EmptyState(t("android.files.shared.none", "Nothing has been shared with you yet."), modifier = Modifier.weight(1f), bird = Bird.Nest); return@RoomPage }
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp)) {
             if (shared.family) OwnWingGroup {
                 OwnWingRow(
                     t("android.files.family", "Family"), supporting = t("android.files.family.note", "Everyone in the family sees this space and adds to it."),
-                    icon = { IconTile(Sym.Groups, container = MaterialTheme.colorScheme.tertiaryContainer, content = MaterialTheme.colorScheme.onTertiaryContainer) },
+                    icon = { IconTile(Sym.Groups) },
                     onClick = { nav.push(FilesRoute.Folder(null, t("android.files.family", "Family"), FilesSpace(FilesSpace.FAMILY_KEY), "editor")) },
                 )
             }
@@ -303,7 +292,7 @@ private fun SharedRow(ctl: FilesController, i: FilesSharedItem, nav: FilesNav) {
         supporting = t("android.files.shared.by", "{owner} · {role}", mapOf("owner" to i.owner.name, "role" to roleName(i.role))),
         icon = { NodeGlyph(ctl, i.node, space) },
         onClick = { if (i.node.folder) nav.push(FilesRoute.Folder(null, i.node.name, space, i.role)) else nav.view(listOf(i.node), 0, space, i.role) },
-        trailing = { IconButton(onClick = { ctl.launch { ctl.api.shortcut(i.id, !i.shortcut); ctl.changed++ } }) { Icon(if (i.shortcut) Sym.StarFill else Sym.Star, t("android.files.shared.pin", "Pin"), tint = if (i.shortcut) p.tertiary else p.outline) } },
+        trailing = { IconButton(onClick = { ctl.launch { ctl.api.shortcut(i.id, !i.shortcut); ctl.changed++ } }) { Icon(if (i.shortcut) Sym.StarFill else Sym.Star, t("android.files.shared.pin", "Pin"), tint = if (i.shortcut) p.primary else p.onSurfaceVariant) } },
     )
 }
 
@@ -327,8 +316,7 @@ fun VaultScreen(ctl: FilesController, nav: FilesNav) {
         }
         return
     }
-    Column(Modifier.fillMaxSize()) {
-        TopBar(t("android.files.vault", "Vault"), nav.pop)
+    RoomPage({ TopBar(t("android.files.vault", "Vault"), nav.pop) }) {
         VaultLocked(
             exists = if (vault == null) null else node != null, busy = busy, errors = listOfNotNull(state.error, ctl.vaultError), modifier = Modifier.weight(1f),
             onMake = { busy = true; ctl.launch { try { ctl.api.makeVault(); again++ } finally { busy = false } } },
@@ -340,18 +328,13 @@ fun VaultScreen(ctl: FilesController, nav: FilesNav) {
     }
 }
 
-/** The locked Vault: a [MaterialShapes] lock, what it is, and the fingerprint button ([exists] null while it loads, false before it is made). */
+/** The locked Vault: Luna at the door, what it is, and the fingerprint button ([exists] null while it loads, false before it is made). */
 @Composable
 fun VaultLocked(exists: Boolean?, busy: Boolean, errors: List<String>, onMake: () -> Unit, onUnlock: () -> Unit, modifier: Modifier = Modifier) {
-    val p = MaterialTheme.colorScheme
-    Column(modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically)) {
+    FloorScene(Bird.Luna, modifier.fillMaxWidth(), level = 0.44f, birdHeight = 230.dp) {
+        MomentText(t("android.files.vault", "Vault"), t("android.files.vault.note", "The Vault opens only after you confirm it's you. It's a lock, not encryption: its files are plain files on your server. It never appears in Recent, Starred or search, and is never shared."))
         errors.forEach { ErrorBanner(it) }
-        Box(Modifier.size(160.dp).clip(MaterialShapes.Cookie12Sided.toShape()).background(p.primaryContainer), contentAlignment = Alignment.Center) {
-            Icon(Sym.Lock, null, tint = p.onPrimaryContainer, modifier = Modifier.size(72.dp))
-        }
-        Text(t("android.files.vault", "Vault"), style = MaterialTheme.typography.headlineMedium, color = p.onSurface)
-        Text(t("android.files.vault.note", "The Vault opens only after you confirm it's you. It's a lock, not encryption: its files are plain files on your server. It never appears in Recent, Starred or search, and is never shared."), color = p.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-        if (exists == false) Button(onClick = onMake, enabled = !busy, modifier = Modifier.fillMaxWidth()) { Text(t("android.files.vault.make", "Make a Vault")) }
-        if (exists == true) Button(onClick = onUnlock, enabled = !busy, modifier = Modifier.fillMaxWidth()) { ButtonGlyph(Sym.Fingerprint); Text(t("android.files.vault.unlock", "Unlock with fingerprint or face unlock")) }
+        if (exists == false) InkButton(t("android.files.vault.make", "Make a Vault"), onMake, Modifier.padding(top = 12.dp), enabled = !busy)
+        if (exists == true) InkButton(t("android.files.vault.unlock", "Unlock with fingerprint or face unlock"), onUnlock, Modifier.padding(top = 12.dp), icon = Sym.Fingerprint, enabled = !busy)
     }
 }

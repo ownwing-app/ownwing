@@ -1,43 +1,42 @@
 package app.ownwing.app
 
-import app.ownwing.adaptive.live.LiveCenter
-import app.ownwing.core.LanguageRules
-import app.ownwing.core.appLocale
-import app.ownwing.ui.InLanguage
-import app.ownwing.ui.LocalAccountHost
-import app.ownwing.ui.AccountHost
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import androidx.fragment.app.FragmentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.fragment.app.FragmentActivity
+import androidx.lifecycle.repeatOnLifecycle
 import app.ownwing.adaptive.expr.AndroidCldr
 import app.ownwing.adaptive.expr.CldrHolder
+import app.ownwing.adaptive.live.LiveCenter
 import app.ownwing.adaptive.ui.AdaptiveApp
-import app.ownwing.core.I18n
-import app.ownwing.core.ModuleID
-import app.ownwing.core.markNotificationsRead
-import app.ownwing.core.NotificationsRules
-import androidx.lifecycle.repeatOnLifecycle
 import app.ownwing.calendar.ui.CalendarApp
 import app.ownwing.contacts.ui.ContactsApp
+import app.ownwing.core.I18n
+import app.ownwing.core.LanguageRules
+import app.ownwing.core.ModuleID
+import app.ownwing.core.NotificationsRules
+import app.ownwing.core.appLocale
+import app.ownwing.core.markNotificationsRead
 import app.ownwing.files.ui.FilesApp
+import app.ownwing.files.ui.SaveToOwnWingScreen
+import app.ownwing.notes.ui.AddToNotesScreen
+import app.ownwing.notes.ui.NotesApp
 import app.ownwing.photos.ui.BackupPromptDialog
 import app.ownwing.photos.ui.PhotosApp
 import app.ownwing.reminders.ui.RemindersApp
 import app.ownwing.security.LockScreen
 import app.ownwing.security.StepUpHost
-import app.ownwing.files.ui.SaveToOwnWingScreen
-import app.ownwing.notes.ui.NotesApp
-import app.ownwing.notes.ui.AddToNotesScreen
+import app.ownwing.ui.AccountHost
+import app.ownwing.ui.AppMark
+import app.ownwing.ui.InLanguage
+import app.ownwing.ui.LocalAccountHost
 import app.ownwing.ui.ModuleSeed
 import app.ownwing.ui.OwnWingTheme
 import app.ownwing.ui.WithLanguageNotice
@@ -170,7 +169,7 @@ fun Root(app: AppModel) {
                 is Screen.Adaptive -> {
                     val ext = app.adaptiveApps.firstOrNull { it.id == s.id }
                     val tags = ext?.languages
-                    OwnWingTheme(seed = ModuleSeed.of(ext?.color)) {
+                    OwnWingTheme(seed = ModuleSeed.of(ext?.color), mark = { AppMark(ext?.name ?: s.id, ext?.color, ext?.mark, it) }) {
                         WithLanguageNotice(s.id, ext?.name ?: s.id, app.prefs, 96.dp, tags?.let { LanguageRules.speaksTags(it) } ?: { true }) {
                             // its screens in its own language, and that language's direction
                             InLanguage(I18n.formats(I18n.among(tags.orEmpty()))) { AdaptiveApp(app, s.id, nav) }
@@ -182,7 +181,7 @@ fun Root(app: AppModel) {
                     val ext = s.app?.let { id -> app.adaptiveApps.firstOrNull { it.id == id } }
                     when {
                         m != null -> OwnWingTheme(module = m) { NotificationsScreen(app, nav, s.app, nav.pop) }
-                        ext != null -> OwnWingTheme(seed = ModuleSeed.of(ext.color)) { NotificationsScreen(app, nav, s.app, nav.pop) }
+                        ext != null -> OwnWingTheme(seed = ModuleSeed.of(ext.color), mark = { AppMark(ext.name, ext.color, ext.mark, it) }) { NotificationsScreen(app, nav, s.app, nav.pop) }
                         else -> NotificationsScreen(app, nav, s.app, nav.pop)
                     }
                 }

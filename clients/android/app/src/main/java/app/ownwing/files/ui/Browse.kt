@@ -1,14 +1,11 @@
 package app.ownwing.files.ui
 
-import app.ownwing.app.NotificationsBell
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
-import androidx.compose.material3.CardDefaults
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -17,7 +14,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -31,29 +27,20 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.ListItem
-import androidx.compose.material3.ListItemDefaults
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedCard
-import androidx.compose.material3.rememberModalBottomSheetState
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.FloatingToolbarDefaults
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearWavyProgressIndicator
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -66,9 +53,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import app.ownwing.app.NotificationsBell
 import app.ownwing.core.ModuleID
 import app.ownwing.core.t
 import app.ownwing.files.FilesCrumb
@@ -76,17 +65,25 @@ import app.ownwing.files.FilesListing
 import app.ownwing.files.FilesNode
 import app.ownwing.files.FilesRules
 import app.ownwing.files.FilesSpace
+import app.ownwing.ui.BarButton
+import app.ownwing.ui.Bird
+import app.ownwing.ui.DropdownMenu
 import app.ownwing.ui.EmptyState
 import app.ownwing.ui.ErrorBanner
+import app.ownwing.ui.FabAction
 import app.ownwing.ui.LoadingState
+import app.ownwing.ui.Meter
 import app.ownwing.ui.ModuleAccountMenu
 import app.ownwing.ui.OwnWingFabMenu
-import app.ownwing.ui.FabAction
 import app.ownwing.ui.OwnWingRefresh
 import app.ownwing.ui.OwnWingSearchBar
+import app.ownwing.ui.PickedTopBar
 import app.ownwing.ui.PushedTopBar
+import app.ownwing.ui.RoomPage
 import app.ownwing.ui.RootTopBar
 import app.ownwing.ui.rememberRootScrollBehavior
+import app.ownwing.ui.room
+import app.ownwing.ui.roomToolbarColors
 import app.ownwing.ui.symbols.Sym
 
 /** Where Files is. */
@@ -211,10 +208,10 @@ fun FolderContent(
     LaunchedEffect(selecting) { if (selecting) fab.show() }
 
     Box(Modifier.fillMaxSize().nestedScroll(fab).let { if (rootBar && !selecting) it.nestedScroll(scroll.nestedScrollConnection) else it }) {
-        Column(Modifier.fillMaxSize()) {
+        RoomPage({
             if (selecting) {
                 SelectionTopBar(selected.size, { selecting = false; selected = emptySet() }) {
-                    TextButton(onClick = { selected = if (selected.size == items?.size) emptySet() else items?.map { it.id }?.toSet() ?: emptySet() }) { Text(t("android.files.select_all", "Select all")) }
+                    BarButton(t("android.files.select_all", "Select all"), { selected = if (selected.size == items?.size) emptySet() else items?.map { it.id }?.toSet() ?: emptySet() })
                 }
             } else {
                 val more: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {
@@ -229,6 +226,7 @@ fun FolderContent(
                     actions = { more(); account() },
                 ) else PushedTopBar(title, if (root) nav.exit else nav.pop, actions = more)
             }
+        }) {
             NodeCollection(
                 host, items, space, canEdit, state, trash = false,
                 empty = t("android.files.empty_folder", "This folder is empty."),
@@ -249,7 +247,6 @@ fun FolderContent(
                         if (!items.isNullOrEmpty()) ListHeader(host)
                     }
                 }),
-                emptyIcon = Sym.FolderOpen,
                 emptyAction = if (canEdit && listing != null) fabActions.firstOrNull()?.let { it.text to it.onClick } else null,
             )
         }
@@ -267,31 +264,26 @@ fun FolderContent(
 
 @Composable
 private fun SelectionTopBar(count: Int, close: () -> Unit, actions: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {}) {
-    TopAppBar(
-        title = { Text(t("android.files.selected", "{count, plural, one {# selected} other {# selected}}", mapOf("count" to count))) },
-        navigationIcon = { IconButton(close) { Icon(Sym.Close, t("android.files.cancel", "Cancel")) } },
-        actions = actions,
-        colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
-    )
+    PickedTopBar(t("android.files.selected", "{count, plural, one {# selected} other {# selected}}", mapOf("count" to count)), t("android.files.cancel", "Cancel"), close, actions)
 }
 
-/** The drive's storage: used of total, a wavy progress, and what is in files and in the trash. */
+/** The drive's storage: used of total, a meter, and what is in files and in the trash. */
 @Composable
 fun StorageCard(s: app.ownwing.files.FilesMe.Storage) {
     val c = MaterialTheme.colorScheme
     val (used, of) = FilesRules.storageLine(s)
-    Column(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.largeIncreased).background(c.surfaceContainer).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.largeIncreased).background(c.primaryContainer).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(verticalAlignment = Alignment.Bottom) {
             Text(t("android.files.settings.storage", "Storage"), style = MaterialTheme.typography.titleMedium, color = c.onSurface, modifier = Modifier.weight(1f))
-            Text(t("android.files.storage.of", "{used} of {total}", mapOf("used" to app.ownwing.files.FilesFormat.size(used), "total" to app.ownwing.files.FilesFormat.size(of))), style = MaterialTheme.typography.labelLarge, color = c.onSurfaceVariant)
+            Text(t("android.files.storage.of", "{used} of {total}", mapOf("used" to app.ownwing.files.FilesFormat.size(used), "total" to app.ownwing.files.FilesFormat.size(of))), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
         }
-        LinearWavyProgressIndicator(progress = { if (of > 0) (used.toFloat() / of).coerceIn(0f, 1f) else 0f }, modifier = Modifier.fillMaxWidth())
+        Meter(if (of > 0) (used.toFloat() / of).coerceIn(0f, 1f) else 0f, Modifier.fillMaxWidth(), track = c.surface)
         Text(t("android.files.storage.meter", "{files} in files, {trash} in the trash", mapOf("files" to app.ownwing.files.FilesFormat.size(s.used), "trash" to app.ownwing.files.FilesFormat.size(s.trash))), style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
     }
 }
 
 /**
- * The list header, as in Google Drive: the sort as a text button ("Name ↑", opening [SortSheetContent]) at the start and
+ * The list header: the sort as a text button ("Name ↑", opening [SortSheetContent]) at the start and
  * the list or grid toggle at the end.
  */
 @Composable
@@ -375,7 +367,7 @@ private fun Crumbs(path: List<FilesCrumb>, space: FilesSpace, nav: FilesNav) {
 }
 
 /**
- * Items as a list (rows with a type tile, a segmented group) or a grid of thumbnails, pull to refresh,
+ * Items as a list (rows with a type glyph, a segmented group) or a grid of thumbnails, pull to refresh,
  * long press to select, each row's `⋮` opening its actions sheet. [header] scrolls with the items.
  */
 @OptIn(ExperimentalFoundationApi::class)
@@ -384,7 +376,7 @@ fun NodeCollection(
     ctl: FilesHost, items: List<FilesNode>?, space: FilesSpace, canEdit: Boolean, state: Loaded<*>?, trash: Boolean, empty: String,
     selecting: Boolean, selected: Set<Int>, onSelected: (Set<Int>) -> Unit, open: (FilesNode, List<FilesNode>) -> Unit,
     modifier: Modifier = Modifier, showWhere: Boolean = false, grid: Boolean = ctl.viewGrid && !trash,
-    header: (@Composable () -> Unit)? = null, emptyIcon: ImageVector = Sym.FolderOpen, emptyAction: Pair<String, () -> Unit>? = null,
+    header: (@Composable () -> Unit)? = null, emptyBird: Bird = Bird.Owen, emptyAction: Pair<String, () -> Unit>? = null,
 ) {
     when {
         state?.error != null && items == null -> ErrorBanner(state.error, modifier.padding(16.dp))
@@ -399,18 +391,18 @@ fun NodeCollection(
                 if (pulled && sawLoad && state?.loading == false) { pulled = false; sawLoad = false }
             }
             OwnWingRefresh(pulled, { if (state != null) { pulled = true; ctl.changed++ } }, modifier) {
-                if (items.isEmpty()) Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
-                    header?.invoke()
-                    EmptyState(emptyIcon, empty, action = emptyAction, modifier = Modifier.padding(top = 32.dp))
+                if (items.isEmpty()) Column(Modifier.fillMaxSize()) {
+                    if (header != null) Box(Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp)) { header() }
+                    EmptyState(empty, modifier = Modifier.weight(1f), bird = emptyBird, action = emptyAction)
                 } else if (grid) {
-                    LazyVerticalGrid(GridCells.Adaptive(160.dp), Modifier.fillMaxSize().testTag("files.grid"), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = ctl.listBottom), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    LazyVerticalGrid(GridCells.Adaptive(160.dp), Modifier.fillMaxSize().testTag("files.grid"), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = ctl.listBottom), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         if (header != null) item(span = { GridItemSpan(maxLineSpan) }) { header() }
                         items(items, key = { it.id }) { n ->
                             NodeCard(ctl, n, space, canEdit, trash, selecting, n.id in selected, onClick = { click(n) }, onLong = { long(n) })
                         }
                     }
                 } else {
-                    LazyColumn(Modifier.fillMaxSize().testTag("files.list"), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = ctl.listBottom), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    LazyColumn(Modifier.fillMaxSize().testTag("files.list"), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = ctl.listBottom), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         if (header != null) item { Box(Modifier.padding(bottom = 12.dp)) { header() } }
                         itemsIndexed(items, key = { _, n -> n.id }) { i, n ->
                             NodeRow(ctl, n, space, canEdit, trash, selecting, n.id in selected, showWhere, segmentShape(i, items.size), onClick = { click(n) }, onLong = { long(n) })
@@ -426,16 +418,16 @@ fun NodeCollection(
 @Composable
 private fun NodeRow(ctl: FilesHost, n: FilesNode, space: FilesSpace, canEdit: Boolean, trash: Boolean, selecting: Boolean, selected: Boolean, showWhere: Boolean, shape: androidx.compose.ui.graphics.Shape, onClick: () -> Unit, onLong: () -> Unit) {
     val p = MaterialTheme.colorScheme
-    val bg by animateColorAsState(if (selected) p.secondaryContainer else p.surfaceContainer, label = "row")
+    val bg by animateColorAsState(if (selected) p.primaryContainer else p.surfaceContainer, label = "row")
     Row(
         Modifier.fillMaxWidth().clip(shape).background(bg).combinedClickable(onClick = onClick, onLongClick = onLong).padding(start = 16.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        if (selected) Box(Modifier.size(40.dp).clip(CircleShape).background(p.primary), contentAlignment = Alignment.Center) { Icon(Sym.Check, null, tint = p.onPrimary) }
+        if (selected) Box(Modifier.size(40.dp).clip(CircleShape).background(MaterialTheme.room.paint), contentAlignment = Alignment.Center) { Icon(Sym.Check, null, tint = MaterialTheme.room.onPaint) }
         else NodeGlyph(ctl, n, space)
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(n.name, color = p.onSurface, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                Text(n.name, color = p.onSurface, style = MaterialTheme.typography.bodyLargeEmphasized, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
                 if (n.readonly && n.parent == 1) Icon(Sym.Lock, t("android.files.row.managed_by_its_app", "Managed by its app"), tint = p.outline, modifier = Modifier.size(14.dp))
                 if (n.vault) Icon(Sym.Lock, t("android.files.vault", "Vault"), tint = p.outline, modifier = Modifier.size(14.dp))
                 if (n.sensitive.isNotEmpty()) SensitiveMark(n.sensitive)
@@ -446,41 +438,40 @@ private fun NodeRow(ctl: FilesHost, n: FilesNode, space: FilesSpace, canEdit: Bo
             if (n.snippet != null) SnippetText(n.snippet)
             else if (n.tags.isNotEmpty()) Chips(n.tags.take(2), Modifier.padding(top = 4.dp))
         }
-        if (n.starred && !trash) Icon(Sym.StarFill, t("android.files.menu.star", "Star"), tint = p.tertiary, modifier = Modifier.size(20.dp))
+        if (n.starred && !trash) Icon(Sym.StarFill, t("android.files.menu.star", "Star"), tint = p.primary, modifier = Modifier.size(20.dp))
         if (!selecting) IconButton(onClick = { ctl.sheet = FilesSheet.Actions(n, space, canEdit, trash) }) { Icon(Sym.MoreVert, t("android.files.more", "More"), tint = p.onSurfaceVariant) }
         else Box(Modifier.size(12.dp))
     }
 }
 
 /**
- * A grid cell, as in Drive: an outlined M3 card. A folder is one line (its glyph, the name, `⋮`); a file is its picture (or its
- * kind's tonal tile with the symbol) over a row with a small kind glyph, the name and `⋮`.
+ * A grid cell, a tile of its own. A folder is one line (its glyph, the name, `⋮`); a file is its picture (or its
+ * kind's symbol on a soft tile) over a row with a small kind glyph, the name and `⋮`.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun NodeCard(ctl: FilesHost, n: FilesNode, space: FilesSpace, canEdit: Boolean, trash: Boolean, selecting: Boolean, selected: Boolean, onClick: () -> Unit, onLong: () -> Unit) {
     val p = MaterialTheme.colorScheme
-    val bg by animateColorAsState(if (selected) p.secondaryContainer else p.surfaceContainerLow, label = "card")
-    val shape = MaterialTheme.shapes.medium
-    OutlinedCard(
+    val bg by animateColorAsState(if (selected) p.primaryContainer else p.surfaceContainer, label = "card")
+    val shape = MaterialTheme.shapes.large
+    Card(
         Modifier.clip(shape).combinedClickable(onClick = onClick, onLongClick = onLong), shape = shape,
-        colors = CardDefaults.outlinedCardColors(containerColor = bg),
-        border = BorderStroke(if (selected) 2.dp else 1.dp, if (selected) p.primary else p.outlineVariant),
+        colors = CardDefaults.cardColors(containerColor = bg),
+        border = if (selected) BorderStroke(2.dp, p.primary) else null,
     ) {
         if (!n.folder) {
-            val tone = typeTone(n.kind)
             val img = rememberNodeThumb(ctl, n, space, large = true)
-            Box(Modifier.fillMaxWidth().aspectRatio(1.4f).padding(8.dp).clip(MaterialTheme.shapes.small).background(tone.container), contentAlignment = Alignment.Center) {
+            Box(Modifier.fillMaxWidth().aspectRatio(1.4f).padding(8.dp).clip(MaterialTheme.shapes.small).background(p.primaryContainer), contentAlignment = Alignment.Center) {
                 if (img != null) Image(img, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize().fileThumbTransition(n))
-                else Icon(n.kind.icon(), null, tint = tone.content, modifier = Modifier.size(40.dp))
-                if (selected) Box(Modifier.align(Alignment.TopStart).padding(6.dp).size(24.dp).clip(CircleShape).background(p.primary), contentAlignment = Alignment.Center) { Icon(Sym.Check, null, tint = p.onPrimary, modifier = Modifier.size(18.dp)) }
+                else Icon(n.kind.icon(), null, tint = p.onPrimaryContainer, modifier = Modifier.size(40.dp))
+                if (selected) Box(Modifier.align(Alignment.TopStart).padding(6.dp).size(24.dp).clip(CircleShape).background(MaterialTheme.room.paint), contentAlignment = Alignment.Center) { Icon(Sym.Check, null, tint = MaterialTheme.room.onPaint, modifier = Modifier.size(18.dp)) }
             }
         }
         Row(Modifier.padding(start = 12.dp, top = if (n.folder) 4.dp else 0.dp, bottom = if (n.folder) 4.dp else 2.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             if (n.folder) NodeGlyph(ctl, n, space, 24.dp, iconSize = 24.dp)
-            else Icon(n.kind.icon(), null, tint = typeTone(n.kind).content, modifier = Modifier.size(20.dp))
+            else Icon(n.kind.icon(), null, tint = p.primary, modifier = Modifier.size(20.dp))
             Text(n.name, color = p.onSurface, style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
-            if (n.starred && !trash) Icon(Sym.StarFill, t("android.files.menu.star", "Star"), tint = p.tertiary, modifier = Modifier.size(18.dp))
+            if (n.starred && !trash) Icon(Sym.StarFill, t("android.files.menu.star", "Star"), tint = p.primary, modifier = Modifier.size(18.dp))
             if (!selecting) IconButton(onClick = { ctl.sheet = FilesSheet.Actions(n, space, canEdit, trash) }, modifier = Modifier.size(40.dp)) { Icon(Sym.MoreVert, t("android.files.more", "More"), tint = p.onSurfaceVariant) }
             else Box(Modifier.size(12.dp))
         }
@@ -493,7 +484,7 @@ fun SelectionBar(ctl: FilesHost, nodes: List<FilesNode>, space: FilesSpace, canE
     val p = MaterialTheme.colorScheme
     var more by remember { mutableStateOf(false) }
     Box(modifier.fillMaxWidth().navigationBarsPadding().padding(bottom = 16.dp), contentAlignment = Alignment.Center) {
-        HorizontalFloatingToolbar(expanded = true, colors = FloatingToolbarDefaults.vibrantFloatingToolbarColors()) {
+        HorizontalFloatingToolbar(expanded = true, colors = roomToolbarColors()) {
             @Composable fun Btn(icon: ImageVector, label: String, danger: Boolean = false, run: () -> Unit) =
                 IconButton(onClick = { run() }) { Icon(icon, label) }
             if (trash) {
@@ -535,13 +526,13 @@ fun NodeListScreen(ctl: FilesController, title: String, kind: String, nav: Files
     val scroll = rememberRootScrollBehavior()
     val rootBar = onBack == null
     Box(Modifier.fillMaxSize().let { if (rootBar && !selecting) it.nestedScroll(scroll.nestedScrollConnection) else it }) {
-        Column(Modifier.fillMaxSize()) {
-            val select: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {
+        val select: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {
                 if (!items.isNullOrEmpty()) IconButton({ selecting = true }) { Icon(Sym.CheckCircle, t("android.files.select", "Select")) }
-            }
+        }
+        RoomPage({
             when {
                 selecting -> SelectionTopBar(selected.size, { selecting = false; selected = emptySet() }) {
-                    TextButton(onClick = { selected = if (selected.size == items?.size) emptySet() else items?.map { it.id }?.toSet() ?: emptySet() }) { Text(t("android.files.select_all", "Select all")) }
+                    BarButton(t("android.files.select_all", "Select all"), { selected = if (selected.size == items?.size) emptySet() else items?.map { it.id }?.toSet() ?: emptySet() })
                 }
                 rootBar -> RootTopBar(title, scrollBehavior = scroll, actions = {
                     IconButton(nav.search) { Icon(Sym.Search, t("android.files.search", "Search")) }
@@ -551,14 +542,15 @@ fun NodeListScreen(ctl: FilesController, title: String, kind: String, nav: Files
                 })
                 else -> PushedTopBar(title, onBack) {
                     select()
-                    if (trash && !items.isNullOrEmpty()) TextButton(onClick = { ctl.sheet = FilesSheet.ConfirmEmptyTrash }) { Text(t("android.files.empty_action", "Empty"), color = p.error) }
+                    if (trash && !items.isNullOrEmpty()) BarButton(t("android.files.empty_action", "Empty"), { ctl.sheet = FilesSheet.ConfirmEmptyTrash })
                 }
             }
+        }) {
             NodeCollection(
                 ctl, items, FilesSpace.Own, true, state, trash, empty, selecting, selected, { selected = it },
                 open = { n, list -> if (trash) ctl.sheet = FilesSheet.Details(n) else if (n.folder) nav.push(FilesRoute.Folder(n.id, n.name)) else nav.view(list.filter { !it.folder }, list.filter { !it.folder }.indexOfFirst { it.id == n.id }.coerceAtLeast(0), FilesSpace.Own, "owner") },
                 modifier = Modifier.weight(1f), showWhere = true, grid = false,
-                emptyIcon = when (kind) { "starred" -> Sym.Star; "trash" -> Sym.Delete; else -> Sym.FolderOpen },
+                emptyBird = if (trash) Bird.Sleep else Bird.Owen,
             )
         }
         if (selecting && selected.isNotEmpty()) SelectionBar(ctl, items.orEmpty().filter { it.id in selected }, FilesSpace.Own, true, trash, Modifier.align(Alignment.BottomCenter)) { selecting = false; selected = emptySet() }

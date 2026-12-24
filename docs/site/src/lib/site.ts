@@ -4,16 +4,12 @@ export const NPM = "https://www.npmjs.com/package/ownwing";
 // Community apps: ownwing.app/apps, fed by the Community apps repository
 export const COMMUNITY_REPO = "https://github.com/ownwing-app/ownwing-store";
 export const INSTALL = "npx ownwing install";
-// the introduction video: served from this site (public/intro, under Pages' 25 MiB a file), and on YouTube
-export const INTRO = { src: "/intro/ownwing-intro.mp4", captions: "/intro/ownwing-intro.en.vtt", poster: "/intro-poster.jpg", youtube: "https://youtu.be/M4RVYS5DN8o", length: "2:35" };
+// the introduction video, on YouTube
+export const INTRO = { youtube: "https://youtu.be/M4RVYS5DN8o", length: "2:35" };
 // the community
 export const DISCORD = "https://discord.gg/jek3qUzUzv";
-// where people show the apps their agents built
-export const DISCORD_APPS_CHANNEL = "#🪄・agent-built-apps";
 // the newest release's page: the APK, SHA256SUMS
 export const RELEASES = `${REPO}/releases/latest`;
-// the stores' listings, once they exist (empty: the platform's guide instead)
-export const STORES = { appStore: "", fdroid: "" };
 
 // docs/<slug>.md, grouped and in the order a new owner reads them; a new doc gets a row here.
 // The docs open on the first one (/docs/ redirects there: public/_redirects).
@@ -53,3 +49,4 @@ export const DOC_GROUPS: { title: string; docs: Doc[] }[] = [
 export const DOCS = DOC_GROUPS.flatMap((g) => g.docs.map((d) => ({ ...d, group: g.title })));
 // where "Docs" leads: the first doc, Set up with a coding agent
 export const DOCS_HOME = `/docs/${DOCS[0].slug}/`;
+export const PRIVACY = "/docs/privacy/";

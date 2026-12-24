@@ -22,7 +22,7 @@ export function Dialogs() {
     <Dialog.Root open={!!d} onOpenChange={(o) => !o && close()}>
       <Dialog.Portal>
         <Dialog.Overlay className="scrim" />
-        <Dialog.Content className={`sheet panel${wide ? " wide" : ""}${d?.kind === "share" ? " share-sheet" : ""}`} data-overlay-open aria-describedby={undefined}>
+        <Dialog.Content className={`sheet${wide ? " wide" : ""}${d?.kind === "share" ? " share-sheet" : ""}`} data-overlay-open aria-describedby={undefined}>
           {d && <Body d={d} close={close} />}
         </Dialog.Content>
       </Dialog.Portal>
@@ -272,7 +272,7 @@ function ShareSheet({ target, id, name, close }: { target: "note" | "folder"; id
               : t("notes.share.note_hint", "Editors change the note with you, live; viewers only read it.")}
           </p>
           {!grants ? (
-            <div className="activity-skel" />
+            <div className="details-skel" />
           ) : (
             <ul className="share-list">
               {grants.map((g, i) => (
@@ -346,7 +346,7 @@ function ImportSheet({ folder, close }: { folder: string | null; close: () => vo
   return (
     <>
       <Dialog.Title className="sheet-title">{t("notes.import.title", "Import notes")}</Dialog.Title>
-      <div className="seg panel import-seg" role="radiogroup">
+      <div className="seg import-seg" role="radiogroup">
         {kinds.map((x) => (
           <button key={x.id} role="radio" aria-checked={format === x.id} className={format === x.id ? "on" : ""} onClick={() => (setFormat(x.id), setFile(null))}>
             {x.name}

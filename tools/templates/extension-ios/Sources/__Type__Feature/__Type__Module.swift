@@ -10,19 +10,8 @@ public extension ModuleID {
 }
 
 public extension AppMark.Kind {
-    /// The launcher mark, drawn natively from the same geometry as icon.svg (the OwnWing icon
-    /// style: .claude/skills/ownwing-icons). A placeholder list (three rows, the first pale) until
-    /// you draw your own; keep this and icon.svg the same drawing.
-    static let __camel__ = AppMark.Kind(id: "__id__", top: Color(hex: 0x__TOP__), bottom: Color(hex: 0x__BOTTOM__), pale: Color(hex: 0x__PALE__)) { k, ink in
-        AnyView(ZStack {
-            AppMark.path(k) { p in p.move(42, 60); p.line(98, 60); p.move(42, 82); p.line(98, 82) }
-                .stroke(ink.glyph, style: StrokeStyle(lineWidth: 10 * k, lineCap: .round))
-            AppMark.path(k) { p in p.circle(24, 60, 6.5); p.circle(24, 82, 6.5) }.fill(ink.glyph)
-            AppMark.path(k) { p in p.move(42, 38); p.line(98, 38) }
-                .stroke(ink.pale, style: StrokeStyle(lineWidth: 10 * k, lineCap: .round))
-            AppMark.path(k) { $0.circle(24, 38, 6.5) }.fill(ink.pale)
-        })
-    }
+    /// The logo: its colour, and the drawing `docs/brand/system/assets.mjs` writes from .agents/brand/mark.mjs.
+    static let __camel__ = AppMark.Kind(id: "__id__", color: 0x__Accent__, drawing: .__camel__)
 }
 
 /// __Name__ as an OwnWing module (the manifest's `ios.module`): what the app's Home, launcher and
@@ -32,7 +21,8 @@ public extension AppMark.Kind {
     public static var info: ModuleInfo {
         ModuleInfo(id: .__camel__, title: "__Name__", subtitle: t("__key__.ios.subtitle", "__Description__"), symbol: "timer", appIDs: ["__id__"], order: __Order__)
     }
-    public static let look = ModuleLook(mark: .__camel__, style: ModuleStyle(accent: Color(hex: 0x__Accent__), accent2: Color(hex: 0x__BOTTOM__), accentInk: .white, accentSoft: Color(light: 0x__PALE__, dark: 0x__SoftDark__)))
+    /// Its room, buttons and links all come from the logo's colour.
+    public static let look = ModuleLook(mark: .__camel__)
 
     public let model: __Type__Model
 

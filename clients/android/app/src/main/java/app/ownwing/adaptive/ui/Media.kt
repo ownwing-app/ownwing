@@ -4,6 +4,7 @@ import android.media.MediaPlayer
 import android.net.Uri
 import android.widget.MediaController
 import android.widget.VideoView
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -18,10 +19,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.Image
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -49,6 +48,8 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import app.ownwing.adaptive.doc.Block
 import app.ownwing.adaptive.net.MediaSource
 import app.ownwing.core.t
+import app.ownwing.ui.Meter
+import app.ownwing.ui.room
 import kotlinx.coroutines.delay
 
 /**
@@ -77,7 +78,7 @@ fun MediaBlock(b: Block, ctx: Ctx) {
 @Composable
 private fun MediaTile(kind: String, title: String, ctx: Ctx, modifier: Modifier, onClick: () -> Unit) {
     val p = palette()
-    Row(modifier.fillMaxWidth().background(p.surfaceContainer, RoundedCornerShape(16.dp)).clickable { onClick() }.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(modifier.fillMaxWidth().background(p.surfaceContainer, MaterialTheme.shapes.large).clickable { onClick() }.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
         Icon(AdaptiveIcons.of(if (kind == "file") "doc" else "play"), null, tint = p.primary)
         Spacer(Modifier.width(10.dp))
         Text(title, color = p.onSurface, fontSize = 15.sp)
@@ -102,7 +103,7 @@ private fun VideoTile(source: MediaSource, poster: String?, title: String?, auto
     var failed by remember(source.url) { mutableStateOf(false) }
     var view by remember { mutableStateOf<VideoView?>(null) }
     PauseWithScreen { view?.pause() }
-    Box(modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(16.dp)).background(Color.Black), contentAlignment = Alignment.Center) {
+    Box(modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(MaterialTheme.shapes.large).background(Color.Black), contentAlignment = Alignment.Center) {
         if (started && !failed) {
             AndroidView(
                 factory = { c ->
@@ -153,18 +154,18 @@ private fun AudioTile(source: MediaSource, title: String, autoplay: Boolean, loo
     LaunchedEffect(playing) {
         while (playing) { runCatching { progress = player.currentPosition / player.duration.coerceAtLeast(1).toFloat() }; delay(250) }
     }
-    Row(modifier.fillMaxWidth().background(p.surfaceContainer, RoundedCornerShape(16.dp)).padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(modifier.fillMaxWidth().background(p.surfaceContainer, MaterialTheme.shapes.large).padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
         val word = if (playing) t("android.adaptive.pause", "Pause") else t("android.adaptive.play", "Play")
-        Box(Modifier.size(40.dp).clip(CircleShape).background(ctx.host.accent ?: p.primary).clickable(enabled = ready, onClickLabel = word) {
+        Box(Modifier.size(40.dp).clip(CircleShape).background(MaterialTheme.room.paint).clickable(enabled = ready, onClickLabel = word) {
             runCatching { if (player.isPlaying) { player.pause(); playing = false } else { player.start(); playing = true } }
         }, contentAlignment = Alignment.Center) {
-            Icon(AdaptiveIcons.of(if (playing) "pause" else "play"), word, tint = inkOnAccent(ctx.host.accent ?: p.primary))
+            Icon(AdaptiveIcons.of(if (playing) "pause" else "play"), word, tint = MaterialTheme.room.onPaint)
         }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(if (failed) t("android.adaptive.media_error_audio", "This audio can't be played.") else title, color = p.onSurface, fontSize = 15.sp, fontWeight = FontWeight.Medium)
             Spacer(Modifier.height(6.dp))
-            androidx.compose.material3.LinearWavyProgressIndicator(progress = { progress }, Modifier.fillMaxWidth(), color = ctx.host.accent ?: p.primary)
+            Meter(progress, Modifier.fillMaxWidth())
         }
     }
 }

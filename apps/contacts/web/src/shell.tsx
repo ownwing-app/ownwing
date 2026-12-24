@@ -1,16 +1,14 @@
-// The app frame, the same in every OwnWing web app (.claude/skills/ownwing-design/references/app-shell.md),
-// drawn for Contacts (Files' shell.tsx is the model): a rounded shell on a darker canvas;
-// along the top the brand pill (the mark, the wordmark, the sidebar's toggle) and search, last; a
-// sidebar that opens (248px) and closes (a 56px rail): the app's primary action, its places, its
-// extras (address books and groups), and you at the foot. Phones get
-// a slim header (the brand, a round search button, the avatar), a floating tab bar and a round
-// primary button.
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+// The room, the same in every OwnWing web app: the page is painted in Contacts' colour; along the top the app's icon
+// and name, search and the bell; a sidebar on the paint that opens and closes (a rail of icons): the primary
+// action, the places with a sliding ink capsule, the address books and groups, and you at the foot; the title on
+// the paint and one sheet under it. Phones get a slim header, a floating ink bar with the open tab as a drop of the
+// app's colour, and a round primary button.
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import * as Dropdown from "@radix-ui/react-dropdown-menu";
 import { OWNWING_ID_ACCOUNT, OWNWING_ID_APPS, signOut, type Me } from "./api";
 import { ArrowUpRight, Bell, DotsThree, Gear, GridFour, Keyboard, MagnifyingGlass, Plus, SidebarCollapse, SidebarExpand, SignOut, UserCircle, X, type Icon } from "./icons";
 import { toggleSidebar, useSidebar } from "./look";
-import { BlurText, useSlideIndicator } from "./motion";
+import { RiseText, useSlideIndicator } from "./motion";
 import { link, navigate, useLocation } from "./router";
 import { openDialog } from "./ui";
 import { dir, rtl, t } from "./i18n";
@@ -25,23 +23,9 @@ export interface Place {
   match?: (path: string) => boolean;
 }
 
-/** The app's mark, in colour: the same tile as public/contacts.svg (docs/brand/tools/marks.py; the
- * OwnWing icon style). */
+/** Contacts' icon (docs/brand/system: the generator writes it). */
 export function Mark({ size = 34 }: { size?: number }) {
-  const id = `m${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
-  return (
-    <svg className="mark" viewBox="0 0 120 120" width={size} height={size} aria-hidden>
-      <defs>
-        <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#A6B4CA" />
-          <stop offset="1" stopColor="#5A6A84" />
-        </linearGradient>
-      </defs>
-      <rect width="120" height="120" rx="28" fill={`url(#${id})`} />
-      <path fill="#E2E8F1" d="M92 34 H92 A4 4 0 0 1 96 38 V42 A4 4 0 0 1 92 46 H92 A4 4 0 0 1 88 42 V38 A4 4 0 0 1 92 34 Z M92 54 H92 A4 4 0 0 1 96 58 V62 A4 4 0 0 1 92 66 H92 A4 4 0 0 1 88 62 V58 A4 4 0 0 1 92 54 Z M92 74 H92 A4 4 0 0 1 96 78 V82 A4 4 0 0 1 92 86 H92 A4 4 0 0 1 88 82 V78 A4 4 0 0 1 92 74 Z" />
-      <path fill="#FFFFFF" fillRule="evenodd" d="M36 24 H72 A12 12 0 0 1 84 36 V84 A12 12 0 0 1 72 96 H36 A12 12 0 0 1 24 84 V36 A12 12 0 0 1 36 24 Z M44 48 A10 10 0 1 0 64 48 A10 10 0 1 0 44 48 Z M37 80 A17 17 0 0 1 71 80 V82 A3 3 0 0 1 68 85 H40 A3 3 0 0 1 37 82 Z" />
-    </svg>
-  );
+  return <img className="mark" src="/contacts.svg" width={size} height={size} alt="" />;
 }
 
 /** The app's name: a product name, the same in every language. */
@@ -83,7 +67,7 @@ export function SearchPill({ placeholder, phone = false }: { placeholder: string
     if (phone && location.pathname === "/search") navigate("/", { replace: true });
   };
   return (
-    <label className="search-pill pill panel">
+    <label className="search-pill pill">
       <MagnifyingGlass size={18} />
       <input
         ref={input}
@@ -131,9 +115,9 @@ function TopBar({ search }: { search: string }) {
   const Toggle = open ? SidebarCollapse : SidebarExpand;
   return (
     <header className="top">
-      <div className="logo-pill pill panel">
+      <div className="logo-pill">
         <a href="/" className="brand" onClick={(e) => link(e, "/")} aria-label={t("contacts.shell.home", "{app}, home", { app: appName })}>
-          <Mark size={30} />
+          <Mark size={46} />
           <span className="wordmark">{appName}</span>
         </a>
         <button className="side-toggle pressable" onClick={toggleSidebar} aria-expanded={open} aria-controls="sidebar" aria-label={label} title={label}>
@@ -141,6 +125,7 @@ function TopBar({ search }: { search: string }) {
         </button>
       </div>
       <SearchPill placeholder={search} />
+      <BellLink />
     </header>
   );
 }
@@ -234,13 +219,13 @@ function useSidebarPeek(open: boolean) {
   return { ref, peek: peek && !open };
 }
 
-/** The places as a card of items under a sliding black pill. */
+/** The places, the open one on a sliding ink capsule. */
 export function SideNav({ places, label, shown }: { places: Place[]; label: string; shown: boolean }) {
   const path = useLocation();
   const active = activeOf(path, places);
   const { container, indicator } = useSlideIndicator<HTMLDivElement, HTMLSpanElement>(active);
   return (
-    <nav className="side-nav panel" aria-label={label}>
+    <nav className="side-nav" aria-label={label}>
       <div className="slide-col" ref={container} data-slide>
         <span className="slide-ind" ref={indicator} />
         {places.map((s) => (
@@ -255,7 +240,7 @@ export function SideNav({ places, label, shown }: { places: Place[]; label: stri
           >
             <s.icon size={20} weight={active === s.path ? "fill" : "regular"} />
             <span className="side-label">{s.label}</span>
-            {!!s.count && <span className="side-count figures">{s.count > 99 ? "99+" : s.count}</span>}
+            {!!s.count && <span className="side-count">{s.count}</span>}
           </a>
         ))}
       </div>
@@ -287,13 +272,12 @@ export function Shell({ me, primary, side, tabs, search, shortcuts, children }: 
   });
   return (
     <>
-      <div className="frame-edge" aria-hidden />
       <TopBar search={search} />
       <aside ref={ref} className="side" id="sidebar" data-peek={peek || undefined}>
         <button className="new-pill pill pressable" onClick={primary.run} aria-label={primary.label} title={primary.label}>
           <Plus size={20} weight="bold" /> <span className="new-label">{primary.label}</span>
         </button>
-        <div className="side-scroll">{side(open || peek)}</div>
+        <div className="side-places">{side(open || peek)}</div>
         <div className="side-foot">
           <UserMenu me={me} onShortcuts={showKeys} side />
         </div>
@@ -340,7 +324,7 @@ function UserMenu({ me, side = false, onShortcuts }: { me: Me; side?: boolean; o
             <span className="avatar">{initials(me.person)}</span>
           </button>
         ) : (
-          <button className="user-pill pill panel pressable" aria-label={named} title={t("contacts.shell.account", "Your account")}>
+          <button className="user-pill pressable" aria-label={named} title={t("contacts.shell.account", "Your account")}>
             <span className="avatar">{initials(me.person)}</span>
             <span className="user-text">
               <span className="user-name">{me.person.name}</span>
@@ -385,14 +369,19 @@ function UserMenu({ me, side = false, onShortcuts }: { me: Me; side?: boolean; o
 export const openAccount = () => void window.open(OWNWING_ID_ACCOUNT, "_blank", "noopener");
 
 
-/** The phone header's bell: this app's Notifications, with the unread count (the sidebar is not there). */
-function BellButton() {
+/** What's new, with how many are unread: the place Notifications, in the top bar and the phone's header. */
+function BellLink() {
   const n = useUnread();
+  const on = useLocation().split("?")[0] === "/notifications";
   return (
-    <button className="m-bell round panel pressable" onClick={() => navigate("/notifications")} aria-label={n ? t("contacts.notify.bell_unread", "Notifications, {count} unread", { count: n }) : t("contacts.notify.title", "Notifications")}>
-      <Bell size={20} />
-      {n > 0 && <span className="bell-badge figures">{n > 99 ? "99+" : n}</span>}
-    </button>
+    <a href="/notifications" className="bell round pressable" onClick={(e) => link(e, "/notifications")} aria-label={n ? t("contacts.notify.bell_unread", "Notifications, {count} unread", { count: n }) : t("contacts.notify.title", "Notifications")} aria-current={on ? "page" : undefined}>
+      <Bell size={22} weight={on ? "fill" : "regular"} />
+      {n > 0 && (
+        <span className="count figures" aria-hidden>
+          {n > 99 ? "99+" : n}
+        </span>
+      )}
+    </a>
   );
 }
 
@@ -404,14 +393,14 @@ function MobileTop({ me, search, onShortcuts }: { me: Me; search: string; onShor
         <SearchPill placeholder={search} phone />
       ) : (
         <>
-          <a href="/" className="m-logo pill panel" onClick={(e) => link(e, "/")} aria-label={t("contacts.shell.home", "{app}, home", { app: appName })}>
-            <Mark size={28} />
+          <a href="/" className="m-logo" onClick={(e) => link(e, "/")} aria-label={t("contacts.shell.home", "{app}, home", { app: appName })}>
+            <Mark size={38} />
             <span className="wordmark">{appName}</span>
           </a>
-          <button className="m-search round panel pressable" onClick={() => navigate("/search")} aria-label={t("contacts.shell.search", "Search")}>
+          <button className="m-search round pressable" onClick={() => navigate("/search")} aria-label={t("contacts.shell.search", "Search")}>
             <MagnifyingGlass size={20} />
           </button>
-          <BellButton />
+          <BellLink />
         </>
       )}
       <UserMenu me={me} onShortcuts={onShortcuts} />
@@ -424,7 +413,7 @@ function TabBar({ tabs }: { tabs: Place[] }) {
   const active = activeOf(path, tabs);
   const { container, indicator } = useSlideIndicator<HTMLDivElement, HTMLSpanElement>(active);
   return (
-    <nav className="tab-bar pill panel" aria-label={t("contacts.shell.places", "Places")}>
+    <nav className="tab-bar pill" aria-label={t("contacts.shell.places", "Places")}>
       <div className="slide-row" ref={container} data-slide>
         <span className="slide-ind" ref={indicator} />
         {tabs.map((s) => (
@@ -438,15 +427,13 @@ function TabBar({ tabs }: { tabs: Place[] }) {
   );
 }
 
-/** A page's title row: an optional line above, the title rising out of a blur, tools at the end. */
-export function PageHead({ kicker, title, sub, tools, color }: { kicker?: ReactNode; title: string; sub?: ReactNode; tools?: ReactNode; color?: string }) {
+/** A page's title on the paint: an optional line above, the count beside it, tools at the end. */
+export function PageHead({ kicker, title, sub, tools }: { kicker?: ReactNode; title: string; sub?: ReactNode; tools?: ReactNode }) {
   return (
     <div className="page-head">
       <div className="page-head-text">
         {kicker && <div className="kicker">{kicker}</div>}
-        <span style={color ? { color } : undefined}>
-          <BlurText as="h1" className="page-title" text={title} />
-        </span>
+        <RiseText as="h1" className="page-title" text={title} />
         {sub && <p className="page-sub">{sub}</p>}
       </div>
       {tools && <div className="page-tools">{tools}</div>}
@@ -455,7 +442,7 @@ export function PageHead({ kicker, title, sub, tools, color }: { kicker?: ReactN
 }
 
 /** A round "…" button opening a menu of `children` (Dropdown items). */
-export function MoreButton({ children, label, className = "tool-btn round panel" }: { children: ReactNode; label?: string; className?: string }) {
+export function MoreButton({ children, label, className = "tool-btn round" }: { children: ReactNode; label?: string; className?: string }) {
   return (
     <Dropdown.Root dir={dir()} modal={false}>
       <Dropdown.Trigger asChild>

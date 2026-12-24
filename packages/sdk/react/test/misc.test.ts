@@ -121,7 +121,7 @@ describe("tokens", () => {
   });
   it("spaces and radii follow § 3", () => {
     expect(["none", "xxs", "xs", "sm", "md", "lg", "xl", "xxl", 5].map(space)).toEqual([0, 2, 4, 8, 12, 16, 24, 32, 5]);
-    expect(["none", "small", "control", "card", "sheet", 3].map(radius)).toEqual([0, 8, 14, 24, 28, 3]);
+    expect(["none", "small", "control", "card", "sheet", 3].map(radius)).toEqual([0, 10, 14, 20, 28, 3]);
     expect(radius("pill")).toBeGreaterThan(1000);
   });
   it("animations: none and reduced motion give no transition; a spring with bounce overshoots", () => {

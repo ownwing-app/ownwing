@@ -45,30 +45,25 @@ struct CollectionScreen: View {
     }
 }
 
-/// One page in More: a coloured icon tile, its name, a short note, a count, the chevron.
+/// One page in More: its icon, its name, a short note, a count, the chevron.
 struct MoreRow: View {
     let entry: MoreScreen.Entry
     var body: some View {
         HStack(spacing: 14) {
-            Image(systemName: entry.symbol)
-                .font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(.white)
-                .frame(width: 30, height: 30)
-                .background(entry.tint.gradient, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+            IconChip(entry.symbol)
             VStack(alignment: .leading, spacing: 1) {
-                Text(entry.title).font(.system(size: 16, weight: .medium)).foregroundStyle(PhotosTokens.ink)
-                if let n = entry.note { Text(n).font(.system(size: 12)).foregroundStyle(PhotosTokens.ink3) }
+                Text(entry.title).font(.callout.weight(.semibold)).foregroundStyle(Palette.label)
+                if let n = entry.note { Text(n).font(.footnote).foregroundStyle(Palette.label2) }
             }
             Spacer(minLength: 8)
             if entry.badge > 0 {
                 Text(entry.badge > 999 ? "999+" : PhotosFormat.number(entry.badge))
-                    .font(.system(size: 13, weight: .semibold)).monospacedDigit()
-                    .foregroundStyle(PhotosTokens.ink3)
+                    .font(.subheadline).monospacedDigit()
+                    .foregroundStyle(Brand.ink2)
             }
-            Image(systemName: "chevron.forward").font(.system(size: 13, weight: .semibold)).foregroundStyle(PhotosTokens.ink3.opacity(0.7))
+            Image(systemName: "chevron.forward").font(.system(size: 13, weight: .semibold)).foregroundStyle(Palette.label2)
         }
-        .padding(.horizontal, 14)
-        .frame(minHeight: 54)
+        .frame(minHeight: 56)
         .contentShape(Rectangle())
     }
 }
@@ -82,7 +77,6 @@ struct MoreScreen: View {
     struct Entry: Identifiable {
         let title: String
         let symbol: String
-        let tint: Color
         let route: PhotosRoute
         var note: String? = nil
         var badge: Int = 0
@@ -100,27 +94,27 @@ struct MoreScreen: View {
     var groups: [Category] {
         var all: [Category] = [
             Category(title: t("ios.photos.library", "Library"), entries: [
-                Entry(title: t("ios.photos.favorites", "Favorites"), symbol: "heart.fill", tint: Color(red: 1, green: 0.27, blue: 0.4), route: .collection(.favorites)),
-                Entry(title: t("ios.photos.albums", "Albums"), symbol: "rectangle.stack.fill", tint: Color(red: 1, green: 0.62, blue: 0.04), route: .albums),
-                Entry(title: t("ios.photos.folders", "Folders"), symbol: "folder.fill", tint: Color(red: 0.2, green: 0.55, blue: 1), route: .folder(path: "", name: t("ios.photos.folders", "Folders")), note: t("ios.photos.as_on_your_server", "As on your server")),
-                Entry(title: t("ios.photos.videos", "Videos"), symbol: "film.fill", tint: Color(red: 0.55, green: 0.36, blue: 0.96), route: .collection(.videos)),
-                Entry(title: t("ios.photos.live_photos", "Live Photos"), symbol: "livephoto", tint: Color(red: 0.95, green: 0.72, blue: 0.1), route: .collection(.live)),
-                Entry(title: t("ios.photos.private", "Private"), symbol: "lock.fill", tint: Color(red: 0.42, green: 0.44, blue: 0.5), route: .collection(.private), note: t("ios.photos.hidden_from_the_library", "Hidden from the library")),
+                Entry(title: t("ios.photos.favorites", "Favorites"), symbol: "heart", route: .collection(.favorites)),
+                Entry(title: t("ios.photos.albums", "Albums"), symbol: "rectangle.stack", route: .albums),
+                Entry(title: t("ios.photos.folders", "Folders"), symbol: "folder", route: .folder(path: "", name: t("ios.photos.folders", "Folders")), note: t("ios.photos.as_on_your_server", "As on your server")),
+                Entry(title: t("ios.photos.videos", "Videos"), symbol: "film", route: .collection(.videos)),
+                Entry(title: t("ios.photos.live_photos", "Live Photos"), symbol: "livephoto", route: .collection(.live)),
+                Entry(title: t("ios.photos.private", "Private"), symbol: "lock", route: .collection(.private), note: t("ios.photos.hidden_from_the_library", "Hidden from the library")),
             ]),
             Category(title: t("ios.photos.discover", "Discover"), entries: [
-                Entry(title: t("ios.photos.places", "Places"), symbol: "map.fill", tint: Color(red: 0.2, green: 0.74, blue: 0.4), route: .places),
-                Entry(title: t("ios.photos.pets", "Pets"), symbol: "pawprint.fill", tint: Color(red: 0.96, green: 0.5, blue: 0.2), route: .collection(.pets)),
+                Entry(title: t("ios.photos.places", "Places"), symbol: "map", route: .places),
+                Entry(title: t("ios.photos.pets", "Pets"), symbol: "pawprint", route: .collection(.pets)),
             ]),
             Category(title: t("ios.photos.tidy_up", "Tidy up"), entries: [
-                Entry(title: t("ios.photos.desk", "Desk"), symbol: "tray.full.fill", tint: Color(red: 0.36, green: 0.4, blue: 0.95), route: .desk, note: t("ios.photos.sort_what_s_new", "Sort what's new")),
-                Entry(title: t("ios.photos.similar", "Similar"), symbol: "square.on.square.fill", tint: Color(red: 0.1, green: 0.68, blue: 0.75), route: .similar, note: t("ios.photos.near_duplicates", "Near-duplicates")),
-                Entry(title: t("ios.photos.archive", "Archive"), symbol: "archivebox.fill", tint: Color(red: 0.62, green: 0.48, blue: 0.34), route: .collection(.archive)),
-                Entry(title: t("ios.photos.trash", "Trash"), symbol: "trash.fill", tint: Color(red: 0.95, green: 0.26, blue: 0.24), route: .collection(.trash), badge: model.status?.trashed ?? 0),
+                Entry(title: t("ios.photos.desk", "Desk"), symbol: "tray.full", route: .desk, note: t("ios.photos.sort_what_s_new", "Sort what's new")),
+                Entry(title: t("ios.photos.similar", "Similar"), symbol: "square.on.square", route: .similar, note: t("ios.photos.near_duplicates", "Near-duplicates")),
+                Entry(title: t("ios.photos.archive", "Archive"), symbol: "archivebox", route: .collection(.archive)),
+                Entry(title: t("ios.photos.trash", "Trash"), symbol: "trash", route: .collection(.trash), badge: model.status?.trashed ?? 0),
             ]),
         ]
         all.append(
             Category(title: nil, entries: [
-                Entry(title: t("ios.photos.backup", "Backup"), symbol: "arrow.up.circle.fill", tint: Color(red: 0.2, green: 0.7, blue: 0.45), route: .backup,
+                Entry(title: t("ios.photos.backup", "Backup"), symbol: "arrow.up.circle", route: .backup,
                       note: PhotosBackup.shared.settings.enabled ? BackupText.status(PhotosBackup.shared.counts, gate: PhotosBackup.shared.gate, running: PhotosBackup.shared.running, lastBackup: PhotosBackup.shared.lastBackup).title : t("ios.photos.keep_photos_on_server", "Keep this iPhone's photos on your server"),
                       badge: PhotosBackup.shared.settings.enabled ? PhotosBackup.shared.counts.pending : 0),
             ]))
@@ -134,37 +128,34 @@ struct MoreScreen: View {
                 ForEach(groups) { g in
                     VStack(alignment: .leading, spacing: 8) {
                         if let title = g.title {
-                            Text(title).font(.system(size: 13, weight: .semibold)).foregroundStyle(PhotosTokens.ink3)
-                                .padding(.leading, 6)
+                            Text(title).typeface(.label).foregroundStyle(Brand.ink2)
                                 .accessibilityAddTraits(.isHeader)
                         }
                         VStack(spacing: 0) {
                             ForEach(Array(g.entries.enumerated()), id: \.element.id) { i, e in
-                                if i > 0 { Rectangle().fill(PhotosTokens.line).frame(height: 0.5).padding(.leading, 58) }
+                                if i > 0 { Rectangle().fill(Brand.line).frame(height: 1).padding(.leading, 48) }
                                 NavigationLink(value: e.route) { MoreRow(entry: e) }
                                     .buttonStyle(.plain)
                             }
                         }
-                        .background(PhotosTokens.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
                     }
                     .padding(.horizontal, Metrics.gutter)
                 }
             }
             .padding(.bottom, 100)
         }
+        .names(page: t("ios.photos.more", "More"))
         .photosPage()
-        .navigationTitle(t("ios.photos.more", "More"))
-        .navigationBarTitleDisplayMode(.inline)
     }
 }
 
-/// The nine accent dots (Settings › Appearance).
+/// The accent dots (Settings › Appearance).
 struct AccentSwatches: View {
     @Binding var selection: String
     var size: CGFloat = 32
     @Environment(\.photos) private var style
     var body: some View {
-        // nine dots share the width; each is at most `size`
+        // the dots share the width; each is at most `size`
         HStack(spacing: 0) {
             ForEach(PhotosAccent.allCases) { a in
                 Button {
@@ -172,10 +163,10 @@ struct AccentSwatches: View {
                     withAnimation(style.spring) { selection = a.rawValue }
                 } label: {
                     ZStack {
-                        Circle().fill(a.accent).frame(width: size, height: size)
+                        Circle().fill(a.room.piece).frame(width: size, height: size)
                         if selection == a.rawValue {
-                            Circle().strokeBorder(PhotosTokens.ink, lineWidth: 2).frame(width: size + 6, height: size + 6)
-                            Image(systemName: "checkmark").font(.system(size: size * 0.36, weight: .heavy)).foregroundStyle(a.ink)
+                            Circle().strokeBorder(Palette.label, lineWidth: 2).frame(width: size + 6, height: size + 6)
+                            Image(systemName: "checkmark").font(.system(size: size * 0.36, weight: .heavy)).foregroundStyle(Brand.night)
                         }
                     }
                     .frame(width: size + 6, height: size + 6)

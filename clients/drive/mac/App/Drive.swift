@@ -178,7 +178,7 @@ final class Drive {
         let server = Server(address: address)
         do {
             try await server.check()
-            let lb = try BrowserReturn(host: Address.label(address))
+            let lb = try BrowserReturn()
             loopback = lb
             let redirect = try await lb.start()
             let attempt = Attempt()

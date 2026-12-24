@@ -6,7 +6,7 @@ import type { Node } from "./api";
 import { FileIcon } from "./filelook";
 import { bytes, when } from "./format";
 import { ArrowLeft, Download, Inbox, Lock, Upload } from "./icons";
-import { Mark } from "./shell";
+import { Moment } from "./SignIn";
 import { uploadVia } from "./sharing";
 import { t } from "./i18n";
 
@@ -75,13 +75,12 @@ export function PublicPage({ token }: { token: string }) {
     document.title = info?.title ?? t("files.public.title", "Shared with you · Files");
   }, [info]);
   return (
-    <main className="ow-moment public-page">
-      <div className="ow-column public-column">
-        <Mark size={52} />
+    <Moment bird={err ? "owen-sleep" : info?.locked ? "luna" : "bill"}>
+      <div className="public-column">
         {err ? (
-          <section className="ow-card ow-problem">
-            <h1>{err.status === 403 ? t("files.public.home_only.title", "Open this at home") : err.status === 410 ? t("files.public.expired.title", "This link has expired") : t("files.public.gone.title", "This link doesn't work")}</h1>
-            <p role="alert">{err.status === 403 ? t("files.public.home_only.text", "This link opens only on the home network or the tailnet of the server it comes from.") : err.message}</p>
+          <section className="public-problem">
+            <h1 className="ow-title">{err.status === 403 ? t("files.public.home_only.title", "Open this at home") : err.status === 410 ? t("files.public.expired.title", "This link has expired") : t("files.public.gone.title", "This link doesn't work")}</h1>
+            <p role="alert" className="ow-text">{err.status === 403 ? t("files.public.home_only.text", "This link opens only on the home network or the tailnet of the server it comes from.") : err.message}</p>
           </section>
         ) : !info ? (
           <div className="activity-skel" />
@@ -92,12 +91,8 @@ export function PublicPage({ token }: { token: string }) {
         ) : (
           <View base={base} info={info} />
         )}
-        <p className="ow-foot">
-          <Mark size={18} />
-          {t("files.foot", "Files · with OwnWing")}
-        </p>
       </div>
-    </main>
+    </Moment>
   );
 }
 

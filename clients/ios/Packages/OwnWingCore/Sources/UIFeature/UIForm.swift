@@ -10,7 +10,6 @@ struct UIForm: View {
     let block: UIBlock
     let ctx: UICtx
     @Environment(\.uiInSheet) private var inSheet
-    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
         let id = block.id ?? "form"
@@ -18,14 +17,14 @@ struct UIForm: View {
         let c = UICtx(screen: ctx.screen, scope: FormScope(form: model, parent: ctx.scope), form: model, formID: id)
         let submit = block["submit"]?.map
         let label = c.text(submit?["label"]) ?? t("ios.ui.save", "Save")
-        Form {
+        GroupedList {
             ForEach(c.expand(block.children)) { n in
                 if n.block.type == "section" { UISection(block: n.block, ctx: n.ctx) } else { Section { UIBlockView(node: n) } }
             }
             if submit != nil, !inSheet {
                 Section {
                     Button { run(model, c, submit!) } label: { Text(verbatim: label).frame(maxWidth: .infinity) }
-                        .uiProminent(accent: ctx.accent, ink: ctx.accentInk(scheme))
+                        .uiProminent(accent: ctx.accent, ink: ctx.accent.room.on)
                         .listRowBackground(Color.clear)
                 }
             }
@@ -110,7 +109,7 @@ struct UIFieldBlock: View {
         VStack(alignment: .leading, spacing: 4) {
             control(label)
             if let help = ctx.text(block, "help") { Text(verbatim: help).font(.footnote).foregroundStyle(.secondary) }
-            if let error { Text(verbatim: error).font(.footnote).foregroundStyle(Color(.systemRed)).accessibilityLabel(t("ios.ui.error_label", "Error: {message}", ["message": error])) }
+            if let error { Text(verbatim: error).font(.footnote).foregroundStyle(Palette.danger).accessibilityLabel(t("ios.ui.error_label", "Error: {message}", ["message": error])) }
         }
         // the first value, and again when its result changes while the field hasn't been edited (§ 7)
         .onChange(of: initial, initial: true) { _, v in
@@ -203,7 +202,7 @@ struct UIFieldBlock: View {
         case "segmented":
             VStack(alignment: .leading, spacing: 6) {
                 Text(verbatim: label).font(.subheadline).foregroundStyle(.secondary)
-                Picker(label, selection: sel) { content }.pickerStyle(.segmented)
+                SegmentedPicker(label, selection: sel, options: options.map { (Expr.str($0["value"] ?? .null), $0["label"]?.string ?? "") })
             }
         case "inline": Picker(label, selection: sel) { content }.pickerStyle(.inline)
         case "wheel": Picker(label, selection: sel) { content }.pickerStyle(.wheel)
@@ -323,7 +322,7 @@ struct UIFieldBlock: View {
                 }
             }
             if let cameraProblem {
-                Text(verbatim: cameraProblem).font(.footnote).foregroundStyle(Color(.systemRed))
+                Text(verbatim: cameraProblem).font(.footnote).foregroundStyle(Palette.danger)
                 Button(t("ios.ui.choose_from_library", "Choose from Library")) { picking = true }.font(.footnote)
             }
         }

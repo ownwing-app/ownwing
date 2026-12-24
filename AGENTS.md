@@ -183,7 +183,8 @@ script finds extensions in `extensions/*/` (an extension's simulator ports: its 
   way. Only history keeps them: `tools/agent/decisions/` and git. `docs-paths.py` fails on one in a doc.
 - **Generated files are never hand-edited**; change the source and regenerate. Translations: an
   app's `en.json`, `<code>.json`, the runtime copies (`tools/scripts/i18n/i18n extract`, `build`).
-  Token vectors: `packages/contracts/auth/vectors.json` (the `vectors` bin in `apps/auth/server`). The
+  The brand's colours, marks, `shell.css`, `tokens.css`, birds and icons on every
+  system: `docs/brand/system/` (`node docs/brand/system/assets.mjs`). Token vectors: `packages/contracts/auth/vectors.json` (the `vectors` bin in `apps/auth/server`). The
   iPhone's extension list: `clients/ios/Extensions.yml`, `clients/ExtensionPackages/`,
   `clients/ios/OwnWing/App/Extensions.swift` (`clients/ios/scripts/extensions.sh`; per checkout, git-ignored). Managed
   `.env` values (`COMPOSE_FILE`, `OWNWING_URL_PORT`, `OWNWING_APPS`, `OWNWING_APP_FOLDERS`) are written

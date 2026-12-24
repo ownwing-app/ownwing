@@ -76,6 +76,7 @@ for (const scheme of ["light", "dark"]) {
     assert.equal(await page.locator(".ow-fullscreen .ow-search").count(), 0);
     // dark by default, true black, whatever the app's appearance (README § 2.3)
     assert.equal(await bg(page), "rgb(0, 0, 0)", "true black");
+    assert.equal(await page.locator(".ow-timer-digits").first().evaluate((e) => getComputedStyle(e).color), "rgb(243, 245, 255)", "its words in the night's ink, whatever the page's");
     assert.equal(await amb.getAttribute("data-scheme"), "dark");
     // 1440 × 900 is landscape: the landscape branch, its ring full at the start of the round
     await page.locator('[data-block-id="clockLandscape"]').waitFor();

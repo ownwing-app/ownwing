@@ -252,7 +252,7 @@ def main():
     # an app lists a folder as a calendar, a list or an address book only with a .collection.json in it
     # (and its folder name must be a plain slug: "To do" is the folder to-do)
     slug = lambda name: name.lower().replace(" ", "-")
-    colors = ["#0a84ff", "#ff9f0a", "#34c759", "#bf5af2", "#ff375f"]
+    colors = ["#36a9ff", "#ff9a3d", "#2dbe8d", "#9a7bff", "#ff7fa8"]
 
     def collections(top, names, kind):
         for i, name in enumerate(sorted(names)):

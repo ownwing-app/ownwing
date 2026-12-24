@@ -171,7 +171,7 @@ export function Activity({ me, sub }: PaneProps & { sub: string }) {
       <NavBar title={t("activity.title", "Activity")} />
       <Group>
         <Row
-          icon={<Chip glyph="people" color="indigo" />}
+          icon={<Chip glyph="people" />}
           title={t("activity.showing", "Showing")}
           trailing={
             <Picker
@@ -191,7 +191,7 @@ export function Activity({ me, sub }: PaneProps & { sub: string }) {
           return (
             <Row
               key={`${e.at}-${i}`}
-              icon={<span className={`dot ${d.tone}`} style={{ margin: "0 4px" }} />}
+              icon={<span className={`dot ${d.tone}`} />}
               title={d.text}
               sub={e.ip ? t("activity.from_ip", "from {ip}", { ip: e.ip }) : undefined}
               value={<time className="caption" dateTime={new Date(e.at).toISOString()} title={tr().date(e.at, { dateStyle: "medium", timeStyle: "short" })}>{ago(e.at)}</time>}

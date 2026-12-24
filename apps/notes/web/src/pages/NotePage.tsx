@@ -9,11 +9,12 @@ import { api, ApiError, confirmIdentity, fromB64, type Block, type Me, type Note
 import * as act from "../actions";
 import { Blocks } from "../Blocks";
 import { NoteEditor } from "../Editor";
-import { ArrowLeft, DotsThree, History, Lock, Pin, Restore, Share, Warning, X } from "../icons";
+import { ArrowLeft, DotsThree, History, Lock, Pin, Restore, Share, X } from "../icons";
 import { LiveNote } from "../live";
 import { link, navigate, useLocation } from "../router";
 import { changed, dialog, here, setTitle, useFolders, useResource, useVersion } from "../store";
 import { initials } from "../shell";
+import { Empty } from "./Lists";
 import { longDate, when, wordCount } from "../format";
 import { dir, t } from "../i18n";
 
@@ -54,13 +55,7 @@ export function NotePage({ id, me }: { id: string; me: Me }) {
   if (current.state === "error")
     return (
       <div className="page note-page">
-        <div className="empty">
-          <div className="empty-art">
-            <Warning size={30} />
-          </div>
-          <strong>{t("notes.open.failed", "This note couldn't open")}</strong>
-          <p>{current.error}</p>
-        </div>
+        <Empty bird="owen-think" title={t("notes.open.failed", "This note couldn't open")} text={current.error} />
       </div>
     );
   if (current.state === "locked") return <LockedCard id={id} />;
@@ -72,22 +67,22 @@ function LockedCard({ id }: { id: string }) {
   useEffect(() => setTitle(`${t("notes.locked.title", "Locked note")} · Notes`), []);
   return (
     <div className="page note-page">
-      <div className="locked-card panel">
-        <div className="empty-art">
-          <Lock size={30} />
-        </div>
-        <strong>{t("notes.locked.title", "Locked note")}</strong>
-        <p>{t("notes.locked.text", "Locked notes need a fresh check with OwnWing. This isn't encryption: whoever runs the server can read it.")}</p>
-        <button className="btn pill primary" onClick={() => confirmIdentity(id)}>
-          {t("notes.locked.action", "Confirm it's you")}
-        </button>
-      </div>
+      <Empty
+        bird="luna"
+        title={t("notes.locked.title", "Locked note")}
+        text={t("notes.locked.text", "Locked notes need a fresh check with OwnWing. This isn't encryption: whoever runs the server can read it.")}
+        action={
+          <button className="btn pill primary" onClick={() => confirmIdentity(id)}>
+            {t("notes.locked.action", "Confirm it's you")}
+          </button>
+        }
+      />
     </div>
   );
 }
 
-/** A colour of the suite's for a person who has no colour from the server yet. */
-const fallbackColor = "#F2711C";
+/** The cursor colour before the server says which one is yours. */
+const fallbackColor = "#9A7BFF";
 
 function OpenNote({ note, me }: { note: Note; me: Me }) {
   const [live] = useState(() => {
@@ -133,8 +128,8 @@ function OpenNote({ note, me }: { note: Note; me: Me }) {
             : t("notes.status.saved", "Saved");
   return (
     <div className={`page note-page${history ? " with-history" : ""}`}>
-      <div className="note-head">
-        <a href={back} className="round panel pressable note-back" onClick={(e) => link(e, back)} aria-label={t("notes.back", "Back")}>
+      <div className="page-head note-head">
+        <a href={back} className="round pressable note-back" onClick={(e) => link(e, back)} aria-label={t("notes.back", "Back")}>
           <ArrowLeft size={20} />
         </a>
         <div className="note-where">
@@ -156,21 +151,21 @@ function OpenNote({ note, me }: { note: Note; me: Me }) {
         )}
         <div className="note-tools">
           {editable && (
-            <button className="tool-btn round panel pressable" aria-pressed={note.pinned} onClick={() => void act.pin(note)} aria-label={note.pinned ? t("notes.action.unpin", "Unpin") : t("notes.action.pin", "Pin")} title={note.pinned ? t("notes.action.unpin", "Unpin") : t("notes.action.pin", "Pin")}>
+            <button className="tool-btn round pressable" aria-pressed={note.pinned} onClick={() => void act.pin(note)} aria-label={note.pinned ? t("notes.action.unpin", "Unpin") : t("notes.action.pin", "Pin")} title={note.pinned ? t("notes.action.unpin", "Unpin") : t("notes.action.pin", "Pin")}>
               <Pin size={19} weight={note.pinned ? "fill" : "regular"} />
             </button>
           )}
           {note.role === "owner" && (
-            <button className="tool-btn round panel pressable" onClick={() => dialog.set({ kind: "share", target: "note", id: note.id, name: note.title })} aria-label={t("notes.action.share", "Share…")} title={t("notes.action.share", "Share…")}>
+            <button className="tool-btn round pressable" onClick={() => dialog.set({ kind: "share", target: "note", id: note.id, name: note.title })} aria-label={t("notes.action.share", "Share…")} title={t("notes.action.share", "Share…")}>
               <Share size={19} />
             </button>
           )}
-          <button className="tool-btn round panel pressable" aria-pressed={history} onClick={() => setHistory(!history)} aria-label={t("notes.history", "Version history")} title={t("notes.history", "Version history")}>
+          <button className="tool-btn round pressable" aria-pressed={history} onClick={() => setHistory(!history)} aria-label={t("notes.history", "Version history")} title={t("notes.history", "Version history")}>
             <History size={19} />
           </button>
           <Dropdown.Root dir={dir()} modal={false}>
             <Dropdown.Trigger asChild>
-              <button className="tool-btn round panel" aria-label={t("notes.more", "More")}>
+              <button className="tool-btn round" aria-label={t("notes.more", "More")}>
                 <DotsThree size={20} weight="bold" />
               </button>
             </Dropdown.Trigger>

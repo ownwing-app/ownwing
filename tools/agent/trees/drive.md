@@ -18,7 +18,7 @@ parity column.
 | What Finder shows or does with a file | The iPhone's File Provider, `clients/ios/FileProvider/` (rules in `FilesCore/Provider.swift`, tested on Linux); the Mac's host side `mac/App/Finder.swift` (the domain, the session link, signals) | One extension for both: a change shows in the iPhone's Files app too. It re-reads the session link when the app renews it (`ProviderContext.fresh`) |
 | What File Explorer shows or does | Windows `windows/src/cf.rs` (Cloud Files callbacks, placeholders) and the sync engine beside it (`windows/README.md`) | Untested until it runs on a Windows PC |
 | The Mac build: targets, entitlements, signing | `mac/project.yml`, `mac/Base.xcconfig` (bundle prefix and team; the iPhone's `clients/ios/Config.xcconfig` is read too), `mac/Entitlements/` | The app and extension share a keychain group and an app group: only a team build (`-allowProvisioningUpdates`) gets them; Info.plists are written by xcodegen |
-| The icons | `docs/brand/tools/drive-icons.py` writes `mac/Resources/AppIcon.icns`, `MenuBar*.png`, `windows/assets/OwnWing.ico` | Never edit them by hand |
+| The icons | `docs/brand/system/assets.mjs` writes `mac/Resources/AppIcon.icns`, `MenuBar*.png`, `windows/assets/OwnWing.ico` | Never edit them by hand |
 | The version | `mac/project.yml` (`MARKETING_VERSION`, `CURRENT_PROJECT_VERSION`), `windows/Cargo.toml` (+ `Cargo.lock`) | A release passes VERSION/BUILD to the Mac build |
 
 ## See it

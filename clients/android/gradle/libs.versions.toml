@@ -19,7 +19,6 @@ paparazzi = "2.0.0-alpha05.1"
 icu4j = "76.1"
 materialAdaptive = "1.3.0"
 graphicsShapes = "1.0.1"
-colorUtilities = "4.0.5"
 camerax = "1.7.0"
 zxing = "3.6.0"
 
@@ -40,7 +39,6 @@ compose-material3-adaptive = { group = "androidx.compose.material3.adaptive", na
 compose-material3-adaptive-layout = { group = "androidx.compose.material3.adaptive", name = "adaptive-layout", version.ref = "materialAdaptive" }
 compose-material3-adaptive-navigation = { group = "androidx.compose.material3.adaptive", name = "adaptive-navigation", version.ref = "materialAdaptive" }
 androidx-graphics-shapes = { group = "androidx.graphics", name = "graphics-shapes", version.ref = "graphicsShapes" }
-material-color-utilities = { group = "com.materialkolor", name = "material-color-utilities", version.ref = "colorUtilities" }
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "serialization" }
 kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
 kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutines" }

@@ -1,10 +1,11 @@
 // Compiled into both the app (its `live/preview` dev route draws them) and the OwnWingLive widget extension.
-// The Live Activity's faces (packages/contracts/ui/README.md § 2.2): the Lock Screen and the Dynamic Island. Calm and
-// Apple-like: the extension's tint on its glyph, the counter and the controls; the system's material and text colours
-// for the rest, so light and dark both follow the system. Every text is the extension's, as sent.
+// The Live Activity's faces (packages/contracts/ui/README.md § 2.2): the Lock Screen and the Dynamic Island. The
+// extension's paint under its glyph and its controls, its text colour on the counter; the system's own ground and
+// text for the rest, so light and dark follow the system. Every text is the extension's, as sent.
 import SwiftUI
 import AppIntents
 import UICore
+import OwnWingCore
 
 /// What a face draws, from the attributes and the content state.
 public struct OwnWingLiveModel {
@@ -14,9 +15,18 @@ public struct OwnWingLiveModel {
     public init(ext: String, state: OwnWingLiveAttributes.ContentState) { self.ext = ext; self.state = state }
 
     var activity: UILiveActivity { state.activity }
-    var tint: Color {
-        let rgb = UILiveActivity.rgb(state.tint) ?? 0x1068F0
-        return Color(red: Double((rgb >> 16) & 0xFF) / 255, green: Double((rgb >> 8) & 0xFF) / 255, blue: Double(rgb & 0xFF) / 255)
+    var room: RoomColors { UILiveActivity.rgb(state.tint).map { RoomColors(UInt32($0)) } ?? .ownwing }
+    /// Its colour as text and as the bar, readable by day and by night (the Dynamic Island is always night).
+    var tint: Color { Self.color(room.text) }
+    var paint: Color { Self.color(room.paint) }
+    var on: Color { Self.color(room.on) }
+    var soft: Color { Self.color(room.soft) }
+
+    private static func color(_ p: RoomColors.Pair) -> Color {
+        Color(uiColor: UIColor { t in
+            let c = t.userInterfaceStyle == .dark ? p.dark : p.light
+            return UIColor(red: CGFloat((c >> 16) & 0xFF) / 255, green: CGFloat((c >> 8) & 0xFF) / 255, blue: CGFloat(c & 0xFF) / 255, alpha: 1)
+        })
     }
     var symbol: String { UIIcons.symbol(activity.icon) }
     var paused: Bool { activity.timer.map { !$0.running } ?? false }
@@ -57,16 +67,16 @@ public struct OwnWingLiveModel {
     }
 }
 
-/// The glyph on a soft disc of the tint.
+/// The glyph on the extension's paint.
 public struct OwnWingLiveIcon: View {
     let model: OwnWingLiveModel
     var size: CGFloat = 44
     public var body: some View {
         Image(systemName: model.symbol)
             .font(.system(size: size * 0.45, weight: .semibold))
-            .foregroundStyle(model.tint)
+            .foregroundStyle(model.on)
             .frame(width: size, height: size)
-            .background(model.tint.opacity(0.18), in: Circle())
+            .background(model.paint, in: RoundedRectangle(cornerRadius: size * 0.3))
             .accessibilityHidden(true)
     }
 }
@@ -86,7 +96,7 @@ public struct OwnWingLiveCounter: View {
                 Text(verbatim: model.still(now: now) ?? "")
             }
         }
-        .font(.system(size: size, weight: .semibold, design: .rounded).monospacedDigit())
+        .font(.system(size: size, weight: .heavy).monospacedDigit())
         .multilineTextAlignment(.trailing)
         .lineLimit(1)
         .minimumScaleFactor(0.6)
@@ -126,7 +136,7 @@ public struct OwnWingLiveButtons: View {
                     }
                     .foregroundStyle(model.tint)
                     .frame(maxWidth: .infinity, minHeight: compact ? 34 : 38)
-                    .background(model.tint.opacity(0.18), in: Capsule())
+                    .background(model.soft, in: Capsule())
                     .contentShape(Capsule())
                 }
                 .buttonStyle(.plain)

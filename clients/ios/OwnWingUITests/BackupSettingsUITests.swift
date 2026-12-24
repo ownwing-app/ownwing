@@ -8,6 +8,7 @@ final class BackupSettingsUITests: XCTestCase {
     override func setUpWithError() throws {
         continueAfterFailure = false
         app = XCUIApplication()
+        app.launchEnvironment["OWNWING_DEV_STILL"] = "1"
         app.launchEnvironment["OWNWING_DEV_BACKUP_DEMO"] = "1"
         app.launchEnvironment["OWNWING_DEV_OPEN"] = "photos"
         app.launchEnvironment["OWNWING_DEV_ROUTE"] = "photos/more/backup"
@@ -110,6 +111,7 @@ final class BackupEmptyUITests: XCTestCase {
     func testNothingToBackUpYet() throws {
         continueAfterFailure = false
         let app = XCUIApplication()
+        app.launchEnvironment["OWNWING_DEV_STILL"] = "1"
         app.launchEnvironment["OWNWING_DEV_BACKUP_DEMO"] = "empty"
         app.launchEnvironment["OWNWING_DEV_OPEN"] = "photos"
         app.launchEnvironment["OWNWING_DEV_ROUTE"] = "photos/more/backup"

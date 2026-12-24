@@ -93,6 +93,10 @@ public final class NotesModel {
     var baseURL: URL?
 
     var tab: NotesTab = .notes
+    /// where Search was opened from: closing it goes back there
+    private var beforeSearch: NotesTab = .notes
+    func openSearch() { if tab != .search { beforeSearch = tab }; tab = .search }
+    func closeSearch() { tab = beforeSearch }
     var notesPath: [NotesRoute] = []
     var recentPath: [NotesRoute] = []
     var sharedPath: [NotesRoute] = []

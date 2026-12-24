@@ -13,6 +13,7 @@ final class PhotosViewerUITests: XCTestCase {
             throw XCTSkip("no Photos dev server")
         }
         app = XCUIApplication()
+        app.launchEnvironment["OWNWING_DEV_STILL"] = "1"
         app.launchEnvironment["OWNWING_DEV_PHOTOS_URL"] = url
         app.launchEnvironment["OWNWING_DEV_PHOTOS_COOKIE"] = cookie
         app.launchEnvironment["OWNWING_DEV_OPEN"] = "photos"
@@ -113,7 +114,7 @@ final class PhotosLibraryUITests: XCTestCase {
         let env = ProcessInfo.processInfo.environment
         guard let url = env["OWNWING_DEV_PHOTOS_URL"], let cookie = env["OWNWING_DEV_PHOTOS_COOKIE"], !url.isEmpty, !cookie.isEmpty else { throw XCTSkip("no Photos dev server") }
         let app = XCUIApplication()
-        app.launchEnvironment = ["OWNWING_DEV_PHOTOS_URL": url, "OWNWING_DEV_PHOTOS_COOKIE": cookie, "OWNWING_DEV_OPEN": "photos", "OWNWING_DEV_ROUTE": route]
+        app.launchEnvironment = ["OWNWING_DEV_STILL": "1", "OWNWING_DEV_PHOTOS_URL": url, "OWNWING_DEV_PHOTOS_COOKIE": cookie, "OWNWING_DEV_OPEN": "photos", "OWNWING_DEV_ROUTE": route]
         app.launch()
         return app
     }
@@ -139,7 +140,7 @@ final class LauncherUITests: XCTestCase {
         let env = ProcessInfo.processInfo.environment
         guard let url = env["OWNWING_DEV_PHOTOS_URL"], let cookie = env["OWNWING_DEV_PHOTOS_COOKIE"], !url.isEmpty, !cookie.isEmpty else { throw XCTSkip("no Photos dev server") }
         let app = XCUIApplication()
-        app.launchEnvironment = ["OWNWING_DEV_PHOTOS_URL": url, "OWNWING_DEV_PHOTOS_COOKIE": cookie, "OWNWING_DEV_OPEN": "photos", "OWNWING_DEV_ROUTE": "photos/home"]
+        app.launchEnvironment = ["OWNWING_DEV_STILL": "1", "OWNWING_DEV_PHOTOS_URL": url, "OWNWING_DEV_PHOTOS_COOKIE": cookie, "OWNWING_DEV_OPEN": "photos", "OWNWING_DEV_ROUTE": "photos/home"]
         app.launch()
         // the app's own "‹ Home" (top left; the hub's centre button is underneath, also "Your apps")
         let all = app.buttons.matching(identifier: "Your apps")

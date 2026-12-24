@@ -1,26 +1,26 @@
-/* OwnWing's Product Hunt gallery: 1270 x 760 pages, OwnWing tokens (apps/files/web/src/styles/tokens.css, docs/brand/), Geist. */
-@font-face { font-family: "Geist"; src: url("fonts/geist-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
-@font-face { font-family: "Geist Mono"; src: url("fonts/geist-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
-:root {
-  --canvas: #f2f2f4; --surface: #fff; --ink: #1d1d1f; --ink-2: #5b5c63; --line: #dcdce1;
-  --accent: #1060f0; --bezel: #1d1d1f; --base: #cfd1d6;
-  --font: "Geist", ui-sans-serif, system-ui, sans-serif; --mono: "Geist Mono", ui-monospace, monospace;
-}
-* { box-sizing: border-box; margin: 0; }
+/* The launch gallery: 1270 x 760 pages on one flat paint each. The brand's values and type: ../launch.css. */
+@import "../launch.css";
 html, body { width: 1270px; height: 760px; overflow: hidden; }
-body { background: var(--canvas); color: var(--ink); font-family: var(--font); position: relative; -webkit-font-smoothing: antialiased; }
-.brand { position: absolute; left: 64px; top: 56px; display: flex; align-items: center; gap: 12px; font-weight: 650; font-size: 22px; letter-spacing: -0.01em; }
-.brand img { width: 40px; height: 40px; }
-.copy { position: absolute; left: 64px; top: 190px; width: 440px; }
-.copy h1 { font-size: 52px; line-height: 1.04; font-weight: 650; letter-spacing: -0.03em; }
-.copy p { margin-top: 22px; font-size: 21px; line-height: 1.4; color: var(--ink-2); letter-spacing: -0.005em; }
+body { position: relative; font-family: var(--font); -webkit-font-smoothing: antialiased; }
+.brand { position: absolute; left: 60px; top: 44px; display: flex; align-items: center; gap: 12px; font: 800 28px/1 var(--display); letter-spacing: -0.02em; }
+.brand img { height: 54px; width: auto; }
+.copy { position: absolute; left: 64px; top: 176px; width: 420px; }
+.copy h1 { font-size: 66px; }
+.copy p { margin-top: 20px; font-size: 21px; line-height: 1.4; color: var(--on-2); }
+/* devices are drawn like everything else: an ink line, flat, no shadow */
 .laptop { position: absolute; }
-.laptop .screen { border: 7px solid var(--bezel); border-radius: 16px; overflow: hidden; background: #fff; aspect-ratio: 8 / 5; }
-.laptop .screen img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.laptop .base { height: 11px; margin: 0 -4.5%; background: var(--base); border-radius: 2px 2px 14px 14px; }
-.phone { position: absolute; border: 8px solid var(--bezel); border-radius: 40px; overflow: hidden; background: #fff;
-  box-shadow: 0 1px 0 rgba(0,0,0,.05), 0 22px 44px -20px rgba(0,0,0,.28); }
+.laptop .screen { border: 6px solid var(--ink); border-radius: 20px 20px 8px 8px; overflow: hidden; background: var(--surface); aspect-ratio: 8 / 5; }
+.laptop .screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.laptop .base { height: 16px; margin: -3px -5% 0; background: var(--surface); border: 4px solid var(--ink); border-radius: 4px 4px 14px 14px; }
+.phone { position: absolute; border: 6px solid var(--ink); border-radius: 38px; overflow: hidden; background: var(--surface); }
 .phone img { display: block; width: 100%; }
-.phone.android { border-width: 7px; border-radius: 30px; }
-.laptop .screen { box-shadow: 0 22px 44px -22px rgba(0,0,0,.3); }
-.cap { position: absolute; font-size: 15px; color: var(--ink-2); letter-spacing: 0; }
+.phone.android { border-radius: 28px; }
+.bird { position: absolute; }
+.floor { position: absolute; left: 0; right: 0; bottom: 0; background: var(--blue); }
+.term { position: absolute; border: 4px solid var(--ink); border-radius: 20px; background: var(--night); color: #F3F5FF; overflow: hidden; }
+.term .bar { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; background: var(--dusk); }
+.term .bar i { width: 12px; height: 12px; border-radius: 50%; background: var(--gold); }
+.term .bar i:nth-child(2) { background: var(--reminders); } .term .bar i:nth-child(3) { background: var(--photos); }
+.term .t { margin-left: 8px; font: 800 14px/1 var(--display); }
+.term pre { padding: 18px 20px 20px; font: 500 12.5px/1.42 var(--mono); white-space: pre-wrap; }
+.term .b { font-weight: 700; } .term .d { color: #9CA5D8; } .term .g { color: #62D9AE; } .term .bl { color: var(--gold); font-weight: 700; }

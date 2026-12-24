@@ -1,6 +1,6 @@
 package app.ownwing.notes.ui
 
-import app.ownwing.app.NotificationsBell
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -13,12 +13,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.background
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -35,23 +33,27 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import app.ownwing.app.NotificationsBell
 import app.ownwing.app.sentence
+import app.ownwing.core.ModuleID
 import app.ownwing.core.appLocale
 import app.ownwing.core.isUnauthorized
-import app.ownwing.core.ModuleID
 import app.ownwing.core.t
 import app.ownwing.notes.NotesFolder
 import app.ownwing.notes.NotesRole
 import app.ownwing.notes.NotesSummary
 import app.ownwing.notes.NotesView
+import app.ownwing.ui.Bird
 import app.ownwing.ui.EmptyState
 import app.ownwing.ui.ErrorBanner
 import app.ownwing.ui.ModuleAccountMenu
+import app.ownwing.ui.RoomPage
+import app.ownwing.ui.onBarGround
 import app.ownwing.ui.symbols.Sym
-import kotlinx.coroutines.launch
 import java.text.DateFormat
 import java.util.Calendar
 import java.util.Date
+import kotlinx.coroutines.launch
 
 /** Dates the way the web writes them: "2:32 PM" today, "Nov 24" this year, "Nov 24, 2023" before. */
 fun whenOf(ms: Long, now: Long = System.currentTimeMillis()): String {
@@ -190,19 +192,20 @@ fun NotesSearchScreen(ctl: NotesController, nav: NotesNav) {
 @Composable
 fun NotesSearchContent(query: String, onQuery: (String) -> Unit, results: List<app.ownwing.notes.NotesSearch.Item>?, error: String?, back: () -> Unit, open: (String) -> Unit, focus: FocusRequester = remember { FocusRequester() }) {
     val c = MaterialTheme.colorScheme
-    Column(Modifier.fillMaxSize().background(c.surface).statusBarsPadding()) {
-        Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 16.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(back) { Icon(Sym.ArrowBack, t("android.notes.back", "Back")) }
+    RoomPage({
+        Row(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 4.dp, end = 16.dp, top = 8.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            IconButton(back) { Icon(Sym.ArrowBack, t("android.notes.back", "Back"), tint = onBarGround) }
             app.ownwing.ui.OwnWingSearchBar(query, onQuery, t("android.notes.search_prompt", "Search your notes"), Modifier.weight(1f).focusRequester(focus))
         }
+    }) {
         error?.let { ErrorBanner(it, Modifier.padding(horizontal = 16.dp)) }
         when {
-            results == null -> EmptyState(Sym.Search, t("android.notes.search_prompt", "Search your notes"), t("android.notes.search_hint", "Search the titles and words of your notes."))
-            results.isEmpty() -> EmptyState(Sym.Search, t("android.notes.search_none", "No matches"))
-            else -> LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            results == null -> EmptyState(t("android.notes.search_prompt", "Search your notes"), t("android.notes.search_hint", "Search the titles and words of your notes."), Modifier.weight(1f), Bird.Think)
+            results.isEmpty() -> EmptyState(t("android.notes.search_none", "No matches"), modifier = Modifier.weight(1f), bird = Bird.Think)
+            else -> LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 itemsIndexed(results, key = { _, i -> i.id }) { index, i ->
                     Column(
-                        Modifier.fillMaxWidth().clip(segment(index, results.size)).background(c.surfaceContainerLow).clickable { open(i.id) }.heightIn(min = 72.dp).padding(horizontal = 16.dp, vertical = 12.dp),
+                        Modifier.fillMaxWidth().clip(segment(index, results.size)).background(c.surfaceContainer).clickable { open(i.id) }.heightIn(min = 72.dp).padding(horizontal = 16.dp, vertical = 12.dp),
                         verticalArrangement = Arrangement.Center,
                     ) {
                         Text(i.title.ifEmpty { t("android.notes.untitled", "New note") }, style = MaterialTheme.typography.titleMedium, color = c.onSurface, maxLines = 1)

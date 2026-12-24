@@ -84,12 +84,12 @@ await test("shell: the layout follows the width only (brand.md § 7): a phone on
   await page.locator(".ow-side .ow-side-list").waitFor();
   assert.equal(await page.locator(".ow-tablist").count(), 0, "the sidebar's places, no tab bar");
   await page.locator(".ow-top .ow-accessory").waitFor();
-  // a phone: the header with the brand pill, the floating tab bar 14 from the edges, the accessory over it
+  // a phone: the header with the brand, the ink tab bar 14 from the edges, the accessory over it
   await page.setViewportSize({ width: 767, height: 900 });
   const list = page.locator(".ow-tablist");
   await list.waitFor();
   const lb = await list.boundingBox();
-  assert.ok(Math.abs(lb.x - 14) < 1 && Math.abs(lb.x + lb.width - (767 - 14)) < 1 && lb.y + lb.height <= 900 - 13, `a floating tab bar: ${JSON.stringify(lb)}`);
+  assert.ok(Math.abs(lb.x - 14) < 1 && Math.abs(lb.x + lb.width - (767 - 14)) < 1 && lb.y + lb.height <= 900 - 13, `the tab bar: ${JSON.stringify(lb)}`);
   assert.equal(await page.locator(".ow-side:visible").count(), 0);
   await page.locator(".ow-main .ow-accessory").waitFor();
   // every target 44 at least
@@ -99,23 +99,23 @@ await test("shell: the layout follows the width only (brand.md § 7): a phone on
   }
 }, { viewport: { width: 844, height: 390 }, touch: true });
 
-await test("shell: the app shell (app-shell.md): the brand pill and its toggle, the places in the sidebar, you at its foot, the choice remembered", async ({ page, open }) => {
+await test("shell: the app shell (app-shell.md): the brand and its toggle, the places in the sidebar, you at its foot, the choice remembered", async ({ page, open }) => {
   await open("/api/ui/actions");
   const side = page.locator("#sidebar");
   await side.locator('[role="tab"]').first().waitFor();
-  const brand = await page.locator(".ow-brand-pill").boundingBox();
-  assert.ok(Math.abs(brand.width - 248) < 1 && Math.abs(brand.height - 56) < 1, `the brand pill: ${JSON.stringify(brand)}`);
+  const brand = await page.locator(".ow-brand-bar").boundingBox();
+  assert.ok(Math.abs(brand.width - 216) < 1 && brand.height >= 46, `the brand is as wide as the sidebar: ${JSON.stringify(brand)}`);
   assert.equal(await page.locator(".ow-top .ow-avatar").count(), 0, "with a sidebar, you are at its foot, not in the top bar");
   await side.locator(".ow-user-pill").waitFor();
-  // no choice yet at 1280: open (248)
-  assert.ok(Math.abs((await side.boundingBox()).width - 248) < 1, "open from 1100 px");
+  // no choice yet at 1280: open (216)
+  assert.ok(Math.abs((await side.boundingBox()).width - 216) < 1, "open from 1100 px");
   const toggle = page.getByRole("button", { name: "Hide the sidebar" });
   assert.equal(await toggle.getAttribute("aria-controls"), "sidebar");
   await toggle.click();
   await page.waitForTimeout(400);
-  assert.ok(Math.abs((await side.boundingBox()).width - 56) < 1, "closed: a 56 rail");
+  assert.ok(Math.abs((await side.boundingBox()).width - 48) < 1, "closed: a 48 rail");
   assert.equal(await page.evaluate(() => [localStorage.getItem("ownwing-sidebar"), document.documentElement.dataset.sidebar].join()), "closed,closed");
-  assert.ok(Math.abs((await page.locator(".ow-brand-pill").boundingBox()).width - 248) < 1, "the brand pill never changes size");
+  assert.ok(Math.abs((await page.locator(".ow-brand-bar").boundingBox()).width - 216) < 1, "the brand never changes size");
   // the choice survives a reload, painted before the shell draws
   await page.reload();
   await side.locator('[role="tab"]').first().waitFor();
@@ -240,7 +240,15 @@ await test("accent and persist: the screen's accent follows state, kept on this 
   await page.getByRole("tab", { name: /Appearance/ }).click();
   await page.getByRole("button", { name: /^purple/ }).click();
   assert.notEqual(await accent(), blue);
-  assert.match(await page.evaluate(() => getComputedStyle(document.querySelector(".ow-screen")).getPropertyValue("--accent-ink").trim()), /^#(fff|000)$/, "the ink rule picks one");
+  // the whole room is that colour, and ink reads on it by day (docs/brand/system/tokens.mjs)
+  const room = await page.evaluate(() => {
+    const p = document.querySelector(".ow-screen").appendChild(document.createElement("i"));
+    p.style.cssText = "background: var(--accent); color: var(--accent-ink)";
+    const { backgroundColor, color } = getComputedStyle(p);
+    p.remove();
+    return { fill: backgroundColor, ink: color };
+  });
+  assert.deepEqual(room, { fill: "rgb(154, 123, 255)", ink: "rgb(20, 24, 61)" });
   await page.waitForTimeout(700);
   const keys = await page.evaluate(() => Object.keys(localStorage));
   assert.ok(keys.some((k) => k.startsWith("ow.persist.u1.app|accent")), keys.join(","));

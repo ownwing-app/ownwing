@@ -8,7 +8,7 @@ import { useCached } from "../cache";
 import { PhotoList, useTimeline } from "./PhotoList";
 import { leaveSearch, link, navigate } from "../router";
 import { t, tr } from "../i18n";
-import { ClearButton, PageHead, useStuck } from "../shell";
+import { ClearButton, PageHead } from "../shell";
 
 // Example searches are queries in the three languages search reads, not UI text: they stay as written.
 const EXAMPLES = ["sunset at the beach", "neige à Montréal", "un gâteau d'anniversaire", "مسجد", "receipts", "my cat", "couscous"];
@@ -30,7 +30,7 @@ export function SearchPage({ q, sort }: { q: string; sort: "relevance" | "date" 
 
   if (!q) {
     return (
-      <div className="search-home">
+      <>
         <PageHead title={t("photos.search.title", "Search")} note={t("photos.search.intro", "Describe what is in the photo, in English, français or العربية. Names, places, folders and captions work too.")} />
         <SearchField initial="" big />
         {people.length > 0 && (
@@ -54,7 +54,7 @@ export function SearchPage({ q, sort }: { q: string; sort: "relevance" | "date" 
             ))}
           </div>
         </section>
-      </div>
+      </>
     );
   }
 
@@ -63,17 +63,22 @@ export function SearchPage({ q, sort }: { q: string; sort: "relevance" | "date" 
 }
 
 function Results({ query, sort, q, tl, info, setSort }: { query: string; sort: "relevance" | "date"; q: string; tl: ReturnType<typeof useTimeline>; info: SearchInfo | null; setSort(s: string): void }) {
-  const head = useStuck<HTMLDivElement>();
   return (
     <PhotoList
       query={query}
       flat={sort === "relevance"}
+      emptyBird="owen-think"
       emptyText={t("photos.search.empty", "Nothing matches yet. Try other words, or another language.")}
       head={
-        <div className="page-head search-head" ref={head}>
-          <SearchField initial={q} />
+        <>
+          <PageHead title={q} note={tl ? t("photos.search.count", "{count, plural, one {# photo} other {# photos}}", { count: tl.n }) : t("photos.search.searching", "Searching…")}>
+            <div className="seg" role="radiogroup" aria-label={t("photos.search.order", "Order")}>
+              <button role="radio" aria-checked={sort === "relevance"} onClick={() => setSort("relevance")}>{t("photos.search.best", "Best matches")}</button>
+              <button role="radio" aria-checked={sort === "date"} onClick={() => setSort("date")}>{t("photos.search.by_date", "By date")}</button>
+            </div>
+          </PageHead>
           <div className="search-meta">
-            <span className="search-count">{tl ? t("photos.search.count", "{count, plural, one {# photo} other {# photos}}", { count: tl.n }) : t("photos.search.searching", "Searching…")}</span>
+            <SearchField initial={q} />
             {info?.read && info.read.chips.length > 0 ? (
               <span className="search-read search-chips" aria-label={t("photos.search.read_label", "How the question was read")}>
                 {info.read.chips.map((c, i) => <QueryChip key={i} chip={c} q={q} sort={sort} />)}
@@ -82,12 +87,8 @@ function Results({ query, sort, q, tl, info, setSort }: { query: string; sort: "
             ) : info?.lang && info.lang !== "en" && (
               <span className="search-read">{info.translated ? t("photos.search.read_as_also", "Read as {lang}, also searched “{translated}”", { lang: langName(info.lang), translated: info.translated }) : t("photos.search.read_as", "Read as {lang}", { lang: langName(info.lang) })}</span>
             )}
-            <div className="density" role="radiogroup" aria-label={t("photos.search.order", "Order")}>
-              <button role="radio" aria-checked={sort === "relevance"} onClick={() => setSort("relevance")}>{t("photos.search.best", "Best matches")}</button>
-              <button role="radio" aria-checked={sort === "date"} onClick={() => setSort("date")}>{t("photos.search.by_date", "By date")}</button>
-            </div>
           </div>
-        </div>
+        </>
       }
     />
   );
@@ -97,7 +98,7 @@ export function SearchField({ initial, big }: { initial: string; big?: boolean }
   const [v, setV] = useState(initial);
   const input = useRef<HTMLInputElement>(null);
   return (
-    <form className={`search search-page${big ? " big" : ""}`} role="search" onSubmit={(e) => { e.preventDefault(); if (v.trim()) navigate(`/search?q=${encodeURIComponent(v.trim())}`); }}>
+    <form className={`search${big ? " big" : ""}`} role="search" onSubmit={(e) => { e.preventDefault(); if (v.trim()) navigate(`/search?q=${encodeURIComponent(v.trim())}`); }}>
       <MagnifyingGlass size={big ? 22 : 18} />
       <input ref={input} value={v} onChange={(e) => setV(e.target.value)} placeholder={t("photos.search.placeholder", "Search your photos")} aria-label={t("photos.search.field", "Search")} dir="auto" autoFocus={big} enterKeyHint="search" />
       {v && <ClearButton onClear={() => { setV(""); if (initial) leaveSearch(); else input.current?.focus(); }} />}
@@ -152,7 +153,7 @@ function QueryChip({ chip, q, sort }: { chip: SearchChip; q: string; sort: strin
   const without = q.replace(chip.source, " ").replace(/\s+/g, " ").trim();
   const label = chipLabel(chip);
   return (
-    <span className={`qchip qchip-${chip.kind}`}>
+    <span className="qchip">
       <Icon size={14} /> <span dir="auto">{label}</span>
       <button type="button" aria-label={t("photos.search.without", "Search again without {label}", { label })} title={t("photos.search.without_short", "Without this")}
         onClick={() => (without ? navigate(`/search?q=${encodeURIComponent(without)}${sort === "date" ? "&sort=date" : ""}`, { replace: true }) : leaveSearch())}>

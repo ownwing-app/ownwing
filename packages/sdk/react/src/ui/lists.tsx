@@ -1,27 +1,26 @@
 // Ready-made blocks for lists and detail: list, settings, section, row, detail, empty, progress
-// (packages/contracts/ui/README.md § 4.3), drawn as OwnWing's grouped rows.
-import { createContext, useContext, useRef, useState, type ReactNode } from "react";
+// (packages/contracts/ui/README.md § 4.3), drawn as rows on the sheet with a hairline between them.
+import { useRef, useState, type ReactNode } from "react";
 import type { Block, Json } from "@ownwing/sdk/ui";
 import { str } from "@ownwing/sdk/ui";
-import { color } from "../runtime/style.ts";
+import { tileColors } from "../runtime/style.ts";
 import { isMap, truthyJson } from "../runtime/values.ts";
 import { Frame, useRun } from "./frame.tsx";
 import { BlockView, ChildLayout, Kids, Slot, register, type BlockProps } from "./block.tsx";
 import { useApp, useEval, useScreen } from "./context.tsx";
+import { Bird } from "./bird.tsx";
 import { Icon } from "./icons.tsx";
 import { Menu, resolveMenu, useMenuState, type Item } from "./menu.tsx";
 import { useSrc } from "./content.tsx";
 import { t } from "../i18n/index.ts";
 import type { Entry } from "../runtime/expand.ts";
 
-const Kind = createContext<"list" | "settings">("list");
-
 function Group({ entries, header, footer }: { entries: Entry[]; header?: string; footer?: string }) {
   return (
     <section className="ow-group">
       {header ? <h3 className="ow-group-title">{header}</h3> : null}
       {entries.length ? (
-        <div className="ow-card" role="list">
+        <div className="ow-rows" role="list">
           {entries.map((e) => (
             <div className="ow-cell" key={e.key} role="listitem">
               <BlockView entry={e} />
@@ -67,18 +66,16 @@ function ListLike({ block, kind }: BlockProps & { kind: "list" | "settings" }) {
   const x = useEval();
   const run = useRun();
   const entries = x.expand(block.children as Block[]);
-  const style = kind === "settings" ? "insetGrouped" : String(x.val(block.style) ?? "insetGrouped");
+  const style = String(x.val(block.style) ?? "insetGrouped");
   const parts = groupEntries(entries);
   return (
-    <Kind.Provider value={kind}>
-      <Frame block={block} className={`ow-list is-${style}`}>
-        <PullScroll onRefresh={block.onRefresh} onEnd={block.onEnd} run={run}>
-          <ChildLayout axis="col" scroll="y">
-            <div className="ow-list-inner">{parts}</div>
-          </ChildLayout>
-        </PullScroll>
-      </Frame>
-    </Kind.Provider>
+    <Frame block={block} className={`ow-list is-${kind === "settings" ? "settings" : style}`}>
+      <PullScroll onRefresh={block.onRefresh} onEnd={block.onEnd} run={run}>
+        <ChildLayout axis="col" scroll="y">
+          <div className="ow-list-inner">{parts}</div>
+        </ChildLayout>
+      </PullScroll>
+    </Frame>
   );
 }
 
@@ -124,11 +121,8 @@ function PullScroll({ children, onRefresh, onEnd, run }: { children: ReactNode; 
   );
 }
 
-const CHIP_TEXT = "#fff";
-
 function Row({ block }: BlockProps) {
   const x = useEval();
-  const kind = useContext(Kind);
   const srcOf = useSrc();
   const menu = useMenuState();
   const run = useRun();
@@ -138,7 +132,7 @@ function Row({ block }: BlockProps) {
   const badge = block.badge === undefined ? "" : str(x.val(block.badge));
   const accessory = String(x.val(block.accessory) ?? "none");
   const destructive = x.val(block.role) === "destructive";
-  const iconColor = color(x.val(block.iconColor)) ?? (destructive ? "var(--danger)" : "var(--accent)");
+  const tile = tileColors(x.val(block.iconColor) ?? (destructive ? "danger" : "accent"));
   const iconName = block.icon === undefined ? null : str(x.val(block.icon));
   const img = block.image === undefined ? null : srcOf(x.val(block.image));
   type Swipe = { label: string; icon?: string; role?: string; action?: unknown };
@@ -176,11 +170,7 @@ function Row({ block }: BlockProps) {
       {leading ? (
         <span className="ow-row-leading"><Slot block={block.leading as Block} axis="row" /></span>
       ) : iconName ? (
-        kind === "settings" ? (
-          <span className="ow-chip" style={{ background: iconColor, color: CHIP_TEXT }}><Icon name={iconName} size={18} /></span>
-        ) : (
-          <span className="ow-row-icon" style={{ color: iconColor }}><Icon name={iconName} size={22} /></span>
-        )
+        <span className="ow-tile" style={tile}><Icon name={iconName} size={19} /></span>
       ) : null}
       {img && !leading ? <img className="ow-thumb" src={img} alt="" loading="lazy" /> : null}
       <div className="ow-row-main">
@@ -196,8 +186,8 @@ function Row({ block }: BlockProps) {
       {badge ? <span className="ow-badge">{badge}</span> : null}
       {isMap(block.trailing as Json) ? <Slot block={block.trailing as Block} axis="row" /> : value ? <span className="ow-row-value" dir="auto">{value}</span> : null}
       {accessory === "chevron" ? <Icon name="chevronEnd" size={18} style={{ color: "var(--ink-3)" }} /> : null}
-      {accessory === "check" ? <Icon name="check" size={20} style={{ color: "var(--accent)" }} /> : null}
-      {accessory === "info" ? <Icon name="info" size={20} style={{ color: "var(--accent)" }} /> : null}
+      {accessory === "check" ? <Icon name="check" size={20} style={{ color: "var(--accent-text)" }} /> : null}
+      {accessory === "info" ? <Icon name="info" size={20} style={{ color: "var(--accent-text)" }} /> : null}
       {swipeItems.length ? (
         <button
           type="button"
@@ -232,14 +222,14 @@ function Detail({ block }: BlockProps) {
     <Frame block={block} className="ow-detail">
       <header className="ow-detail-head">
         {img ? <img className="ow-detail-img" src={img} alt="" /> : iconName ? (
-          <span className="ow-chip is-big" style={{ background: color(x.val(block.iconColor)) ?? "var(--accent)", color: CHIP_TEXT }}><Icon name={iconName} size={30} /></span>
+          <span className="ow-tile is-big" style={tileColors(x.val(block.iconColor))}><Icon name={iconName} size={30} /></span>
         ) : null}
         <h2 className="ow-detail-title">{str(x.val(block.title))}</h2>
         {block.subtitle !== undefined ? <p className="ow-detail-sub">{str(x.val(block.subtitle))}</p> : null}
       </header>
       {fields.length ? (
         <div className="ow-group">
-          <div className="ow-card">
+          <div className="ow-rows">
             {fields.map((f, i) => {
               const v = f.value === undefined ? "" : str(x.val(f.value));
               const body = (
@@ -273,13 +263,16 @@ function Detail({ block }: BlockProps) {
   );
 }
 
+/** Nothing here yet. Alone on its page, a bird stands over the words; one part of a page has its small icon (styles/ui.css). */
 function Empty({ block }: BlockProps) {
   const x = useEval();
   const run = useRun();
   const b = block.button as { label: string; action: unknown } | undefined;
+  const icon = block.icon === undefined ? "" : str(x.val(block.icon));
   return (
     <Frame block={block} className="ow-empty">
-      {block.icon !== undefined && str(x.val(block.icon)) ? <Icon name={str(x.val(block.icon))} size={44} style={{ color: "var(--ink-3)" }} /> : null}
+      <Bird name={/search|filter/i.test(icon) ? "think" : /check|moon|bell/i.test(icon) ? "sleep" : "owen"} />
+      {icon ? <span className="ow-tile is-mid" aria-hidden><Icon name={icon} size={24} /></span> : null}
       <h2 className="ow-empty-title">{str(x.val(block.title))}</h2>
       {block.message !== undefined ? <p className="ow-empty-msg">{str(x.val(block.message))}</p> : null}
       {b ? <button type="button" className="ow-btn is-primary" onClick={() => void run(b.action)}>{str(x.val(b.label))}</button> : null}

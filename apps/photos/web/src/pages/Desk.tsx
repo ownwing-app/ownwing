@@ -101,7 +101,7 @@ export function DeskPage() {
         <div className="desk-top">
           <section className="desk-card">
             <h2><Tray size={18} /> {t("photos.desk.sorter", "Inbox sorter")}</h2>
-            <div className="seg mode-seg" role="radiogroup" aria-label={t("photos.desk.sorter_mode", "Sorter mode")}>
+            <div className="seg" role="radiogroup" aria-label={t("photos.desk.sorter_mode", "Sorter mode")}>
               {(["active", "shadow", "off"] as const).map((m) => (
                 <button key={m} role="radio" aria-checked={st.mode === m} onClick={() => setMode(m)}>{m === "active" ? t("photos.desk.mode_active", "Files uploads") : m === "shadow" ? t("photos.desk.mode_shadow", "Shadow") : t("photos.desk.mode_off", "Paused")}</button>
               ))}
@@ -121,7 +121,7 @@ export function DeskPage() {
               <p className="desk-agree figures">{t("photos.desk.agree", "{agree} of {checked} uploads the old service filed went where this sorter would have put them.", { agree: st.agreement.agree, checked: st.agreement.checked })}</p>
             )}
           </section>
-          <a className="desk-card desk-link panel-hover" href="/similar" onClick={(e) => link(e, "/similar")}>
+          <a className="desk-card desk-link" href="/similar" onClick={(e) => link(e, "/similar")}>
             <h2><ImagesSquare size={18} /> {t("photos.desk.similar", "Similar photos")}</h2>
             <p className="desk-note">{t("photos.desk.similar_note", "Bursts and retakes of the same moment, with the best shot of each picked out. Keep the best, trash the rest, with undo.")}</p>
             <span className="desk-go">{t("photos.common.open", "Open" /* verb */)} <ArrowRight size={15} style={tr().dir === "rtl" ? { transform: "scaleX(-1)" } : undefined} /></span>
@@ -129,8 +129,8 @@ export function DeskPage() {
           <section className="desk-card">
             <h2><Broom size={18} /> {t("photos.desk.tidy", "Tidy a folder")}</h2>
             <form className="row-form" onSubmit={(e) => { e.preventDefault(); plan(); }}>
-              <input value={tidyFolder} onChange={(e) => setTidyFolder(e.target.value)} aria-label={t("photos.desk.tidy_folder", "Folder to tidy")} dir="auto" />
-              <button className="btn ghost">{t("photos.desk.preview", "Preview")}</button>
+              <input className="field" value={tidyFolder} onChange={(e) => setTidyFolder(e.target.value)} aria-label={t("photos.desk.tidy_folder", "Folder to tidy")} dir="auto" />
+              <button className="btn">{t("photos.desk.preview", "Preview")}</button>
             </form>
             {tidy && (
               <div className="tidy-plan">
@@ -138,7 +138,7 @@ export function DeskPage() {
                   <>
                     <ul>{byDest.slice(0, 8).map(([d, n]) => <li key={d}><span dir="auto">{d}</span><span className="figures">{n}</span></li>)}</ul>
                     <p className="desk-note">{t("photos.desk.moves_real", "Moves real files.")}</p>
-                    <div className="sheet-foot"><button className="btn ghost" onClick={() => setTidy(null)}>{t("photos.common.cancel", "Cancel")}</button><button className="btn primary" onClick={applyTidy}>{t("photos.desk.move", "Move {count}", { count: tidy.plan.filter((p) => p.moves).length })}</button></div>
+                    <div className="sheet-actions"><button className="btn" onClick={() => setTidy(null)}>{t("photos.common.cancel", "Cancel")}</button><button className="btn primary" onClick={applyTidy}>{t("photos.desk.move", "Move {count}", { count: tidy.plan.filter((p) => p.moves).length })}</button></div>
                   </>
                 )}
               </div>
@@ -185,15 +185,15 @@ export function DeskPage() {
         </section>
       )}
 
-      <div className="page-head desk-review-head">
-        <div className="page-head-text">
-          <h2 className="h2">{t("photos.desk.needs_eye", "Needs your eye")}</h2>
+      <div className="desk-review">
+        <div>
+          <h2>{t("photos.desk.needs_eye", "Needs your eye")}</h2>
           <p>{st ? (st.review_count ? t("photos.desk.review_count", "{count} in To review. Go through them one by one with the model''s view of each, or select several below and choose File as.", { count: st.review_count }) : t("photos.desk.review_none", "Nothing waiting in To review.")) : ""}</p>
         </div>
         {st && st.review_count > 0 && (
-          <div className="head-actions">
+          <div className="desk-review-actions">
             {st.confident > 0 && (
-              <button className="btn ghost" onClick={() => setReviewing({ prefill: true })} title={t("photos.desk.prelabel_hint", "Labels them in advance and opens the list, so you check them before anything moves")}>
+              <button className="btn" onClick={() => setReviewing({ prefill: true })} title={t("photos.desk.prelabel_hint", "Labels them in advance and opens the list, so you check them before anything moves")}>
                 {t("photos.desk.prelabel", "Pre-label {count} it is sure about", { count: st.confident })}
               </button>
             )}
@@ -207,7 +207,7 @@ export function DeskPage() {
             onPreview={(id) => navigate(`/desk?photo=${id}`, { replace: true })} />
         </Suspense>
       )}
-      <PhotoList query="view=folder&folder=To%20review" fileAs onOpenPhoto={(id) => setReviewing({ start: id })} emptyText={t("photos.desk.empty", "Nothing waiting. The sorter was sure about everything.")} />
+      <PhotoList query="view=folder&folder=To%20review" fileAs emptyBird="owen-cheer" onOpenPhoto={(id) => setReviewing({ start: id })} emptyText={t("photos.desk.empty", "Nothing waiting. The sorter was sure about everything.")} />
     </>
   );
 }

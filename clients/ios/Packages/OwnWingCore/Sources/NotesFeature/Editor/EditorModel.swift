@@ -356,7 +356,7 @@ final class NotesLive: @unchecked Sendable {
             guard let id = p["id"] as? String, id != me else { return nil }
             let sub = p["sub"] as? String ?? id
             guard seen.insert(sub).inserted else { return nil }
-            let color = NotesTokens.color(p["color"] as? String) ?? NotesTokens.accent
+            let color = NotesColors.color(p["color"] as? String) ?? ModuleStyle.notes.paint
             return NotesPeer(id: id, name: p["name"] as? String ?? "", color: color)
         }
     }

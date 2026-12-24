@@ -10,9 +10,9 @@ import app.ownwing.calendar.CalGroups
 import app.ownwing.calendar.CalKind
 import app.ownwing.calendar.CalPerson
 import app.ownwing.calendar.CalendarAPI
+import java.time.ZoneId
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
-import java.time.ZoneId
 
 /**
  * What Reminders' screens hold (the iPhone's `RemindersModel`): the lists, the smart lists' counts,
@@ -51,6 +51,8 @@ class RemindersModel(val api: RemindersAPI, val cal: CalendarAPI) {
     }
 
     suspend fun items(smart: SmartList?, list: CalCalendar?): List<Reminder> = when {
+        // the progress is a nicety: without the completed ones Today still shows what is left
+        smart == SmartList.TODAY -> ReminderRules.today(api.reminders(smart, zone), runCatching { api.reminders(SmartList.COMPLETED, zone) }.getOrDefault(emptyList()), zone)
         smart != null -> api.reminders(smart, zone)
         list != null -> api.reminders(list.id)
         else -> emptyList()

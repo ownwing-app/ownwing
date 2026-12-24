@@ -2,29 +2,24 @@ package app.ownwing.security
 
 import android.content.Context
 import android.content.ContextWrapper
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.LoadingIndicator
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.rememberModalBottomSheetState
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextAlign
-import app.ownwing.ui.BrandCookie
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -32,9 +27,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.FragmentActivity
 import app.ownwing.app.AppModel
@@ -43,6 +41,8 @@ import app.ownwing.core.OwnWingID
 import app.ownwing.core.enrollStepUpKey
 import app.ownwing.core.stepUp
 import app.ownwing.core.t
+import app.ownwing.ui.Button
+import app.ownwing.ui.OwnWingMark
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.launch
@@ -156,7 +156,7 @@ private fun PasscodeStepUp(app: AppModel, req: StepUpCoordinator.Request, note: 
     }
 }
 
-/** The step-up sheet's content: the cookie, "Confirm it's you", why, the passcode (and the two-step code when asked), a full-width button. */
+/** The step-up sheet's content: OwnWing's logo, "Confirm it's you", why, the passcode (and the two-step code when asked), a full-width button. */
 @Composable
 fun PasscodeStepUpContent(
     message: String, isError: Boolean, passcode: String, onPasscode: (String) -> Unit, code: String?, onCode: (String) -> Unit,
@@ -167,29 +167,25 @@ fun PasscodeStepUpContent(
         Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).imePadding().padding(start = 24.dp, end = 24.dp, bottom = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        BrandCookie(80.dp)
-        Text(t("android.stepup.title", "Confirm it's you"), style = MaterialTheme.typography.headlineSmallEmphasized, color = c.onSurface, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
+        OwnWingMark(64.dp)
+        Text(t("android.stepup.title", "Confirm it's you"), style = MaterialTheme.typography.headlineSmall, color = c.onSurface, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
         Text(message, style = MaterialTheme.typography.bodyMedium, color = if (isError) c.error else c.onSurfaceVariant, textAlign = TextAlign.Center)
         OutlinedTextField(
-            value = passcode, onValueChange = onPasscode, singleLine = true, shape = MaterialTheme.shapes.large,
+            value = passcode, onValueChange = onPasscode, singleLine = true,
             label = { Text(t("android.stepup.passcode", "OwnWing passcode")) },
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
             modifier = Modifier.fillMaxWidth(),
         )
         if (code != null) OutlinedTextField(
-            value = code, onValueChange = onCode, singleLine = true, shape = MaterialTheme.shapes.large,
+            value = code, onValueChange = onCode, singleLine = true,
             label = { Text(t("android.stepup.code", "Two-step code")) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             modifier = Modifier.fillMaxWidth(),
         )
-        Button(
-            onClick = onConfirm, enabled = !busy && passcode.isNotEmpty(), shapes = ButtonDefaults.shapes(),
-            modifier = Modifier.fillMaxWidth().heightIn(min = ButtonDefaults.MediumContainerHeight),
-            contentPadding = ButtonDefaults.contentPaddingFor(ButtonDefaults.MediumContainerHeight),
-        ) {
-            if (busy) LoadingIndicator(Modifier.padding(end = 12.dp).size(28.dp), color = c.onPrimary)
-            Text(t("android.stepup.confirm", "Confirm"), style = MaterialTheme.typography.titleMedium)
+        Button(onClick = onConfirm, enabled = !busy && passcode.isNotEmpty(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+            if (busy) LoadingIndicator(Modifier.padding(end = 12.dp).size(28.dp), color = LocalContentColor.current)
+            Text(t("android.stepup.confirm", "Confirm"))
         }
         TextButton(onClick = onCancel) { Text(t("android.settings.cancel", "Cancel")) }
     }

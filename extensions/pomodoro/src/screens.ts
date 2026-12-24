@@ -1,5 +1,5 @@
 import {
-  accessory, act, button, chart, empty, expr, field, form, hstack, icon, list, repeat, row, scroll, screen, section, settings, shape, spacer, switchOn, tabs, text, timer, vstack, when,
+  absolute, accessory, act, button, chart, empty, expr, field, form, hstack, icon, list, path, repeat, row, scroll, screen, section, settings, shape, spacer, switchOn, tabs, text, timer, vstack, when,
   type AccessoryDocument, type Action, type Block, type Expr, type ScreenDocument,
 } from "@ownwing/sdk/ui";
 import type { Translator } from "@ownwing/sdk/i18n";
@@ -46,7 +46,45 @@ const ROUND = `if(${T}.phase == 'focus', min(${T}.round + 1, data.s.settings.lon
 const roundText = (t: Translator): Expr =>
   `=replace(replace(${lit(t.t("pomodoro.round_of", "Round {round} of {rounds}", { round: "{round}", rounds: "{rounds}" }))}, "{round}", formatNumber(${ROUND})), "{rounds}", formatNumber(data.s.settings.longEvery))`;
 
-/** One dot per round of the set: filled when done. */
+/** "Round 2 of 4, 1 done today". */
+const roundToday = (t: Translator): Expr =>
+  `=replace(replace(replace(${lit(t.t("pomodoro.round_today", "Round {round} of {rounds}, {done} done today", { round: "{round}", rounds: "{rounds}", done: "{done}" }))}, "{round}", formatNumber(${ROUND})), "{rounds}", formatNumber(data.s.settings.longEvery)), "{done}", formatNumber(coalesce(data.s.today.pomodoros, 0)))`;
+
+/** One puzzle piece of the row, `w` by PIECE: a tab on its end side unless it is the last, a hole on its start side
+ * unless it is the first (the brand's joined pieces, docs/brand/system/draw.mjs `steps`). */
+const PIECE = 44;
+const piece = (w: number, hole: boolean, tab: boolean): string => {
+  const r = Math.min(6, w / 6);
+  const [a, b] = [PIECE / 2 - r * 0.6, PIECE / 2 + r * 0.6];
+  return `M0 0H${w}${tab ? `V${a}A${r} ${r} 0 1 1 ${w} ${b}` : ""}V${PIECE}H0${hole ? `V${b}A${r} ${r} 0 1 0 0 ${a}` : ""}Z`;
+};
+
+/** The set's rounds as joined pieces, filled when done: 312 across for 4, 6 or 12 rounds. */
+function pieces(): Block {
+  const n = "coalesce(data.s.settings.longEvery, 4)";
+  const wide = `if(${n} <= 4, 78, if(${n} <= 6, 52, 26))`;
+  const d = (w: number) => `if(part == 0, ${lit(piece(w, false, true))}, if(part == ${n} - 1, ${lit(piece(w, true, false))}, ${lit(piece(w, true, true))}))`;
+  return absolute(
+    [
+      repeat({
+        items: expr(`range(${n})`),
+        key: expr("part"),
+        as: "part",
+        template: path({
+          d: `=if(${n} <= 4, ${d(78)}, if(${n} <= 6, ${d(52)}, ${d(26)}))`,
+          viewBox: [78, PIECE],
+          fill: `=if(part < min(${T}.round, ${n}), 'surface', 'clear')`,
+          stroke: "ink",
+          strokeWidth: 3,
+          frame: { x: `=part * ${wide}`, y: 0, width: 78, height: PIECE },
+        }),
+      }),
+    ],
+    { width: `=${n} * ${wide}`, height: PIECE, a11y: { hidden: true } },
+  );
+}
+
+/** One dot per round of the set: filled when done (the idle screen's, where nothing is bright). */
 const dots = (size: number): Block =>
   hstack(
     [
@@ -83,7 +121,7 @@ export const TABS = ["timer", "tasks", "stats", "settings"] as const;
 export type Tab = (typeof TABS)[number];
 
 export function homeScreen(t: Translator, tab: Tab = "timer"): ScreenDocument {
-  // the open place names the page (the brand pill and the phones' app already say Pomodoro)
+  // the open place names the page (the top bar and the phones' app already say Pomodoro)
   const place = (id: Tab, label: string, rest: string) => `if(state.tab == '${id}', ${lit(label)}, ${rest})`;
   const title = `=${place("tasks", t.t("pomodoro.tab.tasks", "Tasks"), place("stats", t.t("pomodoro.tab.stats", "Stats"), place("settings", t.t("pomodoro.tab.settings", "Settings"), lit(t.t("pomodoro.tab.timer", "Timer")))))}`;
   return screen({
@@ -101,6 +139,17 @@ export function homeScreen(t: Translator, tab: Tab = "timer"): ScreenDocument {
     toolbar: [
       { id: "add", label: t.t("pomodoro.task.new", "New task"), icon: "add", placement: "primary", if: "=state.tab == 'tasks'", action: act.navigate("/api/ui/tasks/new", "sheet") },
       { id: "idle", label: t.t("pomodoro.idle", "Idle mode"), icon: "fullscreen", placement: "primary", action: act.navigate("/api/ui/idle", "fullScreen") },
+      // the timer's other calls, in the "…" menu: the page keeps the three that matter
+      ...(["focus", "short", "long"] as Phase[]).map((p) => ({
+        id: p,
+        label: phaseName(t, p),
+        icon: p === "focus" ? ("target" as const) : ("cup" as const),
+        placement: "secondary" as const,
+        if: "=state.tab == 'timer'" as Expr,
+        disabled: `=${T}.phase == '${p}'` as Expr,
+        action: call("/api/timer/phase", { phase: p }),
+      })),
+      { id: "extend", label: t.t("pomodoro.extend", "+5 min"), icon: "add", placement: "secondary", if: "=state.tab == 'timer'", action: call("/api/timer/extend", { minutes: 5 }) },
     ],
     shortcuts: shortcuts(t),
     body: tabs({
@@ -115,25 +164,7 @@ export function homeScreen(t: Translator, tab: Tab = "timer"): ScreenDocument {
   });
 }
 
-/** The phase picker: three capsules on a track, drawn from the server's phase (so another device's switch shows at once). */
-function phasePicker(t: Translator): Block {
-  const option = (p: Phase): Block => {
-    const on = `${T}.phase == '${p}'`;
-    return hstack([text(phaseName(t, p), { style: "subheadline", weight: `=if(${on}, 'semibold', 'regular')`, color: `=if(${on}, 'ink', 'ink2')`, align: "center", lines: 1, width: "fill" })], {
-      grow: 1,
-      padding: { vertical: "sm", horizontal: "sm" },
-      background: `=if(${on}, 'surface', 'clear')`,
-      cornerRadius: "pill",
-      shadow: `=if(${on}, 'sm', 'none')`,
-      a11y: { label: phaseName(t, p), role: "button", value: `=if(${on}, ${lit(t.t("pomodoro.selected", "Selected"))}, "")` },
-      onTap: { ...call("/api/timer/phase", { phase: p }), if: `=not (${on})` } as Action,
-    });
-  };
-  // the selected capsule sits the same `xs` inside the track on every side
-  return hstack([option("focus"), option("short"), option("long")], { spacing: "xs", padding: "xs", background: "surface3", cornerRadius: "pill", width: "fill", maxWidth: 420 });
-}
-
-/** The ring and its digits, `size` points across. */
+/** The idle screen's ring and its digits, `size` points across. */
 function ring(t: Translator, size: Expr | number, digits: Expr | number, width: number): Block {
   return timer({
     until: `=coalesce(${T}.endsAt, 0)`,
@@ -151,108 +182,78 @@ function ring(t: Translator, size: Expr | number, digits: Expr | number, width: 
   });
 }
 
-/** Start / Pause / Resume, large; Reset, Skip and +5 min around it. */
-function controls(t: Translator): Block {
+/** The digits alone, as big as the page takes. */
+function digits(t: Translator, size: Expr): Block {
+  return timer({
+    until: `=coalesce(${T}.endsAt, 0)`,
+    running: `=${running}`,
+    base: `=coalesce(${T}.remaining, 0)`,
+    format: "ms",
+    size,
+    weight: "bold",
+    align: "center",
+    width: "fill",
+    a11y: { label: `=${phaseExpr(t, `${T}.phase`)}` },
+    fallback: text(`=formatDuration(coalesce(${T}.remaining, 0), 'ms')`, { style: "largeTitle", monospacedDigits: true }),
+  });
+}
+
+/** Reset, Start / Pause / Resume, Skip: one line; where it is narrow only the middle one keeps its word. */
+function controls(t: Translator, wide: Expr): Block {
   const main = `=if(${running}, ${lit(t.t("pomodoro.pause", "Pause"))}, if(${paused}, ${lit(t.t("pomodoro.resume", "Resume"))}, ${lit(t.t("pomodoro.start", "Start"))}))`;
-  return vstack(
-    [
-      button(main, [call("/api/timer/toggle"), act.haptic("light")], { style: "primary", size: "large", icon: `=if(${running}, 'pause', 'play')`, width: 220 }),
-      hstack(
-        [
-          button(t.t("pomodoro.reset", "Reset"), call("/api/timer/reset"), { icon: "replay", style: "secondary", disabled: `=${T}.status == 'idle' and ${T}.remaining == ${T}.total` }),
-          button(t.t("pomodoro.skip", "Skip"), call("/api/timer/skip"), { icon: "skip", style: "secondary" }),
-          button(t.t("pomodoro.extend", "+5 min"), call("/api/timer/extend", { minutes: 5 }), { icon: "add", style: "secondary" }),
-        ],
-        { spacing: "sm" },
-      ),
-    ],
-    { spacing: "md", align: "center" },
-  );
+  const line = (iconOnly: boolean): Block => {
+    const more = { size: "large", background: "surface", ...(iconOnly ? { iconOnly: true } : {}) } as const;
+    return hstack(
+      [
+        button(t.t("pomodoro.reset", "Reset"), call("/api/timer/reset"), { icon: "replay", ...more, disabled: `=${T}.status == 'idle' and ${T}.remaining == ${T}.total` }),
+        button(main, [call("/api/timer/toggle"), act.haptic("light")], { icon: `=if(${running}, 'pause', 'play')`, size: "large", background: "surface", minWidth: iconOnly ? 168 : 128 }),
+        button(t.t("pomodoro.skip", "Skip"), call("/api/timer/skip"), { icon: "skip", ...more }),
+      ],
+      { spacing: iconOnly ? "md" : "sm" },
+    );
+  };
+  return switchOn(wide, { wide: line(false) }, { default: line(true) });
 }
 
 /** The current task: tap to pick another. */
 function currentTask(t: Translator): Block {
-  return hstack(
-    [
-      icon("=if(data.s.currentTask == null, 'circle', 'target')", { color: "=if(data.s.currentTask == null, 'ink3', 'accent')", size: 18 }),
-      vstack(
-        [
-          text(`=coalesce(data.s.currentTask.title, ${lit(t.t("pomodoro.task.pick", "Pick a task"))})`, { style: "body", weight: "medium", lines: 1, truncate: "end" }),
-          when("=data.s.currentTask != null", text("=formatNumber(data.s.currentTask.done) + ' / ' + formatNumber(data.s.currentTask.estimate)", { style: "footnote", color: "ink2" })),
-        ],
-        { spacing: "xxs", align: "start", grow: 1 },
-      ),
-      icon("chevronEnd", { color: "ink3", size: 14 }),
-    ],
-    {
-      spacing: "md",
-      padding: { vertical: "md", horizontal: "lg" },
-      background: "surface",
-      cornerRadius: "card",
-      width: "fill",
-      maxWidth: 420,
-      a11y: { label: t.t("pomodoro.task.current", "Current task"), value: `=coalesce(data.s.currentTask.title, ${lit(t.t("pomodoro.task.none", "No task"))})`, role: "button" },
-      onTap: act.navigate("/api/ui/tasks/pick", "sheet"),
-    },
-  );
-}
-
-/** Today against the goal and the streak, side by side. */
-function todayAndStreak(t: Translator): Block {
-  const tile = (glyph: "target" | "flame", color: "accent" | "orange", value: Expr, caption: string): Block =>
-    hstack(
-      [icon(glyph, { color, size: 18 }), vstack([text(value, { style: "headline", monospacedDigits: true }), text(caption, { style: "caption", color: "ink2" })], { spacing: "xxs", align: "start" })],
-      { spacing: "md", padding: { vertical: "md", horizontal: "lg" }, background: "surface", cornerRadius: "card", grow: 1, a11y: { label: caption, value: value } },
-    );
-  return hstack(
-    [
-      tile("target", "accent", `=replace(replace(${lit(t.t("pomodoro.today.of", "{done} of {goal}", { done: "{done}", goal: "{goal}" }))}, "{done}", formatNumber(coalesce(data.s.today.pomodoros, 0))), "{goal}", formatNumber(coalesce(data.s.today.goal, 0)))`, t.t("pomodoro.today", "Today")),
-      tile("flame", "orange", "=formatNumber(coalesce(data.s.streak.current, 0))", t.t("pomodoro.streak", "Day streak")),
-    ],
-    { spacing: "sm", width: "fill", maxWidth: 420 },
-  );
+  return text(`=coalesce(data.s.currentTask.title, ${lit(t.t("pomodoro.task.pick", "Pick a task"))})`, {
+    style: "body",
+    align: "center",
+    lines: 2,
+    maxWidth: 420,
+    padding: { vertical: "md", horizontal: "lg" },
+    a11y: { label: t.t("pomodoro.task.current", "Current task"), value: `=coalesce(data.s.currentTask.title, ${lit(t.t("pomodoro.task.none", "No task"))})`, role: "button" },
+    onTap: act.navigate("/api/ui/tasks/pick", "sheet"),
+  });
 }
 
 /** A polite line asking for notifications, only while the platform hasn't asked yet (never on its own: a button). */
 function notificationsAsk(t: Translator): Block {
-  return when(
-    "=env.notifications == 'default'",
-    hstack(
-      [
-        icon("bell", { color: "accent", size: 18 }),
-        text(t.t("pomodoro.notify.ask", "Get a notification when a round ends"), { style: "footnote", color: "ink2", grow: 1 }),
-        button(t.t("pomodoro.notify.allow", "Allow"), act.allowNotifications(), { style: "plain", size: "small" }),
-      ],
-      { spacing: "md", padding: { vertical: "sm", horizontal: "lg" }, background: "accentSoft", cornerRadius: "card", width: "fill", maxWidth: 420 },
-    ),
-  );
+  return when("=env.notifications == 'default'", button(t.t("pomodoro.notify.ask", "Get a notification when a round ends"), act.allowNotifications(), { style: "plain", icon: "bell" }));
 }
 
 function timerTab(t: Translator): Block {
-  const status = vstack([dots(8), text(roundText(t), { style: "footnote", color: "ink2" })], { spacing: "xs", align: "center" });
-  // one centred composition (a phone, a tablet, a desktop window): the ring and the round, then the phase, Start and the
-  // controls, then the task, today and the streak. The ring is 280 across on a phone, 320 from 600 points wide, and
-  // leaves the phase, Start and the controls 330 points under it in a short window.
-  const across = "max(160, min(if(coalesce(env.width, 360) >= 600, 320, 280), coalesce(env.width, 360) - 64, coalesce(env.height, 800) - 330))";
-  const portrait = vstack(
-    [vstack([ring(t, `=${across}`, `=min(64, (${across}) / 5)`, 10), status], { spacing: "sm", align: "center" }), phasePicker(t), controls(t), currentTask(t), todayAndStreak(t), notificationsAsk(t)],
-    { spacing: "lg", align: "center", padding: { horizontal: "lg", vertical: "xl" } },
+  const phase = text(`=${phaseExpr(t, `${T}.phase`)}`, { style: "title3", weight: "bold", align: "center", a11y: { role: "header" } });
+  const round = text(roundToday(t), { style: "body", align: "center" });
+  // one centred composition on the paint: the phase, the digits, the task, the rounds, the controls. The digits are 240
+  // at most, five of them across the page, and leave the rest 380 points in a short window. env.height is the tab's own
+  // page, without the tab bar, the rail or the accessory.
+  const across = (least: number, wide: string, rest: number) => `=max(${least}, min(240, ${wide} / 2.6, coalesce(env.height, 800) - ${rest}))` as Expr;
+  const column = vstack(
+    [spacer(), phase, digits(t, across(88, "(coalesce(env.width, 360) - 40)", 380)), currentTask(t), pieces(), round, vstack([controls(t, "=if(coalesce(env.width, 360) >= 480, 'wide', 'narrow')"), notificationsAsk(t)], { spacing: "md", align: "center", padding: { top: "lg" } }), spacer()],
+    { spacing: "md", align: "center", width: "fill", minHeight: "=coalesce(env.height, 0)", padding: { horizontal: "lg", vertical: "lg" } },
   );
-  // a phone on its side (wider than tall, under 500 points tall): the ring and the round on the leading side, the
-  // controls beside them. env.height is the tab's own page, without the tab bar, the rail or the accessory: the ring
-  // takes what the round's line and the padding leave, the current task shows from 360 points (the accessory names it
-  // anyway), today and the streak from 480.
-  const sideOf = "min(320, coalesce(env.height, 400) - 96, coalesce(env.width, 800) / 2 - 48)";
-  const tall = (min: number, b: Block) => when(`=coalesce(env.height, 800) >= ${min}`, b);
-  const landscape = hstack(
+  // a phone on its side (wider than tall, under 500 points tall): the digits on the leading side, the rest beside them
+  const side = hstack(
     [
-      vstack([ring(t, `=${sideOf}`, `=min(64, (${sideOf}) / 5)`, 10), status], { spacing: "sm", align: "center" }),
-      vstack([phasePicker(t), controls(t), tall(360, currentTask(t)), tall(480, todayAndStreak(t)), tall(480, notificationsAsk(t))], { spacing: "md", align: "center", grow: 1 }),
+      vstack([phase, digits(t, across(72, "(coalesce(env.width, 800) / 2 - 48)", 120))], { spacing: "sm", align: "center", grow: 1, width: "=coalesce(env.width, 800) / 2 - 32" }),
+      vstack([currentTask(t), pieces(), round, controls(t, "=if(coalesce(env.width, 800) >= 900, 'wide', 'narrow')")], { spacing: "sm", align: "center", grow: 1 }),
     ],
-    { spacing: "xl", align: "center", padding: "lg" },
+    { spacing: "lg", align: "center", padding: "lg", minHeight: "=coalesce(env.height, 0)" },
   );
   const onItsSide = "coalesce(env.orientation, 'portrait') == 'landscape' and coalesce(env.height, 800) < 500";
-  return scroll([switchOn(`=if(${onItsSide}, 'side', 'column')`, { side: landscape }, { default: portrait })]);
+  return scroll([switchOn(`=if(${onItsSide}, 'side', 'column')`, { side }, { default: column })], { background: "accent" });
 }
 
 // ───── Tasks

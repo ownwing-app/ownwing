@@ -55,14 +55,14 @@ function useWindowRange(el: React.RefObject<HTMLElement | null>, rows: number, r
   return range;
 }
 
-function useWidth(el: React.RefObject<HTMLElement | null>) {
+function useWidth(el: React.RefObject<HTMLElement | null>, shown: boolean) {
   const [w, setW] = useState(0);
   useLayoutEffect(() => {
     if (!el.current) return;
     const ro = new ResizeObserver(([e]) => setW(e.contentRect.width));
     ro.observe(el.current);
     return () => ro.disconnect();
-  }, [el]);
+  }, [el, shown]); // the list isn't there while a folder is empty
   return w;
 }
 
@@ -73,7 +73,7 @@ export function Files({ items, mode, empty }: { items: Node[]; mode: Mode; folde
   const [focus, setFocus] = useState<number | null>(null);
   const [dropOn, setDropOn] = useState<number | null>(null);
   const wrap = useRef<HTMLDivElement>(null);
-  const width = useWidth(wrap);
+  const width = useWidth(wrap, items.length > 0);
 
   // the selection is what is selected and still listed (a new folder mounts a new list: see FolderPage)
   const selected = useMemo(() => items.filter((n) => sel.has(n.id)), [items, sel]);
@@ -357,7 +357,7 @@ export function Files({ items, mode, empty }: { items: Node[]; mode: Mode; folde
   );
   return (
     <>
-      {grid ? list : <div className="list-card panel">{list}</div>}
+      {list}
       {selected.length > 0 && <SelectionBar nodes={selected} mode={mode} onClear={() => setSel(new Set())} />}
     </>
   );

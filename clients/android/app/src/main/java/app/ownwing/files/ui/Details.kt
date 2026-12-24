@@ -1,15 +1,5 @@
 package app.ownwing.files.ui
 
-import androidx.compose.material3.InputChip
-import androidx.compose.material3.InputChipDefaults
-import androidx.compose.material3.AssistChip
-import androidx.compose.material3.FilledTonalButton
-import app.ownwing.ui.OwnWingGroup
-import app.ownwing.ui.OwnWingRow
-import app.ownwing.ui.SectionHeader
-import app.ownwing.ui.LoadingState
-
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -22,14 +12,14 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.InputChipDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -43,7 +33,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.ownwing.core.t
@@ -53,7 +42,12 @@ import app.ownwing.files.FilesRules
 import app.ownwing.files.FilesSpace
 import app.ownwing.files.FilesVersion
 import app.ownwing.ui.Avatar
+import app.ownwing.ui.DropdownMenu
 import app.ownwing.ui.ErrorBanner
+import app.ownwing.ui.InputChip
+import app.ownwing.ui.OwnWingGroup
+import app.ownwing.ui.OwnWingRow
+import app.ownwing.ui.SectionHeader
 import app.ownwing.ui.symbols.Sym
 
 /** Details: what it is, where, its tags, comments, versions, activity, sharing and earlier days (the iPhone's Details sheet). */
@@ -151,7 +145,7 @@ private fun CommentsSection(ctl: FilesController, node: FilesNode) {
     Section(t("android.files.comments", "Comments")) {
         state.value?.forEach { c ->
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Avatar(c.author.name, c.author.sub, 30.dp)
+                Avatar(c.author.name, 30.dp)
                 Column(Modifier.weight(1f)) {
                     Text("${c.author.name} · ${dateTimeOf(c.created)}", color = p.onSurfaceVariant, fontSize = 12.sp)
                     Text(c.body, color = p.onSurface, fontSize = 15.sp)
@@ -241,7 +235,7 @@ private fun EarlierDaysSection(ctl: FilesController, node: FilesNode) {
 private fun SnapshotDialog(ctl: FilesController, node: FilesNode, day: app.ownwing.files.FilesSnapshotDayInfo, close: () -> Unit) {
     val p = MaterialTheme.colorScheme
     val state = rememberLoad(ctl, "snapshot:${node.id}:${day.snapshot}") { ctl.api.snapshotDay(node.id, day.snapshot) }
-    androidx.compose.material3.AlertDialog(
+    app.ownwing.ui.AlertDialog(
         onDismissRequest = close,
         title = { Text(day.day) },
         text = {

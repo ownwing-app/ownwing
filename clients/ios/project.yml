@@ -198,6 +198,8 @@ targets:
       - package: OwnWingCore
         product: OwnWingCore
       - package: OwnWingCore
+        product: OwnWingUI
+      - package: OwnWingCore
         product: FilesCore
     info:
       path: ShareExtension/Info.plist

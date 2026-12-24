@@ -4,7 +4,7 @@
 import { useState } from "react";
 import type { Calendar, CalEvent } from "../api";
 import { addMonths, mediumDay, monthYear, startOfMonth, timeRange } from "../format";
-import { CaretLeft, CaretRight, Download, Info, Plus, Refresh, Rss, Share, Trash, Upload } from "../icons";
+import { CaretLeft, CaretRight, Check, Download, Info, Plus, Refresh, Rss, Share, Trash, Upload } from "../icons";
 import { t } from "../i18n";
 import { deleteCalendar, editCalendar, exportCalendar, importInto, isOwner, newCalendar, refreshSubscription, setHidden, shareCalendar, subscribe, canEdit } from "../manage";
 import { navigate } from "../router";
@@ -20,13 +20,13 @@ export function MiniMonth({ selected, onPick }: { selected: Date; onPick: (d: Da
     setMonth(startOfMonth(selected));
   }
   return (
-    <section className="mini-month panel" aria-label={monthYear(month)}>
+    <section className="mini-month" aria-label={monthYear(month)}>
       <div className="mini-head">
         <strong>{monthYear(month)}</strong>
-        <button type="button" className="icon-btn small flip" onClick={() => setMonth(addMonths(month, -1))} aria-label={t("calendar.nav.prev_month", "Previous month")}>
+        <button type="button" className="icon-btn small" onClick={() => setMonth(addMonths(month, -1))} aria-label={t("calendar.nav.prev_month", "Previous month")}>
           <CaretLeft size={16} />
         </button>
-        <button type="button" className="icon-btn small flip" onClick={() => setMonth(addMonths(month, 1))} aria-label={t("calendar.nav.next_month", "Next month")}>
+        <button type="button" className="icon-btn small" onClick={() => setMonth(addMonths(month, 1))} aria-label={t("calendar.nav.next_month", "Next month")}>
           <CaretRight size={16} />
         </button>
       </div>
@@ -103,9 +103,9 @@ export function CalendarList({ cals }: { cals: Calendar[] }) {
     <div className="cal-groups">
       {groups.map((g) =>
         g.list.length === 0 && g.id !== "mine" ? null : (
-          <section key={g.id} className="cal-group">
+          <section key={g.id}>
             <div className="cal-group-head">
-              <h3>{g.title}</h3>
+              <h3 className="side-title">{g.title}</h3>
               {g.id === "mine" && (
                 <MoreButton className="icon-btn small" label={t("calendar.side.add", "Add a calendar")}>
                   <Dropdown.Item className="menu-item" onSelect={() => newCalendar("events")}>
@@ -117,12 +117,14 @@ export function CalendarList({ cals }: { cals: Calendar[] }) {
                 </MoreButton>
               )}
             </div>
-            <ul className="cal-list panel">
+            <ul className="cal-list">
               {g.list.map((c) => (
                 <li key={c.id} className="cal-row" style={{ "--c": c.color } as React.CSSProperties}>
                   <label className="cal-check">
                     <input type="checkbox" checked={!c.hidden} onChange={(e) => void setHidden(c, !e.target.checked)} />
-                    <span className="cal-box" aria-hidden />
+                    <span className="cal-box" aria-hidden>
+                      <Check size={13} weight="bold" />
+                    </span>
                     <span className="cal-name">{c.name}</span>
                   </label>
                   {c.grants.length > 0 && <Share size={14} className="cal-shared" aria-label={t("calendar.side.is_shared", "Shared")} />}

@@ -81,7 +81,7 @@ object NotesShots {
 
     private fun items(blocks: List<NotesBlock>) = blocks.mapIndexed { i, b -> EditorItem(i + 1L, b) }
 
-    private val account: @Composable () -> Unit = { Box(Modifier.padding(end = 12.dp)) { Avatar("Alice Martin", "u_abcdefgh23", 32.dp) } }
+    private val account: @Composable () -> Unit = { Box(Modifier.padding(end = 12.dp)) { Avatar("Alice Martin", 32.dp, own = true) } }
 
     @Composable
     fun Home(gallery: Boolean = true, place: NotesPlace = NotesPlace.View(NotesView.ALL), list: List<NotesSummary> = notes, wide: Boolean = false, open: String? = null, empty: Boolean = false, arabic: Boolean = false) {

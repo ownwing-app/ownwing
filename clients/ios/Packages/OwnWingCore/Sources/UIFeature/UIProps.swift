@@ -13,18 +13,15 @@ struct UICtx {
     var formID: String?
     /// the ink the nearest gradient `background` above asks for (§ 3, the ink rule); nil outside one
     var ink: UIFill.Ink?
-    /// the `accent` token: the extension's colour, or the document's own `accent` (§ 2, revision 3)
-    var accent: Color { screen.accent(in: scope) }
-    /// the accent as text or a glyph: lightened on dark surfaces until it reads (`Color.accentText`)
-    var accentText: Color { accent.accentText }
-
-    /// The ink on the accent: dark above 0.179 luminance, else light (§ 3, the ink rule), for a filled button or a selected chip.
-    func accentInk(_ scheme: ColorScheme) -> Color {
-        UIFillResolver(accent: accent, scheme: scheme).ink(.color("accent")) == .dark ? Color(uiHex: UIFill.Ink.dark.tokens.ink) ?? .black : .white
-    }
+    /// on a block painted in the accent or a named colour: the one ink that reads there
+    var onSolid: Color?
+    /// the `accent` token as a fill: the extension's colour, or the document's own `accent` (§ 2, revision 3)
+    var accent: Color { screen.accent(in: scope).room.paint }
+    /// the accent as text or a glyph: it reads on the sheet, day and night (`RoomColors`)
+    var accentText: Color { onSolid ?? accent.room.text }
 
     func layered(_ names: [String: JSON]) -> UICtx {
-        UICtx(screen: screen, scope: LayeredScope(names, over: scope), form: form, formID: formID, ink: ink)
+        UICtx(screen: screen, scope: LayeredScope(names, over: scope), form: form, formID: formID, ink: ink, onSolid: onSolid)
     }
 
     func eval(_ j: JSON?) -> JSON { j.map { screen.eval($0, scope: scope) } ?? .null }
@@ -54,21 +51,23 @@ struct UICtx {
 
     // MARK: values (§ 3)
 
-    /// A colour drawn as text or a glyph: the `accent` token becomes its text variant; fills use `color`.
+    /// A colour drawn as words or a glyph: the accent's and a named colour's text variant; fills use `color`.
     func textColor(_ j: JSON?) -> Color? {
-        if case .string("accent") = eval(j) { return accentText }
-        return color(j)
+        guard case .string(let s) = eval(j) else { return nil }
+        if s == "accent" { return accentText }
+        return UIStyle.named[s].map { ModuleStyle.of($0).text } ?? color(j)
     }
 
-    /// `ink`, `ink2` and `ink3` on a gradient are the ink that reads on it (§ 3); other tokens are as they are.
+    /// `ink`, `ink2` and `ink3` on a gradient or a body of colour are the ink that reads on it (§ 3); other tokens are as they are.
     func color(_ j: JSON?) -> Color? {
         guard case .string(let s) = eval(j) else { return nil }
+        if let onSolid, ["ink", "ink2", "ink3", "primaryInk"].contains(s) { return onSolid }
         if let ink, let mapped = ink.color(for: s) { return Color(uiHex: mapped) }
         return UIStyle.color(s, accent: accent)
     }
 
-    /// The default colour of text and icons: `ink`, which on a gradient is its ink.
-    var defaultInk: Color { ink.flatMap { Color(uiHex: $0.tokens.ink) } ?? Color.primary }
+    /// The default colour of text and icons: `ink`, which on a gradient or a body of colour is its ink.
+    var defaultInk: Color { onSolid ?? ink.flatMap { Color(uiHex: $0.tokens.ink) } ?? Color.primary }
 
     func space(_ j: JSON?, _ d: CGFloat = 0) -> CGFloat {
         let v = eval(j)
@@ -167,46 +166,46 @@ enum UIStyle {
         if s.hasPrefix("#") { return Color(uiHex: s) }
         switch s {
         case "accent": return accent
-        case "accentSoft": return accent.opacity(0.15)
-        case "ink": return Color(.label)
-        case "ink2": return Color(.secondaryLabel)
-        case "ink3": return Color(.tertiaryLabel)
+        case "accentSoft": return accent.room.soft
+        case "ink": return Brand.ink
+        case "ink2": return Brand.ink2
+        case "ink3": return Brand.ink3
         case "canvas": return Palette.bg
         case "surface": return Palette.card
-        case "surface2": return Color(.tertiarySystemFill)
-        case "surface3": return Color(.secondarySystemFill)
-        case "line": return Color(.separator)
-        case "lineStrong": return Color(.opaqueSeparator)
-        case "primary": return Color(.label)
-        // ink on a colour fill (an event chip, a today circle): white in light, near-black in dark, as the
-        // web's --primary-ink and Android's inverseOnSurface; fixed values, not systemBackground, which
-        // an elevated or grouped context turns into a grey
-        case "primaryInk":
-            return Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(white: 0.07, alpha: 1) : .white })
-        case "danger", "red": return Color(.systemRed)
-        case "success", "green": return Color(.systemGreen)
-        case "warning", "orange": return Color(.systemOrange)
-        case "yellow": return Color(.systemYellow)
-        case "mint": return Color(.systemMint)
-        case "teal": return Color(.systemTeal)
-        case "cyan": return Color(.systemCyan)
-        case "blue": return Color(.systemBlue)
-        case "indigo": return Color(.systemIndigo)
-        case "purple": return Color(.systemPurple)
-        case "pink": return Color(.systemPink)
-        case "brown": return Color(.systemBrown)
-        case "gray": return Color(.systemGray)
+        case "surface2", "surface3": return Palette.card2
+        case "line": return Palette.separator
+        case "lineStrong": return Palette.label3
+        case "primary": return Brand.ink
+        // on a `primary` fill; on a body of colour, its ink (`onSolid`)
+        case "primaryInk": return Brand.onInk
+        case "danger": return Palette.danger
+        case "success": return Palette.success
+        case "warning": return Palette.warning
         case "clear": return .clear
-        default: return nil  // an unknown token is ignored (§ 13)
+        default: return named[s].map { ModuleStyle.of($0).paint }  // an unknown token is ignored (§ 13)
         }
+    }
+
+    /// The named colours, the same on the web, iPhone and Android: each a piece, worked out as an app's is
+    /// (`ModuleStyle`): `paint` as a fill, `text` as words and thin icons, `soft` as a chip's ground.
+    static let named: [String: UInt32] = [
+        "red": 0xFF6152, "orange": 0xFF9A3D, "yellow": 0xFFC83D, "green": 0x2DBE8D, "mint": 0xA3D43B, "teal": 0x17B8C4, "cyan": 0x36A9FF,
+        "blue": 0x3B6CFF, "indigo": 0x323B78, "purple": 0x9A7BFF, "pink": 0xFF7FA8, "brown": 0xD9A066, "gray": 0x8FA9CC,
+    ]
+
+    /// A chart's colours, in order, when it names none: the accent, then the others but one that is the accent's own.
+    static func series(accent: Color) -> [Color] {
+        let own = accent.room.colors.piece
+        return [accent] + ["cyan", "yellow", "green", "pink", "teal", "orange", "purple", "brown", "mint", "gray"]
+            .compactMap { named[$0].map(ModuleStyle.of) }.filter { $0.colors.piece != own }.map(\.paint)
     }
 
     static func font(_ style: String) -> Font {
         switch style {
-        case "largeTitle": return .largeTitle
-        case "title": return .title
-        case "title2": return .title2
-        case "title3": return .title3
+        case "largeTitle": return .display(.page)
+        case "title": return .display(.moment)
+        case "title2": return .display(.title)
+        case "title3": return .display(.heading)
         case "headline": return .headline
         case "callout": return .callout
         case "subheadline": return .subheadline

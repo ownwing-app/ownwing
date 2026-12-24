@@ -3,9 +3,9 @@ import OwnWingCore
 import OwnWingUI
 import NotesCore
 
-/// Notes, full screen inside OwnWing: the web's places as tabs (Notes, Recent, Shared, Trash, and
-/// search), the way back to OwnWing top left, the account menu top right (the same in every
-/// module), orange as the one accent.
+/// Notes, full screen inside OwnWing: the web's places in the floating bar (Notes, Recent, Shared, Trash)
+/// with New note beside it, search in the top row, the way back to OwnWing top left, the account menu
+/// top right (the same in every module).
 public struct NotesApp: View {
     @State private var model: NotesModel
     @Environment(\.moduleEntry) private var entry
@@ -19,29 +19,36 @@ public struct NotesApp: View {
         @Bindable var model = model
         TabView(selection: $model.tab) {
             Tab(t("ios.notes.tab.notes", "Notes"), systemImage: "note.text", value: NotesTab.notes) {
-                NotesStack(path: $model.notesPath) { NotesHomeScreen() }
+                NotesStack(path: $model.notesPath) { NotesHomeScreen() }.roomTab()
             }
             Tab(t("ios.notes.tab.recent", "Recent"), systemImage: "clock", value: NotesTab.recent) {
-                NotesStack(path: $model.recentPath) { NoteListScreen(place: .view(.recent), root: true) }
+                NotesStack(path: $model.recentPath) { NoteListScreen(place: .view(.recent), root: true) }.roomTab()
             }
             Tab(t("ios.notes.tab.shared", "Shared"), systemImage: "person.2", value: NotesTab.shared) {
-                NotesStack(path: $model.sharedPath) { NoteListScreen(place: .view(.shared), root: true) }
+                NotesStack(path: $model.sharedPath) { NoteListScreen(place: .view(.shared), root: true) }.roomTab()
             }
             Tab(t("ios.notes.tab.trash", "Trash"), systemImage: "trash", value: NotesTab.trash) {
-                NotesStack(path: $model.trashPath) { NoteListScreen(place: .view(.trash), root: true) }
+                NotesStack(path: $model.trashPath) { NoteListScreen(place: .view(.trash), root: true) }.roomTab()
             }
-            Tab(value: NotesTab.search, role: .search) {
-                NotesStack(path: $model.searchPath) { NotesSearchScreen() }
+            Tab(t("ios.notes.search", "Search"), systemImage: "magnifyingglass", value: NotesTab.search) {
+                NotesStack(path: $model.searchPath) { NotesSearchScreen() }.roomTab()
             }
         }
-        .tabBarMinimizeBehavior(.onScrollDown)
+        .roomBar([
+            RoomPlace(NotesTab.notes, t("ios.notes.tab.notes", "Notes"), symbol: "folder"),
+            RoomPlace(NotesTab.recent, t("ios.notes.tab.recent", "Recent"), symbol: "clock"),
+            RoomPlace(NotesTab.shared, t("ios.notes.tab.shared", "Shared"), symbol: "person.2"),
+            RoomPlace(NotesTab.trash, t("ios.notes.tab.trash", "Trash"), symbol: "trash"),
+        ], selection: $model.tab) {
+            RoomMain(t("ios.notes.new_note", "New note"), symbol: "square.and.pencil") { Task { await model.write() } }
+        }
         .ownwingSensory(.selection, trigger: model.tab)
         // opened at a note from Home: closing it goes back to Home; another tab lets it go
         .onChange(of: model.notesPath.count, initial: true) { _, d in if model.homeReturn.moved(to: d) { goHome?.callAsFunction() } }
         .onChange(of: model.tab) { model.homeReturn.clear() }
         .modifier(NotesSheetsHost())
         .modifier(NotesToastHost())
-        .tint(NotesTokens.primary)
+        .room(.notes)
         .environment(model)
         .task {
             if entry == .settings { model.tab = .notes; model.notesPath = [.settings] }
@@ -64,12 +71,16 @@ struct NotesStack<Content: View>: View {
     var body: some View {
         NavigationStack(path: $path) {
             content
+                .roomStack()
                 .navigationDestination(for: NotesRoute.self) { r in
-                    switch r {
-                    case .list(let p): NoteListScreen(place: p, root: false)
-                    case .note(let id): NoteEditorScreen(noteID: id)
-                    case .settings: NotesSettingsScreen()
+                    Group {
+                        switch r {
+                        case .list(let p): NoteListScreen(place: p, root: false)
+                        case .note(let id): NoteEditorScreen(noteID: id)
+                        case .settings: NotesSettingsScreen()
+                        }
                     }
+                    .roomPage()
                 }
         }
         .reportsModuleDepth(path.count)
@@ -97,18 +108,29 @@ extension View {
 struct NotesChrome<T: View>: ViewModifier {
     let root: Bool
     let trailing: T
+    @Environment(NotesModel.self) private var model
     @Environment(\.notesPush) private var push
 
     func body(content: Content) -> some View {
+        let searching = model.tab == .search
         content.toolbar {
-            if root { ToolbarItem(placement: .topBarLeading) { OwnWingHubButton() } }
-            ToolbarItemGroup(placement: .topBarTrailing) { trailing }
             if root {
-                ToolbarSpacer(.fixed, placement: .topBarTrailing)
-                ToolbarItem(placement: .topBarTrailing) {
-                    ModuleAccountMenu(tint: NotesTokens.accentText) { push?(.settings) }
+                RoomTool(.topBarLeading) {
+                    if searching {
+                        Button { model.closeSearch() } label: { Image(systemName: "chevron.backward").frame(width: 44, height: 44) }
+                            .accessibilityLabel(t("ios.notes.search.close", "Close search"))
+                    } else { OwnWingHubButton(.notes) }
                 }
-                .sharedBackgroundVisibility(.hidden)
+            }
+            RoomTool {
+                HStack(spacing: 14) {
+                    if root, !searching {
+                        Button { model.openSearch() } label: { Image(systemName: "magnifyingglass").frame(minWidth: 30, minHeight: 44) }
+                            .accessibilityLabel(t("ios.notes.search", "Search"))
+                    }
+                    trailing
+                    if root { ModuleAccountMenu { push?(.settings) } }
+                }
             }
         }
     }
@@ -137,16 +159,14 @@ struct NotesSheetsHost: ViewModifier {
     }
 }
 
-/// The toasts: a glass capsule above the tab bar.
+/// The toasts, above the floating bar.
 struct NotesToastHost: ViewModifier {
     @Environment(NotesModel.self) private var model
     func body(content: Content) -> some View {
         content.overlay(alignment: .bottom) {
             if let text = model.toast {
-                Text(text).font(.subheadline.weight(.medium)).lineLimit(3)
-                    .padding(.horizontal, 18).padding(.vertical, 14)
-                    .glassEffect(.regular, in: Capsule())
-                    .padding(.horizontal, 16).padding(.bottom, 92)
+                ToastBar(text) { EmptyView() }
+                    .padding(.horizontal, 14).padding(.bottom, 92)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                     .onTapGesture { model.toast = nil }
             }
@@ -162,6 +182,22 @@ struct NotesActivitySheet: UIViewControllerRepresentable {
         UIActivityViewController(activityItems: items, applicationActivities: nil)
     }
     func updateUIViewController(_ vc: UIActivityViewController, context: Context) {}
+}
+
+extension NotesModel {
+    /// New note, from the main button: in the folder on screen, opened at once on the tab it was asked from
+    /// (made on the phone when offline). In Search, Shared and the Trash it opens on the Notes tab.
+    func write() async {
+        let onRecent = tab == .recent
+        let path = onRecent ? recentPath : tab == .notes ? notesPath : []
+        var folder: String?
+        if case .list(.folder(let id, _))? = path.last { folder = id }
+        let id = await newNote(in: folder)
+        if onRecent { recentPath.append(.note(id)) } else {
+            if tab != .notes { tab = .notes; notesPath = [] }
+            notesPath.append(.note(id))
+        }
+    }
 }
 
 #if DEBUG

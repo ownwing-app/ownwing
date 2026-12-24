@@ -634,11 +634,11 @@ fn virtual_calendars(app: &App, w: &Who, hidden: &[String]) -> Vec<Value> {
     let mut v = Vec::new();
     if let Some(cc) = s["holidays"].as_str() {
         v.push(json!({ "id": "_holidays", "owner": me, "slug": "_holidays", "name": t("calendar.holidays_in", "Holidays in {country}", &[("country", crate::holidays::country_name(cc).into())]),
-            "color": "#8e8e93", "kind": "events", "icon": null, "source": "holidays", "role": "viewer", "readonly": true, "hidden": hidden.iter().any(|h| h == "_holidays"),
+            "color": "#8fa9cc", "kind": "events", "icon": null, "source": "holidays", "role": "viewer", "readonly": true, "hidden": hidden.iter().any(|h| h == "_holidays"),
             "family": false, "url": null, "grants": [], "ctag": cc, "count": 0 }));
     }
     if s["birthdays"].as_bool().unwrap_or(true) {
-        v.push(json!({ "id": "_birthdays", "owner": me, "slug": "_birthdays", "name": t("calendar.birthdays", "Birthdays", &[]), "color": "#ff6482", "kind": "events", "icon": null,
+        v.push(json!({ "id": "_birthdays", "owner": me, "slug": "_birthdays", "name": t("calendar.birthdays", "Birthdays", &[]), "color": "#ff7fa8", "kind": "events", "icon": null,
             "source": "birthdays", "role": "viewer", "readonly": true, "hidden": hidden.iter().any(|h| h == "_birthdays"), "family": false, "url": null, "grants": [], "ctag": "0", "count": 0 }));
     }
     v
@@ -659,7 +659,7 @@ async fn new_calendar(State(app): St, Me(w, _): Me, Json(b): Json<Value>) -> R<J
     let a = app.clone();
     blocking(move || {
         let name = b["name"].as_str().map(str::trim).filter(|n| !n.is_empty() && n.chars().count() <= 100).ok_or_else(|| bad("name"))?;
-        let color = b["color"].as_str().filter(|c| color_ok(c)).unwrap_or("#0a84ff").to_ascii_lowercase();
+        let color = b["color"].as_str().filter(|c| color_ok(c)).unwrap_or("#ff6152").to_ascii_lowercase();
         let kind = match b["kind"].as_str().unwrap_or("events") {
             k @ ("events" | "reminders") => k,
             _ => return Err(bad("kind")),
@@ -1258,7 +1258,7 @@ pub(crate) fn subscribe_op(a: &App, w: &Who, b: &Value) -> Result<Json<Value>> {
     let groups = crate::subs::split(&text).map_err(|_| refuse(400, t("calendar.err.not_ics", "That file isn't a calendar (.ics).", &[])))?;
     let fallback = crate::subs::cal_name(&text).unwrap_or_else(|| t("calendar.subscription", "Subscription", &[]));
     let name = b["name"].as_str().map(str::trim).filter(|n| !n.is_empty()).map(str::to_string).unwrap_or(fallback);
-    let color = b["color"].as_str().filter(|c| color_ok(c)).unwrap_or("#ffd60a").to_ascii_lowercase();
+    let color = b["color"].as_str().filter(|c| color_ok(c)).unwrap_or("#ffc83d").to_ascii_lowercase();
     let meta = store::Meta { name, color, kind: "events".into(), source: "subscription".into(), url: Some(url), fetched: Some(store::now_ms()), ..Default::default() };
     let c = a.store.create_coll(&w, false, None, meta)?;
     crate::subs::replace(&a.store, &c, groups)?;

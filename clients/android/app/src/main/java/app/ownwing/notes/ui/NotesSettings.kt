@@ -1,33 +1,29 @@
 package app.ownwing.notes.ui
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import app.ownwing.core.ModuleID
 import app.ownwing.core.t
 import app.ownwing.files.FilesFormat
-import app.ownwing.ui.IconTile
 import app.ownwing.ui.OwnWingGroup
 import app.ownwing.ui.OwnWingRow
 import app.ownwing.ui.OwnWingSwitch
 import app.ownwing.ui.PlainIcon
 import app.ownwing.ui.PushedTopBar
+import app.ownwing.ui.RoomPage
 import app.ownwing.ui.symbols.Sym
 
 /** Notes' Settings in Android 16's structure: segmented groups for storage, browsing, sync and about. */
 @Composable
 fun NotesSettingsScreen(ctl: NotesController, nav: NotesNav) {
     val me = ctl.me
-    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
-        PushedTopBar(t("android.notes.settings", "Notes Settings"), nav.pop)
-        Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp)) {
+    RoomPage({ PushedTopBar(t("android.notes.settings", "Notes Settings"), nav.pop) }) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 24.dp)) {
             me?.storage?.let { s ->
                 OwnWingGroup(t("android.notes.settings.storage", "Storage")) {
                     OwnWingRow(t("android.notes.settings.used", "Used"), FilesFormat.size(s.used), icon = { PlainIcon(Sym.Storage) })

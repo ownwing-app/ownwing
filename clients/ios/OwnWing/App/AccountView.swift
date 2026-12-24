@@ -72,7 +72,7 @@ struct EventRow: View {
         switch tone {
         case .ok: Palette.success
         case .off: Palette.danger
-        case .admin: Palette.accent
+        case .admin: Palette.accentText
         case .plain: Palette.label3
         }
     }
@@ -90,7 +90,7 @@ struct ChangePasscodeSheet: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            GroupedList {
                 Section { SecureField(t("ios.app.account.current_passcode", "Current passcode"), text: $current).textContentType(.password) }
                 Section {
                     SecureField(t("ios.app.account.new_passcode", "New passcode"), text: $new).textContentType(.newPassword)

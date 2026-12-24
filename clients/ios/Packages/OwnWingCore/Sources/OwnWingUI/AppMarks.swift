@@ -1,7 +1,6 @@
 import SwiftUI
 import OwnWingCore
 
-
 /// One app in the launcher: a native module, or (`url` set) an app OwnWing lists that this
 /// iPhone has no module for, which opens in Safari.
 public struct OwnWingAppEntry: Identifiable, Sendable {
@@ -65,19 +64,20 @@ public struct AppLauncher: View {
     private let columns = [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14), GridItem(.flexible())]
 
     func head(_ text: String) -> some View {
-        Text(text).font(.footnote.weight(.semibold)).foregroundStyle(Palette.label2).frame(height: 18, alignment: .leading)
+        Text(text).typeface(.label).foregroundStyle(Brand.ink2).frame(height: 18, alignment: .leading)
     }
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             HStack {
-                Text(t("ios.ui.your_apps", "Your apps")).font(.system(size: 22, weight: .bold)).tracking(-0.4)
+                Text(t("ios.ui.your_apps", "Your apps")).typeface(.title).accessibilityIdentifier("launcher.title")
                 Spacer()
                 Button { dismiss() } label: {
                     Image(systemName: "xmark").font(.system(size: 14, weight: .semibold)).frame(width: 32, height: 32)
+                        .background(Brand.well, in: Circle())
+                        .contentShape(Circle().inset(by: -6))
                 }
                 .buttonStyle(.plain)
-                .background(.thinMaterial, in: Circle())
                 .accessibilityLabel(t("ios.ui.close", "Close"))
             }
             head(t("ios.ui.ownwing_apps", "OwnWing apps"))
@@ -101,7 +101,8 @@ public struct AppLauncher: View {
         .padding(.bottom, 20)
         .frame(maxHeight: .infinity, alignment: .top)
         .presentationDetents([.height(height)])
-        .presentationCornerRadius(32)
+        .presentationCornerRadius(Metrics.sheetRadius)
+        .presentationBackground(Brand.surface)
         .onAppear { shown = true }
     }
 
@@ -120,23 +121,24 @@ public struct AppLauncher: View {
         } label: {
             VStack(spacing: 8) {
                 AppMark(mark, size: Self.tile)
-                    .overlay(RoundedRectangle(cornerRadius: Self.tile * 28 / 120, style: .continuous).strokeBorder(Palette.accent.opacity(current ? 1 : 0), lineWidth: 2).padding(-4))
                     .overlay(alignment: .bottomTrailing) {
                         if url != nil {
                             Image(systemName: "arrow.up.forward")
                                 .font(.system(size: 9, weight: .bold))
-                                .foregroundStyle(Palette.label2)
+                                .foregroundStyle(Brand.onInk)
                                 .frame(width: 20, height: 20)
-                                .background(Palette.card, in: Circle())
-                                .shadow(color: .black.opacity(0.15), radius: 2, y: 1)
+                                .background(Brand.ink, in: Circle())
                                 .offset(x: 5, y: 5)
                         }
                     }
-                Text(title).font(.system(size: 13, weight: current ? .semibold : .medium)).foregroundStyle(.primary).lineLimit(1)
+                Text(title).typeface(.number(13)).lineLimit(1)
+                    .foregroundStyle(current ? Brand.onInk : Brand.ink)
+                    .padding(.horizontal, 8).padding(.vertical, 2)
+                    .background(current ? Brand.ink : .clear, in: Capsule())
             }
             .scaleEffect(shown ? 1 : 0.6)
             .opacity(shown ? 1 : 0)
-            .animation(.spring(response: 0.45, dampingFraction: 0.75).delay(Double(index) * 0.05), value: shown)
+            .animation(OwnWingMotion.landing.delay(Double(index) * 0.04), value: shown)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(current ? t("ios.ui.open_now", "{app}, open now", ["app": title]) : url != nil ? t("ios.ui.open_in_safari", "Open {app} in Safari", ["app": title]) : t("ios.ui.open_app", "Open {app}", ["app": title]))

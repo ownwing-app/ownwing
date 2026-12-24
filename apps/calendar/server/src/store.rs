@@ -265,12 +265,12 @@ impl Store {
     /// The person's own first calendar and list, and the family's, on first use.
     pub fn ensure_defaults(&self, w: &Who) -> Result<()> {
         if w.own && !self.home_exists(&w.username) {
-            self.write_meta(&w.username, "calendar", &Meta { name: "Calendar".into(), color: "#0a84ff".into(), kind: "events".into(), source: local(), ..Default::default() })?;
-            self.write_meta(&w.username, "reminders", &Meta { name: "Reminders".into(), color: "#ff9f0a".into(), kind: "reminders".into(), icon: Some("list".into()), source: local(), ..Default::default() })?;
+            self.write_meta(&w.username, "calendar", &Meta { name: "Calendar".into(), color: "#ff6152".into(), kind: "events".into(), source: local(), ..Default::default() })?;
+            self.write_meta(&w.username, "reminders", &Meta { name: "Reminders".into(), color: "#2dbe8d".into(), kind: "reminders".into(), icon: Some("list".into()), source: local(), ..Default::default() })?;
         }
         if !self.home_exists(FAMILY) {
-            self.write_meta(FAMILY, "family", &Meta { name: "Family".into(), color: "#ff375f".into(), kind: "events".into(), source: local(), ..Default::default() })?;
-            self.write_meta(FAMILY, "family-list", &Meta { name: "Family".into(), color: "#bf5af2".into(), kind: "reminders".into(), icon: Some("house".into()), source: local(), ..Default::default() })?;
+            self.write_meta(FAMILY, "family", &Meta { name: "Family".into(), color: "#9a7bff".into(), kind: "events".into(), source: local(), ..Default::default() })?;
+            self.write_meta(FAMILY, "family-list", &Meta { name: "Family".into(), color: "#ff9a3d".into(), kind: "reminders".into(), icon: Some("house".into()), source: local(), ..Default::default() })?;
         }
         Ok(())
     }

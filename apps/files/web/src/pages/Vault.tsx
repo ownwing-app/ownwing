@@ -89,13 +89,13 @@ export function VaultPage() {
 
 function VaultCard({ title, text, action, onAction }: { title: string; text: string; action: string; onAction: () => void }) {
   return (
-    <div className="vault-card panel">
+    <div className="vault-card">
       <span className="vault-art" aria-hidden>
-        <Lock size={30} weight="fill" />
+        <img src="/flock/luna.svg" alt="" />
       </span>
       <strong>{title}</strong>
       <p>{text}</p>
-      <button className="btn pill primary" onClick={onAction}>
+      <button className="btn primary" onClick={onAction}>
         {action}
       </button>
       <p className="vault-note">{t("files.vault.not_encryption", "A lock, not encryption: the files are stored as plain files on your server, like the rest of your drive.")}</p>

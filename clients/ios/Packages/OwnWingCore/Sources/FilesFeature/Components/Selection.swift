@@ -4,7 +4,7 @@ import OwnWingUI
 import FilesCore
 
 /// Select mode of a list or grid (the web's selection, Edit-style like Apple's Files): Select in the
-/// top bar, a circle on every item, then the web's selection bar as the bottom toolbar (Files.tsx
+/// top bar, a circle on every item, then the web's selection bar at the bottom (Files.tsx
 /// `SelectionBar`): Download, Move, Star or Unstar, Trash; in the trash Restore and Delete for good.
 /// "Make a copy in…" and Details (one item) are in its "…", as in the web's menu for a selection.
 struct FilesSelection: Equatable {
@@ -32,7 +32,7 @@ struct FilesSelectButton: View {
         if inMenu {
             Button(title, systemImage: "checkmark.circle", action: start)
         } else {
-            Button(title, action: start)
+            Button(title, action: start).typeface(.label)
         }
     }
 
@@ -49,7 +49,7 @@ struct SelectCheck: View {
         Image(systemName: on ? "checkmark.circle.fill" : "circle")
             .font(.system(size: 22, weight: .regular))
             .symbolRenderingMode(.palette)
-            .foregroundStyle(on ? Iris.ink : FilesTokens.ink3, on ? Iris.accent : FilesTokens.ink3)
+            .foregroundStyle(on ? ModuleStyle.files.on : Palette.label2, on ? ModuleStyle.files.paint : Palette.label2)
             .contentTransition(.symbolEffect(.replace))
             .accessibilityHidden(true)
     }
@@ -92,7 +92,7 @@ struct SelectableRow<Trailing: View, Leading: View>: View {
         .modifier(ItemMenu(enabled: !selection.on) { NodeMenu(nodes: [node], list: list, showInFolder: showWhere) })
         .swipeActions(edge: .trailing) { if !selection.on { trailing } }
         .swipeActions(edge: .leading) { if !selection.on { leading } }
-        .listRowBackground(on ? Iris.soft : FilesTokens.surface)
+        .listRowBackground(on ? ModuleStyle.files.soft : Brand.surface)
     }
 }
 
@@ -111,12 +111,12 @@ struct SelectableCard: View {
         } label: {
             NodeCard(node: node)
                 .overlay {
-                    if on { RoundedRectangle(cornerRadius: r, style: .continuous).strokeBorder(Iris.accent, lineWidth: 3) }
+                    if on { RoundedRectangle(cornerRadius: r).strokeBorder(ModuleStyle.files.paint, lineWidth: 3) }
                 }
                 .overlay(alignment: .topLeading) {
                     if selection.on {
                         SelectCheck(on: on)
-                            .background(Circle().fill(FilesTokens.surface).padding(2))
+                            .background(Circle().fill(Brand.surface).padding(2))
                             .padding(12)
                             .transition(.scale.combined(with: .opacity))
                     }
@@ -139,7 +139,7 @@ private struct ItemMenu<M: View>: ViewModifier {
 
 extension View {
     /// Select mode's bars on a page: Select All and Done on top, the selection's actions at the
-    /// bottom (the tab bar steps aside), back hidden; a picked item that leaves the list leaves the
+    /// bottom (in the floating bar's place), back hidden; a picked item that leaves the list leaves the
     /// selection.
     func filesSelectMode(_ selection: Binding<FilesSelection>, items: [FilesNode], trash: Bool = false) -> some View {
         modifier(FilesSelectMode(selection: selection, items: items, trash: trash))
@@ -157,21 +157,21 @@ struct FilesSelectMode: ViewModifier {
         content
             .toolbar {
                 if selection.on {
-                    ToolbarItem(placement: .topBarLeading) {
+                    RoomTool(.topBarLeading) {
                         let all = !items.isEmpty && chosen.count == items.count
                         Button(all ? t("ios.files.select.none", "Deselect all") : t("ios.files.select.all", "Select all")) {
                             Haptics.selection()
                             selection.ids = all ? [] : Set(items.map(\.id))
                         }
+                        .typeface(.label)
                     }
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Button(t("ios.files.done", "Done")) { end() }.fontWeight(.semibold)
+                    RoomTool {
+                        Button(t("ios.files.done", "Done")) { end() }.typeface(.label)
                     }
-                    if trash { trashBar(chosen) } else { bar(chosen) }
                 }
             }
-            .toolbar(selection.on ? .hidden : .visible, for: .tabBar)
-            .navigationBarBackButtonHidden(selection.on)
+            .inkBar(selection.on) { if trash { trashBar(chosen) } else { bar(chosen) } }
+            .holdsBack(selection.on)
             .onChange(of: items.map(\.id)) { _, ids in
                 let kept = selection.ids.intersection(ids)
                 if kept != selection.ids { selection.ids = kept }
@@ -186,47 +186,35 @@ struct FilesSelectMode: ViewModifier {
         Task { await action() }
     }
 
-    @ToolbarContentBuilder func bar(_ chosen: [FilesNode]) -> some ToolbarContent {
+    @ViewBuilder func bar(_ chosen: [FilesNode]) -> some View {
         let none = chosen.isEmpty
         let free = !chosen.contains(where: FilesRules.fixed)
         let allStarred = !none && chosen.allSatisfy(\.starred)
-        ToolbarItemGroup(placement: .bottomBar) {
-            Button(t("ios.files.select.download", "Download"), systemImage: "arrow.down.circle") { run { await model.share(chosen) } }
-                .disabled(none)
-            Button(t("ios.files.select.move", "Move" /* verb */), systemImage: "folder") { end(); model.sheet = .move(chosen, copy: false) }
-                .disabled(none || !free)
-            Button(allStarred ? t("ios.files.swipe.unstar", "Unstar") : t("ios.files.swipe.star", "Star" /* verb */), systemImage: allStarred ? "star.slash" : "star") {
-                Task { await model.star(chosen, !allStarred) }
+        Button(t("ios.files.select.download", "Download"), systemImage: "arrow.down.circle") { run { await model.share(chosen) } }
+            .disabled(none)
+        Button(t("ios.files.select.move", "Move" /* verb */), systemImage: "folder") { end(); model.sheet = .move(chosen, copy: false) }
+            .disabled(none || !free)
+        Button(allStarred ? t("ios.files.swipe.unstar", "Unstar") : t("ios.files.swipe.star", "Star" /* verb */), systemImage: allStarred ? "star.slash" : "star") {
+            Task { await model.star(chosen, !allStarred) }
+        }
+        .disabled(none)
+        Menu {
+            Button(t("ios.files.sheet.copy_in", "Make a copy in…"), systemImage: "doc.on.doc") { end(); model.sheet = .move(chosen, copy: true) }
+            if chosen.count == 1 {
+                Button(t("ios.files.info.details", "Details"), systemImage: "info.circle") { end(); model.sheet = .info(chosen[0]) }
             }
-            .disabled(none)
-            Menu {
-                Button(t("ios.files.sheet.copy_in", "Make a copy in…"), systemImage: "doc.on.doc") { end(); model.sheet = .move(chosen, copy: true) }
-                if chosen.count == 1 {
-                    Button(t("ios.files.info.details", "Details"), systemImage: "info.circle") { end(); model.sheet = .info(chosen[0]) }
-                }
-            } label: { Image(systemName: "ellipsis") }
-            .accessibilityLabel(t("ios.files.select.more", "More"))
-            .disabled(none)
-        }
-        ToolbarSpacer(.flexible, placement: .bottomBar)
-        ToolbarItem(placement: .bottomBar) {
-            Button(t("ios.files.swipe.trash", "Trash" /* verb */), systemImage: "trash", role: .destructive) { run { await model.moveToTrash(chosen) } }
-                .tint(FilesTokens.danger)
-                .disabled(none || !free)
-        }
+        } label: { Image(systemName: "ellipsis").font(.system(size: 20, weight: .medium)).foregroundStyle(Brand.onBar).frame(maxWidth: .infinity, minHeight: 52).contentShape(Rectangle()) }
+        .accessibilityLabel(t("ios.files.select.more", "More"))
+        .disabled(none)
+        Button(t("ios.files.swipe.trash", "Trash" /* verb */), systemImage: "trash", role: .destructive) { run { await model.moveToTrash(chosen) } }
+            .disabled(none || !free)
     }
 
-    @ToolbarContentBuilder func trashBar(_ chosen: [FilesNode]) -> some ToolbarContent {
-        ToolbarItem(placement: .bottomBar) {
-            Button(t("ios.files.menu.restore", "Restore")) { run { await model.restore(chosen) } }
-                .disabled(chosen.isEmpty)
-        }
-        ToolbarSpacer(.flexible, placement: .bottomBar)
-        ToolbarItem(placement: .bottomBar) {
-            Button(t("ios.files.confirm.purge_action", "Delete for good"), role: .destructive) { let c = chosen; end(); model.askPurge(c) }
-                .tint(FilesTokens.danger)
-                .disabled(chosen.isEmpty)
-        }
+    @ViewBuilder func trashBar(_ chosen: [FilesNode]) -> some View {
+        Button(t("ios.files.menu.restore", "Restore"), systemImage: "arrow.uturn.backward") { run { await model.restore(chosen) } }
+            .disabled(chosen.isEmpty)
+        Button(t("ios.files.confirm.purge_action", "Delete for good"), systemImage: "trash", role: .destructive) { let c = chosen; end(); model.askPurge(c) }
+            .disabled(chosen.isEmpty)
     }
 }
 

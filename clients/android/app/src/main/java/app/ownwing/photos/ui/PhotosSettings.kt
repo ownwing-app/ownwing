@@ -1,30 +1,18 @@
 package app.ownwing.photos.ui
 
-import app.ownwing.ui.OwnWingRow
-import app.ownwing.ui.OwnWingGroup
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Icon
-import app.ownwing.ui.LocalAccountHost
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.items
-import app.ownwing.ui.PlainIcon
-import app.ownwing.ui.symbols.Sym
-import kotlinx.coroutines.launch
-import app.ownwing.photos.*
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.TextButton
-import app.ownwing.app.sentence
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -32,14 +20,18 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import app.ownwing.app.Screen
+import app.ownwing.app.sentence
 import app.ownwing.core.t
-import app.ownwing.ui.OwnWingRow
+import app.ownwing.photos.*
+import app.ownwing.ui.FilterChip
+import app.ownwing.ui.LocalAccountHost
 import app.ownwing.ui.OwnWingGroup
+import app.ownwing.ui.OwnWingRow
+import app.ownwing.ui.PlainIcon
+import app.ownwing.ui.symbols.Sym
+import kotlinx.coroutines.launch
 
 /**
  * Photos' own Settings (the iPhone's `SettingsScreen`, the web's Settings page), in the web's order
@@ -82,23 +74,23 @@ fun PhotosSettingsScreen(model: PhotosModel, push: Push, back: () -> Unit) {
     fun date(at: Long) = java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM).format(java.time.LocalDateTime.ofEpochSecond(at, 0, java.time.ZoneOffset.UTC))
 
     PhotosScreen(t("android.photos.settings", "Settings"), back) {
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp)) {
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 24.dp)) {
             host?.app?.let { am ->
                 val person = am.account?.user ?: am.person
                 if (person != null) OwnWingGroup {
-                    OwnWingRow(person.name, value = "@" + person.username, icon = { app.ownwing.ui.Avatar(person.name, person.sub, 40.dp) }, onClick = { host.nav.push(app.ownwing.app.Screen.Settings(app.ownwing.app.SettingsPage.Profile)) })
+                    OwnWingRow(person.name, value = "@" + person.username, icon = { app.ownwing.ui.Avatar(person.name, 40.dp, own = true) }, onClick = { host.nav.push(app.ownwing.app.Screen.Settings(app.ownwing.app.SettingsPage.Profile)) })
                 }
             }
             OwnWingGroup(t("android.photos.browsing", "Browsing"), footer = t("android.photos.browsing_note", "On this phone. Photo lists is how the library, folders and albums show their photos at first; each list can still switch.")) {
                 Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                     Text(t("android.photos.open_on", "Open on"), color = p.onSurface, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-                    CheckChip(start == "home", { start = "home"; PhotosPrefs.setStart(ctx, "home") }, label = { Text(t("android.photos.tab.home", "Home")) })
-                    CheckChip(start == "library", { start = "library"; PhotosPrefs.setStart(ctx, "library") }, label = { Text(t("android.photos.tab.library", "Library")) })
+                    FilterChip(start == "home", { start = "home"; PhotosPrefs.setStart(ctx, "home") }, label = { Text(t("android.photos.tab.home", "Home")) })
+                    FilterChip(start == "library", { start = "library"; PhotosPrefs.setStart(ctx, "library") }, label = { Text(t("android.photos.tab.library", "Library")) })
                 }
                 Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                     Text(t("android.photos.photo_lists", "Photo lists"), color = p.onSurface, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
                     listOf(GridView.Family.STORIES to t("android.photos.view.stories", "Stories"), GridView.Family.GRID to t("android.photos.view.grid", "Grid"), GridView.Family.SQUARES to t("android.photos.view.squares", "Squares"), GridView.Family.LIST to t("android.photos.view.list", "List")).forEach { (f, label) ->
-                        CheckChip(view.family == f, { if (view.family != f) { view = GridView.defaultOf(f); LibraryView.save(ctx, view) } }, label = { Text(label) })
+                        FilterChip(view.family == f, { if (view.family != f) { view = GridView.defaultOf(f); LibraryView.save(ctx, view) } }, label = { Text(label) })
                     }
                 }
             }
@@ -130,7 +122,7 @@ fun PhotosSettingsScreen(model: PhotosModel, push: Push, back: () -> Unit) {
                 OwnWingGroup(t("android.photos.sorter", "Sorter"), footer = t("android.photos.sorter_footer", "Phone backups and other uploads arrive in Camera Uploads; the sorter files them.") + " " + sorterNote(st.mode, desk = false)) {
                     Row(Modifier.padding(horizontal = 16.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         listOf("active" to t("android.photos.files_uploads", "Files uploads"), "shadow" to t("android.photos.shadow", "Shadow"), "off" to t("android.photos.gate.paused", "Paused")).forEach { (m, label) ->
-                            CheckChip(st.mode == m, { model.act { model.api.setSorterMode(m); sorter = model.api.sorter() } }, label = { Text(label) })
+                            FilterChip(st.mode == m, { model.act { model.api.setSorterMode(m); sorter = model.api.sorter() } }, label = { Text(label) })
                         }
                     }
                 }
@@ -143,7 +135,7 @@ fun PhotosSettingsScreen(model: PhotosModel, push: Push, back: () -> Unit) {
                     Text(t("android.photos.keep_deleted", "Keep deleted photos"), color = p.onSurface, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(start = 16.dp, top = 10.dp))
                     androidx.compose.foundation.lazy.LazyRow(contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         items(SettingsText.trashChoices(days)) { d ->
-                            CheckChip(days == d, {
+                            FilterChip(days == d, {
                                 if (d != days) { days = d; model.trashDays = d; model.act { model.api.setTrashDays(d); model.say(t("android.photos.deleted_kept_days", "{n, plural, one {Deleted photos are kept # day} other {Deleted photos are kept # days}}", mapOf("n" to d))) } }
                             }, label = { Text(t("android.photos.freeup.days", "{n} days", mapOf("n" to d))) })
                         }
@@ -151,7 +143,7 @@ fun PhotosSettingsScreen(model: PhotosModel, push: Push, back: () -> Unit) {
                     var hourMenu by remember { mutableStateOf(false) }
                     Box {
                         OwnWingRow(t("android.photos.nightly_upkeep", "Nightly upkeep"), value = SettingsText.hour(hour), onClick = { hourMenu = true })
-                        androidx.compose.material3.DropdownMenu(hourMenu, { hourMenu = false }) {
+                        app.ownwing.ui.DropdownMenu(hourMenu, { hourMenu = false }) {
                             (0..23).forEach { h -> androidx.compose.material3.DropdownMenuItem(text = { Text(SettingsText.hour(h)) }, onClick = {
                                 hourMenu = false
                                 if (h != hour) { hour = h; model.act { model.api.setNightlyHour(h); model.say(t("android.photos.nightly_upkeep_at", "Nightly upkeep at {time}", mapOf("time" to SettingsText.hour(h)))) } }
@@ -184,7 +176,7 @@ fun PhotosSettingsScreen(model: PhotosModel, push: Push, back: () -> Unit) {
         }
     }
     revoking?.let { sh ->
-        androidx.compose.material3.AlertDialog(
+        app.ownwing.ui.AlertDialog(
             onDismissRequest = { revoking = null },
             icon = { Icon(Sym.LinkOff, null) },
             title = { Text(sh.title) },
@@ -202,7 +194,7 @@ fun PhotosSettingsScreen(model: PhotosModel, push: Push, back: () -> Unit) {
             },
         )
     }
-    if (confirmOut && host != null) androidx.compose.material3.AlertDialog(
+    if (confirmOut && host != null) app.ownwing.ui.AlertDialog(
         onDismissRequest = { confirmOut = false },
         icon = { Icon(Sym.Logout, null) },
         title = { Text(t("android.photos.sign_out_title", "Sign out of OwnWing?")) },

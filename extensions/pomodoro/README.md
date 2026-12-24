@@ -15,7 +15,7 @@ What it shows:
 | A role from the token's `scope`: `use` | `src/app.ts` § 2, and on every request |
 | Events: `revoke` signs the person out, `prefs` sets light or dark and the language | `src/app.ts` § 3, `src/sessions.ts` |
 | A pure state machine, settled on every read, woken at each round's end | `src/timer.ts`, `src/pomodoro.ts` |
-| Its screens, as data: tabs (timer, tasks, stats, settings), a ring timer laid out for portrait and landscape, swipe actions, forms in sheets, a gauge and bar charts, keyboard shortcuts | `src/screens.ts` (the SDK's builders), answered under `/api/ui/` in `src/app.ts` |
+| Its screens, as data: tabs (timer, tasks, stats, settings), a timer laid out for portrait and landscape, an idle screen with a ring, swipe actions, forms in sheets, a gauge and bar charts, keyboard shortcuts | `src/screens.ts` (the SDK's builders), answered under `/api/ui/` in `src/app.ts` |
 | An ambient idle screen (a desk clock, kept awake) and an accessory bar on every screen | `idleScreen`, `accessoryScreen` in `src/screens.ts` |
 | A live activity (the iPhone's Lock Screen and Dynamic Island, Android's ongoing notification, the web's tab title) with controls and end-of-round alerts | `src/live.ts`, `GET /api/live` |
 | The web: OwnWing's prebuilt renderer served at its root, no web code of its own | `src/app.ts` (`webRenderer`), `npm run web` builds it |

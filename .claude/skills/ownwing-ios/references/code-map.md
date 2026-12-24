@@ -8,7 +8,7 @@ Read when locating code under `clients/ios/`. The full layout and its hard-won r
 | What | Where |
 |---|---|
 | API client, keychain, modules' addresses, sign-in, step-up | `OwnWingCore/` (`APIClient`, `CredentialStore`, `ModuleID.swift`, `Modules.swift`, `OwnWingID*.swift`, `OwnWingStepUp.swift`, `PKCE.swift`) |
-| Design language | `OwnWingUI/Theme.swift` (`Palette`, `ModuleLook`, metrics), `Components.swift` (`Card`, `AccentCard`, `StatTile`, `Chip`, buttons, `LoadableView`, `ErrorBanner`), `Charts.swift`, `ModuleChrome.swift` (‹ Home, `ModuleAccountMenu`), `Haptics.swift`, `Motion.swift`, `AppMark.swift` |
+| Design language | `OwnWingUI/Brand.swift` (the colours and paints), `Theme.swift` (`Palette`, `ModuleStyle`, `ModuleLook`, `Space`, `Metrics`), `Typeface.swift`, `Room.swift` and `RoomBar.swift` (a module's painted header, its sheet, the bar of places), `Moment.swift` (a quiet page with a bird, `MessageView`), `Components.swift` (`Card`, `PaintCard`, `StatTile`, `Chip`, buttons, `LoadableView`, `ErrorBanner`), `Puzzle.swift` (counted steps), `Charts.swift`, `ModuleChrome.swift` (‹ Home, `ModuleAccountMenu`), `Haptics.swift`, `Motion.swift`, `AppMark.swift`, `Drawings.swift` (generated from `docs/brand/system`) |
 | A module's models, API, rules (Foundation only, tested on Linux) | `<M>Core/` (PhotosCore, FilesCore) |
 | A module's screens and `<M>Model` | `<M>Feature/` (shell, tabs and its dev routes in `Shell/`) |
 | Fixture decoding tests | `clients/ios/Packages/OwnWingCore/Tests/CoreTests/` |

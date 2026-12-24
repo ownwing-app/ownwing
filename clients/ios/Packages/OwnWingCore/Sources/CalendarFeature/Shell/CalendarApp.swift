@@ -3,9 +3,9 @@ import OwnWingCore
 import OwnWingUI
 import CalendarCore
 
-/// Calendar, full screen inside OwnWing: the web's views (Month, Week, Day, List) under one
-/// switcher with Today, the calendars sheet, invitations, search and settings; the way back to
-/// OwnWing top left, the account menu top right. Calendar's red is the one accent.
+/// Calendar, full screen inside OwnWing: the web's views (Month, Week, Day, List) under one switcher; the
+/// floating bar has the calendars and the invitations, with New event beside it; search, Today and the
+/// account menu are in the top row, the way back to OwnWing at its start.
 public struct CalendarApp: View {
     @State private var model: CalendarModel
     /// Opened from OwnWing's Settings › Apps › Calendar: straight to its settings.
@@ -20,14 +20,31 @@ public struct CalendarApp: View {
         @Bindable var model = model
         NavigationStack(path: $model.path) {
             CalendarHome()
+                .roomStack()
                 .navigationDestination(for: CalendarRoute.self) { r in
-                    switch r {
-                    case .event(let e): EventDetail(event: e)
-                    case .invitations: InvitationsScreen()
-                    case .settings: CalendarSettingsScreen()
-                    case .search: CalendarSearchScreen()
+                    Group {
+                        switch r {
+                        case .event(let e): EventDetail(event: e)
+                        case .invitations: InvitationsScreen()
+                        case .settings: CalendarSettingsScreen()
+                        case .search: CalendarSearchScreen()
+                        }
                     }
+                    .roomPage()
                 }
+        }
+        .roomBar([
+            RoomPlace(CalendarPlace.calendar, t("ios.calendar.app", "Calendar"), symbol: "calendar"),
+            RoomPlace(CalendarPlace.calendars, t("ios.calendar.calendars", "Calendars"), symbol: "list.bullet"),
+            RoomPlace(CalendarPlace.invitations, t("ios.calendar.invitations", "Invitations"), symbol: "tray", badge: model.invitations.value?.count ?? 0),
+        ], selection: Binding(get: { model.path.contains(.invitations) ? .invitations : .calendar }, set: { place in
+            switch place {
+            case .calendar: model.path = []
+            case .calendars: model.sheet = .calendars
+            case .invitations: model.path = [.invitations]
+            }
+        })) {
+            RoomMain(t("ios.calendar.new_event", "New event")) { model.newEvent() }
         }
         .reportsModuleDepth(model.path.count)
         // opened at an item from Home: closing it goes back to Home
@@ -47,8 +64,8 @@ public struct CalendarApp: View {
         // the editor asks from its own sheet; everything else from here
         .modifier(ScopeDialog(model: model, enabled: model.sheet == nil))
         .overlay(alignment: .bottom) { CalendarToast(text: model.toast, error: model.toastIsError) }
-        .animation(.spring(duration: 0.35), value: model.toast)
-        .tint(CalTokens.accentText)
+        .animation(OwnWingMotion.everyday, value: model.toast)
+        .room(.calendar)
         .environment(model)
         .task {
             if entry == .settings { model.path = [.settings] }
@@ -63,7 +80,9 @@ public struct CalendarApp: View {
     }
 }
 
-/// The main screen: the switcher, the title with ‹ › and Today, then the view.
+private enum CalendarPlace: Hashable { case calendar, calendars, invitations }
+
+/// The main screen: the month (or the day) as its title, the switcher with ‹ ›, then the view.
 struct CalendarHome: View {
     @Environment(CalendarModel.self) private var model
 
@@ -82,32 +101,19 @@ struct CalendarHome: View {
             .frame(maxHeight: .infinity)
         }
         .background(Palette.bg)
-        .navigationTitle(t("ios.calendar.app", "Calendar"))
-        .navigationBarTitleDisplayMode(.inline)
+        .roomTitle(model.title, fixed: true)
         .toolbar {
-            ToolbarItem(placement: .topBarLeading) { OwnWingHubButton() }
-            ToolbarItemGroup(placement: .topBarTrailing) {
-                Button { model.path.append(.search) } label: { Image(systemName: "magnifyingglass") }
-                    .accessibilityLabel(t("ios.calendar.search", "Search"))
-                Button { model.newEvent() } label: { Image(systemName: "plus") }
-                    .accessibilityLabel(t("ios.calendar.new_event", "New event"))
-            }
-            ToolbarSpacer(.fixed, placement: .topBarTrailing)
-            ToolbarItem(placement: .topBarTrailing) {
-                ModuleAccountMenu(tint: CalTokens.accentText, extra: [
-                    (title: t("ios.calendar.calendars", "Calendars"), symbol: "calendar", action: { model.sheet = .calendars }),
-                    (title: t("ios.calendar.invitations", "Invitations"), symbol: "envelope", action: { model.path.append(.invitations) }),
-                ]) { model.path.append(.settings) }
-            }
-            .sharedBackgroundVisibility(.hidden)
-            ToolbarItemGroup(placement: .bottomBar) {
-                Button(t("ios.calendar.today", "Today")) { model.goToday() }
-                Spacer()
-                Button { model.sheet = .calendars } label: { Text(t("ios.calendar.calendars", "Calendars")) }
-                Spacer()
-                let pending = model.invitations.value?.count ?? 0
-                Button { model.path.append(.invitations) } label: {
-                    Text(pending > 0 ? t("ios.calendar.inbox_n", "Inbox ({n})", ["n": pending]) : t("ios.calendar.inbox", "Inbox"))
+            RoomTool(.topBarLeading) { OwnWingHubButton(.calendar) }
+            RoomTool {
+                HStack(spacing: 14) {
+                    Button { model.path.append(.search) } label: { Image(systemName: "magnifyingglass").frame(minWidth: 30, minHeight: 44) }
+                        .accessibilityLabel(t("ios.calendar.search", "Search"))
+                    Button { model.goToday() } label: { Image(systemName: "\(Calendar.current.component(.day, from: Date())).calendar").frame(minWidth: 30, minHeight: 44) }
+                        .accessibilityLabel(t("ios.calendar.today", "Today"))
+                    ModuleAccountMenu(extra: [
+                        (title: t("ios.calendar.calendars", "Calendars"), symbol: "calendar", action: { model.sheet = .calendars }),
+                        (title: t("ios.calendar.invitations", "Invitations"), symbol: "envelope", action: { model.path.append(.invitations) }),
+                    ]) { model.path.append(.settings) }
                 }
             }
         }
@@ -116,22 +122,22 @@ struct CalendarHome: View {
 
     var header: some View {
         VStack(spacing: 10) {
-            SegmentedPicker(t("ios.calendar.view", "View"), selection: Binding(get: { model.mode }, set: { model.setMode($0) }),
-                            options: CalViewMode.allCases.map { ($0, $0.label) })
-            HStack {
-                Text(model.title).font(.title2.weight(.bold)).foregroundStyle(Palette.ink).lineLimit(1).minimumScaleFactor(0.7)
-                Spacer()
-                Button { model.step(-1) } label: { Image(systemName: "chevron.left").frame(width: 36, height: 36) }
+            HStack(spacing: 4) {
+                SegmentedPicker(t("ios.calendar.view", "View"), selection: Binding(get: { model.mode }, set: { model.setMode($0) }),
+                                options: CalViewMode.allCases.map { ($0, $0.label) })
+                Button { model.step(-1) } label: { Image(systemName: "chevron.backward").frame(width: 36, height: 44) }
                     .accessibilityLabel(t("ios.calendar.previous", "Previous"))
-                Button { model.step(1) } label: { Image(systemName: "chevron.right").frame(width: 36, height: 36) }
+                Button { model.step(1) } label: { Image(systemName: "chevron.forward").frame(width: 36, height: 44) }
                     .accessibilityLabel(t("ios.calendar.next", "Next"))
             }
-            .font(.headline)
+            .font(.system(size: 16, weight: .semibold))
+            .foregroundStyle(Brand.ink2)
+            .buttonStyle(.plain)
             if let e = model.events(in: model.visibleRange).error ?? model.calendars.error {
                 ErrorBanner(e) { Task { await model.refresh() } }
             }
         }
-        .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 6)
+        .padding(.leading, 16).padding(.trailing, 8).padding(.top, 16).padding(.bottom, 8)
         .ownwingSensory(.selection, trigger: model.mode)
     }
 }
@@ -157,13 +163,8 @@ struct CalendarToast: View {
     let error: Bool
     var body: some View {
         if let text {
-            HStack(spacing: 10) {
-                if error { Image(systemName: "exclamationmark.circle.fill").foregroundStyle(Palette.danger) }
-                Text(text).font(.subheadline.weight(.medium)).lineLimit(3)
-            }
-            .padding(.horizontal, 18).padding(.vertical, 14)
-            .glassEffect(.regular, in: Capsule())
-            .padding(.horizontal, 16).padding(.bottom, 70)
+            ToastBar(text, symbol: error ? "exclamationmark.circle.fill" : nil) { EmptyView() }
+            .padding(.horizontal, 14).padding(.bottom, 92)
             .transition(.move(edge: .bottom).combined(with: .opacity))
         }
     }

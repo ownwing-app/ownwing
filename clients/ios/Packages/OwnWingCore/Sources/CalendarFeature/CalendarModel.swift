@@ -188,7 +188,7 @@ public final class CalendarModel {
     func calendar(_ id: String) -> CalCalendar? { calendarList.first { $0.id == id } }
 
     func color(_ e: CalEvent) -> Color { color(of: e.calendar) }
-    func color(of calendar: String) -> Color { Color(css: self.calendar(calendar)?.color ?? "") ?? Palette.ink3 }
+    func color(of calendar: String) -> Color { Color(css: self.calendar(calendar)?.color ?? "") ?? Color(css: PickedColors.fallback)! }
 
     /// The events of a range, without those of hidden calendars.
     func visible(_ list: [CalEvent]) -> [CalEvent] {
@@ -254,7 +254,7 @@ public final class CalendarModel {
         f.locale = I18n.locale
         switch mode {
         case .month, .week, .list: f.setLocalizedDateFormatFromTemplate("MMMMy")
-        case .day: f.setLocalizedDateFormatFromTemplate("EEEEdMMMM")
+        case .day: f.setLocalizedDateFormatFromTemplate("EEEdMMM")
         }
         return f.string(from: focus)
     }
@@ -379,17 +379,4 @@ public final class CalendarModel {
 
     /// The main screen answered 401: the session ended (OwnWing reconnects it).
     public var unauthorized: Bool { me.error?.isUnauthorized ?? false }
-}
-
-/// The colours a calendar or list can take (the web's swatches).
-enum CalSwatches {
-    static let all: [String] = ["#ff3b30", "#ff9f0a", "#ffd60a", "#30d158", "#64d2ff", "#0a84ff", "#5e5ce6", "#bf5af2", "#ff375f", "#a2845e", "#8e8e93"]
-}
-
-/// Calendar's red, the web's accent: its mark's, deepened so white text on it passes 4.5:1 (5.5:1).
-enum CalTokens {
-    static let accent = Color(hex: 0xC8282E)
-    /// the accent as text or a glyph (4.5:1 in both modes; `AccentText`)
-    static let accentText = Color(accentText: 0xC8282E)
-    static let accentSoft = Color(light: 0xFDECEC, dark: 0x3A1616)
 }

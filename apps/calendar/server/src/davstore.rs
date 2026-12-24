@@ -131,7 +131,7 @@ impl dav::Store for DavStore {
         let kind = if comps.iter().any(|c| c == "VTODO") && !comps.iter().any(|c| c == "VEVENT") { "reminders" } else { "events" };
         let meta = store::Meta {
             name: props.display_name.clone().filter(|n| !n.is_empty()).unwrap_or_else(|| id.to_string()),
-            color: props.color.clone().unwrap_or_else(|| "#0a84ff".into()),
+            color: props.color.clone().unwrap_or_else(|| "#ff6152".into()),
             kind: kind.into(),
             source: "local".into(),
             description: props.description.clone(),

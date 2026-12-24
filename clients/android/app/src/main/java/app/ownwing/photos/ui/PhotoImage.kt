@@ -72,7 +72,7 @@ fun RemoteImage(
     client: ApiClient,
     path: String,
     modifier: Modifier = Modifier,
-    placeholder: Color = Color(0xFF8E8E93).copy(alpha = 0.25f),
+    placeholder: Color = NoPicture,
     scale: ContentScale = ContentScale.Crop,
     query: Map<String, String> = emptyMap(),
     maxPixel: Int = 0,
@@ -87,4 +87,7 @@ fun RemoteImage(
     }
 }
 
-fun colorOf(rgb: Long?): Color = rgb?.let { Color(0xFF000000 or (it and 0xFFFFFF)) } ?: Color(0xFF8E8E93).copy(alpha = 0.25f)
+/** Where a picture is still on its way: the same on the sheet and in the viewer's dark room. */
+private val NoPicture = app.ownwing.ui.Brand.ink3.day.copy(alpha = 0.25f)
+
+fun colorOf(rgb: Long?): Color = rgb?.let { Color(0xFF000000 or (it and 0xFFFFFF)) } ?: NoPicture

@@ -4,12 +4,12 @@
 import { useEffect, useRef } from "react";
 import { api, type CalEvent, type Me } from "../api";
 import { useData } from "../data";
-import { addDays, iso, longDay, monthYear, parseYmd, startOfDay, toDate, yearNum, mediumDay, range } from "../format";
-import { Bell, Calendar as CalIcon, CaretLeft, CaretRight, Inbox, ListBullets } from "../icons";
+import { addDays, iso, monthLong, monthYear, parseYmd, startOfDay, toDate, yearNum, mediumDay, range, weekdayLong } from "../format";
+import { Calendar as CalIcon, CalendarDate, CaretLeft, CaretRight, Inbox, ListBullets } from "../icons";
 import { t } from "../i18n";
-import { toggleSidebar } from "../look";
 import { useLocation } from "../router";
-import { NotificationsPage, useNotifier, useUnread } from "../notifications";
+import { toggleSidebar, usePhone } from "../look";
+import { NotificationsPage, useNotifier } from "../notifications";
 import { appName, PageHead, Shell, SideNav, type Place } from "../shell";
 import { dialogOpen, setTitle } from "../ui";
 import { SearchPage, SettingsPage } from "../pages";
@@ -63,14 +63,12 @@ export function CalendarApp({ me }: { me: Me }) {
   useKeys(cur);
   useAlerts();
   useNotifier("calendar");
-  const unread = useUnread();
 
   const places: Place[] = [
     { path: "/", label: t("calendar.place.calendar", "Calendar"), icon: CalIcon, match: (p) => parse(p) !== null },
     { path: "/invitations", label: t("calendar.place.invitations", "Invitations"), icon: Inbox, count: invitations.length },
-    { path: "/notifications", label: t("calendar.notify.title", "Notifications"), icon: Bell, count: unread },
   ];
-  const tabs: Place[] = [...places.slice(0, 2), { path: "/calendars", label: t("calendar.place.calendars", "Calendars"), icon: ListBullets }];
+  const tabs: Place[] = [places[0]!, { path: "/calendars", label: t("calendar.place.calendars", "Calendars"), icon: ListBullets }, places[1]!];
 
   let page: React.ReactNode;
   if (cur) page = <CalendarPage view={cur.view} date={cur.date} />;
@@ -113,8 +111,8 @@ export function CalendarApp({ me }: { me: Me }) {
           <SideNav places={places} label={t("calendar.shell.places", "Places")} shown={shown} />
           <div className="side-extras" inert={!shown}>
             <MiniMonth selected={date} onPick={(d) => goTo(cur?.view === "month" || cur?.view === "year" ? "day" : (cur?.view ?? storedView()), d)} />
-            <InvitationList invitations={invitations} compact />
             <CalendarList cals={cals} />
+            <InvitationList invitations={invitations} compact />
           </div>
         </>
       )}
@@ -130,53 +128,71 @@ function CalendarPage({ view, date }: { view: View; date: Date }) {
   const { from, to, days } = rangeOf(view, date);
   const { events, colorOf } = useEvents(from, to);
   const reminders = useTodayReminders(view === "day");
+  const phone = usePhone();
+  // a phone's title is short: the year only when it isn't this one
+  const month = (d: Date) => (phone && yearNum(d) === yearNum(new Date()) ? monthLong(d) : monthYear(d));
   const title =
     view === "day"
-      ? longDay(date)
+      ? phone
+        ? mediumDay(date)
+        : range(date, date, { day: "numeric", month: "long", year: yearNum(date) === yearNum(new Date()) ? undefined : "numeric" })
       : view === "week"
-        ? range(days[0], days[6], { month: "long", year: "numeric" })
+        ? phone
+          ? month(days[0])
+          : range(days[0], days[6], { month: "long", year: "numeric" })
         : view === "month"
-          ? monthYear(date)
+          ? month(date)
           : view === "year"
             ? yearNum(date)
             : t("calendar.list.title", "Coming up");
   useEffect(() => {
     setTitle(t("calendar.title.page", "{what} · {app}", { what: title, app: appName("calendar") }));
   }, [title]);
+  const stepBtn = (by: 1 | -1) => (
+    <button type="button" className="icon-btn" onClick={() => goTo(view, step(view, date, by))} aria-label={by < 0 ? t("calendar.nav.prev", "Previous") : t("calendar.nav.next", "Next")}>
+      {by < 0 ? <CaretLeft size={20} /> : <CaretRight size={20} />}
+    </button>
+  );
+  const views = (
+    <div className="seg views" role="tablist" aria-label={t("calendar.view.label", "View")}>
+      {VIEWS.map((v) => (
+        <button key={v} type="button" role="tab" aria-selected={v === view} className={v === view ? "on" : undefined} onClick={() => goTo(v, date)}>
+          {viewLabel(v)}
+        </button>
+      ))}
+    </div>
+  );
   return (
     <div className="page cal-page" data-view={view}>
       <PageHead
         title={title}
+        sub={view === "day" && !phone ? weekdayLong(date) : undefined}
         tools={
           <>
-            <div className="nav-pill pill panel">
-              <button type="button" className="icon-btn flip" onClick={() => goTo(view, step(view, date, -1))} aria-label={t("calendar.nav.prev", "Previous")}>
-                <CaretLeft size={18} />
+            {stepBtn(-1)}
+            {phone && (
+              <button type="button" className="icon-btn" onClick={() => goTo(view, new Date())} aria-label={t("calendar.nav.today", "Today")}>
+                <CalendarDate size={20} />
               </button>
-              <button type="button" className="today-btn" onClick={() => goTo(view, new Date())}>
+            )}
+            {stepBtn(1)}
+            {!phone && views}
+            {!phone && (
+              <button type="button" className="btn" onClick={() => goTo(view, new Date())}>
                 {t("calendar.nav.today", "Today")}
               </button>
-              <button type="button" className="icon-btn flip" onClick={() => goTo(view, step(view, date, 1))} aria-label={t("calendar.nav.next", "Next")}>
-                <CaretRight size={18} />
-              </button>
-            </div>
-            <div className="seg views pill panel" role="tablist" aria-label={t("calendar.view.label", "View")}>
-              {VIEWS.map((v) => (
-                <button key={v} type="button" role="tab" aria-selected={v === view} className={v === view ? "on" : undefined} onClick={() => goTo(v, date)}>
-                  {viewLabel(v)}
-                </button>
-              ))}
-            </div>
+            )}
           </>
         }
       />
+      {phone && views}
       {view === "day" || view === "week" ? (
         <div className={view === "day" && reminders.length ? "day-split" : undefined}>
           <TimeGrid days={days} events={events} colorOf={colorOf} reminders={view === "day" ? reminders : undefined} />
           {view === "day" && <RemindersPanel reminders={reminders} />}
         </div>
       ) : view === "month" ? (
-        <MonthView date={date} events={events} colorOf={colorOf} />
+        <MonthView date={date} events={events} colorOf={colorOf} phone={phone} />
       ) : view === "year" ? (
         <YearView date={date} events={events} />
       ) : (

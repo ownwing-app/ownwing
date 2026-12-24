@@ -8,13 +8,12 @@ parts, order and words, each in its own look (Android: Material 3 Expressive). C
 
 ## Where it lives
 
-- **The inbox.** Home has a bell at the end of its top row (the web: in Home's top row; the phones:
-  beside the avatar), with the unread count as a badge (the accent fill, white, `99+` above 99; no
-  badge at 0). It opens the inbox: the web's `/notifications` on OwnWing (a place in its sidebar
-  too, `Notifications`, under Home), the phones' Notifications screen pushed from Home. Its title is `Notifications`.
-- **Each app's place.** Each app has its own `Notifications`: the web apps a sidebar place (and in
-  the phone-width tab bar's More), with its unread count beside it; each phone module a tab where it
-  has a tab bar, else a bell in its top bar opening the screen. It is the inbox with one app only: no app headings, the same rows and actions.
+- **The inbox.** Home has a bell at the end of its top row (beside the avatar), and so has every web page's top row, with the unread count as a badge (`99+`
+  above 99; none at 0). It opens the inbox: the web's `/notifications` on OwnWing (a place in its sidebar
+  too, `Notifications`), the phones' Notifications screen pushed from Home. Its title is `Notifications`.
+- **Each app's place.** Each app has its own `Notifications`: the web apps the bell in the top row, with
+  its unread count; each phone module a tab where it
+  has a tab bar, else a bell in its top bar opening the screen. It is the inbox with one app only: the same rows and actions.
   An extension drawn from screen data gets it from the host (the web renderer's frame, the phones'
   extension host), not from its own screens.
 - **Settings › Notifications** (OwnWing's Settings on every system, under General).
@@ -23,22 +22,21 @@ parts, order and words, each in its own look (Android: Material 3 Expressive). C
 
 1. **Toolbar**: `Mark all as read` (only when something is unread) and `Clear all` (only when the
    list isn't empty; asks first: `Clear all notifications?`, `They're removed for good.`, buttons
-   `Clear` and `Cancel`). The web puts them at the end of the page title row; the iPhone in
+   `Clear` and `Cancel`). The web puts them at the end of the title, on the paint; the iPhone in
    the toolbar (a `…` menu on the iPhone); Android in the top app bar's overflow.
 2. **Sections by day**, newest first: `Today`, `Yesterday`, then the date in the person's language
    (weekday, day and month; the year only when it isn't this year).
-3. **In the inbox, within a day, grouped by app**: a small heading row (the app's mark at 20 and
-   its name, 13 semibold, secondary), then its notifications; groups ordered by their newest one.
-   An app's own place has no headings.
-4. **A row**: the app's mark (32; OwnWing's own mark for `ownwing`), the title (15 semibold, two
+3. **Within a day, an app's notifications stand together** (apps ordered by their newest one); the logo on
+   each row says whose it is, so there are no app headings.
+4. **A row**: the app's logo (38; OwnWing's own for `ownwing`), the title (15 semibold, two
    lines at most), the body under it (15 regular, secondary, three lines at most), the time at the
-   end of the title line (`2:14 PM`, 13 secondary). Unread: a dot (8, the accent) before the mark
-   and the title in the primary colour; read: no dot. Actions, when there are any, under the body as
+   end of the title line (`2:14 PM`, 13 secondary). Unread: a dot on the logo's corner
+   and the title in bold; read: neither. Actions, when there are any, under the body as
    small bordered buttons. A tap opens the notification and marks it read: the web goes to its
    address (a new page for another app), the phones open the app's module at it the way
    they open a search hit, else the browser. Swipe (phones) or a hover button (web:
    `Clear`) removes one; the phones' leading swipe is `Mark as read`.
-5. **Empty**: a bell glyph, `No notifications`, and under it `When your apps have something to tell
+5. **Empty**: Owen, `No notifications`, and under it `When your apps have something to tell
    you, it shows up here.` (in an app's place the same words).
 6. **Paging**: 50 at a time; the next page loads as the end comes into view (`next`).
 

@@ -23,7 +23,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.material3.AlertDialog
+import app.ownwing.ui.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -152,7 +152,7 @@ private fun annotated(inline: List<RtInline>, env: RtEnv, onOpen: (String) -> Un
                         textDecoration = if (deco.isEmpty()) null else TextDecoration.combine(deco),
                         fontFamily = if (i.code) FontFamily.Monospace else null, fontSize = if (i.code) 16.sp else androidx.compose.ui.unit.TextUnit.Unspecified,
                         background = if (i.code) surface2 else Color.Unspecified,
-                        color = i.color?.let { Tokens.color(it, p, env.ctx.host.accent) } ?: Color.Unspecified,
+                        color = i.color?.let { Tokens.words(it, p, env.ctx.host.accent) } ?: Color.Unspecified,
                     )
                     withStyle(style) { append(i.text) }
                 }

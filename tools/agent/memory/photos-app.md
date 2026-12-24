@@ -10,9 +10,8 @@ Named Photos, then Photos (2026-11-26), Photos again in the UI since 2026-12-01;
 `photos_session` cookie keep their names. Built 2026-11-25/26 at the owner's request (Immich and
 Nextcloud Memories were rejected). In the stack: services `photos` (Rust, `photos gateway` runs one
 library process per person) and `photos-ml` (OpenVINO, internal network; an Intel GPU with
-`compose.gpu.yaml`). Design: the suite's Calm Console look and motion (frame, floating pills, left
-column, sliding black indicators, GSAP blur reveals, View Transitions), a yellow default accent
-with dark ink. PRODUCT.md / DESIGN.md / .impeccable/ in `apps/photos`.
+`compose.gpu.yaml`). Design: OwnWing's
+look (`docs/brand/system/book/`), the pink room; `PRODUCT.md` in `apps/photos`.
 
 Key facts:
 - Every action changes the real files; trash, originals and db-backups live beside the library on

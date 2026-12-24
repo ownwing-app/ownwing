@@ -54,14 +54,14 @@ interface Spec {
 function spec(view: View, phone: boolean): Spec {
   const p = phone;
   switch (view) {
-    case "stories": return { kind: "justified", group: "day", rowH: p ? 148 : 236, target: 0, header: p ? 52 : 64, lead: true, pack: true, small: false };
-    case "grid-l": return { kind: "justified", group: "day", rowH: p ? 190 : 320, target: 0, header: p ? 52 : 64, lead: false, pack: true, small: false };
-    case "grid-m": return { kind: "justified", group: "day", rowH: p ? 104 : 168, target: 0, header: p ? 44 : 52, lead: false, pack: true, small: false };
-    case "grid-s": return { kind: "justified", group: "month", rowH: p ? 62 : 92, target: 0, header: p ? 38 : 44, lead: false, pack: false, small: true };
-    case "squares-l": return { kind: "squares", group: "day", rowH: 0, target: p ? 180 : 300, header: p ? 52 : 60, lead: false, pack: false, small: false };
-    case "squares-m": return { kind: "squares", group: "day", rowH: 0, target: p ? 120 : 190, header: p ? 44 : 52, lead: false, pack: false, small: false };
-    case "squares-s": return { kind: "squares", group: "month", rowH: 0, target: p ? 74 : 110, header: p ? 38 : 44, lead: false, pack: false, small: true };
-    case "list": return { kind: "list", group: "month", rowH: p ? 68 : 64, target: 0, header: p ? 48 : 56, lead: false, pack: false, small: false };
+    case "stories": return { kind: "justified", group: "day", rowH: p ? 148 : 236, target: 0, header: p ? 46 : 52, lead: true, pack: true, small: false };
+    case "grid-l": return { kind: "justified", group: "day", rowH: p ? 190 : 320, target: 0, header: p ? 46 : 52, lead: false, pack: true, small: false };
+    case "grid-m": return { kind: "justified", group: "day", rowH: p ? 104 : 168, target: 0, header: p ? 42 : 46, lead: false, pack: true, small: false };
+    case "grid-s": return { kind: "justified", group: "month", rowH: p ? 62 : 92, target: 0, header: p ? 38 : 42, lead: false, pack: false, small: true };
+    case "squares-l": return { kind: "squares", group: "day", rowH: 0, target: p ? 180 : 300, header: p ? 46 : 52, lead: false, pack: false, small: false };
+    case "squares-m": return { kind: "squares", group: "day", rowH: 0, target: p ? 120 : 190, header: p ? 42 : 46, lead: false, pack: false, small: false };
+    case "squares-s": return { kind: "squares", group: "month", rowH: 0, target: p ? 74 : 120, header: p ? 38 : 42, lead: false, pack: false, small: true };
+    case "list": return { kind: "list", group: "month", rowH: p ? 68 : 64, target: 0, header: p ? 42 : 48, lead: false, pack: false, small: false };
     default: return { kind: "justified", group: "none", rowH: p ? 104 : 168, target: 0, header: 0, lead: false, pack: false, small: false };
   }
 }
@@ -77,7 +77,7 @@ export function monthOf(t: number) {
 export function layout(inp: LayoutInput): Layout {
   const { n, width: W, view, phone } = inp;
   const sp = spec(view, phone);
-  const gap = sp.kind === "list" ? 0 : phone ? 3 : 5;
+  const gap = sp.kind === "list" ? 0 : 4;
   const { rowH, header } = sp;
   const boxes = new Float32Array(n * 4);
   const sections: Section[] = [];
@@ -88,7 +88,7 @@ export function layout(inp: LayoutInput): Layout {
   // photos with no date at all (only the file's time) form one "No date" group at the end
   const undated = (i: number) => (inp.flags[i] & 64) !== 0;
   const groupKey = sp.group === "none" ? () => 0 : sp.group === "month" ? (i: number) => (undated(i) ? -1 : monthOf(inp.taken[i])) : (i: number) => (undated(i) ? -1 : dayOf(inp.taken[i]));
-  const groupGap = sp.small ? 6 : 14;
+  const groupGap = sp.small ? 16 : 14;
 
   if (sp.kind !== "justified") {
     // squares and list: every group is a header and a regular block

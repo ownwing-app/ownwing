@@ -1,9 +1,5 @@
 package app.ownwing.ui
 
-import androidx.compose.foundation.clickable
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -11,11 +7,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -29,6 +25,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.ownwing.app.AppModel
@@ -52,12 +50,12 @@ class AccountEntry(val name: String, val username: String, val sub: String)
 
 /**
  * The avatar every module shows at the top right (the iPhone's `ModuleAccountMenu`) and what it opens:
- * Google's account switcher, a bottom sheet (the person large, "Manage your OwnWing account", the other
+ * a bottom sheet (the person large, "Manage your OwnWing account", the other
  * accounts on a shared phone, Add another account, then the module's own items, its Settings, All apps and
  * Sign out of OwnWing). Light or dark, the language, the fingerprint and devices live only in Your OwnWing account.
  */
 @Composable
-fun ModuleAccountMenu(settings: () -> Unit, extra: List<AccountItem> = emptyList(), tint: androidx.compose.ui.graphics.Color? = null, showAllApps: Boolean = true, avatarSize: androidx.compose.ui.unit.Dp? = null) {
+fun ModuleAccountMenu(settings: () -> Unit, extra: List<AccountItem> = emptyList(), showAllApps: Boolean = true) {
     val host = LocalAccountHost.current ?: return
     val c = MaterialTheme.colorScheme
     val scope = rememberCoroutineScope()
@@ -65,15 +63,9 @@ fun ModuleAccountMenu(settings: () -> Unit, extra: List<AccountItem> = emptyList
     var confirm by remember { mutableStateOf(false) }
     val person = host.app.account?.user ?: host.app.person
     val others = host.app.accounts.list.filter { it.username != person?.username }
-    if (avatarSize != null && person != null) {
-        // Home: the avatar alone at its own size, at the end of the greeting (the web's and the iPhone's)
-        val label = t("android.photos.account", "Your account")
-        androidx.compose.foundation.layout.Box(
-            Modifier.clip(androidx.compose.foundation.shape.CircleShape).clickable { open = true }
-                .semantics { contentDescription = label },
-        ) { Avatar(person.name, person.sub, avatarSize, own = true) }
-    } else IconButton({ open = true }, Modifier.padding(horizontal = 4.dp)) {
-        if (person != null) Avatar(person.name, person.sub, 32.dp) else Icon(Sym.AccountCircle, t("android.photos.account", "Your account"), tint = tint ?: c.primary)
+    val label = t("android.photos.account", "Your account")
+    IconButton({ open = true }, Modifier.semantics { contentDescription = label }) {
+        if (person != null) Avatar(person.name, own = true) else Icon(Sym.AccountCircle, null)
     }
     if (open) {
         val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -111,22 +103,22 @@ fun AccountSheetContent(
     val c = MaterialTheme.colorScheme
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 24.dp)) {
         if (current != null) Column(Modifier.fillMaxWidth().padding(bottom = 16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            CookieAvatar(current.name, current.sub, 88.dp)
-            Text(current.name, style = MaterialTheme.typography.titleLargeEmphasized, color = c.onSurface, modifier = Modifier.padding(top = 8.dp), textAlign = TextAlign.Center)
+            Avatar(current.name, 88.dp, own = true)
+            Text(current.name, style = MaterialTheme.typography.headlineSmall, color = c.onSurface, modifier = Modifier.padding(top = 8.dp), textAlign = TextAlign.Center)
             Text("@${current.username}", style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
-            OutlinedButton(onClick = onManage, shapes = ButtonDefaults.shapes(), modifier = Modifier.padding(top = 12.dp)) { Text(t("android.account_menu.manage", "Manage your OwnWing account")) }
+            FilledTonalButton(onClick = onManage, shapes = ButtonDefaults.shapes(), modifier = Modifier.padding(top = 12.dp)) { Text(t("android.account_menu.manage", "Manage your OwnWing account")) }
         }
         OwnWingGroup {
             for (o in others) OwnWingRow(
-                o.name, supporting = "@${o.username}", icon = { Avatar(o.name, o.sub, 40.dp) }, onClick = { onSwitch(o.username) },
+                o.name, supporting = "@${o.username}", icon = { Avatar(o.name, 40.dp) }, onClick = { onSwitch(o.username) },
                 modifier = Modifier.testTag("account.switch.${o.username}"),
             )
             OwnWingRow(t("android.account_menu.add_account", "Add another account"), icon = { IconTile(Sym.PersonAdd) }, onClick = onAdd)
         }
         OwnWingGroup {
-            for (e in extra) OwnWingRow(e.title, icon = { IconTile(e.icon, container = c.secondaryContainer, content = c.onSecondaryContainer) }, onClick = e.onClick)
-            OwnWingRow(t("android.photos.settings", "Settings"), icon = { IconTile(Sym.Settings, container = c.secondaryContainer, content = c.onSecondaryContainer) }, onClick = onSettings)
-            if (showAllApps) OwnWingRow(t("android.photos.all_apps", "All apps"), icon = { IconTile(Sym.Apps, container = c.secondaryContainer, content = c.onSecondaryContainer) }, onClick = onAllApps)
+            for (e in extra) OwnWingRow(e.title, icon = { IconTile(e.icon) }, onClick = e.onClick)
+            OwnWingRow(t("android.photos.settings", "Settings"), icon = { IconTile(Sym.Settings) }, onClick = onSettings)
+            if (showAllApps) OwnWingRow(t("android.photos.all_apps", "All apps"), icon = { IconTile(Sym.Apps) }, onClick = onAllApps)
         }
         OwnWingGroup {
             OwnWingRow(t("android.photos.sign_out_ownwing", "Sign out of OwnWing"), titleColor = c.error, icon = { IconTile(Sym.Logout, container = c.errorContainer, content = c.onErrorContainer) }, onClick = onSignOut)

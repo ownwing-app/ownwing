@@ -1,6 +1,5 @@
 package app.ownwing.adaptive.ui
 
-import app.ownwing.adaptive.live.LiveCenter
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -19,32 +18,34 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewModelScope
 import app.ownwing.adaptive.doc.FileScreenCache
 import app.ownwing.adaptive.doc.ScreenCache
+import app.ownwing.adaptive.live.LiveCenter
+import app.ownwing.adaptive.live.NotificationStatus
 import app.ownwing.adaptive.model.EnvStore
-import app.ownwing.adaptive.model.PersistStore
 import app.ownwing.adaptive.model.ExtensionInfo
-import app.ownwing.adaptive.model.ScreenModel
+import app.ownwing.adaptive.model.PersistStore
 import app.ownwing.adaptive.model.Phase
+import app.ownwing.adaptive.model.ScreenModel
 import app.ownwing.adaptive.net.Files
-import app.ownwing.adaptive.net.Paths
 import app.ownwing.adaptive.net.HttpTransport
+import app.ownwing.adaptive.net.Paths
 import app.ownwing.adaptive.net.Transport
 import app.ownwing.app.AppModel
 import app.ownwing.app.Nav
 import app.ownwing.core.AppEntry
-import app.ownwing.core.I18n
 import app.ownwing.core.Http
+import app.ownwing.core.I18n
 import app.ownwing.core.OwnWingJson
 import app.ownwing.core.t
-import app.ownwing.adaptive.live.NotificationStatus
 import app.ownwing.security.BiometricCancelled
+import java.io.File
+import java.util.Calendar
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -56,8 +57,6 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 import okhttp3.Request
-import java.io.File
-import java.util.Calendar
 
 /** The stack of one extension's screens: pushed, in sheets, replaced (README § 4.5). */
 class AdaptiveStack(
@@ -103,7 +102,6 @@ class AdaptiveStack(
  * (README § 1.2), and draws the screens its server describes.
  */
 class AdaptiveExtension(private val app: AppModel, val entry: AppEntry) {
-    val accent: Color = app.adaptiveAccent(entry)
     private val base = Http.parseAddress(entry.url)
     private val key = "module.${entry.id}"
     @Volatile private var session: String? = app.secrets.load(key)
@@ -300,7 +298,7 @@ fun AdaptiveApp(app: AppModel, id: String, nav: Nav) {
     val accessory = ext.entry.ui?.accessory?.takeIf { Paths.valid(it) }?.let { path ->
         val model = remember(ext) { ext.model(path).also { stack.accessory = it } }
         val scope = androidx.compose.runtime.rememberCoroutineScope()
-        val host = remember(model) { ScreenHostImpl(model, scope, AccessoryNavigator(stack), env, ext.accent, ext.entry.name, androidx.compose.material3.SnackbarHostState(), File(context.cacheDir, "adaptive-downloads")) }
+        val host = remember(model) { ScreenHostImpl(model, scope, AccessoryNavigator(stack), env, ext.entry.name, androidx.compose.material3.SnackbarHostState(), File(context.cacheDir, "adaptive-downloads")) }
         LaunchedEffect(model) { model.load() }
         val phase = model.phase
         LaunchedEffect(phase) { if (phase is Phase.Ready) { model.awaitFirstValues(); Ctx(host, model.root).run(phase.doc.onAppear) } }
@@ -313,20 +311,17 @@ fun AdaptiveApp(app: AppModel, id: String, nav: Nav) {
     // a screen under a sheet isn't in front: its `scanner` stops the camera (README § 4.13)
     androidx.compose.runtime.key(base) {
         androidx.compose.runtime.CompositionLocalProvider(LocalScreenInFront provides (baseIndex == entries.lastIndex)) {
-            AdaptiveScreen(base.model, stack, env, ext.accent, ext.entry.name, isRoot = baseIndex == 0, inSheet = false, onClose = { stack.back() }, accessory = accessory)
+            AdaptiveScreen(base.model, stack, env, ext.entry.name, isRoot = baseIndex == 0, inSheet = false, onClose = { stack.back() }, accessory = accessory)
         }
     }
     val config = LocalConfiguration.current
     for (e in entries.drop(baseIndex + 1)) androidx.compose.runtime.key(e) {
         val st = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-        ModalBottomSheet(onDismissRequest = { stack.back() }, sheetState = st, containerColor = OwnWingBg()) {
+        ModalBottomSheet(onDismissRequest = { stack.back() }, sheetState = st) {
             androidx.compose.runtime.CompositionLocalProvider(LocalScreenInFront provides (e === entries.last())) {
-                AdaptiveScreen(e.model, stack, env, ext.accent, ext.entry.name, isRoot = false, inSheet = true, onClose = { stack.back() }, modifier = Modifier.height((config.screenHeightDp * 0.9).dp))
+                AdaptiveScreen(e.model, stack, env, ext.entry.name, isRoot = false, inSheet = true, onClose = { stack.back() }, modifier = Modifier.height((config.screenHeightDp * 0.9).dp))
             }
         }
     }
     message?.let { m -> LaunchedEffect(m) { android.widget.Toast.makeText(context, m, android.widget.Toast.LENGTH_SHORT).show(); message = null } }
 }
-
-@Composable
-private fun OwnWingBg(): Color = palette().surface

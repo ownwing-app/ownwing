@@ -172,7 +172,6 @@ function EventForm({ me, e, draft, defaultCal }: { me: Me; e: CalEvent | null; d
   const startDay = toDate(f.startDate);
   return (
     <form
-      className="event-form"
       onSubmit={(ev) => {
         ev.preventDefault();
         if (!readonly) void save();

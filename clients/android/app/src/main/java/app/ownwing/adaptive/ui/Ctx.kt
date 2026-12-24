@@ -1,5 +1,6 @@
 package app.ownwing.adaptive.ui
 
+import androidx.compose.material3.ColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.compositionLocalOf
@@ -18,7 +19,6 @@ import app.ownwing.adaptive.expr.Values
 import app.ownwing.adaptive.model.Scope
 import app.ownwing.adaptive.model.ScreenModel
 import app.ownwing.adaptive.model.Warnings
-import androidx.compose.material3.ColorScheme
 
 /** What the renderer asks of the screen it draws in: the action host plus the pieces only the UI layer has. */
 interface ScreenHost : ActionHost {
@@ -87,9 +87,8 @@ class Ctx(val host: ScreenHost, val scope: Scope, val inAbsolute: Boolean = fals
 
     fun color(b: Block, key: String, p: ColorScheme, default: Color? = null): Color? = Tokens.color(p(b, key), p, host.accent) ?: default
 
-    /** A colour drawn as text or a glyph: the `accent` token becomes its text variant (4.5:1; `AccentText`); fills use `color`. */
-    fun textColor(b: Block, key: String, p: ColorScheme, default: Color? = null): Color? =
-        if (p(b, key) == "accent") p.primary else color(b, key, p, default)
+    /** A colour drawn as text or a glyph: a token's text variant (4.5:1); fills use `color`. */
+    fun textColor(b: Block, key: String, p: ColorScheme, default: Color? = null): Color? = Tokens.words(p(b, key), p, host.accent) ?: default
 
     /** Runs a block's gesture or control actions in the background. */
     fun runner() = ActionRunner(host, ActionEval { x, extra -> if (extra.isEmpty()) v(x) else child(extra).v(x) })

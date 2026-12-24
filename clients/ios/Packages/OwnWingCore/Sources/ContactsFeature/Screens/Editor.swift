@@ -31,7 +31,7 @@ struct ContactEditor: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            GroupedList {
                 photoSection
                 Section {
                     SegmentedPicker(t("ios.contacts.kind", "Kind"), selection: $draft.kind, options: [
@@ -48,7 +48,7 @@ struct ContactEditor: View {
                 birthdaySection
                 datesSection
                 relationsSection
-                Section(t("ios.contacts.notes", "Notes")) {
+                Section(head: t("ios.contacts.notes", "Notes")) {
                     TextField(t("ios.contacts.notes", "Notes"), text: $draft.notes, axis: .vertical).lineLimit(3...10)
                 }
                 Section {
@@ -106,8 +106,8 @@ struct ContactEditor: View {
                     } else if let c = original, c.hasPhoto, !isRemoved {
                         ContactAvatar(contact: c, size: 96)
                     } else {
-                        Text(initials).font(.system(size: 36, weight: .semibold)).foregroundStyle(.white)
-                            .frame(width: 96, height: 96).background(Color(hex: 0x8E8E93).gradient, in: Circle())
+                        Text(initials).font(.custom(Typeface.name, fixedSize: 36)).foregroundStyle(ModuleStyle.contacts.text)
+                            .frame(width: 96, height: 96).background(ModuleStyle.contacts.soft, in: Circle())
                     }
                 }
                 HStack(spacing: 20) {
@@ -274,7 +274,7 @@ struct LabelMenu: View {
             }
         } label: {
             Text(label.isEmpty ? t("ios.contacts.label", "label") : ConLabelText.title(label))
-                .font(.subheadline).foregroundStyle(ConTokens.accentText)
+                .font(.subheadline).foregroundStyle(ModuleStyle.contacts.text)
                 .frame(minWidth: 64, alignment: .leading).lineLimit(1)
         }
         .buttonStyle(.borderless)
@@ -317,16 +317,16 @@ struct GroupPicker: View {
     }
 
     var body: some View {
-        List {
+        GroupedList {
             Section {
                 ForEach(names, id: \.self) { n in
                     Button {
                         if selection.contains(n) { selection.removeAll { $0 == n } } else { selection.append(n) }
                     } label: {
                         HStack {
-                            Text(n).foregroundStyle(Palette.ink)
+                            Text(n).foregroundStyle(Palette.label)
                             Spacer()
-                            if selection.contains(n) { Image(systemName: "checkmark").foregroundStyle(ConTokens.accentText) }
+                            if selection.contains(n) { Image(systemName: "checkmark").foregroundStyle(ModuleStyle.contacts.text) }
                         }
                     }
                 }

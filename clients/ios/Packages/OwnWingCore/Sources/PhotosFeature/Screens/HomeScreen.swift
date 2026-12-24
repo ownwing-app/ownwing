@@ -3,8 +3,7 @@ import OwnWingCore
 import OwnWingUI
 import PhotosCore
 
-/// Photos' Home (apps/photos/web/src/pages/Home.tsx): the drifting backdrop with the greeting and
-/// search, then Recently, For you, Browse, People and Places you have been.
+/// Photos' Home (apps/photos/web/src/pages/Home.tsx): the greeting on the paint, search, photos drifting by, then Recently, For you, Browse, People and Places you have been.
 struct PhotosHomeScreen: View {
     @Environment(PhotosModel.self) private var model
     @Environment(\.photos) private var style
@@ -30,6 +29,7 @@ struct PhotosHomeScreen: View {
         }
         .scrollIndicators(.hidden)
         .overlay(alignment: .bottom) { FreeUpButton().padding(.bottom, 10) }
+        .names(page: PhotosFormat.greeting())
         .photosPage()
         .task(id: model.generation) { await load() }
         .refreshable { await load() }
@@ -50,7 +50,7 @@ struct PhotosHomeScreen: View {
 
     func recently(_ days: [HomeFeed.Day]) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            SectionHead(t("ios.photos.recently", "Recently")) { NavigationLink(t("ios.photos.library_link", "Library →")) { LibraryScreen() } }
+            SectionHead(t("ios.photos.recently", "Recently")) { NavigationLink(t("ios.photos.library_link", "Library")) { LibraryScreen() } }
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 12) {
                     ForEach(days.prefix(4), id: \.from) { d in
@@ -58,8 +58,8 @@ struct PhotosHomeScreen: View {
                             VStack(alignment: .leading, spacing: 8) {
                                 CoverMosaic(covers: Array(d.covers.prefix(3)))
                                     .frame(width: 230, height: 170)
-                                Text(PhotosFormat.dateline(d.from)).font(.system(size: 15, weight: .semibold)).foregroundStyle(PhotosTokens.ink).lineLimit(1)
-                                Text([d.place, PhotosFormat.count(d.count, "photo")].compactMap { $0 }.joined(separator: " · ")).font(PhotosType.meta).foregroundStyle(PhotosTokens.ink3).lineLimit(1)
+                                Text(PhotosFormat.dateline(d.from)).typeface(.label).foregroundStyle(Palette.label).lineLimit(1)
+                                Text([d.place, PhotosFormat.count(d.count, "photo")].compactMap { $0 }.joined(separator: " · ")).font(PhotosType.meta).foregroundStyle(Palette.label2).lineLimit(1)
                             }
                             .frame(width: 230, alignment: .leading)
                         }
@@ -115,7 +115,7 @@ struct PhotosHomeScreen: View {
         tiles.append(BrowseTile(title: t("ios.photos.all_folders", "All folders"), note: PhotosFormat.count(folders?.folders.count ?? 0, "folder"), symbol: "folder.fill", covers: [], route: .folder(path: "", name: t("ios.photos.folders", "Folders"))))
         return VStack(alignment: .leading, spacing: 12) {
             SectionHead(t("ios.photos.browse", "Browse"))
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 16) {
                 ForEach(tiles) { t in BrowseTileView(tile: t) }
             }
             .padding(.horizontal, Metrics.gutter)
@@ -131,7 +131,7 @@ struct PhotosHomeScreen: View {
                         NavigationLink(value: PhotosRoute.person(Person(id: p.person ?? 0, name: p.title == "Add a name" ? nil : p.title, hidden: false, count: p.count, face: p.face))) {
                             VStack(spacing: 6) {
                                 FaceCircle(face: p.face, size: 76)
-                                Text(p.title == "Add a name" ? t("ios.photos.add_a_name", "Add a name") : p.title).font(.system(size: 13, weight: .medium)).foregroundStyle(PhotosTokens.ink).lineLimit(1).frame(width: 84)
+                                Text(p.title == "Add a name" ? t("ios.photos.add_a_name", "Add a name") : p.title).font(.footnote.weight(.medium)).foregroundStyle(Palette.label).lineLimit(1).frame(width: 84)
                             }
                         }
                         .buttonStyle(.plain)
@@ -153,8 +153,8 @@ struct PhotosHomeScreen: View {
                         } label: {
                             VStack(alignment: .leading, spacing: 6) {
                                 CoverMosaic(covers: Array(p.covers.prefix(1))).frame(width: 150, height: 150)
-                                Text(p.name).font(.system(size: 14, weight: .semibold)).foregroundStyle(PhotosTokens.ink).lineLimit(1)
-                                Text(PhotosFormat.count(p.count, "photo")).font(PhotosType.meta).foregroundStyle(PhotosTokens.ink3)
+                                Text(p.name).typeface(.label).foregroundStyle(Palette.label).lineLimit(1)
+                                Text(PhotosFormat.count(p.count, "photo")).font(PhotosType.meta).foregroundStyle(Palette.label2)
                             }
                             .frame(width: 150, alignment: .leading)
                         }
@@ -169,8 +169,8 @@ struct PhotosHomeScreen: View {
 
 // MARK: hero
 
-/// Three rows of photos drifting in opposite directions at −6°, veiled, with the greeting and the
-/// search field on top (90 / 108 / 126 s loops; still under Reduce Motion).
+/// The top of Home: the date and how much is kept, the search field with its ideas, and photos from across the
+/// years drifting by in two rows (still under Reduce Motion).
 struct HomeHero: View {
     let marquee: [MemoryCover]
     @Environment(PhotosModel.self) private var model
@@ -182,87 +182,70 @@ struct HomeHero: View {
     static let quick = [t("ios.photos.chip.sunsets", "Sunsets"), t("ios.photos.chip.snow", "Snow"), t("ios.photos.chip.food", "Food"), t("ios.photos.chip.night", "Night"), t("ios.photos.chip.selfies", "Selfies"), t("ios.photos.chip.documents", "Documents")]
 
     var body: some View {
-        // the words set the size; the drifting photos sit behind and never widen the hero
-        VStack(spacing: 14) {
-            Text(PhotosFormat.greeting())
-                .font(PhotosType.greeting).tracking(-1.6)
-                .foregroundStyle(PhotosTokens.ink)
-                // a greeting that wraps ("Good / afternoon") centres each line, as the web's does
-                .multilineTextAlignment(.center)
+        VStack(alignment: .leading, spacing: 14) {
             Text(t("ios.photos.today_line", "{date} · {photos} and videos", ["date": Date().formatted(.dateTime.weekday(.wide).month(.wide).day().locale(I18n.locale)), "photos": PhotosFormat.count((model.status?.photos ?? 0) + (model.status?.videos ?? 0), "photo")]))
-                .font(.system(size: 14, weight: .medium)).foregroundStyle(PhotosTokens.ink2)
-                .multilineTextAlignment(.center)
+                .font(PhotosType.body).foregroundStyle(Brand.ink2)
             searchField
             FlowChips(chips: Self.quick) { q in searching = q }
+            if marquee.count >= 6 { drift }
         }
-        .padding(.horizontal, 18)
-        .padding(.vertical, 40)
-        .frame(maxWidth: .infinity, minHeight: 440)
-        .background {
-            ZStack {
-                if marquee.count >= 6 {
-                    TimelineView(.animation(minimumInterval: 1 / 30, paused: style.reducedMotion)) { ctx in
-                        let t = ctx.date.timeIntervalSinceReferenceDate
-                        VStack(spacing: 10) {
-                            ForEach(0..<3, id: \.self) { row in
-                                DriftRow(covers: rowCovers(row), period: [90, 108, 126][row], reverse: row == 1, time: style.reducedMotion ? 0 : t)
-                            }
-                        }
-                        .rotationEffect(.degrees(-6))
-                        .scaleEffect(1.25)
-                    }
-                    .allowsHitTesting(false)
-                }
-                // the veil keeps the words readable over any photo
-                RadialGradient(colors: [PhotosTokens.shell.opacity(0.92), PhotosTokens.shell.opacity(0.55)], center: .center, startRadius: 40, endRadius: 360)
-            }
-        }
-        .clipShape(RoundedRectangle(cornerRadius: 30, style: .continuous))
-        .padding(.horizontal, 10)
+        .padding(.horizontal, Metrics.gutter)
         .task(id: style.reducedMotion) {
-            guard !style.reducedMotion else { return }
+            guard !style.reducedMotion, !OwnWingMotion.still else { return }
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(3.2))
                 withAnimation(.easeOut(duration: 0.5)) { idea = (idea + 1) % Self.ideas.count }
             }
         }
-        .navigationDestination(item: $searching) { q in SearchScreen(initial: q) }
+        .navigationDestination(item: $searching) { q in SearchScreen(initial: q).roomPage() }
+    }
+
+    var drift: some View {
+        let still = style.reducedMotion || OwnWingMotion.still
+        return TimelineView(.animation(minimumInterval: 1 / 30, paused: still)) { ctx in
+            VStack(spacing: 8) {
+                ForEach(0..<2, id: \.self) { row in
+                    DriftRow(covers: rowCovers(row), period: [90, 108][row], reverse: row == 1, time: still ? 0 : ctx.date.timeIntervalSinceReferenceDate)
+                }
+            }
+        }
+        .frame(height: 176)
+        .clipShape(RoundedRectangle(cornerRadius: Metrics.cardRadius))
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 
     var searchField: some View {
         HStack(spacing: 10) {
-            Image(systemName: "magnifyingglass").foregroundStyle(PhotosTokens.ink3)
+            Image(systemName: "magnifyingglass").foregroundStyle(Palette.label2)
             ZStack(alignment: .leading) {
                 if query.isEmpty {
                     Text(t("ios.photos.search_for", "Search for “{idea}”", ["idea": Self.ideas[idea]]))
-                        .foregroundStyle(PhotosTokens.ink3)
+                        .foregroundStyle(Palette.label2)
                         .lineLimit(1)
                         .id(idea)
                         .transition(.asymmetric(insertion: .opacity.combined(with: .offset(y: 8)), removal: .opacity))
                         .allowsHitTesting(false)
                 }
                 TextField("", text: $query).submitLabel(.search).onSubmit { if !query.isEmpty { searching = query } }
+                    .accessibilityLabel(t("ios.photos.search", "Search"))
             }
-            Button {
-                if !query.isEmpty { searching = query }
-            } label: {
-                Image(systemName: "arrow.forward").font(.system(size: 14, weight: .bold))
-                    .frame(width: 36, height: 36)
-                    .foregroundStyle(PhotosTokens.primaryInk)
-                    .background(PhotosTokens.primary, in: Circle())
+            if !query.isEmpty {
+                Button { searching = query } label: {
+                    Image(systemName: "arrow.forward").font(.system(size: 14, weight: .bold))
+                        .frame(width: 36, height: 36)
+                        .foregroundStyle(style.room.on)
+                        .background(style.room.paint, in: Circle())
+                }
+                .accessibilityLabel(t("ios.photos.search", "Search"))
             }
-            .opacity(query.isEmpty ? 0.35 : 1)
         }
-        .font(.system(size: 16))
         .textFieldStyle(.plain)
-        .padding(.leading, 16).padding(.trailing, 6)
-        .frame(height: 52)
-        .glassEffect(.regular.interactive(), in: Capsule())
-        .frame(maxWidth: .infinity)
+        .searchWell()
     }
 
     func rowCovers(_ row: Int) -> [MemoryCover] {
-        let per = max(1, marquee.count / 3)
+        let per = max(1, marquee.count / 2)
         let slice = Array(marquee.dropFirst(row * per).prefix(per))
         return slice + slice // seamless loop
     }
@@ -276,18 +259,20 @@ struct DriftRow: View {
     @Environment(PhotosModel.self) private var model
 
     var body: some View {
-        let tileW: CGFloat = 132, gap: CGFloat = 10
+        let tileW: CGFloat = 112, gap: CGFloat = 8
         let total = CGFloat(covers.count / 2) * (tileW + gap)
         let phase = CGFloat((time.truncatingRemainder(dividingBy: period)) / period) * total
-        HStack(spacing: gap) {
-            ForEach(Array(covers.enumerated()), id: \.offset) { _, c in
-                RemoteImage(model.thumb(c.key, .medium), headers: model.headers, maxPixel: 400, placeholder: Color(hex: c.color ?? 0x888888))
-                    .frame(width: tileW, height: 98)
-                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        Color.clear.overlay(alignment: .leading) {
+            HStack(spacing: gap) {
+                ForEach(Array(covers.enumerated()), id: \.offset) { _, c in
+                    RemoteImage(model.thumb(c.key, .medium), headers: model.headers, maxPixel: 400, placeholder: Color(hex: c.color ?? 0x888888))
+                        .frame(width: tileW, height: 84)
+                        .clipShape(RoundedRectangle(cornerRadius: Metrics.photoRadius))
+                }
             }
+            .fixedSize()
+            .offset(x: reverse ? phase - total : -phase)
         }
-        .offset(x: reverse ? phase - total : -phase)
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
@@ -304,8 +289,8 @@ struct FlowChips: View {
 
 struct FlowLayout: Layout {
     var spacing: CGFloat = 8
-    /// centre each row (Home's chips) or start it at the left (Search)
-    var center = true
+    /// centre each row, or start it at the left
+    var center = false
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let rows = arrange(proposal.width ?? 320, subviews)
         return CGSize(width: proposal.width ?? 320, height: rows.last.map { $0.y + $0.h } ?? 0)
@@ -353,8 +338,8 @@ struct CoverMosaic: View {
                 }
             }
         }
-        .background(PhotosTokens.tileEmpty)
-        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .background(Brand.well)
+        .clipShape(RoundedRectangle(cornerRadius: Metrics.cardRadius))
     }
     func cell(_ c: MemoryCover) -> some View {
         RemoteImage(model.thumb(c.key, .large), headers: model.headers, maxPixel: 720, placeholder: Color(hex: c.color ?? 0x999999))
@@ -366,7 +351,7 @@ struct FaceCircle: View {
     var size: CGFloat = 64
     @Environment(PhotosModel.self) private var model
     var body: some View {
-        RemoteImage(face.flatMap { model.face($0) }, headers: model.headers, maxPixel: 256, placeholder: PhotosTokens.tileEmpty)
+        RemoteImage(face.flatMap { model.face($0) }, headers: model.headers, maxPixel: 256, placeholder: Brand.well)
             .frame(width: size, height: size)
             .clipShape(Circle())
     }
@@ -386,6 +371,7 @@ struct BrowseTile: Identifiable {
 struct BrowseTileView: View {
     let tile: BrowseTile
     @Environment(PhotosModel.self) private var model
+    @Environment(\.photos) private var style
     var body: some View {
         NavigationLink {
             switch (tile.recent, tile.route) {
@@ -394,27 +380,24 @@ struct BrowseTileView: View {
             default: RouteView(route: tile.route)
             }
         } label: {
-            ZStack(alignment: .bottomLeading) {
-                Group {
-                    if let face = tile.faces.first { RemoteImage(model.face(face), headers: model.headers, maxPixel: 400, placeholder: PhotosTokens.tileEmpty) }
+            VStack(alignment: .leading, spacing: 8) {
+                ZStack {
+                    if let face = tile.faces.first { RemoteImage(model.face(face), headers: model.headers, maxPixel: 400, placeholder: Brand.well) }
                     else if let c = tile.covers.first { RemoteImage(model.thumb(c.key, .large), headers: model.headers, maxPixel: 600, placeholder: Color(hex: c.color ?? 0x999999)) }
-                    else { PhotosTokens.surface2 }
+                    else {
+                        style.room.soft
+                        Image(systemName: tile.symbol).font(.system(size: 30, weight: .medium)).foregroundStyle(style.room.text)
+                    }
                 }
-                .frame(height: 132)
-                LinearGradient(colors: [.clear, .black.opacity(0.55)], startPoint: .center, endPoint: .bottom)
-                VStack(alignment: .leading, spacing: 2) {
-                    Image(systemName: tile.symbol).font(.system(size: 13, weight: .semibold))
-                        .frame(width: 28, height: 28).foregroundStyle(PhotosTokens.Dark.bg)  // dark on the white disc in both appearances
-                        .background(.white, in: Circle())
-                        .padding(.bottom, 6)
-                    Text(tile.title).font(.system(size: 15, weight: .semibold)).lineLimit(1)
-                    Text(tile.note).font(.system(size: 12)).opacity(0.85).lineLimit(1)
+                .frame(height: 112)
+                .clipShape(RoundedRectangle(cornerRadius: Metrics.cardRadius))
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(tile.title).typeface(.label).foregroundStyle(Palette.label).lineLimit(1)
+                    Text(tile.note).font(PhotosType.meta).foregroundStyle(Palette.label2).lineLimit(1)
                 }
-                .foregroundStyle(.white)
-                .padding(12)
             }
-            .frame(height: 132)
-            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
     }

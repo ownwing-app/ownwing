@@ -53,7 +53,7 @@
     "scripts/demo-data.mjs"
   ],
   "generated": {
-    "digest": "8bf3ef9105212e074a54eca1470723f8d82cbdd4957339e5b591b72b5d8afb4a",
+    "digest": "05580fc954ea6a415c6bc3754b82ec36972a735c9403e5d0645caae7c2e272bb",
     "feature": {
       "light": "store/feature-light.webp",
       "dark": "store/feature-dark.webp"

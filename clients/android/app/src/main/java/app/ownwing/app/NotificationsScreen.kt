@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -24,20 +26,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
@@ -83,26 +81,28 @@ import app.ownwing.core.clearNotifications
 import app.ownwing.core.markNotificationsRead
 import app.ownwing.core.notifications
 import app.ownwing.core.t
+import app.ownwing.ui.AppMark
 import app.ownwing.ui.ConfirmDialog
+import app.ownwing.ui.DropdownMenu
 import app.ownwing.ui.EmptyState
-import app.ownwing.ui.ExtensionMark
 import app.ownwing.ui.LoadingState
 import app.ownwing.ui.LocalAccountHost
 import app.ownwing.ui.ModuleMark
-import app.ownwing.ui.MonogramMark
-import app.ownwing.ui.OwnWingMark
 import app.ownwing.ui.OwnWingRefresh
+import app.ownwing.ui.OwnWingTileMark
+import app.ownwing.ui.RoomScaffold
 import app.ownwing.ui.RootTopBar
+import app.ownwing.ui.room
 import app.ownwing.ui.segmentShape
 import app.ownwing.ui.symbols.Sym
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 
 // The inbox and each app's Notifications place, one screen (the design's references/notifications.md § The list):
 // a large top app bar with the overflow (Mark all as read, Clear all), the alerts banner, the rows by day (and by app
@@ -161,25 +161,25 @@ fun NotificationMark(app: AppModel?, id: String, name: String, color: String?, s
     val m = ModuleID.of(id)
     when {
         m != null -> ModuleMark(m, size)
-        id == OWNWING_APP -> OwnWingMark(size)
+        id == OWNWING_APP -> OwnWingTileMark(size)
         else -> {
             val e = app?.directory?.firstOrNull { it.id == id }
-            if (e != null) ExtensionMark(e.name, e.color ?: color, e.mark, size) else MonogramMark(name, color, size)
+            AppMark(e?.name ?: name, e?.color ?: color, e?.mark, size)
         }
     }
 }
 
 /**
- * The bell: `Notifications` with the unread [count] as a badge (the accent, `99+` above 99, none at 0); read aloud as
+ * The bell: `Notifications` with the unread [count] as a badge (ink on the paint, `99+` above 99, none at 0); read aloud as
  * `Notifications, {count} unread`.
  */
 @Composable
 fun NotificationsBellButton(count: Int, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val c = MaterialTheme.colorScheme
+    val room = MaterialTheme.room
     val badge = NotificationsRules.badge(count)
     val label = if (count > 0) t("android.notifications.bell_unread", "Notifications, {count} unread", mapOf("count" to count)) else t("android.notifications.title", "Notifications")
     IconButton(onClick, modifier.testTag("notifications.bell").semantics { contentDescription = label }) {
-        BadgedBox(badge = { if (badge != null) Badge(containerColor = c.primary, contentColor = c.onPrimary) { Text(badge) } }) {
+        BadgedBox(badge = { if (badge != null) Badge(containerColor = room.ink, contentColor = room.onInk) { Text(badge) } }) {
             Icon(Sym.Notifications, null)
         }
     }
@@ -199,14 +199,13 @@ fun NotificationsContent(ui: NotificationsUi, act: NotificationsActions, onBack:
     val scroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     var menu by remember { mutableStateOf(false) }
     var confirm by remember { mutableStateOf(false) }
-    Scaffold(
+    RoomScaffold(
         modifier = modifier.nestedScroll(scroll.nestedScrollConnection).testTag("notifications"),
-        containerColor = c.surface,
         contentWindowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal),
         topBar = {
             RootTopBar(
                 t("android.notifications.title", "Notifications"), scrollBehavior = scroll,
-                navigationIcon = { if (onBack != null) IconButton(onBack) { Icon(Sym.ArrowBack, t("android.bars.back", "Back")) } },
+                navigationIcon = onBack?.let { back -> { IconButton(back) { Icon(Sym.ArrowBack, t("android.bars.back", "Back")) } } },
                 actions = {
                     if (!ui.isEmpty) Box {
                         IconButton({ menu = true }, Modifier.testTag("notifications.more")) { Icon(Sym.MoreVert, t("android.notifications.more_options", "More options")) }
@@ -228,22 +227,22 @@ fun NotificationsContent(ui: NotificationsUi, act: NotificationsActions, onBack:
     ) { pad ->
         OwnWingRefresh(ui.refreshing, act.refresh, Modifier.fillMaxSize().padding(pad)) {
             val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-            LazyColumn(Modifier.fillMaxSize().testTag("notifications.list"), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = bottom + 24.dp)) {
+            if (ui.isEmpty && !ui.loading && ui.error == null) Column(Modifier.fillMaxSize()) {
+                if (ui.banner) Box(Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp)) { AlertsBanner(act.turnOn, act.notNow) }
+                EmptyState(
+                    t("android.notifications.empty", "No notifications"),
+                    t("android.notifications.empty_text", "When your apps have something to tell you, it shows up here."),
+                    Modifier.weight(1f),
+                )
+            } else LazyColumn(Modifier.fillMaxSize().testTag("notifications.list"), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = bottom + 24.dp)) {
                 if (ui.banner) item(key = "banner") { AlertsBanner(act.turnOn, act.notNow) }
                 if (ui.error != null && ui.isEmpty) item(key = "error") { app.ownwing.ui.ErrorBanner(ui.error, Modifier.padding(vertical = 8.dp)) }
-                if (ui.isEmpty) item(key = "empty") {
-                    if (ui.loading) LoadingState(Modifier.padding(top = 48.dp))
-                    else if (ui.error == null) EmptyState(
-                        Sym.Notifications, t("android.notifications.empty", "No notifications"),
-                        t("android.notifications.empty_text", "When your apps have something to tell you, it shows up here."),
-                        Modifier.padding(top = 48.dp),
-                    )
-                }
-                for (d in ui.days) {
+                if (ui.isEmpty && ui.loading) item(key = "loading") { LoadingState(Modifier.padding(top = 48.dp)) }
+                ui.days.forEachIndexed { di, d ->
                     item(key = "day-${d.key}") {
                         Text(
-                            d.title, style = MaterialTheme.typography.titleSmall, color = c.primary,
-                            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp).semantics { heading() },
+                            d.title, style = MaterialTheme.typography.titleSmall, color = c.onSurfaceVariant,
+                            modifier = Modifier.fillMaxWidth().padding(top = if (di == 0) 0.dp else 16.dp, bottom = 8.dp).semantics { heading() },
                         )
                     }
                     d.groups.forEachIndexed { gi, g ->
@@ -277,13 +276,13 @@ fun NotificationsContent(ui: NotificationsUi, act: NotificationsActions, onBack:
 private fun AlertsBanner(turnOn: () -> Unit, notNow: () -> Unit) {
     val c = MaterialTheme.colorScheme
     Row(
-        Modifier.fillMaxWidth().padding(bottom = 8.dp).clip(MaterialTheme.shapes.largeIncreased).background(c.secondaryContainer)
+        Modifier.fillMaxWidth().padding(bottom = 8.dp).clip(MaterialTheme.shapes.largeIncreased).background(c.primaryContainer)
             .padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 8.dp).testTag("notifications.banner"),
         verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Icon(Sym.Notifications, null, tint = c.onSecondaryContainer, modifier = Modifier.padding(top = 2.dp))
+        Icon(Sym.Notifications, null, tint = c.onPrimaryContainer, modifier = Modifier.padding(top = 2.dp))
         Column(Modifier.weight(1f)) {
-            Text(t("android.notifications.banner", "Get alerts on this phone?"), style = MaterialTheme.typography.titleSmall, color = c.onSecondaryContainer, modifier = Modifier.padding(top = 4.dp, end = 8.dp))
+            Text(t("android.notifications.banner", "Get alerts on this phone?"), style = MaterialTheme.typography.titleSmall, color = c.onPrimaryContainer, modifier = Modifier.padding(top = 4.dp, end = 8.dp))
             Row(Modifier.align(Alignment.End).padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 TextButton(notNow) { Text(t("android.notifications.not_now", "Not now")) }
                 TextButton(turnOn) { Text(t("android.notifications.turn_on", "Turn on")) }
@@ -296,7 +295,7 @@ private fun AlertsBanner(turnOn: () -> Unit, notNow: () -> Unit) {
 @Composable
 private fun AppHeading(name: String, mark: @Composable (Dp) -> Unit, top: Dp) {
     Row(
-        Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = top, bottom = 8.dp).semantics(mergeDescendants = true) { heading() },
+        Modifier.fillMaxWidth().padding(top = top, bottom = 8.dp).semantics(mergeDescendants = true) { heading() },
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         mark(20.dp)
@@ -374,7 +373,7 @@ private fun NotificationRow(r: NotificationRowUi, shape: Shape, act: Notificatio
                     Text(body, style = MaterialTheme.typography.bodyMedium.merge(TextStyle(fontSize = 15.sp, lineHeight = 20.sp)), color = c.onSurfaceVariant, maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp))
                 }
                 if (n.actions.isNotEmpty()) FlowRow(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    for (a in n.actions.take(3)) OutlinedButton(
+                    for (a in n.actions.take(3)) FilledTonalButton(
                         { act.action(n, a) }, Modifier.heightIn(min = 32.dp), contentPadding = ButtonDefaults.ExtraSmallContentPadding,
                     ) { Text(a.title, style = MaterialTheme.typography.labelLarge) }
                 }

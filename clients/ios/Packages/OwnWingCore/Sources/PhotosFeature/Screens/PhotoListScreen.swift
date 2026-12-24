@@ -58,13 +58,13 @@ struct PhotoListScreen<Head: View>: View {
                                   onLayout: { gridLayout = $0 }) { i in
                             if let onOpen { onOpen(list[i].id) } else { viewerHost.open(list, i, zoom: zoom) }
                         }
-                        .padding(.horizontal, gridView.wrappedValue == .list ? 0 : 3)
+                        .padding(.horizontal, gridView.wrappedValue == .list ? 0 : Metrics.gutter)
                         .onGeometryChange(for: CGFloat.self) { $0.frame(in: .scrollView).minY } action: { gridTop = $0 }
                     }
                 } else if let e = items.error {
                     ErrorBanner(e) { Task { await load() } }.padding(.horizontal, Metrics.gutter)
                 } else {
-                    VStack(spacing: 3) { ForEach(0..<4, id: \.self) { _ in Skeleton(height: 148, radius: PhotosTokens.rTile) } }.padding(.horizontal, 3)
+                    VStack(spacing: 3) { ForEach(0..<4, id: \.self) { _ in Skeleton(height: 148, radius: Metrics.photoRadius) } }.padding(.horizontal, Metrics.gutter)
                 }
             }
             .padding(.bottom, selecting ? 140 : 100)
@@ -78,8 +78,6 @@ struct PhotoListScreen<Head: View>: View {
             lastScroll = Date()
         }
         .scrollIndicators(.hidden)
-        // the bars float over the photos: content fades under them instead of being cut
-        .scrollEdgeEffectStyle(.soft, for: [.top, .bottom])
         .overlay(alignment: .trailing) {
             if scroll.content > scroll.container * 3, let list = items.value, !list.isEmpty {
                 TimelineView(.periodic(from: .now, by: 0.5)) { ctx in
@@ -90,13 +88,12 @@ struct PhotoListScreen<Head: View>: View {
                 .padding(.top, 8).padding(.bottom, selecting ? 150 : 90)
             }
         }
+        .names(page: title ?? "")
         .photosPage()
-        .navigationTitle(title ?? "")
-        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if selecting {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button(t("ios.photos.done", "Done")) { withAnimation(style.spring) { selecting = false; selection.removeAll() } }.fontWeight(.semibold)
+                RoomTool {
+                    Button(t("ios.photos.done", "Done")) { withAnimation(style.spring) { selecting = false; selection.removeAll() } }.typeface(.label)
                 }
             }
         }
@@ -109,7 +106,7 @@ struct PhotoListScreen<Head: View>: View {
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
-        .toolbar(selecting ? .hidden : .automatic, for: .tabBar)
+        .hidesRoomBar(selecting)
         .task(id: model.generation) { await load() }
         .refreshable { await load(force: true) }
     }
@@ -167,7 +164,7 @@ struct ViewBar: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            Text(PhotosFormat.count(count, "item")).font(PhotosType.meta).foregroundStyle(PhotosTokens.ink2)
+            Text(PhotosFormat.count(count, "item")).font(PhotosType.meta).foregroundStyle(Brand.ink2)
             Spacer()
             if view.family == .grid || view.family == .squares {
                 HStack(spacing: 0) {
@@ -177,8 +174,8 @@ struct ViewBar: View {
                         .disabled(view.bigger == view)
                 }
                 .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(PhotosTokens.ink)
-                .background(PhotosTokens.surface, in: Capsule())
+                .foregroundStyle(Palette.label)
+                .background(Brand.well, in: Capsule())
             }
             HStack(spacing: 2) {
                 ForEach(GridView.Family.allCases) { f in
@@ -188,14 +185,14 @@ struct ViewBar: View {
                         Image(systemName: f.symbol)
                             .font(.system(size: 14, weight: .semibold))
                             .frame(width: 40, height: 34)
-                            .foregroundStyle(view.family == f ? PhotosTokens.primaryInk : PhotosTokens.ink2)
-                            .background { if view.family == f { Capsule().fill(PhotosTokens.primary) } }
+                            .foregroundStyle(view.family == f ? style.room.on : Brand.ink2)
+                            .background { if view.family == f { Capsule().fill(style.room.paint) } }
                     }
                     .accessibilityLabel(t("ios.photos.view_label", "{label}: {note}", ["label": f.label, "note": f.note]))
                 }
             }
             .padding(3)
-            .background(PhotosTokens.surface, in: Capsule())
+            .background(Brand.well, in: Capsule())
         }
         .padding(.horizontal, Metrics.gutter)
         .buttonStyle(.plain)

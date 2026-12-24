@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { startRegistration } from "@simplewebauthn/browser";
-import { ago, call, deviceKind, deviceName, deviceSecurity, kindLabel, kindName, kindUnlock, unlockEnglish, unlockMethod, type AuditEvent, type Browser, type Device, type Kind, type Passkey } from "./api";
+import { ago, call, deviceKind, deviceName, deviceSecurity, initials, kindLabel, kindName, kindUnlock, unlockEnglish, unlockMethod, type AuditEvent, type Browser, type Device, type Kind, type Passkey } from "./api";
 import { describe } from "./Activity";
 import { deviceGlyph, Glyph, unlockGlyph } from "./marks";
 import { navigate } from "./router";
 import type { PaneProps } from "./Settings";
-import { Avatar, Chip, FieldRow, Group, NavBar, QR, Row, Sheet, Spinner, Toggle, signOut, useApi, useConfirm } from "./ui";
+import { Chip, EmptyState, FieldRow, Group, NavBar, QR, Row, Sheet, Spinner, Toggle, signOut, useApi, useConfirm } from "./ui";
 import { getTheme, setTheme, type Theme } from "./theme";
 import { LanguageGroup } from "./i18n/LanguageSetting";
 import { AppPasswordsRow } from "./AppPasswords";
@@ -38,27 +38,26 @@ export function Profile({ me }: PaneProps) {
   const how = me.amr === "passkey" ? method : t("account.your_passcode", "your passcode");
   return (
     <>
-      <NavBar title={<span className="sr">{t("account.title", "Your account")}</span>} />
-      <header className="hero">
-        <Avatar name={user.name} seed={user.sub} size={84} />
-        <h1 className="title-2">{user.name}</h1>
-        <p className="footnote"><bdi>@{user.username}</bdi> · {kindLabel(user.kind)}{user.sub === "owner" ? <> · {t("account.owner", "owner")}</> : null}</p>
-      </header>
+      <NavBar
+        art={<span className="avatar art" aria-hidden>{initials(user.name || user.username)}</span>}
+        title={user.name}
+        sub={<><bdi>@{user.username}</bdi> · {kindLabel(user.kind)}{user.sub === "owner" ? <> · {t("account.owner", "owner")}</> : null}</>}
+      />
       <Group foot={t("account.foot", "Your name and username are set by your OwnWing admin. Your username is what you type with your passcode on a new device.")}>
         <Row title={t("account.name", "Name")} value={user.name} />
         <Row title={t("account.username", "Username")} value={<bdi dir="ltr">@{user.username}</bdi>} />
         <Row title={t("account.kind", "Account")} value={kindLabel(user.kind)} />
       </Group>
       <Group>
-        <Row icon={<Chip glyph="lock" color="green" />} title={t("settings.security", "Sign-in & security")} sub={t("account.signed_in_with", "Signed in with {how}{time, select, none {} other { at {time}}}", { how, time: at(me.authTime) ?? "none" })} href="/security" />
-        <Row icon={<Chip glyph="laptop" color="gray" />} title={t("devices.title", "Devices and sessions")} value={count === null ? undefined : tr().number(count)} href="/security/devices" />
+        <Row icon={<Chip glyph="lock" />} title={t("settings.security", "Sign-in & security")} sub={t("account.signed_in_with", "Signed in with {how}{time, select, none {} other { at {time}}}", { how, time: at(me.authTime) ?? "none" })} href="/security" />
+        <Row icon={<Chip glyph="laptop" />} title={t("devices.title", "Devices and sessions")} value={count === null ? undefined : tr().number(count)} href="/security/devices" />
       </Group>
       <YourStorage />
       {act && act.events.length > 0 && (
         <Group head={t("account.recent", "Recent activity")}>
           {act.events.map((e, i) => {
             const d = describe(e, {}, user.sub, t("activity.an_admin", "An admin"));
-            return <Row key={i} icon={<span className={`dot ${d.tone}`} style={{ margin: "0 4px" }} />} title={d.text} sub={e.ip ? t("activity.from_ip", "from {ip}", { ip: e.ip }) : undefined} value={<span className="caption">{ago(e.at)}</span>} />;
+            return <Row key={i} icon={<span className={`dot ${d.tone}`} />} title={d.text} sub={e.ip ? t("activity.from_ip", "from {ip}", { ip: e.ip }) : undefined} value={<span className="caption">{ago(e.at)}</span>} />;
           })}
         </Group>
       )}
@@ -132,10 +131,10 @@ export function Security({ me, reload }: PaneProps) {
     <>
       <NavBar title={t("settings.security", "Sign-in & security")} />
       <Group head={t("passcode.head", "Passcode")} foot={child ? t("passcode.foot.child", "Your OwnWing admin looks after your passcode.") : t("passcode.foot", "For a new device, and to add a passkey. A short sentence is easy to remember.")}>
-        <Row icon={<Chip glyph="asterisk" color="gray" />} title={t("passcode.change", "Change passcode")} value={child ? t("passcode.managed", "Managed by your admin") : undefined} onClick={child ? undefined : () => setSheet("passcode")} chevron={!child} />
+        <Row icon={<Chip glyph="asterisk" />} title={t("passcode.change", "Change passcode")} value={child ? t("passcode.managed", "Managed by your admin") : undefined} onClick={child ? undefined : () => setSheet("passcode")} chevron={!child} />
       </Group>
       <Group head={t("totp.head", "Two-step codes")} foot={me.mfa ? t("totp.foot.on", "On: a passcode sign-in also asks for the 6-digit code from your authenticator app.") : t("totp.foot.off", "With it on, a passcode alone can't sign anyone in as you.")}>
-        <Row icon={<Chip glyph="shield" color="blue" />} title={t("totp.head", "Two-step codes")} trailing={<Toggle label={t("totp.head", "Two-step codes")} checked={!!me.mfa} disabled={!!me.mfa && child} onChange={twoStep} />} />
+        <Row icon={<Chip glyph="shield" />} title={t("totp.head", "Two-step codes")} trailing={<Toggle label={t("totp.head", "Two-step codes")} checked={!!me.mfa} disabled={!!me.mfa && child} onChange={twoStep} />} />
       </Group>
       <Group
         head={t("passkeys.head", "Passkeys")}
@@ -146,18 +145,18 @@ export function Security({ me, reload }: PaneProps) {
         {keys.data?.passkeys.map((p) => (
           <Row
             key={p.id}
-            icon={<Chip glyph={unlockGlyph(unlockEnglish(p.device))} color="green" />}
+            icon={<Chip glyph={unlockGlyph(unlockEnglish(p.device))} />}
             title={passkeyTitle(p)}
             sub={t("passkey.made", "{generic, select, yes {Made on a device {date}} other {Made on the {device} {date}}}{synced, select, yes { · syncs} other {}}", { generic: p.device === "other" ? "yes" : "no", device: kindName(p.device), date: when(p.createdAt), synced: p.synced ? "yes" : "no" })}
             href={`/security/passkeys/${encodeURIComponent(p.id)}`}
           />
         ))}
         {keys.data?.canAdd && (
-          <Row tone="action" icon={<span className="chip" style={{ background: "none", color: "var(--accent)" }}>{adding ? <Spinner /> : <Glyph kind="plus" size={22} weight={2.2} />}</span>} title={t("passkeys.add", "Add {method} on this {device}", { method, device: deviceName() })} onClick={addPasskey} disabled={adding} />
+          <Row tone="action" icon={<span className="icon-chip">{adding ? <Spinner /> : <Glyph kind="plus" size={22} weight={2.2} />}</span>} title={t("passkeys.add", "Add {method} on this {device}", { method, device: deviceName() })} onClick={addPasskey} disabled={adding} />
         )}
       </Group>
       <Group foot={t("devices.foot", "Each browser, each iPhone, iPad or Android phone with the OwnWing app, and each computer with OwnWing Drive that is signed in as you.")}>
-        <Row icon={<Chip glyph="laptop" color="gray" />} title={t("devices.title", "Devices and sessions")} value={count === null ? undefined : tr().number(count)} href="/security/devices" />
+        <Row icon={<Chip glyph="laptop" />} title={t("devices.title", "Devices and sessions")} value={count === null ? undefined : tr().number(count)} href="/security/devices" />
       </Group>
       <Group foot={t("apppw.row.foot", "For the iPhone's and the Mac's own Calendar, Reminders and Contacts, and other apps that ask for a password.")}>
         <AppPasswordsRow />
@@ -165,7 +164,7 @@ export function Security({ me, reload }: PaneProps) {
       <Group foot={t("agents.row.foot", "Coding agents such as Claude Code that use your apps through OwnWing's MCP server.")}>
         <AgentsRow />
       </Group>
-      {error && <p className="message error" role="alert" style={{ marginTop: 16 }}>{error}</p>}
+      {error && <p className="message error" role="alert">{error}</p>}
       {sheet === "passcode" && <PasscodeSheet onClose={() => setSheet(null)} />}
       {sheet === "totp" && <TotpSheet onClose={() => setSheet(null)} onDone={() => { setSheet(null); void reload(); }} />}
       {dialog}
@@ -181,7 +180,7 @@ export function PasskeyDetail({ me, id }: PaneProps & { id: string }) {
   const p = data?.passkeys.find((x) => x.id === id);
   useTitle(p ? passkeyTitle(p) : t("passkey.one", "Passkey"));
   if (!data) return <NavBar back={security()} title={<Spinner />} />;
-  if (!p) return (<><NavBar back={security()} title={t("passkey.one", "Passkey")} /><Group><li><div className="row empty">{t("passkey.gone", "This passkey is gone.")}</div></li></Group></>);
+  if (!p) return (<><NavBar back={security()} title={t("passkey.one", "Passkey")} /><EmptyState bird="owen-think" title={t("passkey.gone", "This passkey is gone.")} /></>);
   async function remove() {
     if (!(await confirm({ title: t("passkey.remove.title", "Remove this passkey?"), message: t("passkey.remove.message", "{unlock} won't sign you in to OwnWing with it any more.", { unlock: kindUnlock(p!.device) }), confirm: t("ui.remove", "Remove"), destructive: true }))) return;
     const r = await call<{ signedOut?: boolean }>("DELETE", "/api/passkeys", { id });
@@ -200,7 +199,7 @@ export function PasskeyDetail({ me, id }: PaneProps & { id: string }) {
       </Group>
       <Group head={t("passkey.signs_in_on", "Signs in on")} foot={p.synced ? t("passkey.foot.synced", "It syncs to your other Apple devices by itself.") : t("passkey.foot.local", "It stays on the device it was made on.")}>
         {passkeyDevices(p).map((u) => (
-          <Row key={u.device} icon={<Chip glyph={deviceGlyph(u.device)} color="gray" />} title={kindName(u.device)} value={u.lastUsedAt ? ago(u.lastUsedAt) : t("devices.not_used", "Not used yet")} />
+          <Row key={u.device} icon={<Chip glyph={deviceGlyph(u.device)} />} title={kindName(u.device)} value={u.lastUsedAt ? ago(u.lastUsedAt) : t("devices.not_used", "Not used yet")} />
         ))}
       </Group>
       {me.user!.kind !== "child" && (
@@ -250,7 +249,7 @@ function signedIn(devices: Device[], browsers: Browser[], current: string | null
 const deviceRow = (d: Signed) => (
   <Row
     key={d.id}
-    icon={<Chip glyph={deviceGlyph(d.kind)} color={d.current ? "blue" : d.app ? "indigo" : "gray"} />}
+    icon={<Chip glyph={deviceGlyph(d.kind)} />}
     title={d.title}
     sub={d.secure ?? d.detail ?? undefined}
     value={<span className="caption">{d.current ? t("time.now.cap", "Now") : d.lastUsedAt ? ago(d.lastUsedAt) : t("devices.not_used", "Not used yet")}</span>}
@@ -305,7 +304,7 @@ export function DeviceDetail({ me, id }: PaneProps & { id: string }) {
   const d = data ? signedIn(data.devices, data.browsers ?? [], data.current ?? null).find((x) => x.id === id) : undefined;
   useTitle(d?.title ?? t("device.one", "Device"));
   if (!data) return <NavBar back={back} title={<Spinner />} />;
-  if (!d) return (<><NavBar back={back} title={t("device.one", "Device")} /><Group><li><div className="row empty">{t("device.gone", "It isn't signed in any more.")}</div></li></Group></>);
+  if (!d) return (<><NavBar back={back} title={t("device.one", "Device")} /><EmptyState bird="owen-think" title={t("device.gone", "It isn't signed in any more.")} /></>);
   async function out() {
     const ok = await confirm({
       title: d!.current ? t("device.signout.this.title", "Sign out of this browser?") : t("device.signout.title", "Sign out {title}?", { title: d!.title }),
@@ -322,11 +321,7 @@ export function DeviceDetail({ me, id }: PaneProps & { id: string }) {
   }
   return (
     <>
-      <NavBar back={back} title={d.title} />
-      <header className="hero" style={{ paddingTop: 0 }}>
-        <Chip glyph={deviceGlyph(d.kind)} color={d.current ? "blue" : d.app ? "indigo" : "gray"} big />
-        <p className="footnote">{d.badge}</p>
-      </header>
+      <NavBar back={back} title={d.title} sub={d.badge} />
       <Group>
         {d.how && <Row title={t("device.signed_in_with.row", "Signed in with")} value={d.how} />}
         {d.secure && <Row title={t("device.security", "Security")} sub={d.secure} />}
@@ -426,15 +421,13 @@ const looks = (): { id: Theme; label: string }[] => [
   { id: "light", label: t("general.look.light", "Light") },
   { id: "dark", label: t("general.look.dark", "Dark") },
 ];
-const shade = { light: ["#E5E4E7", "#FDFDFE", "#D5D4D8"], dark: ["#0B0A0D", "#1C1B1F", "#38373C"] };
+const shade = { light: ["#3667F6", "#FFFFFF", "#D9E0F5"], dark: ["#2347D9", "#151A3D", "#2C3365"] };
 
-/** One little screen per look: Automatic is half light, half dark. */
+/** One little room per look: Automatic is half light, half dark. */
 function LookScreen({ id }: { id: Theme }) {
   const half = (s: string[]) => (
     <span style={{ background: s[0] }}>
-      <i style={{ background: "#1068F0", width: "70%" }} />
-      <i style={{ background: s[1] }} />
-      <i style={{ background: s[2], width: "80%" }} />
+      <b style={{ background: s[1] }}><i style={{ background: s[2] }} /><i style={{ background: s[2] }} /></b>
     </span>
   );
   const a = id === "dark" ? shade.dark : shade.light;

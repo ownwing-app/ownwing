@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -15,11 +14,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -44,8 +39,12 @@ import app.ownwing.notes.NotesGrantee
 import app.ownwing.notes.NotesRules
 import app.ownwing.notes.NotesSummary
 import app.ownwing.notes.NotesVersion
+import app.ownwing.ui.AlertDialog
 import app.ownwing.ui.Avatar
+import app.ownwing.ui.Button
+import app.ownwing.ui.DropdownMenu
 import app.ownwing.ui.ErrorBanner
+import app.ownwing.ui.FilterChip
 import app.ownwing.ui.IconTile
 import app.ownwing.ui.LoadingState
 import app.ownwing.ui.OwnWingGroup
@@ -135,7 +134,7 @@ private fun NotesShareSheet(ctl: NotesController, s: NotesSheet.Share, close: ()
                     val person = shares.people.firstOrNull { it.sub == g.grantee.sub }
                     val name = if (g.grantee.kind == "family") t("android.notes.family", "Family") else person?.name ?: g.grantee.sub
                     OwnWingRow(
-                        name, icon = { if (g.grantee.kind == "family") IconTile(Sym.Groups) else Avatar(person?.name ?: "?", g.grantee.sub, 40.dp) },
+                        name, icon = { if (g.grantee.kind == "family") IconTile(Sym.Groups) else Avatar(person?.name ?: "?", 40.dp) },
                         trailing = {
                             Box {
                                 TextButton(onClick = { menu = true }) { Text(if (g.role == "editor") t("android.notes.role.editor", "Can edit") else t("android.notes.role.viewer", "Can view")) }
@@ -158,11 +157,11 @@ private fun NotesShareSheet(ctl: NotesController, s: NotesSheet.Share, close: ()
                 var role by remember { mutableStateOf("viewer") }
                 SectionHeader(t("android.notes.share_add", "Add people"))
                 Row(Modifier.padding(start = 16.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilterChip(role == "viewer", { role = "viewer" }, { Text(t("android.notes.role.viewer", "Can view")) }, leadingIcon = if (role == "viewer") ({ Icon(Sym.Check, null, Modifier.size(18.dp)) }) else null)
-                    FilterChip(role == "editor", { role = "editor" }, { Text(t("android.notes.role.editor", "Can edit")) }, leadingIcon = if (role == "editor") ({ Icon(Sym.Check, null, Modifier.size(18.dp)) }) else null)
+                    FilterChip(role == "viewer", { role = "viewer" }, { Text(t("android.notes.role.viewer", "Can view")) })
+                    FilterChip(role == "editor", { role = "editor" }, { Text(t("android.notes.role.editor", "Can edit")) })
                 }
                 OwnWingGroup {
-                    for ((who, name) in choices) OwnWingRow(name, icon = { if (who.kind == "family") IconTile(Sym.Groups) else Avatar(name, who.sub, 40.dp) }, onClick = { save(grants + NotesGrant(who, role)) })
+                    for ((who, name) in choices) OwnWingRow(name, icon = { if (who.kind == "family") IconTile(Sym.Groups) else Avatar(name, 40.dp) }, onClick = { save(grants + NotesGrant(who, role)) })
                 }
             }
         }

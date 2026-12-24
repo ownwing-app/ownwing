@@ -29,7 +29,6 @@
   "notes.page.denied.title": "No access to Notes",
   "notes.page.expired.text": "It took too long, or it was started in another tab or browser. Start again from here.",
   "notes.page.expired.title": "This sign-in expired",
-  "notes.page.foot": "Notes · with OwnWing",
   "notes.page.no_code.text": "OwnWing's answer was missing its code. Try again.",
   "notes.page.no_code.title": "Sign-in didn't finish",
   "notes.page.not_set_up.text": "This server isn't connected to OwnWing yet. Whoever runs it can finish the setup.",

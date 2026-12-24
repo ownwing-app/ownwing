@@ -91,10 +91,10 @@ final class OwnWingCoreTests: XCTestCase {
     /// `GET /api/apps` (tools/agent/design/extensions.md § Launcher): bare or in the `{ok, data}` envelope,
     /// icon and colour optional.
     func testAppDirectoryDecodes() throws {
-        let bare = ##"{"apps":[{"id":"photos","name":"Photos","url":"https://photos.example.com","icon":"https://photos.example.com/icon.svg","color":"#F4CE23"},{"id":"sample-notes","url":"https://sample-notes.example.com"}]}"##
+        let bare = ##"{"apps":[{"id":"photos","name":"Photos","url":"https://photos.example.com","icon":"https://photos.example.com/icon.svg","color":"#FF7FA8"},{"id":"sample-notes","url":"https://sample-notes.example.com"}]}"##
         let apps = try XCTUnwrap(OwnWingID.decodeApps(Data(bare.utf8)))
         XCTAssertEqual(apps.map(\.id), ["photos", "sample-notes"])
-        XCTAssertEqual(apps[0].color, "#F4CE23")
+        XCTAssertEqual(apps[0].color, "#FF7FA8")
         XCTAssertEqual(apps[1].name, "sample-notes")
         XCTAssertNil(apps[1].icon)
         // an older server sends no `core`: the id decides

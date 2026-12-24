@@ -233,7 +233,7 @@ export function start({ port = 0, now = new Date().toISOString(), staticDir = nu
     if (p === "/__ow/config") {
       // the fake server plays three apps; the page's own ?entry= (the Referer of this fetch) says which
       const e = new URL(req.headers.referer ?? "http://x/").searchParams.get("entry") ?? "";
-      const app = e.startsWith("/api/ui/fitness") ? { id: "fit", name: "Fit", color: "#16a34a" } : e.startsWith("/api/ui/planner") ? { id: "planner", name: "Planner", color: "#e5484d" } : { id: "tasks", name: "Tasks", color: "#1068f0" };
+      const app = e.startsWith("/api/ui/fitness") ? { id: "fit", name: "Fit", color: "#16a34a" } : e.startsWith("/api/ui/planner") ? { id: "planner", name: "Planner", color: "#e5484d" } : { id: "tasks", name: "Tasks", color: "#36A9FF" };
       // revision 3: the timer app has an accessory bar (`?accessory=1` asks for it on any screen)
       const accessory = new URL(req.headers.referer ?? "http://x/").searchParams.get("accessory") === "1" ? "/api/ui/accessory" : undefined;
       // revision 4: `?live=1` gives the app a live activity
@@ -242,7 +242,7 @@ export function start({ port = 0, now = new Date().toISOString(), staticDir = nu
     }
     if (p === "/auth/login") { res.writeHead(302, { Location: url.searchParams.get("next") ?? "/" }); return res.end(); }
     if (p === "/__ow/log") return send(200, log);
-    if (p === "/icon.svg") return send(200, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="27" fill="#1068f0"/><path d="M34 62l17 17 36-38" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>', "image/svg+xml");
+    if (p === "/icon.svg") return send(200, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect x="3" y="3" width="114" height="114" rx="27" fill="#36A9FF" stroke="#14183D" stroke-width="5"/><path d="M34 62l17 17 36-38" fill="none" stroke="#14183D" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>', "image/svg+xml");
     if (p === "/avatar.svg") return send(200, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="#5856d6"/><text x="20" y="26" text-anchor="middle" font-size="16" fill="#fff" font-family="sans-serif">AM</text></svg>', "image/svg+xml");
     if (p === "/api/ui/events") {
       res.writeHead(200, { "Content-Type": "text/event-stream", "Cache-Control": "no-cache" });

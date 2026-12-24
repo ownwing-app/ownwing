@@ -97,11 +97,14 @@ extension UICtx {
         guard let bg = b["background"] else { return self }
         var c = self
         c.ink = nil
+        c.onSolid = nil
         let v = eval(bg)
         switch UIFill.parse(v) {
         case .gradient, .pattern:
             // a gradient's ink, and a pattern's (the ink rule on its background: text over one sits on a plain background)
             c.ink = UIFill.parse(v).flatMap { UIFillResolver(accent: accent, scheme: scheme).ink($0) }
+        case .color(let s) where s == "accent": c.onSolid = accent.room.on
+        case .color(let s): c.onSolid = UIStyle.named[s].map { ModuleStyle.of($0).on }
         default: break
         }
         return c

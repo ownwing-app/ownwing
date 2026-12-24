@@ -96,7 +96,7 @@ export function Settings({ me }: { me: Me }) {
               label={t("notes.settings.show_as", "Notes show as")}
               options={[
                 { value: "list", label: t("notes.view.list", "List") },
-                { value: "grid", label: t("notes.view.gallery", "Gallery") },
+                { value: "grid", label: t("notes.view.cards", "Cards") },
               ]}
               onChange={(v) => setView(v as View)}
             />

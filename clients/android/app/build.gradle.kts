@@ -70,6 +70,9 @@ android {
         unitTests.all {
             // the contract tests read the fixtures where the iPhone's read them
             it.systemProperty("ownwing.contracts", rootProject.file("../../packages/contracts").absolutePath)
+            // both are read from disk: without this Gradle answers from its cache when only they changed
+            it.inputs.dir(rootProject.file("../../packages/contracts")).withPropertyName("contracts").withPathSensitivity(PathSensitivity.RELATIVE)
+            it.inputs.files(layout.buildDirectory.file("listing/recording.json")).withPropertyName("listing").withPathSensitivity(PathSensitivity.NAME_ONLY)
         }
     }
     lint {
@@ -107,7 +110,6 @@ dependencies {
     implementation(libs.compose.material3.adaptive.layout)
     implementation(libs.compose.material3.adaptive.navigation)
     implementation(libs.androidx.graphics.shapes)
-    implementation(libs.material.color.utilities)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.okhttp)

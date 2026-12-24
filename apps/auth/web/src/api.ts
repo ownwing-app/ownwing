@@ -213,8 +213,8 @@ export function initials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
   return ((parts[0]?.[0] ?? "?") + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
 }
-// the icon family's colours (ownwing-icons), never the retired orange
-const tones = ["#1060F0", "#1FA35C", "#4B57F0", "#0A96E0", "#E8382B", "#636366"];
+// the pieces' colours: a person's initials stand on one in ink
+const tones = ["#FF7FA8", "#36A9FF", "#9A7BFF", "#FF9A3D", "#2DBE8D", "#17B8C4", "#D9A066", "#D986EA"];
 export function tone(seed: string): string {
   let h = 0;
   for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0;

@@ -27,16 +27,21 @@ const asMode = (t: unknown): Mode => (t === "light" || t === "dark" ? t : "syste
 
 let mode: Mode = asMode(read("ownwing-theme"));
 
+/** The browser's own bar takes the colour of the room's paint. */
+export function paintBar() {
+  const paint = getComputedStyle(document.documentElement).backgroundColor;
+  document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((el) => {
+    el.media = "all";
+    el.content = paint;
+  });
+}
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paintBar);
+
 function apply(m: Mode) {
   const root = document.documentElement;
   if (m === "system") delete root.dataset.theme;
   else root.dataset.theme = m;
-  const dark = m === "dark" || (m === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
-  document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((el) => {
-    el.dataset.media ??= el.media;
-    el.media = m === "system" ? el.dataset.media : "all";
-    el.content = (m === "system" ? el.dataset.media.includes("dark") : dark) ? "#18171a" : "#f2f1f3";
-  });
+  paintBar();
 }
 apply(mode);
 
@@ -46,7 +51,7 @@ export function applyTheme(t: unknown) {
   if (next === mode) return;
   mode = next;
   write("ownwing-theme", next);
-  transition(() => apply(next), "fade");
+  transition(() => apply(next));
 }
 
 export type Sidebar = "open" | "closed";
@@ -82,3 +87,14 @@ export function useSidebar() {
     () => sidebar,
   );
 }
+
+/** A phone's width: where the sidebar gives way to the tab bar. */
+const phone = matchMedia("(max-width: 767px)");
+export const usePhone = () =>
+  useSyncExternalStore(
+    (fn) => {
+      phone.addEventListener("change", fn);
+      return () => phone.removeEventListener("change", fn);
+    },
+    () => phone.matches,
+  );

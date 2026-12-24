@@ -90,7 +90,7 @@ describe("richtext: hostile trees", () => {
     expect(html({ blocks: [{ type: "image", src: "/api/x.png", decorative: true }] })).toContain('alt=""');
   });
   it("takes a colour as a token or hex only: no expression, no gradient, no CSS", () => {
-    expect(runColor("accent")).toBe("var(--accent)");
+    expect(runColor("accent")).toBe("var(--accent-text)");
     expect(runColor("#336699")).toBe("#336699");
     expect(runColor("#33669980")).toBe("#33669980");
     for (const bad of ["red; background:url(x)", "url(https://x)", "=state.c", "expression(1)", "#12", "var(--x)", { gradient: {} }, 5, null]) expect(runColor(bad as never), String(bad)).toBeUndefined();

@@ -95,7 +95,7 @@ struct UIRichBlockView: View {
             }
         case .quote(let inner):
             HStack(alignment: .top, spacing: 12) {
-                Rectangle().fill(Color(.opaqueSeparator)).frame(width: 3)
+                Rectangle().fill(Palette.label3).frame(width: 3)
                 UIRichBlocks(blocks: inner, ctx: ctx, depth: depth + 1).foregroundStyle(.secondary)
             }
             .fixedSize(horizontal: false, vertical: true)
@@ -155,7 +155,7 @@ enum UIRichAttributed {
                     var font = base
                     if bold || m.bold { font = font.bold() }
                     if m.italic { font = font.italic() }
-                    if m.code { font = Font.system(.callout, design: .monospaced); if bold || m.bold { font = font.bold() }; a.backgroundColor = Color(.tertiarySystemFill) }
+                    if m.code { font = Font.system(.callout, design: .monospaced); if bold || m.bold { font = font.bold() }; a.backgroundColor = Palette.card2 }
                     a.font = font
                     if m.underline { a.underlineStyle = .single }
                     if m.strike { a.strikethroughStyle = .single }
@@ -174,9 +174,7 @@ enum UIRichAttributed {
     }
 
     @MainActor static func color(_ token: String, _ ctx: UICtx) -> Color? {
-        if token == "accent" { return ctx.accentText }
-        if let ink = ctx.ink, let mapped = ink.color(for: token) { return Color(uiHex: mapped) }
-        return UIStyle.color(token, accent: ctx.accent)
+        return ctx.textColor(.string(token))
     }
 }
 
@@ -193,9 +191,9 @@ struct UIRichImageView: View {
             if let loaded {
                 Image(uiImage: loaded).resizable().scaledToFit()
                     .frame(maxWidth: image.width.map { CGFloat($0) } ?? loaded.size.width)
-                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                    .clipShape(RoundedRectangle(cornerRadius: 8))
             } else {
-                RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Color(.tertiarySystemFill))
+                RoundedRectangle(cornerRadius: 8).fill(Palette.card2)
                     .frame(width: image.width.map { CGFloat($0) } ?? 120, height: image.width.map { CGFloat($0) * 0.6 } ?? 72)
                     .overlay { if !failed { ProgressView() } }
             }
@@ -236,7 +234,7 @@ struct UIRichTable: View {
                 if let header, !header.isEmpty { row(header, columns, isHeader: true) }
                 ForEach(Array(rows.enumerated()), id: \.offset) { _, r in row(r, columns, isHeader: false) }
             }
-            .overlay(Rectangle().strokeBorder(Color(.separator), lineWidth: 1))
+            .overlay(Rectangle().strokeBorder(Palette.separator, lineWidth: 1))
         }
         .scrollBounceBehavior(.basedOnSize)
     }
@@ -249,8 +247,8 @@ struct UIRichTable: View {
                     .multilineTextAlignment(textAlignment(c.align))
                     .padding(.horizontal, 8).padding(.vertical, 6)
                     .frame(maxWidth: .infinity, alignment: frameAlignment(c.align))
-                    .background(isHeader ? Color(.tertiarySystemFill) : Color.clear)
-                    .overlay(Rectangle().strokeBorder(Color(.separator), lineWidth: 0.5))
+                    .background(isHeader ? Palette.card2 : Color.clear)
+                    .overlay(Rectangle().strokeBorder(Palette.separator, lineWidth: 0.5))
                     .accessibilityAddTraits(isHeader ? .isHeader : [])
             }
         }

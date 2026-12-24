@@ -27,7 +27,7 @@ export function world(routes: Route, doc: Partial<ScreenDocument> = {}, o: { deb
   }) as unknown as typeof fetch;
   const connectivity = new Connectivity();
   connectivity.offline = false;
-  const env = new EnvStore({ locale: "en-US", timeZone: "UTC", app: { id: "demo", name: "Demo", color: "#1068f0" }, person: { sub: "u", name: "Alice", username: "alice" } }, () => new Date("2026-03-11T10:00:00Z"));
+  const env = new EnvStore({ locale: "en-US", timeZone: "UTC", app: { id: "demo", name: "Demo", color: "#36A9FF" }, person: { sub: "u", name: "Alice", username: "alice" } }, () => new Date("2026-03-11T10:00:00Z"));
   const client = new Client({ base: "", locale: () => "en-US", timeZone: "UTC", fetch: fetchFn, onReach: (ok) => connectivity.set(!ok) });
   const cache = memoryCache();
   const document = { version: 1, body: { type: "spacer" }, ...doc } as ScreenDocument;

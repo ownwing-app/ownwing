@@ -21,6 +21,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
@@ -35,7 +37,7 @@ fun segmentShape(first: Boolean, last: Boolean): Shape = RoundedCornerShape(
 )
 
 /**
- * A segmented list (Android 16 Settings): [header] in `titleSmall` `primary` above, rows as tiles 2 dp apart,
+ * A segmented list: [header] above, rows as tiles 2 dp apart,
  * the group's outer corners 20 dp and the inner ones 4 dp, an optional [footer] note under it.
  * Put [OwnWingRow]s (or an [OwnWingTile] around anything else) in [content].
  */
@@ -44,14 +46,14 @@ fun OwnWingGroup(header: String? = null, footer: String? = null, modifier: Modif
     Column(modifier.fillMaxWidth().padding(bottom = Metrics.groupGap)) {
         if (header != null) SectionHeader(header)
         Column(Modifier.fillMaxWidth().clip(OuterCorner), verticalArrangement = Arrangement.spacedBy(2.dp), content = content)
-        if (footer != null) Text(footer, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp))
+        if (footer != null) Text(footer, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
     }
 }
 
-/** A section header: `titleSmall` in `primary`, above a group or a list. */
+/** A section header, above a group or a list. */
 @Composable
 fun SectionHeader(text: String, modifier: Modifier = Modifier) {
-    Text(text, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, modifier = modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 8.dp))
+    Text(text, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = modifier.semantics { heading() }.padding(vertical = 8.dp))
 }
 
 /**
@@ -73,8 +75,8 @@ fun OwnWingTile(
 
 /**
  * A row of a segmented list: an optional leading icon tile ([icon]: [IconTile] or [SettingsIcon]), [title] in
- * `bodyLarge`, [supporting] text in `bodyMedium` `onSurfaceVariant`, a trailing [value] or [trailing] control
- * (a `Switch`, a badge, an `IconButton`). No chevron: the ripple says it opens. 56 dp tall, taller with supporting text.
+ * semibold, [supporting] text small under it, a trailing [value] or [trailing] control
+ * (a `Switch`, a badge, an `IconButton`). No chevron: the ripple says it opens. 64 dp tall at least.
  * [content] replaces the title and supporting text (the adaptive renderer's `row.content`); [shape] and [container] as in [OwnWingTile].
  */
 @Composable
@@ -95,18 +97,18 @@ fun OwnWingRow(
     val c = MaterialTheme.colorScheme
     OwnWingTile(modifier, onClick, shape, container, onLongClick) {
         Row(
-            Modifier.fillMaxWidth().heightIn(min = if (supporting != null) 72.dp else 56.dp).padding(horizontal = 16.dp, vertical = 8.dp),
+            Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 16.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             if (icon != null) icon()
             if (content != null) Box(Modifier.weight(1f)) { content() }
             else Column(Modifier.weight(1f)) {
-                Text(title, style = MaterialTheme.typography.bodyLarge, color = titleColor ?: c.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                if (supporting != null) Text(supporting, style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(title, style = MaterialTheme.typography.bodyLargeEmphasized, color = titleColor ?: c.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                if (supporting != null) Text(supporting, style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
             // a long value gives way before the title does
-            if (value != null) Text(value, style = MaterialTheme.typography.bodyLarge, color = c.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 180.dp))
+            if (value != null) Text(value, style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 180.dp))
             if (trailing != null) trailing()
         }
     }

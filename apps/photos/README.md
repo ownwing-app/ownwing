@@ -46,7 +46,7 @@ stack) · installable as a PWA, and native in the OwnWing iPhone and Android app
 | `Dockerfile` | the image the OwnWing stack builds (services `photos`, `photos-ml`; an Intel GPU: the root's `compose.gpu.yaml`) |
 | `scripts/` | test library, test/review servers, end-to-end file test, screenshots, places builder; `env.sh` holds this machine's settings |
 | `docs/` | architecture, operations, decisions |
-| `PRODUCT.md`, `DESIGN.md`, `.impeccable/` | product record and design system (Impeccable) |
+| `PRODUCT.md` | the product record (the look is OwnWing's: `docs/brand/`) |
 
 ## Develop
 

@@ -46,7 +46,7 @@ export function DialogHost() {
     <Dialog.Root open={!!d} onOpenChange={(o) => !o && closeDialog()}>
       <Dialog.Portal>
         <Dialog.Overlay className="scrim" />
-        <Dialog.Content className={d?.wide ? "sheet panel wide" : "sheet panel"} aria-describedby={undefined} data-overlay-open>
+        <Dialog.Content className={d?.wide ? "sheet wide" : "sheet"} aria-describedby={undefined} data-overlay-open>
           <Dialog.Title className="sheet-title">{d?.title}</Dialog.Title>
           {d?.render(closeDialog)}
         </Dialog.Content>
@@ -94,6 +94,20 @@ export function ask<T extends string>(title: string, body: string, choices: Choi
       { onClose: () => answered || resolve(null) },
     );
   });
+}
+
+/** Nothing here: a bird, a line, a way on. */
+export function Empty({ bird = "owen", title, text, children }: { bird?: "owen" | "owen-think" | "owen-sleep"; title: string; text?: string; children?: ReactNode }) {
+  return (
+    <div className="empty">
+      <div className="empty-art" aria-hidden>
+        <img src={`/flock/${bird}.svg`} alt="" />
+      </div>
+      <strong>{title}</strong>
+      {text && <p>{text}</p>}
+      {children && <div className="empty-actions">{children}</div>}
+    </div>
+  );
 }
 
 /** The browser tab's title. */

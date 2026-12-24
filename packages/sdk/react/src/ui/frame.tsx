@@ -5,7 +5,7 @@ import { useCallback, useContext, useEffect, useId, useMemo, useRef, useState, t
 import type { Block, Json } from "@ownwing/sdk/ui";
 import { runActions } from "../runtime/actions.ts";
 import { GestureEngine, type GestureConfig, type Out } from "../runtime/gestures.ts";
-import { color, radius, space, transition } from "../runtime/style.ts";
+import { color, isSolid, radius, space, transition } from "../runtime/style.ts";
 import { fillCss, gradientInk, readFill, type Box } from "../runtime/fill.ts";
 import { isMap, truthyJson, warn, type Scope } from "../runtime/values.ts";
 import { InkContext, LayoutContext, ScopeContext, useApp, useEval, useScreen, type Axis } from "./context.tsx";
@@ -58,7 +58,8 @@ function padding(v: Json | undefined): Pad | undefined {
   return p;
 }
 
-const SHADOWS: Record<string, string> = { sm: "var(--shadow-sm)", md: "var(--shadow-md)", lg: "var(--shadow-lg)" };
+/** only what floats has a shadow: `sm`, a card's, draws none */
+const SHADOWS: Record<string, string> = { sm: "none", md: "var(--shadow-float)", lg: "var(--shadow-float)" };
 const ALIGN_SELF: Record<string, string> = { start: "flex-start", center: "center", end: "flex-end", stretch: "stretch" };
 
 export interface FrameProps {
@@ -164,7 +165,8 @@ export function Frame({ block, as: Tag = "div", className, style, children, nati
       Object.assign(s, { "--ink": ink.ink, "--ink-2": ink.ink2, "--ink-3": ink.ink3 });
       region = true;
     }
-  } else if (bgFill?.kind === "color" && inRegion) {
+  } else if (bgFill && isSolid(bgFill.value)) region = true; // a body of colour: `.ow-on-solid` sets its inks (styles/ui.css)
+  else if (bgFill && bgFill.value !== "clear" && inRegion) {
     const t = themeInk();
     Object.assign(s, { "--ink": t.ink, "--ink-2": t.ink2, "--ink-3": t.ink3 });
     region = false;
@@ -394,7 +396,7 @@ export function Frame({ block, as: Tag = "div", className, style, children, nati
   if (aria.role === "heading") aria["aria-level"] = 2;
   if (label !== undefined && !aria.role && !native && Tag === "div") aria.role = "group";
 
-  const cls = [className, interactive && !native ? "ow-tap" : "", pressed ? "is-pressed" : "", disabled ? "is-disabled" : "", block.transition && block.transition !== "opacity" ? `ow-enter-${block.transition}` : ""].filter(Boolean).join(" ");
+  const cls = [className, bgFill && isSolid(bgFill.value) ? "ow-on-solid" : region === false ? "ow-on-plain" : "", interactive && !native ? "ow-tap" : "", pressed ? "is-pressed" : "", disabled ? "is-disabled" : "", block.transition && block.transition !== "opacity" ? `ow-enter-${block.transition}` : ""].filter(Boolean).join(" ");
   return (
     <>
       <Tag
@@ -402,6 +404,7 @@ export function Frame({ block, as: Tag = "div", className, style, children, nati
         className={cls || undefined}
         style={{ ...style, ...s }}
         data-block-id={block.id}
+        data-bg={bgFill?.kind === "color" ? (bgFill.value as string) : undefined}
         tabIndex={tappable || (od && !native) ? 0 : undefined}
         aria-disabled={disabled || undefined}
         {...aria}

@@ -138,12 +138,12 @@ export function Notifications() {
   const tools = (
     <>
       {unread > 0 && (
-        <button className="tool-pill pill panel" onClick={readAll}>
+        <button className="tool-pill pill" onClick={readAll}>
           {t("files.notifications.mark_all", "Mark all as read")}
         </button>
       )}
       {!!items?.length && (
-        <button className="tool-pill pill panel" onClick={clearAll}>
+        <button className="tool-pill pill" onClick={clearAll}>
           {t("files.notifications.clear_all", "Clear all")}
         </button>
       )}
@@ -169,9 +169,11 @@ export function Notifications() {
       {items === null ? (
         <div className="notif-wait" aria-busy />
       ) : !items.length ? (
-        <div className="notif-empty">
-          <Bell size={44} />
-          <h2>{t("files.notifications.empty", "No notifications")}</h2>
+        <div className="empty">
+          <div className="empty-art" aria-hidden>
+            <img src="/flock/owen.svg" alt="" />
+          </div>
+          <strong>{t("files.notifications.empty", "No notifications")}</strong>
           <p>{t("files.notifications.empty_note", "When your apps have something to tell you, it shows up here.")}</p>
         </div>
       ) : (

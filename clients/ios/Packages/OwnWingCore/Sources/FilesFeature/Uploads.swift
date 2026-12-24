@@ -205,25 +205,19 @@ struct FilesPickers: ViewModifier {
     @State private var lastTarget: (source: FilesModel.PickSource, folder: Int, name: String)?
 }
 
-/// The uploads under way: a quiet pill above the tab bar; a tap shows each file.
-/// Where the upload pill lives: iOS 26's tab bar accessory, which lifts the lists' content above it (a floating bar
-/// never covers the page: ownwing-design tokens.md § Floating bars and pills); shown only while there are uploads.
+/// Where the upload pill lives: right above the floating bar, lifting the lists' content; shown only while there are uploads.
 struct UploadAccessory: ViewModifier {
     @Environment(FilesModel.self) private var model
 
     func body(content: Content) -> some View {
-        if #available(iOS 26.1, *) {
-            content.tabViewBottomAccessory(isEnabled: !model.uploads.jobs.isEmpty) { UploadPill(inAccessory: true) }
-        } else {
-            content.overlay(alignment: .bottom) { UploadPill().animation(.spring(duration: 0.35), value: model.uploads.jobs.isEmpty) }
-        }
+        content
+            .safeAreaInset(edge: .bottom, spacing: 0) { UploadPill() }
+            .animation(OwnWingMotion.everyday, value: model.uploads.jobs.isEmpty)
     }
 }
 
 struct UploadPill: View {
     @Environment(FilesModel.self) private var model
-    /// in the tab bar's accessory, which draws the capsule and places it
-    var inAccessory = false
 
     var body: some View {
         let u = model.uploads
@@ -231,23 +225,27 @@ struct UploadPill: View {
             Button { u.showList = true } label: {
                 HStack(spacing: 10) {
                     ZStack {
-                        Circle().stroke(FilesTokens.line, lineWidth: 3)
+                        Circle().stroke(Palette.separator, lineWidth: 3)
                         Circle().trim(from: 0, to: u.active.isEmpty ? 1 : max(0.02, u.progress))
-                            .stroke(u.active.isEmpty ? FilesTokens.up : Iris.accent, style: StrokeStyle(lineWidth: 3, lineCap: .round))
+                            .stroke(u.active.isEmpty ? Palette.success : ModuleStyle.files.paint, style: StrokeStyle(lineWidth: 3, lineCap: .round))
                             .rotationEffect(.degrees(-90))
-                        if u.active.isEmpty { Image(systemName: "checkmark").font(.system(size: 9, weight: .bold)).foregroundStyle(FilesTokens.up) }
+                        if u.active.isEmpty { Image(systemName: "checkmark").font(.system(size: 9, weight: .bold)).foregroundStyle(Palette.success) }
                     }
                     .frame(width: 20, height: 20)
                     Text(u.active.isEmpty ? t("ios.files.upload.done_many", "{n, plural, one {# upload} other {# uploads}} complete", ["n": u.jobs.filter { $0.state == .done }.count])
                          : t("ios.files.upload.progress", "Uploading {index} of {total} · {percent}", ["index": u.jobs.count - u.active.count + 1, "total": u.jobs.filter { $0.state != .cancelled }.count, "percent": u.progress.formatted(.percent.precision(.fractionLength(0)))]))
                         .font(.subheadline.weight(.medium)).monospacedDigit()
-                        .foregroundStyle(FilesTokens.ink)
+                        .foregroundStyle(Palette.label)
                 }
-                .padding(.horizontal, Space.lg).frame(maxWidth: inAccessory ? .infinity : nil, minHeight: 44)
+                .padding(.horizontal, Space.lg).frame(minHeight: 44)
                 .contentShape(Capsule())
             }
             .buttonStyle(.plain)
-            .modifier(FloatingCapsule(on: !inAccessory))
+            .background(Brand.surface, in: Capsule())
+            .overlay(Capsule().strokeBorder(Brand.line, lineWidth: 1))
+            .floats()
+            .padding(.bottom, 4)
+            .transition(.move(edge: .bottom).combined(with: .opacity))
             .accessibilityLabel(t("ios.files.uploads", "Uploads"))
         }
     }
@@ -260,26 +258,26 @@ struct UploadList: View {
 
     var body: some View {
         NavigationStack {
-            List {
+            GroupedList {
                 ForEach(model.uploads.jobs) { j in
                     HStack(spacing: 12) {
-                        Image(systemName: "doc").foregroundStyle(FilesTokens.ink3)
+                        Image(systemName: "doc").foregroundStyle(Palette.label2)
                         VStack(alignment: .leading, spacing: 4) {
                             Text(j.name).font(.subheadline.weight(.medium)).lineLimit(1)
                             switch j.state {
-                            case .waiting: Text(t("ios.files.upload.waiting", "Waiting · {size}", ["size": FilesFormat.bytes(j.size)])).font(.caption).foregroundStyle(FilesTokens.ink3)
-                            case .sending: ProgressView(value: j.progress).tint(Iris.accent)
-                            case .done: Text(t("ios.files.upload.in", "In {folder}", ["folder": j.folderName])).font(.caption).foregroundStyle(FilesTokens.ink3)
-                            case .failed(let m): Text(m).font(.caption).foregroundStyle(FilesTokens.danger)
-                            case .cancelled: Text(t("ios.files.upload.cancelled", "Cancelled")).font(.caption).foregroundStyle(FilesTokens.ink3)
+                            case .waiting: Text(t("ios.files.upload.waiting", "Waiting · {size}", ["size": FilesFormat.bytes(j.size)])).font(.caption).foregroundStyle(Palette.label2)
+                            case .sending: ProgressView(value: j.progress).tint(ModuleStyle.files.paint)
+                            case .done: Text(t("ios.files.upload.in", "In {folder}", ["folder": j.folderName])).font(.caption).foregroundStyle(Palette.label2)
+                            case .failed(let m): Text(m).font(.caption).foregroundStyle(Palette.danger)
+                            case .cancelled: Text(t("ios.files.upload.cancelled", "Cancelled")).font(.caption).foregroundStyle(Palette.label2)
                             }
                         }
                         Spacer()
                         if j.active {
-                            Button { model.uploads.cancel(j) } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(FilesTokens.ink3) }
+                            Button { model.uploads.cancel(j) } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Palette.label2) }
                                 .buttonStyle(.plain).accessibilityLabel(t("ios.files.upload.cancel", "Cancel {name}", ["name": j.name]))
                         } else if j.state == .done {
-                            Image(systemName: "checkmark.circle.fill").foregroundStyle(FilesTokens.up)
+                            Image(systemName: "checkmark.circle.fill").foregroundStyle(Palette.success)
                         }
                     }
                 }
@@ -294,19 +292,5 @@ struct UploadList: View {
             }
         }
         .presentationDetents([.medium, .large])
-    }
-}
-
-/// The pill's own glass and place when it floats by itself (before iOS 26.1's accessory).
-private struct FloatingCapsule: ViewModifier {
-    let on: Bool
-    func body(content: Content) -> some View {
-        if on {
-            content.glassEffect(.regular.interactive(), in: Capsule())
-                .padding(.bottom, 64)
-                .transition(.move(edge: .bottom).combined(with: .opacity))
-        } else {
-            content
-        }
     }
 }

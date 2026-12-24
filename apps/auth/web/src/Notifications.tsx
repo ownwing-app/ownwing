@@ -1,4 +1,4 @@
-// Notifications on the web (.claude/skills/ownwing-design/references/notifications.md): Home's bell,
+// Notifications on the web (.claude/skills/ownwing-design/references/notifications.md): the bell,
 // the inbox at /notifications (every app's, by day, grouped by app within a day) and
 // Settings › General › Notifications (this computer's alerts, each app's switch). One server answer,
 // OwnWing's `/api/notifications` (packages/contracts/notifications/README.md); the phones draw the same.
@@ -6,9 +6,9 @@ import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react
 import { call, type AppNotification, type NotificationApp, type NotificationList, type NotificationSettings } from "./api";
 import { markRead, setUnread, turnAlertsOff, turnAlertsOn, notNow, useAlerts, useUnread } from "./alerts";
 import { Bell } from "./icons";
-import { AppMark, Glyph } from "./marks";
+import { AppMark } from "./marks";
 import { follow } from "./router";
-import { Chip, Group, NavBar, Row, Spinner, Toggle, useApi, useConfirm } from "./ui";
+import { Chip, EmptyState, Group, NavBar, Row, Spinner, Toggle, useApi, useConfirm } from "./ui";
 import { t, tr } from "./i18n";
 
 const PAGE = 50;
@@ -20,20 +20,34 @@ function useTitle(title: string) {
 }
 
 /** The badge's number: `99+` above 99. */
-const badge = (n: number) => (n > 99 ? "99+" : tr().number(n));
+export const badge = (n: number) => (n > 99 ? "99+" : tr().number(n));
 
-// --- Home's bell ---------------------------------------------------------------------------------------
+// --- the bell ------------------------------------------------------------------------------------------
 
-/** At the end of Home's top row: the bell, the unread count as a badge, opening the inbox. */
-export function HomeBell() {
+/** At the end of the top row, on every page: the bell with the unread count, opening the inbox. */
+export function BellLink() {
   const n = useUnread() ?? 0;
   const label = n > 0 ? t("notifications.bell_unread", "Notifications, {count} unread", { count: tr().number(n) }) : t("notifications.title", "Notifications");
   return (
-    <a className="home-bell pressable" href="/notifications" onClick={follow} aria-label={label} title={t("notifications.title", "Notifications")}>
-      <Bell size={22} />
-      {n > 0 && <span className="home-bell-badge" aria-hidden>{badge(n)}</span>}
+    <a className="bell round pressable" href="/notifications" onClick={follow} aria-label={label} title={t("notifications.title", "Notifications")}>
+      <Bell size={24} />
+      {n > 0 && <span className="count" aria-hidden>{badge(n)}</span>}
     </a>
   );
+}
+
+/** Each app's unread count, for its logo on Home; read again when the bell's number changes. */
+export function useAppCounts(): Record<string, number> {
+  const n = useUnread();
+  const [counts, setCounts] = useState<Record<string, number>>({});
+  useEffect(() => {
+    let live = true;
+    void call<NotificationList>("GET", "/api/notifications?limit=0").then((r) => live && r.ok && setCounts(Object.fromEntries(r.data.apps.map((a) => [a.app, a.unread]))));
+    return () => {
+      live = false;
+    };
+  }, [n]);
+  return counts;
 }
 
 /** The sidebar's count beside the Notifications place. */
@@ -156,10 +170,10 @@ export function Inbox() {
   }
 
   const tools = state && (state.unread > 0 || state.items.length > 0) && (
-    <span className="notif-tools">
+    <>
       {state.unread > 0 && <button type="button" className="text-btn" onClick={() => void readAll()}>{t("notifications.read_all", "Mark all as read")}</button>}
       {state.items.length > 0 && <button type="button" className="text-btn" onClick={() => void clearAll()}>{t("notifications.clear_all", "Clear all")}</button>}
-    </span>
+    </>
   );
   const name = (app: string) => state?.apps.find((a) => a.app === app);
   return (
@@ -169,7 +183,7 @@ export function Inbox() {
       {!state ? (
         error ? <p className="group-foot error" role="alert">{error}</p> : <div className="notif-wait"><Spinner /></div>
       ) : state.items.length === 0 ? (
-        <Empty />
+        <EmptyState bird="owen" title={t("notifications.empty", "No notifications")} text={t("notifications.empty.detail", "When your apps have something to tell you, it shows up here.")} />
       ) : (
         <div className="notif-days">
           {byDay(state.items, now).map((d) => (
@@ -178,14 +192,14 @@ export function Inbox() {
               {d.groups.map((g) => {
                 const a = name(g.app);
                 return (
-                  <Group key={g.app} className="notif-group" head={<><AppMark id={g.app} size={20} name={a?.name} color={a?.color} /><span>{a?.name ?? g.app}</span></>}>
+                  <ul key={g.app} className="notif-list" aria-label={a?.name ?? g.app}>
                     {g.items.map((n) => <NotificationRow key={n.id} n={n} app={a} onOpen={() => open(n)} onClear={() => void clear(n)} />)}
-                  </Group>
+                  </ul>
                 );
               })}
             </section>
           ))}
-          <div ref={end} className="notif-end">{more && <Spinner />}</div>
+          <div ref={end} className="notif-end-mark">{more && <Spinner />}</div>
         </div>
       )}
       {dialog}
@@ -193,56 +207,33 @@ export function Inbox() {
   );
 }
 
-/** A row: the unread dot, the app's mark, the title with its time, the body, the actions; `Clear` on hover. */
+/** A row: the app's mark with the unread dot, the title with its time, the body, the actions; `Clear` on hover. */
 function NotificationRow({ n, app, onOpen, onClear }: { n: AppNotification; app?: NotificationApp; onOpen: () => void; onClear: () => void }) {
-  const time = tr().date(n.time, { hour: "numeric", minute: "2-digit" });
   const clearLabel = t("notifications.clear", "Clear");
-  const head = (
-    <span className="notif-head">
-      <span className="notif-title">{n.title}</span>
-      <time className="notif-time" dateTime={new Date(n.time).toISOString()}>{time}</time>
-    </span>
-  );
   const click = (e: MouseEvent<HTMLAnchorElement>) => {
     onOpen();
     follow(e);
   };
   return (
-    <li className="with-notif">
-      <div className={`notif${n.read ? "" : " unread"}`}>
-        <span className="notif-dot" aria-hidden />
-        <AppMark id={n.app} size={32} name={app?.name} color={app?.color} />
-        <div className="notif-text">
-          {n.url ? (
-            <a className="notif-open" href={n.url} onClick={click}>{head}</a>
-          ) : (
-            <button type="button" className="notif-open" onClick={onOpen}>{head}</button>
-          )}
-          {n.body && <p className="notif-body">{n.body}</p>}
-          {n.actions && n.actions.length > 0 && (
-            <div className="notif-actions">
-              {n.actions.map((a) => (
-                <a key={a.id} className="btn small notif-action" href={a.url} onClick={click}>{a.title}</a>
-              ))}
-            </div>
-          )}
+    <li className="notif" data-unread={n.read ? undefined : ""}>
+      <span className="notif-dot" aria-hidden />
+      <AppMark id={n.app} size={38} name={app?.name} color={app?.color} />
+      <div>
+        <div className="notif-line">
+          {n.url ? <a className="notif-title" href={n.url} onClick={click}>{n.title}</a> : <button type="button" className="notif-title" onClick={onOpen}>{n.title}</button>}
+          <span className="notif-end">
+            <time className="notif-time" dateTime={new Date(n.time).toISOString()}>{tr().date(n.time, { hour: "numeric", minute: "2-digit" })}</time>
+            <button type="button" className="notif-clear" onClick={onClear} aria-label={`${clearLabel}: ${n.title}`}>{clearLabel}</button>
+          </span>
         </div>
-        <button type="button" className="notif-clear" onClick={onClear} aria-label={`${clearLabel}: ${n.title}`} title={clearLabel}>
-          <span className="notif-clear-word">{clearLabel}</span>
-          <span className="notif-clear-x"><Glyph kind="x" size={14} weight={2.2} /></span>
-        </button>
+        {n.body && <p className="notif-body">{n.body}</p>}
+        {n.actions && n.actions.length > 0 && (
+          <div className="notif-actions">
+            {n.actions.map((a) => <a key={a.id} className="notif-action" href={a.url} onClick={click}>{a.title}</a>)}
+          </div>
+        )}
       </div>
     </li>
-  );
-}
-
-function Empty() {
-  return (
-    <div className="notif-empty" role="status">
-      <span className="notif-empty-bell"><Glyph kind="bell" size={34} weight={1.8} /></span>
-      <h2>{t("notifications.empty", "No notifications")}</h2>
-      <p>{t("notifications.empty.detail", "When your apps have something to tell you, it shows up here.")}</p>
-    </div>
   );
 }
 
@@ -251,13 +242,11 @@ function AlertsBanner() {
   const { banner } = useAlerts();
   if (!banner) return null;
   return (
-    <div className="notif-banner panel" role="region" aria-label={t("notifications.ask", "Get alerts on this computer?")}>
-      <Chip glyph="bell" color="red" />
-      <p className="notif-banner-text">{t("notifications.ask", "Get alerts on this computer?")}</p>
-      <div className="notif-banner-buttons">
-        <button type="button" className="text-btn" onClick={notNow}>{t("notifications.not_now", "Not now")}</button>
-        <button type="button" className="btn primary small" onClick={() => void turnAlertsOn()}>{t("notifications.turn_on", "Turn on")}</button>
-      </div>
+    <div className="notif-banner" role="region" aria-label={t("notifications.ask", "Get alerts on this computer?")}>
+      <Bell size={22} />
+      <p>{t("notifications.ask", "Get alerts on this computer?")}</p>
+      <button type="button" className="notif-btn" onClick={notNow}>{t("notifications.not_now", "Not now")}</button>
+      <button type="button" className="notif-btn primary" onClick={() => void turnAlertsOn()}>{t("notifications.turn_on", "Turn on")}</button>
     </div>
   );
 }
@@ -268,7 +257,7 @@ function AlertsBanner() {
 export function NotificationsRow() {
   return (
     <Group>
-      <Row icon={<Chip glyph="bell" color="red" />} title={t("notifications.title", "Notifications")} href="/general/notifications" />
+      <Row icon={<Chip glyph="bell" />} title={t("notifications.title", "Notifications")} href="/general/notifications" />
     </Group>
   );
 }
@@ -305,7 +294,7 @@ export function NotificationSettingsPage() {
           <li><div className="row empty">{error ?? <Spinner size={16} />}</div></li>
         ) : (
           shown.map((a) => (
-            <Row key={a.app} lead="mark" icon={<AppMark id={a.app} size={29} name={a.name} color={a.color} />} title={a.name} trailing={<Toggle label={a.name} checked={a.on} onChange={(on) => void turn(a.app, on)} />} />
+            <Row key={a.app} lead="mark" icon={<AppMark id={a.app} size={34} name={a.name} color={a.color} />} title={a.name} trailing={<Toggle label={a.name} checked={a.on} onChange={(on) => void turn(a.app, on)} />} />
           ))
         )}
       </Group>

@@ -116,7 +116,6 @@ function Signed({ me }: { me: Me }) {
   if (!me.drive && !route.startsWith("/shared") && !route.startsWith("/family") && route !== "/notifications") page = <SharedWithMe />;
   return (
     <>
-      <div className="frame-edge" aria-hidden />
       <TopBar />
       <SideColumn me={me} />
       <MobileTop me={me} />
@@ -138,7 +137,7 @@ function Signed({ me }: { me: Me }) {
           </div>
         </div>
       )}
-      <Toaster position="bottom-center" toastOptions={{ className: "toast" }} offset={{ bottom: 24 }} mobileOffset={{ bottom: 96 }} />
+      <Toaster position="bottom-center" toastOptions={{ className: "toast" }} offset={{ bottom: 24 }} mobileOffset={{ bottom: 92 }} />
     </>
   );
 }

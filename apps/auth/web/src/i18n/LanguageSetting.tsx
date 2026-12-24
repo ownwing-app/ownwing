@@ -14,7 +14,7 @@ function chosen(tag: string | null | undefined) {
 export function LanguageGroup({ me }: Pick<PaneProps, "me">) {
   return (
     <Group head={t("general.language", "Language")} foot={t("general.language.detail", "For every app. Automatic follows each browser and phone.")}>
-      <Row icon={<Chip glyph="globe" color="blue" />} title={t("general.language", "Language")} value={chosen(me.locale)} href="/general/language" />
+      <Row icon={<Chip glyph="globe" />} title={t("general.language", "Language")} value={chosen(me.locale)} href="/general/language" />
     </Group>
   );
 }

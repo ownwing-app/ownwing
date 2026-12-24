@@ -97,14 +97,14 @@ public enum PhotosCollection: String, Hashable, CaseIterable, Identifiable, Send
     }
 }
 
-/// Photos, full screen inside Home: the native tab bar, the way back to the hub, the account menu
-/// (the same in every module) and the owner's accent. Light or dark is the app's (`ownwing.appearance`),
+/// Photos, full screen inside Home: its places in the floating bar, the way back to the hub, the account menu
+/// (the same in every module) and the room painted in the person's colour. Light or dark is the app's (`ownwing.appearance`),
 /// motion the app's Animations (`ownwing.motion`) or the system's.
 public struct PhotosApp: View {
     @State private var model: PhotosModel
     @State private var tab: PhotosTab
     @State private var morePath: [PhotosRoute] = []
-    @AppStorage(PhotosPrefs.accentKey) private var accentRaw = PhotosAccent.yellow.rawValue
+    @AppStorage(PhotosPrefs.accentKey) private var accentRaw = PhotosAccent.pink.rawValue
     @AppStorage(PhotosPrefs.motionKey) private var motionRaw = "full"
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
 
@@ -130,29 +130,36 @@ public struct PhotosApp: View {
     @Environment(\.moduleEntry) private var entry
 
     var style: PhotosStyle {
-        PhotosStyle(accent: PhotosAccent(rawValue: accentRaw) ?? .yellow, reducedMotion: motionRaw == "reduced" || systemReduceMotion)
+        PhotosStyle(accent: PhotosAccent(rawValue: accentRaw) ?? .pink, reducedMotion: motionRaw == "reduced" || systemReduceMotion)
     }
 
     public var body: some View {
         TabView(selection: $tab) {
-            Tab(t("ios.photos.home", "Home"), systemImage: "house", value: PhotosTab.home) { stack { PhotosHomeScreen() } }
-            Tab(t("ios.photos.library", "Library"), systemImage: "photo.on.rectangle", value: PhotosTab.library) { stack { LibraryScreen() } }
-            Tab(t("ios.photos.memories", "Memories"), systemImage: "memories", value: PhotosTab.memories) { stack { MemoriesScreen() } }
-            Tab(t("ios.photos.people", "People"), systemImage: "person.crop.circle", value: PhotosTab.people) { stack { PeopleScreen() } }
+            Tab(t("ios.photos.home", "Home"), systemImage: "house", value: PhotosTab.home) { stack { PhotosHomeScreen() }.roomTab() }
+            Tab(t("ios.photos.library", "Library"), systemImage: "photo.on.rectangle", value: PhotosTab.library) { stack { LibraryScreen() }.roomTab() }
+            Tab(t("ios.photos.memories", "Memories"), systemImage: "memories", value: PhotosTab.memories) { stack { MemoriesScreen() }.roomTab() }
+            Tab(t("ios.photos.people", "People"), systemImage: "person.crop.circle", value: PhotosTab.people) { stack { PeopleScreen() }.roomTab() }
             Tab(t("ios.photos.more", "More"), systemImage: "ellipsis.circle", value: PhotosTab.more) {
-                NavigationStack(path: $morePath) { MoreScreen().photosChrome().photosDestinations() }
+                NavigationStack(path: $morePath) { MoreScreen().photosChrome().roomStack().photosDestinations() }
                     .reportsModuleDepth(morePath.count)
                     .photosFolderJumps($morePath)
                     .photosPushes($morePath)
+                    .roomTab()
             }
         }
-        .tabBarMinimizeBehavior(.onScrollDown)
+        .roomBar([
+            RoomPlace(PhotosTab.home, t("ios.photos.home", "Home"), symbol: "house"),
+            RoomPlace(PhotosTab.library, t("ios.photos.library", "Library"), symbol: "photo.on.rectangle"),
+            RoomPlace(PhotosTab.memories, t("ios.photos.memories", "Memories"), symbol: "memories"),
+            RoomPlace(PhotosTab.people, t("ios.photos.people", "People"), symbol: "person.2"),
+            RoomPlace(PhotosTab.more, t("ios.photos.more", "More"), symbol: "ellipsis"),
+        ], selection: $tab)
         .ownwingSensory(.selection, trigger: tab)
         .photosActions()
         .photosViewerHost(found: model)
         .photosFreeUpHost()
         .modifier(ToastHost(toaster: model.toaster))
-        .tint(PhotosTokens.primary)
+        .room(style.room)
         .environment(model)
         .environment(\.photos, style)
         .task { await model.start() }
@@ -173,7 +180,7 @@ public struct PhotosApp: View {
     }
 
     @ViewBuilder func stack<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
-        PhotosStack { content().photosChrome() }
+        PhotosStack { content().photosChrome().roomStack() }
     }
 }
 
@@ -207,24 +214,27 @@ extension View {
     /// Where every `PhotosRoute` goes.
     func photosDestinations() -> some View {
         navigationDestination(for: PhotosRoute.self) { route in
-            switch route {
-            case .person(let p): PersonScreen(person: p)
-            case .album(let a): AlbumScreen(album: a)
-            case .albums: AlbumsScreen()
-            case .sharedAlbum(let a): SharedAlbumScreen(album: a)
-            case .folder(let path, let name): FoldersScreen(path: path, name: name)
-            case .memory(let m): MemoryScreen(memory: m)
-            case .collection(let c): CollectionScreen(collection: c)
-            case .places: PlacesScreen()
-            case .desk: DeskScreen()
-            case .people: PeopleScreen()
-            case .similar: SimilarScreen()
-            case .moreLike(let id): PhotoListScreen(query: .similar(id), title: t("ios.photos.more_like_this", "More like this"), flat: true) { PageHead(t("ios.photos.more_like_this", "More like this"), note: t("ios.photos.photos_that_look_like", "Photos that look like this one, the closest first.")) }
-            case .settings: PhotosSettingsScreen()
-            case .backup: BackupScreen()
-            case .backupIssues: BackupIssuesScreen(backup: .shared)
-            case .search(let q): SearchScreen(initial: q)
+            Group {
+                switch route {
+                case .person(let p): PersonScreen(person: p)
+                case .album(let a): AlbumScreen(album: a)
+                case .albums: AlbumsScreen()
+                case .sharedAlbum(let a): SharedAlbumScreen(album: a)
+                case .folder(let path, let name): FoldersScreen(path: path, name: name)
+                case .memory(let m): MemoryScreen(memory: m)
+                case .collection(let c): CollectionScreen(collection: c)
+                case .places: PlacesScreen()
+                case .desk: DeskScreen()
+                case .people: PeopleScreen()
+                case .similar: SimilarScreen()
+                case .moreLike(let id): PhotoListScreen(query: .similar(id), title: t("ios.photos.more_like_this", "More like this"), flat: true) { PageHead(t("ios.photos.more_like_this", "More like this"), note: t("ios.photos.photos_that_look_like", "Photos that look like this one, the closest first.")) }
+                case .settings: PhotosSettingsScreen()
+                case .backup: BackupScreen()
+                case .backupIssues: BackupIssuesScreen(backup: .shared)
+                case .search(let q): SearchScreen(initial: q)
+                }
             }
+            .roomPage()
         }
     }
 }
@@ -243,20 +253,17 @@ struct PhotosChrome: ViewModifier {
 
     func body(content: Content) -> some View {
         content.toolbar {
-            ToolbarItem(placement: .topBarLeading) { OwnWingHubButton() }
-            ToolbarItem(placement: .topBarTrailing) {
-                Button { push?(.search("")) } label: { Image(systemName: "magnifyingglass") }
-                    .accessibilityLabel(t("ios.photos.search", "Search"))
-            }
-            ToolbarSpacer(.fixed, placement: .topBarTrailing)
-            ToolbarItem(placement: .topBarTrailing) {
-                ModuleAccountMenu(tint: style.accent.text, extra: Self.accountExtras(push)) {
-                    push?(.settings)
+            RoomTool(.topBarLeading) { OwnWingHubButton(AppMark.Kind(id: "photos", color: style.room.colors.piece, drawing: AppMark.Kind.photos.drawing)) }
+            RoomTool {
+                HStack(spacing: 14) {
+                    Button { push?(.search("")) } label: { Image(systemName: "magnifyingglass").frame(minWidth: 30, minHeight: 44) }
+                        .accessibilityLabel(t("ios.photos.search", "Search"))
+                    ModuleAccountMenu(extra: Self.accountExtras(push)) { push?(.settings) }
+                        .overlay(alignment: .trailing) { BackupAvatarRing() }
                 }
-                .overlay { BackupAvatarRing() }
             }
-            .sharedBackgroundVisibility(.hidden)
         }
+        .environment(\.photosRoot, true)
     }
 }
 
@@ -264,7 +271,14 @@ private struct PhotosPushKey: EnvironmentKey {
     static let defaultValue: ((PhotosRoute) -> Void)? = nil
 }
 
+private struct PhotosRootKey: EnvironmentKey { static let defaultValue = false }
+
 extension EnvironmentValues {
+    /// The first page of a place, under its large title.
+    var photosRoot: Bool {
+        get { self[PhotosRootKey.self] }
+        set { self[PhotosRootKey.self] = newValue }
+    }
     /// Set by each Photos navigation stack: pushes a page onto it (the toolbar's search and the
     /// account menu's Backup and Settings).
     var photosPush: ((PhotosRoute) -> Void)? {
@@ -277,21 +291,5 @@ extension View {
     /// Lets the toolbar and the account menu push pages onto the stack whose `path` this is.
     func photosPushes(_ path: Binding<[PhotosRoute]>) -> some View {
         environment(\.photosPush) { route in path.wrappedValue.append(route) }
-    }
-}
-
-/// Photos' mark: the accent square with the sun over hills (apps/photos/web/public/icons/icon.svg).
-struct PhotosLogo: View {
-    var size: CGFloat = 30
-    @Environment(\.photos) private var style
-    var body: some View {
-        RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
-            .fill(style.accent.accent)
-            .frame(width: size, height: size)
-            .overlay {
-                Image(systemName: "photo.fill")
-                    .font(.system(size: size * 0.46, weight: .bold))
-                    .foregroundStyle(style.accent.ink)
-            }
     }
 }

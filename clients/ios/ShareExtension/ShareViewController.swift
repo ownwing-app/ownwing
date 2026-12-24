@@ -5,6 +5,7 @@ import SwiftUI
 import UIKit
 import UniformTypeIdentifiers
 import OwnWingCore
+import OwnWingUI
 import FilesCore
 
 final class ShareViewController: UIViewController {
@@ -16,7 +17,7 @@ final class ShareViewController: UIViewController {
             guard let self else { return }
             if let error { self.extensionContext?.cancelRequest(withError: error) } else { self.extensionContext?.completeRequest(returningItems: nil) }
         }
-        let host = UIHostingController(rootView: ShareView(model: model))
+        let host = UIHostingController(rootView: ShareView(model: model).room(.files))
         addChild(host)
         host.view.frame = view.bounds
         host.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
@@ -144,11 +145,11 @@ struct ShareView: View {
         NavigationStack {
             Group {
                 if !model.signedIn {
-                    ContentUnavailableView(t("ios.share.signed_out", "Sign in to OwnWing first"), systemImage: "person.crop.circle.badge.exclamationmark", description: Text(t("ios.share.signed_out_hint", "Open OwnWing and sign in to Files, then share again.")))
+                    Moment(.luna, title: t("ios.share.signed_out", "Sign in to OwnWing first"), message: t("ios.share.signed_out_hint", "Open OwnWing and sign in to Files, then share again."))
                 } else if model.loading {
                     ProgressView()
                 } else if model.files.isEmpty {
-                    ContentUnavailableView(t("ios.share.nothing", "Nothing to save"), systemImage: "doc", description: Text(t("ios.share.nothing_hint", "OwnWing saves files, photos and videos.")))
+                    Moment(.owen, title: t("ios.share.nothing", "Nothing to save"), message: t("ios.share.nothing_hint", "OwnWing saves files, photos and videos."))
                 } else {
                     content
                 }
@@ -169,24 +170,24 @@ struct ShareView: View {
     }
 
     @ViewBuilder var content: some View {
-        List {
+        GroupedList {
             Section {
                 ForEach(model.files) { f in
                     HStack {
-                        Image(systemName: "doc").foregroundStyle(.secondary)
+                        IconChip("doc")
                         Text(f.name).lineLimit(1)
                         Spacer()
-                        Text(ByteCountFormatter.string(fromByteCount: f.size, countStyle: .file)).font(.caption).foregroundStyle(.secondary)
+                        Text(ByteCountFormatter.string(fromByteCount: f.size, countStyle: .file)).font(.caption).foregroundStyle(Palette.label2)
                     }
                 }
-            } header: { Text(t("ios.share.files", "{n, plural, one {# file} other {# files}}", ["n": model.files.count])) }
+            } header: { SectionHead(t("ios.share.files", "{n, plural, one {# file} other {# files}}", ["n": model.files.count])) }
             switch model.phase {
             case .picking:
-                Section(t("ios.files.sheet.where", "Where")) {
+                Section(head: t("ios.files.sheet.where", "Where")) {
                     ScrollView(.horizontal) {
                         HStack(spacing: 2) {
                             ForEach(Array(model.path.enumerated()), id: \.element.id) { i, c in
-                                if i > 0 { Image(systemName: "chevron.forward").font(.caption2.weight(.bold)).foregroundStyle(.secondary) }
+                                if i > 0 { Image(systemName: "chevron.forward").font(.caption2.weight(.bold)).foregroundStyle(Palette.label2) }
                                 Button(c.name) { Task { await model.go(c.id) } }
                                     .font(.subheadline.weight(i == model.path.count - 1 ? .semibold : .regular))
                                     .buttonStyle(.plain)
@@ -196,17 +197,17 @@ struct ShareView: View {
                     }
                     .scrollIndicators(.hidden)
                     if model.readonly {
-                        Text(t("ios.files.new.managed", "Managed by its app: nothing can go in here from Files")).font(.footnote).foregroundStyle(.secondary)
+                        Text(t("ios.files.new.managed", "Managed by its app: nothing can go in here from Files")).font(.footnote).foregroundStyle(Palette.label2)
                     }
                     if let folders = model.folders {
-                        if folders.isEmpty { Text(t("ios.files.sheet.no_folders", "No folders in here.")).foregroundStyle(.secondary) }
+                        if folders.isEmpty { Text(t("ios.files.sheet.no_folders", "No folders in here.")).foregroundStyle(Palette.label2) }
                         ForEach(folders) { f in
                             Button { Task { await model.go(f.id) } } label: {
                                 HStack {
-                                    Image(systemName: "folder.fill").foregroundStyle(.tint)
+                                    IconChip("folder")
                                     Text(f.name).foregroundStyle(.primary).lineLimit(1)
                                     Spacer()
-                                    Image(systemName: f.readonly ? "lock.fill" : "chevron.forward").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                                    Image(systemName: f.readonly ? "lock.fill" : "chevron.forward").font(.caption.weight(.semibold)).foregroundStyle(Palette.label2)
                                 }
                             }
                             .disabled(f.readonly)
@@ -217,11 +218,11 @@ struct ShareView: View {
                 }
             case .sending(let done, let all):
                 Section {
-                    ProgressView(value: model.total == 0 ? Double(done) / Double(max(all, 1)) : Double(model.sent) / Double(model.total))
-                    Text(t("ios.share.sending", "Saving {index} of {total}…", ["index": min(done + 1, all), "total": all])).font(.footnote).foregroundStyle(.secondary)
+                    Meter(model.total == 0 ? Double(done) / Double(max(all, 1)) : Double(model.sent) / Double(model.total))
+                    Text(t("ios.share.sending", "Saving {index} of {total}…", ["index": min(done + 1, all), "total": all])).font(.footnote).foregroundStyle(Palette.label2)
                 }
             case .failed(let message):
-                Section { Text(message).foregroundStyle(.red) }
+                Section { Text(message).foregroundStyle(Palette.danger) }
             }
         }
     }

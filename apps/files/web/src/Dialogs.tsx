@@ -331,7 +331,7 @@ function Decorate({ node: start, close }: { node: Node; close: () => void }) {
           <button
             key={c}
             className={`swatch${node.color === c ? " on" : ""}`}
-            style={{ background: h < 0 ? "oklch(0.6 0.01 285)" : `oklch(0.66 0.15 ${h})` }}
+            style={{ background: h }}
             onClick={() => set({ color: c })}
             aria-label={colourName(c)}
             role="radio"

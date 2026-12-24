@@ -10,7 +10,7 @@ import { useActions } from "../actions";
 import { num, shortDate } from "../format";
 import { link } from "../router";
 import { t } from "../i18n";
-import { PageHead } from "../shell";
+import { Empty, PageHead } from "../shell";
 import { CardsSkeleton } from "../skeleton";
 
 interface Photo { id: number; key: string; w: number; h: number; sharp: number; favorite: boolean }
@@ -59,24 +59,25 @@ export function SimilarPage() {
   const trashAll = () => actions.trash(groups.flatMap(extraIds));
 
   return (
-    <div className="similar-page">
+    <>
       <PageHead
         title={t("photos.similar.title", "Similar photos")}
         note={data ? (groups.length
           ? <span className="figures">{t("photos.similar.note", "{count, plural, one {# moment shot more than once.} other {# moments shot more than once.}} Photos ringed the best of each: a favourite first, then the sharpest. Tap another photo to keep it instead.", { count: groups.length })}</span>
-          : t("photos.similar.none", "No near-duplicates left. Bursts and retakes show up here as you take them.")) : undefined}
+          : undefined) : undefined}
       >
         {groups.length > 0 && (
           <button className="btn primary" onClick={trashAll}><Trash size={18} /> {t("photos.similar.trash_all", "Keep the best, trash {count}", { count: num.format(totalExtra) })}</button>
         )}
       </PageHead>
       {!data && <CardsSkeleton count={4} />}
-      <div className="sim-list">
+      {data && !groups.length && <Empty bird="owen-cheer" title={t("photos.similar.done", "No near-duplicates left")}><p>{t("photos.similar.done_hint", "Bursts and retakes show up here as you take them.")}</p></Empty>}
+      <div>
         {groups.slice(0, shown).map((g) => <SimilarGroup key={g.photos[0].id} g={g} keep={keepOf(g)} onPick={(id) => setPick((p) => ({ ...p, [g.photos[0].id]: id }))}
           onTrash={() => actions.trash(extraIds(g))} onKeepAll={() => keepWhole(g)} />)}
       </div>
       {shown < groups.length && <div ref={more} className="sim-more" aria-hidden />}
-    </div>
+    </>
   );
 }
 
@@ -85,13 +86,13 @@ function SimilarGroup({ g, keep, onPick, onTrash, onKeepAll }: { g: Group; keep:
   const MAX = 12;
   const list = open ? g.photos : g.photos.slice(0, MAX);
   return (
-    <section className="sim-group panel">
+    <section className="sim-group">
       <header className="sim-head">
         <span className="sim-when">{shortDate(g.taken)}</span>
         <span className="sim-count figures">{t("photos.similar.shots", "{count, plural, one {# shot} other {# shots}}", { count: g.photos.length })}</span>
         <span className="sim-actions">
-          <button className="btn ghost" onClick={onKeepAll}>{t("photos.similar.keep_all", "Keep all")}</button>
-          <button className="btn ghost danger" onClick={onTrash}><Trash size={16} /> {t("photos.similar.trash_group", "Trash {count}", { count: num.format(g.photos.length - 1) })}</button>
+          <button className="btn" onClick={onKeepAll}>{t("photos.similar.keep_all", "Keep all")}</button>
+          <button className="btn danger" onClick={onTrash}><Trash size={16} /> {t("photos.similar.trash_group", "Trash {count}", { count: num.format(g.photos.length - 1) })}</button>
         </span>
       </header>
       <div className="sim-row">

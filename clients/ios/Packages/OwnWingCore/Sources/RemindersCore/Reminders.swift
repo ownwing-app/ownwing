@@ -95,22 +95,11 @@ public enum SmartList: String, CaseIterable, Sendable, Identifiable {
     /// SF Symbol, the web's icons.
     public var symbol: String {
         switch self {
-        case .today: "sun.max.fill"
+        case .today: "checkmark.circle"
         case .scheduled: "calendar"
-        case .flagged: "flag.fill"
-        case .completed: "checkmark"
-        case .all: "tray.fill"
-        }
-    }
-
-    /// The web's tile colour.
-    public var color: UInt32 {
-        switch self {
-        case .today: 0x0A84FF
-        case .scheduled: 0xFF3B30
-        case .flagged: 0xFF9500
-        case .completed: 0x8E8E93
-        case .all: 0x3A3A3C
+        case .flagged: "flag"
+        case .completed: "checkmark.seal"
+        case .all: "tray"
         }
     }
 
@@ -142,6 +131,12 @@ public enum SmartList: String, CaseIterable, Sendable, Identifiable {
 
 /// What the phone decides the way the web does (apps/calendar/web/src/reminders/data.ts).
 public enum ReminderRules {
+    /// What was completed since midnight, without what `today` already holds: Today's progress counts it.
+    public static func doneToday(completed: [Reminder], today: [Reminder], now: Date = Date(), calendar: Calendar = .current) -> [Reminder] {
+        let midnight = Int64(calendar.startOfDay(for: now).timeIntervalSince1970 * 1000), have = Set(today.map(\.id))
+        return completed.filter { ($0.completedAt ?? 0) >= midnight && !have.contains($0.id) }
+    }
+
     /// The top-level reminders of `list`, each with its subtasks after it (`ordered`'s rows grouped).
     public static func blocks(_ list: [Reminder]) -> [[Reminder]] {
         var out: [[Reminder]] = []

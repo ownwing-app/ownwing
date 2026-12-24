@@ -1,10 +1,10 @@
 // The lists of notes: All notes, a folder, Pinned, Recent, Shared with me, Locked, Trash, a tag,
 // search; as a list or a gallery (look.ts, per browser). Pinned notes come first everywhere.
-import { useEffect, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import * as Dropdown from "@radix-ui/react-dropdown-menu";
 import { attachmentUrl, type Folder, type NoteSummary, type View } from "../api";
 import * as act from "../actions";
-import { DotsThree, Folder as FolderIcon, GridFour, Hashtag, ListBullets, Lock, MagnifyingGlass, Notes, Pin, Plus, Trash, Users } from "../icons";
+import { DotsThree, Folder as FolderIcon, GridFour, ListBullets, Lock, Notes, Pin, Plus, Trash, Users } from "../icons";
 import { useLook } from "../look";
 import { link, useLocation } from "../router";
 import { FolderMenu, FolderTree, PageHead, TagList } from "../shell";
@@ -15,12 +15,12 @@ import { dir, t } from "../i18n";
 function ViewToggle() {
   const { view, setView } = useLook();
   return (
-    <div className="seg panel" role="radiogroup" aria-label={t("notes.view.label", "Show as")}>
-      <button role="radio" aria-checked={view === "list"} className={view === "list" ? "on" : ""} onClick={() => setView("list")} aria-label={t("notes.view.list", "List")} title={t("notes.view.list", "List")}>
-        <ListBullets size={18} />
+    <div className="seg" role="radiogroup" aria-label={t("notes.view.label", "Show as")}>
+      <button role="radio" aria-checked={view === "grid"} className={view === "grid" ? "on" : ""} onClick={() => setView("grid")} aria-label={t("notes.view.cards", "Cards")}>
+        <GridFour size={18} className="seg-icon" /> <span className="tool-label">{t("notes.view.cards", "Cards")}</span>
       </button>
-      <button role="radio" aria-checked={view === "grid"} className={view === "grid" ? "on" : ""} onClick={() => setView("grid")} aria-label={t("notes.view.gallery", "Gallery")} title={t("notes.view.gallery", "Gallery")}>
-        <GridFour size={18} />
+      <button role="radio" aria-checked={view === "list"} className={view === "list" ? "on" : ""} onClick={() => setView("list")} aria-label={t("notes.view.list", "List")}>
+        <ListBullets size={18} className="seg-icon" /> <span className="tool-label">{t("notes.view.list", "List")}</span>
       </button>
     </div>
   );
@@ -97,30 +97,68 @@ function NoteRow({ n, folders }: { n: NoteSummary; folders?: Map<string, string>
 }
 
 function NoteCard({ n }: { n: NoteSummary }) {
+  const date = when(n.trashedAt ?? n.updatedAt);
+  // the tags at the end of the first lines are the pills under them
+  const text = n.snippet.replace(/(\s*#[\p{L}\p{N}_-]+)+$/u, "");
   return (
-    <a href={href(n)} className="note-card panel panel-hover" onClick={(e) => link(e, href(n))}>
-      <span className="note-card-face">
-        {n.thumb && !n.locked ? (
-          <img src={attachmentUrl(n.thumb)} alt="" loading="lazy" />
-        ) : n.locked ? (
-          <span className="note-card-lock">
-            <Lock size={26} />
-          </span>
-        ) : (
-          <span className="note-card-text">{n.snippet}</span>
-        )}
+    <a href={href(n)} className="note-card" onClick={(e) => link(e, href(n))}>
+      {n.thumb && !n.locked && <img src={attachmentUrl(n.thumb)} alt="" loading="lazy" />}
+      <span className="note-title">
+        <span className="note-name">{n.title || t("notes.untitled", "New note")}</span>
+        <Badges n={n} />
       </span>
-      <span className="note-card-label">
-        <span className="note-title">
-          {n.title || t("notes.untitled", "New note")}
-          <Badges n={n} />
+      {n.locked ? <span className="note-card-text">{t("notes.locked.snippet", "Locked")}</span> : text && <span className="note-card-text">{text}</span>}
+      {n.tags.length > 0 && !n.locked && (
+        <span className="note-tags">
+          {n.tags.slice(0, 3).map((tag) => (
+            <span key={tag} className="note-tag">
+              #{tag}
+            </span>
+          ))}
         </span>
-        <span className="note-date figures">{when(n.trashedAt ?? n.updatedAt)}</span>
-      </span>
-      <span className="note-card-more" onClick={(e) => e.preventDefault()}>
-        <NoteMenu note={n} />
+      )}
+      <span className="note-card-foot">
+        <span className="note-date figures">{n.owner ? `${date} · ${t("notes.shared_by", "From {name}", { name: n.owner.name })}` : date}</span>
+        <span className="note-card-more" onClick={(e) => e.preventDefault()}>
+          <NoteMenu note={n} />
+        </span>
       </span>
     </a>
+  );
+}
+
+/** How many columns of cards the list is wide: two on a phone, then one per 230 px. */
+function useColumns() {
+  const [n, setN] = useState(4);
+  const ref = useCallback((el: HTMLDivElement | null) => {
+    if (!el) return;
+    const measure = () => {
+      const w = el.clientWidth;
+      setN(w < 300 ? 1 : w < 560 ? 2 : Math.min(5, Math.floor((w + 12) / 242)));
+    };
+    measure();
+    const seen = new ResizeObserver(measure);
+    seen.observe(el);
+    return () => seen.disconnect();
+  }, []);
+  return [ref, n] as const;
+}
+
+/** Cards dealt across the columns, so the first row reads in order. */
+function NoteCards({ list }: { list: NoteSummary[] }) {
+  const [ref, n] = useColumns();
+  return (
+    <div className="note-cards" ref={ref} style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
+      {Array.from({ length: n }, (_, c) => (
+        <div key={c} className="note-column">
+          {list
+            .filter((_, i) => i % n === c)
+            .map((note) => (
+              <NoteCard key={note.id} n={note} />
+            ))}
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -144,13 +182,9 @@ export function NoteGrid({ notes, empty, keepOrder = false }: { notes: NoteSumma
   if (!notes.length) return <>{empty}</>;
   const list = keepOrder ? notes : [...notes].sort(order);
   return view === "grid" ? (
-    <div className="note-cards">
-      {list.map((n) => (
-        <NoteCard key={n.id} n={n} />
-      ))}
-    </div>
+    <NoteCards list={list} />
   ) : (
-    <div className="note-list list-card panel">
+    <div className="note-list">
       {list.map((n) => (
         <NoteRow key={n.id} n={n} folders={names} />
       ))}
@@ -158,10 +192,13 @@ export function NoteGrid({ notes, empty, keepOrder = false }: { notes: NoteSumma
   );
 }
 
-function Empty({ icon, title, text, action }: { icon: ReactNode; title: string; text: string; action?: ReactNode }) {
+/** Nothing here: a bird, a line, a way on. */
+export function Empty({ bird = "owen", title, text, action }: { bird?: "owen" | "owen-think" | "owen-sleep" | "luna"; title: string; text: string; action?: ReactNode }) {
   return (
     <div className="empty">
-      <div className="empty-art">{icon}</div>
+      <div className="empty-art" aria-hidden>
+        <img src={`/flock/${bird}.svg`} alt="" />
+      </div>
       <strong>{title}</strong>
       <p>{text}</p>
       {action && <div className="empty-actions">{action}</div>}
@@ -193,12 +230,12 @@ export function Place({ view, trashDays }: { view: View; trashDays: number }) {
     here.set(null);
   }, [title]);
   const empties: Record<View, ReactNode> = {
-    all: <Empty icon={<Notes size={30} />} title={t("notes.empty.all.title", "No notes yet")} text={t("notes.empty.all.text", "Write one, or bring yours from Google Keep, Evernote or Markdown files (New › Import).")} action={<NewButton />} />,
-    pinned: <Empty icon={<Pin size={30} />} title={t("notes.empty.pinned.title", "Nothing pinned")} text={t("notes.empty.pinned.text", "Pin the notes you open often: they stay at the top of every list.")} />,
-    recent: <Empty icon={<Notes size={30} />} title={t("notes.empty.recent.title", "Nothing recent")} text={t("notes.empty.recent.text", "The notes you change show here.")} />,
-    shared: <Empty icon={<Users size={30} />} title={t("notes.empty.shared.title", "Nothing shared with you")} text={t("notes.empty.shared.text", "When someone in your home shares a note or a folder with you, it shows here.")} />,
-    locked: <Empty icon={<Lock size={30} />} title={t("notes.empty.locked.title", "No locked notes")} text={t("notes.empty.locked.text", "Lock a note from its menu: opening it then needs a fresh check with OwnWing. It isn't encryption: whoever runs the server can still read it.")} />,
-    trash: <Empty icon={<Trash size={30} />} title={t("notes.empty.trash.title", "The trash is empty")} text={t("notes.empty.trash.text", "Notes you delete stay here for {days} days, then go for good.", { days: trashDays })} />,
+    all: <Empty bird="owen" title={t("notes.empty.all.title", "No notes yet")} text={t("notes.empty.all.text", "Write one, or bring yours from Google Keep, Evernote or Markdown files (New › Import).")} action={<NewButton />} />,
+    pinned: <Empty bird="owen" title={t("notes.empty.pinned.title", "Nothing pinned")} text={t("notes.empty.pinned.text", "Pin the notes you open often: they stay at the top of every list.")} />,
+    recent: <Empty bird="owen" title={t("notes.empty.recent.title", "Nothing recent")} text={t("notes.empty.recent.text", "The notes you change show here.")} />,
+    shared: <Empty bird="owen" title={t("notes.empty.shared.title", "Nothing shared with you")} text={t("notes.empty.shared.text", "When someone in your home shares a note or a folder with you, it shows here.")} />,
+    locked: <Empty bird="luna" title={t("notes.empty.locked.title", "No locked notes")} text={t("notes.empty.locked.text", "Lock a note from its menu: opening it then needs a fresh check with OwnWing. It isn't encryption: whoever runs the server can still read it.")} />,
+    trash: <Empty bird="owen" title={t("notes.empty.trash.title", "The trash is empty")} text={t("notes.empty.trash.text", "Notes you delete stay here for {days} days, then go for good.", { days: trashDays })} />,
   };
   return (
     <div className="page">
@@ -208,7 +245,7 @@ export function Place({ view, trashDays }: { view: View; trashDays: number }) {
         tools={
           <>
             {view === "trash" && !!notes?.length && (
-              <button className="tool-pill pill panel" onClick={act.emptyTrash}>
+              <button className="tool-pill pill" onClick={act.emptyTrash}>
                 <Trash size={18} /> <span className="tool-label">{t("notes.empty_trash.action", "Empty the trash")}</span>
               </button>
             )}
@@ -216,8 +253,24 @@ export function Place({ view, trashDays }: { view: View; trashDays: number }) {
           </>
         }
       />
+      {view === "all" && <Shortcuts />}
       <NoteGrid notes={notes} empty={empties[view]} keepOrder={view === "recent" || view === "trash"} />
     </div>
+  );
+}
+
+/** Phones: All, Pinned and the folders, one tap from the list (wide screens have them in the sidebar). */
+function Shortcuts() {
+  const top = (useFolders() ?? []).filter((f) => !f.parent).sort((a, b) => collate(a.name, b.name));
+  const links = [{ path: "/", label: t("notes.chip.all", "All") }, { path: "/pinned", label: t("notes.place.pinned", "Pinned") }, ...top.map((f) => ({ path: `/folder/${f.id}`, label: f.name }))];
+  return (
+    <nav className="chips shortcuts" aria-label={t("notes.places", "Places")}>
+      {links.map((l) => (
+        <a key={l.path} className={`chip${l.path === "/" ? " on" : ""}`} href={l.path} onClick={(e) => link(e, l.path)}>
+          {l.label}
+        </a>
+      ))}
+    </nav>
   );
 }
 
@@ -258,7 +311,7 @@ export function FolderPage({ id }: { id: string }) {
         tools={
           <>
             {folder && folder.role !== "viewer" && (
-              <button className="tool-pill pill panel" onClick={() => void act.newNote(id)}>
+              <button className="tool-pill pill" onClick={() => void act.newNote(id)}>
                 <Plus size={18} /> <span className="tool-label">{t("notes.action.new_note", "New note")}</span>
               </button>
             )}
@@ -278,7 +331,7 @@ export function FolderPage({ id }: { id: string }) {
       )}
       <NoteGrid
         notes={notes}
-        empty={<Empty icon={<FolderIcon size={30} />} title={t("notes.empty.folder.title", "No notes in this folder")} text={t("notes.empty.folder.text", "New notes made here stay in it.")} action={folder && folder.role !== "viewer" ? <NewButton folder={id} /> : undefined} />}
+        empty={<Empty bird="owen" title={t("notes.empty.folder.title", "No notes in this folder")} text={t("notes.empty.folder.text", "New notes made here stay in it.")} action={folder && folder.role !== "viewer" ? <NewButton folder={id} /> : undefined} />}
       />
     </div>
   );
@@ -290,7 +343,7 @@ export function TagPage({ tag }: { tag: string }) {
   return (
     <div className="page">
       <PageHead kicker={t("notes.tag.kicker", "Tag")} title={`#${tag}`} sub={notes ? noteCount(notes.length) : undefined} tools={<ViewToggle />} />
-      <NoteGrid notes={notes} empty={<Empty icon={<Hashtag size={30} />} title={t("notes.empty.tag.title", "No notes with this tag")} text={t("notes.empty.tag.text", "Write #{tag} in a note to find it here.", { tag })} />} />
+      <NoteGrid notes={notes} empty={<Empty bird="owen-think" title={t("notes.empty.tag.title", "No notes with this tag")} text={t("notes.empty.tag.text", "Write #{tag} in a note to find it here.", { tag })} />} />
     </div>
   );
 }
@@ -328,9 +381,9 @@ export function SearchPage() {
     <div className="page">
       <PageHead title={q ? t("notes.search.title", "“{q}”", { q }) : t("notes.search", "Search")} sub={notes ? noteCount(notes.length) : undefined} tools={<ViewToggle />} />
       {q ? (
-        <NoteGrid notes={notes} keepOrder empty={<Empty icon={<MagnifyingGlass size={30} />} title={t("notes.search.none.title", "Nothing found")} text={t("notes.search.none.text", "No note has these words. Try fewer, or another spelling.")} />} />
+        <NoteGrid notes={notes} keepOrder empty={<Empty bird="owen-think" title={t("notes.search.none.title", "Nothing found")} text={t("notes.search.none.text", "No note has these words. Try fewer, or another spelling.")} />} />
       ) : (
-        <Empty icon={<MagnifyingGlass size={30} />} title={t("notes.search.start.title", "Search every note")} text={t("notes.search.start.text", "Titles, text, checklists and #tags.")} />
+        <Empty bird="owen" title={t("notes.search.start.title", "Search every note")} text={t("notes.search.start.text", "Titles, text, checklists and #tags.")} />
       )}
     </div>
   );
@@ -346,12 +399,12 @@ export function FoldersPage() {
       <PageHead
         title={t("notes.place.folders", "Folders")}
         tools={
-          <button className="tool-pill pill panel" onClick={() => act.newFolder(null)}>
+          <button className="tool-pill pill" onClick={() => act.newFolder(null)}>
             <Plus size={18} /> <span className="tool-label">{t("notes.action.new_folder", "New folder")}</span>
           </button>
         }
       />
-      <div className="list-card panel folders-card">
+      <div className="panel folders-card">
         {[
           { path: "/pinned", label: t("notes.place.pinned", "Pinned"), Icon: Pin },
           { path: "/recent", label: t("notes.place.recent", "Recent"), Icon: Notes },
@@ -363,7 +416,7 @@ export function FoldersPage() {
         ))}
       </div>
       <h2 className="section-title">{t("notes.folders", "Folders")}</h2>
-      <div className="list-card panel folders-card">{folders?.length ? <FolderTree folders={folders} active={path} /> : <p className="side-empty">{t("notes.folders.none", "No folders yet")}</p>}</div>
+      <div className="panel folders-card">{folders?.length ? <FolderTree folders={folders} active={path} /> : <p className="side-empty">{t("notes.folders.none", "No folders yet")}</p>}</div>
       <h2 className="section-title">{t("notes.tags", "Tags")}</h2>
       <TagList active={path} />
     </div>

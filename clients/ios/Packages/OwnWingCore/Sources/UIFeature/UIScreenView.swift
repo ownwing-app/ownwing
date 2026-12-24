@@ -16,12 +16,12 @@ struct AdaptiveRootView: View {
         let ref = root ?? UIScreenRef(path: module.entry)
         NavigationStack(path: $nav.stack) {
             UIScreenHost(ref: ref, navigator: navigator, context: module.context, isRoot: true)
+                .roomStack()
                 .navigationDestination(for: UIScreenRef.self) { r in
-                    UIScreenHost(ref: r, navigator: navigator, context: module.context, isRoot: false)
+                    UIScreenHost(ref: r, navigator: navigator, context: module.context, isRoot: false).roomPage()
                 }
         }
         .reportsModuleDepth(nav.stack.count)
-        .tint(module.context.accent)
         // its own language, and that language's direction: English screens read left to right in an Arabic app
         .environment(\.locale, module.context.locale)
         .environment(\.layoutDirection, module.context.language.rightToLeft ? .rightToLeft : .leftToRight)
@@ -90,7 +90,7 @@ private struct ModalStack: View {
         }
         .environment(\.uiInSheet, true)
         .modifier(UIModals(navigator: navigator, context: context))
-        .tint(context.accent)
+        .tint(context.accent.room.text)
     }
 }
 
@@ -133,11 +133,13 @@ struct UIScreenView: View {
         let title = ctx.text(doc?.title) ?? ""
         // a screen of tabs: its pages carry the large title (UITabTitle.swift)
         let tabbed = ambient == nil && doc?.largeTitle == true && doc?.body.type == "tabs"
+        let large = ambient == nil && doc?.largeTitle == true && !tabbed
         content(ctx, doc, ambient: ambient)
+            .modifier(UILargeTitle(title: large ? title : nil, subtitle: ctx.text(doc?.subtitle)))
             .environment(\.uiTabTitles, tabbed ? tabTitles : nil)
             .navigationTitle(title)
-            .navigationSubtitle(ctx.text(doc?.subtitle) ?? "")
-            .navigationBarTitleDisplayMode(doc?.largeTitle == true && !tabbed ? .large : .inline)
+            .navigationSubtitle(large ? "" : ctx.text(doc?.subtitle) ?? "")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 if ambient == nil { toolbar(ctx, doc) }
                 if tabbed { ToolbarItem(placement: .principal) { UITabBarTitle(text: title, titles: tabTitles) } }
@@ -148,7 +150,7 @@ struct UIScreenView: View {
             .modifier(UIAmbientChrome(model: model, spec: ambient, state: ambientState, title: title, isRoot: isRoot))
             .modifier(UIScreenLifecycle(model: model))
             .modifier(UIAmbientAppearance(on: ambient != nil, state: ambientState))
-            .tint(ctx.accent)
+            .tint(ctx.accentText)
     }
 
     @ViewBuilder func content(_ ctx: UICtx, _ doc: UIScreenDocument?, ambient: UIAmbient?) -> some View {
@@ -157,13 +159,11 @@ struct UIScreenView: View {
             case .loading:
                 ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
             case .failed(let why):
-                ContentUnavailableView {
-                    Label(t("ios.ui.cant_open", "Couldn't open this"), systemImage: "wifi.exclamationmark")
-                } description: { Text(verbatim: why) } actions: {
-                    Button(t("ios.ui.try_again", "Try again")) { Task { await model.reload() } }.buttonStyle(.borderedProminent)
+                Moment(.owenSleep, title: t("ios.ui.cant_open", "Couldn't open this"), message: why, height: 200) {
+                    Button(t("ios.ui.try_again", "Try again")) { Task { await model.reload() } }.buttonStyle(.room(.ink))
                 }
             case .tooLarge:
-                ContentUnavailableView(t("ios.ui.screen_too_large", "This screen is too large"), systemImage: "doc.badge.ellipsis")
+                Moment(.owenThink, title: t("ios.ui.screen_too_large", "This screen is too large"))
             case .newer:
                 UIPlaceholder().padding()
             case .ready:
@@ -182,14 +182,14 @@ struct UIScreenView: View {
 
     @ToolbarContentBuilder func toolbar(_ ctx: UICtx, _ doc: UIScreenDocument?) -> some ToolbarContent {
         if isRoot && !inSheet && goHome != nil {
-            ToolbarItem(placement: .topBarLeading) { OwnWingHubButton(tint: ctx.accent, compact: (doc?.toolbar.count ?? 0) >= 2) }
+            RoomTool(.topBarLeading) { OwnWingHubButton(ModuleID(rawValue: model.context.appID).mark) }
         }
         if isRoot && inSheet {
             ToolbarItem(placement: .topBarLeading) { Button(t("ios.ui.close", "Close")) { model.back() } }
         }
-        if let doc { UIToolbarContent(items: doc.toolbar.map { JSON.map($0.raw) }, ctx: ctx) }
+        if let doc { UIToolbarContent(items: doc.toolbar.map { JSON.map($0.raw) }, ctx: ctx, painted: !inSheet) }
         if isRoot && !inSheet && notifications != nil {
-            ToolbarItem(placement: .topBarTrailing) { ModuleNotificationsButton(tint: ctx.accent) }
+            RoomTool { ModuleNotificationsButton() }
         }
     }
 }
@@ -299,7 +299,7 @@ struct UIScreenBody: View {
         let selfScrolling = Self.scrolls(doc.body)
         Group {
             if nodes.count == 1, let n = nodes.first, ["empty", "progress"].contains(n.block.type) {
-                UIBlockView(node: n).frame(maxWidth: .infinity, maxHeight: .infinity)
+                UIBlockView(node: n).frame(maxWidth: .infinity, maxHeight: .infinity).environment(\.uiWholePage, true)
             } else if selfScrolling {
                 VStack(spacing: 0) { ForEach(nodes) { UIBlockView(node: $0) } }
             } else {
@@ -334,10 +334,12 @@ struct OfflineBanner: View {
             Text(verbatim: when.isEmpty ? t("ios.ui.offline", "Offline") : t("ios.ui.offline_updated", "Offline · updated {time}", ["time": when]))
         }
         .font(.footnote.weight(.medium))
-        .foregroundStyle(.secondary)
+        .foregroundStyle(Brand.ink)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 8)
+        .background(Brand.goldSoft, in: Capsule())
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 6)
-        .background(.bar)
+        .padding(.top, 14)
         .accessibilityElement(children: .combine)
     }
 }
@@ -347,19 +349,9 @@ struct ToastView: View {
     /// the toast's button was tapped (revision 3: `action`, "Undo")
     var onAction: () -> Void = {}
     var body: some View {
-        HStack(spacing: 8) {
-            if toast.style == "success" { Image(systemName: "checkmark.circle.fill").foregroundStyle(.green) }
-            if toast.style == "error" { Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.red) }
-            Text(verbatim: toast.message).font(.subheadline.weight(.medium)).foregroundStyle(.primary)
-            if let action = toast.action {
-                Button { onAction() } label: { Text(verbatim: action.label).font(.subheadline.weight(.semibold)) }
-                    .buttonStyle(.plain).foregroundStyle(Color.accentColor)
-                    .padding(.leading, 6).contentShape(Rectangle())
-            }
+        ToastBar(toast.message, symbol: toast.style == "success" ? "checkmark.circle.fill" : (toast.style == "error" ? "exclamationmark.triangle.fill" : nil)) {
+            if let action = toast.action { Button(action.label, action: onAction).buttonStyle(ToastButtonStyle()) }
         }
-        .padding(.horizontal, 16).padding(.vertical, 10)
-        .background(.regularMaterial, in: Capsule())
-        .shadow(color: .black.opacity(0.12), radius: 8, y: 2)
         .padding(.horizontal, 16)
         .accessibilityElement(children: toast.action == nil ? .combine : .contain)
         .accessibilityAddTraits(.updatesFrequently)
@@ -371,5 +363,16 @@ extension UIBodySize {
     /// `safeAreaInsets` are its container's, already outside such a view: never take them off again.)
     static func of(_ p: GeometryProxy) -> UIBodySize {
         UIBodySize(width: Double(p.size.width), height: Double(p.size.height))
+    }
+}
+
+/// A screen's large title, with its subtitle, on the paint.
+private struct UILargeTitle: ViewModifier {
+    let title: String?
+    let subtitle: String?
+    func body(content: Content) -> some View {
+        if let title {
+            content.roomTitle(title) { if let subtitle, !subtitle.isEmpty { Text(verbatim: subtitle).typeface(.label) } }
+        } else { content }
     }
 }

@@ -90,7 +90,7 @@ class ContractTests {
     @Test fun the_launcher_list() {
         val apps = OwnWingJson.decodeFromString(Envelope.serializer(AppList.serializer()), fixture("auth/apps.json")).data!!.apps
         assertEquals(listOf("photos", "sample-notes"), apps.map { it.id })
-        assertEquals("#F4CE23", apps.first().color)
+        assertEquals("#FF7FA8", apps.first().color)
         assertEquals(listOf(true, false), apps.map { it.isCore })
         assertEquals(listOf(listOf("fr", "pt-BR"), listOf("fr")), apps.map { it.languages })
         // an older server sends no `core`: the id decides
@@ -266,29 +266,24 @@ class ContractTests {
 
     @Test fun home_entrance_timeline() {
         val e = app.ownwing.app.HubEntrance
-        // the glow: from nothing, scaled up, to still
-        assertEquals(0f, e.glow(0f, false).alpha)
-        assertEquals(1.15f, e.glow(0f, false).scale, 1e-4f)
-        assertEquals(1f, e.glow(900f, false).alpha)
-        // the name waits 220 ms, 20 dp below, and is in place 560 ms later
-        assertEquals(0f, e.greetingLine(1, 220f, false).alpha)
-        assertEquals(20f, e.greetingLine(1, 220f, false).rise, 1e-4f)
-        assertEquals(1f, e.greetingLine(1, 780f, false).alpha)
-        // Today's cards 70 ms apart from 540; their counts count up over 700 ms
-        assertEquals(680f, e.todayCardAt(1))
-        assertEquals(0.96f, e.todayCard(0, 0f, false).scale, 1e-4f)
-        assertEquals(0, e.count(4, 610f, 610f, false))
-        assertEquals(4, e.count(4, 610f, 1310f, false))
-        // the app cards' spring overshoots a little and settles on 1
+        // the greeting waits 80 ms, 20 dp below, and is in place 560 ms later
+        assertEquals(0f, e.greeting(80f, false).alpha)
+        assertEquals(20f, e.greeting(80f, false).rise, 1e-4f)
+        assertEquals(1f, e.greeting(640f, false).alpha)
+        // the logos 40 ms apart from 240, each from 28 dp above
+        assertEquals(320f, e.appAt(2))
+        assertEquals(0f, e.app(2, 320f, false).alpha)
+        assertEquals(-28f, e.app(2, 320f, false).rise, 1e-4f)
+        assertEquals(0f, e.app(7, e.end(8), false).rise, 0.1f)
+        assertEquals(1f, e.today(e.end(0), false).alpha)
+        // the spring they land on overshoots a little and settles on 1
         assertTrue((0..800).map { e.spring(it / 1000f) }.max() > 1f)
         assertEquals(1f, e.spring(1.5f), 1e-3f)
-        assertEquals(0.9f, e.card(800f, 800f, false).scale, 1e-4f)
-        // reduced motion: nothing moves, scales or counts, the glow is there at once, all of it in 200 ms
-        assertEquals(1f, e.glow(0f, true).alpha)
-        assertEquals(0f, e.card(2000f, 100f, true).rise)
-        assertEquals(1f, e.card(2000f, 100f, true).scale)
-        assertEquals(4, e.count(4, 610f, 0f, true))
-        assertEquals(1f, e.greetingLine(1, 200f, true).alpha)
+        // reduced motion: nothing moves, all of it in 200 ms
+        assertEquals(0f, e.app(2, 100f, true).rise)
+        assertEquals(0f, e.owen(100f, true).rise)
+        assertEquals(1f, e.app(2, 200f, true).alpha)
+        assertEquals(1f, e.greeting(200f, true).alpha)
     }
 
     @Test fun notifications_list_and_settings() {
@@ -317,7 +312,7 @@ class ContractTests {
             assertTrue("a notification's url is absolute on its app's origin", n.url!!.startsWith(app.url))
         }
         assertEquals(listOf("ownwing", "photos", "files", "reminders"), l.apps.map { it.app })
-        assertEquals("#5B6CFF", l.apps.first { it.app == "files" }.color)
+        assertEquals("#36A9FF", l.apps.first { it.app == "files" }.color)
         assertEquals(null, l.apps.first { it.app == "ownwing" }.color)
         assertEquals(l.unread, l.apps.sumOf { it.unread })
         // the phone opens it as a search hit: the path on its app's address

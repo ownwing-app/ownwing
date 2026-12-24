@@ -1,43 +1,35 @@
 package app.ownwing.adaptive.ui
 
-import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.sizeIn
-import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.heading
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -47,20 +39,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.scale
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import app.ownwing.adaptive.doc.Block
 import app.ownwing.adaptive.expr.Values
 import app.ownwing.core.t
-import app.ownwing.ui.SettingsIcon
 import app.ownwing.ui.IconTile
 import app.ownwing.ui.OwnWingGroup
 import app.ownwing.ui.OwnWingRefresh
@@ -68,12 +57,6 @@ import app.ownwing.ui.OwnWingRow
 import app.ownwing.ui.OwnWingTile
 import app.ownwing.ui.SectionHeader
 import app.ownwing.ui.segmentShape
-import androidx.compose.material3.MaterialShapes
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.toShape
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.compositionLocalOf
-import androidx.compose.ui.graphics.Shape
 import kotlinx.coroutines.launch
 
 private enum class Pos { Only, First, Middle, Last }
@@ -156,7 +139,7 @@ private fun CompositionLocalProviderUnbounded(content: @Composable () -> Unit) =
 private fun EntryView(e: Entry, ctx: Ctx, settings: Boolean, plain: Boolean, inset: Dp, first: Boolean) {
     when (e) {
         is Entry.Header -> SectionHeader(e.text, Modifier.padding(horizontal = inset, vertical = 0.dp).padding(top = if (first) 0.dp else 16.dp).headingSemantics())
-        is Entry.Footer -> Text(e.text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = inset + 16.dp, end = inset + 16.dp, top = 8.dp, bottom = 4.dp))
+        is Entry.Footer -> Text(e.text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = inset, end = inset, top = 8.dp, bottom = 4.dp))
         is Entry.Plain -> RenderBlock(e.slot.block, e.slot.ctx, Modifier.fillMaxWidth().padding(horizontal = inset))
         is Entry.Gap -> Spacer(Modifier.height(24.dp))
         is Entry.Item -> {
@@ -184,7 +167,6 @@ fun RowBlock(b: Block, ctx: Ctx) {
     val p = palette()
     val chips = LocalSettingsRows.current
     val seg = LocalRowSegment.current
-    val accent = ctx.host.accent ?: p.primary
     val title = ctx.str(b, "title")
     val subtitle = ctx.str(b, "subtitle")?.takeIf { it.isNotEmpty() }
     val value = ctx.str(b, "value")?.takeIf { it.isNotEmpty() }
@@ -193,7 +175,7 @@ fun RowBlock(b: Block, ctx: Ctx) {
     val badge = ctx.str(b, "badge")
     val accessory = ctx.str(b, "accessory") ?: "none"
     val destructive = ctx.str(b, "role") == "destructive"
-    val iconColor = ctx.color(b, "iconColor", p, if (destructive) p.error else accent)!!
+    val iconColor = ctx.color(b, "iconColor", p, if (destructive) p.error else p.primary)!!
     val tappable = b["onTap"] != null
     val leadingBlock = b.block("leading")
     val contentBlock = b.block("content")
@@ -209,10 +191,9 @@ fun RowBlock(b: Block, ctx: Ctx) {
                 else Icon(AdaptiveIcons.of("person"), null, tint = p.onSurfaceVariant)
             }
         } }
-        // a settings-like row's circle and a content row's tile: the document's colour as a tonal pair, never a saturated fill with a white glyph
-        icon != null && chips -> { { val (c, on) = tonal(iconColor); SettingsIcon(AdaptiveIcons.of(icon), c, on) } }
+        // a settings-like row's circle and a content row's tile: the document's colour as a soft ground and its glyph
         icon != null && (b.has("iconColor") || destructive) -> { { val (c, on) = tonal(iconColor); IconTile(AdaptiveIcons.of(icon), container = c, content = on) } }
-        icon != null -> { { IconTile(AdaptiveIcons.of(icon), container = p.primaryContainer, content = p.onPrimaryContainer) } }
+        icon != null -> { { IconTile(AdaptiveIcons.of(icon)) } }
         else -> null
     }
     // a trailing block, a badge, the accessory's check or info (a chevron draws nothing on Android: the ripple says it opens)
@@ -220,7 +201,7 @@ fun RowBlock(b: Block, ctx: Ctx) {
     val trailingUi: (@Composable () -> Unit)? = if (trailingBlock != null || badge != null || showAccessory) { {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (trailingBlock != null) RenderBlock(trailingBlock, ctx)
-            if (badge != null) { val (bc, bon) = tonal(accent); Box(Modifier.background(bc, RoundedCornerShape(50)).padding(horizontal = 8.dp, vertical = 2.dp)) { Text(badge, color = bon, style = MaterialTheme.typography.labelMedium) } }
+            if (badge != null) Box(Modifier.background(p.primaryContainer, RoundedCornerShape(50)).padding(horizontal = 8.dp, vertical = 2.dp)) { Text(badge, color = p.onPrimaryContainer, style = MaterialTheme.typography.labelMedium) }
             if (showAccessory) Icon(AdaptiveIcons.of(accessory), null, Modifier.size(24.dp), tint = p.primary)
         }
     } } else null
@@ -251,6 +232,7 @@ fun RowBlock(b: Block, ctx: Ctx) {
         backgroundContent = {
             val acts = when (state.dismissDirection) { SwipeToDismissBoxValue.StartToEnd -> lead; else -> swipe }
             val a = acts.firstOrNull()
+            val accent = ctx.host.accent ?: p.primary
             val tint = if (a?.get("role") == "destructive") p.error else Tokens.color(ctx.v(a?.get("tint")), p, accent) ?: accent
             if (state.dismissDirection != SwipeToDismissBoxValue.Settled) Row(Modifier.fillMaxSize().background(tint).padding(horizontal = 24.dp), verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = if (state.dismissDirection == SwipeToDismissBoxValue.StartToEnd) Arrangement.Start else Arrangement.End) {
@@ -264,25 +246,24 @@ fun RowBlock(b: Block, ctx: Ctx) {
 @Composable
 fun DetailBlock(b: Block, ctx: Ctx) {
     val p = palette()
-    val accent = ctx.host.accent ?: p.primary
     val title = ctx.str(b, "title"); val subtitle = ctx.str(b, "subtitle")
     val icon = ctx.str(b, "icon"); val image = ctx.str(b, "image")
-    val iconColor = ctx.color(b, "iconColor", p, accent)!!
+    val iconColor = ctx.color(b, "iconColor", p, p.primary)!!
     val fields = (b["fields"] as? List<*>)?.mapNotNull { it as? Map<*, *> }?.filter { f -> !f.containsKey("if") || Values.truthy(ctx.v(f["if"])) } ?: emptyList()
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Column(Modifier.fillMaxWidth().padding(bottom = 16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (icon != null) {
                 val tinted = b.has("iconColor")
                 val (tonalC, tonalOn) = tonal(iconColor)
-                Box(Modifier.size(96.dp).clip(MaterialShapes.Cookie9Sided.toShape()).background(if (tinted) tonalC else p.primaryContainer), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(96.dp).clip(MaterialTheme.shapes.extraLarge).background(if (tinted) tonalC else p.primaryContainer), contentAlignment = Alignment.Center) {
                     Icon(AdaptiveIcons.of(icon), null, Modifier.size(44.dp), tint = if (tinted) tonalOn else p.onPrimaryContainer)
                 }
             }
             if (image != null) {
                 val bmp = rememberImage(image, ctx.host.transport)
-                bmp?.let { androidx.compose.foundation.Image(it, null, Modifier.size(96.dp).clip(MaterialShapes.Cookie9Sided.toShape()), contentScale = androidx.compose.ui.layout.ContentScale.Crop) }
+                bmp?.let { androidx.compose.foundation.Image(it, null, Modifier.size(96.dp).clip(MaterialTheme.shapes.extraLarge), contentScale = androidx.compose.ui.layout.ContentScale.Crop) }
             }
-            if (title != null) Text(title, color = p.onSurface, style = MaterialTheme.typography.headlineMediumEmphasized, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+            if (title != null) Text(title, color = p.onSurface, style = MaterialTheme.typography.headlineMedium, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
             if (!subtitle.isNullOrEmpty()) Text(subtitle, color = p.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         }
         if (fields.isNotEmpty()) OwnWingGroup {

@@ -36,7 +36,7 @@ def apps():
     base = auth("apps")
     mine = json.load(open(os.environ["FAKE_APPS"])) if os.environ.get("FAKE_APPS") else {}
     out = []
-    for m, color in [("files", "#2D7FF9"), ("photos", "#F4CE23"), ("notes", "#FFD60A"), ("calendar", "#FF3B30"), ("reminders", "#FF9500"), ("contacts", "#8E8E93")]:
+    for m, color in [("files", "#36A9FF"), ("photos", "#FF7FA8"), ("notes", "#9A7BFF"), ("calendar", "#FF6152"), ("reminders", "#2DBE8D"), ("contacts", "#17B8C4")]:
         if m in mine:
             out.append({"id": m, "name": m.capitalize(), "url": mine[m], "icon": "", "color": color, "core": True})
     out += [a for a in base["data"]["apps"] if "ui" in a or a["id"] not in mine]

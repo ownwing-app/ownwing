@@ -1,4 +1,4 @@
-// How a file looks: its family's icon on a soft tile, or its thumbnail (pictures, PDFs, videos).
+// How a file looks: its family's icon in the room's colour, or its thumbnail (pictures, PDFs, videos).
 import { useState } from "react";
 import { thumbUrl, type Kind, type Node } from "./api";
 import { File, FileAudio, FileCode, FileImage, FilePdf, FileSheet, FileSlides, FileText, FileVideo, FileZip, Folder, type Icon } from "./icons";
@@ -18,23 +18,11 @@ const ICON: Record<Kind, Icon> = {
   other: File,
 };
 
-/** Each family has a hue (quiet: the tile is a wash, the glyph a deeper tone of it). */
-const HUE: Record<Kind, number | null> = {
-  folder: null,
-  image: 330,
-  video: 20,
-  audio: 300,
-  pdf: 25,
-  doc: 255,
-  sheet: 150,
-  slides: 55,
-  text: null,
-  code: 200,
-  archive: 80,
-  other: null,
-};
+/** The colours a person can give a folder: the pieces of the house. */
+export const FOLDER_COLORS: Record<string, string> = { red: "#FF6152", orange: "#FF9A3D", yellow: "#FFC83D", green: "#2DBE8D", teal: "#17B8C4", blue: "#36A9FF", iris: "#9A7BFF", pink: "#FF7FA8", grey: "#8FA9CC" };
 
-export const FOLDER_COLORS: Record<string, number> = { red: 25, orange: 55, yellow: 95, green: 150, teal: 190, blue: 250, iris: 268, pink: 350, grey: -1 };
+/** A folder's own colour (`--c`), for the icon and its card. */
+const own = (node: Node) => (node.kind === "folder" && node.color ? ({ "--c": FOLDER_COLORS[node.color] } as React.CSSProperties) : undefined);
 
 export function FileIcon({ node, size = 20 }: { node: Pick<Node, "kind" | "color" | "emoji">; size?: number }) {
   const I = ICON[node.kind] ?? File;
@@ -43,19 +31,17 @@ export function FileIcon({ node, size = 20 }: { node: Pick<Node, "kind" | "color
 }
 
 /** The small square before a name in lists. */
-export function Glyph({ node, size = 36 }: { node: Node; size?: number }) {
-  const hue = node.kind === "folder" ? (node.color ? FOLDER_COLORS[node.color] : 268) : HUE[node.kind];
-  const style = hue === null || hue === undefined || hue < 0 ? undefined : ({ "--h": hue } as React.CSSProperties);
+export function Glyph({ node, size = 22 }: { node: Node; size?: number }) {
   return (
-    <span className={`glyph k-${node.kind}${hue === null || hue === undefined || hue < 0 ? " plain" : ""}`} style={{ ...style, width: size, height: size }}>
-      {node.thumb ? <ThumbOr node={node} size={size} /> : <FileIcon node={node} size={Math.round(size * 0.55)} />}
+    <span className="glyph" style={{ ...own(node), width: size, height: size }}>
+      {node.thumb ? <ThumbOr node={node} size={size} /> : <FileIcon node={node} size={size} />}
     </span>
   );
 }
 
 function ThumbOr({ node, size }: { node: Node; size: number }) {
   const [failed, setFailed] = useState(false);
-  if (failed) return <FileIcon node={node} size={Math.round(size * 0.55)} />;
+  if (failed) return <FileIcon node={node} size={size} />;
   return <img src={thumbUrl(node, "s")} alt="" loading="lazy" decoding="async" draggable={false} onError={() => setFailed(true)} />;
 }
 
@@ -63,8 +49,6 @@ function ThumbOr({ node, size }: { node: Node; size: number }) {
 export function Cover({ node }: { node: Node }) {
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
-  const hue = node.kind === "folder" ? (node.color ? FOLDER_COLORS[node.color] : 268) : HUE[node.kind];
-  const style = hue === null || hue === undefined || hue < 0 ? undefined : ({ "--h": hue } as React.CSSProperties);
   if (node.thumb && !failed)
     return (
       <span className={`cover has-img${loaded ? " loaded" : ""}`}>
@@ -72,7 +56,7 @@ export function Cover({ node }: { node: Node }) {
       </span>
     );
   return (
-    <span className={`cover k-${node.kind}${style ? "" : " plain"}`} style={style}>
+    <span className="cover" style={own(node)}>
       <FileIcon node={node} size={node.kind === "folder" ? 46 : 40} />
     </span>
   );

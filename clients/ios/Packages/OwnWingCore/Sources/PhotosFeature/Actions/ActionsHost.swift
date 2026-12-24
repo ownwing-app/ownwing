@@ -126,7 +126,7 @@ struct ActionsHost: ViewModifier {
                     }
                 }
                 .environment(model)
-                .presentationBackground(PhotosTokens.canvas)
+                .presentationBackground(Palette.bg)
             }
             .confirmationDialog(trashTitle, isPresented: Binding(get: { actions.trashing != nil }, set: { if !$0 { actions.trashing = nil } }), titleVisibility: .visible) {
                 Button(t("ios.photos.move_to_trash", "Move to trash"), role: .destructive) {
@@ -148,7 +148,7 @@ struct ActionsHost: ViewModifier {
                 : t("ios.photos.family.move_out_body", "Only you see them again. Their files move to the Family folder of your library.")) }
             .overlay {
                 if actions.preparingFiles {
-                    ProgressView(t("ios.photos.fetching_originals", "Fetching the originals…")).padding(20).glassEffect(.regular, in: RoundedRectangle(cornerRadius: 20))
+                    ProgressView(t("ios.photos.fetching_originals", "Fetching the originals…")).padding(20).background(Brand.surface, in: RoundedRectangle(cornerRadius: Metrics.cardRadius)).floats()
                 }
             }
     }

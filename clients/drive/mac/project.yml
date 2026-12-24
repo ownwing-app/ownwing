@@ -12,7 +12,7 @@ configFiles:
 options:
   deploymentTarget:
     macOS: "14.0"
-  # false: sources outside this folder (the iPhone's File Provider, OwnWing's tile) keep their own paths
+  # false: sources outside this folder (the iPhone's File Provider, the display face) keep their own paths
   createIntermediateGroups: false
   developmentLanguage: en
 settings:
@@ -44,10 +44,13 @@ targets:
       - path: Resources/MenuBar@2x.png
       - path: Resources/Locales
         type: folder
-      # the browser's page during sign-in, with OwnWing's tile
-      - path: ../page.html
+      # the menu's logo and display face
+      - path: Resources/Mark.png
+      - path: Resources/Mark@2x.png
+      - path: ../../ios/Packages/OwnWingCore/Sources/OwnWingUI/Resources/Gabarito.ttf
         buildPhase: resources
-      - path: ../../../docs/brand/ownwing-icon.svg
+      # the browser's page during sign-in
+      - path: ../page.html
         buildPhase: resources
     dependencies:
       - package: OwnWingDrive
@@ -65,6 +68,7 @@ targets:
         CFBundleDisplayName: OwnWing Drive
         CFBundleName: OwnWing Drive
         CFBundleIconFile: AppIcon
+        ATSApplicationFontsPath: .
         # the languages macOS may pick for it: Resources/Locales (pt_BR.json → pt-BR)
         CFBundleLocalizations: [ar, ast, be, bg, ca, cs, da, de-DE, de, el, en, es, es-MX, et-EE, eu, fa, fi, fr, ga, gl, hr, hu, id, is, it, ja, ka, ko, lo, lt-LT, mk, mn, nb, nl, pl, pt-BR, pt-PT, ro, ru, sk, sl, sr, sv, sw, th, tr, ug, uk, uz, vi, zh-CN, zh-HK, zh-TW]
         CFBundleShortVersionString: $(MARKETING_VERSION)

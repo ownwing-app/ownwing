@@ -37,9 +37,9 @@ object AmbientShots {
         // an ambient screen is dark by default; the light pictures are the screen switched to light (its sun button)
         app.ownwing.adaptive.ui.AmbientLook.set("sample", !dark)
         p.snapshot(name) {
-            OwnWingTheme(if (dark) "dark" else "light") {
+            OwnWingTheme(if (dark) "dark" else "light", seed = androidx.compose.ui.graphics.Color(0xFFE5533D)) {
                 androidx.compose.runtime.CompositionLocalProvider(app.ownwing.adaptive.ui.LocalPreview provides true) {
-                    AdaptiveScreen(model, NoNav, NoEnv, androidx.compose.ui.graphics.Color(0xFFE5533D), "Sample", isRoot = true, inSheet = false, onClose = {})
+                    AdaptiveScreen(model, NoNav, NoEnv, "Sample", isRoot = true, inSheet = false, onClose = {})
                 }
             }
         }

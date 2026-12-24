@@ -1,16 +1,13 @@
 import SwiftUI
 
-/// The segmented control, the same on the web, the iPhone and Android (ownwing-design tokens.md § The segmented
-/// control): a 40 pt capsule track, a 4 pt inset on every side of the selected pill (32 pt, its radius the
-/// track's minus the inset), equal segments, centred labels, the pill sliding between them. Use it for every
-/// 2–5-way choice instead of `.pickerStyle(.segmented)`, whose 2 pt inset can't be changed.
+/// The segmented control, the same on the web, the iPhone and Android: a well, equal segments, and the open one in
+/// the app's paint, sliding between them. Use it for every 2 to 5 way choice instead of `.pickerStyle(.segmented)`.
 public struct SegmentedPicker<Value: Hashable>: View {
     private let title: String
     @Binding private var selection: Value
     private let options: [(value: Value, label: String)]
     @Namespace private var pill
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @ScaledMetric(relativeTo: .subheadline) private var fontSize: CGFloat = 14
+    @Environment(\.room) private var room
 
     /// [title] is what VoiceOver says for the group; [options] are the values and their labels, in order.
     public init(_ title: String, selection: Binding<Value>, options: [(Value, String)]) {
@@ -27,7 +24,9 @@ public struct SegmentedPicker<Value: Hashable>: View {
         }
         .padding(Metrics.segmentInset)
         .frame(minHeight: Metrics.segmentHeight)
-        .background(Self.track, in: Capsule())
+        .background(Brand.well, in: Capsule())
+        // several words share one line: they stop growing here, and a long press shows them large
+        .dynamicTypeSize(...DynamicTypeSize.xLarge)
         .accessibilityElement(children: .contain)
         .accessibilityLabel(title)
     }
@@ -37,32 +36,27 @@ public struct SegmentedPicker<Value: Hashable>: View {
         return Button {
             guard !on else { return }
             Haptics.selection()
-            withAnimation(reduceMotion ? nil : .snappy(duration: 0.2)) { selection = value }
+            withAnimation(OwnWingMotion.everyday) { selection = value }
         } label: {
             Text(verbatim: label)
-                .font(.system(size: fontSize, weight: on ? .semibold : .medium))
-                .foregroundStyle(on ? Palette.ink : Palette.ink2)
+                .typeface(.label)
+                .foregroundStyle(on ? room.on : Brand.ink2)
                 .lineLimit(1)
-                .truncationMode(.tail)
+                .minimumScaleFactor(0.7)
                 .multilineTextAlignment(.center)
-                .padding(.horizontal, Space.md)
+                .padding(.horizontal, Space.sm)
                 .frame(maxWidth: .infinity, minHeight: Metrics.segmentHeight - 2 * Metrics.segmentInset)
                 .background {
                     if on {
                         Capsule()
-                            .fill(Self.pillFill)
-                            .shadow(color: .black.opacity(0.08), radius: 2, y: 1)
+                            .fill(room.paint)
                             .matchedGeometryEffect(id: "pill", in: pill)
                     }
                 }
                 .contentShape(Capsule())
         }
         .buttonStyle(.plain)
+        .accessibilityShowsLargeContentViewer { Text(verbatim: label) }
         .accessibilityAddTraits(on ? [.isButton, .isSelected] : .isButton)
     }
-
-    /// the track: the system's tertiary fill, readable on the grouped grey, a card and the dark editor alike
-    static var track: Color { Color(light: 0x767680, lightOpacity: 0.12, dark: 0x767680, darkOpacity: 0.24) }
-    /// the selected pill: white, a lifted grey in dark
-    static var pillFill: Color { Color(light: 0xFFFFFF, dark: 0x636366) }
 }

@@ -1,8 +1,8 @@
 # Photos: agent notes
 
 Part of the OwnWing monorepo: start at `../../tools/agent/INDEX.md`; the map of this app is
-`../../tools/agent/trees/photos.md` (its **Common changes** table says where each kind of change lives). The product and design records are `PRODUCT.md` and `DESIGN.md`
-(+ `.impeccable/`); architecture, operations and decisions are in `docs/`.
+`../../tools/agent/trees/photos.md` (its **Common changes** table says where each kind of change lives). The product record is `PRODUCT.md`, the look OwnWing's
+(the `ownwing-design` skill); architecture, operations and decisions are in `docs/`.
 
 - **Names.** People see "Photos" ("OwnWing Photos" where it stands alone). The folder (`apps/photos`) and
   the iPhone module (`PhotosCore`, `PhotosFeature`) use the new name since 2026-12-01; the code keeps

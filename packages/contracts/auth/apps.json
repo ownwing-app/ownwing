@@ -7,7 +7,7 @@
         "name": "Photos",
         "url": "https://photos.example.com",
         "icon": "https://ownwing.example.com/icons/photos.svg",
-        "color": "#F4CE23",
+        "color": "#FF7FA8",
         "core": true,
         "languages": ["fr", "pt-BR"]
       },

@@ -162,7 +162,7 @@ async fn events_repeat_change_one_and_delete_one() {
 async fn sharing_and_invitations() {
     let t = setup();
     t.req("GET", "/api/me", &t.sam, None).await;
-    let (_, c) = t.req("POST", "/api/calendars", &t.alex, Some(json!({ "name": "Work things", "color": "#ff9f0a", "kind": "events" }))).await;
+    let (_, c) = t.req("POST", "/api/calendars", &t.alex, Some(json!({ "name": "Work things", "color": "#2dbe8d", "kind": "events" }))).await;
     assert_eq!(c["id"], "alex/work-things");
     let (_, e) = t.req("POST", "/api/events", &t.alex, Some(json!({ "calendar": "alex/work-things", "title": "Review", "start": "2026-12-08T15:00:00Z", "end": "2026-12-08T16:00:00Z" }))).await;
     // not shared yet: Sam doesn't see it
@@ -364,9 +364,9 @@ async fn dump_fixtures() {
     let t = setup();
     t.req("GET", "/api/me", &t.sam, None).await;
     t.req("PUT", "/api/settings", &t.alex, Some(json!({ "holidays": "CA", "weekStart": 1 }))).await;
-    t.req("POST", "/api/calendars", &t.alex, Some(json!({ "name": "Work", "color": "#ff9f0a", "kind": "events" }))).await;
+    t.req("POST", "/api/calendars", &t.alex, Some(json!({ "name": "Work", "color": "#2dbe8d", "kind": "events" }))).await;
     t.req("PUT", "/api/calendars/alex/calendar/grants", &t.alex, Some(json!({ "grants": [{ "grantee": { "kind": "person", "sub": "u_samsamsams" }, "role": "editor" }] }))).await;
-    t.req("POST", "/api/calendars", &t.sam, Some(json!({ "name": "School", "color": "#64d2ff", "kind": "events" }))).await;
+    t.req("POST", "/api/calendars", &t.sam, Some(json!({ "name": "School", "color": "#36a9ff", "kind": "events" }))).await;
     t.req("PUT", "/api/calendars/sam/school/grants", &t.sam, Some(json!({ "grants": [{ "grantee": { "kind": "family", "sub": "" }, "role": "viewer" }] }))).await;
     t.req("POST", "/api/events", &t.alex, Some(json!({ "calendar": "alex/calendar", "title": "Dentist", "start": "2026-12-04T15:00:00Z", "end": "2026-12-04T16:00:00Z", "timeZone": "America/Toronto", "location": "12 Main Street", "notes": "Bring the form", "alerts": [{ "before": 900 }] }))).await;
     t.req("POST", "/api/events", &t.alex, Some(json!({ "calendar": "alex/work", "title": "Stand-up", "start": "2026-12-07T14:30:00Z", "end": "2026-12-07T14:45:00Z", "timeZone": "America/Toronto", "rrule": "FREQ=WEEKLY;BYDAY=MO,WE,FR" }))).await;

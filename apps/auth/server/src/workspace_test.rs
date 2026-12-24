@@ -132,11 +132,11 @@ fn hits(app: &str) -> Value {
 /// A fake Calendar's or Reminders' Today, one off its origin.
 fn today(app: &str) -> Value {
     if app == "reminders" {
-        return json!([{ "id": "r1", "title": "Call the landlord", "kind": "reminder", "url": "/list/alex/home/r1", "due": 1792944000000i64, "color": "#FF9500" }]);
+        return json!([{ "id": "r1", "title": "Call the landlord", "kind": "reminder", "url": "/list/alex/home/r1", "due": 1792944000000i64, "color": "#2DBE8D" }]);
     }
     json!([
-        { "id": "e2", "title": "Dentist", "kind": "event", "url": "/event/alex/calendar/e2", "subtitle": "12 Main Street", "start": 1792951200000i64, "end": 1792954800000i64, "allDay": false, "color": "#FF3B30" },
-        { "id": "e1", "title": "Standup", "kind": "event", "url": "/event/alex/calendar/e1", "start": 1792940400000i64, "end": 1792941300000i64, "allDay": false, "color": "#0A84FF" },
+        { "id": "e2", "title": "Dentist", "kind": "event", "url": "/event/alex/calendar/e2", "subtitle": "12 Main Street", "start": 1792951200000i64, "end": 1792954800000i64, "allDay": false, "color": "#36A9FF" },
+        { "id": "e1", "title": "Standup", "kind": "event", "url": "/event/alex/calendar/e1", "start": 1792940400000i64, "end": 1792941300000i64, "allDay": false, "color": "#FF6152" },
         { "id": "x", "title": "elsewhere", "kind": "event", "url": "https://evil.example.com/" }
     ])
 }

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ai, ApiError, type Answer, type Node } from "../api";
 import { openById, useAiStatus } from "../ai";
 import { Glyph } from "../filelook";
-import { ArrowUp, ChatRound, Lock } from "../icons";
+import { ArrowUp, Lock } from "../icons";
 import { PageHead } from "../shell";
 import { setTitle } from "../ui";
 import { t } from "../i18n";
@@ -38,12 +38,12 @@ export function AskPage() {
       <PageHead title={t("files.place.ask", "Ask")} sub={t("files.ask.sub", "Questions answered from your own files, by a model on your server. Nothing leaves it.")} />
       {status && !gpu ? (
         <Empty
-          icon={<ChatRound size={30} />}
+          bird="owen-think"
           title={t("files.ask.needs_gpu.title", "Ask needs a GPU")}
           text={t("files.ask.needs_gpu.text", "Answers and summaries come from a language model that runs on the server's GPU, and this server has none set up. Search by meaning, text in scans, document types, duplicates and tidy-up tips all work without one.")}
         />
       ) : status && !status.on ? (
-        <Empty icon={<ChatRound size={30} />} title={t("files.ask.off.title", "Search & AI is off")} text={t("files.ask.off.text", "Turn it on in Settings to ask your files.")} />
+        <Empty bird="owen-think" title={t("files.ask.off.title", "Search & AI is off")} text={t("files.ask.off.text", "Turn it on in Settings to ask your files.")} />
       ) : (
         <>
           <form

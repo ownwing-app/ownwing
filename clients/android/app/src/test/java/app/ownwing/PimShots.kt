@@ -10,31 +10,11 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import app.cash.paparazzi.DeviceConfig
 import app.ownwing.calendar.CalCalendars
+import app.ownwing.calendar.CalCounts
 import app.ownwing.calendar.CalEventDraft
 import app.ownwing.calendar.CalEvents
-import app.ownwing.calendar.CalCounts
 import app.ownwing.calendar.CalKind
 import app.ownwing.calendar.CalMode
-import app.ownwing.contacts.ConBooks
-import app.ownwing.contacts.ConContact
-import app.ownwing.contacts.ConContacts
-import app.ownwing.contacts.ConDraft
-import app.ownwing.contacts.ConGroups
-import app.ownwing.contacts.ConName
-import app.ownwing.contacts.ContactsAPI
-import app.ownwing.contacts.ContactsModel
-import app.ownwing.contacts.ui.ConYou
-import app.ownwing.contacts.ui.DetailScreen
-import app.ownwing.contacts.ui.EditorScreen
-import app.ownwing.contacts.ui.ContactsHome
-import app.ownwing.reminders.RemindersAPI
-import app.ownwing.reminders.RemindersAnswer
-import app.ownwing.reminders.RemindersModel
-import app.ownwing.reminders.ui.HomeScreen as RemindersHome
-import app.ownwing.reminders.ui.ListScreen as RemindersList
-import app.ownwing.reminders.ui.RemGo
-import app.ownwing.ui.parseHex
-import app.ownwing.ui.rememberOwnWingSnackbar
 import app.ownwing.calendar.CalPeople
 import app.ownwing.calendar.CalendarAPI
 import app.ownwing.calendar.CalendarModel
@@ -43,10 +23,29 @@ import app.ownwing.calendar.ui.CalNow
 import app.ownwing.calendar.ui.CalendarMain
 import app.ownwing.calendar.ui.EventDetail
 import app.ownwing.calendar.ui.EventEditor
+import app.ownwing.contacts.ConBooks
+import app.ownwing.contacts.ConContacts
+import app.ownwing.contacts.ConDraft
+import app.ownwing.contacts.ConGroups
+import app.ownwing.contacts.ConName
+import app.ownwing.contacts.ContactsAPI
+import app.ownwing.contacts.ContactsModel
+import app.ownwing.contacts.ui.ConYou
+import app.ownwing.contacts.ui.ContactsHome
+import app.ownwing.contacts.ui.DetailScreen
+import app.ownwing.contacts.ui.EditorScreen
 import app.ownwing.core.ApiClient
 import app.ownwing.core.ModuleID
 import app.ownwing.core.OwnWingJson
+import app.ownwing.reminders.RemindersAPI
+import app.ownwing.reminders.RemindersAnswer
+import app.ownwing.reminders.RemindersModel
+import app.ownwing.reminders.ui.HomeScreen as RemindersHome
+import app.ownwing.reminders.ui.ListScreen as RemindersList
+import app.ownwing.reminders.ui.RemGo
 import app.ownwing.ui.OwnWingTheme
+import app.ownwing.ui.parseHex
+import app.ownwing.ui.rememberOwnWingSnackbar
 import java.io.File
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -140,7 +139,19 @@ object PimShots {
             first.copy(id = first.id + n, uid = n, title = title, notes = "", due = due, allDay = true, flagged = flagged, completed = done, priority = 0, parent = null, rrule = null, repeat = null)
         val items = base + listOf(more("a", "Call the bank", "2026-12-03"), more("b", "Renew the passport", "2026-12-05", flagged = true), more("c", "Book the dentist", null, done = true))
         m.showCompleted = true
-        Page(dark, ModuleID.REMINDERS, rtl) { RemindersList(m, list.name, parseHex(list.color), null, list, RemGo({}, {}, {}, snack), {}) { items } }
+        Page(dark, ModuleID.REMINDERS, rtl) { RemindersList(m, list.name, parseHex(list.color), null, list, RemGo({}, {}, {}, snack), {}, initial = items) { items } }
+    }
+
+    /** Today with [done] of its five completed since midnight. */
+    @Composable
+    fun RemindersToday(dark: Boolean, done: Int, rtl: Boolean = false) {
+        val m = remindersModel()
+        val snack = rememberOwnWingSnackbar()
+        val first = fx<RemindersAnswer>("calendar/reminders.json").reminders.first { it.listId == "alex/reminders" }
+        val items = listOf("Pick up the parcel", "Send the school form", "Take the bins out", "Water the plants", "Reply to Omar").mapIndexed { i, title ->
+            first.copy(id = "t$i", uid = "t$i", title = title, notes = "", due = "2026-12-04", allDay = true, flagged = i == 0, completed = i >= 5 - done, priority = 0, parent = null, rrule = null, repeat = null)
+        }
+        Page(dark, ModuleID.REMINDERS, rtl) { RemindersList(m, "Today", null, app.ownwing.reminders.SmartList.TODAY, null, RemGo({}, {}, {}, snack), {}, initial = items) { items } }
     }
 
     @Composable

@@ -7,17 +7,23 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
 import app.ownwing.R
 
 /**
- * OwnWing's typeface on Android: **Google Sans Flex** (variable, SIL OFL 1.1, `res/font/google_sans_flex.ttf`,
- * licence in `assets/licenses/`). One family per text size so its optical-size axis (`opsz`) follows the size.
+ * OwnWing's two typefaces on Android, both variable and under the SIL OFL 1.1 (`res/font/`, licences in `assets/licenses/`):
+ * **Gabarito** 800 for what names things (titles, buttons, tabs, chips, app names, big numbers) and **Google Sans Flex** for
+ * what is read. Flex gets one family per text size so its optical-size axis (`opsz`) follows the size.
  */
 object BrandFont {
     private val weights = listOf(400, 500, 600, 700, 800)
     private val cache = HashMap<Float, FontFamily>()
 
-    /** The family for text of [size] (its `opsz`); the weights M3's styles use: 400, 500, 600, 700, 800. */
+    /** Gabarito: one weight does everything it is for. */
+    val display: FontFamily = FontFamily(Font(R.font.gabarito, FontWeight.ExtraBold, variationSettings = FontVariation.Settings(FontVariation.weight(800))))
+
+    /** The reading family for text of [size] (its `opsz`); the weights M3's styles use: 400, 500, 600, 700, 800. */
     fun family(size: TextUnit): FontFamily = cache.getOrPut(size.value) {
         FontFamily(weights.map { w ->
             Font(
@@ -28,24 +34,47 @@ object BrandFont {
     }
 }
 
-/** The emphasized variant of a style: a heavier weight, same family and size (M3 Expressive's `…Emphasized`). */
-private fun TextStyle.brand(weight: Int): TextStyle = copy(fontFamily = BrandFont.family(fontSize), fontWeight = FontWeight(weight))
+private fun TextStyle.read(weight: Int): TextStyle = copy(fontFamily = BrandFont.family(fontSize), fontWeight = FontWeight(weight), letterSpacing = 0.sp)
+
+/** A style in Gabarito 800, tracked tighter the larger it is. */
+private fun TextStyle.name(tracking: Double, size: Int? = null, line: Int? = null): TextStyle = copy(
+    fontFamily = BrandFont.display, fontWeight = FontWeight.ExtraBold, letterSpacing = tracking.em,
+    fontSize = size?.sp ?: fontSize, lineHeight = line?.sp ?: lineHeight,
+)
 
 /** Numbers that change (counts, sizes, times) keep their width: add to a style with `merge`. */
 val TabularNumbers = TextStyle(fontFeatureSettings = "tnum")
 
-/** M3's type scale in the brand font, plus the emphasized styles (heavier weights for titles, numbers and the hub's greeting). */
-val OwnWingType: Typography = Typography().let { d ->
+/**
+ * M3's type scale in the two typefaces: display, headline, title and `labelLarge` (buttons, chips, tabs) name things,
+ * body and the small labels are read. The large title is 40 sp ([Typography.displaySmall]).
+ */
+val OwnWingType: Typography = brandType(1.0)
+
+/** The same scale for right-to-left scripts, whose letters join and are never tracked. */
+val OwnWingTypeJoined: Typography = brandType(0.0)
+
+private fun brandType(tight: Double): Typography = Typography().let { d ->
+    val displayLarge = d.displayLarge.name(-0.04 * tight)
+    val displayMedium = d.displayMedium.name(-0.035 * tight, 44, 46)
+    val displaySmall = d.displaySmall.name(-0.03 * tight, 40, 44)
+    val headlineLarge = d.headlineLarge.name(-0.03 * tight, 34, 36)
+    val headlineMedium = d.headlineMedium.name(-0.02 * tight, 28, 32)
+    val headlineSmall = d.headlineSmall.name(-0.02 * tight, 24, 28)
+    val titleLarge = d.titleLarge.name(-0.015 * tight)
+    val titleMedium = d.titleMedium.name(-0.01 * tight, 17, 22)
+    val titleSmall = d.titleSmall.name(-0.005 * tight, 15, 20)
+    val labelLarge = d.labelLarge.name(0.0, 15, 20)
     d.copy(
-        displayLarge = d.displayLarge.brand(400), displayMedium = d.displayMedium.brand(400), displaySmall = d.displaySmall.brand(400),
-        headlineLarge = d.headlineLarge.brand(400), headlineMedium = d.headlineMedium.brand(400), headlineSmall = d.headlineSmall.brand(400),
-        titleLarge = d.titleLarge.brand(400), titleMedium = d.titleMedium.brand(500), titleSmall = d.titleSmall.brand(500),
-        bodyLarge = d.bodyLarge.brand(400), bodyMedium = d.bodyMedium.brand(400), bodySmall = d.bodySmall.brand(400),
-        labelLarge = d.labelLarge.brand(500), labelMedium = d.labelMedium.brand(500), labelSmall = d.labelSmall.brand(500),
-        displayLargeEmphasized = d.displayLarge.brand(800), displayMediumEmphasized = d.displayMedium.brand(800), displaySmallEmphasized = d.displaySmall.brand(800),
-        headlineLargeEmphasized = d.headlineLarge.brand(700), headlineMediumEmphasized = d.headlineMedium.brand(700), headlineSmallEmphasized = d.headlineSmall.brand(700),
-        titleLargeEmphasized = d.titleLarge.brand(700), titleMediumEmphasized = d.titleMedium.brand(700), titleSmallEmphasized = d.titleSmall.brand(700),
-        bodyLargeEmphasized = d.bodyLarge.brand(600), bodyMediumEmphasized = d.bodyMedium.brand(600), bodySmallEmphasized = d.bodySmall.brand(600),
-        labelLargeEmphasized = d.labelLarge.brand(700), labelMediumEmphasized = d.labelMedium.brand(700), labelSmallEmphasized = d.labelSmall.brand(700),
+        displayLarge = displayLarge, displayMedium = displayMedium, displaySmall = displaySmall,
+        headlineLarge = headlineLarge, headlineMedium = headlineMedium, headlineSmall = headlineSmall,
+        titleLarge = titleLarge, titleMedium = titleMedium, titleSmall = titleSmall,
+        bodyLarge = d.bodyLarge.read(400), bodyMedium = d.bodyMedium.read(400), bodySmall = d.bodySmall.read(500).copy(fontSize = 13.sp, lineHeight = 18.sp),
+        labelLarge = labelLarge, labelMedium = d.labelMedium.read(500), labelSmall = d.labelSmall.read(500),
+        displayLargeEmphasized = displayLarge, displayMediumEmphasized = displayMedium, displaySmallEmphasized = displaySmall,
+        headlineLargeEmphasized = headlineLarge, headlineMediumEmphasized = headlineMedium, headlineSmallEmphasized = headlineSmall,
+        titleLargeEmphasized = titleLarge, titleMediumEmphasized = titleMedium, titleSmallEmphasized = titleSmall,
+        bodyLargeEmphasized = d.bodyLarge.read(600), bodyMediumEmphasized = d.bodyMedium.read(600), bodySmallEmphasized = d.bodySmall.read(600),
+        labelLargeEmphasized = labelLarge, labelMediumEmphasized = d.labelMedium.read(700), labelSmallEmphasized = d.labelSmall.read(700),
     )
 }

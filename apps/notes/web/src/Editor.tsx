@@ -192,7 +192,7 @@ function Toolbar({ editor, noteId }: { editor: TipTap; noteId: string }) {
   const styleName = styleNames[s.h];
   const c = () => editor.chain().focus();
   return (
-    <div className="toolbar panel" role="toolbar" aria-label={t("notes.editor.toolbar", "Formatting")}>
+    <div className="toolbar" role="toolbar" aria-label={t("notes.editor.toolbar", "Formatting")}>
       <Tool label={t("notes.editor.undo", "Undo")} onClick={() => c().undo().run()} disabled={!s.undo}>
         <Undo size={18} />
       </Tool>

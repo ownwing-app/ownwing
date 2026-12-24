@@ -14,9 +14,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.FilledTonalIconButton
@@ -51,7 +51,8 @@ import app.ownwing.adaptive.AmbientShift
 import app.ownwing.adaptive.AmbientSpec
 import app.ownwing.adaptive.doc.ScreenDocument
 import app.ownwing.core.t
-import app.ownwing.ui.fidelityScheme
+import app.ownwing.ui.OwnWingTheme
+import app.ownwing.ui.room
 import kotlinx.coroutines.delay
 
 /**
@@ -103,10 +104,6 @@ fun AmbientScreen(spec: AmbientSpec, doc: ScreenDocument, title: String, ctx: Ct
     val context = LocalContext.current
     val app = host.model.ext.id
     val light = AmbientLook.light(context, app, preview).value
-    // its own appearance, from the app's colour: dark (true black) unless switched to light
-    val seed = host.accent ?: palette().primary
-    val own = remember(seed, light) { fidelityScheme(seed, dark = !light) }
-    val scheme = if (light) own else own.copy(surface = Color.Black, background = Color.Black)
     val view = LocalView.current
     if (!preview) DisposableEffect(view, spec.keepAwake) {
         val window = view.context.activity()?.window
@@ -139,9 +136,12 @@ fun AmbientScreen(spec: AmbientSpec, doc: ScreenDocument, title: String, ctx: Ct
     val (dx, dy) = if (spec.shift) AmbientShift.at(minute) else 0.0 to 0.0
     val alpha by animateFloatAsState(if (touch.dimmed) AmbientSpec.DIMMED else 1f, tween(if (touch.dimmed) 1200 else 200), label = "ambient.dim")
 
-    MaterialTheme(colorScheme = scheme) {
+    // its own appearance in the app's colour: dark (true black) unless switched to light
+    OwnWingTheme(appearance = if (light) "light" else "dark") { MaterialTheme(MaterialTheme.colorScheme.let { if (light) it else it.copy(surface = Color.Black, background = Color.Black) }) {
+        val paint = MaterialTheme.room.paint
+        if (host.accent != paint) host.accent = paint
         Box(
-            Modifier.fillMaxSize().background(scheme.surface).semantics { paneTitle = title }.pointerInput(touch) {
+            Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface).semantics { paneTitle = title }.pointerInput(touch) {
                 awaitPointerEventScope {
                     var swallowing = false
                     while (true) {
@@ -176,5 +176,5 @@ fun AmbientScreen(spec: AmbientSpec, doc: ScreenDocument, title: String, ctx: Ct
             }
             SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter))
         }
-    }
+    } }
 }

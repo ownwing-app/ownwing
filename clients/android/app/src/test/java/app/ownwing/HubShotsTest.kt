@@ -1,6 +1,8 @@
 package app.ownwing
 
+import android.graphics.BitmapFactory
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -10,76 +12,76 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
-import app.ownwing.ui.OwnWingSwitch
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import app.cash.paparazzi.DeviceConfig
 import app.cash.paparazzi.Paparazzi
+import app.ownwing.app.HomeOrder
+import app.ownwing.app.HubArrival
+import app.ownwing.app.HubLayout
 import app.ownwing.app.HubResultGroup
 import app.ownwing.app.HubResultRow
 import app.ownwing.app.HubResults
-import app.ownwing.app.TileMark
-import app.ownwing.app.hubToday
 import app.ownwing.app.HubToday
-import androidx.compose.ui.graphics.Color
-import app.ownwing.app.HubArrival
-import android.graphics.BitmapFactory
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
-import app.ownwing.app.HubLayout
-import app.ownwing.app.HubTile
+import app.ownwing.app.ServerAddressForm
 import app.ownwing.app.SettingsApp
 import app.ownwing.app.SettingsHome
 import app.ownwing.app.SettingsHomeContent
-import app.ownwing.app.SettingsPage
 import app.ownwing.app.SignInForm
-import app.ownwing.app.ServerAddressForm
-import app.ownwing.core.HubData
+import app.ownwing.app.HubApp
+import app.ownwing.app.homeApps
+import app.ownwing.app.hubToday
 import app.ownwing.core.Envelope
 import app.ownwing.core.HomeText
-import app.ownwing.core.WorkspaceResults
-import app.ownwing.ui.MonogramMark
-import app.ownwing.ui.MarkImage
+import app.ownwing.core.HubData
 import app.ownwing.core.I18n
 import app.ownwing.core.ModuleID
 import app.ownwing.core.OwnWingJson
+import app.ownwing.core.WorkspaceResults
+import app.ownwing.core.t
 import app.ownwing.security.LockContent
 import app.ownwing.security.PasscodeStepUpContent
 import app.ownwing.ui.AccountEntry
 import app.ownwing.ui.AccountItem
 import app.ownwing.ui.AccountSheetContent
-import app.ownwing.ui.AppCard
-import app.ownwing.ui.EmptyState
+import app.ownwing.ui.Avatar
+import app.ownwing.ui.Brand
+import app.ownwing.ui.MarkImage
 import app.ownwing.ui.ModuleMark
+import app.ownwing.ui.MonogramMark
 import app.ownwing.ui.OwnWingGroup
 import app.ownwing.ui.OwnWingMark
 import app.ownwing.ui.OwnWingRow
+import app.ownwing.ui.OwnWingSwitch
 import app.ownwing.ui.OwnWingTheme
-import app.ownwing.ui.EmphasizedRootTopBar
-import app.ownwing.ui.TonalPushedTopBar
-import app.ownwing.ui.Avatar
-import app.ownwing.core.t
+import app.ownwing.ui.PushedTopBar
+import app.ownwing.ui.RoomPane
+import app.ownwing.ui.RoomRow
+import app.ownwing.ui.RoomScaffold
+import app.ownwing.ui.RootTopBar
 import app.ownwing.ui.symbols.Sym
 import com.android.resources.LayoutDirection as AndroidLayoutDirection
-import org.junit.After
-import org.junit.Rule
-import org.junit.Test
 import java.io.File
 import java.time.Instant
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 import java.util.TimeZone
+import org.junit.After
+import org.junit.Rule
+import org.junit.Test
 
 /**
  * The hub, Settings, sign-in, lock, step-up and the account sheet as still pictures (`app/src/test/snapshots/images/`,
@@ -113,21 +115,19 @@ object HubShots {
         contract("auth/pomodoro-mark.png").takeIf { it.exists() }?.readBytes()?.let { BitmapFactory.decodeByteArray(it, 0, it.size)?.asImageBitmap() }
     }
 
-    /** Home's Workspace, all ready unless [dimmed]: the six of OwnWing in their order. */
-    private fun workspace(dimmed: ModuleID?): List<HubTile> =
-        listOf(ModuleID.PHOTOS, ModuleID.FILES, ModuleID.NOTES, ModuleID.CALENDAR, ModuleID.REMINDERS, ModuleID.CONTACTS).map { m ->
-            HubTile("module-${m.id}", m.title, m == dimmed, {}) { ModuleMark(m, TileMark) }
-        }
+    private fun moduleMark(id: String): @Composable (androidx.compose.ui.unit.Dp) -> Unit = { size -> ModuleID.of(id)?.let { ModuleMark(it, size) } }
 
-    /** Home's More apps: Pomodoro with its own mark. */
-    private fun more(): List<HubTile> = listOf(
-        HubTile("adaptive-pomodoro", "Pomodoro", false, {}) { pomodoroMark?.let { MarkImage(it, TileMark) } ?: MonogramMark("Pomodoro", "#EE5596", TileMark) },
+    /** Home's library: the six of OwnWing, Pomodoro with its own logo and Settings; [dimmed] isn't connected yet. */
+    private fun apps(dimmed: ModuleID?): List<HubApp> = homeApps(
+        core = HomeOrder.map { m -> HubApp("module-${m.id}", m.title, moduleMark(m.id), unread = if (m in listOf(ModuleID.PHOTOS, ModuleID.FILES, ModuleID.REMINDERS)) 1 else 0, dimmed = m == dimmed) {} },
+        others = listOf(HubApp("adaptive-pomodoro", "Pomodoro", { size -> pomodoroMark?.let { MarkImage(it, size) } }) {}),
+        settings = {},
     )
 
-    /** Today from OwnWing's answer (packages/contracts/auth/hub.json), at [NOW], as the bento draws it. */
+    /** Today from OwnWing's answer (packages/contracts/auth/hub.json), at [NOW]. */
     private fun today(): HubToday {
         val items = OwnWingJson.decodeFromString(Envelope.serializer(HubData.serializer()), contract("auth/hub.json").readText()).data!!.today
-        return hubToday(items, NOW, ZoneOffset.UTC, { id -> ModuleID.of(id)?.title ?: id }, { id -> { size -> ModuleID.of(id)?.let { ModuleMark(it, size) } } }, {}, {})
+        return hubToday(items, NOW, ZoneOffset.UTC, ::moduleMark) {}
     }
 
     /** OwnWing's search answer for "lease" (packages/contracts/auth/search.json), the marks standing in for thumbnails. */
@@ -147,19 +147,19 @@ object HubShots {
 
     /** Home drawn on the fixtures, for Alice Martin at [NOW] in UTC (`TimeZone` set here, put back by each test's `@After`). */
     @Composable
-    fun Hub(dark: Boolean, rtl: Boolean = false, searching: Boolean = false, dimmed: ModuleID? = null, arrival: HubArrival? = null) {
+    fun Hub(dark: Boolean, rtl: Boolean = false, searching: Boolean = false, dimmed: ModuleID? = null, arrival: HubArrival? = null, night: Boolean = false, quiet: Boolean = false) {
         arabic(rtl)
         TimeZone.setDefault(TimeZone.getTimeZone("UTC"))
-        val at = Instant.ofEpochMilli(NOW).atZone(ZoneOffset.UTC)
+        val at = Instant.ofEpochMilli(NOW).atZone(ZoneOffset.UTC).let { if (night) it.withHour(2) else it }
         Rtl(rtl) {
             OwnWingTheme(if (dark) "dark" else "light") {
                 HubLayout(
                     hello = HomeText.hello(at.hour), name = HomeText.firstName("Alice Martin"), spoken = HomeText.greeting(at.hour, HomeText.firstName("Alice Martin")),
-                    date = at.format(DateTimeFormatter.ofPattern("EEEE, MMMM d", Locale.US)),
-                    avatar = { Avatar("Alice Martin", "a", 40.dp, own = true) },
+                    date = at.format(DateTimeFormatter.ofPattern("EEEE, MMMM d", Locale.US)), asleep = night,
+                    avatar = { Avatar("Alice Martin", own = true) },
                     query = if (searching) "lease" else "", onQuery = {},
                     results = if (searching) results() else null,
-                    today = today(), workspace = workspace(dimmed), more = more(),
+                    today = if (quiet) HubToday(null, emptyList()) else today(), apps = apps(dimmed), onAddApp = {}, emptyText = null,
                     refreshing = false, onRefresh = {}, arrival = arrival,
                     bell = { app.ownwing.app.NotificationsBellButton(3, {}) },
                 )
@@ -208,23 +208,21 @@ object HubShots {
 
     @Composable
     fun SettingsList() {
-        Column(Modifier.fillMaxSize()) {
-            EmphasizedRootTopBar(t("android.settings.title", "Settings"), navigationIcon = { androidx.compose.material3.IconButton({}) { androidx.compose.material3.Icon(Sym.Logout, null) } })
-            Column(Modifier.padding(horizontal = 16.dp).verticalScroll(rememberScrollState())) { SettingsHomeContent(home(), {}, {}) }
+        RoomScaffold(topBar = { RootTopBar(t("android.settings.title", "Settings"), navigationIcon = { IconButton({}) { Icon(Sym.ArrowBack, null) } }) }) {
+            Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp)) { SettingsHomeContent(home(), {}, {}) }
         }
     }
 
     @Composable
     fun Settings(dark: Boolean, rtl: Boolean = false) {
         arabic(rtl)
-        Rtl(rtl) { OwnWingTheme(if (dark) "dark" else "light") { Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) { SettingsList() } } }
+        Rtl(rtl) { OwnWingTheme(if (dark) "dark" else "light") { SettingsList() } }
     }
 
     @Composable
-    private fun AppearanceMock(container: androidx.compose.ui.graphics.Color) {
-        Column(Modifier.fillMaxSize()) {
-            TonalPushedTopBar(t("android.settings.appearance", "Appearance"), onBack = {}, scrollBehavior = null, container = container)
-            Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+    private fun AppearanceMock() {
+        RoomScaffold(topBar = { PushedTopBar(t("android.settings.appearance", "Appearance"), onBack = {}) }) {
+            Column(Modifier.padding(16.dp)) {
                 OwnWingGroup(footer = t("android.settings.appearance.footer", "Automatic follows the phone. The choice is one for every OwnWing app, on this phone and on the web.")) {
                     listOf("system" to t("android.settings.appearance.automatic", "Automatic"), "light" to t("android.settings.appearance.light", "Light"), "dark" to t("android.settings.appearance.dark", "Dark")).forEach { (k, l) ->
                         OwnWingRow(l, onClick = {}, trailing = { RadioButton(k == "system", {}) })
@@ -244,19 +242,15 @@ object HubShots {
     @Composable
     fun Page(dark: Boolean, rtl: Boolean = false) {
         arabic(rtl)
-        Rtl(rtl) { OwnWingTheme(if (dark) "dark" else "light") { Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) { AppearanceMock(MaterialTheme.colorScheme.surface) } } }
+        Rtl(rtl) { OwnWingTheme(if (dark) "dark" else "light") { AppearanceMock() } }
     }
 
     @Composable
     fun SettingsWide(dark: Boolean) {
         OwnWingTheme(if (dark) "dark" else "light") {
-            Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
-                Row(Modifier.fillMaxSize()) {
-                    Box(Modifier.width(380.dp).fillMaxHeight()) { SettingsList() }
-                    Box(Modifier.weight(1f).fillMaxHeight().padding(top = 8.dp, end = 8.dp, bottom = 8.dp).clip(MaterialTheme.shapes.extraLarge).background(MaterialTheme.colorScheme.surfaceContainerLow)) {
-                        AppearanceMock(MaterialTheme.colorScheme.surfaceContainerLow)
-                    }
-                }
+            RoomRow {
+                Box(Modifier.width(380.dp).fillMaxHeight()) { SettingsList() }
+                RoomPane(Modifier.weight(1f).padding(horizontal = 12.dp)) { AppearanceMock() }
             }
         }
     }
@@ -303,11 +297,6 @@ object HubShots {
             }
         } } }
     }
-
-    @Composable
-    fun Tiles() {
-        OwnWingTheme("light") { Row { AppCard("Files", false, {}, Color.White) { ModuleMark(ModuleID.FILES, TileMark) }; AppCard("Photos", true, {}, Color.White) { ModuleMark(ModuleID.PHOTOS, TileMark) } } }
-    }
 }
 
 class HubLightShotsTest {
@@ -316,6 +305,7 @@ class HubLightShotsTest {
     @Test fun hub() = paparazzi.snapshot("hub_light") { HubShots.Hub(false) }
     @Test fun hubSearch() = paparazzi.snapshot("hub_search_light") { HubShots.Hub(false, searching = true) }
     @Test fun hubNotReady() = paparazzi.snapshot("hub_not_ready_light") { HubShots.Hub(false, dimmed = ModuleID.FILES) }
+    @Test fun hubNight() = paparazzi.snapshot("hub_night_light") { HubShots.Hub(false, night = true, quiet = true) }
     @Test fun signIn() = paparazzi.snapshot("signin_light") { HubShots.SignIn(false) }
     @Test fun address() = paparazzi.snapshot("address_light") { HubShots.Address(false) }
     @Test fun lock() = paparazzi.snapshot("lock_light") { HubShots.Lock(false) }

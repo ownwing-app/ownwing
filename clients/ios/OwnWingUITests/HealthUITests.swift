@@ -6,6 +6,7 @@ final class HealthUITests: XCTestCase {
     func testConnectReadsHealth() throws {
         continueAfterFailure = false
         let app = XCUIApplication()
+        app.launchEnvironment["OWNWING_DEV_STILL"] = "1"
         app.launchEnvironment["OWNWING_DEV_HOME"] = "1"
         app.launchEnvironment["OWNWING_DEV_OPEN"] = "settings"
         app.launchEnvironment["OWNWING_DEV_ROUTE"] = "settings/health"

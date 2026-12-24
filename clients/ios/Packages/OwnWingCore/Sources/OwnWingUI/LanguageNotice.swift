@@ -19,22 +19,14 @@ public struct LanguageNotice: ViewModifier {
     public func body(content: Content) -> some View {
         content.overlay(alignment: .bottom) {
             if let n = LanguageCoverage.notice(app: app, chosen: I18n.chosen, speaks: speaks), closed != n.tag {
-                HStack(spacing: 10) {
-                    Image(systemName: "globe").foregroundStyle(Palette.label2).accessibilityHidden(true)
-                    Text(n.text).font(.subheadline).foregroundStyle(Palette.label)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .padding(.vertical, 10)
-                    Button { withAnimation(.snappy) { closed = n.tag } } label: {
-                        Image(systemName: "xmark").font(.footnote.weight(.semibold)).foregroundStyle(Palette.label2)
-                            .frame(width: 44, height: 44).contentShape(.rect)
+                ToastBar(n.text, symbol: "globe") {
+                    Button { withAnimation(OwnWingMotion.everyday) { closed = n.tag } } label: {
+                        Image(systemName: "xmark").font(.footnote.weight(.semibold)).frame(width: 44, height: 44).contentShape(.rect)
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(t("language.notice.close", "Dismiss"))
                     .accessibilityIdentifier("language.notice.close")
                 }
-                .padding(.leading, 16)
-                .background(.regularMaterial, in: .rect(cornerRadius: 24))
-                .shadow(color: .black.opacity(0.12), radius: 12, y: 4)
                 .padding(.horizontal, 16)
                 .padding(.bottom, bottom)
                 .frame(maxWidth: 520)

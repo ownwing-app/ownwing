@@ -47,14 +47,23 @@ export function Settings() {
   const p: PaneProps = { me, reload };
   const [section, page] = route(path, query, p);
 
+  // Home is a page of its own: its app library is the way to everything
+  if (section === "apps") {
+    return (
+      <>
+        <Home me={me} />
+        <LanguageNotice app="OwnWing" chosen={chosen} speaks={speaks} />
+      </>
+    );
+  }
+
   return (
     <>
-      <div className="frame-edge" aria-hidden />
-      <TopBar me={me} search={section !== "apps"} />
+      <TopBar me={me} />
       <SideColumn me={me} section={section} />
-      <MobileTop me={me} search={section !== "apps"} />
+      <MobileTop me={me} />
       <main className="page-area">
-        <div className="page" key={path}>
+        <div className="page settings" key={path}>
           {page}
         </div>
       </main>
@@ -96,5 +105,5 @@ function route(path: string, query: URLSearchParams, p: PaneProps): [Section, Re
   }
   if (admin && a === "activity") return ["activity", <Activity {...p} sub={query.get("sub") ?? ""} />];
   // "/" (and anything unknown): Home, the same screen as the phones' (Home.tsx)
-  return ["apps", <Home {...p} />];
+  return ["apps", null];
 }

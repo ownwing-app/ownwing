@@ -5,7 +5,7 @@
 (function () {
   var root = document.documentElement;
   try {
-    var t = localStorage.getItem("hid-theme");
+    var t = localStorage.getItem("ownwing-theme");
     if (t === "light" || t === "dark") root.dataset.theme = t;
   } catch (e) {}
   var side = null;

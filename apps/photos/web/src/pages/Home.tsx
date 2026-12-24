@@ -6,8 +6,8 @@ import { api, thumbUrl, type FolderList, type Status } from "../api";
 import { link, navigate } from "../router";
 import { dateline, num } from "../format";
 import { t, tr } from "../i18n";
-import { BlurText, useEnter } from "../motion";
-import { ClearButton } from "../shell";
+import { useEnter } from "../motion";
+import { ClearButton, PageHead } from "../shell";
 import { greeting } from "../prefs";
 import { MemoryCard, useMemoryFeed, type MemoryCover, type MemoryItem } from "./Memories";
 
@@ -38,22 +38,17 @@ const IDEAS = ["sunset at the beach", "neige à Montréal", "un gâteau d'annive
 const QUICK = ["Sunsets", "Snow", "Food", "Night", "Selfies", "Documents"];
 
 
-/** Three rows of photos drifting in opposite directions, softly veiled so the search reads on top. */
-function Backdrop({ photos }: { photos: MemoryCover[] }) {
-  if (photos.length < 6) return <div className="home-backdrop empty" aria-hidden />;
-  const per = Math.ceil(photos.length / 3);
-  const rows = [0, 1, 2].map((r) => photos.slice(r * per, (r + 1) * per));
+/** A row of the library's photos drifting under the search. */
+function Drift({ photos }: { photos: MemoryCover[] }) {
+  if (photos.length < 6) return null;
   return (
-    <div className="home-backdrop" aria-hidden>
-      {rows.map((row, r) => (
-        <div key={r} className={`drift-row${r % 2 ? " reverse" : ""}`} style={{ "--dur": `${90 + r * 18}s` } as CSSProperties}>
-          {/* the row twice, so the loop has no seam */}
-          {[...row, ...row].map((p, i) => (
-            <img key={`${p.key}-${i}`} src={thumbUrl(p.key, "m")} alt="" loading="lazy" decoding="async" style={{ backgroundColor: `rgb(${(p.color >> 16) & 255} ${(p.color >> 8) & 255} ${p.color & 255})` }} />
-          ))}
-        </div>
-      ))}
-      <div className="home-veil" />
+    <div className="home-drift" aria-hidden>
+      <div className="drift-row" style={{ "--dur": `${photos.length * 5}s` } as CSSProperties}>
+        {/* the row twice, so the loop has no seam */}
+        {[...photos, ...photos].map((p, i) => (
+          <img key={`${p.key}-${i}`} src={thumbUrl(p.key, "m")} alt="" loading="lazy" decoding="async" style={{ backgroundColor: `rgb(${(p.color >> 16) & 255} ${(p.color >> 8) & 255} ${p.color & 255})` }} />
+        ))}
+      </div>
     </div>
   );
 }
@@ -95,9 +90,9 @@ function BigSearch({ total }: { total: number }) {
         {v && <ClearButton onClear={() => { setV(""); input.current?.focus(); }} />}
         <button type="submit" className="home-go" aria-label={t("photos.home.search_go", "Search")} disabled={!v.trim()}><ArrowRight size={18} weight="bold" style={flip()} /></button>
       </form>
-      <div className="home-quick">
+      <div className="chips">
         {QUICK.map((q) => (
-          <button key={q} type="button" className="home-chip" onClick={() => go(q)}>{q}</button>
+          <button key={q} type="button" className="chip" onClick={() => go(q)}>{q}</button>
         ))}
       </div>
     </div>
@@ -121,7 +116,7 @@ function Tile({ href, label, count, covers, icon, note, image }: { href: string;
   const c = covers?.[0];
   const bg = image ?? (c ? thumbUrl(c.key, "m") : null);
   return (
-    <a data-enter className="home-tile panel-hover" href={href} onClick={(e) => link(e, href)}>
+    <a data-enter className="home-tile" href={href} onClick={(e) => link(e, href)}>
       <span className="home-tile-photo" style={bg ? { backgroundImage: `url(${bg})`, backgroundColor: c ? `rgb(${(c.color >> 16) & 255} ${(c.color >> 8) & 255} ${c.color & 255})` : undefined } : undefined}>
         <span className="home-tile-icon">{icon}</span>
       </span>
@@ -153,15 +148,11 @@ export function HomePage({ status }: { status: Status | null }) {
   const c = home?.categories;
 
   return (
-    <div ref={ref} className="home">
-      <section className="home-hero">
-        <Backdrop photos={home?.marquee ?? []} />
-        <div className="home-hero-inner">
-          <BlurText as="h1" className="home-title" text={greeting()} />
-          <p className="home-sub">{today}{total ? <> · <span className="figures">{t("photos.home.total", "{count, plural, one {# photo or video} other {# photos and videos}}", { count: total })}</span></> : null}</p>
-          <BigSearch total={total} />
-        </div>
-      </section>
+    <>
+      <PageHead title={greeting()} note={<>{today}{total ? <> · <span className="figures">{t("photos.home.total", "{count, plural, one {# photo or video} other {# photos and videos}}", { count: total })}</span></> : null}</>} />
+      <div ref={ref}>
+      <BigSearch total={total} />
+      <Drift photos={home?.marquee ?? []} />
 
       {home && home.recent_days.length > 0 && (
         <section className="home-section">
@@ -190,7 +181,7 @@ export function HomePage({ status }: { status: Status | null }) {
       {forYou.length > 0 && (
         <section className="home-section">
           <SectionHead title={t("photos.home.for_you", "For you")} href="/memories" action={t("photos.home.all_memories", "All memories")} />
-          <div className="mem-row home-memories">{forYou.map((m) => <MemoryCard key={m.id} m={m} />)}</div>
+          <div className="mem-row">{forYou.map((m) => <MemoryCard key={m.id} m={m} />)}</div>
         </section>
       )}
 
@@ -240,7 +231,8 @@ export function HomePage({ status }: { status: Status | null }) {
           </div>
         </section>
       )}
-    </div>
+      </div>
+    </>
   );
 }
 

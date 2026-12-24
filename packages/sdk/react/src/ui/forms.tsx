@@ -355,7 +355,7 @@ function Field({ block }: BlockProps) {
               <button key={i} type="button" role="radio" aria-checked={o.value === value} className="ow-inline-option" onClick={() => change(o.value)}>
                 {o.icon ? <Icon name={o.icon} size={20} /> : null}
                 <span>{o.label}</span>
-                {o.value === value ? <Icon name="check" size={20} style={{ color: "var(--accent)" }} /> : null}
+                {o.value === value ? <Icon name="check" size={20} style={{ color: "var(--accent-text)" }} /> : null}
               </button>
             ))}
           </div>
@@ -556,7 +556,7 @@ function MenuButton({ block }: BlockProps) {
   );
 }
 
-// ---- tabs: the shell's places (the sidebar from 768 × 500, the phone's floating tab bar below) ------------
+// ---- tabs: the shell's places (the sidebar from 768 × 500, the phone's ink bar below) ------------
 
 type TabItem = { id: string; label: string; icon: string; body: Block; badge?: string };
 
@@ -629,7 +629,7 @@ function Tabs({ block }: BlockProps) {
       ) : null}
     </div>
   );
-  // the phone's More (brand.md § Phone): a bottom sheet with every other place, the open one black
+  // the phone's More a bottom sheet with every other place, the open one an ink capsule
   const moreSheet = rest.length ? (
     <Modal open={moreOpen} onClose={() => setMoreOpen(false)} className="ow-sheet ow-more-sheet" labelledBy={`${baseId}-more`}>
       <div className="ow-more-head">
@@ -661,7 +661,7 @@ function Tabs({ block }: BlockProps) {
 }
 
 /** Reports a tabs block's page as the body's space while it is drawn (EnvStore `setTabPage`): its content box, so
- * above the phone's floating tab bar and accessory (the panel's bottom padding reserves them), as on the iPhone. */
+ * above the phone's tab bar and accessory (the panel's bottom padding reserves them), as on the iPhone. */
 function useTabPageSize(el: HTMLElement | null) {
   const { env } = useApp();
   useEffect(() => {

@@ -17,7 +17,7 @@ struct AlbumsScreen: View {
                     Button { naming = true } label: { Label(t("ios.photos.new_album", "New album"), systemImage: "plus") }.buttonStyle(.photos(.primary, compact: true))
                 }
                 if let list = albums.value {
-                    if list.isEmpty { PhotosEmpty(text: t("ios.photos.no_albums_yet_select_photos", "No albums yet. Select photos in the library and choose Add to an album."), symbol: "rectangle.stack") }
+                    if list.isEmpty { PhotosEmpty(text: t("ios.photos.no_albums_yet_select_photos", "No albums yet. Select photos in the library and choose Add to an album.")) }
                     LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 16) {
                         ForEach(list) { a in
                             NavigationLink(value: PhotosRoute.album(a)) {
@@ -25,12 +25,12 @@ struct AlbumsScreen: View {
                                     Color.clear
                                         .aspectRatio(1, contentMode: .fit)
                                         .overlay {
-                                            if let key = a.cover { RemoteImage(model.thumb(key, .large), headers: model.headers, maxPixel: 600, placeholder: Color(hex: a.color ?? 0x999999)) } else { PhotosTokens.tileEmpty }
+                                            if let key = a.cover { RemoteImage(model.thumb(key, .large), headers: model.headers, maxPixel: 600, placeholder: Color(hex: a.color ?? 0x999999)) } else { Brand.well }
                                         }
-                                        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-                                    Text(a.name).font(.system(size: 15, weight: .semibold)).foregroundStyle(PhotosTokens.ink).lineLimit(1)
+                                        .clipShape(RoundedRectangle(cornerRadius: Metrics.cardRadius))
+                                    Text(a.name).typeface(.label).foregroundStyle(Palette.label).lineLimit(1)
                                     Text([a.count.map { PhotosFormat.count($0, "photo") }, a.to.map { PhotosFormat.shortDate($0) }].compactMap { $0 }.joined(separator: " · "))
-                                        .font(PhotosType.meta).foregroundStyle(PhotosTokens.ink3).lineLimit(1)
+                                        .font(PhotosType.meta).foregroundStyle(Palette.label2).lineLimit(1)
                                 }
                             }
                             .buttonStyle(.plain)
@@ -46,9 +46,8 @@ struct AlbumsScreen: View {
             }
             .padding(.bottom, 100)
         }
+        .names(page: t("ios.photos.albums", "Albums"))
         .photosPage()
-        .navigationTitle(t("ios.photos.albums", "Albums"))
-        .navigationBarTitleDisplayMode(.inline)
         .task(id: model.generation) { await load() }
         .alert(t("ios.photos.new_album", "New album"), isPresented: $naming) {
             TextField(t("ios.photos.name", "Name"), text: $newName)
@@ -125,13 +124,13 @@ struct FoldersScreen: View {
                                     Color.clear
                                         .frame(height: 130)
                                         .overlay {
-                                            if let c = f.cover { RemoteImage(model.thumb(c, .large), headers: model.headers, maxPixel: 600, placeholder: PhotosTokens.tileEmpty) }
-                                            else { ZStack { PhotosTokens.surface2; Image(systemName: "folder").font(.title2).foregroundStyle(PhotosTokens.ink3) } }
+                                            if let c = f.cover { RemoteImage(model.thumb(c, .large), headers: model.headers, maxPixel: 600, placeholder: Brand.well) }
+                                            else { ZStack { Palette.card2; Image(systemName: "folder").font(.title2).foregroundStyle(Palette.label2) } }
                                         }
-                                        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-                                    Text(f.name).font(.system(size: 15, weight: .semibold)).foregroundStyle(PhotosTokens.ink).lineLimit(1)
+                                        .clipShape(RoundedRectangle(cornerRadius: Metrics.cardRadius))
+                                    Text(f.name).typeface(.label).foregroundStyle(Palette.label).lineLimit(1)
                                     Text((f.count ?? 0) == 0 ? t("ios.photos.empty", "Empty") : [PhotosFormat.count(f.count ?? 0, "item"), (f.latest ?? 0) > 0 ? PhotosFormat.shortDate(f.latest!) : nil].compactMap { $0 }.joined(separator: " · "))
-                                        .font(PhotosType.meta).foregroundStyle(PhotosTokens.ink3).lineLimit(1)
+                                        .font(PhotosType.meta).foregroundStyle(Palette.label2).lineLimit(1)
                                 }
                             }
                             .buttonStyle(.plain)

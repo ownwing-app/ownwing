@@ -254,10 +254,10 @@ impl Store {
     /// The person's own first book, and the family's, on first use.
     pub fn ensure_defaults(&self, w: &Who) -> Result<()> {
         if w.own && !self.home_exists(&w.username) {
-            self.write_meta(&w.username, "contacts", &Meta { name: crate::lang::t("contacts.book.default", "Contacts", &[]), color: "#34c759".into(), ..Default::default() })?;
+            self.write_meta(&w.username, "contacts", &Meta { name: crate::lang::t("contacts.book.default", "Contacts", &[]), color: "#17b8c4".into(), ..Default::default() })?;
         }
         if !self.home_exists(FAMILY) {
-            self.write_meta(FAMILY, "family", &Meta { name: crate::lang::t("contacts.family", "Family", &[]), color: "#ff375f".into(), ..Default::default() })?;
+            self.write_meta(FAMILY, "family", &Meta { name: crate::lang::t("contacts.family", "Family", &[]), color: "#9a7bff".into(), ..Default::default() })?;
         }
         Ok(())
     }

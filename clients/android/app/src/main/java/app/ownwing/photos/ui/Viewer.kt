@@ -1,6 +1,8 @@
 package app.ownwing.photos.ui
 
-import androidx.compose.material3.MaterialTheme
+import android.net.Uri
+import android.widget.MediaController
+import android.widget.VideoView
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animate
@@ -8,33 +10,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.only
-import androidx.compose.foundation.layout.plus
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FloatingToolbarDefaults
-import androidx.compose.material3.HorizontalFloatingToolbar
-import androidx.compose.material3.LoadingIndicator
-import androidx.compose.runtime.produceState
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.graphics.Brush
-import app.ownwing.ui.PlainIcon
-import app.ownwing.ui.LoadingState
-import app.ownwing.ui.OwnWingGroup
-import app.ownwing.ui.OwnWingRow
-import app.ownwing.ui.symbols.Sym
-import kotlinx.coroutines.launch
-import android.net.Uri
-import android.widget.MediaController
-import android.widget.VideoView
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -44,18 +19,30 @@ import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LoadingIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -66,7 +53,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -75,14 +64,19 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import app.ownwing.core.t
 import app.ownwing.photos.Asset
 import app.ownwing.photos.TimelineItem
+import app.ownwing.ui.LoadingState
+import app.ownwing.ui.OwnWingGroup
+import app.ownwing.ui.OwnWingRow
+import app.ownwing.ui.PlainIcon
+import app.ownwing.ui.roomToolbarColors
+import app.ownwing.ui.symbols.Sym
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /**
  * A photo full screen: black, edge to edge, light status icons. It opens out of the grid cell that was tapped and goes
@@ -129,7 +123,7 @@ fun Viewer(model: PhotosModel, req: ViewerRequest, onClose: () -> Unit, push: (P
     }
 
     // black behind the bars: light status and navigation icons while the viewer is open
-    app.ownwing.ui.SystemBarIcons(darkIcons = false)
+    app.ownwing.ui.SystemBarIcons(darkStatus = false)
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val w = constraints.maxWidth.toFloat(); val h = constraints.maxHeight.toFloat()
         val o = req.origin
@@ -152,7 +146,7 @@ fun Viewer(model: PhotosModel, req: ViewerRequest, onClose: () -> Unit, push: (P
             }
             AnimatedVisibility(chrome, Modifier.align(Alignment.TopStart), enter = fadeIn(), exit = fadeOut()) {
                 Row(
-                    Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.55f), Color.Transparent))).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)).padding(horizontal = 4.dp, vertical = 4.dp),
+                    Modifier.fillMaxWidth().background(Color.Black.copy(alpha = 0.55f)).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)).padding(horizontal = 4.dp, vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     IconButton(onClick = ::close) { Icon(Sym.ArrowBack, t("android.photos.back", "Back"), tint = Color.White) }
@@ -190,7 +184,7 @@ fun Viewer(model: PhotosModel, req: ViewerRequest, onClose: () -> Unit, push: (P
 
 private fun lerp(a: Float, b: Float, t: Float) = a + (b - a) * t
 
-/** The viewer's vibrant floating toolbar: what this photo allows, then a More menu. */
+/** The viewer's floating toolbar: what this photo allows, then a More menu. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun ViewerToolbar(
@@ -200,7 +194,7 @@ private fun ViewerToolbar(
 ) {
     HorizontalFloatingToolbar(
         expanded = true,
-        colors = FloatingToolbarDefaults.vibrantFloatingToolbarColors(),
+        colors = roomToolbarColors(),
         modifier = Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal)).padding(16.dp),
     ) {
         if (item.isTrashed) {

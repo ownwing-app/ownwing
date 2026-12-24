@@ -4,7 +4,7 @@ import { call, coreText, kindAbout, kindAllows, kindLabel, type AccountKind, typ
 import { AppMark, Glyph, Mark } from "./marks";
 import { navigate } from "./router";
 import type { PaneProps } from "./Settings";
-import { Avatar, Chip, FieldRow, Group, InviteLink, NavBar, Picker, Row, Sheet, Spinner, Toggle, useApi, useConfirm } from "./ui";
+import { Avatar, Chip, EmptyState, FieldRow, Group, InviteLink, NavBar, Picker, Row, Sheet, Spinner, Toggle, useApi, useConfirm } from "./ui";
 import { EraseSheet, PersonStorage } from "./workspace";
 
 type Apps = Partial<Record<AppId, string>>;
@@ -64,7 +64,7 @@ export function People({ me }: PaneProps) {
 
   return (
     <>
-      <NavBar title={t("settings.people", "People & groups")} trailing={<button className="text-btn" onClick={() => setAdding(true)} aria-label={t("people.add.label", "Add a person")}><Glyph kind="plus" size={22} weight={2.2} /></button>} />
+      <NavBar title={t("settings.people", "People & groups")} trailing={<button className="btn" onClick={() => setAdding(true)}><Glyph kind="plus" size={18} weight={2.4} />{t("people.add.label", "Add a person")}</button>} />
       <Group>
         <Row lead="mark" tall icon={<Mark kind="home" size={44} />} title={<strong>{t("people.yours", "Your OwnWing")}</strong>} sub={<><bdi dir="ltr">{location.host}</bdi> · {summary}</>} />
       </Group>
@@ -87,7 +87,7 @@ export function People({ me }: PaneProps) {
         {groups.map((g) => (
           <Row
             key={g.id}
-            icon={<Chip glyph="people" color="indigo" />}
+            icon={<Chip glyph="people" />}
             title={g.name}
             sub={Object.keys(g.apps).length ? catalog.apps.filter((a) => g.apps[a.id]).map((a) => `${a.name} (${coreText(catalog.roles.find((r) => r.id === g.apps[a.id])?.name ?? "?")})`).join(" · ") : t("people.no_apps", "No apps")}
             value={t("people.count", "{n, plural, one {# person} other {# people}}", { n: g.members.length })}
@@ -114,7 +114,7 @@ function AppsPicker({ kind, apps, catalog, onChange, owner }: { kind: AccountKin
           <Row
             key={a.id}
             lead="mark"
-            icon={<span style={{ opacity: !a.ready && !owner ? 0.5 : 1 }}><AppMark id={a.id} size={29} /></span>}
+            icon={<span style={{ opacity: !a.ready && !owner ? 0.5 : 1 }}><AppMark id={a.id} size={34} /></span>}
             title={<>{a.name}{!a.ready && !owner && <span className="caption"> · {t("people.coming_soon", "coming soon")}</span>}</>}
             sub={gets.length ? gets.map((s) => coreText(a.scopes.find((x) => x.id === s)?.label ?? s)).join(" · ") : undefined}
             trailing={
@@ -197,12 +197,12 @@ function AddSheet({ catalog, onClose, onDone }: { catalog: Catalog; onClose: () 
           <FieldRow label={t("account.name", "Name")} value={name} onChange={(v) => { setName(v); if (!typed) setUsername(slug(v)); }} autoFocus required maxLength={60} placeholder="Sam Lee" />
           <FieldRow label={t("account.username", "Username")} dir="ltr" value={username} onChange={(v) => { setTyped(true); setUsername(v.toLowerCase()); }} autoCapitalize="none" autoCorrect="off" spellCheck={false} required pattern="[a-z][a-z0-9\-]{1,23}" placeholder="sam" />
         </Group>
-        <div style={{ height: 28 }} />
+        <div className="gap" />
         <KindPicker kind={kind} onChange={(k) => { setKind(k); setApps(defaultsFor(k, catalog)); }} />
         <Group head={t("settings.apps", "Apps")} foot={t("people.apps.foot", "What they may do in each app.{soon, select, yes { \"Coming soon\": that app doesn't keep everyone's things apart yet. Their access is saved and starts when it does.} other {}}", { soon: comingSoon(catalog) })}>
           <AppsPicker kind={kind} apps={apps} catalog={catalog} onChange={setApps} />
         </Group>
-        {error && <p className="message error" role="alert" style={{ marginTop: 16 }}>{error}</p>}
+        {error && <p className="message error" role="alert">{error}</p>}
         <button type="submit" hidden />
       </form>
     </Sheet>
@@ -215,7 +215,7 @@ export function PersonPage({ me, sub }: PaneProps & { sub: string }) {
   const p = people?.find((x) => x.sub === sub);
   useTitle(p?.name ?? t("person.one", "Person"));
   if (!people || !catalog) return <NavBar back={people_()} title={<Spinner />} />;
-  if (!p) return (<><NavBar back={people_()} title={t("person.one", "Person")} /><Group><li><div className="row empty">{t("person.gone", "No one with this account any more.")}</div></li></Group></>);
+  if (!p) return (<><NavBar back={people_()} title={t("person.one", "Person")} /><EmptyState bird="owen-think" title={t("person.gone", "No one with this account any more.")} /></>);
   return <PersonForm key={p.sub} p={p} me={me.user!.sub} catalog={catalog} groups={groups} onChanged={reload} />;
 }
 
@@ -279,21 +279,16 @@ function PersonForm({ p, me, catalog, groups, onChanged }: { p: Person; me: stri
 
   return (
     <>
-      <NavBar back={people_()} title={<span className="sr">{p.name}</span>} trailing={dirty && <button className="text-btn bold" disabled={busy !== null || !name.trim()} onClick={save}>{busy === "save" ? <Spinner /> : t("ui.save", "Save")}</button>} />
-      <header className="hero">
-        <Avatar name={p.name} seed={p.sub} size={84} />
-        <h1 className="title-2">{self ? t("people.name_you", "{name} (you)", { name: p.name }) : p.name}</h1>
-        <p className="footnote"><bdi>@{p.username}</bdi> · <State p={p} /></p>
-      </header>
-      {saved && <p className="message ok" role="status" style={{ marginBottom: 20 }}>{t("person.saved", "Saved. {name} is signed in again everywhere with the new access.", { name: first })}</p>}
-      {error && <p className="message error" role="alert" style={{ marginBottom: 20 }}>{error}</p>}
+      <NavBar back={people_()} art={<Avatar name={p.name} seed={p.sub} size={72} />} title={self ? t("people.name_you", "{name} (you)", { name: p.name }) : p.name} sub={<><bdi>@{p.username}</bdi> · <State p={p} /></>} trailing={dirty && <button className="text-btn bold" disabled={busy !== null || !name.trim()} onClick={save}>{busy === "save" ? <Spinner /> : t("ui.save", "Save")}</button>} />
+      {saved && <p className="message ok" role="status">{t("person.saved", "Saved. {name} is signed in again everywhere with the new access.", { name: first })}</p>}
+      {error && <p className="message error" role="alert">{error}</p>}
 
       <Group foot={sinceLine}>
         <FieldRow label={t("account.name", "Name")} value={name} onChange={setName} maxLength={60} />
         <Row title={t("account.username", "Username")} value={<bdi dir="ltr">@{p.username}</bdi>} />
       </Group>
 
-      {!p.owner && <div style={{ height: 28 }} />}
+      {!p.owner && <div className="gap" />}
       {!p.owner && <KindPicker kind={kind} onChange={(k) => { setKind(k); setApps(fitApps(k, apps, catalog)); }} />}
 
       <Group head={t("settings.apps", "Apps")} foot={t("person.apps.foot", "What {name} may do in each app.{soon, select, yes { \"Coming soon\": that app doesn't keep everyone's things apart yet. Their access is saved and starts when it does.} other {}}", { name: first, soon: comingSoon(catalog, p.owner) })}>
@@ -307,7 +302,7 @@ function PersonForm({ p, me, catalog, groups, onChanged }: { p: Person; me: stri
           {groups.map((g) => (
             <Row
               key={g.id}
-              icon={<Chip glyph="people" color="indigo" />}
+              icon={<Chip glyph="people" />}
               title={g.name}
               sub={catalog.apps.filter((a) => g.apps[a.id]).map((a) => a.name).join(" · ") || t("people.no_apps", "No apps")}
               trailing={<Toggle label={t("person.in_group", "In {group}", { group: g.name })} checked={inGroups.includes(g.id)} onChange={(on) => setInGroups(on ? [...inGroups, g.id] : inGroups.filter((x) => x !== g.id))} />}
@@ -316,7 +311,7 @@ function PersonForm({ p, me, catalog, groups, onChanged }: { p: Person; me: stri
         </Group>
       )}
 
-      {link && <><div style={{ height: 28 }} /><InviteLink {...link} /></>}
+      {link && <><div className="gap" /><InviteLink {...link} /></>}
 
       {p.status !== "suspended" && (
         <Group
@@ -335,7 +330,7 @@ function PersonForm({ p, me, catalog, groups, onChanged }: { p: Person; me: stri
       )}
 
       <Group>
-        <Row icon={<Chip glyph="clock" color="red" />} title={self ? t("person.activity.you", "Your activity") : t("person.activity", "{name}'s activity", { name: first })} href={`/activity?sub=${p.sub}`} />
+        <Row icon={<Chip glyph="clock" />} title={self ? t("person.activity.you", "Your activity") : t("person.activity", "{name}'s activity", { name: first })} href={`/activity?sub=${p.sub}`} />
       </Group>
 
       {!p.owner && !self && (
@@ -365,7 +360,7 @@ export function GroupPage({ id }: PaneProps & { id: string }) {
   const existing = id === "new" ? null : groups.find((g) => g.id === id);
   useTitle(existing?.name ?? t("group.new", "New group"));
   if (!people || !catalog || (id !== "new" && !existing && groups.length === 0)) return <NavBar back={people_()} title={<Spinner />} />;
-  if (id !== "new" && !existing) return (<><NavBar back={people_()} title={t("group.one", "Group")} /><Group><li><div className="row empty">{t("group.gone", "This group is gone.")}</div></li></Group></>);
+  if (id !== "new" && !existing) return (<><NavBar back={people_()} title={t("group.one", "Group")} /><EmptyState bird="owen-think" title={t("group.gone", "This group is gone.")} /></>);
   return <GroupForm key={existing?.id ?? "new"} existing={existing ?? null} catalog={catalog} people={people} onChanged={reload} />;
 }
 
@@ -401,7 +396,7 @@ function GroupForm({ existing, catalog, people, onChanged }: { existing: Team | 
   return (
     <>
       <NavBar back={people_()} title={existing ? existing.name : t("group.new", "New group")} trailing={dirty && <button className="text-btn bold" disabled={busy || !name.trim()} onClick={save}>{busy ? <Spinner /> : t("ui.save", "Save")}</button>} />
-      {error && <p className="message error" role="alert" style={{ marginBottom: 20 }}>{error}</p>}
+      {error && <p className="message error" role="alert">{error}</p>}
       <Group>
         <FieldRow label={t("account.name", "Name")} value={name} onChange={setName} maxLength={60} placeholder={t("group.name.placeholder", "Family")} autoFocus={!existing} />
       </Group>
@@ -410,7 +405,7 @@ function GroupForm({ existing, catalog, people, onChanged }: { existing: Team | 
           <Row
             key={a.id}
             lead="mark"
-            icon={<AppMark id={a.id} size={29} />}
+            icon={<AppMark id={a.id} size={34} />}
             title={a.name}
             trailing={
               <Picker

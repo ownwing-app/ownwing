@@ -15,7 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
+import app.ownwing.ui.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
@@ -416,7 +416,7 @@ fun AccountsPage(app: AppModel, nav: Nav) {
     val current = app.person?.username
     OwnWingGroup(footer = t("android.accounts.footer", "Everyone signed in on this phone. Each has their own apps, tokens and fingerprint or face unlock key; switching never asks for a passcode again.")) {
         app.accounts.list.forEach { a ->
-            OwnWingRow(a.name, value = "@${a.username}", icon = { Avatar(a.name, a.sub.ifEmpty { a.username }, 40.dp) }, onClick = {
+            OwnWingRow(a.name, value = "@${a.username}", icon = { Avatar(a.name, 40.dp) }, onClick = {
                 if (a.username != current) { app.switchTo(a.username); nav.home() }
             }, trailing = { if (a.username == current) androidx.compose.material3.RadioButton(true, null) })
         }

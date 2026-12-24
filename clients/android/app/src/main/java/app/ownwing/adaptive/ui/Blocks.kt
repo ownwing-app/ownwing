@@ -1,31 +1,11 @@
 package app.ownwing.adaptive.ui
 
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import app.ownwing.adaptive.doc.Block
 import app.ownwing.adaptive.expr.Values
 import app.ownwing.core.t
@@ -126,11 +106,11 @@ private fun Content(b: Block, ctx: Ctx) {
     }
 }
 
-/** "This needs a newer version of the app" with an "Update" button (README § 13): an [app.ownwing.ui.EmptyState], inline in a tonal card when it stands for one block. */
+/** "This needs a newer version of the app" with an "Update" button (README § 13): an [app.ownwing.ui.EmptyState]. */
 @Composable
 fun Placeholder(ctx: Ctx, modifier: Modifier = Modifier) {
     app.ownwing.ui.EmptyState(
-        AdaptiveIcons.of("download"), t("android.adaptive.newer", "This needs a newer version of the app"), modifier = modifier,
+        t("android.adaptive.newer", "This needs a newer version of the app"), modifier = modifier, bird = app.ownwing.ui.Bird.Think,
         action = t("android.adaptive.update", "Update") to { ctx.host.update() },
     )
 }

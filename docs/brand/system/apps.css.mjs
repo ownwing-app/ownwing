@@ -1,0 +1,2 @@
+import {APPS} from './tokens.mjs';
+export const appCss=(ids=Object.keys(APPS))=>ids.map(id=>`.ow[data-app=${id}],.ow [data-app=${id}]{--a:var(--app-${id}-paint);--on:var(--on-app-${id}-paint);--at:var(--app-${id}-text);--as:var(--app-${id}-soft);--app-colour:var(--app-${id})}`).join('\n')+'\n.ow[data-app=ownwing],.ow [data-app=ownwing]{--a:var(--paint);--on:var(--on-paint);--at:var(--blue-text);--as:var(--blue-soft);--app-colour:#A9C4FF;--on-piece:#14183D}\n';

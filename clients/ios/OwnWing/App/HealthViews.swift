@@ -18,14 +18,14 @@ enum HealthText {
         }
     }
 
-    static func symbol(_ k: Health.Kind) -> (String, IconChip.Tone) {
+    static func symbol(_ k: Health.Kind) -> String {
         switch k {
-        case .activeEnergy: ("flame.fill", .red)
-        case .restingEnergy: ("bed.double.fill", .indigo)
-        case .steps: ("figure.walk", .green)
-        case .workouts: ("dumbbell.fill", .blue)
-        case .weight: ("scalemass.fill", .purple)
-        case .bodyFat: ("percent", .teal)
+        case .activeEnergy: "flame"
+        case .restingEnergy: "bed.double"
+        case .steps: "figure.walk"
+        case .workouts: "dumbbell"
+        case .weight: "scalemass"
+        case .bodyFat: "percent"
         }
     }
 
@@ -45,26 +45,26 @@ struct HealthConnectSheet: View {
         ScrollView {
             VStack(spacing: 20) {
                 Image(systemName: "heart.fill")
-                    .font(.system(size: 34, weight: .semibold)).foregroundStyle(.pink)
+                    .font(.system(size: 34, weight: .semibold)).foregroundStyle(Palette.accentText)
                     .frame(width: 72, height: 72)
-                    .background(Palette.card, in: .rect(cornerRadius: 18, style: .continuous))
+                    .background(Palette.accentSoft, in: .rect(cornerRadius: 22))
                     .accessibilityHidden(true)
                 VStack(spacing: 8) {
                     Text(t("ios.health.ask", "Connect {app} to Apple Health?", ["app": link.name]))
-                        .font(.title2.bold()).multilineTextAlignment(.center)
+                        .typeface(.title).multilineTextAlignment(.center)
                         .accessibilityAddTraits(.isHeader)
                     Text(t("ios.health.ask_body", "It goes from this iPhone straight to {app} on your own server. OwnWing only reads: it never changes your health data.", ["app": link.name]))
                         .font(.subheadline).foregroundStyle(Palette.label2).multilineTextAlignment(.center)
                 }
                 VStack(spacing: 0) {
                     ForEach(Array(link.request.read.enumerated()), id: \.element) { i, k in
-                        if i > 0 { Divider().padding(.leading, 57) }
-                        SettingLabel(HealthText.name(k)) { IconChip(HealthText.symbol(k).0, HealthText.symbol(k).1) }
-                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                        if i > 0 { Divider().padding(.leading, 62) }
+                        SettingLabel(HealthText.name(k)) { IconChip(HealthText.symbol(k)) }
+                            .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
                             .padding(.horizontal, 16)
                     }
                 }
-                .background(Palette.card, in: .rect(cornerRadius: 20, style: .continuous))
+                .background(Palette.card, in: .rect(cornerRadius: 20))
             }
             .padding(.horizontal, 20).padding(.top, 32).padding(.bottom, 16)
         }
@@ -74,12 +74,13 @@ struct HealthConnectSheet: View {
                     working = true
                     Task { await app.health.connect(link); dismiss() }
                 } label: {
-                    Text(t("ios.health.connect", "Connect")).font(.headline).foregroundStyle(.white).frame(maxWidth: .infinity, minHeight: 34)
+                    Text(t("ios.health.connect", "Connect"))
                 }
-                .buttonStyle(.borderedProminent).buttonBorderShape(.capsule).controlSize(.large)
+                .buttonStyle(.primary)
                 .disabled(working)
                 .accessibilityIdentifier("health.connect")
                 Button(t("ios.health.not_now", "Not now")) { app.health.disconnect(link); dismiss() }
+                    .typeface(.label).foregroundStyle(Palette.accentText)
                     .frame(minHeight: 44)
                     .disabled(working)
                     .accessibilityIdentifier("health.not_now")
@@ -99,14 +100,14 @@ struct HealthSettingsPage: View {
     var center: HealthCenter { app.health }
 
     var body: some View {
-        List {
+        GroupedList {
             ForEach(center.links) { link in
                 Section {
                     Toggle(isOn: Binding(get: { center.isOn(link) }, set: { on in
                         Haptics.selection()
                         if on { Task { await center.connect(link) } } else { center.disconnect(link) }
                     })) {
-                        SettingLabel(link.name) { NotificationMark(appID: link.id, size: 29, color: link.color) }
+                        SettingLabel(link.name) { NotificationMark(appID: link.id, size: IconChip.size, color: link.color) }
                     }
                     .accessibilityIdentifier("health.app.\(link.id)")
                     if center.isOn(link) {
@@ -132,7 +133,6 @@ struct HealthSettingsPage: View {
                 Text(t("ios.health.footer", "Each day's totals go from this iPhone to the app on your own server, when OwnWing opens and now and then in the background. To allow or refuse one kind, open the Health app, tap your picture, then Apps."))
             }
         }
-        .listStyle(.insetGrouped)
         .navigationTitle(t("ios.health.title", "Health"))
         .navigationBarTitleDisplayMode(.inline)
         #if DEBUG

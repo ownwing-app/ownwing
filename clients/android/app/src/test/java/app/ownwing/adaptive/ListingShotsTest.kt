@@ -1,8 +1,10 @@
 package app.ownwing.adaptive
 
+import android.graphics.BitmapFactory
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import app.cash.paparazzi.DeviceConfig
 import app.cash.paparazzi.Paparazzi
 import app.ownwing.adaptive.expr.AndroidCldr
@@ -17,7 +19,12 @@ import app.ownwing.adaptive.ui.AdaptiveScreen
 import app.ownwing.adaptive.ui.ImageLoader
 import app.ownwing.adaptive.ui.LocalPreview
 import app.ownwing.adaptive.ui.ScreenHostImpl
+import app.ownwing.ui.MarkImage
+import app.ownwing.ui.MonogramMark
 import app.ownwing.ui.OwnWingTheme
+import java.io.File
+import java.time.Instant
+import java.util.Base64
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -34,9 +41,6 @@ import kotlinx.serialization.json.long
 import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
-import java.io.File
-import java.time.Instant
-import java.util.Base64
 
 /**
  * The listing's Android pictures (tools/scripts/app-listing/): an extension's answers recorded once on its demo
@@ -68,6 +72,7 @@ object ListingShots {
         val name = ext["name"]?.jsonPrimitive?.contentOrNull ?: id
         val hex = ext["color"]?.jsonPrimitive?.contentOrNull ?: "#1068F0"
         val color = Color(0xFF000000 or hex.removePrefix("#").toLong(16))
+        val mark = ext["mark"]?.jsonPrimitive?.contentOrNull?.let { Base64.getDecoder().decode(it) }?.let { BitmapFactory.decodeByteArray(it, 0, it.size)?.asImageBitmap() }
         val info = ExtensionInfo(id, name, hex, emptyMap())
         val now = Instant.ofEpochMilli(rec["now"]!!.jsonPrimitive.long).toString()
         val tz = rec["timeZone"]?.jsonPrimitive?.contentOrNull ?: "Europe/Paris"
@@ -82,16 +87,16 @@ object ListingShots {
             val model = open(shot["screen"]!!.jsonPrimitive.content, info, routes, now, tz)
             val accessory = accessoryPath?.let { path ->
                 open(path, info, routes, now, tz).let { m ->
-                    AccessoryHost(m, ScreenHostImpl(m, CoroutineScope(Dispatchers.Unconfined), NoNav, NoEnv, color, name, SnackbarHostState(), File(System.getProperty("java.io.tmpdir"))))
+                    AccessoryHost(m, ScreenHostImpl(m, CoroutineScope(Dispatchers.Unconfined), NoNav, NoEnv, name, SnackbarHostState(), File(System.getProperty("java.io.tmpdir"))))
                 }
             }
             FrameBudget.main.newFrame()
             // an ambient screen is dark by default; the light picture is it switched to light
             app.ownwing.adaptive.ui.AmbientLook.set(id, !dark)
             p.snapshot("store_${n}_${if (dark) "dark" else "light"}") {
-                OwnWingTheme(if (dark) "dark" else "light", seed = color) {
+                OwnWingTheme(if (dark) "dark" else "light", seed = color, mark = { h -> if (mark != null) MarkImage(mark, h) else MonogramMark(name, hex, h) }) {
                     CompositionLocalProvider(LocalPreview provides true) {
-                        AdaptiveScreen(model, NoNav, NoEnv, color, name, isRoot = true, inSheet = false, onClose = {}, accessory = accessory)
+                        AdaptiveScreen(model, NoNav, NoEnv, name, isRoot = true, inSheet = false, onClose = {}, accessory = accessory)
                     }
                 }
             }

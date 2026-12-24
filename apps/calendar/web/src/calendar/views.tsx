@@ -28,14 +28,15 @@ import {
   ymd,
 } from "../format";
 import { rtl, t } from "../i18n";
+import { Empty } from "../ui";
 import { navigate } from "../router";
-import { evEnd, evStart, keyOf, layoutDay, newEvent, newEventOn, onDay, openEvent, reschedule, same } from "./events";
+import { editing, evEnd, evStart, keyOf, layoutDay, newEvent, newEventOn, onDay, openEvent, reschedule, same } from "./events";
 
 export type View = "day" | "week" | "month" | "year" | "list";
 export const VIEWS: View[] = ["day", "week", "month", "year", "list"];
 export const goTo = (view: View, d: Date) => navigate(`/${view}/${ymd(d)}`);
 
-const HOUR = 48;
+const HOUR = 58;
 const SNAP = 15;
 const snap = (min: number) => Math.round(min / SNAP) * SNAP;
 const clamp = (n: number, a: number, b: number) => Math.max(a, Math.min(b, n));
@@ -92,7 +93,7 @@ function Chip({ e, color, showTime = true }: { e: CalEvent; color: string; showT
   return (
     <button
       type="button"
-      className={e.allDay ? "chip-ev all" : "chip-ev"}
+      className="chip-ev"
       style={styleFor(color)}
       onClick={(ev) => {
         ev.stopPropagation();
@@ -102,7 +103,6 @@ function Chip({ e, color, showTime = true }: { e: CalEvent; color: string; showT
       {...dragProps(e)}
       data-declined={e.myStatus === "declined" || undefined}
     >
-      {!e.allDay && <span className="chip-dot" />}
       {!e.allDay && showTime && <span className="chip-time figures">{time(evStart(e))}</span>}
       <span className="chip-title">{e.title || t("calendar.event.untitled", "New event")}</span>
     </button>
@@ -117,6 +117,8 @@ type Drag =
 
 export function TimeGrid({ days, events, colorOf, reminders }: { days: Date[]; events: CalEvent[]; colorOf: (e: CalEvent) => string; reminders?: Reminder[] }) {
   const now = useNow();
+  const open = editing.use();
+  const opened = open && "event" in open ? keyOf(open.event) : null;
   const scroll = useRef<HTMLDivElement>(null);
   const cols = useRef<HTMLDivElement>(null);
   const [drag, setDrag] = useState<Drag | null>(null);
@@ -214,16 +216,16 @@ export function TimeGrid({ days, events, colorOf, reminders }: { days: Date[]; e
   return (
     <div className="tg" style={{ "--days": days.length } as CSSProperties}>
       <div className="tg-head">
-        <div className="tg-gutter" />
+        <div />
         {days.map((d) => (
           <button key={ymd(d)} type="button" className="tg-day" data-today={isToday(d) || undefined} onClick={() => goTo("day", d)}>
-            <span className="tg-wd">{weekdayShort(d)}</span>
+            <span>{weekdayShort(d)}</span>
             <span className="tg-dn figures">{dayNum(d)}</span>
           </button>
         ))}
       </div>
       <div className="tg-allday">
-        <div className="tg-gutter tg-ad-label">{t("calendar.grid.all_day", "all-day")}</div>
+        <div className="tg-ad-label">{t("calendar.grid.all_day", "all-day")}</div>
         {days.map((d) => (
           <div
             key={ymd(d)}
@@ -285,6 +287,7 @@ export function TimeGrid({ days, events, colorOf, reminders }: { days: Date[]; e
                         data-readonly={e.readonly || undefined}
                         data-declined={e.myStatus === "declined" || undefined}
                         data-short={short || undefined}
+                        data-now={(!e.allDay && evStart(e) <= now && now < evEnd(e)) || keyOf(e) === opened || undefined}
                         style={{ ...styleFor(colorOf(e)), top, height: h - 2, insetInlineStart: `calc(${(col / n) * 100}% + 1px)`, width: `calc(${100 / n}% - 3px)` }}
                       >
                         <span className="ev-title">{e.title || t("calendar.event.untitled", "New event")}</span>
@@ -336,48 +339,61 @@ export function RemindersPanel({ reminders }: { reminders: Reminder[] }) {
 
 // ---------- the month ----------
 
-export function MonthView({ date, events, colorOf }: { date: Date; events: CalEvent[]; colorOf: (e: CalEvent) => string }) {
+export function MonthView({ date, events, colorOf, phone }: { date: Date; events: CalEvent[]; colorOf: (e: CalEvent) => string; phone: boolean }) {
   const first = startOfWeek(startOfMonth(date));
   const days = Array.from({ length: 42 }, (_, i) => addDays(first, i));
   const [over, setOver] = useState<string | null>(null);
   const sorted = [...events].sort((a, b) => Number(b.allDay) - Number(a.allDay) || evStart(a).getTime() - evStart(b).getTime());
+  // phones show dots and, under the grid, the chosen day's events; a day picks it, the day view is one tab away
+  const pick = (d: Date) => goTo(phone ? "month" : "day", d);
+  const chosen = sorted.filter((e) => onDay(e, date));
   return (
-    <div className="month">
-      <div className="month-head">
-        {days.slice(0, 7).map((d) => (
-          <span key={d.getDay()}>{weekdayShort(d)}</span>
-        ))}
-      </div>
-      <div className="month-grid">
-        {days.map((d) => {
-          const list = sorted.filter((e) => onDay(e, d));
-          const extra = list.length - 3;
-          return (
-            <div
-              key={ymd(d)}
-              className="month-cell"
-              data-out={d.getMonth() !== date.getMonth() || undefined}
-              data-today={isToday(d) || undefined}
-              data-over={over === ymd(d) || undefined}
-              onDoubleClick={() => newEventOn(d)}
-              {...dropProps(d, events, setOver)}
-            >
-              <button type="button" className="month-dn figures" onClick={() => goTo("day", d)} aria-label={longDay(d)}>
-                {dayNum(d)}
-              </button>
-              {list.slice(0, extra > 0 ? 2 : 3).map((e) => (
-                <Chip key={keyOf(e)} e={e} color={colorOf(e)} />
-              ))}
-              {extra > 0 && (
-                <button type="button" className="month-more" onClick={() => goTo("day", d)}>
-                  {t("calendar.month.more", "{n} more", { n: extra + 1 })}
+    <>
+      <div className="month">
+        <div className="month-head">
+          {days.slice(0, 7).map((d) => (
+            <span key={d.getDay()}>{phone ? weekdayNarrow(d) : weekdayShort(d)}</span>
+          ))}
+        </div>
+        <div className="month-grid">
+          {days.map((d) => {
+            const list = sorted.filter((e) => onDay(e, d));
+            const extra = list.length - 3;
+            return (
+              <div
+                key={ymd(d)}
+                className="month-cell"
+                data-out={d.getMonth() !== date.getMonth() || undefined}
+                data-today={isToday(d) || undefined}
+                data-selected={(phone && sameDay(d, date)) || undefined}
+                data-over={over === ymd(d) || undefined}
+                onDoubleClick={() => newEventOn(d)}
+                {...dropProps(d, events, setOver)}
+              >
+                <button type="button" className="month-dn figures" onClick={() => pick(d)} aria-label={longDay(d)}>
+                  {dayNum(d)}
                 </button>
-              )}
-            </div>
-          );
-        })}
+                {phone ? (
+                  list.length > 0 && <span className="month-dot" aria-hidden />
+                ) : (
+                  <>
+                    {list.slice(0, extra > 0 ? 2 : 3).map((e) => (
+                      <Chip key={keyOf(e)} e={e} color={colorOf(e)} />
+                    ))}
+                    {extra > 0 && (
+                      <button type="button" className="month-more" onClick={() => goTo("day", d)}>
+                        {t("calendar.month.more", "{n} more", { n: extra + 1 })}
+                      </button>
+                    )}
+                  </>
+                )}
+              </div>
+            );
+          })}
+        </div>
       </div>
-    </div>
+      {phone && chosen.length > 0 && <AgendaDay day={date} list={chosen} colorOf={colorOf} />}
+    </>
   );
 }
 
@@ -444,37 +460,36 @@ export function ListView({ from, events, colorOf }: { from: Date; events: CalEve
     const list = events.filter((e) => onDay(e, day)).sort((a, b) => Number(b.allDay) - Number(a.allDay) || evStart(a).getTime() - evStart(b).getTime());
     if (list.length) days.push({ day, list });
   }
-  if (!days.length)
-    return (
-      <div className="empty">
-        <strong>{t("calendar.list.empty", "Nothing coming up")}</strong>
-        <p>{t("calendar.list.empty_text", "No events in the next 60 days.")}</p>
-      </div>
-    );
+  if (!days.length) return <Empty title={t("calendar.list.empty", "Nothing coming up")} text={t("calendar.list.empty_text", "No events in the next 60 days.")} />;
   return (
     <div className="agenda">
       {days.map(({ day, list }) => (
-        <section key={ymd(day)} className="agenda-day">
-          <h2 className="agenda-date" data-today={isToday(day) || undefined}>
-            {longDay(day)}
-          </h2>
-          <ul className="cells">
-            {list.map((e) => (
-              <li key={keyOf(e)}>
-                <button type="button" className="row agenda-row" onClick={() => openEvent(e)} style={styleFor(colorOf(e))}>
-                  <span className="agenda-dot" />
-                  <span className="agenda-time figures">{e.allDay ? t("calendar.grid.all_day", "all-day") : hm(evStart(e)) === hm(evEnd(e)) ? time(evStart(e)) : timeRange(evStart(e), evEnd(e))}</span>
-                  <span className="text">
-                    <span className="strong">{e.title || t("calendar.event.untitled", "New event")}</span>
-                    {e.location && <span className="sub">{e.location}</span>}
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <AgendaDay key={ymd(day)} day={day} list={list} colorOf={colorOf} />
       ))}
     </div>
+  );
+}
+
+/** A day of events: the time, then the event as a soft block of its calendar's colour. */
+function AgendaDay({ day, list, colorOf }: { day: Date; list: CalEvent[]; colorOf: (e: CalEvent) => string }) {
+  const now = useNow();
+  return (
+    <section className="agenda-day">
+      <h2 className="agenda-date">{longDay(day)}</h2>
+      <ul>
+        {list.map((e) => (
+          <li key={keyOf(e)}>
+            <button type="button" className="agenda-row" data-now={(!e.allDay && evStart(e) <= now && now < evEnd(e)) || undefined} onClick={() => openEvent(e)} style={styleFor(colorOf(e))}>
+              <span className="agenda-time figures">{e.allDay ? t("calendar.grid.all_day", "all-day") : time(evStart(e))}</span>
+              <span className="agenda-block">
+                <span className="strong">{e.title || t("calendar.event.untitled", "New event")}</span>
+                <span className="sub">{[!e.allDay && hm(evStart(e)) !== hm(evEnd(e)) ? timeRange(evStart(e), evEnd(e)) : null, e.location].filter(Boolean).join(", ")}</span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

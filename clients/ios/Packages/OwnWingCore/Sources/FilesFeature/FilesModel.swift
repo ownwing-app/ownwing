@@ -84,6 +84,10 @@ public final class FilesModel {
     let uploads = FilesUploads()
 
     var tab: FilesTab = .drive
+    /// where Search was opened from: closing it goes back there
+    private var beforeSearch: FilesTab = .drive
+    func openSearch() { if tab != .search { beforeSearch = tab }; tab = .search }
+    func closeSearch() { tab = beforeSearch }
     /// My Drive's stack (Show in folder puts a folder's parents here)
     var drivePath: [FilesRoute] = []
     var sheet: FilesSheet?

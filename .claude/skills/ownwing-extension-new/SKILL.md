@@ -32,7 +32,7 @@ OwnWing id and leaves nothing behind when it fails. `./ownwing ext new --help` l
   remove all three), and its fixtures in `contract/` (`<id>.json`,
   `live.json`, `search.json`, `auth-phone.json`). Every identity is renamed: manifest, env prefix (`RECIPES_*`),
   i18n ids (`recipes.*`), cookie, compose service, Dockerfile paths, launcher colour and order, per-person folder.
-  A fresh README and a placeholder `icon.svg` (a list on the tile's gradient).
+  A fresh README and a placeholder logo (a page with a list, on its colour): `.agents/brand/mark.mjs` and the `icon.svg` made from it.
 - Its docs and agent material, all inside its folder (ADR 0009; no core file is edited for them):
   - `extensions/<id>/AGENTS.md` (a Common changes table and See it, for the next agent; add rows
     as you learn where things live) and `CLAUDE.md` (`@AGENTS.md`);

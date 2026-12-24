@@ -30,9 +30,8 @@ struct SearchScreen: View {
         }
         .scrollIndicators(.hidden)
         .scrollDismissesKeyboard(.interactively)
+        .names(page: t("ios.photos.search", "Search"))
         .photosPage()
-        .navigationTitle(t("ios.photos.search", "Search"))
-        .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: t("ios.photos.search_n", "Search {photos}", ["photos": PhotosFormat.count(model.status?.photos ?? 0, "photo")]))
         .onSubmit(of: .search) { run(query) }
         .task(id: "\(submitted)|\(byDate)|\(model.generation)") { await search() }
@@ -64,7 +63,7 @@ struct SearchScreen: View {
                             Button { run(p.displayName) } label: {
                                 VStack(spacing: 6) {
                                     FaceCircle(face: p.face, size: 64)
-                                    Text(p.displayName).font(.system(size: 12.5, weight: .medium)).foregroundStyle(PhotosTokens.ink).lineLimit(1).frame(width: 72)
+                                    Text(p.displayName).font(.footnote.weight(.medium)).foregroundStyle(Palette.label).lineLimit(1).frame(width: 72)
                                 }
                             }
                             .buttonStyle(.plain)
@@ -86,7 +85,7 @@ struct SearchScreen: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
                 Text(result.isLoading && result.value == nil ? t("ios.photos.searching", "Searching…") : PhotosFormat.count(info?.count ?? result.value?.items.count ?? 0, "photo"))
-                    .font(.system(size: 26, weight: .bold)).tracking(-0.6)
+                    .typeface(.title)
                 Spacer()
                 SegmentedPicker(t("ios.photos.order", "Order"), selection: $byDate, options: [
                     (false, t("ios.photos.best_matches", "Best matches")),
@@ -102,23 +101,23 @@ struct SearchScreen: View {
                                 HStack(spacing: 4) { Text(c.displayLabel); Image(systemName: "xmark").font(.system(size: 9, weight: .bold)) }
                                     .font(.system(size: 13, weight: .medium))
                                     .padding(.horizontal, 10).frame(minHeight: 28)
-                                    .foregroundStyle(style.accent.text)
-                                    .background(style.accent.soft, in: Capsule())
+                                    .foregroundStyle(style.room.text)
+                                    .background(style.room.soft, in: Capsule())
                             }
                             .buttonStyle(.plain)
                         }
-                        if let rest = info.rest, !rest.isEmpty { Text(t("ios.photos.plus_rest", "+ “{rest}”", ["rest": rest])).font(.system(size: 13)).foregroundStyle(PhotosTokens.ink2) }
+                        if let rest = info.rest, !rest.isEmpty { Text(t("ios.photos.plus_rest", "+ “{rest}”", ["rest": rest])).font(.footnote).foregroundStyle(Brand.ink2) }
                     }
                 }
                 if let translated = info.translated, !translated.isEmpty, info.lang != "en" {
-                    Text(info.lang == "ar" ? t("ios.photos.read_as_arabic", "Read as Arabic, also searched “{text}”", ["text": translated]) : t("ios.photos.read_as_french", "Read as French, also searched “{text}”", ["text": translated])).font(.system(size: 13)).foregroundStyle(PhotosTokens.ink3)
+                    Text(info.lang == "ar" ? t("ios.photos.read_as_arabic", "Read as Arabic, also searched “{text}”", ["text": translated]) : t("ios.photos.read_as_french", "Read as French, also searched “{text}”", ["text": translated])).font(.footnote).foregroundStyle(Palette.label2)
                 }
             }
         }
         .padding(.horizontal, Metrics.gutter)
         if let items = result.value?.items {
             if items.isEmpty {
-                PhotosEmpty(text: t("ios.photos.nothing_matches_yet_try_other", "Nothing matches yet. Try other words, or another language."), symbol: "magnifyingglass")
+                PhotosEmpty(text: t("ios.photos.nothing_matches_yet_try_other", "Nothing matches yet. Try other words, or another language."), bird: .owenThink)
             } else {
                 PhotoGrid(items: items, view: Binding(get: { byDate ? .gridM : .flat }, set: { _ in }), dayLabels: model.dayLabels, selection: $selection, selecting: $selecting, zoom: zoom) { i in
                     viewerHost.open(items, i, zoom: zoom)

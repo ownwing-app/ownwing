@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -25,12 +26,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationRail
-import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -38,9 +35,9 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.key
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -50,13 +47,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.Density
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import app.ownwing.app.AppModel
 import app.ownwing.app.Nav
+import app.ownwing.core.FoundTarget
+import app.ownwing.core.HomeReturn
 import app.ownwing.core.ModuleID
 import app.ownwing.core.t
 import app.ownwing.files.FilesCrumb
@@ -64,12 +62,16 @@ import app.ownwing.files.FilesFormat
 import app.ownwing.files.FilesNode
 import app.ownwing.files.FilesSpace
 import app.ownwing.ui.EmptyState
+import app.ownwing.ui.Meter
 import app.ownwing.ui.OwnWingNavigationBar
+import app.ownwing.ui.OwnWingNavigationItem
+import app.ownwing.ui.OwnWingNavigationRail
+import app.ownwing.ui.OwnWingRailItem
 import app.ownwing.ui.OwnWingSnackbarHost
+import app.ownwing.ui.RoomPane
+import app.ownwing.ui.RoomRow
 import app.ownwing.ui.rememberOwnWingSnackbar
 import app.ownwing.ui.symbols.Sym
-import app.ownwing.core.FoundTarget
-import app.ownwing.core.HomeReturn
 import kotlinx.coroutines.delay
 
 private enum class FilesTab { DRIVE, SHARED, RECENT, STARRED }
@@ -201,16 +203,18 @@ fun FilesApp(app: AppModel, nav: Nav) {
         snackbarHost = { OwnWingSnackbarHost(snackbar) },
         bottomBar = {
             if (!wide) OwnWingNavigationBar {
-                for ((t, icons, label) in places) NavigationBarItem(tab == t && !searching, { choose(t) }, { Icon(if (tab == t && !searching) icons.first else icons.second, null) }, label = { PlaceLabel(label) }, modifier = Modifier.testTag("files.tab.${t.name.lowercase()}"))
+                for ((t, icons, label) in places) OwnWingNavigationItem(tab == t && !searching, { choose(t) }, { Icon(if (tab == t && !searching) icons.first else icons.second, null) }, label = { PlaceLabel(label) }, modifier = Modifier.testTag("files.tab.${t.name.lowercase()}"))
             }
         },
     ) { inner ->
-        Row(Modifier.fillMaxSize().padding(inner)) {
-            if (wide) NavigationRail(containerColor = MaterialTheme.colorScheme.surface) {
+        val rail: @Composable () -> Unit = {
+            OwnWingNavigationRail {
                 Box(Modifier.weight(1f))
-                for ((t, icons, label) in places) NavigationRailItem(tab == t && !searching, { choose(t) }, { Icon(if (tab == t && !searching) icons.first else icons.second, null) }, label = { PlaceLabel(label) }, modifier = Modifier.testTag("files.tab.${t.name.lowercase()}"))
+                for ((t, icons, label) in places) OwnWingRailItem(tab == t && !searching, { choose(t) }, { Icon(if (tab == t && !searching) icons.first else icons.second, null) }, label = { PlaceLabel(label) }, modifier = Modifier.testTag("files.tab.${t.name.lowercase()}"))
                 Box(Modifier.weight(1f))
             }
+        }
+        val panes: @Composable RowScope.() -> Unit = {
             Box(Modifier.let { if (sideBySide) it.width(412.dp) else it.weight(1f) }.fillMaxSize()) {
                 if (!connected) {
                     ConnectPage(ctl, app.connectErrors[ModuleID.FILES], nav.pop)
@@ -218,12 +222,13 @@ fun FilesApp(app: AppModel, nav: Nav) {
                 else Place(ctl, tab, stack, filesNav)
                 UploadPill(ctl, Modifier.align(Alignment.BottomCenter).padding(start = 16.dp, end = 16.dp, bottom = 96.dp))
             }
-            if (sideBySide) Box(Modifier.weight(1f).fillMaxSize().padding(end = 16.dp, top = 8.dp, bottom = 8.dp).clip(MaterialTheme.shapes.extraLarge).background(MaterialTheme.colorScheme.surfaceContainerLow)) {
+            if (sideBySide) RoomPane(Modifier.weight(1f).padding(start = 12.dp)) {
                 val v = viewer
-                if (v == null) EmptyState(Sym.Folder, t("android.files.title", "Files"))
+                if (v == null) EmptyState(t("android.files.title", "Files"), modifier = Modifier.fillMaxSize())
                 else key(v) { ViewerScreen(ctl, v.items, v.index, v.space, v.role, pane = true) { closeViewer() } }
             }
         }
+        if (wide) RoomRow(Modifier.padding(inner)) { rail(); panes() } else Row(Modifier.fillMaxSize().padding(inner), content = panes)
     }
     // the viewer over everything on a phone; the picture grows out of its row or cell and back
     if (!sideBySide) {
@@ -288,7 +293,7 @@ private fun UploadPill(ctl: FilesController, modifier: Modifier = Modifier) {
                 if (active.isNotEmpty()) t("android.files.uploading", "Uploading {count, plural, one {# file} other {# files}}", mapOf("count" to active.size)) else t("android.files.upload_failed", "{count, plural, one {# upload} other {# uploads}} failed", mapOf("count" to failed)),
                 color = if (bad) p.onErrorContainer else p.onSecondaryContainer, style = MaterialTheme.typography.titleSmall,
             )
-            if (active.isNotEmpty() && total > 0) LinearWavyProgressIndicator(progress = { (sent.toFloat() / total).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
+            if (active.isNotEmpty() && total > 0) Meter((sent.toFloat() / total).coerceIn(0f, 1f), Modifier.fillMaxWidth())
         }
     }
 }
@@ -316,7 +321,7 @@ private fun UploadSheet(ctl: FilesController) {
                             }
                             if (j.state == UploadJob.State.WAITING || j.state == UploadJob.State.SENDING) TextButton(onClick = { ctl.cancel(j) }) { Text(t("android.files.cancel", "Cancel")) }
                         }
-                        if (j.state == UploadJob.State.SENDING && j.size > 0) LinearWavyProgressIndicator(progress = { (j.sent.toFloat() / j.size).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
+                        if (j.state == UploadJob.State.SENDING && j.size > 0) Meter((j.sent.toFloat() / j.size).coerceIn(0f, 1f), Modifier.fillMaxWidth())
                     }
                 }
             }

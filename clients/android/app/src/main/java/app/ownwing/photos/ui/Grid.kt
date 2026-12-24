@@ -1,16 +1,10 @@
 package app.ownwing.photos.ui
 
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.background
-import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -21,32 +15,25 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
-import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import app.ownwing.core.t
 import app.ownwing.photos.PhotosAPI
 import app.ownwing.photos.TimelineDay
 import app.ownwing.photos.TimelineItem
 import app.ownwing.photos.TimelineQuery
-import app.ownwing.photos.isFamilyId
 import java.time.Instant
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
@@ -82,7 +69,7 @@ fun dayTitle(day: Long): String =
 /** A square cell of a plain grid: [PhotoCell] at 1:1. */
 @Composable
 fun Thumb(model: PhotosModel, item: TimelineItem, size: PhotosAPI.Size, selection: Selection?, onOpen: () -> Unit, sharedAlbum: Long? = null) {
-    PhotoCell(model, item, size, selection, Modifier.aspectRatio(1f), sharedAlbum = sharedAlbum, onOpen = onOpen)
+    PhotoCell(model, item, size, selection, Modifier.aspectRatio(1f), 10.dp, sharedAlbum = sharedAlbum, onOpen = onOpen)
 }
 
 fun clock(seconds: Int): String = if (seconds >= 3600) String.format("%d:%02d:%02d", seconds / 3600, seconds / 60 % 60, seconds % 60) else String.format("%d:%02d", seconds / 60, seconds % 60)
@@ -104,8 +91,8 @@ fun PhotoGrid(
     val index = remember(items) { items.withIndex().associate { it.value.id to it.index } }
     val days = remember(items, byDay) { if (byDay) TimelineDay.group(items) else emptyList() }
     LazyVerticalGrid(
-        GridCells.Fixed(cols), modifier.fillMaxSize().pinchToZoom(model), contentPadding = PaddingValues(bottom = 96.dp),
-        horizontalArrangement = Arrangement.spacedBy(2.dp), verticalArrangement = Arrangement.spacedBy(2.dp),
+        GridCells.Fixed(cols), modifier.fillMaxSize().pinchToZoom(model), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 96.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         header?.invoke(this)
         if (byDay) {
@@ -127,7 +114,7 @@ fun PhotoGrid(
 @Composable
 private fun Column2(title: String, note: String?) {
     val p = MaterialTheme.colorScheme
-    androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 8.dp)) {
+    androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 8.dp)) {
         Text(title, color = p.onSurface, style = MaterialTheme.typography.titleMedium)
         if (note != null) Text(note, color = p.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
     }

@@ -43,7 +43,7 @@ export function ConfirmHost() {
   return (
     <Dialog.Root open={!!p} onOpenChange={(o) => !o && done(false)}>
       <Dialog.Portal>
-        <Dialog.Overlay className="sheet-scrim confirm-scrim" />
+        <Dialog.Overlay className="scrim" />
         <Dialog.Content className="sheet confirm" aria-describedby="confirm-body"
           onOpenAutoFocus={(e) => {
             // focus lands on the action for quick keyboard use (Enter performs it, Esc cancels)
@@ -53,11 +53,11 @@ export function ConfirmHost() {
           {p && (
             <>
               <span className={`confirm-icon${p.danger ? " danger" : ""}`} aria-hidden>{p.icon ?? <Warning size={22} weight="regular" />}</span>
-              <Dialog.Title className="confirm-title">{p.title}</Dialog.Title>
-              <div id="confirm-body" className="confirm-body">{p.body}</div>
-              <div className="confirm-actions">
-                <button type="button" className="btn ghost" onClick={() => done(false)}>{t("photos.common.cancel", "Cancel")}</button>
-                <button type="button" className={`btn confirm-go${p.danger ? " danger-fill" : " primary"}`} onClick={() => done(true)}>{p.action}</button>
+              <Dialog.Title className="sheet-title">{p.title}</Dialog.Title>
+              <div id="confirm-body" className="sheet-body confirm-body">{p.body}</div>
+              <div className="sheet-actions">
+                <button type="button" className="btn" onClick={() => done(false)}>{t("photos.common.cancel", "Cancel")}</button>
+                <button type="button" className={`btn confirm-go${p.danger ? " danger" : " primary"}`} onClick={() => done(true)}>{p.action}</button>
               </div>
               <p className="confirm-keys" aria-hidden>{t("photos.confirm.keys", "{enter} {action} · {esc} cancel", { enter: "\uE000", action: p.action.toLowerCase(), esc: "\uE001" }).split(/([\uE000\uE001])/).map((x, i) => (x === "\uE000" ? <kbd key={i}>Enter</kbd> : x === "\uE001" ? <kbd key={i}>Esc</kbd> : x))}</p>
             </>

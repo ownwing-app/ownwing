@@ -3,98 +3,63 @@ package app.ownwing.ui
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
-import android.os.Build
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
 import app.ownwing.core.ModuleID
-import com.materialkolor.dynamiccolor.DynamicColor
-import com.materialkolor.dynamiccolor.MaterialDynamicColors
-import com.materialkolor.hct.Hct
-import com.materialkolor.scheme.DynamicScheme
-import com.materialkolor.scheme.SchemeFidelity
-import com.materialkolor.scheme.SchemeTonalSpot
 
-/**
- * The seed colour of each place: a full tonal scheme grows from it (`fidelityScheme`). OwnWing blue for
- * the hub, Settings and OwnWing, each module its own brand colour, an extension its `launcher.color`
- * (the table is in `.claude/skills/ownwing-android/references/material.md`).
- */
+/** The one bright colour of each place; [RoomColors] works everything else out. */
 object ModuleSeed {
-    val OwnWing = Color(0xFF1068F0)
-    private val neutral = Color(0xFF5B6983)
+    fun of(m: ModuleID): Color = Brand.pieces.getValue(m.id)
 
-    fun of(m: ModuleID): Color = when (m) {
-        ModuleID.FILES -> Color(0xFF5B6CFF)
-        ModuleID.PHOTOS -> Color(0xFFFF8A3D)
-        ModuleID.NOTES -> Color(0xFFBF4E0A)
-        ModuleID.CALENDAR -> Color(0xFFC8282E)
-        ModuleID.REMINDERS -> Color(0xFF008474)
-        ModuleID.CONTACTS -> Color(0xFF5B6983)
-    }
-
-    /** An app OwnWing lists with its own `#rrggbb` colour, else a calm slate. */
+    /** An app OwnWing lists with its own `#rrggbb` colour, else steel. */
     fun of(hex: String?): Color =
-        hex?.removePrefix("#")?.takeIf { it.length == 6 }?.toLongOrNull(16)?.let { Color(0xFF000000 or it) } ?: neutral
+        hex?.removePrefix("#")?.takeIf { it.length == 6 }?.toLongOrNull(16)?.let { Color(0xFF000000 or it) } ?: Brand.pieces.getValue("steel")
 }
 
-/**
- * A Material 3 `ColorScheme` from a seed in the Fidelity style (Material Color Utilities' `SchemeFidelity`):
- * the primary stays the brand colour. Surfaces, outlines and the neutral roles come from the same seed's
- * Tonal Spot scheme (neutral chroma 6), as Google's own apps do: Fidelity's neutrals follow the seed's chroma and
- * turn a strong brand colour (Calendar's red) into a pink page. Light or dark.
- */
-fun fidelityScheme(seed: Color, dark: Boolean, contrast: Double = 0.0): ColorScheme {
-    val s: DynamicScheme = SchemeFidelity(Hct.fromInt(seed.toArgb()), dark, contrast)
-    val n: DynamicScheme = SchemeTonalSpot(Hct.fromInt(seed.toArgb()), dark, contrast)
-    val c = MaterialDynamicColors()
-    fun r(d: DynamicColor) = Color(d.getArgb(s))
-    fun q(d: DynamicColor) = Color(d.getArgb(n))
+/** The Material roles of a room: the sheet, its wells and lines from [Brand], the accents from the room's colour. */
+fun roomScheme(room: RoomColors, dark: Boolean): ColorScheme {
+    fun DayNight.now() = of(dark)
+    val b = Brand
+    val text = room.text.now()
+    val soft = room.soft.now()
     return (if (dark) darkColorScheme() else lightColorScheme()).copy(
-        primary = r(c.primary()), onPrimary = r(c.onPrimary()), primaryContainer = r(c.primaryContainer()), onPrimaryContainer = r(c.onPrimaryContainer()), inversePrimary = r(c.inversePrimary()),
-        secondary = r(c.secondary()), onSecondary = r(c.onSecondary()), secondaryContainer = r(c.secondaryContainer()), onSecondaryContainer = r(c.onSecondaryContainer()),
-        tertiary = r(c.tertiary()), onTertiary = r(c.onTertiary()), tertiaryContainer = r(c.tertiaryContainer()), onTertiaryContainer = r(c.onTertiaryContainer()),
-        background = q(c.background()), onBackground = q(c.onBackground()),
-        surface = q(c.surface()), onSurface = q(c.onSurface()), surfaceVariant = q(c.surfaceVariant()), onSurfaceVariant = q(c.onSurfaceVariant()), surfaceTint = r(c.surfaceTint()),
-        inverseSurface = q(c.inverseSurface()), inverseOnSurface = q(c.inverseOnSurface()),
-        error = r(c.error()), onError = r(c.onError()), errorContainer = r(c.errorContainer()), onErrorContainer = r(c.onErrorContainer()),
-        outline = q(c.outline()), outlineVariant = q(c.outlineVariant()), scrim = r(c.scrim()),
-        surfaceBright = q(c.surfaceBright()), surfaceDim = q(c.surfaceDim()), surfaceContainer = q(c.surfaceContainer()), surfaceContainerHigh = q(c.surfaceContainerHigh()),
-        surfaceContainerHighest = q(c.surfaceContainerHighest()), surfaceContainerLow = q(c.surfaceContainerLow()), surfaceContainerLowest = q(c.surfaceContainerLowest()),
+        primary = text, onPrimary = b.surface.now(), primaryContainer = soft, onPrimaryContainer = text, inversePrimary = b.onBar.now(),
+        secondary = b.ink2.now(), onSecondary = b.surface.now(), secondaryContainer = soft, onSecondaryContainer = text,
+        tertiary = b.ink.now(), onTertiary = b.onInk.now(), tertiaryContainer = b.well.now(), onTertiaryContainer = b.ink.now(),
+        background = b.ground.now(), onBackground = b.ink.now(),
+        surface = b.surface.now(), onSurface = b.ink.now(), surfaceVariant = b.well.now(), onSurfaceVariant = b.ink2.now(), surfaceTint = b.surface.now(),
+        inverseSurface = b.bar.now(), inverseOnSurface = b.onBar.now(),
+        error = b.danger.now(), onError = b.surface.now(), errorContainer = b.dangerSoft.now(), onErrorContainer = b.danger.now(),
+        outline = b.edge.now(), outlineVariant = b.line.now(), scrim = b.ground.night,
+        surfaceBright = b.surface.now(), surfaceDim = b.well.now(),
+        // tiles lie on the sheet in the ground's colour; sheets, menus and dialogs are the sheet's own; wells are for fields and presses
+        surfaceContainerLowest = b.surface.now(), surfaceContainerLow = b.surface.now(), surfaceContainer = b.ground.now(),
+        surfaceContainerHigh = b.well.now(), surfaceContainerHighest = b.well.now(),
+        primaryFixed = room.soft.day, primaryFixedDim = room.soft.day, onPrimaryFixed = b.ink.day, onPrimaryFixedVariant = room.text.day,
+        secondaryFixed = b.well.day, secondaryFixedDim = b.line.day, onSecondaryFixed = b.ink.day, onSecondaryFixedVariant = b.ink2.day,
+        tertiaryFixed = b.goldSoft.day, tertiaryFixedDim = b.gold.day, onTertiaryFixed = b.ink.day, onTertiaryFixedVariant = b.ink.day,
     )
 }
 
 /**
- * The hue pairs of [SettingsIcon] (Android 16 Settings' circles): a fixed seed each, run through Material Color
- * Utilities (the seed's hue and chroma at fixed tones): light = container tone 90 with a tone 10 glyph, dark = container
- * tone 30 with a tone 90 glyph. With Settings › Appearance › Wallpaper colours on, [colors] is the dynamic scheme's own
- * primary, secondary and tertiary containers instead ([role]).
+ * What Material has no role for: the room's [paint] and what stands on it, its bright [piece], the [ink] capsule of the open
+ * place on the paint, the floating [bar], and the quiet [ground] a bird or the house stands in front of.
  */
-enum class SettingsHue(private val seed: Color, private val role: Int) {
-    Blue(Color(0xFF1A73E8), 0), Green(Color(0xFF1E8E3E), 1), Yellow(Color(0xFFF9AB00), 2), Pink(Color(0xFFD01884), 2),
-    Purple(Color(0xFF8430CE), 0), Teal(Color(0xFF12A4AF), 1), Orange(Color(0xFFE8710A), 2), Grey(Color(0xFF5F6368), 3);
+@Immutable
+class Room(
+    val paint: Color, val onPaint: Color, val piece: Color, val onPiece: Color, val ink: Color, val onInk: Color,
+    val bar: Color, val onBar: Color, val ground: Color,
+) {
+    companion object {
+        fun of(c: RoomColors, dark: Boolean) = Room(
+            c.paint.of(dark), c.on.of(dark), c.piece, Brand.ink.day, Brand.ink.of(dark), Brand.onInk.of(dark),
+            Brand.bar.of(dark), Brand.onBar.of(dark), if (dark) Brand.dusk.night else Brand.ground.day,
+        )
 
-    /** The container and glyph colours in a light or dark scheme (`SettingsHue` from its seed's hue and chroma). */
-    fun pair(dark: Boolean): Pair<Color, Color> {
-        val h = Hct.fromInt(seed.toArgb())
-        val chroma = if (this == Grey) 8.0 else h.chroma.coerceAtMost(40.0)
-        fun tone(t: Double) = Color(Hct.from(h.hue, chroma, t).toInt())
-        return if (dark) tone(30.0) to tone(90.0) else tone(90.0) to tone(10.0)
-    }
-
-    /** What to draw now: [pair] in the current scheme's mode, or the wallpaper scheme's containers when the person chose wallpaper colours. */
-    @Composable
-    fun colors(): Pair<Color, Color> {
-        val scheme = MaterialTheme.colorScheme
-        val dark = scheme.isDark
-        if (LocalThemeSettings.current.wallpaperColors && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) return when (role) {
-            0 -> scheme.primaryContainer to scheme.onPrimaryContainer
-            1 -> scheme.secondaryContainer to scheme.onSecondaryContainer
-            2 -> scheme.tertiaryContainer to scheme.onTertiaryContainer
-            else -> scheme.surfaceVariant to scheme.onSurfaceVariant
-        }
-        return remember(this, dark) { pair(dark) }
+        /** The same parts from the phone's wallpaper. */
+        fun of(s: ColorScheme) = Room(
+            s.primaryContainer, s.onPrimaryContainer, s.primary, s.onPrimary, s.onSurface, s.surface,
+            s.inverseSurface, s.inverseOnSurface, if (s.isDark) s.surfaceContainerHigh else s.background,
+        )
     }
 }

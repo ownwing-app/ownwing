@@ -1,6 +1,5 @@
 package app.ownwing.calendar.ui
 
-import app.ownwing.app.NotificationsBell
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -31,18 +30,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationRail
-import androidx.compose.material3.NavigationRailItem
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -66,11 +60,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import app.ownwing.app.AppModel
 import app.ownwing.app.Nav
+import app.ownwing.app.NotificationsBell
+import app.ownwing.app.Screen
 import app.ownwing.app.sentence
 import app.ownwing.calendar.CalCalendar
-import app.ownwing.calendar.CalDates
 import app.ownwing.calendar.CalDrag
 import app.ownwing.calendar.CalEvent
 import app.ownwing.calendar.CalEventDraft
@@ -85,29 +81,34 @@ import app.ownwing.core.isUnauthorized
 import app.ownwing.core.t
 import app.ownwing.reminders.SmartList
 import app.ownwing.ui.AccountItem
+import app.ownwing.ui.AssistChip
+import app.ownwing.ui.Bird
+import app.ownwing.ui.DropdownMenu
 import app.ownwing.ui.EmptyState
 import app.ownwing.ui.ErrorBanner
+import app.ownwing.ui.FabAction
 import app.ownwing.ui.ModuleAccountMenu
 import app.ownwing.ui.ModuleGate
 import app.ownwing.ui.OwnWingFab
 import app.ownwing.ui.OwnWingFabMenu
-import app.ownwing.ui.FabAction
-import app.ownwing.app.Screen
-import app.ownwing.ui.OwnWingGroup
+import app.ownwing.ui.OwnWingNavigationRail
+import app.ownwing.ui.OwnWingRailItem
 import app.ownwing.ui.OwnWingRefresh
 import app.ownwing.ui.OwnWingRow
+import app.ownwing.ui.OwnWingSegmented
 import app.ownwing.ui.PimPage
+import app.ownwing.ui.RoomScaffold
 import app.ownwing.ui.RootTopBar
+import app.ownwing.ui.Space
 import app.ownwing.ui.parseHex
 import app.ownwing.ui.rememberFabExpanded
 import app.ownwing.ui.rememberRootScrollBehavior
+import app.ownwing.ui.room
 import app.ownwing.ui.symbols.Sym
-import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
-import app.ownwing.ui.OwnWingSegmented
-import app.ownwing.ui.Space
+import kotlinx.coroutines.launch
 
 /** Where Calendar is: the views, or one of the screens on top of them. */
 internal sealed interface CalPlace {
@@ -124,6 +125,9 @@ internal sealed interface CalPlace {
 
 private val HOUR_HEIGHT = 56.dp
 private val GUTTER = 62.dp
+
+/** An event's small bar in the month and among the all-day ones. */
+private val EventShape = RoundedCornerShape(6.dp)
 
 /** The clock the views read (today's circle, the current-time line); the screenshot tests set it. */
 internal var CalNow: () -> LocalDateTime = { LocalDateTime.now() }
@@ -230,8 +234,8 @@ internal fun CalendarMain(model: CalendarModel, go: CalGo, onUnauthorized: () ->
     val scope = rememberCoroutineScope()
     val modes = modeLabels()
     var refreshing by remember { mutableStateOf(false) }
-    // a calendar's grid is the page: the big title folds away at once, except over the list that scrolls under it
-    LaunchedEffect(model.mode, scroll.state.heightOffsetLimit) { scroll.state.heightOffset = if (model.mode == CalMode.LIST) 0f else scroll.state.heightOffsetLimit }
+    // a calendar's grid is the page: the big title folds away at once where the hours or the months need the height
+    LaunchedEffect(model.mode, wide, scroll.state.heightOffsetLimit) { scroll.state.heightOffset = if (model.mode == CalMode.LIST || model.mode == CalMode.MONTH && !wide) 0f else scroll.state.heightOffsetLimit }
     fun failed(ex: Exception) { model.error = ex.sentence; if (ex.isUnauthorized) onUnauthorized() }
     fun newEventAt(start: LocalDateTime, end: LocalDateTime) {
         val target = model.writableTarget() ?: return
@@ -270,9 +274,13 @@ internal fun CalendarMain(model: CalendarModel, go: CalGo, onUnauthorized: () ->
             )
         }
     }
-    Scaffold(
+    RoomScaffold(
         modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
-        containerColor = MaterialTheme.colorScheme.surface,
+        rail = if (!wide) null else ({
+            OwnWingNavigationRail(header = { fab() }) {
+                modes.forEach { (m, label) -> OwnWingRailItem(model.mode == m, { model.mode = m }, { Icon(modeIcon(m), null) }, label = { Text(label) }, modifier = Modifier.testTag("calendar.mode.${m.name.lowercase()}")) }
+            }
+        }),
         topBar = {
             RootTopBar(calTitle(model), scrollBehavior = scroll, actions = {
                 IconButton({ model.anchor = calToday() }, Modifier.testTag("calendar.today")) { Icon(Sym.Today, t("android.calendar.today", "Today")) }
@@ -294,9 +302,6 @@ internal fun CalendarMain(model: CalendarModel, go: CalGo, onUnauthorized: () ->
     ) { padding ->
       Box(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxSize().padding(padding)) {
-            if (wide) NavigationRail(header = { fab() }) {
-                modes.forEach { (m, label) -> NavigationRailItem(model.mode == m, { model.mode = m }, { Icon(modeIcon(m), null) }, label = { Text(label) }, modifier = Modifier.testTag("calendar.mode.${m.name.lowercase()}")) }
-            }
             Column(Modifier.weight(1f).fillMaxHeight()) {
                 if (!wide) ModeBar(model, modes)
                 else PeriodBar(model)
@@ -326,7 +331,7 @@ internal fun CalendarMain(model: CalendarModel, go: CalGo, onUnauthorized: () ->
 @Composable
 private fun ModeBar(model: CalendarModel, modes: List<Pair<CalMode, String>>) {
     val large = LocalDensity.current.fontScale > 1.15f
-    Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, top = 12.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         IconButton({ model.step(-1) }) { Icon(Sym.KeyboardArrowLeft, t("android.calendar.previous", "Previous")) }
         if (large) {
             var open by remember { mutableStateOf(false) }
@@ -339,7 +344,7 @@ private fun ModeBar(model: CalendarModel, modes: List<Pair<CalMode, String>>) {
         } else OwnWingSegmented(
             modes, { model.mode == it }, { model.mode = it }, Modifier.weight(1f),
             // four choices between the arrows: the narrow padding, the smaller label
-            padding = Space.xs, style = MaterialTheme.typography.labelMedium, tag = { "calendar.mode.${it.name.lowercase()}" },
+            padding = Space.xs, style = MaterialTheme.typography.labelLarge.copy(fontSize = 13.sp), tag = { "calendar.mode.${it.name.lowercase()}" },
         )
         IconButton({ model.step(1) }) { Icon(Sym.KeyboardArrowRight, t("android.calendar.next", "Next")) }
     }
@@ -348,7 +353,7 @@ private fun ModeBar(model: CalendarModel, modes: List<Pair<CalMode, String>>) {
 /** With a rail the views are the rail's: the arrows alone, at the start of the page. */
 @Composable
 private fun PeriodBar(model: CalendarModel) {
-    Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         IconButton({ model.step(-1) }) { Icon(Sym.KeyboardArrowLeft, t("android.calendar.previous", "Previous")) }
         IconButton({ model.step(1) }) { Icon(Sym.KeyboardArrowRight, t("android.calendar.next", "Next")) }
     }
@@ -356,7 +361,7 @@ private fun PeriodBar(model: CalendarModel) {
 
 // --- month ---
 
-/** The month: today in a `primary` circle, other months' days in `outline`, events as tonal bars in their calendar's colour. */
+/** The month: today in a circle of the paint, other months' days in `outline`, events as tonal bars in their calendar's colour. */
 @Composable
 internal fun MonthView(model: CalendarModel, selected: LocalDate?, open: (CalEvent) -> Unit, modifier: Modifier = Modifier, pickDay: (LocalDate) -> Unit) {
     val p = MaterialTheme.colorScheme
@@ -376,14 +381,14 @@ internal fun MonthView(model: CalendarModel, selected: LocalDate?, open: (CalEve
                         val list = CalLayout.eventsOn(day, model.shown, zone)
                         val shownCount = if (list.size > room && room > 0) room - 1 else minOf(list.size, room)
                         Column(
-                            Modifier.weight(1f).fillMaxHeight().background(if (day == selected) p.secondaryContainer.copy(alpha = 0.5f) else Color.Transparent)
+                            Modifier.weight(1f).fillMaxHeight().background(if (day == selected) p.primaryContainer else Color.Transparent)
                                 .clickable { pickDay(day) }.padding(horizontal = 1.dp, vertical = 3.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
                             DayCircle(CalFormat.dayNumber(day), day == today, if (inMonth) p.onSurface else p.outline, 28.dp, MaterialTheme.typography.labelLarge)
                             list.take(shownCount).forEach { e ->
                                 Text(
-                                    e.title, Modifier.fillMaxWidth().padding(top = 2.dp).clip(MaterialTheme.shapes.extraSmall).background(tonal(CalFormat.color(e, model.calendars), if (inMonth) 0.3f else 0.14f))
+                                    e.title, Modifier.fillMaxWidth().padding(top = 2.dp).clip(EventShape).background(tonal(CalFormat.color(e, model.calendars), if (inMonth) 0.3f else 0.14f))
                                         .clickable { open(e) }.padding(horizontal = 3.dp),
                                     style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis, color = if (inMonth) p.onSurface else p.outline,
                                 )
@@ -404,10 +409,10 @@ internal fun MonthView(model: CalendarModel, selected: LocalDate?, open: (CalEve
  */
 @Composable
 internal fun DayCircle(text: String, today: Boolean, color: Color, size: Dp, style: androidx.compose.ui.text.TextStyle) {
-    val p = MaterialTheme.colorScheme
+    val p = MaterialTheme.room
     val fixed = with(LocalDensity.current) { style.fontSize.value.dp.toSp() }
-    Box(Modifier.size(size).clip(CircleShape).background(if (today) p.primary else Color.Transparent), contentAlignment = Alignment.Center) {
-        Text(text, style = style, fontSize = fixed, color = if (today) p.onPrimary else color, fontWeight = if (today) FontWeight.Bold else null, maxLines = 1, softWrap = false)
+    Box(Modifier.size(size).clip(CircleShape).background(if (today) p.paint else Color.Transparent), contentAlignment = Alignment.Center) {
+        Text(text, style = style, fontSize = fixed, color = if (today) p.onPaint else color, fontWeight = if (today) FontWeight.Bold else null, maxLines = 1, softWrap = false)
     }
 }
 
@@ -447,7 +452,7 @@ private fun YearView(model: CalendarModel, pickDay: (LocalDate) -> Unit) {
                             Box(Modifier.weight(1f).height(32.dp).clickable(enabled = inMonth) { pickDay(day) }, contentAlignment = Alignment.Center) {
                                 if (inMonth) {
                                     DayCircle(CalFormat.dayNumber(day), day == today, p.onSurface, 28.dp, MaterialTheme.typography.labelMedium)
-                                    if (day in busy) Box(Modifier.align(Alignment.BottomCenter).size(4.dp).clip(CircleShape).background(if (day == today) p.onPrimary else p.primary))
+                                    if (day in busy) Box(Modifier.align(Alignment.BottomCenter).size(4.dp).clip(CircleShape).background(if (day == today) MaterialTheme.room.onPaint else p.primary))
                                 }
                             }
                         }
@@ -474,15 +479,15 @@ private fun TodayReminders(app: AppModel, model: CalendarModel) {
 internal fun DayReminders(list: List<app.ownwing.reminders.Reminder>, complete: (app.ownwing.reminders.Reminder) -> Unit) {
     val p = MaterialTheme.colorScheme
     if (list.isEmpty()) return
-    Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp).clip(MaterialTheme.shapes.large).background(p.secondaryContainer.copy(alpha = 0.6f)).padding(horizontal = 14.dp, vertical = 8.dp)) {
-        Text(t("android.calendar.reminders_today", "Reminders"), color = p.onSecondaryContainer, style = MaterialTheme.typography.labelLarge)
+    Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp).clip(MaterialTheme.shapes.large).background(p.primaryContainer).padding(horizontal = 14.dp, vertical = 8.dp)) {
+        Text(t("android.calendar.reminders_today", "Reminders"), color = p.onPrimaryContainer, style = MaterialTheme.typography.labelLarge)
         list.take(4).forEach { r ->
             Row(Modifier.fillMaxWidth().clickable { complete(r) }.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Box(Modifier.size(18.dp).clip(CircleShape).background(Color.Transparent).border(2.dp, p.onSecondaryContainer, CircleShape))
-                Text(r.title, color = p.onSecondaryContainer, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                Box(Modifier.size(18.dp).clip(CircleShape).background(Color.Transparent).border(2.dp, p.onPrimaryContainer, CircleShape))
+                Text(r.title, color = p.onPrimaryContainer, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
             }
         }
-        if (list.size > 4) Text("+${list.size - 4}", color = p.onSecondaryContainer, style = MaterialTheme.typography.labelMedium)
+        if (list.size > 4) Text("+${list.size - 4}", color = p.onPrimaryContainer, style = MaterialTheme.typography.labelMedium)
     }
 }
 
@@ -513,7 +518,7 @@ private fun TimelineView(model: CalendarModel, days: List<LocalDate>, act: Timel
                 Column(Modifier.weight(1f).padding(horizontal = 1.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     list.filter { it.isAllDay }.take(3).forEach { e ->
                         val c = CalFormat.color(e, model.calendars)
-                        Text(e.title, Modifier.fillMaxWidth().clip(MaterialTheme.shapes.extraSmall).background(tonal(c, 0.4f)).clickable { open(e) }.padding(horizontal = 4.dp), style = MaterialTheme.typography.labelMedium, color = p.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(e.title, Modifier.fillMaxWidth().clip(EventShape).background(tonal(c, 0.4f)).clickable { open(e) }.padding(horizontal = 4.dp), style = MaterialTheme.typography.labelMedium, color = p.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
             }
@@ -650,18 +655,18 @@ private fun DayColumn(model: CalendarModel, day: LocalDate, dayIndex: Int, dayCo
 
 // --- list ---
 
-/** The agenda: a date in the gutter (the weekday small, the day large, today in `primary`), that day's events beside it as a segmented group. */
+/** The agenda: a date in the gutter (the weekday small, the day large, today on the paint), that day's events beside it as a segmented group. */
 @Composable
 internal fun ListView(model: CalendarModel, open: (CalEvent) -> Unit, state: androidx.compose.foundation.lazy.LazyListState = rememberLazyListState()) {
     val p = MaterialTheme.colorScheme
     val zone = model.zone
     val agenda = remember(model.events, model.hiddenIds, model.anchor) { CalLayout.agenda(model.shown, model.anchor, CalendarModel.LIST_DAYS, zone) }
     if (agenda.isEmpty()) {
-        EmptyState(Sym.EventAvailable, t("android.calendar.nothing", "Nothing planned."), modifier = Modifier.fillMaxSize())
+        EmptyState(t("android.calendar.nothing", "Nothing planned."), modifier = Modifier.fillMaxSize(), bird = Bird.Cheer)
         return
     }
     val today = calToday()
-    LazyColumn(Modifier.fillMaxSize(), state = state, contentPadding = PaddingValues(start = 8.dp, end = 16.dp, bottom = 96.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    LazyColumn(Modifier.fillMaxSize(), state = state, contentPadding = PaddingValues(start = 8.dp, end = 16.dp, top = 8.dp, bottom = 96.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         agenda.forEach { (day, list) ->
             item(key = "d$day") {
                 Row(Modifier.fillMaxWidth()) {

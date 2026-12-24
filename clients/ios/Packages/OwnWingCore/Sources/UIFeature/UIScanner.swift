@@ -295,7 +295,7 @@ struct UIScannerBlock: View {
         content(access, hint: hint, live: live)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .frame(height: block["height"] == nil ? 280 : nil)
-            .clipShape(RoundedRectangle(cornerRadius: ctx.radius(block["cornerRadius"]) ?? 0, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: ctx.radius(block["cornerRadius"]) ?? 0))
             .onAppear {
                 model.handler = { reads in handle(reads) }
                 model.appeared = true
@@ -319,14 +319,14 @@ struct UIScannerBlock: View {
         case .notDetermined:
             plate(hint) {
                 Button(t("ios.ui.scanner.use_camera", "Use the camera")) { Task { await access.request() } }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(.room(.ink))
             }
         case .denied:
             plate(t("ios.ui.scanner.denied", "Allow the camera in Settings to scan")) {
                 Button(t("ios.ui.scanner.open_settings", "Open Settings")) {
                     if let u = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(u) }
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(.room(.ink))
             }
         case .unavailable, .restricted:
             plate(t("ios.ui.scanner.unavailable", "The camera isn't available"))
@@ -340,7 +340,7 @@ struct UIScannerBlock: View {
             // the viewfinder: a code is read anywhere in the preview, the frame only shows where to aim
             GeometryReader { g in
                 let w = min(g.size.width * 0.72, 340)
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                RoundedRectangle(cornerRadius: 18)
                     .strokeBorder(Color.white.opacity(0.9), lineWidth: 3)
                     .frame(width: w, height: min(g.size.height * 0.55, w * 0.62))
                     .position(x: g.size.width / 2, y: g.size.height / 2)
@@ -397,7 +397,7 @@ struct UIScannerBlock: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color(.tertiarySystemFill))
+        .background(Palette.card2)
         .accessibilityElement(children: .contain)
         .accessibilityLabel(t("ios.ui.scanner.label", "Barcode scanner"))
     }

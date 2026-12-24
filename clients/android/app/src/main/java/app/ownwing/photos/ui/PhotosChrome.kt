@@ -1,13 +1,11 @@
 package app.ownwing.photos.ui
 
-import app.ownwing.app.NotificationsBell
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,6 +18,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -27,11 +26,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.carousel.CarouselItemScope
@@ -43,23 +39,30 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import app.ownwing.app.NotificationsBell
 import app.ownwing.core.t
 import app.ownwing.photos.MemoryCover
 import app.ownwing.photos.PhotosAPI
 import app.ownwing.photos.TimelineItem
-import app.ownwing.ui.RootTopBar
+import app.ownwing.ui.BarButton
+import app.ownwing.ui.OwnWingFab
+import app.ownwing.ui.PickedTopBar
 import app.ownwing.ui.PushedTopBar
+import app.ownwing.ui.RoomPage
+import app.ownwing.ui.RoomScaffold
+import app.ownwing.ui.RootTopBar
 import app.ownwing.ui.rememberRootScrollBehavior
+import app.ownwing.ui.room
+import app.ownwing.ui.roomToolbarColors
 import app.ownwing.ui.symbols.Sym
 
 // --- screens ---
@@ -76,9 +79,8 @@ fun PhotosRootScreen(
     content: @Composable () -> Unit,
 ) {
     val scroll = rememberRootScrollBehavior()
-    Scaffold(
+    RoomScaffold(
         modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
-        containerColor = MaterialTheme.colorScheme.surface,
         contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0),
         topBar = {
             if (selection?.active == true) SelectionTopBar(selection)
@@ -105,9 +107,10 @@ fun PhotosScreen(
     content: @Composable () -> Unit,
 ) {
     val scroll = TopAppBarDefaults.pinnedScrollBehavior()
-    Column(Modifier.fillMaxSize().nestedScroll(scroll.nestedScrollConnection)) {
+    RoomPage({
         if (selection?.active == true) SelectionTopBar(selection)
         else PushedTopBar(title, onBack, scroll, actions)
+    }, Modifier.nestedScroll(scroll.nestedScrollConnection)) {
         Box(Modifier.weight(1f).fillMaxWidth()) {
             content()
             if (selection?.active == true) toolbar() else floatingActionButton()
@@ -120,33 +123,25 @@ fun PhotosScreen(
 @Composable
 fun SelectionTopBar(selection: Selection) {
     val n = selection.ids.size
-    TopAppBar(
-        title = { Text(t("android.photos.selected", "{n, plural, one {# selected} other {# selected}}", mapOf("n" to n)), maxLines = 1, overflow = TextOverflow.Ellipsis) },
-        navigationIcon = { IconButton({ selection.clear() }) { Icon(Sym.Close, t("android.photos.done", "Done")) } },
-        actions = {
-            if (selection.shown.isNotEmpty() && n < selection.shown.size) TextButton({ selection.shown.forEach { if (it.id !in selection.ids) selection.ids.add(it.id) } }) { Text(t("android.photos.select_all", "Select all")) }
-        },
-        colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-    )
+    PickedTopBar(t("android.photos.selected", "{n, plural, one {# selected} other {# selected}}", mapOf("n" to n)), t("android.photos.done", "Done"), { selection.clear() }) {
+        if (selection.shown.isNotEmpty() && n < selection.shown.size) BarButton(t("android.photos.select_all", "Select all"), { selection.shown.forEach { if (it.id !in selection.ids) selection.ids.add(it.id) } })
+    }
 }
 
-/** A floating toolbar at the bottom, centred above the content: standard colours (vibrant in the viewer, see `Viewer.kt`). */
+/** A floating toolbar at the bottom, centred above the content: ink, as every floating bar. */
 @Composable
 fun BoxScope.PhotosToolbar(modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
     HorizontalFloatingToolbar(
-        expanded = true,
+        expanded = true, colors = roomToolbarColors(),
         modifier = modifier.align(Alignment.BottomCenter).padding(16.dp),
         content = content,
     )
 }
 
-/** An extended-FAB-like "add" at the bottom end of a screen (new album). */
+/** The "add" button at the bottom end of a screen (new album). */
 @Composable
 fun BoxScope.PhotosFab(text: String, onClick: () -> Unit) {
-    androidx.compose.material3.ExtendedFloatingActionButton(
-        text = { Text(text) }, icon = { Icon(Sym.Add, null) }, onClick = onClick,
-        modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
-    )
+    OwnWingFab(text, Sym.Add, onClick, modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp))
 }
 
 // --- pictures ---
@@ -198,16 +193,16 @@ fun PhotoCell(
     }
 }
 
-/** The round mark of a cell while selecting: a ring, or `primary` with a check once picked. */
+/** The round mark of a cell while selecting: a ring, or the paint with a check once picked. */
 @Composable
 fun SelectMark(picked: Boolean, modifier: Modifier = Modifier) {
-    val c = MaterialTheme.colorScheme
+    val c = MaterialTheme.room
     Box(
-        modifier.size(22.dp).clip(CircleShape).background(if (picked) c.primary else Color.Black.copy(alpha = 0.25f))
+        modifier.size(22.dp).clip(CircleShape).background(if (picked) c.paint else Color.Black.copy(alpha = 0.25f))
             .then(if (picked) Modifier else Modifier.border(2.dp, Color.White, CircleShape)),
         contentAlignment = Alignment.Center,
     ) {
-        if (picked) Icon(Sym.Check, null, tint = c.onPrimary, modifier = Modifier.size(16.dp))
+        if (picked) Icon(Sym.Check, null, tint = c.onPaint, modifier = Modifier.size(16.dp))
     }
 }
 
@@ -215,7 +210,7 @@ fun SelectMark(picked: Boolean, modifier: Modifier = Modifier) {
 @Composable
 fun CoverTile(model: PhotosModel, cover: MemoryCover?, title: String, note: String?, modifier: Modifier = Modifier, shape: Shape = MaterialTheme.shapes.large, onClick: () -> Unit) {
     val c = MaterialTheme.colorScheme
-    Column(modifier.clip(shape).clickable(onClick = onClick)) {
+    Column(modifier.clip(MaterialTheme.shapes.small).clickable(onClick = onClick)) {
         Box(Modifier.fillMaxWidth().aspectRatio(1f).clip(shape)) {
             if (cover != null && cover.key.isNotEmpty()) RemoteImage(model.client, model.api.thumbPath(cover.key, PhotosAPI.Size.MEDIUM), Modifier.fillMaxSize(), placeholder = colorOf(cover.color))
             else Box(Modifier.fillMaxSize().background(c.surfaceContainerHigh))
@@ -225,17 +220,17 @@ fun CoverTile(model: PhotosModel, cover: MemoryCover?, title: String, note: Stri
     }
 }
 
-/** A memory card: a cover filling a rounded mask with its title over a scrim at the bottom ([caption] is its opacity). */
+/** A memory card: a cover filling a rounded mask with its title on a label of the paint at the bottom ([caption] is its opacity). */
 @Composable
 fun CoverCard(model: PhotosModel, cover: MemoryCover?, title: String, note: String?, modifier: Modifier = Modifier, caption: () -> Float = { 1f }, onClick: () -> Unit) {
     val c = MaterialTheme.colorScheme
     Box(modifier.clickable(onClick = onClick)) {
         if (cover != null && cover.key.isNotEmpty()) RemoteImage(model.client, model.api.thumbPath(cover.key, PhotosAPI.Size.LARGE), Modifier.fillMaxSize(), placeholder = colorOf(cover.color))
         else Box(Modifier.fillMaxSize().background(c.surfaceContainerHigh))
-        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.62f)), startY = 120f)))
-        Column(Modifier.align(Alignment.BottomStart).padding(16.dp).graphicsLayer { alpha = caption() }) {
-            Text(title, color = Color.White, style = MaterialTheme.typography.titleLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            if (note != null) Text(note, color = Color.White.copy(alpha = 0.85f), style = MaterialTheme.typography.bodyMedium, maxLines = 1)
+        val room = MaterialTheme.room
+        Column(Modifier.align(Alignment.BottomStart).padding(10.dp).graphicsLayer { alpha = caption() }.clip(RoundedCornerShape(18.dp)).background(room.paint).padding(horizontal = 14.dp, vertical = 8.dp)) {
+            Text(title, color = room.onPaint, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            if (note != null) Text(note, color = room.onPaint, style = MaterialTheme.typography.bodySmall, maxLines = 1)
         }
     }
 }
@@ -279,15 +274,6 @@ fun PhotosSearchField(onClick: () -> Unit, modifier: Modifier = Modifier) {
         Icon(Sym.Search, null, tint = c.onSurfaceVariant)
         Text(t("android.photos.search_hint", "Search photos, people, places"), color = c.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
-}
-
-/** A filter chip that shows a check when it is the chosen one. */
-@Composable
-fun CheckChip(selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, label: @Composable () -> Unit) {
-    androidx.compose.material3.FilterChip(
-        selected, onClick, label, modifier,
-        leadingIcon = if (selected) ({ Icon(Sym.Check, null, Modifier.size(androidx.compose.material3.FilterChipDefaults.IconSize)) }) else null,
-    )
 }
 
 /** A section title above a shelf: `titleMedium` emphasized, 16 dp from the edges. */

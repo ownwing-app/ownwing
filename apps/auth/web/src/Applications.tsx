@@ -5,7 +5,7 @@ import { AppMark, Glyph } from "./marks";
 import type { Catalog } from "./People";
 import { navigate } from "./router";
 import type { PaneProps } from "./Settings";
-import { Avatar, Chip, FieldRow, Group, NavBar, Row, Sheet, Spinner, Toggle, useApi, useConfirm } from "./ui";
+import { Avatar, Chip, EmptyState, FieldRow, Group, NavBar, Row, Sheet, Spinner, Toggle, useApi, useConfirm } from "./ui";
 
 const sso = () => ({ href: "/sso", label: t("settings.sso", "Single sign-on") });
 const lines = (s: string) => s.split("\n").map((l) => l.trim()).filter(Boolean);
@@ -46,7 +46,7 @@ export function SingleSignOn() {
           <Row
             key={a.id}
             lead="mark"
-            icon={<AppMark id={a.id} size={29} plain={a.kind !== "web"} />}
+            icon={<AppMark id={a.id} size={34} plain={a.kind !== "web"} />}
             title={a.name}
             sub={a.kind === "native" ? t("sso.sub.native", "{kind} · {n, plural, one {# signed-in device} other {# signed-in devices}}", { kind: kindWord(a), n: a.people }) : t("sso.sub.web", "{n, plural, one {# person} other {# people}}{asks, select, yes { · asks first} other {}}{owner, select, yes { · owner only} other {}}", { n: a.people, asks: a.consent === "explicit" ? "yes" : "no", owner: !a.multiUser ? "yes" : "no" })}
             value={!a.enabled ? <span className="state"><span className="dot off" />{t("sso.off", "Off")}</span> : undefined}
@@ -60,7 +60,7 @@ export function SingleSignOn() {
           <Row
             key={a.id}
             lead="mark"
-            icon={<AppMark id={a.id} size={29} site />}
+            icon={<AppMark id={a.id} size={34} site />}
             title={a.name}
             sub={t("sso.site.sub", "{host} · {n, plural, one {# person} other {# people}}", { host: a.host ?? "", n: a.people })}
             value={!a.enabled ? <span className="state"><span className="dot off" />{t("sso.off", "Off")}</span> : undefined}
@@ -80,7 +80,7 @@ export function AppPage({ id }: PaneProps & { id: string }) {
   const app = apps?.find((a) => a.id === id);
   useTitle(app?.name ?? t("sso.app", "Application"));
   if (!apps) return <NavBar back={sso()} title={<Spinner />} />;
-  if (!app || app.kind === "proxy") return (<><NavBar back={sso()} title={t("sso.app", "Application")} /><Group><li><div className="row empty">{t("sso.app.none", "No such application.")}</div></li></Group></>);
+  if (!app || app.kind === "proxy") return (<><NavBar back={sso()} title={t("sso.app", "Application")} /><EmptyState bird="owen-think" title={t("sso.app.none", "No such application.")} /></>);
   return <AppForm key={app.id} app={app} catalog={catalog} onChanged={reload} />;
 }
 
@@ -146,14 +146,9 @@ function AppForm({ app, catalog, onChanged }: { app: Application; catalog: Catal
 
   return (
     <>
-      <NavBar back={sso()} title={<span className="sr">{app.name}</span>} trailing={dirty && <button className="text-btn bold" disabled={busy !== null} onClick={save}>{busy === "save" ? <Spinner /> : t("ui.save", "Save")}</button>} />
-      <header className="hero">
-        <AppMark id={app.id} size={72} plain={!web} />
-        <h1 className="title-2">{app.name}</h1>
-        <p className="footnote">{t("sso.app.line", "{kind} · {auth, select, secret {confidential (secret + PKCE)} other {public (PKCE)}} · changed {when}", { kind: kindWord(app), auth: app.clientAuth === "secret" ? "secret" : "none", when: ago(app.updatedAt) })}</p>
-      </header>
-      {saved && <p className="message ok" role="status" style={{ marginBottom: 20 }}>{t("ui.saved", "Saved.")}</p>}
-      {error && <p className="message error" role="alert" style={{ marginBottom: 20 }}>{error}</p>}
+      <NavBar back={sso()} art={<AppMark id={app.id} size={72} plain={!web} />} title={app.name} sub={<>{t("sso.app.line", "{kind} · {auth, select, secret {confidential (secret + PKCE)} other {public (PKCE)}} · changed {when}", { kind: kindWord(app), auth: app.clientAuth === "secret" ? "secret" : "none", when: ago(app.updatedAt) })}</>} trailing={dirty && <button className="text-btn bold" disabled={busy !== null} onClick={save}>{busy === "save" ? <Spinner /> : t("ui.save", "Save")}</button>} />
+      {saved && <p className="message ok" role="status">{t("ui.saved", "Saved.")}</p>}
+      {error && <p className="message error" role="alert">{error}</p>}
 
       <Group foot={web ? t("sso.on.foot.web", "Off: nobody can sign in to it, and everyone in it is signed out. Ready for everyone: it keeps each person's things apart; off, only the owner may use it.") : t("sso.on.foot", "Off: nobody can sign in to it, and everyone in it is signed out.")}>
         <Row title={t("sso.client_id", "Client id")} value={<code>{app.id}</code>} />
@@ -171,7 +166,7 @@ function AppForm({ app, catalog, onChanged }: { app: Application; catalog: Catal
           {roles.map((r) => (
             <Row
               key={r.id}
-              icon={<Chip glyph="tag" color={r.builtin ? "gray" : "blue"} />}
+              icon={<Chip glyph="tag" />}
               title={coreText(r.name)}
               sub={r.scopes.map((s) => coreText(entry.scopes.find((x) => x.id === s)?.label ?? s)).join(" · ")}
               value={r.builtin ? t("sso.preset", "Preset") : undefined}
@@ -224,7 +219,7 @@ function AppForm({ app, catalog, onChanged }: { app: Application; catalog: Catal
       )}
 
       <Group>
-        <Row icon={<Chip glyph="clock" color="red" />} title={t("activity.title", "Activity")} href="/activity" />
+        <Row icon={<Chip glyph="clock" />} title={t("activity.title", "Activity")} href="/activity" />
       </Group>
       {dialog}
     </>
@@ -249,7 +244,7 @@ export function SitePage({ id }: PaneProps & { id: string }) {
   const app = apps?.find((a) => a.id === id);
   useTitle(app?.name ?? t("sso.kind.proxy", "Protected site"));
   if (!apps) return <NavBar back={sso()} title={<Spinner />} />;
-  if (!app || app.kind !== "proxy") return (<><NavBar back={sso()} title={t("sso.kind.proxy", "Protected site")} /><Group><li><div className="row empty">{t("sso.site.none", "No such site.")}</div></li></Group></>);
+  if (!app || app.kind !== "proxy") return (<><NavBar back={sso()} title={t("sso.kind.proxy", "Protected site")} /><EmptyState bird="owen-think" title={t("sso.site.none", "No such site.")} /></>);
   return <SiteForm key={app.id} app={app} people={people} groups={groups} onChanged={reload} />;
 }
 
@@ -282,20 +277,15 @@ function SiteForm({ app, people, groups, onChanged }: { app: Application; people
 
   return (
     <>
-      <NavBar back={sso()} title={<span className="sr">{app.name}</span>} trailing={dirty && <button className="text-btn bold" disabled={busy !== null} onClick={save}>{busy === "save" ? <Spinner /> : t("ui.save", "Save")}</button>} />
-      <header className="hero">
-        <AppMark id={app.id} size={72} site />
-        <h1 className="title-2">{app.name}</h1>
-        <p className="footnote"><a href={`https://${app.host}/`} target="_blank" rel="noopener" dir="ltr">{app.host}</a> · {t("sso.changed", "changed {when}", { when: ago(app.updatedAt) })}</p>
-      </header>
-      {error && <p className="message error" role="alert" style={{ marginBottom: 20 }}>{error}</p>}
+      <NavBar back={sso()} art={<AppMark id={app.id} size={72} site />} title={app.name} sub={<><a href={`https://${app.host}/`} target="_blank" rel="noopener" dir="ltr">{app.host}</a> · {t("sso.changed", "changed {when}", { when: ago(app.updatedAt) })}</>} trailing={dirty && <button className="text-btn bold" disabled={busy !== null} onClick={save}>{busy === "save" ? <Spinner /> : t("ui.save", "Save")}</button>} />
+      {error && <p className="message error" role="alert">{error}</p>}
       <Group foot={t("site.on.foot", "Off: nobody gets in, even signed in.")}>
         <Row title={t("sso.on", "On")} trailing={<Toggle label={t("sso.on", "On")} checked={enabled} onChange={setEnabled} />} />
       </Group>
       <Group head={t("site.who", "Who may open it")} foot={t("site.who.foot", "Taking someone off shuts the site for them within seconds.")}>
-        <Row icon={<Chip glyph="shield" color="blue" />} title={t("site.admins", "Every admin")} sub={t("site.admins.sub", "You and anyone else whose account is an admin's.")} trailing={<Toggle label={t("site.admins", "Every admin")} checked={allow.admins} onChange={(v) => setAllow({ ...allow, admins: v })} />} />
+        <Row icon={<Chip glyph="shield" />} title={t("site.admins", "Every admin")} sub={t("site.admins.sub", "You and anyone else whose account is an admin's.")} trailing={<Toggle label={t("site.admins", "Every admin")} checked={allow.admins} onChange={(v) => setAllow({ ...allow, admins: v })} />} />
         {groups.map((g) => (
-          <Row key={g.id} icon={<Chip glyph="people" color="indigo" />} title={g.name} sub={t("site.group.sub", "Group · {n, plural, one {# person} other {# people}}", { n: g.members.length })} trailing={<Toggle label={g.name} checked={allow.groups.includes(g.id)} onChange={(v) => setAllow({ ...allow, groups: toggle(allow.groups, g.id, v) })} />} />
+          <Row key={g.id} icon={<Chip glyph="people" />} title={g.name} sub={t("site.group.sub", "Group · {n, plural, one {# person} other {# people}}", { n: g.members.length })} trailing={<Toggle label={g.name} checked={allow.groups.includes(g.id)} onChange={(v) => setAllow({ ...allow, groups: toggle(allow.groups, g.id, v) })} />} />
         ))}
         {people.filter((p) => p.kind !== "admin" && p.status !== "suspended").map((p) => (
           <Row key={p.sub} lead="avatar" icon={<Avatar name={p.name} seed={p.sub} size={29} />} title={p.name} sub={t("people.sub.kind", "@{username} · {kind}", { username: p.username, kind: kindLabel(p.kind) })} trailing={<Toggle label={p.name} checked={allow.people.includes(p.sub)} onChange={(v) => setAllow({ ...allow, people: toggle(allow.people, p.sub, v) })} />} />
@@ -306,7 +296,7 @@ function SiteForm({ app, people, groups, onChanged }: { app: Application; people
           <p className="footnote">{t("site.proxy.how", "Add this to the server block of {host} (in Nginx Proxy Manager: Hosts › Proxy Hosts › {host} › Edit › Advanced › \"Custom Nginx Configuration\") and save. Until then the site isn't protected.", { host: app.host ?? "" })}</p>
           <pre className="well" dir="ltr" style={{ margin: 0 }}>{app.npmSnippet}</pre>
         </div></li>
-        <Row tone="action" icon={<span className="chip" style={{ background: "none", color: "var(--accent)" }}><Glyph kind={copied ? "check" : "copy"} size={20} weight={2} /></span>} title={copied ? t("ui.copied", "Copied") : t("site.copy", "Copy the snippet")} onClick={() => { void navigator.clipboard.writeText(app.npmSnippet ?? ""); setCopied(true); setTimeout(() => setCopied(false), 2000); }} />
+        <Row tone="action" icon={<span className="icon-chip"><Glyph kind={copied ? "check" : "copy"} size={20} weight={2} /></span>} title={copied ? t("ui.copied", "Copied") : t("site.copy", "Copy the snippet")} onClick={() => { void navigator.clipboard.writeText(app.npmSnippet ?? ""); setCopied(true); setTimeout(() => setCopied(false), 2000); }} />
       </Group>
       {!app.builtin && (
         <Group>
@@ -342,7 +332,7 @@ function AddSiteSheet({ onClose, onDone }: { onClose: () => void; onDone: (id: s
           <FieldRow label={t("account.name", "Name")} value={name} onChange={setName} placeholder="Pi-hole" autoFocus required maxLength={40} />
           <FieldRow label={t("server.address", "Address")} dir="ltr" value={host} onChange={setHost} placeholder="status.example.com" autoCapitalize="none" spellCheck={false} required />
         </Group>
-        {error && <p className="message error" role="alert" style={{ marginTop: 16 }}>{error}</p>}
+        {error && <p className="message error" role="alert">{error}</p>}
         <button type="submit" hidden />
       </form>
     </Sheet>
@@ -355,7 +345,7 @@ export function RolePage({ id, app }: PaneProps & { id: string; app: string | nu
   const existing = id === "new" ? null : catalog?.roles.find((r) => r.id === id) ?? null;
   useTitle(existing?.name ?? t("role.new", "New role"));
   if (!catalog) return <NavBar back={sso()} title={<Spinner />} />;
-  if (id !== "new" && !existing) return (<><NavBar back={sso()} title={t("role.one", "Role")} /><Group><li><div className="row empty">{t("role.gone", "This role is gone.")}</div></li></Group></>);
+  if (id !== "new" && !existing) return (<><NavBar back={sso()} title={t("role.one", "Role")} /><EmptyState bird="owen-think" title={t("role.gone", "This role is gone.")} /></>);
   return <RoleForm key={existing?.id ?? `new:${app}`} existing={existing} start={app} catalog={catalog} people={people} onChanged={reload} />;
 }
 
@@ -394,10 +384,10 @@ function RoleForm({ existing, start, catalog, people, onChanged }: { existing: R
   return (
     <>
       <NavBar back={back} title={existing ? coreText(existing.name) : t("role.new", "New role")} sub={locked ? t("role.preset", "A preset of {app}: it comes with the app and can't be changed.", { app: a.name }) : undefined} trailing={!locked && dirty && <button className="text-btn bold" disabled={busy || !name.trim() || scopes.length === 0} onClick={save}>{busy ? <Spinner /> : t("ui.save", "Save")}</button>} />
-      {error && <p className="message error" role="alert" style={{ marginBottom: 20 }}>{error}</p>}
+      {error && <p className="message error" role="alert">{error}</p>}
       {!existing && (
         <Group head={t("role.app", "App")}>
-          {catalog.apps.map((x) => <Row key={x.id} lead="mark" icon={<AppMark id={x.id} size={29} />} title={x.name} check={app === x.id} onClick={() => { setApp(x.id); setScopes([]); }} />)}
+          {catalog.apps.map((x) => <Row key={x.id} lead="mark" icon={<AppMark id={x.id} size={34} />} title={x.name} check={app === x.id} onClick={() => { setApp(x.id); setScopes([]); }} />)}
         </Group>
       )}
       <Group>

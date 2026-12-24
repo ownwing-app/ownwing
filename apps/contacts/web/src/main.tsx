@@ -1,8 +1,10 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import "@fontsource-variable/gabarito";
 import "@fontsource-variable/geist";
 import "@fontsource-variable/noto-sans-arabic";
 import "./styles/tokens.css";
+import "./styles/shell.css";
 import "./styles/app.css";
 import "./styles/contacts.css";
 import { App } from "./App";

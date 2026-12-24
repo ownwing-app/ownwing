@@ -28,7 +28,7 @@ struct MemoriesScreen: View {
                         }
                     }
                     if feed.shelves.isEmpty && feed.featured == nil {
-                        PhotosEmpty(text: t("ios.photos.memories_appear_as_the_library", "Memories appear as the library fills up: trips need photos with a place, moments need the search model."), symbol: "memories")
+                        PhotosEmpty(text: t("ios.photos.memories_appear_as_the_library", "Memories appear as the library fills up: trips need photos with a place, moments need the search model."))
                     }
                 } else if let e = model.memories.error {
                     ErrorBanner(e) { Task { await model.loadMemories() } }.padding(.horizontal, Metrics.gutter)
@@ -39,9 +39,8 @@ struct MemoriesScreen: View {
             .padding(.bottom, 100)
         }
         .scrollIndicators(.hidden)
+        .names(page: t("ios.photos.memories", "Memories"))
         .photosPage()
-        .navigationTitle(t("ios.photos.memories", "Memories"))
-        .navigationBarTitleDisplayMode(.inline)
         .task(id: model.generation) { await model.loadMemories() }
         .refreshable { await model.loadMemories() }
     }
@@ -56,17 +55,17 @@ struct FeaturedMemory: View {
             VStack(alignment: .leading, spacing: 14) {
                 CoverMosaic(covers: Array((memory.covers ?? []).prefix(3))).frame(height: 230)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(memory.title).font(.system(size: 26, weight: .bold)).tracking(-0.6)
-                    Text(memoryNote(memory)).font(.system(size: 14))
-                    Text(t("ios.photos.picked_for_today", "{kind} · picked for today", ["kind": kindLabel(memory.kind)])).font(.system(size: 12.5, weight: .semibold)).opacity(0.8).padding(.top, 2)
+                    Text(memory.title).typeface(.title)
+                    Text(memoryNote(memory)).font(.subheadline)
+                    Text(t("ios.photos.picked_for_today", "{kind} · picked for today", ["kind": kindLabel(memory.kind)])).font(.footnote.weight(.semibold)).padding(.top, 2)
                 }
-                Text(t("ios.photos.open_memory", "Open memory →")).font(PhotosType.control)
+                Text(t("ios.photos.open_memory", "Open memory")).font(PhotosType.control)
                     .padding(.horizontal, Metrics.gutter).frame(minHeight: 40)
-                    .foregroundStyle(PhotosTokens.primaryInk).background(PhotosTokens.primary, in: Capsule())
+                    .foregroundStyle(Brand.onInk).background(Brand.ink, in: Capsule())
             }
-            .foregroundStyle(style.accent.ink)
+            .foregroundStyle(style.room.on)
             .padding(14)
-            .background(style.accent.gradient, in: RoundedRectangle(cornerRadius: PhotosTokens.rCard, style: .continuous))
+            .background(style.room.paint, in: RoundedRectangle(cornerRadius: Metrics.cardRadius))
         }
         .buttonStyle(.plain)
         .padding(.horizontal, Metrics.gutter)
@@ -85,8 +84,8 @@ struct MemoryCard: View {
                     CoverMosaic(covers: Array((memory.covers ?? []).prefix(1)))
                         .frame(width: width, height: width / aspect)
                 }
-                Text(memory.title.isEmpty ? t("ios.photos.add_a_name", "Add a name") : memory.title).font(.system(size: 15, weight: .semibold)).foregroundStyle(memory.title.isEmpty ? PhotosTokens.ink3 : PhotosTokens.ink).lineLimit(1)
-                Text(memoryNote(memory)).font(PhotosType.meta).foregroundStyle(PhotosTokens.ink3).lineLimit(1)
+                Text(memory.title.isEmpty ? t("ios.photos.add_a_name", "Add a name") : memory.title).typeface(.label).foregroundStyle(memory.title.isEmpty ? Palette.label2 : Palette.label).lineLimit(1)
+                Text(memoryNote(memory)).font(PhotosType.meta).foregroundStyle(Palette.label2).lineLimit(1)
             }
             .frame(width: memory.kind == "person" ? 160 : width, alignment: .leading)
         }

@@ -77,7 +77,7 @@ export function FolderPage({ id }: { id: number }) {
               empty={
                 <div className="empty">
                   <div className="empty-art" aria-hidden>
-                    <Upload size={30} />
+                    <img src="/flock/owen.svg" alt="" />
                   </div>
                   <strong>{id === 1 ? t("files.empty.drive", "Your drive is empty") : t("files.empty.folder", "This folder is empty")}</strong>
                   {readonly ? <p>{t("files.empty.app", "Its app puts files here.")}</p> : <p>{t("files.empty.drop", "Drop files or folders anywhere on this page, or:")}</p>}
@@ -220,7 +220,7 @@ export function Tools({ sort, desc, setSort, folder }: { sort: SortKey; desc: bo
     <>
       <Dropdown.Root dir={dir()} modal={false}>
         <Dropdown.Trigger asChild>
-          <button className="tool-pill pill panel" aria-label={t("files.sort", "Sort")}>
+          <button className="tool-pill pill" aria-label={t("files.sort", "Sort")}>
             <SortVertical size={17} /> <span className="tool-label">{sorts().find((s) => s.k === sort)?.label}</span>
           </button>
         </Dropdown.Trigger>
@@ -237,21 +237,23 @@ export function Tools({ sort, desc, setSort, folder }: { sort: SortKey; desc: bo
           </Dropdown.Content>
         </Dropdown.Portal>
       </Dropdown.Root>
-      <div className="seg pill panel" role="radiogroup" aria-label={t("files.view", "View")}>
+      <div className="seg" role="radiogroup" aria-label={t("files.view", "View")}>
         <button className={view === "list" ? "on" : ""} onClick={() => setView("list")} role="radio" aria-checked={view === "list"} aria-label={t("files.view.list", "List")} title={t("files.view.list_key", "List (V)")}>
-          <ListBullets size={18} />
+          <ListBullets size={20} className="seg-icon" />
+          <span className="tool-label">{t("files.view.list", "List")}</span>
         </button>
         <button className={view === "grid" ? "on" : ""} onClick={() => setView("grid")} role="radio" aria-checked={view === "grid"} aria-label={t("files.view.grid", "Grid")} title={t("files.view.grid_key", "Grid (V)")}>
-          <GridFour size={18} />
+          <GridFour size={20} className="seg-icon" />
+          <span className="tool-label">{t("files.view.grid", "Grid")}</span>
         </button>
       </div>
       {folder && folder.id !== 1 && (
-        <button className="tool-btn round panel" onClick={() => act.downloadNodes([folder])} aria-label={t("files.download_named_zip", "Download {name} as a ZIP", { name: folder.name })} title={t("files.download_this_folder", "Download this folder (ZIP)")}>
+        <button className="tool-btn round" onClick={() => act.downloadNodes([folder])} aria-label={t("files.download_named_zip", "Download {name} as a ZIP", { name: folder.name })} title={t("files.download_this_folder", "Download this folder (ZIP)")}>
           <Download size={19} />
         </button>
       )}
       {folder && folder.id !== 1 && (
-        <button className="tool-btn round panel" onClick={() => details.set(folder.id)} aria-label={t("files.folder_details", "Folder details")} title={t("files.details", "Details")}>
+        <button className="tool-btn round" onClick={() => details.set(folder.id)} aria-label={t("files.folder_details", "Folder details")} title={t("files.details", "Details")}>
           <Info size={19} />
         </button>
       )}

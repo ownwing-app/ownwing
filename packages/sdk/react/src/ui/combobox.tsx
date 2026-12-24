@@ -31,7 +31,7 @@ export function Listbox({ id, choices, active, selected, loading, onPick, onEnd,
             <span>{c.label}</span>
             {c.subtitle ? <small>{c.subtitle}</small> : null}
           </span>
-          {selected === keyOf(c.value) ? <Icon name="check" size={18} style={{ color: "var(--accent)" }} /> : null}
+          {selected === keyOf(c.value) ? <Icon name="check" size={18} style={{ color: "var(--accent-text)" }} /> : null}
         </li>
       ))}
       {loading ? <li role="presentation" className="ow-option-loading" aria-label={t("ui.loading", "Loading")}><span className="ow-spinner" /></li> : null}

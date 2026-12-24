@@ -5,8 +5,8 @@
 // page (clients/ios/OwnWing/App/AppPasswordsView.swift).
 import { useEffect, useState } from "react";
 import { ago, call, deviceKind, deviceName } from "./api";
-import { Glyph, type GlyphKind } from "./marks";
-import { Chip, FieldRow, Group, NavBar, Picker, Row, Sheet, Spinner, Toggle, useApi, useConfirm, type ChipColor } from "./ui";
+import { AppMark, Glyph } from "./marks";
+import { Chip, FieldRow, Group, NavBar, Picker, Row, Sheet, Spinner, Toggle, useApi, useConfirm } from "./ui";
 import { t } from "./i18n";
 
 export type AppPasswordApp = "calendar" | "reminders" | "contacts" | "files";
@@ -16,7 +16,6 @@ type List = { passwords: AppPassword[]; apps: AppPasswordApp[]; username: string
 type Created = { password: string; username: string; appPassword: AppPassword };
 
 const ORDER: AppPasswordApp[] = ["calendar", "reminders", "contacts", "files"];
-const LOOK: Record<AppPasswordApp, [GlyphKind, ChipColor]> = { calendar: ["clock", "red"], reminders: ["list", "indigo"], contacts: ["person", "gray"], files: ["laptop", "blue"] };
 
 export function appName(a: AppPasswordApp): string {
   switch (a) {
@@ -43,7 +42,7 @@ const security = () => ({ href: "/security", label: t("settings.security", "Sign
 /** The row on Sign-in & security that leads here. */
 export function AppPasswordsRow() {
   const { data } = useApi<List>("/api/account/app-passwords");
-  return <Row icon={<Chip glyph="key" color="indigo" />} title={t("apppw.title", "App passwords")} value={data ? String(data.passwords.length) : undefined} href="/security/app-passwords" />;
+  return <Row icon={<Chip glyph="key" />} title={t("apppw.title", "App passwords")} value={data ? String(data.passwords.length) : undefined} href="/security/app-passwords" />;
 }
 
 export function AppPasswords() {
@@ -93,7 +92,7 @@ export function AppPasswords() {
           head={t("apppw.setup.head", "Calendar, Reminders & Contacts")}
           foot={t("apppw.setup.foot", "Downloads a profile with a new app password. On an iPhone, open Settings › Profile Downloaded; on a Mac, System Settings › Privacy & Security › Profiles. Removing the profile stops the sync.")}
         >
-          <Row tone="action" icon={<span className="chip" style={{ background: "none", color: "var(--accent)" }}>{busy ? <Spinner /> : <Glyph kind="phone" size={22} weight={2} />}</span>} title={setUpTitle} onClick={setUp} disabled={busy} />
+          <Row tone="action" icon={<span className="icon-chip">{busy ? <Spinner /> : <Glyph kind="phone" size={22} weight={2} />}</span>} title={setUpTitle} onClick={setUp} disabled={busy} />
         </Group>
       )}
       <Group head={t("apppw.head", "Passwords")} foot={msg ?? error ?? t("apppw.foot", "One per device. Each is shown once, when you make it; revoke one when you stop using that device.")} footTone={msg || error ? "error" : undefined}>
@@ -102,13 +101,13 @@ export function AppPasswords() {
         {data?.passwords.map((p) => (
           <Row
             key={p.id}
-            icon={<Chip glyph="key" color="gray" />}
+            icon={<Chip glyph="key" />}
             title={p.name}
             sub={p.lastUsedAt ? t("apppw.used", "{apps} · used {when}{from, select, none {} other { from {from}}}", { apps: summary(p), when: ago(p.lastUsedAt), from: p.lastAddress ?? "none" }) : t("apppw.unused", "{apps} · not used yet", { apps: summary(p) })}
             trailing={<button className="text-btn danger" onClick={() => revoke(p)}>{t("apppw.revoke", "Revoke")}</button>}
           />
         ))}
-        {data && data.apps.length > 0 && <Row tone="action" icon={<span className="chip" style={{ background: "none", color: "var(--accent)" }}><Glyph kind="plus" size={22} weight={2.2} /></span>} title={t("apppw.add", "Add App Password")} onClick={() => setAdding(true)} />}
+        {data && data.apps.length > 0 && <Row tone="action" icon={<span className="icon-chip"><Glyph kind="plus" size={22} weight={2.2} /></span>} title={t("apppw.add", "Add App Password")} onClick={() => setAdding(true)} />}
       </Group>
       {data && data.passwords.length > 1 && (
         <Group>
@@ -175,7 +174,7 @@ function AddSheet({ apps, onClose, onMade }: { apps: AppPasswordApp[]; onClose: 
           {apps.map((a) => (
             <Row
               key={a}
-              icon={<Chip glyph={LOOK[a][0]} color={LOOK[a][1]} />}
+              icon={<AppMark id={a} size={34} />}
               title={appName(a)}
               trailing={
                 <span style={{ display: "flex", gap: 12, alignItems: "center" }}>

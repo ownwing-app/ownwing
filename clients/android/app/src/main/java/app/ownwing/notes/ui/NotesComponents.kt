@@ -16,34 +16,28 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState
+import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan
 import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.material3.AssistChip
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -69,7 +63,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -78,16 +71,22 @@ import app.ownwing.notes.NotesFolder
 import app.ownwing.notes.NotesSummary
 import app.ownwing.notes.NotesTag
 import app.ownwing.notes.NotesView
+import app.ownwing.ui.AssistChip
+import app.ownwing.ui.BarButton
+import app.ownwing.ui.Bird
 import app.ownwing.ui.EmptyState
 import app.ownwing.ui.ErrorBanner
+import app.ownwing.ui.FilterChip
 import app.ownwing.ui.LoadingState
 import app.ownwing.ui.OwnWingFab
 import app.ownwing.ui.OwnWingRefresh
 import app.ownwing.ui.OwnWingSearchBar
+import app.ownwing.ui.RoomScaffold
 import app.ownwing.ui.RootTopBar
 import app.ownwing.ui.SectionHeader
 import app.ownwing.ui.rememberFabExpanded
 import app.ownwing.ui.rememberRootScrollBehavior
+import app.ownwing.ui.room
 import app.ownwing.ui.symbols.Sym
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -136,12 +135,12 @@ fun segment(i: Int, n: Int): Shape {
     return RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom)
 }
 
-/** A tag on a card: a small tonal pill. */
+/** A tag on a card: a small pill of the sheet's colour. */
 @Composable
 fun TagPill(tag: String) {
     val c = MaterialTheme.colorScheme
-    Text("#$tag", style = MaterialTheme.typography.labelMedium, color = c.onSecondaryContainer, maxLines = 1, overflow = TextOverflow.Ellipsis,
-        modifier = Modifier.clip(CircleShape).background(c.secondaryContainer).padding(horizontal = 10.dp, vertical = 3.dp))
+    Text("#$tag", style = MaterialTheme.typography.labelMedium, color = c.onPrimaryContainer, maxLines = 1, overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.clip(CircleShape).background(c.surface).padding(horizontal = 10.dp, vertical = 3.dp))
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -156,34 +155,34 @@ private fun TagRow(tags: List<String>) {
 
 private fun NotesSummary.shownTitle() = title.ifEmpty { t("android.notes.untitled", "New note") }
 
-/** A note in the grid: `surfaceContainerLow`, the `large` shape, its picture, title, the first lines, a pin, its tags. */
+/** A note in the grid: a card in the room's soft colour, its picture, title, the first lines, a pin, its tags; the open one has the paint's line. */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun NoteCard(n: NotesSummary, open: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, menu: @Composable (dismiss: () -> Unit) -> Unit = {}) {
     val c = MaterialTheme.colorScheme
     var menuOpen by remember { mutableStateOf(false) }
-    val color by animateColorAsState(if (open) c.secondaryContainer else c.surfaceContainerLow, label = "card")
+    val line by animateColorAsState(if (open) c.primary else Color.Transparent, label = "card")
     Box(modifier.fillMaxWidth()) {
         Column(
-            Modifier.fillMaxWidth().clip(MaterialTheme.shapes.large).background(color).border(1.dp, c.outlineVariant.copy(alpha = if (open) 0f else 0.6f), MaterialTheme.shapes.large)
+            Modifier.fillMaxWidth().clip(MaterialTheme.shapes.large).background(c.primaryContainer).border(2.dp, line, MaterialTheme.shapes.large)
                 .combinedClickable(onClick = onClick, onLongClick = { menuOpen = true }),
         ) {
-            n.thumb?.let { Attachment(it, Modifier.fillMaxWidth().height(112.dp)) }
+            n.thumb?.let { Attachment(it, Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp).height(120.dp).clip(MaterialTheme.shapes.small)) }
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(n.shownTitle(), style = MaterialTheme.typography.titleMedium, color = if (open) c.onSecondaryContainer else c.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
-                    if (n.pinned) Icon(Sym.PushPinFill, t("android.notes.view.pinned", "Pinned"), tint = c.primary, modifier = Modifier.size(18.dp))
+                    Text(n.shownTitle(), style = MaterialTheme.typography.titleMedium, color = c.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                    if (n.pinned) Icon(Sym.PushPinFill, t("android.notes.view.pinned", "Pinned"), tint = c.onSurface, modifier = Modifier.size(18.dp))
                 }
                 if (n.locked) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Icon(Sym.Lock, null, tint = c.onSurfaceVariant, modifier = Modifier.size(16.dp))
                     Text(t("android.notes.locked_snippet", "Locked"), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
-                } else if (n.snippet.isNotEmpty()) Text(n.snippet, style = MaterialTheme.typography.bodyMedium, color = if (open) c.onSecondaryContainer else c.onSurfaceVariant, maxLines = 6, overflow = TextOverflow.Ellipsis)
+                } else if (n.snippet.isNotEmpty()) Text(n.snippet, style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant, maxLines = 6, overflow = TextOverflow.Ellipsis)
                 TagRow(n.tags)
                 if (n.owner != null) Text(t("android.notes.shared_by", "Shared by {name}", mapOf("name" to n.owner.name)), style = MaterialTheme.typography.labelMedium, color = c.onSurfaceVariant)
                 else Text(whenOf(n.updatedAt), style = MaterialTheme.typography.labelSmall, color = c.onSurfaceVariant)
             }
         }
-        androidx.compose.material3.DropdownMenu(menuOpen, { menuOpen = false }) { menu { menuOpen = false } }
+        app.ownwing.ui.DropdownMenu(menuOpen, { menuOpen = false }) { menu { menuOpen = false } }
     }
 }
 
@@ -193,7 +192,7 @@ fun NoteCard(n: NotesSummary, open: Boolean, onClick: () -> Unit, modifier: Modi
 fun NoteListItem(n: NotesSummary, index: Int, count: Int, open: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, menu: @Composable (dismiss: () -> Unit) -> Unit = {}) {
     val c = MaterialTheme.colorScheme
     var menuOpen by remember { mutableStateOf(false) }
-    val color by animateColorAsState(if (open) c.secondaryContainer else c.surfaceContainerLow, label = "item")
+    val color by animateColorAsState(if (open) c.primaryContainer else c.surfaceContainer, label = "item")
     Row(
         modifier.fillMaxWidth().clip(segment(index, count)).background(color).combinedClickable(onClick = onClick, onLongClick = { menuOpen = true })
             .padding(start = 16.dp, end = 4.dp, top = 12.dp, bottom = 12.dp),
@@ -203,7 +202,7 @@ fun NoteListItem(n: NotesSummary, index: Int, count: Int, open: Boolean, onClick
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (n.locked) Icon(Sym.Lock, t("android.notes.locked_snippet", "Locked"), tint = c.onSurfaceVariant, modifier = Modifier.size(18.dp))
                 Text(n.shownTitle(), style = MaterialTheme.typography.titleMedium, color = c.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
-                if (n.pinned) Icon(Sym.PushPinFill, t("android.notes.view.pinned", "Pinned"), tint = c.primary, modifier = Modifier.size(18.dp))
+                if (n.pinned) Icon(Sym.PushPinFill, t("android.notes.view.pinned", "Pinned"), tint = c.onSurface, modifier = Modifier.size(18.dp))
             }
             val line = listOfNotNull(whenOf(n.updatedAt), if (n.locked) null else n.snippet.takeIf { it.isNotEmpty() }).joinToString("  ")
             Text(line, style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -213,7 +212,7 @@ fun NoteListItem(n: NotesSummary, index: Int, count: Int, open: Boolean, onClick
         n.thumb?.let { Attachment(it, Modifier.size(56.dp).clip(MaterialTheme.shapes.medium)) }
         Box {
             IconButton(onClick = { menuOpen = true }) { Icon(Sym.MoreVert, t("android.notes.more", "More"), tint = c.onSurfaceVariant) }
-            androidx.compose.material3.DropdownMenu(menuOpen, { menuOpen = false }) { menu { menuOpen = false } }
+            app.ownwing.ui.DropdownMenu(menuOpen, { menuOpen = false }) { menu { menuOpen = false } }
         }
     }
 }
@@ -255,17 +254,17 @@ class BrowseActions(
     val account: @Composable () -> Unit = {},
 )
 
-/** The words of an empty place: the iPhone's title and text. */
+/** The words of an empty place: the iPhone's title and text, and its bird. */
 @Composable
-private fun EmptyPlace(ui: BrowseUi, a: BrowseActions) {
-    val (icon, title, text) = when {
-        ui.trash -> Triple(Sym.Folder, t("android.notes.nothing.trash", "The trash is empty"), t("android.notes.nothing.trash_text", "Deleted notes stay here for {days, plural, one {# day} other {# days}}.", mapOf("days" to ui.trashDays)))
-        ui.place is NotesPlace.View && ui.place.view == NotesView.PINNED -> Triple(Sym.PushPin, t("android.notes.nothing.pinned", "No pinned notes"), t("android.notes.nothing.pinned_text", "Pin a note to keep it at the top."))
-        ui.place is NotesPlace.View && ui.place.view == NotesView.LOCKED -> Triple(Sym.Lock, t("android.notes.nothing.locked", "No locked notes"), t("android.notes.nothing.locked_text", "Lock a note from its menu to keep it behind your fingerprint or face unlock."))
-        ui.place is NotesPlace.View && ui.place.view == NotesView.SHARED -> Triple(Sym.Folder, t("android.notes.nothing.shared", "Nothing shared with you"), t("android.notes.nothing.shared_text", "Notes and folders others share with you show here."))
-        else -> Triple(Sym.Edit, t("android.notes.nothing.notes", "No notes yet"), t("android.notes.nothing.notes_text", "Tap the pencil to write one."))
+private fun EmptyPlace(ui: BrowseUi, a: BrowseActions, modifier: Modifier) {
+    val (bird, title, text) = when {
+        ui.trash -> Triple(Bird.Sleep, t("android.notes.nothing.trash", "The trash is empty"), t("android.notes.nothing.trash_text", "Deleted notes stay here for {days, plural, one {# day} other {# days}}.", mapOf("days" to ui.trashDays)))
+        ui.place is NotesPlace.View && ui.place.view == NotesView.PINNED -> Triple(Bird.Owen, t("android.notes.nothing.pinned", "No pinned notes"), t("android.notes.nothing.pinned_text", "Pin a note to keep it at the top."))
+        ui.place is NotesPlace.View && ui.place.view == NotesView.LOCKED -> Triple(Bird.Luna, t("android.notes.nothing.locked", "No locked notes"), t("android.notes.nothing.locked_text", "Lock a note from its menu to keep it behind your fingerprint or face unlock."))
+        ui.place is NotesPlace.View && ui.place.view == NotesView.SHARED -> Triple(Bird.Nest, t("android.notes.nothing.shared", "Nothing shared with you"), t("android.notes.nothing.shared_text", "Notes and folders others share with you show here."))
+        else -> Triple(Bird.Owen, t("android.notes.nothing.notes", "No notes yet"), t("android.notes.nothing.notes_text", "Tap the pencil to write one."))
     }
-    EmptyState(icon, title, text, Modifier.padding(top = 24.dp), action = if (ui.canAdd && !ui.trash && !(ui.place is NotesPlace.View && ui.place.view in listOf(NotesView.PINNED, NotesView.LOCKED, NotesView.SHARED))) t("android.notes.new_note", "New note") to a.newNote else null)
+    EmptyState(title, text, modifier, bird, action = if (ui.canAdd && !ui.trash && !(ui.place is NotesPlace.View && ui.place.view in listOf(NotesView.PINNED, NotesView.LOCKED, NotesView.SHARED))) t("android.notes.new_note", "New note") to a.newNote else null)
 }
 
 /** Places as chips: All, Pinned, Locked, the top folders, the tags, and New folder. */
@@ -277,7 +276,7 @@ private fun PlaceChips(ui: BrowseUi, a: BrowseActions) {
     val inFolder = (place as? NotesPlace.Folder)?.let { top(it.id) }
     @Composable fun chip(selected: Boolean, label: String, icon: ImageVector?, onClick: () -> Unit) = FilterChip(
         selected, onClick, { Text(label) },
-        leadingIcon = { if (selected) Icon(Sym.Check, null, Modifier.size(18.dp)) else if (icon != null) Icon(icon, null, Modifier.size(18.dp)) },
+        leadingIcon = icon?.let { { Icon(it, null, Modifier.size(18.dp)) } },
     )
     val tops = ui.folders.filter { it.parent == null }.sortedBy { it.name.lowercase() }
     val chipsState = rememberLazyListState()
@@ -318,7 +317,7 @@ private fun FolderHeader(ui: BrowseUi, a: BrowseActions) {
             }
             if (f != null) Box {
                 IconButton({ menu = true }) { Icon(Sym.MoreVert, t("android.notes.more", "More"), tint = c.onSurfaceVariant) }
-                androidx.compose.material3.DropdownMenu(menu, { menu = false }) { a.folderMenu(f) { menu = false } }
+                app.ownwing.ui.DropdownMenu(menu, { menu = false }) { a.folderMenu(f) { menu = false } }
             }
         }
         if (subs.isNotEmpty()) LazyRow(Modifier.bleed(16.dp), contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -333,7 +332,7 @@ private fun BrowseHeader(ui: BrowseUi, a: BrowseActions) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (ui.home) {
             val hint = t("android.notes.search_prompt", "Search your notes")
-            Box(Modifier.padding(top = 4.dp)) {
+            Box {
                 OwnWingSearchBar("", {}, hint)
                 Box(Modifier.matchParentSize().semantics { role = Role.Button; contentDescription = hint }.clickable(onClick = a.search))
             }
@@ -342,8 +341,8 @@ private fun BrowseHeader(ui: BrowseUi, a: BrowseActions) {
         }
         if (ui.pending > 0) Text(
             t("android.notes.waiting", "{count, plural, one {# change is} other {# changes are}} waiting for your server.", mapOf("count" to ui.pending)),
-            style = MaterialTheme.typography.labelLarge, color = c.onSecondaryContainer,
-            modifier = Modifier.clip(CircleShape).background(c.secondaryContainer).padding(horizontal = 14.dp, vertical = 8.dp),
+            style = MaterialTheme.typography.labelLarge, color = c.onPrimaryContainer,
+            modifier = Modifier.clip(CircleShape).background(c.primaryContainer).padding(horizontal = 14.dp, vertical = 8.dp),
         )
         ui.trashNote?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant) }
     }
@@ -372,7 +371,7 @@ private fun rememberGridFabExpanded(state: LazyStaggeredGridState): Boolean {
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun NotesBrowseContent(ui: BrowseUi, a: BrowseActions, modifier: Modifier = Modifier, navigationIcon: @Composable () -> Unit = {}, snackbarHost: @Composable () -> Unit = {}) {
+fun NotesBrowseContent(ui: BrowseUi, a: BrowseActions, modifier: Modifier = Modifier, navigationIcon: (@Composable () -> Unit)? = null, snackbarHost: @Composable () -> Unit = {}) {
     val c = MaterialTheme.colorScheme
     val scroll = rememberRootScrollBehavior()
     val gridState = rememberLazyStaggeredGridState()
@@ -384,11 +383,11 @@ fun NotesBrowseContent(ui: BrowseUi, a: BrowseActions, modifier: Modifier = Modi
     val sections = remember(notes, ui.place) {
         if (notes != null && ui.place == NotesPlace.View(NotesView.ALL) && notes.any { it.pinned } && notes.any { !it.pinned }) notes.filter { it.pinned } to notes.filter { !it.pinned } else null
     }
-    Scaffold(
+    RoomScaffold(
         modifier.nestedScroll(scroll.nestedScrollConnection),
         topBar = {
             RootTopBar(ui.title, scrollBehavior = scroll, navigationIcon = navigationIcon, actions = {
-                if (ui.trash) { if (!notes.isNullOrEmpty()) TextButton(a.emptyTrash) { Text(t("android.notes.empty_action", "Empty"), color = c.error) } }
+                if (ui.trash) { if (!notes.isNullOrEmpty()) BarButton(t("android.notes.empty_action", "Empty"), a.emptyTrash) }
                 else IconButton(a.toggleGallery) {
                     Icon(if (ui.gallery) Sym.ViewAgenda else Sym.GridView, t("android.notes.view_toggle", "List or gallery"))
                 }
@@ -396,45 +395,46 @@ fun NotesBrowseContent(ui: BrowseUi, a: BrowseActions, modifier: Modifier = Modi
             })
         },
         floatingActionButton = { if (ui.showFab && ui.canAdd && !ui.trash) OwnWingFab(t("android.notes.new_note", "New note"), Sym.Edit, a.newNote, if (showGrid) gridExpanded else listExpanded) },
-        snackbarHost = snackbarHost, containerColor = c.surface, contentWindowInsets = WindowInsets(0),
+        snackbarHost = snackbarHost, contentWindowInsets = WindowInsets(0),
     ) { pad ->
         OwnWingRefresh(ui.refreshing, a.refresh, Modifier.padding(pad).fillMaxSize()) {
             val header: @Composable () -> Unit = { BrowseHeader(ui, a) }
             val body: @Composable () -> Unit = {
-                when {
-                    notes == null -> if (ui.error != null) ErrorBanner(ui.error, Modifier.padding(vertical = 12.dp)) else LoadingState(Modifier.padding(top = 48.dp))
-                    notes.isEmpty() -> EmptyPlace(ui, a)
-                }
+                if (ui.error != null) ErrorBanner(ui.error, Modifier.padding(vertical = 12.dp)) else LoadingState(Modifier.padding(top = 48.dp))
             }
-            if (showGrid) LazyVerticalStaggeredGrid(
+            if (notes != null && notes.isEmpty()) Column(Modifier.fillMaxSize()) {
+                Box(Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp)) { header() }
+                EmptyPlace(ui, a, Modifier.weight(1f))
+            } else if (showGrid) LazyVerticalStaggeredGrid(
                 StaggeredGridCells.Adaptive((160 * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)).dp), Modifier.fillMaxSize(), gridState,
-                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 104.dp),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 104.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp), verticalItemSpacing = 12.dp,
             ) {
                 item(key = "header", span = StaggeredGridItemSpan.FullLine) { header() }
-                if (notes.isNullOrEmpty()) item(key = "body", span = StaggeredGridItemSpan.FullLine) { body() }
+                if (notes == null) item(key = "body", span = StaggeredGridItemSpan.FullLine) { body() }
                 else if (sections != null) {
                     item(key = "h:pinned", span = StaggeredGridItemSpan.FullLine) { SectionHeader(t("android.notes.view.pinned", "Pinned"), Modifier.padding(start = 0.dp)) }
                     items(sections.first.size, key = { sections.first[it].id }) { i -> val n = sections.first[i]; NoteCard(n, n.id == ui.open, { a.open(n) }, menu = { d -> a.noteMenu(n, d) }) }
                     item(key = "h:others", span = StaggeredGridItemSpan.FullLine) { SectionHeader(t("android.notes.others", "Others"), Modifier.padding(start = 0.dp)) }
                     items(sections.second.size, key = { sections.second[it].id }) { i -> val n = sections.second[i]; NoteCard(n, n.id == ui.open, { a.open(n) }, menu = { d -> a.noteMenu(n, d) }) }
                 } else items(notes.size, key = { notes[it].id }) { i -> val n = notes[i]; NoteCard(n, n.id == ui.open, { a.open(n) }, menu = { d -> a.noteMenu(n, d) }) }
-            } else LazyColumn(Modifier.fillMaxSize(), listState, contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 104.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            } else LazyColumn(Modifier.fillMaxSize(), listState, contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 104.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 item(key = "header") { Column(Modifier.padding(bottom = 10.dp)) { header() } }
-                if (notes.isNullOrEmpty()) item(key = "body") { body() }
+                if (notes == null) item(key = "body") { body() }
                 else itemsIndexed(notes, key = { _, n -> n.id }) { i, n -> NoteListItem(n, i, notes.size, n.id == ui.open, { a.open(n) }, menu = { d -> a.noteMenu(n, d) }) }
             }
         }
     }
 }
 
-/** The round checkbox of a checklist: an outline that fills in `primary` with a spring and draws its tick. */
+/** The round checkbox of a checklist: an outline that fills with the paint with a spring and draws its tick. */
 @Composable
 fun RoundCheck(checked: Boolean, onChange: (Boolean) -> Unit, enabled: Boolean, label: String, modifier: Modifier = Modifier) {
     val c = MaterialTheme.colorScheme
+    val room = MaterialTheme.room
     val spec = MaterialTheme.motionScheme.fastEffectsSpec<Color>()
-    val fill by animateColorAsState(if (checked) c.primary else Color.Transparent, spec, label = "fill")
-    val edge by animateColorAsState(if (checked) c.primary else c.outline, spec, label = "edge")
+    val fill by animateColorAsState(if (checked) room.paint else Color.Transparent, spec, label = "fill")
+    val edge by animateColorAsState(if (checked) room.paint else c.outline, spec, label = "edge")
     val tick by animateFloatAsState(if (checked) 1f else 0f, MaterialTheme.motionScheme.fastSpatialSpec(), label = "tick")
     Box(
         modifier.size(40.dp).semantics { role = Role.Checkbox; contentDescription = label; stateDescription = if (checked) "✓" else "" }
@@ -442,7 +442,7 @@ fun RoundCheck(checked: Boolean, onChange: (Boolean) -> Unit, enabled: Boolean, 
         contentAlignment = Alignment.Center,
     ) {
         Box(Modifier.size(22.dp).clip(CircleShape).background(fill).border(2.dp, edge, CircleShape), contentAlignment = Alignment.Center) {
-            if (tick > 0.01f) Icon(Sym.Check, null, tint = c.onPrimary, modifier = Modifier.size(16.dp).scale(tick))
+            if (tick > 0.01f) Icon(Sym.Check, null, tint = room.onPaint, modifier = Modifier.size(16.dp).scale(tick))
         }
     }
 }
@@ -450,8 +450,8 @@ fun RoundCheck(checked: Boolean, onChange: (Boolean) -> Unit, enabled: Boolean, 
 /** A note's blank page while no note is open beside the list (wide windows). */
 @Composable
 fun NothingOpen(modifier: Modifier = Modifier) {
-    Box(modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface), contentAlignment = Alignment.Center) {
-        EmptyState(Sym.Edit, t("android.notes.select", "Select a note"), t("android.notes.select_text", "Pick one from the list, or write a new one."))
+    Box(modifier.fillMaxSize()) {
+        EmptyState(t("android.notes.select", "Select a note"), t("android.notes.select_text", "Pick one from the list, or write a new one."), Modifier.fillMaxSize())
     }
 }
 

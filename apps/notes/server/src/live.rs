@@ -46,7 +46,7 @@ pub struct Room {
 }
 
 /// The colours people get in a note, by the order they arrive (the editor's cursor colours).
-const COLORS: [&str; 8] = ["#F2711C", "#1068F0", "#30A46C", "#E5484D", "#8E4EC6", "#0D9488", "#D6409F", "#B8860B"];
+const COLORS: [&str; 10] = ["#FF6152", "#FF9A3D", "#FFC83D", "#A3D43B", "#2DBE8D", "#17B8C4", "#36A9FF", "#9A7BFF", "#FF7FA8", "#8FA9CC"];
 
 impl Room {
     fn new(note: &str, d: Doc, bus: broadcast::Sender<String>) -> Arc<Room> {

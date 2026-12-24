@@ -3,29 +3,41 @@ import OwnWingCore
 import OwnWingUI
 import UICore
 
-/// The large title of a screen of `tabs`. The bar around a `TabView` doesn't see its pages scroll, so a system large
-/// title would stay over them: each page carries the title at its top and scrolls it away, and the bar shows the small
-/// one from then on, as the system does.
+/// The large title of a screen of `tabs`. The bar around a `TabView` doesn't see its pages scroll, so each page
+/// draws the title on its own strip of paint, which leaves with the scroll; the bar shows the small one from then on.
 @MainActor @Observable final class UITabTitles {
-    /// the tabs scrolled past their title
-    private var past: Set<Int> = []
+    /// how far each tab has scrolled
+    private var scrolled: [Int: CGFloat] = [:]
     var current = 0
-    var collapsed: Bool { past.contains(current) }
+    var collapsed: Bool { (scrolled[current] ?? 0) > 40 }
 
-    func set(_ tab: Int, past isPast: Bool) {
-        if isPast { past.insert(tab) } else { past.remove(tab) }
-    }
+    func set(_ tab: Int, _ y: CGFloat) { scrolled[tab] = y }
+    func offset(_ tab: Int) -> CGFloat { scrolled[tab] ?? 0 }
 }
 
-/// One page's share of it: the words, and where to say it has scrolled.
+/// One page's share of it: where to say how far it has scrolled.
 struct UITabTitle {
     let text: String
     let tab: Int
     let titles: UITabTitles
+}
 
-    var view: some View {
-        Text(verbatim: text).font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
-            .frame(maxWidth: .infinity, alignment: .leading)
+/// Over a tab's page: the title on the paint, above the content and moving with it.
+struct UITabTitleZone: ViewModifier {
+    let title: UITabTitle?
+    @State private var height: CGFloat = 64
+
+    func body(content: Content) -> some View {
+        if let title {
+            content
+                .safeAreaInset(edge: .top, spacing: 0) { Color.clear.frame(height: height) }
+                .overlay(alignment: .top) {
+                    RoomZone { Text(verbatim: title.text).typeface(.page).accessibilityAddTraits(.isHeader) }
+                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
+                        .offset(y: -min(max(0, title.titles.offset(title.tab)), height))
+                        .allowsHitTesting(false)
+                }
+        } else { content }
     }
 }
 
@@ -37,20 +49,20 @@ extension EnvironmentValues {
         get { self[UITabTitlesKey.self] }
         set { self[UITabTitlesKey.self] = newValue }
     }
-    /// The title the page's own scroll starts with.
+    /// The title above the page's own scroll.
     var uiTabTitle: UITabTitle? {
         get { self[UITabTitleKey.self] }
         set { self[UITabTitleKey.self] = newValue }
     }
 }
 
-/// On a page's scroll: tells the bar when the title has gone under it.
+/// On a page's scroll: tells the title how far it has gone.
 struct UITabTitleScroll: ViewModifier {
     let title: UITabTitle?
     func body(content: Content) -> some View {
         if let title {
-            content.onScrollGeometryChange(for: Bool.self) { $0.contentOffset.y + $0.contentInsets.top > 40 } action: { _, past in
-                title.titles.set(title.tab, past: past)
+            content.onScrollGeometryChange(for: CGFloat.self) { min(200, max(0, $0.contentOffset.y + $0.contentInsets.top)) } action: { _, y in
+                title.titles.set(title.tab, y)
             }
         } else { content }
     }
@@ -60,8 +72,9 @@ struct UITabTitleScroll: ViewModifier {
 struct UITabBarTitle: View {
     let text: String
     let titles: UITabTitles
+    @Environment(\.room) private var room
     var body: some View {
-        Text(verbatim: text).font(.headline).lineLimit(1)
+        Text(verbatim: text).typeface(.heading).foregroundStyle(room.on).lineLimit(1)
             .opacity(titles.collapsed ? 1 : 0)
             .animation(.easeOut(duration: 0.2), value: titles.collapsed)
             .accessibilityHidden(!titles.collapsed)

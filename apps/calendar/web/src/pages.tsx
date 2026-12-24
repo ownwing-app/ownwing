@@ -10,6 +10,7 @@ import { Bell, Calendar as CalIcon, CaretRight, Checklist, Gift, Globe, Palette,
 import { t } from "./i18n";
 import { navigate } from "./router";
 import { initials, openAccount, PageHead } from "./shell";
+import { Empty } from "./ui";
 import { fail } from "./undo";
 
 function Group({ title, foot, children }: { title?: string; foot?: ReactNode; children: ReactNode }) {
@@ -50,7 +51,7 @@ export function SettingsPage({ me }: { me: Me }) {
               <span className="strong">{me.person.name}</span>
               <span className="sub">{t("calendar.settings.you_sub", "OwnWing account, devices and sign-in")}</span>
             </span>
-            <CaretRight className="chev flip" size={16} />
+            <CaretRight className="chev" size={16} />
           </button>
         </li>
       </Group>
@@ -58,7 +59,7 @@ export function SettingsPage({ me }: { me: Me }) {
         <Group title={t("calendar.settings.calendar", "Calendar")} foot={t("calendar.settings.calendar_foot", "Holidays and birthdays show as read-only calendars. These settings are yours, on every device.")}>
           <li className="with-chip">
             <div className="row">
-              <span className="icon-chip red">
+              <span className="icon-chip">
                 <CalIcon size={17} />
               </span>
               <span className="text">{t("calendar.settings.holidays", "Holidays")}</span>
@@ -82,7 +83,7 @@ export function SettingsPage({ me }: { me: Me }) {
           </li>
           <li className="with-chip">
             <div className="row">
-              <span className="icon-chip blue">
+              <span className="icon-chip">
                 <CalIcon size={17} />
               </span>
               <span className="text">{t("calendar.settings.week_start", "Week starts on")}</span>
@@ -101,7 +102,7 @@ export function SettingsPage({ me }: { me: Me }) {
         <Group title={t("calendar.settings.alerts", "Alerts")} foot={t("calendar.settings.alerts_foot", "While Calendar is open in this browser, it shows an alert before events that have one. This setting is this browser's.")}>
           <li className="with-chip">
             <div className="row">
-              <span className="icon-chip red">
+              <span className="icon-chip">
                 <Bell size={17} />
               </span>
               <span className="text">{t("calendar.settings.browser_alerts", "Alerts in this browser")}</span>
@@ -133,7 +134,7 @@ export function SettingsPage({ me }: { me: Me }) {
       >
         <li className="with-chip">
           <div className="row">
-            <span className="icon-chip green">{calendar ? <CalIcon size={17} /> : <Checklist size={17} />}</span>
+            <span className="icon-chip">{calendar ? <CalIcon size={17} /> : <Checklist size={17} />}</span>
             <span className="text">{t("calendar.settings.dav_address", "Server address")}</span>
             <bdi className="value" dir="ltr">
               {me.dav.url}
@@ -155,20 +156,20 @@ export function SettingsPage({ me }: { me: Me }) {
       <Group title={t("calendar.settings.general", "General")} foot={t("calendar.settings.general_foot", "Light or dark and your language are set once in your OwnWing account, for every app.")}>
         <li className="with-chip">
           <button type="button" className="row" onClick={openAccount}>
-            <span className="icon-chip indigo">
+            <span className="icon-chip">
               <Palette size={17} />
             </span>
             <span className="text">{t("calendar.settings.appearance", "Light or dark")}</span>
-            <CaretRight className="chev flip" size={16} />
+            <CaretRight className="chev" size={16} />
           </button>
         </li>
         <li className="with-chip">
           <button type="button" className="row" onClick={openAccount}>
-            <span className="icon-chip cyan">
+            <span className="icon-chip">
               <Globe size={17} />
             </span>
             <span className="text">{t("calendar.settings.language", "Language")}</span>
-            <CaretRight className="chev flip" size={16} />
+            <CaretRight className="chev" size={16} />
           </button>
         </li>
       </Group>
@@ -198,10 +199,7 @@ export function SearchPage() {
           </div>
         </div>
       ) : data.length === 0 ? (
-        <div className="empty">
-          <strong>{t("calendar.search.none", "Nothing found")}</strong>
-          <p>{t("calendar.search.none_text", "Try other words.")}</p>
-        </div>
+        <Empty bird="owen-think" title={t("calendar.search.none", "Nothing found")} text={t("calendar.search.none_text", "Try other words.")} />
       ) : (
         <ul className="cells">
           {data.map((it) => (
@@ -212,7 +210,7 @@ export function SearchPage() {
                   {it.subtitle && <span className="sub">{it.subtitle}</span>}
                 </span>
                 {it.date && <span className="value figures">{it.date.length <= 10 ? mediumDay(toDate(it.date)) : t("calendar.search.date_time", "{day}, {time}", { day: mediumDay(toDate(it.date)), time: time(toDate(it.date)) })}</span>}
-                <CaretRight className="chev flip" size={16} />
+                <CaretRight className="chev" size={16} />
               </button>
             </li>
           ))}

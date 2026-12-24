@@ -2,7 +2,7 @@ import SwiftUI
 import OwnWingCore
 import OwnWingUI
 
-// The notifications' screens (.claude/skills/ownwing-design/references/notifications.md), the same parts, order and
+// The notifications' screens the same parts, order and
 // words as the web's and Android's: the inbox (Home's bell), each app's own place (its module's
 // bell; no app headings) and Settings › Notifications.
 
@@ -30,7 +30,8 @@ struct NotificationsScreen: View {
     }
 
     var body: some View {
-        List {
+        GroupedList {
+            if loaded && items.isEmpty { nothing }
             if center.showsBanner {
                 Section { NotificationsBanner() }
             }
@@ -43,44 +44,30 @@ struct NotificationsScreen: View {
                             NotificationsAppHeading(appID: g.app)
                             ForEach(g.items) { row($0) }
                         } header: {
-                            if i == 0 { Text(title) }
+                            if i == 0 { SectionHead(title) }
                         }
                     }
                 } else {
-                    Section(title) {
+                    Section(head: title) {
                         ForEach(day.items) { row($0) }
                     }
                 }
             }
             if next != nil {
                 HStack { Spacer(); ProgressView(); Spacer() }
-                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
                     .onAppear { Task { await loadMore() } }
             }
         }
-        .listStyle(.insetGrouped)
         // a day's app groups sit close together
         .listSectionSpacing(.compact)
         // an app's heading row is as tall as its line
         .environment(\.defaultMinListRowHeight, 20)
         .overlay {
-            if loaded && items.isEmpty {
-                if let failed {
-                    MessageView(symbol: "wifi.exclamationmark", title: t("ios.notifications.failed", "Couldn't load your notifications"), message: failed,
-                                action: (t("ios.notifications.try_again", "Try again"), { Task { await load() } }))
-                } else {
-                    MessageView(symbol: "bell", title: t("ios.notifications.empty", "No notifications"),
-                                message: t("ios.notifications.empty_message", "When your apps have something to tell you, it shows up here."))
-                }
-            } else if !loaded {
-                ProgressView()
-            }
+            if !loaded { ProgressView() }
         }
-        .background(Palette.bg.ignoresSafeArea())
-        .navigationTitle(t("ios.notifications.title", "Notifications"))
-        .navigationBarTitleDisplayMode(.large)
-        // Home hides its bar; the inbox pushed from it shows its own
-        .toolbar(.visible, for: .navigationBar)
+        .roomTitle(t("ios.notifications.title", "Notifications"))
+        .roomPage(back: !inSheet)
         .toolbar { toolbar }
         .alert(t("ios.notifications.clear_all_title", "Clear all notifications?"), isPresented: $confirmClear) {
             Button(t("ios.notifications.clear", "Clear"), role: .destructive) { Task { await clearAll() } }
@@ -93,20 +80,32 @@ struct NotificationsScreen: View {
         .accessibilityIdentifier("notifications.list")
     }
 
-    @ToolbarContentBuilder var toolbar: some ToolbarContent {
-        if inSheet {
-            ToolbarItem(placement: .confirmationAction) {
-                Button(t("ios.notifications.done", "Done")) { dismiss() }.fontWeight(.semibold)
+    /// Empty, or the server didn't answer.
+    @ViewBuilder var nothing: some View {
+        Group {
+            if let failed {
+                MessageView(.owenSleep, title: t("ios.notifications.failed", "Couldn't load your notifications"), message: failed,
+                            action: (t("ios.notifications.try_again", "Try again"), { Task { await load() } }))
+            } else {
+                MessageView(.owen, title: t("ios.notifications.empty", "No notifications"),
+                            message: t("ios.notifications.empty_message", "When your apps have something to tell you, it shows up here."))
             }
         }
+        .listRowSeparator(.hidden)
+    }
+
+    @ToolbarContentBuilder var toolbar: some ToolbarContent {
+        if inSheet {
+            RoomTool(.confirmationAction) { Button(t("ios.notifications.done", "Done")) { dismiss() }.typeface(.label) }
+        }
         if unread > 0 || !items.isEmpty {
-            ToolbarItem(placement: .topBarTrailing) {
+            RoomTool {
                 Menu {
                     if unread > 0 {
                         Button(t("ios.notifications.mark_all_read", "Mark all as read"), systemImage: "envelope.open") { Task { await markAllRead() } }
                     }
                     if !items.isEmpty {
-                        Button(t("ios.notifications.clear_all", "Clear all"), systemImage: "xmark.circle", role: .destructive) { confirmClear = true }
+                        Button(t("ios.notifications.clear_all", "Clear all"), systemImage: "xmark.circle", role: .destructive) { confirmClear = true }.foregroundStyle(Palette.danger)
                     }
                 } label: {
                     Image(systemName: "ellipsis").accessibilityLabel(t("ios.notifications.more_actions", "More"))
@@ -200,8 +199,8 @@ struct NotificationsScreen: View {
     }
 }
 
-/// One notification: the unread dot, the app's mark (32), the title (15 semibold, two lines) with the time at the end
-/// of its line, the body (15, secondary, three lines), its actions as small bordered buttons.
+/// One notification: the unread dot, the app's mark (32), the title (two lines) with the time at the end
+/// of its line, the body (three lines), its actions as small buttons.
 struct NotificationRow: View {
     let item: Notifications.Item
     var showsMark = true
@@ -218,23 +217,23 @@ struct NotificationRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     Text(verbatim: item.title)
-                        .font(.system(size: 15, weight: .semibold))
+                        .font(.subheadline.weight(.semibold))
                         .foregroundStyle(item.read ? Palette.label2 : Palette.label)
                         .lineLimit(2)
                     Spacer(minLength: 4)
                     Text(item.date.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(I18n.locale)))
-                        .font(.system(size: 13)).foregroundStyle(Palette.label2).monospacedDigit()
+                        .font(.footnote).foregroundStyle(Palette.label2).monospacedDigit()
                 }
                 if let body = item.body {
                     Text(verbatim: body)
-                        .font(.system(size: 15)).foregroundStyle(Palette.label2)
+                        .font(.subheadline).foregroundStyle(Palette.label2)
                         .lineLimit(3)
                 }
                 if !item.actions.isEmpty {
                     HStack(spacing: 8) {
                         ForEach(item.actions) { a in
                             Button(a.title) { action(a) }
-                                .buttonStyle(.bordered).controlSize(.small)
+                                .buttonStyle(.room(.quiet, small: true))
                         }
                     }
                     .padding(.top, 6)
@@ -260,7 +259,7 @@ struct NotificationsAppHeading: View {
         HStack(spacing: 8) {
             NotificationMark(appID: appID, size: 20)
             Text(verbatim: app.notifications.name(appID))
-                .font(.system(size: 13, weight: .semibold)).foregroundStyle(Palette.label2)
+                .typeface(.chip).foregroundStyle(Palette.label2)
                 .lineLimit(1)
         }
         .listRowSeparator(.hidden)
@@ -279,17 +278,17 @@ struct NotificationMark: View {
 
     var body: some View {
         if appID == "ownwing" {
-            OwnWingMark(size: size)
+            AppMark(.home, size: size)
         } else {
-            HomeMark(source: source, size: size)
+            AppMark(source, size: size)
         }
     }
 
-    var source: HomeMark.Source {
+    var source: AppMark.Kind {
         let name = app.notifications.name(appID)
         if ModuleID(appID: appID) != nil || app.directory.contains(where: { $0.id == appID }) { return app.homeMark(appID, name: name) }
         let css = color ?? app.notifications.apps[appID]?.color
-        return .letter(color: css.flatMap(Color.init(css:)) ?? Color(hex: 0x636366), name: name)
+        return .monogram(id: appID, name: name, color: css.flatMap(UInt32.init(css:)))
     }
 }
 
@@ -301,17 +300,16 @@ struct NotificationsBanner: View {
         VStack(alignment: .leading, spacing: 10) {
             Label {
                 Text(t("ios.notifications.banner", "Get alerts on this iPhone?"))
-                    .font(.system(size: 15, weight: .semibold)).foregroundStyle(Palette.label)
+                    .font(.subheadline.weight(.semibold)).foregroundStyle(Palette.label)
             } icon: {
-                Image(systemName: "bell.badge").foregroundStyle(Palette.accent)
+                Image(systemName: "bell.badge").foregroundStyle(Palette.accentText)
             }
             HStack(spacing: 8) {
                 Button(t("ios.notifications.turn_on", "Turn on")) { Task { await app.notifications.answerBanner(turnOn: true) } }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.room(.main, small: true))
                 Button(t("ios.notifications.not_now", "Not now")) { Task { await app.notifications.answerBanner(turnOn: false) } }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(.room(.quiet, small: true))
             }
-            .controlSize(.small)
         }
         .padding(.vertical, 4)
         .accessibilityIdentifier("notifications.banner")
@@ -329,10 +327,10 @@ struct NotificationsSettingsPage: View {
     var center: NotificationsCenter { app.notifications }
 
     var body: some View {
-        List {
+        GroupedList {
             Section {
                 Toggle(isOn: Binding(get: { center.alertsOn }, set: { on in Task { await center.setAlerts(on) } })) {
-                    SettingLabel(t("ios.notifications.alerts_device", "Alerts on this device")) { IconChip("bell.badge.fill", .red) }
+                    SettingLabel(t("ios.notifications.alerts_device", "Alerts on this device")) { IconChip("bell.badge") }
                 }
                 .disabled(center.refused)
                 .accessibilityIdentifier("notifications.alerts")
@@ -351,7 +349,7 @@ struct NotificationsSettingsPage: View {
                 if let settings {
                     ForEach(settings.apps) { a in
                         Toggle(isOn: Binding(get: { a.on }, set: { on in Task { await set(a.app, on) } })) {
-                            SettingLabel(a.name) { NotificationMark(appID: a.app, size: 29, color: a.color) }
+                            SettingLabel(a.name) { NotificationMark(appID: a.app, size: IconChip.size, color: a.color) }
                         }
                         .accessibilityIdentifier("notifications.app.\(a.app)")
                     }
@@ -360,13 +358,10 @@ struct NotificationsSettingsPage: View {
                 } else {
                     HStack { Spacer(); ProgressView(); Spacer() }
                 }
-            } header: {
-                Text(t("ios.notifications.apps", "Apps"))
-            } footer: {
+            } header: { SectionHead(t("ios.notifications.apps", "Apps")) } footer: {
                 Text(t("ios.notifications.apps_footer", "An app that's off sends you nothing. What it sent before stays until you clear it."))
             }
         }
-        .listStyle(.insetGrouped)
         .navigationTitle(t("ios.notifications.title", "Notifications"))
         .navigationBarTitleDisplayMode(.inline)
         .task {

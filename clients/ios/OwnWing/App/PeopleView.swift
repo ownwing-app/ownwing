@@ -25,7 +25,7 @@ struct PeoplePage: View {
         GroupedList {
             Section {
                 Button { adding = true } label: {
-                    SettingLabel(t("ios.settings.people.add", "Add a Person")) { IconChip("person.badge.plus", .blue) }
+                    SettingLabel(t("ios.settings.people.add", "Add a Person")) { IconChip("person.badge.plus") }
                 }
                 .foregroundStyle(Palette.label)
                 .disabled(catalog == nil)
@@ -40,9 +40,7 @@ struct PeoplePage: View {
                     Button { open = p } label: { PersonListRow(person: p, total: totals[p.sub]) }
                         .foregroundStyle(Palette.label)
                 }
-            } header: {
-                Text(people.isEmpty ? t("ios.settings.people", "People") : t("ios.settings.people.header_count", "People · {n}", ["n": people.count]))
-            } footer: {
+            } header: { SectionHead(people.isEmpty ? t("ios.settings.people", "People") : t("ios.settings.people.header_count", "People · {n}", ["n": people.count])) } footer: {
                 Text(t("ios.settings.people.footer", "Everyone gets their own private photos and files. You choose which apps each person has."))
             }
         }
@@ -96,20 +94,13 @@ struct PeoplePage: View {
     }
 }
 
-struct Avatar: View {
-    let name: String
-    let seed: String
-    var size: CGFloat = 40
-    var body: some View { OwnWingAvatar(name: name, seed: seed, size: size) }
-}
-
 struct PersonListRow: View {
     let person: OwnWingID.AdminPerson
     /// their storage in total, when OwnWing said
     var total: Int64? = nil
     var body: some View {
         HStack(spacing: 14) {
-            Avatar(name: person.name, seed: person.sub, size: 42)
+            OwnWingAvatar(name: person.name, size: 42)
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 6) {
                     Text(person.name).font(.body.weight(.semibold)).foregroundStyle(Palette.label)
@@ -213,20 +204,17 @@ struct AddPersonSheet: View {
     }
 
     var form: some View {
-        Form {
+        GroupedList {
             Section {
                 TextField(t("ios.settings.people.name", "Name"), text: $name).textContentType(.name)
                 TextField(t("ios.settings.people.username", "Username"), text: $username).textInputAutocapitalization(.never).autocorrectionDisabled()
                     .onChange(of: username) { _, v in username = v.lowercased().filter { $0.isLetter || $0.isNumber || $0 == "-" } }
             } footer: { Text(t("ios.settings.people.username_footer", "Lowercase letters, digits or hyphens. They type it with their passcode on a new device.")) }
             Section {
-                Picker(t("ios.settings.people.kind", "Kind of account"), selection: $kind) {
-                    ForEach(AccountKind.allCases) { Text($0.label).tag($0.rawValue) }
-                }
-                .pickerStyle(.segmented)
+                SegmentedPicker(t("ios.settings.people.kind", "Kind of account"), selection: $kind, options: AccountKind.allCases.map { ($0.rawValue, $0.label) })
                 .onChange(of: kind) { _, k in apps = apps.filter { id, role in catalog.apps.first { $0.id == id }.map { roles(for: $0, kind: k, in: catalog).contains { $0.id == role } } ?? false } }
-            } header: { Text(t("ios.settings.people.kind", "Kind of account")) } footer: { Text(AccountKind(rawValue: kind)?.about ?? "") }
-            Section { AppsEditor(catalog: catalog, kind: kind, apps: $apps) } header: { Text(t("ios.settings.apps", "Apps")) }
+            } header: { SectionHead(t("ios.settings.people.kind", "Kind of account")) } footer: { Text(AccountKind(rawValue: kind)?.about ?? "") }
+            Section { AppsEditor(catalog: catalog, kind: kind, apps: $apps) } header: { SectionHead(t("ios.settings.apps", "Apps")) }
             if let error { Section { Text(error).foregroundStyle(Palette.danger) } }
         }
     }
@@ -257,28 +245,28 @@ struct SetupLinkCard: View {
     let invite: Bool
     var body: some View {
         VStack(spacing: 16) {
-            Avatar(name: link.person.name, seed: link.person.sub, size: 56)
-            Text(invite ? t("ios.settings.people.invited_title", "{name} is invited", ["name": link.person.name]) : t("ios.settings.people.new_link_title", "A new sign-in link for {name}", ["name": link.person.name])).font(.title3.weight(.bold)).multilineTextAlignment(.center)
+            OwnWingAvatar(name: link.person.name, size: 56)
+            Text(invite ? t("ios.settings.people.invited_title", "{name} is invited", ["name": link.person.name]) : t("ios.settings.people.new_link_title", "A new sign-in link for {name}", ["name": link.person.name])).typeface(.heading).multilineTextAlignment(.center)
             Text(t("ios.settings.people.link_about", "They open it on their phone, choose a passcode, and they''re in. It works once, until {date}.", ["date": Date(timeIntervalSince1970: link.expiresAt / 1000).formatted(.dateTime.day().month(.abbreviated).year().hour().minute().locale(I18n.locale))]))
                 .font(.subheadline).foregroundStyle(Palette.label2).multilineTextAlignment(.center)
             if let qr = QR.image(link.setupLink) {
                 Image(uiImage: qr).interpolation(.none).resizable().scaledToFit()
                     .frame(width: 220, height: 220).padding(14)
-                    .background(.white, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                    .background(Color.white, in: RoundedRectangle(cornerRadius: 20))
                     .accessibilityLabel(t("ios.settings.people.qr", "QR code of the link"))
             }
             if let url = URL(string: link.setupLink) {
                 ShareLink(item: url, message: Text(t("ios.settings.people.share_message", "Your OwnWing account: open this link to choose your passcode."))) {
                     Label(t("ios.settings.people.send_title", "Send the link"), systemImage: "square.and.arrow.up")
                 }
-                .buttonStyle(PrimaryButtonStyle())
+                .buttonStyle(.primary)
             }
             Button { UIPasteboard.general.string = link.setupLink; Haptics.success() } label: { Label(t("ios.settings.people.copy", "Copy the link"), systemImage: "doc.on.doc") }
-                .buttonStyle(SecondaryButtonStyle())
+                .buttonStyle(.secondary)
         }
         .frame(maxWidth: .infinity)
         .padding(20)
-        .background(Palette.card, in: RoundedRectangle(cornerRadius: Metrics.cardRadius, style: .continuous))
+        .background(Palette.card, in: RoundedRectangle(cornerRadius: Metrics.cardRadius))
     }
 }
 
@@ -319,39 +307,38 @@ struct PersonSheet: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            GroupedList {
                 Section {
                     HStack(spacing: 14) {
-                        Avatar(name: person.name, seed: person.sub, size: 52)
+                        OwnWingAvatar(name: person.name, size: 52)
                         VStack(alignment: .leading, spacing: 3) {
-                            Text(person.name).font(.title3.weight(.bold))
+                            Text(person.name).typeface(.heading)
                             Text(t("ios.settings.people.row", "@{username} · {kind}", ["username": person.username, "kind": AccountKind.label(person.kind, owner: person.owner)])).font(.subheadline).foregroundStyle(Palette.label2)
                             Text(signIn).font(.caption).foregroundStyle(Palette.label2)
                         }
                     }
                     .padding(.vertical, 4)
                 }
-                if let link { Section { SetupLinkCard(link: link, invite: person.status == "invited").listRowInsets(EdgeInsets()) } }
+                if let link { Section { SetupLinkCard(link: link, invite: person.status == "invited").listRowInsets(.sheet) } }
                 if !person.owner && !isMe {
                     Section {
-                        Picker(t("ios.settings.people.kind", "Kind of account"), selection: $kind) { ForEach(AccountKind.allCases) { Text($0.label).tag($0.rawValue) } }
-                            .pickerStyle(.segmented)
-                    } header: { Text(t("ios.settings.people.kind", "Kind of account")) } footer: { Text(AccountKind(rawValue: kind)?.about ?? "") }
+                        SegmentedPicker(t("ios.settings.people.kind", "Kind of account"), selection: $kind, options: AccountKind.allCases.map { ($0.rawValue, $0.label) })
+                    } header: { SectionHead(t("ios.settings.people.kind", "Kind of account")) } footer: { Text(AccountKind(rawValue: kind)?.about ?? "") }
                 }
                 Section {
                     AppsEditor(catalog: catalog, kind: kind, apps: $apps).disabled(person.owner)
-                } header: { Text(t("ios.settings.apps", "Apps")) } footer: {
+                } header: { SectionHead(t("ios.settings.apps", "Apps")) } footer: {
                     Text(person.owner ? t("ios.settings.people.owner_apps", "The owner always has every app.") : t("ios.settings.people.apps_footer", "A change signs them out of the apps it touches; they sign in again with what they now have."))
                 }
                 if !groups.isEmpty {
                     Section {
                         ForEach(groups) { g in
                             Toggle(isOn: Binding(get: { inGroups.contains(g.id) }, set: { on in if on { inGroups.insert(g.id) } else { inGroups.remove(g.id) } })) {
-                                SettingLabel(g.name, subtitle: groupApps(g)) { IconChip("person.3.fill", .indigo) }
+                                SettingLabel(g.name, subtitle: groupApps(g)) { IconChip("person.3") }
                             }
                             .accessibilityLabel(t("ios.settings.people.in_group", "In {group}", ["group": g.name]))
                         }
-                    } header: { Text(t("ios.settings.groups", "Groups")) } footer: {
+                    } header: { SectionHead(t("ios.settings.groups", "Groups")) } footer: {
                         Text(t("ios.settings.people.groups_footer", "A group''s apps come on top of their own."))
                     }
                 }
@@ -375,7 +362,7 @@ struct PersonSheet: View {
                     }
                 }
                 if !events.isEmpty {
-                    Section(t("ios.settings.profile.recent", "Recent activity")) {
+                    Section(head: t("ios.settings.profile.recent", "Recent activity")) {
                         ForEach(events) { e in EventRow(event: e, names: [person.sub: person.name.split(separator: " ").first.map(String.init) ?? person.name], unknown: t("ios.settings.people.an_admin", "An admin")) }
                     }
                 }

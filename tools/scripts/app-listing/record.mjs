@@ -85,6 +85,11 @@ try {
     }
     await ctx.close();
   }
+  // the app's logo as the phones get it from a server (`/api/apps`' `mark`): a PNG of the manifest's icon
+  const logo = await browser.newPage({ viewport: { width: 192, height: 192 } });
+  const svg = readFileSync(join(ext, "icon.svg")).toString("base64");
+  await logo.setContent(`<style>body{margin:0}img{display:block;width:192px;height:192px}</style><img src="data:image/svg+xml;base64,${svg}">`);
+  const mark = (await logo.screenshot({ omitBackground: true })).toString("base64");
   await browser.close();
 
   if (!existsSync(file)) throw new Error("nothing was recorded: did the screens load? (the preview's output)\n" + preview.output().slice(-2000));
@@ -93,6 +98,7 @@ try {
   if (missing.length) throw new Error(`not answered: ${missing.join(", ")} (the extension's log)\n${server.output().slice(-2000)}`);
   rec.timeZone = TIME_ZONE;
   rec.locale = LOCALE;
+  rec.app.mark = mark;
   rec.person = { sub: "owner", name: "Alice Martin", username: "alice" }; // who the pictures show signed in (fictional)
   rec.shots = listing.screenshots.map((s, i) => ({ n: i + 1, platform: s.platform, screen: s.screen }));
   writeFileSync(file, JSON.stringify(rec) + "\n");

@@ -86,7 +86,7 @@ const config = () => ({
   live: manifest.ui.live,
   // it posts notifications: the frame's Notifications place, read from its /api/notifications relay
   notifications: manifest.notifications ? true : undefined,
-  app: { id: manifest.id, name: manifest.name ?? manifest.id, color: manifest.launcher?.color ?? "#1068F0", languages: manifest.languages },
+  app: { id: manifest.id, name: manifest.name ?? manifest.id, color: manifest.launcher?.color ?? "#8FA9CC", languages: manifest.languages },
   // a replay shows the recording's person (the listing's pictures: a fictional one)
   person: (replayFrom && recording.person) || { sub: "owner", name: "Preview Author", username: "preview" },
 });

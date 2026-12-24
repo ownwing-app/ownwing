@@ -21,7 +21,7 @@ struct FolderBreadcrumb: View {
                     if i > 0 {
                         Image(systemName: "chevron.forward")
                             .font(.caption2.weight(.bold))
-                            .foregroundStyle(PhotosTokens.ink3)
+                            .foregroundStyle(Palette.label2)
                             .accessibilityHidden(true)
                     }
                     if s.isCurrent { here(s) } else { link(s) }
@@ -58,11 +58,11 @@ struct FolderBreadcrumb: View {
 
     func here(_ s: FolderPath.Segment) -> some View {
         HStack(spacing: 5) {
-            Image(systemName: "folder.fill").foregroundStyle(style.accent.text)
+            Image(systemName: "folder.fill").foregroundStyle(style.room.text)
             Text(s.name).lineLimit(1)
         }
         .fontWeight(.semibold)
-        .foregroundStyle(PhotosTokens.ink)
+        .foregroundStyle(Palette.label)
         .padding(.horizontal, 6)
         .frame(minHeight: 36)
         .accessibilityElement(children: .ignore)
@@ -75,10 +75,10 @@ private struct CrumbStyle: ButtonStyle {
     @Environment(\.photos) private var style
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .foregroundStyle(configuration.isPressed ? PhotosTokens.ink : PhotosTokens.ink2)
+            .foregroundStyle(configuration.isPressed ? Palette.label : Brand.ink2)
             .padding(.horizontal, 6)
             .frame(minHeight: 36)
-            .background(configuration.isPressed ? PhotosTokens.surface2 : .clear, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .background(configuration.isPressed ? Palette.card2 : .clear, in: RoundedRectangle(cornerRadius: 10))
             .contentShape(Rectangle().inset(by: -4))
             .scaleEffect(configuration.isPressed ? 0.96 : 1)
             .animation(style.spring, value: configuration.isPressed)

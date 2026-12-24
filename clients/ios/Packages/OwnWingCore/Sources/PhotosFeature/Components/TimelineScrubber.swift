@@ -28,10 +28,10 @@ struct TimelineScrubber: View {
                     HStack(spacing: 10) {
                         if dragging, let label {
                             Text(label)
-                                .font(.system(size: 15, weight: .semibold)).monospacedDigit()
-                                .foregroundStyle(PhotosTokens.ink)
+                                .typeface(.label).monospacedDigit()
+                                .foregroundStyle(Brand.onBar)
                                 .padding(.horizontal, 14).frame(height: 36)
-                                .glassEffect(.regular, in: Capsule())
+                                .background(Brand.bar, in: Capsule())
                                 .transition(.opacity.combined(with: .scale(scale: 0.9, anchor: .trailing)))
                                 .contentTransition(.numericText())
                         }
@@ -66,10 +66,10 @@ struct TimelineScrubber: View {
             Image(systemName: "chevron.up").font(.system(size: 9, weight: .bold))
             Image(systemName: "chevron.down").font(.system(size: 9, weight: .bold))
         }
-        .foregroundStyle(dragging ? style.accent.ink : PhotosTokens.ink2)
+        .foregroundStyle(dragging ? style.room.on : Brand.ink2)
         .frame(width: 30, height: 44)
-        .background(dragging ? AnyShapeStyle(style.accent.accent) : AnyShapeStyle(.regularMaterial), in: Capsule())
-        .shadow(color: .black.opacity(0.18), radius: 6, y: 2)
+        .background(dragging ? style.room.paint : Brand.surface, in: Capsule())
+        .overlay(Capsule().strokeBorder(Brand.line, lineWidth: dragging ? 0 : 1))
         .padding(.trailing, 6)
         .scaleEffect(dragging ? 1.08 : 1)
     }

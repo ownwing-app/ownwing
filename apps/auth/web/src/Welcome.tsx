@@ -42,7 +42,7 @@ export function Welcome() {
   if (offer) return <OfferPasskey onDone={() => setLeaving(true)} />;
   if (!info) {
     if (!error) return <Loading />;
-    return <ErrorView symbol="link" title={t("welcome.broken", "This link doesn't work")} text={error} action={{ label: t("welcome.to_signin", "Go to sign-in"), href: "/signin" }} />;
+    return <ErrorView title={t("welcome.broken", "This link doesn't work")} text={error} action={{ label: t("welcome.to_signin", "Go to sign-in"), href: "/signin" }} />;
   }
   const first = info.user.name.split(" ")[0];
   const invite = info.purpose === "invite";
@@ -56,21 +56,21 @@ export function Welcome() {
         <p className="body">{invite ? t("welcome.lede.invite", "You have an OwnWing account. Choose a passcode to sign in with.") : t("welcome.lede.reset", "Choose a new passcode for your OwnWing account.")}</p>
       </header>
       <form className="brand-card" onSubmit={choose}>
-        <div className="field">
+        <div className="form-field">
           <span className="label">{t("welcome.username", "Your username")}</span>
           <div className="input"><span className="prefix">@</span><input value={info.user.username} readOnly autoComplete="username" name="username" aria-label={t("welcome.username", "Your username")} /></div>
           <span className="hint">{t("welcome.username.hint", "You'll type it with your passcode, on a new device.")}</span>
         </div>
-        <div className="field">
+        <div className="form-field">
           <label htmlFor="new">{invite ? t("signin.passcode", "Passcode") : t("welcome.new_passcode", "New passcode")}</label>
           <div className="input"><input id="new" type="password" autoComplete="new-password" value={passcode} onChange={(e) => setPasscode(e.target.value)} autoFocus required minLength={8} /></div>
           <span className="hint">{t("passcode.hint", "At least 8 characters. A short sentence is easy to remember.")}</span>
         </div>
-        <div className="field">
+        <div className="form-field">
           <label htmlFor="again">{t("passcode.again", "Passcode again")}</label>
           <div className="input"><input id="again" type="password" autoComplete="new-password" value={again} onChange={(e) => setAgain(e.target.value)} required /></div>
         </div>
-        <button className="btn primary block" disabled={busy || passcode.length < 8 || !again}>{busy ? <Spinner onAccent label={t("welcome.saving", "Saving")} /> : invite ? t("welcome.create", "Create my account") : t("welcome.save", "Save my passcode")}</button>
+        <button className="btn primary wide" disabled={busy || passcode.length < 8 || !again}>{busy ? <Spinner label={t("welcome.saving", "Saving")} /> : invite ? t("welcome.create", "Create my account") : t("welcome.save", "Save my passcode")}</button>
         {error && <p className="message error" role="alert">{error}</p>}
       </form>
     </BrandPage>

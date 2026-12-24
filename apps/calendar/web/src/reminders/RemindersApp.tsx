@@ -1,7 +1,8 @@
-// Reminders: the smart lists (Today, Scheduled, Flagged, Completed, All) as tiles, your lists, the
-// family's and those shared with you; a list as rows with a round completion button, the title edited
-// in place, a new one added at the bottom (Enter adds the next); the details beside it (a sheet on
-// phones). Paths: /today … /all, /list/<owner>/<slug>, /lists (the phone's home), /settings, /search.
+// Reminders: the smart lists (Today, Scheduled, Flagged, All, Completed), your lists, the family's and
+// those shared with you; a list as To do and Done, each row with a round completion button and the title
+// edited in place, a new one added under To do (Enter adds the next); Today's progress as joined pieces on
+// the paint; the details beside it (a sheet on phones). Paths: /today … /all, /list/<owner>/<slug>,
+// /lists (the phone's), /settings, /search.
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { DateField, Select, TimeField } from "../controls";
 import { api, type Calendar, type Me, type Person, type Reminder, type Smart } from "../api";
@@ -9,26 +10,27 @@ import { useData } from "../data";
 import { CalendarMenuItems, groupsOf } from "../calendar/Sidebar";
 import { useCalendars } from "../calendar/events";
 import { mediumDay, number, startOfDay, toDate, ymd } from "../format";
-import { ArchiveCheck, Bell, Calendar as CalIcon, CaretRight, Checklist, Flag, Info, Inbox, Link, Plus, Repeat, Star, Sun, Trash, Users, X } from "../icons";
+import { Calendar as CalIcon, CalendarDate, CaretRight, Check, Checklist, Flag, Info, Link, Plus, Repeat, Star, Trash, Users, X } from "../icons";
 import { t } from "../i18n";
 import { toggleSidebar } from "../look";
 import { canEdit, listIcon, newCalendar } from "../manage";
 import { fromRepeat, RepeatEditor, toRrule } from "../repeat";
 import { link, navigate, useLocation } from "../router";
-import { NotificationsPage, useNotifier, useUnread } from "../notifications";
+import { NotificationsPage, useNotifier } from "../notifications";
 import { appName, initials, MoreButton, PageHead, Shell, SideNav, type Place } from "../shell";
-import { dialogOpen, setTitle } from "../ui";
+import { dialogOpen, Empty, setTitle } from "../ui";
 import { SearchPage, SettingsPage } from "../pages";
+import { Steps } from "./Steps";
 import { create, dueLabel, dueValue, ordered, overdue, priorityMarks, remove, reorder, selected, setCompleted, todayYmd, update, useCounts, useReminders, type Source } from "./data";
 
-const SMART: Smart[] = ["today", "scheduled", "flagged", "completed", "all"];
+const SMART: Smart[] = ["today", "scheduled", "flagged", "all", "completed"];
 const smartInfo = (s: Smart) =>
   ({
-    today: { label: t("reminders.smart.today", "Today"), icon: Sun, color: "#0a84ff" },
-    scheduled: { label: t("reminders.smart.scheduled", "Scheduled"), icon: CalIcon, color: "#ff3b30" },
-    flagged: { label: t("reminders.smart.flagged", "Flagged"), icon: Flag, color: "#ff9500" },
-    completed: { label: t("reminders.smart.completed", "Completed"), icon: ArchiveCheck, color: "#8e8e93" },
-    all: { label: t("reminders.smart.all", "All"), icon: Inbox, color: "#3a3a3c" },
+    today: { label: t("reminders.smart.today", "Today"), icon: CalendarDate },
+    scheduled: { label: t("reminders.smart.scheduled", "Scheduled"), icon: CalIcon },
+    flagged: { label: t("reminders.smart.flagged", "Flagged"), icon: Flag },
+    all: { label: t("reminders.smart.all", "All"), icon: Checklist },
+    completed: { label: t("reminders.smart.completed", "Completed"), icon: Check },
   })[s];
 
 const wide = () => matchMedia("(min-width: 768px)").matches;
@@ -42,11 +44,10 @@ export function RemindersApp({ me }: { me: Me }) {
   const defaultList = lists.find((c) => c.role === "owner" && !c.family) ?? lists.find(canEdit);
   useKeys();
 
-  const smartPlaces: Place[] = SMART.map((s) => ({ path: `/${s}`, label: smartInfo(s).label, icon: smartInfo(s).icon, count: s === "completed" ? undefined : counts?.[s], match: s === "today" ? (p) => p === "/today" || (p === "/" && wide()) : undefined }));
+  const smartPlaces: Place[] = SMART.map((s) => ({ path: `/${s}`, label: smartInfo(s).label, icon: smartInfo(s).icon, count: s === "completed" ? undefined : counts?.[s], match: s === "today" ? (p) => p === "/today" || p === "/" : undefined }));
   useNotifier("reminders");
-  const unread = useUnread();
-  const notifPlace: Place = { path: "/notifications", label: t("calendar.notify.title", "Notifications"), icon: Bell, count: unread };
-  const tabs: Place[] = [{ path: "/lists", label: t("reminders.place.lists", "Lists"), icon: Checklist, match: (p) => p === "/lists" || p.startsWith("/list/") || (p === "/" && !wide()) }, ...smartPlaces.slice(0, 3), smartPlaces[4]!];
+  // the phone's bar: three smart lists and Lists, which holds the rest
+  const tabs: Place[] = [...smartPlaces.slice(0, 3), { path: "/lists", label: t("reminders.place.lists", "Lists"), icon: Checklist, match: (p) => p === "/lists" || p.startsWith("/list/") || p === "/all" || p === "/completed" }];
 
   let page: React.ReactNode;
   const smart = SMART.find((s) => route === `/${s}`);
@@ -55,7 +56,7 @@ export function RemindersApp({ me }: { me: Me }) {
     const id = decodeURIComponent(route.slice(6));
     page = <ListPage key={id} source={{ list: id }} lists={lists} defaultList={defaultList} />;
   } else if (route.startsWith("/reminder/")) page = <ReminderLink id={decodeURIComponent(route.slice(10))} />;
-  else if (route === "/lists" || (route === "/" && !wide())) page = <ListsHome cals={cals} />;
+  else if (route === "/lists") page = <ListsHome cals={cals} />;
   else if (route === "/notifications") page = <NotificationsPage app="reminders" />;
   else if (route === "/settings") page = <SettingsPage me={me} />;
   else if (route === "/search") page = <SearchPage />;
@@ -84,17 +85,14 @@ export function RemindersApp({ me }: { me: Me }) {
         [["⌘", "\\"], t("calendar.keys.sidebar", "Show or hide the sidebar")],
         [["?"], t("calendar.keys.help", "Keyboard shortcuts")],
       ]}
-      side={(shown) =>
-        shown ? (
-          <div className="side-extras">
-            <SmartTiles />
-            <SideNav places={[notifPlace]} label={t("calendar.shell.places", "Places")} shown />
+      side={(shown) => (
+        <>
+          <SideNav places={smartPlaces} label={t("reminders.smart.label", "Smart lists")} shown={shown} />
+          <div className="side-extras" inert={!shown}>
             <ListGroups cals={cals} />
           </div>
-        ) : (
-          <SideNav places={[...smartPlaces, notifPlace]} label={t("reminders.smart.label", "Smart lists")} shown={false} />
-        )
-      }
+        </>
+      )}
     >
       {page}
       <DetailsPane lists={lists} me={me} />
@@ -102,72 +100,85 @@ export function RemindersApp({ me }: { me: Me }) {
   );
 }
 
-function SmartTiles() {
+/** The lists by group: in the sidebar as places, on the phone's page as rows with the list's colour. */
+function ListGroups({ cals, page = false }: { cals: Calendar[]; page?: boolean }) {
   const { data: counts } = useCounts();
   const path = useLocation().split("?")[0];
-  return (
-    <nav className="smart-tiles" aria-label={t("reminders.smart.label", "Smart lists")}>
-      {SMART.map((s) => {
-        const info = smartInfo(s);
-        const on = path === `/${s}` || (s === "today" && path === "/" && wide());
-        return (
-          <a key={s} href={`/${s}`} className="smart-tile panel" data-active={on || undefined} onClick={(e) => link(e, `/${s}`)} style={{ "--c": info.color } as CSSProperties} aria-current={on ? "page" : undefined}>
-            <span className="smart-icon">
-              <info.icon size={17} weight="fill" />
-            </span>
-            <span className="smart-count figures">{s === "completed" ? "" : number(counts?.[s] ?? 0)}</span>
-            <span className="smart-label">{info.label}</span>
-          </a>
-        );
-      })}
-    </nav>
+  const newList = (
+    <button type="button" className={page ? "row" : "side-item"} onClick={() => newCalendar("reminders")}>
+      {page ? (
+        <span className="icon-chip">
+          <Plus size={18} />
+        </span>
+      ) : (
+        <Plus size={20} />
+      )}
+      <span className={page ? "text" : "side-label"}>{t("reminders.manage.new", "New list")}</span>
+    </button>
   );
-}
-
-function ListGroups({ cals }: { cals: Calendar[] }) {
-  const { data: counts } = useCounts();
-  const path = useLocation().split("?")[0];
   return (
     <div className="rem-groups">
       {groupsOf(cals, "reminders").map((g) =>
         g.list.length === 0 && g.id !== "mine" ? null : (
-          <section key={g.id} className="cal-group">
-            <div className="cal-group-head">
-              <h3>{g.title}</h3>
-            </div>
-            <ul className="list-rows panel">
+          <section key={g.id} className={page ? "group" : undefined}>
+            <h3 className={page ? "group-head" : "side-title"}>{g.title}</h3>
+            <ul className={page ? "cells" : "rem-lists"}>
               {g.list.map((c) => {
                 const I = listIcon(c.icon);
                 const href = `/list/${c.id}`;
+                const count = number(counts?.lists[c.id] ?? c.count);
                 return (
-                  <li key={c.id}>
-                    <a href={href} className="list-row" data-active={path === href || undefined} onClick={(e) => link(e, href)}>
-                      <span className="list-icon" style={{ background: c.color }}>
-                        <I size={15} />
-                      </span>
-                      <span className="list-name">{c.name}</span>
-                      <span className="list-count figures">{number(counts?.lists[c.id] ?? c.count)}</span>
-                    </a>
+                  <li key={c.id} className={page ? "with-chip" : undefined}>
+                    {page ? (
+                      <a href={href} className="row" onClick={(e) => link(e, href)} style={{ "--c": c.color } as CSSProperties}>
+                        <span className="icon-chip list-chip">
+                          <I size={18} />
+                        </span>
+                        <span className="text">{c.name}</span>
+                        <span className="value figures">{count}</span>
+                      </a>
+                    ) : (
+                      <a href={href} className="side-item" data-active={path === href} aria-current={path === href ? "page" : undefined} onClick={(e) => link(e, href)}>
+                        <I size={20} weight={path === href ? "fill" : "regular"} />
+                        <span className="side-label">{c.name}</span>
+                        <span className="side-count figures">{count}</span>
+                      </a>
+                    )}
                   </li>
                 );
               })}
+              {g.id === "mine" && <li className={page ? "with-chip" : undefined}>{newList}</li>}
             </ul>
           </section>
         ),
       )}
-      <button type="button" className="add-list" onClick={() => newCalendar("reminders")}>
-        <Plus size={16} /> {t("reminders.manage.new", "New list")}
-      </button>
     </div>
   );
 }
 
-/** The phone's home: the tiles and the lists. */
+/** The phone's place for everything that isn't a tab: the smart lists and your lists. */
 function ListsHome({ cals }: { cals: Calendar[] }) {
+  const { data: counts } = useCounts();
   return (
     <div className="page lists-home">
-      <SmartTiles />
-      <ListGroups cals={cals} />
+      <PageHead title={t("reminders.place.lists", "Lists")} />
+      <ul className="cells">
+        {SMART.map((s) => {
+          const info = smartInfo(s);
+          return (
+            <li key={s} className="with-chip">
+              <a href={`/${s}`} className="row" onClick={(e) => link(e, `/${s}`)}>
+                <span className="icon-chip">
+                  <info.icon size={18} />
+                </span>
+                <span className="text">{info.label}</span>
+                {s !== "completed" && <span className="value figures">{number(counts?.[s] ?? 0)}</span>}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+      <ListGroups cals={cals} page />
     </div>
   );
 }
@@ -189,18 +200,22 @@ function ReminderLink({ id }: { id: string }) {
 
 function ListPage({ source, lists, defaultList }: { source: Source; lists: Calendar[]; defaultList?: Calendar }) {
   const { data, error } = useReminders(source);
-  const [showDone, setShowDone] = useState("smart" in source && source.smart === "completed");
+  const smart = "smart" in source ? source.smart : null;
+  // Today's progress counts what was completed today, which the Today list itself no longer holds
+  const completed = useData<Reminder[]>(smart === "today" ? "reminders:smart:completed" : null, () => api.reminders({ smart: "completed" })).data;
+  const [showDone, setShowDone] = useState(smart === "today" || smart === "completed");
   const [linger, setLinger] = useState<Set<string>>(new Set());
   const list = "list" in source ? lists.find((c) => c.id === source.list) : undefined;
-  const smart = "smart" in source ? source.smart : null;
   const info = smart ? smartInfo(smart) : null;
   const title = list?.name ?? info?.label ?? "";
-  const color = list?.color ?? info?.color;
   useEffect(() => setTitle(t("calendar.title.page", "{what} · {app}", { what: title, app: appName("reminders") })), [title]);
 
-  const all = data ?? [];
-  const visible = all.filter((r) => showDone || !r.completed || linger.has(r.id));
-  const doneCount = all.filter((r) => r.completed).length;
+  const midnight = startOfDay(new Date()).getTime();
+  const shown = data ?? [];
+  const all = smart === "today" ? [...shown, ...(completed ?? []).filter((c) => (c.completedAt ?? 0) >= midnight && !shown.some((r) => r.id === c.id))] : shown;
+  // one just ticked stays where it was for a moment
+  const todo = all.filter((r) => !r.completed || linger.has(r.id));
+  const done = all.filter((r) => r.completed && !linger.has(r.id));
   const writable = list ? canEdit(list) : true;
   // where a reminder added here goes, and what it starts with
   const target = list && canEdit(list) ? list : defaultList;
@@ -251,90 +266,112 @@ function ListPage({ source, lists, defaultList }: { source: Source; lists: Calen
     requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-grip="${CSS.escape(id)}"]`)?.focus());
   };
 
-  // smart lists are grouped: by list, or (Scheduled) by day
-  const groups: { key: string; title: string; color?: string; items: Reminder[] }[] = [];
-  if (!smart) groups.push({ key: "all", title: "", items: visible });
-  else if (smart === "scheduled") {
+  // To do is grouped by day (Scheduled) or by list (All), else it is one group
+  const groups: { key: string; title: string; items: Reminder[] }[] = [];
+  if (smart === "scheduled") {
     const byDay = new Map<string, Reminder[]>();
-    for (const r of [...visible].sort((a, b) => (a.due ?? "").localeCompare(b.due ?? ""))) {
+    for (const r of [...todo].sort((a, b) => (a.due ?? "").localeCompare(b.due ?? ""))) {
       const k = r.due ? ymd(startOfDay(toDate(r.due))) : "";
       byDay.set(k, [...(byDay.get(k) ?? []), r]);
     }
     for (const [k, items] of byDay) groups.push({ key: k, title: k ? mediumDay(toDate(k)) : "", items });
-  } else {
+  } else if (smart === "all") {
     for (const l of lists) {
-      const items = visible.filter((r) => r.list === l.id);
-      if (items.length) groups.push({ key: l.id, title: l.name, color: l.color, items });
+      const items = todo.filter((r) => r.list === l.id);
+      if (items.length) groups.push({ key: l.id, title: l.name, items });
     }
     const known = new Set(lists.map((l) => l.id));
-    const rest = visible.filter((r) => !known.has(r.list));
+    const rest = todo.filter((r) => !known.has(r.list));
     if (rest.length) groups.push({ key: "rest", title: "", items: rest });
-  }
+  } else if (todo.length) groups.push({ key: "todo", title: t("reminders.list.todo", "To do"), items: todo });
 
+  const row = (items: Reminder[]) =>
+    ordered(items).map(({ r, depth }) => (
+      <Row
+        key={r.id}
+        r={r}
+        depth={depth}
+        grip={
+          reorderable && depth === 0 && !r.completed
+            ? {
+                mark: drag?.over === r.id && drag.id !== r.id ? (drag.after ? "after" : "before") : undefined,
+                dragging: drag?.id === r.id,
+                start: () => setDrag({ id: r.id, over: r.id, after: false }),
+                end: () => setDrag(null),
+                over: (after) => setDrag((d) => (d && (d.over !== r.id || d.after !== after) ? { ...d, over: r.id, after } : d)),
+                drop: () => {
+                  if (drag && drag.id !== r.id) moveBlock(items, drag.id, { id: r.id, after: drag.after });
+                  setDrag(null);
+                },
+                key: (dir) => step(items, r.id, dir),
+              }
+            : undefined
+        }
+        where={smart && smart !== "all" ? lists.find((l) => l.id === r.list)?.name : undefined}
+        onToggle={() => toggle(r)}
+        readonly={!canEdit(lists.find((l) => l.id === r.list) ?? ({ readonly: false, role: "owner" } as Calendar))}
+      />
+    ));
+
+  const progress = smart === "today" && all.length > 0;
+  const figures = { done: done.length, total: all.length };
+  const progressText = t("reminders.list.progress", "{done} of {total} done", figures);
+  const finished = progress && !todo.length;
   return (
-    <div className="page rem-page" style={{ "--c": color } as CSSProperties}>
+    <div className="page rem-page">
       <PageHead
         title={title}
-        sub={t("reminders.list.open_count", "{n, plural, =0 {Nothing to do} one {# reminder} other {# reminders}}", { n: all.filter((r) => !r.completed).length })}
+        sub={
+          progress ? (
+            <>
+              <span>{progressText}</span>
+              <Steps done={figures.done} total={figures.total} label={progressText} />
+            </>
+          ) : smart === "completed" ? undefined : (
+            t("reminders.list.open_count", "{n, plural, =0 {Nothing to do} one {# reminder} other {# reminders}}", { n: all.filter((r) => !r.completed).length })
+          )
+        }
         tools={
-          <>
-            {smart !== "completed" && doneCount > 0 && (
-              <button type="button" className="tool-pill pill panel" onClick={() => setShowDone(!showDone)} aria-pressed={showDone}>
-                {showDone ? t("reminders.list.hide_completed", "Hide completed") : t("reminders.list.show_completed", "Show completed ({n})", { n: doneCount })}
-              </button>
-            )}
-            {list && (
-              <MoreButton>
-                <CalendarMenuItems c={list} />
-              </MoreButton>
-            )}
-          </>
+          list && (
+            <MoreButton>
+              <CalendarMenuItems c={list} />
+            </MoreButton>
+          )
         }
       />
       {error && <p className="muted">{error.message}</p>}
-      {!data && !error && <div className="skeleton-list">{[0, 1, 2].map((i) => <div key={i} className="sk-row"><div className="sk-glyph" style={{ borderRadius: "50%", width: 22, height: 22 }} /><div className="sk-line" style={{ width: `${40 + i * 12}%` }} /></div>)}</div>}
+      {!data && !error && <div className="skeleton-list">{[0, 1, 2].map((i) => <div key={i} className="sk-row"><div className="sk-glyph" style={{ borderRadius: "50%", width: 26, height: 26 }} /><div className="sk-line" style={{ width: `${40 + i * 12}%` }} /></div>)}</div>}
       {data && (
-        <div className="rem-groups-page">
+        <div className="rem-column">
+          {finished && (
+            <Empty bird="owen-cheer" title={t("reminders.done.title", "That’s today done")} text={t("reminders.done.text", "{done} of {total}. Nothing left until tomorrow.", figures)}>
+              <button type="button" className="btn primary" onClick={() => navigate("/scheduled")}>
+                {t("reminders.done.tomorrow", "See tomorrow")}
+              </button>
+            </Empty>
+          )}
           {groups.map((g) => (
-            <section key={g.key} className="rem-section">
-              {g.title && (
-                <h2 className="rem-section-title" style={g.color ? { color: g.color } : undefined}>
-                  {g.title}
-                </h2>
-              )}
-              <ul className="rem-list">
-                {ordered(g.items).map(({ r, depth }) => (
-                  <Row
-                    key={r.id}
-                    r={r}
-                    depth={depth}
-                    grip={
-                      reorderable && depth === 0
-                        ? {
-                            mark: drag?.over === r.id && drag.id !== r.id ? (drag.after ? "after" : "before") : undefined,
-                            dragging: drag?.id === r.id,
-                            start: () => setDrag({ id: r.id, over: r.id, after: false }),
-                            end: () => setDrag(null),
-                            over: (after) => setDrag((d) => (d && (d.over !== r.id || d.after !== after) ? { ...d, over: r.id, after } : d)),
-                            drop: () => {
-                              if (drag && drag.id !== r.id) moveBlock(g.items, drag.id, { id: r.id, after: drag.after });
-                              setDrag(null);
-                            },
-                            key: (dir) => step(g.items, r.id, dir),
-                          }
-                        : undefined
-                    }
-                    color={lists.find((l) => l.id === r.list)?.color ?? color ?? "#0a84ff"} onToggle={() => toggle(r)} readonly={!canEdit(lists.find((l) => l.id === r.list) ?? ({ readonly: false, role: "owner" } as Calendar))} />
-                ))}
-              </ul>
+            <section key={g.key} className="group">
+              {g.title && <h2 className="group-head">{g.title}</h2>}
+              <ul className="rem-list">{row(g.items)}</ul>
             </section>
           ))}
-          {visible.length === 0 && !canAdd && (
-            <div className="empty">
-              <strong>{smart === "completed" ? t("reminders.empty.completed", "Nothing completed yet") : t("reminders.empty.title", "All done")}</strong>
-            </div>
+          {canAdd && target && <AddRow list={target} defaults={defaults} />}
+          {smart === "completed" && !done.length && <Empty title={t("reminders.empty.completed", "Nothing completed yet")} />}
+          {!canAdd && smart !== "completed" && !all.length && <Empty title={t("reminders.empty.title", "All done")} />}
+          {done.length > 0 && (
+            <section className="group">
+              {smart !== "completed" && (
+                <div className="rem-done-head">
+                  <h2 className="group-head">{t("reminders.list.done", "Done")}</h2>
+                  <button type="button" className="rem-toggle" onClick={() => setShowDone(!showDone)} aria-expanded={showDone}>
+                    {showDone ? t("reminders.list.hide_completed", "Hide completed") : t("reminders.list.show_completed", "Show completed ({n})", { n: done.length })}
+                  </button>
+                </div>
+              )}
+              {showDone && <ul className="rem-list">{row(done)}</ul>}
+            </section>
           )}
-          {canAdd && target && <AddRow list={target} defaults={defaults} color={color ?? target.color} />}
         </div>
       )}
     </div>
@@ -344,7 +381,7 @@ function ListPage({ source, lists, defaultList }: { source: Source; lists: Calen
 /** What a list's row needs to be dragged (or moved with the arrow keys) and dropped on. */
 type Grip = { mark?: "before" | "after"; dragging: boolean; start: () => void; end: () => void; over: (after: boolean) => void; drop: () => void; key: (dir: -1 | 1) => void };
 
-function Row({ r, depth, color, onToggle, readonly, grip }: { r: Reminder; depth: number; color: string; onToggle: () => void; readonly: boolean; grip?: Grip }) {
+function Row({ r, depth, where, onToggle, readonly, grip }: { r: Reminder; depth: number; where?: string; onToggle: () => void; readonly: boolean; grip?: Grip }) {
   const [title, setTitleText] = useState(r.title);
   const [seen, setSeen] = useState(r.title);
   if (seen !== r.title) {
@@ -365,7 +402,6 @@ function Row({ r, depth, color, onToggle, readonly, grip }: { r: Reminder; depth
       data-selected={sel?.id === r.id || undefined}
       data-drop={grip?.mark}
       data-dragging={grip?.dragging || undefined}
-      style={{ "--c": color } as CSSProperties}
       onDragOver={
         grip
           ? (e) => {
@@ -400,7 +436,9 @@ function Row({ r, depth, color, onToggle, readonly, grip }: { r: Reminder; depth
           }}
         />
       )}
-      <button type="button" className="rem-check" aria-pressed={r.completed} onClick={onToggle} disabled={readonly} aria-label={r.completed ? t("reminders.row.uncomplete", "Mark “{title}” as not done", { title: r.title }) : t("reminders.row.complete", "Complete “{title}”", { title: r.title })} />
+      <button type="button" className="rem-check" aria-pressed={r.completed} onClick={onToggle} disabled={readonly} aria-label={r.completed ? t("reminders.row.uncomplete", "Mark “{title}” as not done", { title: r.title }) : t("reminders.row.complete", "Complete “{title}”", { title: r.title })}>
+        <Check size={15} weight="bold" />
+      </button>
       <div className="rem-main">
         <input
           className="rem-title"
@@ -417,7 +455,7 @@ function Row({ r, depth, color, onToggle, readonly, grip }: { r: Reminder; depth
           }}
           aria-label={t("reminders.row.title", "Title")}
         />
-        {(r.notes || r.due || r.rrule || r.url) && (
+        {(r.notes || r.due || r.rrule || where) && (
           <div className="rem-meta">
             {r.due && (
               <span className="rem-due figures" data-overdue={overdue(r) || undefined}>
@@ -425,12 +463,13 @@ function Row({ r, depth, color, onToggle, readonly, grip }: { r: Reminder; depth
               </span>
             )}
             {r.rrule && <Repeat size={13} aria-label={t("reminders.row.repeats", "Repeats")} />}
+            {where && <span className="rem-where">{where}</span>}
             {r.notes && <span className="rem-notes">{r.notes}</span>}
           </div>
         )}
       </div>
       {r.priority > 0 && <span className="rem-priority" aria-label={t("reminders.priority.label", "Priority")}>{priorityMarks(r.priority)}</span>}
-      {r.flagged && <Flag size={15} weight="fill" className="rem-flag" aria-label={t("reminders.smart.flagged", "Flagged")} />}
+      {r.flagged && <Flag size={19} weight="fill" className="rem-flag" aria-label={t("reminders.smart.flagged", "Flagged")} />}
       {r.assignee && (
         <span className="avatar tiny" title={r.assignee.name}>
           {initials(r.assignee)}
@@ -443,7 +482,7 @@ function Row({ r, depth, color, onToggle, readonly, grip }: { r: Reminder; depth
   );
 }
 
-function AddRow({ list, defaults, color }: { list: Calendar; defaults: Partial<Reminder>; color: string }) {
+function AddRow({ list, defaults }: { list: Calendar; defaults: Partial<Reminder> }) {
   const [title, setTitleText] = useState("");
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
@@ -462,7 +501,7 @@ function AddRow({ list, defaults, color }: { list: Calendar; defaults: Partial<R
     input.current?.focus();
   };
   return (
-    <div className="rem add" style={{ "--c": color } as CSSProperties}>
+    <div className="rem add">
       <span className="rem-check ghost" aria-hidden>
         <Plus size={14} />
       </span>
@@ -499,7 +538,7 @@ function DetailsPane({ lists, me }: { lists: Calendar[]; me: Me }) {
   return (
     <>
       <div className="details-scrim" onClick={() => selected.set(null)} />
-      <aside className="details panel rem-details" aria-label={t("reminders.details.title", "Details")}>
+      <aside className="details" aria-label={t("reminders.details.title", "Details")}>
         <div className="details-head">
           <strong>{t("reminders.details.title", "Details")}</strong>
           <button type="button" className="icon-btn" onClick={() => selected.set(null)} aria-label={t("calendar.shell.close", "Close")}>
@@ -637,12 +676,12 @@ function Details({ r, lists, me }: { r: Reminder; lists: Calendar[]; me: Me }) {
       )}
 
       {!readonly && (
-        <button type="button" className="btn pill danger-soft wide" onClick={() => void remove(r)}>
+        <button type="button" className="btn danger wide" onClick={() => void remove(r)}>
           <Trash size={16} /> {t("reminders.details.delete", "Delete reminder")}
         </button>
       )}
       <p className="details-foot muted">
-        <CaretRight size={12} className="flip" /> {list?.name}
+        <CaretRight size={12} /> {list?.name}
       </p>
     </div>
   );

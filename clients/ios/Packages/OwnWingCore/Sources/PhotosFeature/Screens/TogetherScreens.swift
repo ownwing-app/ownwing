@@ -31,13 +31,13 @@ struct SharedAlbumsSection: View {
         if model.sharing {
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
-                    Text(t("ios.photos.shared.title", "Shared albums")).font(.system(size: 20, weight: .semibold)).foregroundStyle(PhotosTokens.ink)
+                    Text(t("ios.photos.shared.title", "Shared albums")).typeface(.heading).foregroundStyle(Palette.label)
                     Spacer()
                     Button { naming = true } label: { Label(t("ios.photos.shared.new", "New shared album"), systemImage: "plus") }.buttonStyle(.photos(.secondary, compact: true))
                 }
                 .padding(.horizontal, Metrics.gutter)
                 if let list = albums {
-                    if list.isEmpty { PhotosEmpty(text: t("ios.photos.shared.empty", "No shared albums yet. Make one and invite people from your home, or the whole family."), symbol: "person.2") }
+                    if list.isEmpty { PhotosEmpty(text: t("ios.photos.shared.empty", "No shared albums yet. Make one and invite people from your home, or the whole family.")) }
                     LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 16) {
                         ForEach(list) { a in
                             NavigationLink(value: PhotosRoute.sharedAlbum(a)) { card(a) }.buttonStyle(.plain)
@@ -68,12 +68,12 @@ struct SharedAlbumsSection: View {
             Color.clear
                 .aspectRatio(1, contentMode: .fit)
                 .overlay {
-                    if let key = a.cover { RemoteImage(model.url(PhotosAPI.Paths.sharedThumb(a.id, key, .large)), headers: model.headers, maxPixel: 600, placeholder: Color(hex: a.color ?? 0x999999)) } else { PhotosTokens.tileEmpty }
+                    if let key = a.cover { RemoteImage(model.url(PhotosAPI.Paths.sharedThumb(a.id, key, .large)), headers: model.headers, maxPixel: 600, placeholder: Color(hex: a.color ?? 0x999999)) } else { Brand.well }
                 }
-                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-            Text(a.name).font(.system(size: 15, weight: .semibold)).foregroundStyle(PhotosTokens.ink).lineLimit(1)
+                .clipShape(RoundedRectangle(cornerRadius: Metrics.cardRadius))
+            Text(a.name).typeface(.label).foregroundStyle(Palette.label).lineLimit(1)
             Text([PhotosFormat.count(a.count, "photo"), a.role == .owner ? roleLabel(.owner) : t("ios.photos.shared.from", "From {name}", ["name": a.owner.name ?? ""])].joined(separator: " · "))
-                .font(PhotosType.meta).foregroundStyle(PhotosTokens.ink3).lineLimit(1)
+                .font(PhotosType.meta).foregroundStyle(Palette.label2).lineLimit(1)
         }
     }
 
@@ -151,7 +151,7 @@ struct SharedAlbumScreen: View {
     func members(_ d: SharedAlbumDetail) -> some View {
         let added = d.added
         return VStack(alignment: .leading, spacing: 8) {
-            Text(t("ios.photos.shared.people", "People")).font(.system(size: 15, weight: .semibold)).foregroundStyle(PhotosTokens.ink)
+            Text(t("ios.photos.shared.people", "People")).typeface(.label).foregroundStyle(Palette.label)
             row(name(d, d.owner), roleLabel(.owner), added[d.owner] ?? 0, remove: nil)
             ForEach(d.grants, id: \.self) { g in
                 row(name(d, g.grantee.sub), roleLabel(g.role == .editor ? .editor : .viewer), added[g.grantee.sub] ?? 0, remove: album.role == .owner ? {
@@ -160,19 +160,19 @@ struct SharedAlbumScreen: View {
             }
         }
         .padding(16)
-        .background(PhotosTokens.tileEmpty.opacity(0.35), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .background(Brand.well, in: RoundedRectangle(cornerRadius: Metrics.cardRadius))
         .padding(.horizontal, Metrics.gutter)
     }
 
     func row(_ who: String, _ role: String, _ count: Int, remove: (() -> Void)?) -> some View {
         HStack(spacing: 8) {
-            Image(systemName: "person.crop.circle").foregroundStyle(PhotosTokens.ink3)
-            Text(who).foregroundStyle(PhotosTokens.ink)
-            Text(count > 0 ? "\(role) · \(t("ios.photos.shared.added", "added {count}", ["count": String(count)]))" : role).font(PhotosType.meta).foregroundStyle(PhotosTokens.ink3)
+            Image(systemName: "person.crop.circle").foregroundStyle(Palette.label2)
+            Text(who).foregroundStyle(Palette.label)
+            Text(count > 0 ? "\(role) · \(t("ios.photos.shared.added", "added {count}", ["count": String(count)]))" : role).font(PhotosType.meta).foregroundStyle(Palette.label2)
             Spacer()
             if let remove {
                 Button(action: remove) { Image(systemName: "xmark.circle.fill") }
-                    .foregroundStyle(PhotosTokens.ink3)
+                    .foregroundStyle(Palette.label2)
                     .accessibilityLabel(t("ios.photos.shared.remove_person", "Remove {name}", ["name": who]))
             }
         }
@@ -199,7 +199,7 @@ struct SharedPhotoView: View {
             Color.black.ignoresSafeArea()
             RemoteImage(model.url(PhotosAPI.Paths.sharedFull(album, photo)), headers: model.headers, maxPixel: 2400, contentMode: .fit, placeholder: .black)
             HStack {
-                Button(action: close) { Image(systemName: "xmark").font(.system(size: 17, weight: .semibold)) }
+                Button(action: close) { Image(systemName: "xmark").typeface(.label) }
                     .accessibilityLabel(t("ios.photos.close", "Close"))
                 Spacer()
                 if mine {
@@ -228,7 +228,7 @@ private struct InviteSheet: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            GroupedList {
                 Picker(t("ios.photos.shared.invite_who", "Who"), selection: $who) {
                     Text(t("ios.photos.shared.the_family", "The family")).tag("_family")
                     ForEach(people) { p in Text(p.name ?? p.username).tag(p.sub) }
@@ -266,7 +266,7 @@ struct FamilyRulesSection: View {
         Section {
             if let r = rules {
                 Toggle(isOn: Binding(get: { r.on }, set: { v in save { $0.on = v } })) {
-                    SettingLabel(t("ios.photos.family.auto", "Add from my phone's backup")) { IconChip("person.2.fill", .teal) }
+                    SettingLabel(t("ios.photos.family.auto", "Add from my phone's backup")) { IconChip("person.2") }
                 }
                 if r.on {
                     // home: where your newest photo with a place was taken (the web asks the browser)
@@ -274,21 +274,21 @@ struct FamilyRulesSection: View {
                         Task { if let h = await newestPlace() { save { $0.home = FamilyRules.Home(lat: h.0, lon: h.1, radius_m: $0.home?.radius_m ?? 200) } } }
                     } label: {
                         SettingLabel(t("ios.photos.family.at_home", "Taken at home"),
-                                     subtitle: r.home.map { t("ios.photos.family.home_at", "Within {radius} m of {lat}, {lon}", ["radius": String(Int($0.radius_m)), "lat": String(format: "%.4f", $0.lat), "lon": String(format: "%.4f", $0.lon)]) } ?? t("ios.photos.family.no_home", "Not set")) { IconChip("mappin.circle.fill", .green) }
+                                     subtitle: r.home.map { t("ios.photos.family.home_at", "Within {radius} m of {lat}, {lon}", ["radius": String(Int($0.radius_m)), "lat": String(format: "%.4f", $0.lat), "lon": String(format: "%.4f", $0.lon)]) } ?? t("ios.photos.family.no_home", "Not set")) { IconChip("mappin.circle") }
                     }
                     if r.home != nil {
                         Picker(selection: Binding(get: { Int(r.home?.radius_m ?? 200) }, set: { m in save { $0.home?.radius_m = Double(m) } })) {
                             ForEach([100, 200, 500, 1000], id: \.self) { m in Text(t("ios.photos.family.metres", "{count} m", ["count": String(m)])).tag(m) }
-                        } label: { SettingLabel(t("ios.photos.family.radius", "Distance")) { IconChip("circle.dashed", .gray) } }
+                        } label: { SettingLabel(t("ios.photos.family.radius", "Distance")) { IconChip("circle.dashed") } }
                     }
                     ForEach(people) { p in
                         Toggle(isOn: Binding(get: { r.people.contains(p.id) }, set: { on in save { rr in rr.people = on ? rr.people + [p.id] : rr.people.filter { $0 != p.id } } })) {
-                            SettingLabel(p.name ?? "") { IconChip("person.crop.circle.fill", .blue) }
+                            SettingLabel(p.name ?? "") { IconChip("person.crop.circle") }
                         }
                     }
                 }
             }
-        } header: { Text(t("ios.photos.family.s_family", "Family library")) } footer: {
+        } header: { SectionHead(t("ios.photos.family.s_family", "Family library")) } footer: {
             Text(t("ios.photos.family.rules_note", "Photos your phone backs up go to the family library by themselves when they match a rule; everything else stays yours."))
         }
         .task {

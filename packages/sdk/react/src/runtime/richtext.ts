@@ -1,7 +1,7 @@
 // Rich text the renderer draws (packages/contracts/ui/README.md § 4.10): the checks it makes itself on every link,
 // image and colour (the validator is not the only line of defence) and the budget of a document.
 import { RICHTEXT_LIMITS, safeHref } from "@ownwing/sdk/ui";
-import { color } from "./style.ts";
+import { textColor } from "./style.ts";
 
 export { safeHref };
 
@@ -36,7 +36,7 @@ export function imageSrc(raw: unknown): { kind: "path" | "data"; src: string } |
 }
 
 /** A run's colour: a token or `#RRGGBB[AA]` as given; anything else (an expression, a gradient, `red; x:y`) is the default ink. */
-export const runColor = (v: unknown): string | undefined => (typeof v === "string" ? color(v) : undefined);
+export const runColor = (v: unknown): string | undefined => (typeof v === "string" ? textColor(v) : undefined);
 
 export const ALIGNS = new Set(["start", "center", "end", "justify"]);
 export const align = (v: unknown): "start" | "center" | "end" | "justify" | undefined => (typeof v === "string" && ALIGNS.has(v) ? (v as "start" | "center" | "end" | "justify") : undefined);

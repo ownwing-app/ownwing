@@ -12,42 +12,42 @@
         "app": "photos",
         "name": "Photos",
         "url": "https://photos.example.com",
-        "color": "#F4CE23",
+        "color": "#FF7FA8",
         "on": true
       },
       {
         "app": "files",
         "name": "Files",
         "url": "https://files.example.com",
-        "color": "#5B6CFF",
+        "color": "#36A9FF",
         "on": true
       },
       {
         "app": "notes",
         "name": "Notes",
         "url": "https://notes.example.com",
-        "color": "#BF4E0A",
+        "color": "#9A7BFF",
         "on": false
       },
       {
         "app": "calendar",
         "name": "Calendar",
         "url": "https://calendar.example.com",
-        "color": "#C8282E",
+        "color": "#FF6152",
         "on": true
       },
       {
         "app": "reminders",
         "name": "Reminders",
         "url": "https://reminders.example.com",
-        "color": "#008474",
+        "color": "#2DBE8D",
         "on": true
       },
       {
         "app": "contacts",
         "name": "Contacts",
         "url": "https://contacts.example.com",
-        "color": "#5B6983",
+        "color": "#17B8C4",
         "on": true
       },
       {

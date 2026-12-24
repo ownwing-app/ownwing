@@ -72,7 +72,7 @@ function StorageRows({ s, self }: { s: Storage; self: boolean }) {
         value={s.quotaBytes ? t("storage.of", "{used} of {quota}", { used: size(s.total), quota: size(s.quotaBytes) }) : size(s.total)}
       />
       {s.apps.map((a) => (
-        <Row key={a.app} icon={<AppMark id={a.app} size={29} />} lead="mark" title={a.name} sub={a.items !== undefined ? t("storage.items", "{n, plural, one {# item} other {# items}}", { n: a.items }) : undefined} value={size(a.bytes)} />
+        <Row key={a.app} icon={<AppMark id={a.app} size={34} />} lead="mark" title={a.name} sub={a.items !== undefined ? t("storage.items", "{n, plural, one {# item} other {# items}}", { n: a.items }) : undefined} value={size(a.bytes)} />
       ))}
     </Group>
   );
@@ -151,7 +151,7 @@ export function EraseSheet({ p, onClose }: { p: Person; onClose: () => void }) {
           foot={done ? t("erase.done.foot", "Their archive is in the folder {folder}, in OwnWing's archive.", { folder: job.archive }) : job.state === "failed" ? (job.error ?? "") : t("erase.running.foot", "Each app exports first; nothing is erased until every export is saved.")}
           footTone={job.state === "failed" ? "error" : undefined}
         >
-          {job.apps.map((a) => <Row key={a.app} icon={<AppMark id={a.app} size={29} />} lead="mark" title={a.name} value={state(a)} />)}
+          {job.apps.map((a) => <Row key={a.app} icon={<AppMark id={a.app} size={34} />} lead="mark" title={a.name} value={state(a)} />)}
         </Group>
       </Sheet>
     );
@@ -165,7 +165,7 @@ export function EraseSheet({ p, onClose }: { p: Person; onClose: () => void }) {
       <Group foot={t("erase.how", "{name} is paused, then every app exports their things into one archive folder. Once every export is saved, each app erases them and their account is removed. This can't be undone.", { name: first })}>
         <FieldRow label={t("erase.type", "Type {username}", { username: p.username })} value={typed} onChange={setTyped} dir="ltr" autoCapitalize="none" autoCorrect="off" spellCheck={false} autoFocus placeholder={p.username} />
       </Group>
-      {error && <p className="message error" role="alert" style={{ marginTop: 16 }}>{error}</p>}
+      {error && <p className="message error" role="alert">{error}</p>}
     </Sheet>
   );
 }

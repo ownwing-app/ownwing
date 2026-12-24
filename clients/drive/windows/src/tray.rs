@@ -1,8 +1,11 @@
-//! The notification-area icon and its menu, the one hidden window that owns them, the single-instance
+//! The notification-area icon and its menu (its head drawn here on Files' paint, the rest Windows' own), the one hidden window that owns them, the single-instance
 //! check, and the message loop (Settings' window is served by it too).
-use windows::Win32::Foundation::{ERROR_ALREADY_EXISTS, GetLastError, HWND, LPARAM, LRESULT, POINT, WPARAM};
+use windows::Win32::Foundation::{COLORREF, ERROR_ALREADY_EXISTS, GetLastError, HWND, LPARAM, LRESULT, POINT, RECT, WPARAM};
+use windows::Win32::Graphics::Gdi::{CreateFontIndirectW, CreateSolidBrush, DT_END_ELLIPSIS, DT_NOPREFIX, DT_RTLREADING, DT_SINGLELINE, DeleteObject, DrawTextW, FillRect, LOGFONTW, SelectObject, SetBkMode, SetTextColor, TRANSPARENT};
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::System::Threading::CreateMutexW;
+use windows::Win32::UI::Controls::{DRAWITEMSTRUCT, MEASUREITEMSTRUCT, ODT_MENU};
+use windows::Win32::UI::HiDpi::{GetDpiForSystem, SystemParametersInfoForDpi};
 use windows::Win32::UI::Shell::{NIF_ICON, NIF_MESSAGE, NIF_TIP, NIM_ADD, NIM_DELETE, NIM_MODIFY, NOTIFYICONDATAW, Shell_NotifyIconW};
 use windows::Win32::UI::WindowsAndMessaging::*;
 use windows::core::{HSTRING, PCWSTR, w};
@@ -45,15 +48,72 @@ fn label(item: Item, status: &str) -> String {
     }
 }
 
+/// What a screen reader says for a menu item we draw (MSAAMENUINFO, which it finds in the item's data).
+#[repr(C)]
+struct Spoken {
+    signature: u32,
+    len: u32,
+    text: PCWSTR,
+}
+const MSAA_MENU_SIG: u32 = 0xAA0D_F00D;
+
+/// The menu's head: Files' paint with ink on it (docs/brand/system/tokens.mjs), in 96-dpi units.
+const PAINT: COLORREF = COLORREF(0x00FF_A936);
+const INK: COLORREF = COLORREF(0x003D_1814);
+const HEAD_WIDTH: u32 = 268;
+const HEAD_HEIGHT: u32 = 76;
+
+/// OwnWing's logo, "OwnWing Drive" and what it is doing, on Files' paint.
+unsafe fn draw_head(d: &DRAWITEMSTRUCT) {
+    let dpi = unsafe { GetDpiForSystem() };
+    let px = |v: i32| v * dpi as i32 / 96;
+    let (_, rtl) = crate::words::page_lang();
+    let (_, status) = app::snapshot();
+    let r = d.rcItem;
+    unsafe {
+        let paint = CreateSolidBrush(PAINT);
+        FillRect(d.hDC, &r, paint);
+        let _ = DeleteObject(paint.into());
+        let size = px(44);
+        let x = if rtl { r.right - px(14) - size } else { r.left + px(14) };
+        if let Ok(icon) = LoadImageW(GetModuleHandleW(None).ok().map(Into::into), crate::winutil::icon_resource(), IMAGE_ICON, size, size, LR_DEFAULTCOLOR) {
+            let icon = HICON(icon.0);
+            let _ = DrawIconEx(d.hDC, x, r.top + (r.bottom - r.top - size) / 2, icon, size, size, 0, None, DI_NORMAL);
+            let _ = DestroyIcon(icon);
+        }
+        SetBkMode(d.hDC, TRANSPARENT);
+        SetTextColor(d.hDC, INK);
+        let mut ncm = NONCLIENTMETRICSW { cbSize: std::mem::size_of::<NONCLIENTMETRICSW>() as u32, ..Default::default() };
+        let _ = SystemParametersInfoForDpi(SPI_GETNONCLIENTMETRICS.0, ncm.cbSize, Some(&mut ncm as *mut _ as *mut _), 0, dpi);
+        let line = |text: &str, top: i32, font: LOGFONTW| {
+            let f = CreateFontIndirectW(&font);
+            let old = SelectObject(d.hDC, f.into());
+            let mut words: Vec<u16> = text.encode_utf16().collect();
+            let mut at = if rtl { RECT { left: r.left + px(12), right: x - px(12), ..r } } else { RECT { left: x + size + px(12), right: r.right - px(12), ..r } };
+            at.top = r.top + px(top);
+            let side = if rtl { DT_RTLREADING | windows::Win32::Graphics::Gdi::DT_RIGHT } else { Default::default() };
+            DrawTextW(d.hDC, &mut words, &mut at, DT_SINGLELINE | DT_NOPREFIX | DT_END_ELLIPSIS | side);
+            SelectObject(d.hDC, old);
+            let _ = DeleteObject(f.into());
+        };
+        let base = ncm.lfMessageFont;
+        line("OwnWing Drive", 16, LOGFONTW { lfHeight: base.lfHeight * 5 / 4, lfWeight: 800, ..base });
+        line(&status_line(&status), 41, base);
+    }
+}
+
 fn show_menu(hwnd: HWND) {
     let (_, status) = app::snapshot();
     let line = status_line(&status);
+    let words = HSTRING::from(format!("OwnWing Drive, {line}"));
+    // alive until TrackPopupMenu returns
+    let spoken = Spoken { signature: MSAA_MENU_SIG, len: words.len() as u32, text: PCWSTR(words.as_ptr()) };
     unsafe {
         let Ok(menu) = CreatePopupMenu() else { return };
         for item in menu_items(&status) {
             let _ = match item {
                 Item::Separator => AppendMenuW(menu, MF_SEPARATOR, 0, PCWSTR::null()),
-                Item::Status => AppendMenuW(menu, MF_STRING | MF_GRAYED, id(item), &HSTRING::from(label(item, &line))),
+                Item::Status => AppendMenuW(menu, MF_OWNERDRAW | MF_DISABLED, id(item), PCWSTR(&spoken as *const Spoken as *const u16)),
                 _ => AppendMenuW(menu, MF_STRING, id(item), &HSTRING::from(label(item, &line))),
             };
         }
@@ -101,6 +161,21 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: 
                 _ => {}
             }
             LRESULT(0)
+        }
+        WM_MEASUREITEM => {
+            let m = unsafe { &mut *(lparam.0 as *mut MEASUREITEMSTRUCT) };
+            if m.CtlType == ODT_MENU {
+                let dpi = unsafe { GetDpiForSystem() };
+                (m.itemWidth, m.itemHeight) = (HEAD_WIDTH * dpi / 96, HEAD_HEIGHT * dpi / 96);
+            }
+            LRESULT(1)
+        }
+        WM_DRAWITEM => {
+            let d = unsafe { &*(lparam.0 as *const DRAWITEMSTRUCT) };
+            if d.CtlType == ODT_MENU {
+                unsafe { draw_head(d) };
+            }
+            LRESULT(1)
         }
         WM_STATE => {
             let _ = unsafe { Shell_NotifyIconW(NIM_MODIFY, &icon_data(hwnd)) };

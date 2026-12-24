@@ -44,35 +44,35 @@
           "name": "Photos",
           "detail": "Photos and videos",
           "icon": "https://ownwing.example.com/icons/photos.svg",
-          "color": "#F4CE23"
+          "color": "#FF7FA8"
         },
         {
           "id": "notes",
           "name": "Notes",
           "detail": "Notes, lists and documents",
           "icon": "https://ownwing.example.com/icons/notes.svg",
-          "color": "#BF4E0A"
+          "color": "#9A7BFF"
         },
         {
           "id": "calendar",
           "name": "Calendar",
           "detail": "Calendars and events",
           "icon": "https://ownwing.example.com/icons/calendar.svg",
-          "color": "#C8282E"
+          "color": "#FF6152"
         },
         {
           "id": "reminders",
           "name": "Reminders",
           "detail": "Lists and to-dos",
           "icon": "https://ownwing.example.com/icons/reminders.svg",
-          "color": "#008474"
+          "color": "#2DBE8D"
         },
         {
           "id": "contacts",
           "name": "Contacts",
           "detail": "Address books and contacts",
           "icon": "https://ownwing.example.com/icons/contacts.svg",
-          "color": "#5B6983"
+          "color": "#17B8C4"
         },
         {
           "id": "sample-notes",
@@ -129,35 +129,35 @@
           "name": "Photos",
           "detail": "Photos and videos",
           "icon": "https://ownwing.example.com/icons/photos.svg",
-          "color": "#F4CE23"
+          "color": "#FF7FA8"
         },
         {
           "id": "notes",
           "name": "Notes",
           "detail": "Notes, lists and documents",
           "icon": "https://ownwing.example.com/icons/notes.svg",
-          "color": "#BF4E0A"
+          "color": "#9A7BFF"
         },
         {
           "id": "calendar",
           "name": "Calendar",
           "detail": "Calendars and events",
           "icon": "https://ownwing.example.com/icons/calendar.svg",
-          "color": "#C8282E"
+          "color": "#FF6152"
         },
         {
           "id": "reminders",
           "name": "Reminders",
           "detail": "Lists and to-dos",
           "icon": "https://ownwing.example.com/icons/reminders.svg",
-          "color": "#008474"
+          "color": "#2DBE8D"
         },
         {
           "id": "contacts",
           "name": "Contacts",
           "detail": "Address books and contacts",
           "icon": "https://ownwing.example.com/icons/contacts.svg",
-          "color": "#5B6983"
+          "color": "#17B8C4"
         },
         {
           "id": "sample-notes",

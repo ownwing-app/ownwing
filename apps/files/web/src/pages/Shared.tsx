@@ -8,7 +8,7 @@ import { download, type Node } from "../api";
 import { ActivityList } from "../Activity";
 import { FileIcon } from "../filelook";
 import { bytes, when } from "../format";
-import { CaretRight, DotsThree, Download, FolderAdd, History, HomeSmile, Inbox, Link as LinkIcon, Pencil, Share, Star, Trash, Upload, Users, X } from "../icons";
+import { CaretRight, DotsThree, Download, FolderAdd, History, HomeSmile, Inbox, Link as LinkIcon, Pencil, Share, Star, Trash, Upload, X } from "../icons";
 import { link, navigate } from "../router";
 import { PageHead } from "../shell";
 import { changeLink, links as fetchLinks, loadSharedFolder, removeLink, sharedBase, sharedFileUrl, sharedThumbUrl, sharedZipUrl, shortcut, uploadVia, useShared, useSharedFolder, type Link, type SharedItem } from "../sharing";
@@ -61,7 +61,7 @@ export function SharedWithMe() {
       {!s.items ? (
         s.error ? <p className="muted">{s.error}</p> : <ListSkeleton />
       ) : s.items.length === 0 ? (
-        <Empty icon={<Users size={30} />} title={t("files.shared.empty.title", "Nothing shared with you yet")} text={t("files.shared.empty.text", "When someone shares a file or a folder with you, it shows up here.")} />
+        <Empty bird="owen" title={t("files.shared.empty.title", "Nothing shared with you yet")} text={t("files.shared.empty.text", "When someone shares a file or a folder with you, it shows up here.")} />
       ) : (
         <ul className="shared-list panel">
           {s.items.map((it) => (
@@ -245,7 +245,7 @@ export function SharedFolder({ k, id }: { k: string; id?: number }) {
       {!d ? (
         <ListSkeleton />
       ) : d.items.length === 0 ? (
-        <Empty icon={<Users size={30} />} title={t("files.empty.folder", "This folder is empty")} text={editor ? t("files.shared.empty_editor", "Upload files or make a folder: everyone it is shared with sees them.") : t("files.shared.empty_viewer", "Nothing here yet.")} />
+        <Empty bird="owen" title={t("files.empty.folder", "This folder is empty")} text={editor ? t("files.shared.empty_editor", "Upload files or make a folder: everyone it is shared with sees them.") : t("files.shared.empty_viewer", "Nothing here yet.")} />
       ) : (
         <ul className="shared-list panel">
           {d.items.map((n) => (
@@ -349,7 +349,7 @@ export function LinksPage() {
       {!items ? (
         !err && <ListSkeleton />
       ) : items.length === 0 ? (
-        <Empty icon={<LinkIcon size={30} />} title={t("files.links.empty.title", "No links")} text={t("files.links.empty.text", "Share a file or a folder and make a link, or a file request for others to send you files.")} />
+        <Empty bird="bill" title={t("files.links.empty.title", "No links")} text={t("files.links.empty.text", "Share a file or a folder and make a link, or a file request for others to send you files.")} />
       ) : (
         <ul className="shared-list panel">
           {items.map((l) => (

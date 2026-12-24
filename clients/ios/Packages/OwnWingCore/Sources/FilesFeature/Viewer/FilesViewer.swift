@@ -17,7 +17,7 @@ struct FilesViewer: View {
         if let v = model.viewer, v.items.indices.contains(v.index) {
             let n = v.items[v.index]
             ZStack {
-                FilesTokens.Dark.bg.ignoresSafeArea()
+                Darkroom.bg.ignoresSafeArea()
                 TabView(selection: Binding(get: { model.viewer?.index ?? 0 }, set: { model.viewer?.index = $0 })) {
                     ForEach(Array(v.items.enumerated()), id: \.element.id) { i, item in
                         PreviewPage(node: item, active: i == v.index)
@@ -39,20 +39,20 @@ struct FilesViewer: View {
 
     func bar(_ n: FilesNode, count: Int, index: Int) -> some View {
         HStack(spacing: 10) {
-            Button { model.viewer = nil } label: { Image(systemName: "xmark").font(.system(size: 17, weight: .semibold)).frame(width: 44, height: 44) }
-                .glassEffect(.regular.interactive(), in: Circle())
+            Button { model.viewer = nil } label: { Image(systemName: "xmark").font(.system(size: 17, weight: .semibold)).foregroundStyle(.white).frame(width: 44, height: 44) }
+                .background(Darkroom.bg2, in: Circle())
                 .accessibilityLabel(t("ios.files.viewer.close", "Close"))
             VStack(alignment: .leading, spacing: 1) {
                 Text(n.name).font(.subheadline.weight(.semibold)).lineLimit(1).truncationMode(.middle)
                 Text(count > 1 ? t("ios.files.viewer.subtitle_n", "{kind} · {size} · {index} of {count}", ["kind": n.kind.single, "size": FilesFormat.bytes(n.size), "index": index + 1, "count": count]) : t("ios.files.info.kind_size", "{kind} · {size}", ["kind": n.kind.single, "size": FilesFormat.bytes(n.size)]))
-                    .font(.caption).foregroundStyle(FilesTokens.Dark.ink2).lineLimit(1)
+                    .font(.caption).foregroundStyle(Darkroom.ink2).lineLimit(1)
             }
-            .foregroundStyle(FilesTokens.Dark.ink)
+            .foregroundStyle(Darkroom.ink)
             Spacer(minLength: 4)
             HStack(spacing: 2) {
                 if !n.isTrashed {
                     Button { Task { await model.star([n], !n.starred) } } label: {
-                        Image(systemName: n.starred ? "star.fill" : "star").foregroundStyle(n.starred ? Color(oklch: 0.82, 0.15, 85) : FilesTokens.Dark.ink)
+                        Image(systemName: n.starred ? "star.fill" : "star").foregroundStyle(n.starred ? Brand.gold : Darkroom.ink)
                             .frame(width: 40, height: 44)
                     }
                     .accessibilityLabel(n.starred ? t("ios.files.info.unstar", "Remove from Starred") : t("ios.files.info.star", "Add to Starred"))
@@ -65,9 +65,9 @@ struct FilesViewer: View {
                     .accessibilityLabel(t("ios.files.viewer.share", "Share or save"))
             }
             .font(.system(size: 17, weight: .medium))
-            .foregroundStyle(FilesTokens.Dark.ink)
+            .foregroundStyle(Darkroom.ink)
             .padding(.horizontal, 4)
-            .glassEffect(.regular.interactive(), in: Capsule())
+            .background(Darkroom.bg2, in: Capsule())
         }
         .padding(.horizontal, 12)
         .padding(.top, 4)
@@ -168,7 +168,7 @@ struct FilePage<Content: View>: View {
 
     var body: some View {
         Group {
-            if let local { content(local) } else if let error { NoPreview(node: node, why: error) } else { ProgressView(t("ios.files.viewer.opening", "Opening…")).tint(.white).foregroundStyle(FilesTokens.Dark.ink2) }
+            if let local { content(local) } else if let error { NoPreview(node: node, why: error) } else { ProgressView(t("ios.files.viewer.opening", "Opening…")).tint(.white).foregroundStyle(Darkroom.ink2) }
         }
         .task(id: node.ver) {
             do { local = try await model.download(node) } catch { self.error = Loadable<Int>.apiError(error).localizedDescription }
@@ -238,9 +238,9 @@ struct MediaPage: View {
         ZStack {
             if node.kind == .audio {
                 VStack(spacing: 18) {
-                    Image(systemName: "waveform").font(.system(size: 44, weight: .medium)).foregroundStyle(FilesTokens.Dark.ink2)
-                        .frame(width: 120, height: 120).background(FilesTokens.Dark.bg2, in: RoundedRectangle(cornerRadius: 32, style: .continuous))
-                    Text(node.name).font(.headline).foregroundStyle(FilesTokens.Dark.ink)
+                    Image(systemName: "waveform").font(.system(size: 44, weight: .medium)).foregroundStyle(Darkroom.ink2)
+                        .frame(width: 120, height: 120).background(Darkroom.bg2, in: RoundedRectangle(cornerRadius: 32))
+                    Text(node.name).font(.headline).foregroundStyle(Darkroom.ink)
                 }
             }
             if let player {
@@ -277,8 +277,8 @@ struct TextPage: View {
                     LazyVStack(alignment: .leading, spacing: 0) {
                         ForEach(Array(lines.enumerated()), id: \.offset) { i, l in
                             HStack(alignment: .firstTextBaseline, spacing: 12) {
-                                Text("\(i + 1)").foregroundStyle(FilesTokens.Dark.ink2.opacity(0.5)).frame(width: 36, alignment: .trailing)
-                                Text(l.isEmpty ? " " : l).foregroundStyle(FilesTokens.Dark.ink).textSelection(.enabled)
+                                Text("\(i + 1)").foregroundStyle(Darkroom.ink2.opacity(0.5)).frame(width: 36, alignment: .trailing)
+                                Text(l.isEmpty ? " " : l).foregroundStyle(Darkroom.ink).textSelection(.enabled)
                                     .frame(maxWidth: .infinity, alignment: .leading)
                             }
                             .font(.system(size: 13, design: .monospaced))
@@ -286,19 +286,19 @@ struct TextPage: View {
                         }
                         if node.size > Int64(Self.limit) {
                             Text(t("ios.files.viewer.truncated", "Showing the first {limit} of {size}. Share it to read the rest.", ["limit": FilesFormat.bytes(Int64(Self.limit)), "size": FilesFormat.bytes(node.size)]))
-                                .font(.footnote).foregroundStyle(FilesTokens.Dark.ink2).padding(.top, 14)
+                                .font(.footnote).foregroundStyle(Darkroom.ink2).padding(.top, 14)
                         }
                     }
                     .padding(16)
                 }
-                .background(FilesTokens.Dark.bg2, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .background(Darkroom.bg2, in: RoundedRectangle(cornerRadius: 18))
                 .overlay(alignment: .bottomTrailing) {
                     // text and Markdown edited in place (P3)
                     if FilesWorkspaceRules.editable(model.current(node)) {
                         Button { editing = true } label: {
                             Label(t("ios.files.edit.open", "Edit"), systemImage: "pencil").font(.subheadline.weight(.semibold))
                                 .padding(.horizontal, 18).frame(height: 44)
-                                .foregroundStyle(FilesTokens.Dark.bg).background(FilesTokens.Dark.ink, in: Capsule())
+                                .foregroundStyle(Darkroom.bg).background(Darkroom.ink, in: Capsule())
                         }
                         .buttonStyle(.plain)
                         .padding(14)
@@ -340,15 +340,15 @@ struct NoPreview: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            Image(systemName: node.kind.symbol).font(.system(size: 46, weight: .medium)).foregroundStyle(FilesTokens.Dark.ink2)
-                .frame(width: 120, height: 120).background(FilesTokens.Dark.bg2, in: RoundedRectangle(cornerRadius: 32, style: .continuous))
-            Text(node.name).font(.headline).foregroundStyle(FilesTokens.Dark.ink).multilineTextAlignment(.center)
+            Image(systemName: node.kind.symbol).font(.system(size: 46, weight: .medium)).foregroundStyle(Darkroom.ink2)
+                .frame(width: 120, height: 120).background(Darkroom.bg2, in: RoundedRectangle(cornerRadius: 32))
+            Text(node.name).font(.headline).foregroundStyle(Darkroom.ink).multilineTextAlignment(.center)
             Text(why ?? (([.doc, .sheet, .slides] as [FilesKind]).contains(node.kind) ? t("ios.files.viewer.open_elsewhere", "Open it in another app with Share.") : t("ios.files.viewer.no_preview", "There's no preview for this kind of file.")))
-                .font(.subheadline).foregroundStyle(FilesTokens.Dark.ink2).multilineTextAlignment(.center)
+                .font(.subheadline).foregroundStyle(Darkroom.ink2).multilineTextAlignment(.center)
             Button { Task { await model.share([node]) } } label: {
                 Label(t("ios.files.viewer.share_size", "Share · {size}", ["size": FilesFormat.bytes(node.size)]), systemImage: "square.and.arrow.up").font(.subheadline.weight(.semibold))
                     .padding(.horizontal, 18).frame(height: 44)
-                    .foregroundStyle(FilesTokens.Dark.bg).background(FilesTokens.Dark.ink, in: Capsule())
+                    .foregroundStyle(Darkroom.bg).background(Darkroom.ink, in: Capsule())
             }
             .buttonStyle(.plain)
             .padding(.top, 4)

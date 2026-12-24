@@ -3,36 +3,28 @@ import OwnWingCore
 import OwnWingUI
 import FilesCore
 
-/// The small square before a name: the thumbnail (pictures, PDFs, videos) or the family's icon on
-/// a soft tile of its hue; a folder in its colour, or its emoji (the web's `Glyph`).
+/// The small square before a name: the thumbnail (pictures, PDFs, videos) or the family's icon in the
+/// app's colour; a folder in its own colour, or its emoji (the web's `Glyph`).
 struct Glyph: View {
     let node: FilesNode
-    var size: CGFloat = 40
+    var size: CGFloat = 36
     /// an item shared with this person (its grant's id, or `family`): its thumbnail comes from there
     var sharedKey: String? = nil
     @Environment(FilesModel.self) private var model
     @State private var thumb: URL?
 
     var body: some View {
-        let hue = node.folder ? (FolderColor.hue(node.color) ?? 268) : node.kind.hue
         ZStack {
-            if node.folder {
-                if let e = node.emoji {
-                    Text(e).font(.system(size: size * 0.62))
-                } else {
-                    Image(systemName: "folder.fill")
-                        .font(.system(size: size * 0.62))
-                        .foregroundStyle(hue.map { $0 < 0 ? FilesTokens.ink3 : Color(light: OKLCH(0.62, 0.15, $0), dark: OKLCH(0.72, 0.13, $0)) } ?? FilesTokens.ink3)
-                }
+            if node.folder, let e = node.emoji {
+                Text(e).font(.system(size: size * 0.62))
             } else {
-                RoundedRectangle(cornerRadius: size * 0.3, style: .continuous)
-                    .fill(hue.map { Color(light: OKLCH(0.95, 0.035, $0), dark: OKLCH(0.3, 0.06, $0)) } ?? FilesTokens.surface2)
                 Image(systemName: node.kind.symbol)
-                    .font(.system(size: size * 0.42, weight: .medium))
-                    .foregroundStyle(hue.map { Color(light: OKLCH(0.52, 0.15, $0), dark: OKLCH(0.82, 0.1, $0)) } ?? FilesTokens.ink2)
+                    .font(.system(size: size * 0.55, weight: .medium))
+                    .foregroundStyle(node.look.text)
                 if node.thumb, let thumb {
                     RemoteImage(thumb, headers: model.headers, maxPixel: size * 3, placeholder: .clear)
-                        .clipShape(RoundedRectangle(cornerRadius: size * 0.3, style: .continuous))
+                        .frame(width: size, height: size)
+                        .clipShape(RoundedRectangle(cornerRadius: min(Metrics.photoRadius, size * 0.25)))
                 }
             }
         }
@@ -53,23 +45,23 @@ struct NodeRow: View {
 
     var body: some View {
         HStack(spacing: 14) {
-            Glyph(node: node, size: 40)
+            Glyph(node: node)
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 6) {
-                    Text(node.name).font(.body.weight(.medium)).foregroundStyle(FilesTokens.ink).lineLimit(1).truncationMode(.middle)
-                    if node.starred { Image(systemName: "star.fill").font(.caption).foregroundStyle(Color(oklch: 0.78, 0.15, 85)).accessibilityLabel(t("ios.files.row.starred", "Starred")) }
-                    if node.readonly && node.parent == 1 { Image(systemName: "lock.fill").font(.caption2).foregroundStyle(FilesTokens.ink3).accessibilityLabel(t("ios.files.row.managed_by_its_app", "Managed by its app")) }
-                    if node.vault { Image(systemName: "lock.fill").font(.caption2).foregroundStyle(FilesTokens.ink3).accessibilityLabel(t("ios.files.vault", "Vault")) }
+                    Text(node.name).font(.callout.weight(.semibold)).foregroundStyle(Palette.label).lineLimit(1).truncationMode(.middle)
+                    if node.starred { Image(systemName: "star.fill").font(.caption).foregroundStyle(ModuleStyle.files.text).accessibilityLabel(t("ios.files.row.starred", "Starred")) }
+                    if node.readonly && node.parent == 1 { Image(systemName: "lock.fill").font(.caption2).foregroundStyle(Palette.label2).accessibilityLabel(t("ios.files.row.managed_by_its_app", "Managed by its app")) }
+                    if node.vault { Image(systemName: "lock.fill").font(.caption2).foregroundStyle(Palette.label2).accessibilityLabel(t("ios.files.vault", "Vault")) }
                     // P4: flagged by the sensitive-file guard; found by its meaning alone
                     if !node.sensitive.isEmpty { SensitiveMark(codes: node.sensitive) }
                     if node.byMeaning { MeaningMark() }
                     // its tags, the first two (the web's row)
                     ForEach(node.tags.prefix(2), id: \.self) { tg in
-                        Text(tg).font(.caption2.weight(.semibold)).foregroundStyle(Iris.text).lineLimit(1)
-                            .padding(.horizontal, 7).frame(height: 18).background(Iris.soft, in: Capsule())
+                        Text(tg).font(.caption2.weight(.semibold)).foregroundStyle(ModuleStyle.files.text).lineLimit(1)
+                            .padding(.horizontal, 7).frame(height: 18).background(ModuleStyle.files.soft, in: Capsule())
                     }
                 }
-                Text(second).font(.subheadline).foregroundStyle(FilesTokens.ink3).lineLimit(1)
+                Text(second).font(.footnote).foregroundStyle(Palette.label2).lineLimit(1)
                 // a search hit inside the file: the passage that matched
                 if let s = node.snippet { SnippetText(snippet: s) }
             }
@@ -98,34 +90,32 @@ struct NodeCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             ZStack {
-                let hue = node.folder ? (FolderColor.hue(node.color) ?? 268) : node.kind.hue
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(hue.map { $0 < 0 ? FilesTokens.surface2 : Color(light: OKLCH(0.95, 0.035, $0), dark: OKLCH(0.28, 0.05, $0)) } ?? FilesTokens.surface2)
+                RoundedRectangle(cornerRadius: 14).fill(node.look.soft)
                 if let e = node.emoji, node.folder {
                     Text(e).font(.system(size: 44))
                 } else {
                     Image(systemName: node.kind.symbol)
                         .font(.system(size: 36, weight: .medium))
-                        .foregroundStyle(hue.map { $0 < 0 ? FilesTokens.ink3 : Color(light: OKLCH(0.55, 0.15, $0), dark: OKLCH(0.8, 0.1, $0)) } ?? FilesTokens.ink2)
+                        .foregroundStyle(node.look.text)
                 }
                 if node.thumb, let thumb {
                     RemoteImage(thumb, headers: model.headers, maxPixel: 600, placeholder: .clear)
-                        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .clipShape(RoundedRectangle(cornerRadius: 14))
                 }
             }
             .aspectRatio(1.25, contentMode: .fit)
             HStack(spacing: 4) {
-                Text(node.name).font(.subheadline.weight(.medium)).foregroundStyle(FilesTokens.ink).lineLimit(1).truncationMode(.middle)
-                if node.starred { Image(systemName: "star.fill").font(.caption2).foregroundStyle(Color(oklch: 0.78, 0.15, 85)) }
-                if node.readonly && node.parent == 1 { Image(systemName: "lock.fill").font(.caption2).foregroundStyle(FilesTokens.ink3) }
+                Text(node.name).font(.subheadline.weight(.medium)).foregroundStyle(Palette.label).lineLimit(1).truncationMode(.middle)
+                if node.starred { Image(systemName: "star.fill").font(.caption2).foregroundStyle(ModuleStyle.files.text) }
+                if node.readonly && node.parent == 1 { Image(systemName: "lock.fill").font(.caption2).foregroundStyle(Palette.label2) }
             }
             .padding(.horizontal, 4)
             Text(node.folder ? FilesFormat.when(node.modified) : t("ios.files.row.size_when", "{size} · {when}", ["size": FilesFormat.bytes(node.size), "when": FilesFormat.when(node.modified)]))
-                .font(.caption).foregroundStyle(FilesTokens.ink3).lineLimit(1).padding(.horizontal, 4)
+                .font(.caption).foregroundStyle(Palette.label2).lineLimit(1).padding(.horizontal, 4)
         }
         .padding(6)
-        .background(FilesTokens.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-        .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .background(Palette.card, in: RoundedRectangle(cornerRadius: Metrics.cardRadius))
+        .contentShape(RoundedRectangle(cornerRadius: Metrics.cardRadius))
         .task(id: node.ver) { if node.thumb { thumb = await model.api.thumbURL(node, .medium) } }
         .accessibilityElement(children: .combine)
     }
@@ -205,14 +195,14 @@ struct FolderCrumbs: View {
             HStack(spacing: 0) {
                 ForEach(Array(path.enumerated()), id: \.element.id) { i, c in
                     if i > 0 {
-                        Image(systemName: "chevron.forward").font(.caption2.weight(.bold)).foregroundStyle(FilesTokens.ink3).accessibilityHidden(true)
+                        Image(systemName: "chevron.forward").font(.caption2.weight(.bold)).foregroundStyle(Palette.label2).accessibilityHidden(true)
                     }
                     if i == path.count - 1 {
                         HStack(spacing: 5) {
-                            Image(systemName: "folder.fill").foregroundStyle(Iris.text)
+                            Image(systemName: "folder.fill").foregroundStyle(ModuleStyle.files.text)
                             Text(c.name).lineLimit(1)
                         }
-                        .fontWeight(.semibold).foregroundStyle(FilesTokens.ink)
+                        .fontWeight(.semibold).foregroundStyle(Palette.label)
                         .padding(.horizontal, 6).frame(minHeight: 36)
                         .accessibilityLabel(t("ios.files.crumb.current", "{name}, current folder", ["name": c.name]))
                     } else {
@@ -242,10 +232,10 @@ struct FolderCrumbs: View {
 private struct CrumbStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .foregroundStyle(configuration.isPressed ? FilesTokens.ink : FilesTokens.ink2)
+            .foregroundStyle(configuration.isPressed ? Palette.label : Brand.ink2)
             .padding(.horizontal, 6)
             .frame(minHeight: 36)
-            .background(configuration.isPressed ? FilesTokens.surface2 : .clear, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .background(configuration.isPressed ? Palette.card2 : .clear, in: RoundedRectangle(cornerRadius: 10))
             .contentShape(Rectangle().inset(by: -4))
             .scaleEffect(configuration.isPressed ? 0.96 : 1)
             .animation(.spring(duration: 0.25), value: configuration.isPressed)
@@ -265,14 +255,14 @@ struct AppNote: View {
                 ? ("photo.on.rectangle", t("ios.files.note.photos_lead", "The Photos library."), t("ios.files.note.photos", "Changes here show in Photos too."))
                 : ("square.grid.2x2", t("ios.files.note.app_lead", "An app's folder."), t("ios.files.note.app", "Changes here show in its app too; the folder keeps its name and place."))
         HStack(alignment: .firstTextBaseline, spacing: 10) {
-            Image(systemName: icon).foregroundStyle(Iris.text)
-            (Text(lead).fontWeight(.semibold).foregroundStyle(FilesTokens.ink) + Text(" " + text))
-                .foregroundStyle(FilesTokens.ink2)
+            Image(systemName: icon).foregroundStyle(ModuleStyle.files.text)
+            (Text(lead).fontWeight(.semibold).foregroundStyle(Palette.label) + Text(" " + text))
+                .foregroundStyle(Brand.ink2)
         }
         .font(.subheadline)
         .padding(.horizontal, 14).padding(.vertical, 11)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Iris.soft, in: RoundedRectangle(cornerRadius: FilesTokens.rControl, style: .continuous))
+        .background(ModuleStyle.files.soft, in: RoundedRectangle(cornerRadius: Metrics.fieldRadius))
     }
 }
 

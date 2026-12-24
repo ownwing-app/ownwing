@@ -18,7 +18,7 @@ export function useEvents(from: Date, to: Date) {
   const { data, error } = useData<CalEvent[]>(rangeKey(from, to), () => api.events(iso(from), iso(to)));
   const hidden = new Set((cals ?? []).filter((c) => c.hidden).map((c) => c.id));
   const colors = new Map((cals ?? []).map((c) => [c.id, c.color]));
-  return { events: (data ?? []).filter((e) => !hidden.has(e.calendar)), loading: !data && !error, colorOf: (e: CalEvent) => colors.get(e.calendar) ?? "#8e8e93" };
+  return { events: (data ?? []).filter((e) => !hidden.has(e.calendar)), loading: !data && !error, colorOf: (e: CalEvent) => colors.get(e.calendar) ?? "#8fa9cc" };
 }
 
 export const evStart = (e: CalEvent) => toDate(e.start);

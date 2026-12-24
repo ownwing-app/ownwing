@@ -11,7 +11,7 @@ web and iPhone are the same. Account matters (passcode, passkeys, devices, Face 
 Haptics, light or dark) live only in Your OwnWing account.
 
 - Home's hub opens Photos full screen (zoom from its card); "‹ Home" (top left) goes back.
-- **Tab bar** (native, Liquid Glass): Home · Library · Memories · People · More, the web's tabs.
+- **Tab bar** (the shared dark bar, the open tab on Photos' colour): Home · Library · Memories · People · More, the web's tabs.
   iOS shows five at most, so there is no search tab: Home's search field and the toolbar's
   magnifying glass (top right, every root page) open Search.
 - **More** = the web's More sheet, grouped the same: Library (Favorites, Albums, Folders, Videos,
@@ -25,10 +25,9 @@ Haptics, light or dark) live only in Your OwnWing account.
   title scrolls away (the web's `titled` header state at 72 px).
 - Viewer: darkroom, zoom transition from the tile (the web's "lift"), swipe, pinch 1–8×,
   double-tap 2.5×, swipe down to close, full resolution above 1.4×.
-- Tokens: `Theme/PhotosTheme.swift` computes every colour from the web's OKLCH numbers (accent
-  derived from hue/chroma; yellow and graphite overrides). System font (SF) with the web's sizes
-  and tracking: page title 30/650/−0.03em, Home greeting 44–72/680, section 21/640, dateline
-  17/620, body 15, meta 13 tabular. Radii: tile 6, control 14, card 24, sheet 28.
+- Colours and type: the brand's (`docs/brand/system/tokens.mjs`, decision 0025). Photos is a room painted pink
+  (`ModuleStyle.photos`); `Theme/PhotosTheme.swift` holds the other colours a person can paint it, each worked
+  out by the same rule. Titles in Gabarito, the rest in the system font (SF).
 - Motion: springs, critically damped by default (response 0.35), a little bounce only after a
   flick; the web's 0.28 s `photos.out` maps to `.spring(response: 0.35, dampingFraction: 1)`.
   Reduced motion (the system's, or the app's Animations, `ownwing.motion`): cross-fades, no drift.

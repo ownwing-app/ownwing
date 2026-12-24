@@ -18,6 +18,7 @@
 #   OWNWING_DEV_EXT_COLOR, OWNWING_DEV_EXT_ACCESSORY and OWNWING_DEV_EXT_LIVE); live/preview: the Live Activity's
 #   Lock Screen and Dynamic Island faces with sample data
 # OWNWING_DEV_LANG=fr (or ar, zh-Hans-CN, …) launches the app in that language, as iOS's per-app Language does.
+# OWNWING_DEV_RTL=1 mirrors it as a right-to-left language would, in English (no such language ships yet).
 # OWNWING_DEV_ORIENTATION=landscape turns the app on its side once it has launched (the screenshot comes out
 # rotated: simctl keeps the device's portrait frame).
 # The bundle id comes from clients/ios/Config.xcconfig when it exists, else Base.xcconfig's generic one
@@ -69,7 +70,8 @@ for r in "${ROUTES[@]}"; do
   dev_env "$r"
   child=()
   for kv in "${DEV_ENV[@]}"; do child+=("SIMCTL_CHILD_$kv"); done
-  env "${child[@]}" xcrun simctl launch "$SIM" "$BUNDLE" ${OWNWING_DEV_LANG:+-AppleLanguages "($OWNWING_DEV_LANG)" -AppleLocale "$OWNWING_DEV_LANG"} >/dev/null
+  env "${child[@]}" xcrun simctl launch "$SIM" "$BUNDLE" ${OWNWING_DEV_LANG:+-AppleLanguages "($OWNWING_DEV_LANG)" -AppleLocale "$OWNWING_DEV_LANG"} \
+    ${OWNWING_DEV_RTL:+-AppleTextDirection YES -NSForceRightToLeftWritingDirection YES} >/dev/null
   sleep "${OWNWING_DEV_WAIT:-5}"
   f="$DIR/$(echo "$r" | tr '/' '-')$([ $DARK = 1 ] && echo -dark || true).png"
   xcrun simctl io "$SIM" screenshot "$f" >/dev/null 2>&1 && echo "· $f"

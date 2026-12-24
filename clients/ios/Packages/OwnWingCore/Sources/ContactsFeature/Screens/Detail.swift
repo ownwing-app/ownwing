@@ -17,7 +17,7 @@ struct ContactDetail: View {
         if let c = model.contact(id) {
             card(c)
         } else {
-            MessageView(symbol: "person.crop.circle.badge.questionmark", title: t("ios.contacts.gone", "This contact isn't here any more."))
+            Moment(.owenThink, title: t("ios.contacts.gone", "This contact isn't here any more."))
                 .task { if model.contacts.value == nil { await model.loadContacts() } }
         }
     }
@@ -37,7 +37,7 @@ struct ContactDetail: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if c.writable {
-                ToolbarItem(placement: .topBarTrailing) { Button(t("ios.contacts.edit", "Edit")) { model.edit(c) } }
+                RoomTool { Button(t("ios.contacts.edit", "Edit")) { model.edit(c) }.typeface(.label) }
             }
         }
         .confirmationDialog(t("ios.contacts.delete_q", "Delete “{name}”?", ["name": c.shownName]), isPresented: $confirmDelete, titleVisibility: .visible) {
@@ -52,21 +52,21 @@ struct ContactDetail: View {
             Section {
                 VStack(spacing: 8) {
                     ContactAvatar(contact: c, size: 96)
-                    Text(c.shownName).font(.title2.weight(.bold)).foregroundStyle(Palette.ink).multilineTextAlignment(.center)
-                    if !c.name.nickname.isEmpty && !c.isCompany { Text("“\(c.name.nickname)”").foregroundStyle(Palette.ink3) }
-                    if !c.subtitle.isEmpty { Text(c.subtitle).foregroundStyle(Palette.ink2).multilineTextAlignment(.center) }
+                    Text(c.shownName).typeface(.title).foregroundStyle(Palette.label).multilineTextAlignment(.center)
+                    if !c.name.nickname.isEmpty && !c.isCompany { Text("“\(c.name.nickname)”").foregroundStyle(Palette.label2) }
+                    if !c.subtitle.isEmpty { Text(c.subtitle).foregroundStyle(Brand.ink2).multilineTextAlignment(.center) }
                     actions(c).padding(.top, 8)
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 4)
             }
-            .listRowBackground(Color.clear)
+            .listRowSeparator(.hidden)
 
             if !c.phones.isEmpty {
                 Section {
                     ForEach(Array(c.phones.enumerated()), id: \.offset) { _, p in
                         field(label: p.label, value: p.value) { open(phoneURL("tel", p.value)) }
-                            .swipeActions { Button(t("ios.contacts.message", "Message"), systemImage: "message") { open(phoneURL("sms", p.value)) }.tint(.green) }
+                            .swipeActions { Button(t("ios.contacts.message", "Message"), systemImage: "message") { open(phoneURL("sms", p.value)) }.tint(ModuleStyle.contacts.text) }
                     }
                 }
             }
@@ -108,12 +108,12 @@ struct ContactDetail: View {
                 }
             }
             if !c.notes.isEmpty {
-                Section(t("ios.contacts.notes", "Notes")) { Text(c.notes).foregroundStyle(Palette.ink).textSelection(.enabled) }
+                Section(head: t("ios.contacts.notes", "Notes")) { Text(c.notes).foregroundStyle(Palette.label).textSelection(.enabled) }
             }
             if !c.groups.isEmpty {
-                Section(t("ios.contacts.groups", "Groups")) {
+                Section(head: t("ios.contacts.groups", "Groups")) {
                     ForEach(c.groups, id: \.self) { g in
-                        Button { model.filter = .group(g); model.path = [] } label: { SettingLabel(g) { IconChip("person.2.fill", .indigo) } }
+                        Button { model.filter = .group(g); model.path = [] } label: { SettingLabel(g) { IconChip("person.2") } }
                     }
                 }
             }
@@ -142,13 +142,13 @@ struct ContactDetail: View {
                 Button { Task { await model.exportContact(c) } } label: { Label(t("ios.contacts.share", "Share Contact"), systemImage: "square.and.arrow.up") }
                 if let b = model.book(c.book), model.bookList.count > 1 {
                     LabeledContent(t("ios.contacts.book", "Address Book")) {
-                        HStack(spacing: 6) { Circle().fill(model.color(of: b.id)).frame(width: 8, height: 8); Text(b.name) }.foregroundStyle(Palette.ink3)
+                        HStack(spacing: 6) { Circle().fill(model.color(of: b.id)).frame(width: 8, height: 8); Text(b.name) }.foregroundStyle(Palette.label2)
                     }
                 }
             }
             if c.writable {
                 Section {
-                    Button(t("ios.contacts.delete", "Delete Contact"), role: .destructive) { confirmDelete = true }
+                    Button(t("ios.contacts.delete", "Delete Contact"), role: .destructive) { confirmDelete = true }.foregroundStyle(Palette.danger)
                 }
             }
         }
@@ -159,17 +159,17 @@ struct ContactDetail: View {
     func actions(_ c: ConContact) -> some View {
         HStack(spacing: 12) {
             if let p = c.phones.first {
-                ActionButton(symbol: "message.fill", title: t("ios.contacts.message", "Message")) { open(phoneURL("sms", p.value)) }
-                ActionButton(symbol: "phone.fill", title: t("ios.contacts.call", "Call")) { open(phoneURL("tel", p.value)) }
+                ActionButton(symbol: "message", title: t("ios.contacts.message", "Message")) { open(phoneURL("sms", p.value)) }
+                ActionButton(symbol: "phone", title: t("ios.contacts.call", "Call")) { open(phoneURL("tel", p.value)) }
             }
             if let e = c.emails.first {
-                ActionButton(symbol: "envelope.fill", title: t("ios.contacts.mail", "Mail")) { open(URL(string: "mailto:\(e.value)")) }
+                ActionButton(symbol: "envelope", title: t("ios.contacts.mail", "Mail")) { open(URL(string: "mailto:\(e.value)")) }
             }
             if let a = c.addresses.first(where: { !$0.isEmpty }) {
-                ActionButton(symbol: "map.fill", title: t("ios.contacts.map", "Map")) { open(mapURL(a)) }
+                ActionButton(symbol: "map", title: t("ios.contacts.map", "Map")) { open(mapURL(a)) }
             }
             if let u = c.urls.first {
-                ActionButton(symbol: "safari.fill", title: t("ios.contacts.website", "Website")) { open(webURL(u.value)) }
+                ActionButton(symbol: "safari", title: t("ios.contacts.website", "Website")) { open(webURL(u.value)) }
             }
         }
     }
@@ -178,8 +178,8 @@ struct ContactDetail: View {
     func field(label: String, value: String, tappable: Bool = true, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             VStack(alignment: .leading, spacing: 2) {
-                if !label.isEmpty { Text(ConLabelText.title(label)).font(.caption).foregroundStyle(Palette.ink3) }
-                Text(value).foregroundStyle(tappable ? ConTokens.accentText : Palette.ink).multilineTextAlignment(.leading)
+                if !label.isEmpty { Text(ConLabelText.title(label)).font(.caption).foregroundStyle(Palette.label2) }
+                Text(value).foregroundStyle(tappable ? ModuleStyle.contacts.text : Palette.label).multilineTextAlignment(.leading)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
@@ -225,11 +225,11 @@ struct ActionButton: View {
         Button(action: action) {
             VStack(spacing: 4) {
                 Image(systemName: symbol).font(.system(size: 18, weight: .semibold))
-                Text(title).font(.caption2)
+                Text(title).font(.caption2.weight(.semibold))
             }
-            .foregroundStyle(ConTokens.accentText)
+            .foregroundStyle(ModuleStyle.contacts.text)
             .frame(width: 64, height: 56)
-            .background(Palette.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .background(ModuleStyle.contacts.soft, in: RoundedRectangle(cornerRadius: 14))
         }
         .buttonStyle(.plain)
     }

@@ -1,7 +1,6 @@
 ---
-// One page per docs/<slug>.md, as the repo has it, in the home page's style: the docs' groups in a
-// sidebar (a menu on a phone), the page with a big title and its lede, dark terminal code with a
-// copy button, the sections on wide screens (following the reader), and the pages either side.
+// One page per docs/<slug>.md, as the repo has it: OwnWing's room, with the docs' groups on the paint (a menu on a
+// phone), the page's title on it, the page on the sheet, and its sections at the side (following the reader).
 import { getCollection, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import { DOC_GROUPS, DOCS, DOCS_HOME, REPO } from "../../lib/site";
@@ -23,7 +22,7 @@ const next = i >= 0 ? DOCS[i + 1] : undefined;
 ---
 
 <Base title={`${title} · OwnWing docs`} description={first?.slice(0, 160) ?? title}>
-  <div class="wrap docs">
+  <div class="room docs">
     <aside class="side">
       <details class="menu" data-menu open>
         <summary><span>{doc?.label ?? title}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></summary>
@@ -42,26 +41,31 @@ const next = i >= 0 ? DOCS[i + 1] : undefined;
       </details>
     </aside>
 
-    <article class="doc">
-      {doc && <p class="crumb"><a href={DOCS_HOME}>Docs</a><span aria-hidden="true">/</span>{doc.group}</p>}
-      <div class="prose" data-prose>
-        <Content />
+    <div class="page">
+      <header class="head">
+        <h1>{title}</h1>
+      </header>
+      <div class="sheet">
+        <article class="doc">
+          <div class="prose" data-prose>
+            <Content />
+          </div>
+          <nav class="pager" aria-label="More docs">
+            {prev ? <a class="pg prev" href={`/docs/${prev.slug}/`}><span>Previous</span>{prev.label}</a> : <span></span>}
+            {next && <a class="pg next" href={`/docs/${next.slug}/`}><span>Next</span>{next.label}</a>}
+          </nav>
+          <p class="edit"><a href={`${REPO}/blob/main/docs/${entry.id}.md`}>Edit this page on GitHub</a></p>
+        </article>
+        {sections.length > 1 && (
+          <nav class="toc" aria-label="On this page" data-toc>
+            <p>On this page</p>
+            <ul>
+              {sections.map((h) => <li><a href={`#${h.slug}`} data-to={h.slug}>{h.text}</a></li>)}
+            </ul>
+          </nav>
+        )}
       </div>
-      <nav class="pager" aria-label="More docs">
-        {prev ? <a class="pg prev" href={`/docs/${prev.slug}/`}><span>Previous</span>{prev.label}</a> : <span></span>}
-        {next && <a class="pg next" href={`/docs/${next.slug}/`}><span>Next</span>{next.label}</a>}
-      </nav>
-      <p class="edit"><a href={`${REPO}/blob/main/docs/${entry.id}.md`}>Edit this page on GitHub</a></p>
-    </article>
-
-    {sections.length > 1 && (
-      <nav class="toc" aria-label="On this page" data-toc>
-        <p>On this page</p>
-        <ul>
-          {sections.map((h) => <li><a href={`#${h.slug}`} data-to={h.slug}>{h.text}</a></li>)}
-        </ul>
-      </nav>
-    )}
+    </div>
   </div>
 </Base>
 
@@ -99,7 +103,7 @@ const next = i >= 0 ? DOCS[i + 1] : undefined;
     const heads = [...links.keys()].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     const mark = () => {
       let current = heads[0];
-      for (const h of heads) if (h.getBoundingClientRect().top <= 120) current = h;
+      for (const h of heads) if (h.getBoundingClientRect().top <= 140) current = h;
       links.forEach((a, id) => a.toggleAttribute("data-on", id === current?.id));
     };
     addEventListener("scroll", mark, { passive: true });
@@ -108,90 +112,73 @@ const next = i >= 0 ? DOCS[i + 1] : undefined;
 </script>
 
 <style>
-  .docs { display: grid; grid-template-columns: 240px minmax(0, 1fr) 220px; gap: clamp(32px, 4vw, 64px); padding-block: 48px 120px; align-items: start; }
+  .docs { display: grid; grid-template-rows: 1fr; grid-template-columns: 236px minmax(0, 1fr); gap: 0 24px; align-items: start; padding-inline: clamp(12px, 2vw, 24px); }
+  .page { max-width: 1240px; width: 100%; align-self: stretch; display: flex; flex-direction: column; }
+  .head h1 { font-size: clamp(40px, 5vw, 72px); max-width: 22ch; }
 
-  /* the sidebar */
-  .side { position: sticky; top: 88px; max-height: calc(100vh - 112px); overflow-y: auto; scrollbar-width: thin; }
+  /* the places, on the paint; the open one is ink */
+  .side { position: sticky; top: 88px; max-height: calc(100svh - 88px); overflow-y: auto; scrollbar-width: none; padding-block: 24px; }
   .menu summary { display: none; }
-  .sgroup + .sgroup { margin-top: 20px; }
-  .sgroup p { font-size: 13px; font-weight: 600; color: var(--ink); margin: 0 0 6px 12px; }
-  .sgroup ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-  .sgroup a { display: block; padding: 8px 12px; border-radius: 10px; color: var(--ink-2); text-decoration: none; font-size: 15px; transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out); }
-  .sgroup a:hover { background: var(--surface-2); color: var(--ink); }
-  .sgroup a[aria-current="page"] { background: var(--accent-soft); color: var(--accent-text); font-weight: 500; }
+  .sgroup + .sgroup { margin-top: 16px; }
+  .sgroup p { font: 800 14px/1 var(--display); margin: 0 0 6px 16px; }
+  .sgroup a { display: flex; align-items: center; min-height: 40px; padding: 6px 16px; border-radius: 99px; text-decoration: none; font: 800 16px/1.15 var(--display); }
+  .sgroup a[aria-current="page"] { background: #14183D; }
+  @media (hover: hover) { .sgroup a:not([aria-current]):hover { background: rgb(255 255 255 / 0.14); } }
 
-  /* the page */
-  .doc { min-width: 0; max-width: 780px; animation: rise 700ms var(--ease-out) both; }
-  .crumb { display: flex; gap: 8px; font-size: 14px; color: var(--ink-3); margin-bottom: 20px; }
-  .crumb a { color: var(--ink-3); text-decoration: none; }
-  .crumb a:hover { color: var(--ink); }
-
+  /* the page on its sheet */
+  .sheet { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: clamp(24px, 4vw, 64px); align-items: start; }
+  .doc { max-width: 740px; width: 100%; justify-self: center; }
   .prose { font-size: 17px; line-height: 1.7; }
-  .prose :global(h1) { font-size: clamp(40px, 5.2vw, 68px); letter-spacing: -0.045em; line-height: 1; margin-bottom: 24px; }
-  .prose :global(h1 + p) { font-size: clamp(19px, 1.5vw, 22px); line-height: 1.55; color: var(--ink-2); margin-bottom: 40px; }
-  .prose :global(h2) { font-size: clamp(26px, 2.6vw, 34px); letter-spacing: -0.03em; margin: 56px 0 16px; padding-top: 32px; border-top: 1px solid var(--line); scroll-margin-top: 88px; }
-  .prose :global(h3) { font-size: 21px; letter-spacing: -0.015em; margin: 40px 0 12px; scroll-margin-top: 88px; }
-  .prose :global(.anchor) { margin-inline-start: 12px; color: var(--ink-3); text-decoration: none; opacity: 0; transition: opacity 150ms var(--ease-out); font-weight: 400; }
+  /* the title stands on the paint */
+  .prose > :global(h1:first-child) { display: none; }
+  .prose :global(h1 + p) { font-size: clamp(19px, 1.5vw, 22px); line-height: 1.5; color: var(--ink); margin-bottom: 40px; }
+  .prose :global(h2) { margin: 64px 0 16px; scroll-margin-top: 96px; }
+  .prose :global(h3) { font-size: 22px; margin: 40px 0 12px; scroll-margin-top: 96px; }
+  .prose :global(.anchor) { margin-inline-start: 12px; color: var(--accent-text); text-decoration: none; opacity: 0; transition: opacity 150ms var(--ease-out); }
   .prose :global(h2:hover .anchor), .prose :global(h3:hover .anchor), .prose :global(.anchor:focus-visible) { opacity: 1; }
   .prose :global(p), .prose :global(ul), .prose :global(ol), .prose :global(pre), .prose :global(table) { margin: 0 0 20px; }
-  .prose :global(p), .prose :global(li) { color: var(--ink-2); }
+  .prose :global(ul), .prose :global(ol) { padding-inline-start: 24px; list-style: disc; } .prose :global(ol) { list-style: decimal; }
+  .prose :global(p), .prose :global(li), .prose :global(td) { color: var(--ink-2); }
   .prose :global(li) { margin-bottom: 8px; padding-inline-start: 4px; }
-  .prose :global(li::marker) { color: var(--ink-3); }
+  .prose :global(li::marker) { color: var(--accent-text); font-weight: 600; }
   .prose :global(strong) { color: var(--ink); font-weight: 600; }
   .prose :global(a) { color: var(--accent-text); }
-  .prose :global(:not(pre) > code) { font-size: 0.86em; background: var(--surface-2); color: var(--ink); padding: 2px 8px; border-radius: 6px; overflow-wrap: anywhere; }
+  .prose :global(:not(pre) > code) { color: var(--ink); }
+  .prose :global(pre) { position: relative; padding: 20px 96px 20px 24px; border-radius: var(--r-card); font-size: 14px; line-height: 1.65; overflow-x: auto; background: #14183D !important; }
+  :global(:root[data-theme="dark"]) .prose :global(pre) { background: var(--ground) !important; }
+  .prose :global(pre code) { font-size: inherit; line-height: inherit; overflow-wrap: normal; }
+  .prose :global(.copy) { position: absolute; top: 10px; right: 10px; min-height: 36px; padding: 0 16px; border: 0; border-radius: 99px; background: var(--gold); color: #14183D; font: 800 14px/1 var(--display); cursor: pointer; }
+  .prose :global(.copy:active) { transform: scale(.97); }
+  .prose :global(table) { display: block; overflow-x: auto; border-collapse: collapse; font-size: 15px; }
+  .prose :global(th), .prose :global(td) { text-align: start; padding: 12px 16px 12px 0; vertical-align: top; }
+  .prose :global(thead:not(:has(th:not(:empty)))) { display: none; }
+  .prose :global(th) { font: 800 15px/1.3 var(--display); border-bottom: 2px solid var(--ink); }
+  .prose :global(tbody tr + tr td) { border-top: 1px solid var(--line); }
+  .prose :global(blockquote) { margin: 0 0 20px; padding: 18px 22px; border-radius: var(--r-card); background: var(--blue-soft); }
+  .prose :global(blockquote.callout-warning), .prose :global(blockquote.callout-caution) { background: var(--gold-soft); }
+  .prose :global(blockquote p) { color: var(--ink); } .prose :global(blockquote > :last-child) { margin-bottom: 0; }
 
-  /* code: the home page's dark terminal */
-  .prose :global(pre) { position: relative; padding: 20px 88px 20px 24px; border-radius: 16px; font-size: 14px; line-height: 1.65; overflow-x: auto; background: var(--term) !important; border: 1px solid var(--term-line); }
-  .prose :global(pre code) { font-size: inherit; }
-  .prose :global(.copy) { position: absolute; top: 12px; right: 12px; height: 32px; padding: 0 16px; border: 0; border-radius: var(--r-pill); background: var(--term-2); color: var(--term-ink); font: 500 13px/1 var(--font); cursor: pointer; opacity: 0.85; transition: opacity 150ms var(--ease-out); }
-  .prose :global(.copy:hover) { opacity: 1; }
-
-  /* tables: a card */
-  .prose :global(table) { display: block; overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; border-collapse: separate; border-spacing: 0; font-size: 15px; background: var(--surface); }
-  .prose :global(th), .prose :global(td) { text-align: start; padding: 12px 16px; vertical-align: top; }
-  .prose :global(th) { color: var(--ink); font-weight: 600; background: var(--surface-2); }
-  .prose :global(tbody tr td) { border-top: 1px solid var(--line); }
-  .prose :global(td) { color: var(--ink-2); }
-  .prose :global(blockquote) { margin: 0 0 20px; padding: 4px 0 4px 20px; border-inline-start: 3px solid var(--accent); }
-  /* GitHub's alerts (remark-doc-links.mjs): a callout with its icon; a warning in the caution colour */
-  .prose :global(blockquote.callout) { position: relative; padding: 14px 18px; padding-inline-start: 50px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--surface-2); }
-  .prose :global(blockquote.callout-warning), .prose :global(blockquote.callout-caution) { border-color: var(--caution-line); background: var(--caution-soft); }
-  .prose :global(blockquote.callout::before) { content: ""; position: absolute; inset-inline-start: 18px; top: 16px; width: 20px; height: 20px; background: var(--accent); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 11v5M12 8h.01'/%3E%3C/svg%3E") center / contain no-repeat; }
-  .prose :global(blockquote.callout-warning::before), .prose :global(blockquote.callout-caution::before) { background: var(--caution); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.3 4.2 2.6 17.6A2 2 0 0 0 4.3 20.6h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01'/%3E%3C/svg%3E"); }
-  .prose :global(blockquote.callout > :last-child) { margin-bottom: 0; }
-
-  /* the pages either side */
-  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 80px; }
-  .pg { display: grid; gap: 4px; padding: 20px 24px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); text-decoration: none; color: var(--ink); font-weight: 600; font-size: 17px; transition: border-color 150ms var(--ease-out); }
-  .pg span { font-size: 13px; font-weight: 400; color: var(--ink-3); }
-  .pg:hover { border-color: var(--accent); }
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 80px; }
+  .pg { display: grid; gap: 6px; padding: 20px 24px; border-radius: var(--r-card); background: var(--blue-soft); text-decoration: none; font: 800 18px/1.2 var(--display); }
+  .pg span { font: 400 14px/1 var(--font); color: var(--ink-2); }
   .pg.next { text-align: end; grid-column: 2; }
-  .edit { margin-top: 24px; font-size: 14px; }
-  .edit a { color: var(--ink-3); }
+  .edit { margin-top: 24px; font-size: 15px; } .edit a { color: var(--ink-3); }
 
-  /* the contents */
-  .toc { position: sticky; top: 88px; max-height: calc(100vh - 112px); overflow-y: auto; border-inline-start: 1px solid var(--line); padding-inline-start: 16px; }
-  .toc p { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
-  .toc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-  .toc a { position: relative; display: block; padding: 4px 0; color: var(--ink-3); text-decoration: none; font-size: 14px; line-height: 1.35; transition: color 150ms var(--ease-out); }
+  .toc { position: sticky; top: 96px; max-height: calc(100svh - 120px); overflow-y: auto; scrollbar-width: none; }
+  .toc p { font: 800 15px/1 var(--display); margin-bottom: 10px; }
+  .toc a { display: block; padding: 6px 12px; margin-inline-start: -12px; border-radius: 12px; color: var(--ink-3); text-decoration: none; font-size: 14px; line-height: 1.35; }
   .toc a:hover { color: var(--ink); }
-  .toc a[data-on] { color: var(--accent-text); }
-  .toc a[data-on]::before { content: ""; position: absolute; inset-inline-start: -17px; top: 4px; bottom: 4px; width: 2px; border-radius: 2px; background: var(--accent); }
+  .toc a[data-on] { background: var(--blue-soft); color: var(--blue-text); font-weight: 600; }
 
-  @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
-
-  @media (max-width: 1180px) { .docs { grid-template-columns: 220px minmax(0, 1fr); } .toc { display: none; } }
+  @media (max-width: 1180px) { .sheet { grid-template-columns: minmax(0, 1fr); } .toc { display: none; } }
   @media (max-width: 900px) {
-    .docs { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 16px; }
-    .side { position: sticky; top: 64px; z-index: 5; max-height: none; overflow: visible; margin-inline: calc(var(--gutter) * -1); padding: 8px var(--gutter); background: color-mix(in oklch, var(--canvas) 92%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
-    .menu summary { display: flex; align-items: center; justify-content: space-between; height: 44px; padding: 0 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); font-weight: 500; cursor: pointer; list-style: none; }
+    .docs { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; padding-inline: 0; }
+    .side { position: static; max-height: none; padding: 0 20px 24px; }
+    .menu summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 20px; border-radius: 99px; background: #14183D; font: 800 16px/1 var(--display); cursor: pointer; list-style: none; }
     .menu summary::-webkit-details-marker { display: none; }
-    .menu summary svg { width: 18px; height: 18px; fill: none; stroke: var(--ink-3); stroke-width: 2; transition: transform 200ms var(--ease-out); }
+    .menu summary svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s var(--ease-out); }
     .menu[open] summary svg { transform: rotate(180deg); }
-    .menu nav { padding: 16px 4px 8px; max-height: 60vh; overflow-y: auto; }
-    .pager { grid-template-columns: minmax(0, 1fr); }
-    .pg.next { grid-column: auto; }
-    .prose :global(h2) { margin-top: 56px; }
+    .menu nav { padding-top: 20px; } .sgroup a { min-height: 44px; }
+    .pager { grid-template-columns: minmax(0, 1fr); } .pg.next { grid-column: auto; text-align: start; }
   }
 </style>

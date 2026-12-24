@@ -1,5 +1,5 @@
-// The frame's motion, as in Files and Photos (their motion.tsx), drawn with CSS transitions: a
-// black pill that slides under the open place of a group.
+// The frame's motion, as in Files and Photos (their motion.tsx), drawn with CSS transitions: an
+// ink capsule that slides under the open place of a group.
 import { useLayoutEffect, useRef } from "react";
 
 export const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;

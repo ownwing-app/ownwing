@@ -12,6 +12,7 @@ import { ask } from "../confirm";
 import { dateline, duration, num } from "../format";
 import { t, tr } from "../i18n";
 import { getTrashDays } from "../prefs";
+import { Empty } from "../shell";
 
 export interface ReviewItem {
   id: number;
@@ -85,7 +86,7 @@ function Still({ k, alt }: { k: string; alt: string }) {
   const [sharp, setSharp] = useState(false);
   return (
     <span className="rv-still">
-      <img className="rv-lo" src={thumbUrl(k, "l")} alt="" aria-hidden />
+      <img src={thumbUrl(k, "l")} alt="" aria-hidden />
       <img className={`rv-hi${sharp ? " in" : ""}`} src={thumbUrl(k, "p")} alt={alt} onLoad={() => setSharp(true)} />
     </span>
   );
@@ -372,7 +373,7 @@ export function ReviewDeck({ open, start, prefill, onClose, onPreview }: {
             </div>
           )}
           {items && items.length === 0 && (
-            <div className="rv-empty"><Check size={34} /><p>{t("photos.review.empty", "Nothing waits in To review. The sorter was sure about everything.")}</p><button className="btn primary" onClick={close}>{t("photos.review.to_desk", "Back to the Desk")}</button></div>
+            <Empty bird="owen-cheer"><p>{t("photos.review.empty", "Nothing waits in To review. The sorter was sure about everything.")}</p><button className="btn primary" onClick={close}>{t("photos.review.to_desk", "Back to the Desk")}</button></Empty>
           )}
 
           {items && items.length > 0 && (
@@ -380,13 +381,13 @@ export function ReviewDeck({ open, start, prefill, onClose, onPreview }: {
               <section className="rv-left">
                 {atEnd || !item ? (
                   <div className="rv-stage rv-end-card">
-                    <Check size={34} />
+                    <img src="/flock/owen-cheer.svg" alt="" />
                     <p>{labelled.length ? t("photos.review.end_labelled", "You have labelled {done} of {total}. Check them in the History, then apply.", { done: num.format(labelled.length), total: num.format(items.length) }) : t("photos.review.end", "You reached the end of To review.")}</p>
-                    <button className="btn ghost" onClick={() => { setAt(0); setDir("back"); }}>{t("photos.review.first", "Back to the first photo")}</button>
+                    <button className="btn" onClick={() => { setAt(0); setDir("back"); }}>{t("photos.review.first", "Back to the first photo")}</button>
                   </div>
                 ) : (
                   <figure className={`rv-stage rv-${dir}`} key={item.id}>
-                    {item.kind === "video" ? <Clip item={item} /> : item.key ? <Still k={item.key} alt={item.name} /> : <span className="rv-noimg">{t("photos.review.no_preview", "No preview yet")}</span>}
+                    {item.kind === "video" ? <Clip item={item} /> : item.key ? <Still k={item.key} alt={item.name} /> : <span>{t("photos.review.no_preview", "No preview yet")}</span>}
                     {mine && <span className={`rv-stamp c-${mine.cat}`}>{t("photos.review.stamp", "Labelled: {label}", { label: labelName(mine.cat) })}</span>}
                   </figure>
                 )}
@@ -397,7 +398,7 @@ export function ReviewDeck({ open, start, prefill, onClose, onPreview }: {
                       <strong dir="auto">{item.name}</strong>
                       <span className="figures">{item.kind === "video" ? (item.duration_ms ? t("photos.review.meta_video_len", "{date} · video, {length}", { date: dateline(item.taken_at), length: duration(item.duration_ms / 1000) }) : t("photos.review.meta_video", "{date} · video", { date: dateline(item.taken_at) })) : t("photos.review.meta_size", "{date} · {width} × {height}", { date: dateline(item.taken_at), width: num.format(item.w), height: num.format(item.h) })}</span>
                     </span>
-                    <button type="button" className="btn ghost rv-open" onClick={preview} title={t("photos.review.preview_title", "Open in the normal preview (P)")}><Eye size={18} /> {t("photos.review.preview", "Open preview")}</button>
+                    <button type="button" className="btn" onClick={preview} title={t("photos.review.preview_title", "Open in the normal preview (P)")}><Eye size={18} /> {t("photos.review.preview", "Open preview")}</button>
                   </div>
                 )}
               </section>
@@ -414,7 +415,7 @@ export function ReviewDeck({ open, start, prefill, onClose, onPreview }: {
                 <div className="rv-scroll">
                 {tab === "label" && item && !atEnd && (
                   <>
-                    <section className="rv-card rv-sees">
+                    <section className="rv-sees">
                       <h3>{t("photos.review.sees", "What the model sees")}</h3>
                       {item.scores ? (
                         <ul>
@@ -437,7 +438,7 @@ export function ReviewDeck({ open, start, prefill, onClose, onPreview }: {
                         const sug = c.key === item.suggest && (!!item.scores || !!item.make);
                         const on = mine?.cat === c.key;
                         return (
-                          <button key={c.key} type="button" className={`rv-choice c-${c.key}${sug ? " suggested" : ""}${on ? " on" : ""}`} onClick={() => label(c.key)} aria-pressed={on}>
+                          <button key={c.key} type="button" className={`rv-choice c-${c.key}${on ? " on" : ""}`} onClick={() => label(c.key)} aria-pressed={on}>
                             <kbd>{i + 1}</kbd>
                             <span className="rv-choice-text">
                               <strong><span className="rv-dot" aria-hidden />{labelName(c.key)}</strong>
@@ -452,7 +453,7 @@ export function ReviewDeck({ open, start, prefill, onClose, onPreview }: {
                 )}
 
                 {tab === "history" && (
-                  <section className="rv-card rv-history" aria-label={t("photos.review.history", "Labelled photos")}>
+                  <section className="rv-history" aria-label={t("photos.review.history", "Labelled photos")}>
                     {labelled.length === 0 ? (
                       <p className="rv-why">{t("photos.review.history_empty", "No labels yet. Each label you give appears here, newest first, to change before applying.")}</p>
                     ) : (
@@ -483,17 +484,17 @@ export function ReviewDeck({ open, start, prefill, onClose, onPreview }: {
                 <div className="rv-foot">
                 {item && !atEnd && (
                   <div className="rv-actions">
-                      <button type="button" className="btn ghost" onClick={back} disabled={!hist.length} title={t("photos.review.previous_title", "Previous ({key})", { key: tr().dir === "rtl" ? "→" : "←" })} aria-label={t("photos.common.previous", "Previous")}><ArrowLeft size={18} style={flip()} /></button>
-                      <button type="button" className="btn ghost" onClick={skip} title={t("photos.review.skip_title", "Next without a label (Space)")}>{t("photos.review.skip", "Skip")} <ArrowRight size={16} style={flip()} /></button>
-                      <button type="button" className={`btn ghost danger${mine?.cat === "trash" ? " on" : ""}`} onClick={() => label("trash")} title={t("photos.review.trash_title", "Label for the trash (Delete)")}><Trash size={18} /> {labelName("trash")}</button>
-                      <button type="button" className="btn ghost" onClick={undo} title={t("photos.review.take_back_title", "Take back the last label (Z)")} aria-label={t("photos.review.take_back", "Take back the last label")} disabled={!labelled.length}><ArrowCounterClockwise size={18} /></button>
+                      <button type="button" className="btn" onClick={back} disabled={!hist.length} title={t("photos.review.previous_title", "Previous ({key})", { key: tr().dir === "rtl" ? "→" : "←" })} aria-label={t("photos.common.previous", "Previous")}><ArrowLeft size={18} style={flip()} /></button>
+                      <button type="button" className="btn" onClick={skip} title={t("photos.review.skip_title", "Next without a label (Space)")}>{t("photos.review.skip", "Skip")} <ArrowRight size={16} style={flip()} /></button>
+                      <button type="button" className={`btn danger${mine?.cat === "trash" ? " on" : ""}`} onClick={() => label("trash")} title={t("photos.review.trash_title", "Label for the trash (Delete)")}><Trash size={18} /> {labelName("trash")}</button>
+                      <button type="button" className="btn" onClick={undo} title={t("photos.review.take_back_title", "Take back the last label (Z)")} aria-label={t("photos.review.take_back", "Take back the last label")} disabled={!labelled.length}><ArrowCounterClockwise size={18} /></button>
                   </div>
                 )}
                 <div className="rv-apply">
                   {applied && (
                     <div className="rv-applied" role="status">
                       <Check size={18} /> <span>{applied.text}</span>
-                      <button type="button" className="btn ghost" onClick={() => undoApplied()}>{t("photos.common.undo", "Undo")}</button>
+                      <button type="button" className="btn" onClick={() => undoApplied()}>{t("photos.common.undo", "Undo")}</button>
                     </div>
                   )}
                   <button type="button" className="btn primary rv-apply-btn" onClick={apply} disabled={!labelled.length || applying}>

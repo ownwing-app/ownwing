@@ -97,17 +97,13 @@ public extension EnvironmentValues {
     }
 }
 
-/// Back to the OwnWing hub, the same in every module (top left): "‹ Home", like an iOS back
-/// button to the screen you came from. A tap always goes home (never to the app list); a long
-/// press lists the other apps, as a back button's long press lists where it can go.
+/// The app's own logo at the start of its top row: a tap goes Home (never to the app list), a long press
+/// lists the other apps, as a back button's long press lists where it can go.
 public struct OwnWingHubButton: View {
     @Environment(\.goHome) private var goHome
     @Environment(\.ownwingApps) private var apps
-    var tint: Color?
-    /// Just the chevron, as iOS shortens a back button when the bar is full (a module whose bar
-    /// also holds a switcher, a bell, search and the avatar)
-    var compact: Bool
-    public init(tint: Color? = nil, compact: Bool = false) { self.tint = tint; self.compact = compact }
+    let mark: AppMark.Kind
+    public init(_ mark: AppMark.Kind) { self.mark = mark }
     public var body: some View {
         if let goHome {
             Menu {
@@ -120,12 +116,7 @@ public struct OwnWingHubButton: View {
                     }
                 }
             } label: {
-                HStack(spacing: 3) {
-                    Image(systemName: "chevron.backward").font(.system(size: 15, weight: .semibold))
-                    if !compact { Text(t("ios.ui.home", "Home")).font(.system(size: 16, weight: .medium)) }
-                }
-                .foregroundStyle(tint ?? Color.primary)
-                .padding(.horizontal, 4)
+                AppMark(mark, size: 38).frame(width: 44, height: 44)
             } primaryAction: {
                 goHome()
             }
@@ -137,7 +128,7 @@ public struct OwnWingHubButton: View {
     }
 }
 
-// MARK: - Your account, the same in every module (owner's decision 2026-11-30)
+// MARK: - Your account, the same in every module
 
 /// What every module's avatar menu needs from the app around it: who is signed in, the account
 /// pages (OwnWing), and signing out of OwnWing (one Sign out for everything, like Google or Apple).
@@ -188,19 +179,17 @@ public struct ModuleAccountMenu: View {
     @State private var confirmSignOut = false
     let settings: () -> Void
     var extra: [(title: String, symbol: String, action: () -> Void)]
-    var tint: Color?
 
     /// `extra`: a module's own items, shown before Settings (Photos' Backup, for example).
-    public init(tint: Color? = nil, extra: [(title: String, symbol: String, action: () -> Void)] = [], settings: @escaping () -> Void) {
-        self.tint = tint
+    public init(extra: [(title: String, symbol: String, action: () -> Void)] = [], settings: @escaping () -> Void) {
         self.extra = extra
         self.settings = settings
     }
 
     public var body: some View {
         // the module's Notifications first (its bell, the same everywhere), then the avatar
-        HStack(spacing: 16) {
-            ModuleNotificationsButton(tint: tint)
+        HStack(spacing: 10) {
+            ModuleNotificationsButton()
             menu
         }
     }
@@ -240,10 +229,10 @@ public struct ModuleAccountMenu: View {
         } label: {
             Group {
                 if let account {
-                    OwnWingAvatar(name: account.name, seed: account.sub, size: 32)
+                    OwnWingAvatar(name: account.name, me: true, size: 38)
                 } else {
-                    Image(systemName: "person.crop.circle").font(.system(size: 22, weight: .regular)).foregroundStyle(tint ?? Color.primary)
-                        .frame(width: 32, height: 32)
+                    Image(systemName: "person.crop.circle").font(.system(size: 24, weight: .medium))
+                        .frame(width: 38, height: 38)
                 }
             }
             .accessibilityLabel(t("ios.ui.your_account_short", "Your account"))
@@ -252,20 +241,18 @@ public struct ModuleAccountMenu: View {
     }
 }
 
-/// A person's initials on their own colour: the same everywhere (every module's menu, People, and
-/// OwnWing's web, `apps/auth/web/src/api.ts` `tone`). `fill`: another colour, as Home's own
-/// avatar takes the accent (the web's `.avatar.me`).
+/// A person's initials: ink for the one signed in (`me`), else quiet in the colours of the app around them.
 public struct OwnWingAvatar: View {
     let name: String
-    let seed: String
+    let me: Bool
     var size: CGFloat
-    var fill: Color?
-    public init(name: String, seed: String, size: CGFloat = 40, fill: Color? = nil) { self.name = name; self.seed = seed; self.size = size; self.fill = fill }
+    @Environment(\.room) private var room
+    public init(name: String, me: Bool = false, size: CGFloat = 40) { self.name = name; self.me = me; self.size = size }
     public var body: some View {
         Text(OwnWingAvatar.initials(name))
-            .font(.system(size: size * 0.38, weight: .semibold)).foregroundStyle(.white)
+            .font(.custom(Typeface.name, fixedSize: size * 0.38)).foregroundStyle(me ? Brand.onInk : room.text)
             .frame(width: size, height: size)
-            .background(fill ?? OwnWingAvatar.tone(seed), in: Circle())
+            .background(me ? Brand.ink : room.soft, in: Circle())
             .accessibilityHidden(true)
     }
     public static func initials(_ name: String) -> String {
@@ -273,15 +260,5 @@ public struct OwnWingAvatar: View {
         var out = parts.first?.first.map(String.init) ?? "?"
         if parts.count > 1, let c = parts.last?.first { out.append(c) }
         return out.uppercased()
-    }
-    /// The same tones as the web's avatars.
-    static let tones: [UInt32] = [0xF35726, 0x2F7DF6, 0x0F9D6B, 0x8E5CF0, 0xD9480F, 0x1F8A9E, 0xC2410C, 0x475569]
-    public static func tone(_ seed: String) -> Color {
-        var h: UInt32 = 0
-        for c in seed.unicodeScalars {
-            h = h &* 31
-            h = h &+ c.value
-        }
-        return Color(hex: tones[Int(h % UInt32(tones.count))])
     }
 }

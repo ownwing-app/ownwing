@@ -135,12 +135,12 @@ export function Notifications() {
   const tools = (
     <>
       {unread > 0 && (
-        <button className="btn ghost" onClick={readAll}>
+        <button className="tool-pill pill" onClick={readAll}>
           {t("photos.notifications.mark_all", "Mark all as read")}
         </button>
       )}
       {!!items?.length && (
-        <button className="btn ghost" onClick={clearAll}>
+        <button className="tool-pill pill" onClick={clearAll}>
           {t("photos.notifications.clear_all", "Clear all")}
         </button>
       )}
@@ -149,10 +149,10 @@ export function Notifications() {
   const time = (ms: number) => fmt(ms, { hour: "numeric", minute: "2-digit" });
 
   return (
-    <div className="notif-page">
+    <>
       <PageHead title={t("photos.notifications.title", "Notifications")}>{tools}</PageHead>
       {offer && (
-        <div className="notif-banner panel" role="region" aria-label={t("photos.notifications.alerts", "Get alerts on this computer?")}>
+        <div className="notif-banner" role="region" aria-label={t("photos.notifications.alerts", "Get alerts on this computer?")}>
           <Bell size={22} />
           <p>{t("photos.notifications.alerts", "Get alerts on this computer?")}</p>
           <button className="notif-btn primary" onClick={() => void turnOnAlerts()}>
@@ -166,9 +166,11 @@ export function Notifications() {
       {items === null ? (
         <div className="notif-wait" aria-busy />
       ) : !items.length ? (
-        <div className="notif-empty">
-          <Bell size={44} />
-          <h2>{t("photos.notifications.empty", "No notifications")}</h2>
+        <div className="empty">
+          <div className="empty-art" aria-hidden>
+            <img src="/flock/owen.svg" alt="" />
+          </div>
+          <strong>{t("photos.notifications.empty", "No notifications")}</strong>
           <p>{t("photos.notifications.empty_note", "When your apps have something to tell you, it shows up here.")}</p>
         </div>
       ) : (
@@ -176,12 +178,12 @@ export function Notifications() {
           {days.map(({ day, rows }) => (
             <section key={day} className="notif-day">
               <h2 className="notif-day-title">{dayLabel(day)}</h2>
-              <ul className="notif-list panel">
+              <ul className="notif-list">
                 {rows.map((n) => (
                   <li key={n.id} className="notif" data-unread={!n.read || undefined}>
                     <span className="notif-dot" aria-hidden />
-                    <Mark size={32} />
-                    <div className="notif-text">
+                    <Mark size={38} />
+                    <div>
                       <div className="notif-line">
                         {n.url ? (
                           <a className="notif-title" href={n.url} onClick={(e) => tap(e, n, n.url)} dir="auto">
@@ -224,6 +226,6 @@ export function Notifications() {
           <div ref={end} className="notif-end-mark" aria-hidden />
         </>
       )}
-    </div>
+    </>
   );
 }

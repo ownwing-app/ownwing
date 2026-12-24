@@ -133,7 +133,7 @@ export function ActionsProvider({ children }: { children: ReactNode }) {
       <ConfirmHost />
       <Dialog.Root open={!!sheet} onOpenChange={(o) => !o && setSheet(null)}>
         <Dialog.Portal>
-          <Dialog.Overlay className="sheet-scrim" />
+          <Dialog.Overlay className="scrim" />
           <Dialog.Content className="sheet" aria-describedby={undefined}>
             {sheet && <SheetBody sheet={sheet} close={() => setSheet(null)} actions={actions} setSheet={setSheet} />}
           </Dialog.Content>
@@ -180,7 +180,7 @@ function SheetBody({ sheet, close, actions, setSheet }: { sheet: SheetKind; clos
       return (
         <>
           <SheetHead title={t("photos.actions.this_photo", "This photo")} close={close} />
-          <div className="menu">
+          <div className="menu-list">
             <button className="menu-item" onClick={() => setSheet({ kind: "share", ids: [a.id] })}><ShareNetwork size={19} /> {t("photos.actions.share_link", "Share a link")}</button>
             <a className="menu-item" href={`/api/original/${a.id}`} download onClick={close}><DownloadSimple size={19} /> {t("photos.actions.download_original", "Download the original")}</a>
             {a.status !== "trashed" && (
@@ -235,23 +235,23 @@ function MoveSheet({ ids, close }: { ids: number[]; close(): void }) {
       <nav className="crumbs" aria-label={t("photos.actions.folder", "Folder")}>
         <button onClick={() => setPath("")}>Photos</button>
         {crumbs.map((c, i) => (
-          <span key={i}><CaretRight size={12} className="rtl-flip" /> <button onClick={() => setPath(crumbs.slice(0, i + 1).join("/"))} dir="auto">{c}</button></span>
+          <span key={i}><CaretRight size={12}  /> <button onClick={() => setPath(crumbs.slice(0, i + 1).join("/"))} dir="auto">{c}</button></span>
         ))}
       </nav>
       <div className="folder-list">
         {list?.folders.filter((f) => !["Camera Uploads", "Duplicates"].includes(f.path)).map((f) => (
           <button key={f.path} className="folder-row" onClick={() => setPath(f.path)}>
-            <FolderSimple size={20} /> <span dir="auto">{f.name}</span> <small>{f.count || ""}</small> <CaretRight size={14} className="rtl-flip" />
+            <FolderSimple size={20} /> <span dir="auto">{f.name}</span> <small>{f.count || ""}</small> <CaretRight size={14}  />
           </button>
         ))}
       </div>
       <form className="row-form" onSubmit={(e) => { e.preventDefault(); if (newName.trim()) move(path ? `${path}/${newName.trim()}` : newName.trim()); }}>
         <FolderSimplePlus size={20} />
-        <input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder={t("photos.actions.new_folder_placeholder", "New folder here")} aria-label={t("photos.actions.new_folder_label", "New folder name")} dir="auto" />
+        <input className="field" value={newName} onChange={(e) => setNewName(e.target.value)} placeholder={t("photos.actions.new_folder_placeholder", "New folder here")} aria-label={t("photos.actions.new_folder_label", "New folder name")} dir="auto" />
       </form>
       <p className="sheet-note">{t("photos.actions.move_note", "Moving changes the real files. Other apps that watch the folder may see a moved file as new.")}</p>
-      <div className="sheet-foot">
-        <button className="btn ghost" onClick={close}>{t("photos.common.cancel", "Cancel")}</button>
+      <div className="sheet-actions">
+        <button className="btn" onClick={close}>{t("photos.common.cancel", "Cancel")}</button>
         <button className="btn primary" disabled={busy} onClick={() => move(path)}>{busy ? t("photos.actions.moving", "Moving…") : t("photos.actions.move_here", "Move here")}</button>
       </div>
     </>
@@ -281,13 +281,13 @@ function RenameSheet({ asset, close }: { asset: Asset; close(): void }) {
   return (
     <form onSubmit={save}>
       <SheetHead title={t("photos.actions.rename_title", "Rename the file")} close={close} />
-      <label className="field">
+      <label className="form-field">
         <span>{t("photos.actions.file_name", "File name")}</span>
-        <span className="name-input"><input autoFocus value={stem} onChange={(e) => setStem(e.target.value)} dir="auto" spellCheck={false} /><em>{ext}</em></span>
+        <span className="name-input"><input className="field" autoFocus value={stem} onChange={(e) => setStem(e.target.value)} dir="auto" spellCheck={false} /><em>{ext}</em></span>
       </label>
       {asset.kind === "live" && <p className="sheet-note">{t("photos.actions.rename_live_note", "The Live Photo''s motion part is renamed with it.")}</p>}
-      <div className="sheet-foot">
-        <button type="button" className="btn ghost" onClick={close}>{t("photos.common.cancel", "Cancel")}</button>
+      <div className="sheet-actions">
+        <button type="button" className="btn" onClick={close}>{t("photos.common.cancel", "Cancel")}</button>
         <button className="btn primary" disabled={busy || !stem.trim()}>{busy ? t("photos.actions.renaming", "Renaming…") : t("photos.common.rename", "Rename")}</button>
       </div>
     </form>
@@ -327,18 +327,18 @@ function DateSheet({ ids, asset, close, actions }: { ids: number[]; asset?: Asse
       )}
       {mode === "set" ? (
         <div className="field-row">
-          <label className="field"><span>{t("photos.actions.taken", "Taken")}</span><input dir="ltr" type="datetime-local" step={1} value={value} onChange={(e) => setValue(e.target.value)} required /></label>
-          <label className="field small"><span>{t("photos.actions.time_zone", "Time zone")}</span><input dir="ltr" value={tz} onChange={(e) => setTz(e.target.value)} placeholder="-04:00" pattern="[+-]\d{2}:\d{2}" /></label>
+          <label className="form-field"><span>{t("photos.actions.taken", "Taken")}</span><input className="field" dir="ltr" type="datetime-local" step={1} value={value} onChange={(e) => setValue(e.target.value)} required /></label>
+          <label className="form-field small"><span>{t("photos.actions.time_zone", "Time zone")}</span><input className="field" dir="ltr" value={tz} onChange={(e) => setTz(e.target.value)} placeholder="-04:00" pattern="[+-]\d{2}:\d{2}" /></label>
         </div>
       ) : (
         <div className="field-row">
-          <label className="field small"><span>{t("photos.actions.days_label", "Days")}</span><input dir="ltr" type="number" value={days} onChange={(e) => setDays(e.target.value)} /></label>
-          <label className="field small"><span>{t("photos.actions.hours_label", "Hours")}</span><input dir="ltr" type="number" step="0.25" value={hours} onChange={(e) => setHours(e.target.value)} /></label>
+          <label className="form-field small"><span>{t("photos.actions.days_label", "Days")}</span><input className="field" dir="ltr" type="number" value={days} onChange={(e) => setDays(e.target.value)} /></label>
+          <label className="form-field small"><span>{t("photos.actions.hours_label", "Hours")}</span><input className="field" dir="ltr" type="number" step="0.25" value={hours} onChange={(e) => setHours(e.target.value)} /></label>
         </div>
       )}
       <p className="sheet-note">{t("photos.actions.date_note", "Written into each file''s own metadata, so Files, Finder and every other app see the new date. A copy of each file is kept for 30 days.")}</p>
-      <div className="sheet-foot">
-        <button type="button" className="btn ghost" onClick={close}>{t("photos.common.cancel", "Cancel")}</button>
+      <div className="sheet-actions">
+        <button type="button" className="btn" onClick={close}>{t("photos.common.cancel", "Cancel")}</button>
         <button className="btn primary">{t("photos.actions.save_into_files", "{count, plural, one {Save into the file} other {Save into the files}}", { count: ids.length })}</button>
       </div>
     </form>
@@ -364,14 +364,14 @@ function PlaceSheet({ ids, asset, close, actions }: { ids: number[]; asset?: Ass
   return (
     <form onSubmit={save}>
       <SheetHead title={t("photos.actions.place_title", "Where it was taken")} close={close} />
-      <label className="field">
+      <label className="form-field">
         <span>{t("photos.actions.coordinates", "Coordinates")}</span>
-        <input dir="ltr" autoFocus value={text} onChange={(e) => setText(e.target.value)} placeholder={t("photos.actions.coordinates_placeholder", "45.5019, -73.5674 (paste from a map)")} inputMode="decimal" />
+        <input className="field" dir="ltr" autoFocus value={text} onChange={(e) => setText(e.target.value)} placeholder={t("photos.actions.coordinates_placeholder", "45.5019, -73.5674 (paste from a map)")} inputMode="decimal" />
       </label>
       <p className="sheet-note">{t("photos.actions.place_note", "Paste coordinates from any map app. Choosing on a map arrives with Places.")}</p>
-      <div className="sheet-foot">
-        {asset?.lat != null && <button type="button" className="btn ghost danger" onClick={clear}>{t("photos.actions.remove_place", "Remove the place")}</button>}
-        <button type="button" className="btn ghost" onClick={close}>{t("photos.common.cancel", "Cancel")}</button>
+      <div className="sheet-actions">
+        {asset?.lat != null && <button type="button" className="btn danger" onClick={clear}>{t("photos.actions.remove_place", "Remove the place")}</button>}
+        <button type="button" className="btn" onClick={close}>{t("photos.common.cancel", "Cancel")}</button>
         <button className="btn primary" disabled={!parsed}>{t("photos.actions.save_into_files", "{count, plural, one {Save into the file} other {Save into the files}}", { count: ids.length })}</button>
       </div>
     </form>
@@ -387,12 +387,12 @@ function CaptionSheet({ asset, close, actions }: { asset: Asset; close(): void; 
   return (
     <form onSubmit={save}>
       <SheetHead title={t("photos.actions.caption_title", "Caption")} close={close} />
-      <label className="field">
+      <label className="form-field">
         <span>{t("photos.actions.caption_label", "What is happening here")}</span>
-        <textarea autoFocus rows={4} value={text} onChange={(e) => setText(e.target.value)} dir="auto" placeholder={t("photos.actions.caption_placeholder", "Family dinner, Rabat")} />
+        <textarea className="field" autoFocus rows={4} value={text} onChange={(e) => setText(e.target.value)} dir="auto" placeholder={t("photos.actions.caption_placeholder", "Family dinner, Rabat")} />
       </label>
-      <div className="sheet-foot">
-        <button type="button" className="btn ghost" onClick={close}>{t("photos.common.cancel", "Cancel")}</button>
+      <div className="sheet-actions">
+        <button type="button" className="btn" onClick={close}>{t("photos.common.cancel", "Cancel")}</button>
         <button className="btn primary">{t("photos.actions.save_into_file", "Save into the file")}</button>
       </div>
     </form>
@@ -434,7 +434,7 @@ function AlbumSheet({ ids, close }: { ids: number[]; close(): void }) {
       <SheetHead title={t("photos.actions.album_title", "{count, plural, one {Add # photo to an album} other {Add # photos to an album}}", { count: ids.length })} close={close} />
       <form className="row-form" onSubmit={create}>
         <FolderSimplePlus size={20} />
-        <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t("photos.actions.new_album_placeholder", "New album")} aria-label={t("photos.actions.new_album_label", "New album name")} dir="auto" />
+        <input className="field" value={name} onChange={(e) => setName(e.target.value)} placeholder={t("photos.actions.new_album_placeholder", "New album")} aria-label={t("photos.actions.new_album_label", "New album name")} dir="auto" />
       </form>
       <div className="folder-list">
         {albums.map((a) => (
@@ -526,10 +526,10 @@ function ShareSheet({ sheet, close }: { sheet: { ids?: number[]; albumId?: numbe
     return (
       <>
         <SheetHead title={t("photos.actions.link_ready", "Link ready")} close={close} />
-        <label className="field"><span>{password ? t("photos.actions.link_open_password", "Anyone who can reach your server can open it with the password") : t("photos.actions.link_open", "Anyone who can reach your server can open it")}</span>
-          <input dir="ltr" readOnly value={link} onFocus={(e) => e.currentTarget.select()} /></label>
-        <div className="sheet-foot">
-          {"share" in navigator && <button className="btn ghost" onClick={() => navigator.share({ url: link, title: title || "Photos" }).catch(() => {})}>{t("photos.actions.share_ellipsis", "Share…")}</button>}
+        <label className="form-field"><span>{password ? t("photos.actions.link_open_password", "Anyone who can reach your server can open it with the password") : t("photos.actions.link_open", "Anyone who can reach your server can open it")}</span>
+          <input className="field" dir="ltr" readOnly value={link} onFocus={(e) => e.currentTarget.select()} /></label>
+        <div className="sheet-actions">
+          {"share" in navigator && <button className="btn" onClick={() => navigator.share({ url: link, title: title || "Photos" }).catch(() => {})}>{t("photos.actions.share_ellipsis", "Share…")}</button>}
           <button className="btn primary" onClick={copy}>{t("photos.actions.copy_link", "Copy the link")}</button>
         </div>
       </>
@@ -538,19 +538,19 @@ function ShareSheet({ sheet, close }: { sheet: { ids?: number[]; albumId?: numbe
   return (
     <form onSubmit={create}>
       <SheetHead title={sheet.albumId ? t("photos.actions.share_album", "Share this album") : t("photos.actions.share_photos", "{count, plural, one {Share # photo} other {Share # photos}}", { count: sheet.ids?.length ?? 0 })} close={close} />
-      <label className="field"><span>{t("photos.actions.share_title_label", "Title shown to them")}</span><input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t("photos.actions.share_title_placeholder", "Weekend away")} dir="auto" /></label>
+      <label className="form-field"><span>{t("photos.actions.share_title_label", "Title shown to them")}</span><input className="field" value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t("photos.actions.share_title_placeholder", "Weekend away")} dir="auto" /></label>
       <div className="field-row">
-        <label className="field small"><span>{t("photos.actions.expires", "Expires")}</span>
-          <select className="select" value={days} onChange={(e) => setDays(e.target.value)}>
+        <label className="form-field small"><span>{t("photos.actions.expires", "Expires")}</span>
+          <select className="field" value={days} onChange={(e) => setDays(e.target.value)}>
             <option value="1">{t("photos.actions.expires_day", "in a day")}</option><option value="7">{t("photos.actions.expires_week", "in a week")}</option><option value="30">{t("photos.actions.expires_month", "in a month")}</option><option value="0">{t("photos.actions.expires_never", "never")}</option>
           </select>
         </label>
-        <label className="field"><span>{t("photos.actions.password_optional", "Password (optional)")}</span><input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" /></label>
+        <label className="form-field"><span>{t("photos.actions.password_optional", "Password (optional)")}</span><input className="field" type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" /></label>
       </div>
       <label className="check"><input type="checkbox" checked={download} onChange={(e) => setDownload(e.target.checked)} /> {t("photos.actions.allow_download", "Allow downloading the originals")}</label>
       <p className="sheet-note">{t("photos.actions.share_note", "The link works for anyone who can reach your server.")}</p>
-      <div className="sheet-foot">
-        <button type="button" className="btn ghost" onClick={close}>{t("photos.common.cancel", "Cancel")}</button>
+      <div className="sheet-actions">
+        <button type="button" className="btn" onClick={close}>{t("photos.common.cancel", "Cancel")}</button>
         <button className="btn primary">{t("photos.actions.create_link", "Create the link")}</button>
       </div>
     </form>

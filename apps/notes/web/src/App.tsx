@@ -105,7 +105,6 @@ function Signed({ me }: { me: Me }) {
   else page = <Place view="all" trashDays={days} />;
   return (
     <>
-      <div className="frame-edge" aria-hidden />
       <TopBar />
       <SideColumn me={me} />
       <MobileTop me={me} />
@@ -115,7 +114,7 @@ function Signed({ me }: { me: Me }) {
       <TabBar />
       <LanguageNotice app="Notes" chosen={chosen} speaks={speaks} />
       <Dialogs />
-      <Toaster position="bottom-center" toastOptions={{ className: "toast" }} offset={{ bottom: 24 }} mobileOffset={{ bottom: 96 }} />
+      <Toaster position="bottom-center" toastOptions={{ className: "toast" }} offset={{ bottom: 24 }} mobileOffset={{ bottom: 92 }} />
     </>
   );
 }

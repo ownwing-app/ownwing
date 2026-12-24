@@ -1,0 +1,8 @@
+// One browser for every picture made here: web fonts are fetched once and kept in the system's temporary folder, a few pages at a time.
+import {createRequire} from 'node:module';import {createHash} from 'node:crypto';import {tmpdir} from 'node:os';import {mkdirSync,existsSync,readFileSync,writeFileSync} from 'node:fs';
+const here=new URL('.',import.meta.url).pathname,{chromium}=createRequire(here)(here+'../../../apps/files/web/node_modules/playwright'),keep=tmpdir()+'/ownwing-fonts/';mkdirSync(keep,{recursive:true});
+export const open=async(most=3)=>{const b=await chromium.launch({...(process.env.CHROME?{executablePath:process.env.CHROME}:{})}),cx=await b.newContext(),got=new Map();
+ const font=async r=>{const u=r.request().url(),f=keep+createHash('sha1').update(u).digest('hex'),type=u.includes('/css')?'text/css':'font/woff2';if(!existsSync(f))for(let i=0;;i++)try{const a=await r.fetch({timeout:15000});if(!a.ok())throw new Error('font '+a.status());writeFileSync(f,await a.body());break}catch(e){if(i>2)throw e}return{status:200,headers:{'content-type':type,'access-control-allow-origin':'*'},body:readFileSync(f)}};
+ await cx.route(/fonts\.(googleapis|gstatic)\.com/,async r=>{const u=r.request().url();if(!got.has(u))got.set(u,font(r));try{await r.fulfill(await got.get(u))}catch{await r.abort()}});
+ let busy=0;const queue=[];
+ return{close:()=>b.close(),page:async(width,height,use)=>{if(busy>=most)await new Promise(k=>queue.push(k));else busy++;const p=await cx.newPage();try{await p.setViewportSize({width,height});return await use(p)}finally{await p.close();queue.length?queue.shift()():busy--}}}};

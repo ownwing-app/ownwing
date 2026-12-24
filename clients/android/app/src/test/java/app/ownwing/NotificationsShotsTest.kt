@@ -6,8 +6,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
@@ -30,10 +28,8 @@ import app.ownwing.core.NotificationSettings
 import app.ownwing.core.OwnWingJson
 import app.ownwing.core.t
 import app.ownwing.ui.OwnWingTheme
-import app.ownwing.ui.TonalPushedTopBar
-import org.junit.After
-import org.junit.Rule
-import org.junit.Test
+import app.ownwing.ui.PushedTopBar
+import app.ownwing.ui.RoomScaffold
 import java.io.File
 import java.time.Instant
 import java.time.LocalDate
@@ -41,6 +37,9 @@ import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 import java.util.TimeZone
+import org.junit.After
+import org.junit.Rule
+import org.junit.Test
 
 /**
  * Notifications as still pictures (`app.ownwing_Notifications*`): the inbox (grouped by app within a day, the alerts
@@ -108,13 +107,13 @@ object NotificationsShots {
     @Composable
     fun FilesBar(dark: Boolean) {
         OwnWingTheme(if (dark) "dark" else "light", module = ModuleID.FILES) {
-            Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+            RoomScaffold(topBar = {
                 app.ownwing.ui.RootTopBar(t("android.files.my_drive", "My Drive"), actions = {
                     androidx.compose.material3.IconButton({}) { androidx.compose.material3.Icon(app.ownwing.ui.symbols.Sym.Search, null) }
                     app.ownwing.app.NotificationsBellButton(2, {})
-                    androidx.compose.material3.IconButton({}) { app.ownwing.ui.Avatar("Alice Martin", "a", 32.dp) }
+                    androidx.compose.material3.IconButton({}) { app.ownwing.ui.Avatar("Alice Martin", 32.dp, own = true) }
                 })
-            }
+            }) {}
         }
     }
 
@@ -122,9 +121,8 @@ object NotificationsShots {
     fun Settings(dark: Boolean, refused: Boolean = false) {
         val s = OwnWingJson.decodeFromString(Envelope.serializer(NotificationSettings.serializer()), contract("notifications/settings.json").readText()).data!!
         OwnWingTheme(if (dark) "dark" else "light") {
-            Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+            RoomScaffold(topBar = { PushedTopBar(t("android.notifications.title", "Notifications"), onBack = {}) }) {
                 Column(Modifier.fillMaxSize()) {
-                    TonalPushedTopBar(t("android.notifications.title", "Notifications"), onBack = {}, scrollBehavior = null, container = MaterialTheme.colorScheme.surface)
                     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp)) {
                         NotificationSettingsContent(
                             alerts = !refused, refused = refused, onAlerts = {}, openSettings = {},

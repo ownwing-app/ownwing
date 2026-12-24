@@ -9,14 +9,14 @@ import { Avatar, CardView } from "./card";
 import { matches, groupPath, sections, type Section } from "./contacts";
 import { useData } from "./data";
 import { ContactEditor } from "./editor";
-import { Bell, CaretRight, Download, Folder, Merge, Plus, Share, Star, Trash, Upload, UserIcon, UserPlus, UsersGroup, Info, Pencil } from "./icons";
+import { CaretRight, Copy, Download, Hashtag, Plus, Share, Star, Trash, Upload, UserPlus, Users, UsersGroup, Info, Pencil } from "./icons";
 import { t } from "./i18n";
 import { canEdit, deleteBook, deleteGroup, editBook, editMembers, exportBook, importInto, isOwner, newBook, renameGroup, shareBook } from "./manage";
 import { DuplicatesPage, SettingsPage, TransferPage } from "./pages";
 import { link, navigate, useLocation } from "./router";
-import { NotificationsPage, useNotifier, useUnread } from "./notifications";
+import { NotificationsPage, useNotifier } from "./notifications";
 import { appName, Dropdown, MoreButton, PageHead, Shell, SideNav, type Place } from "./shell";
-import { dialogOpen, setTitle } from "./ui";
+import { dialogOpen, Empty, setTitle } from "./ui";
 import { fail } from "./undo";
 
 type Scope =
@@ -91,10 +91,10 @@ function BookRow({ b, active }: { b: Book; active: boolean }) {
       <a href={to} className="ct-nav-link" aria-current={active ? "page" : undefined} onClick={(e) => link(e, to)}>
         <span className="ct-dot" />
         <span className="ct-nav-name">{b.name}</span>
-        {b.grants.length > 0 && <Share size={13} className="cal-shared" aria-label={t("contacts.side.is_shared", "Shared")} />}
+        {b.grants.length > 0 && <Share size={13} className="ct-nav-shared" aria-label={t("contacts.side.is_shared", "Shared")} />}
         <span className="ct-nav-count figures">{b.count}</span>
       </a>
-      <MoreButton className="icon-btn small cal-more" label={t("contacts.side.options", "Options for {name}", { name: b.name })}>
+      <MoreButton className="icon-btn small ct-nav-more" label={t("contacts.side.options", "Options for {name}", { name: b.name })}>
         {(isOwner(b) || (b.family && canEdit(b))) && (
           <Dropdown.Item className="menu-item" onSelect={() => editBook(b)}>
             <Info size={17} /> {t("contacts.manage.info", "Info")}
@@ -133,16 +133,16 @@ function NavLists({ scope, books, all }: { scope: Scope; books: Book[]; all: Con
   const shared = books.filter((b) => !b.family && b.role !== "owner");
   const section = (title: string, list: Book[], add?: boolean) =>
     list.length === 0 && !add ? null : (
-      <section className="cal-group" key={title}>
-        <div className="cal-group-head">
-          <h3>{title}</h3>
+      <section className="ct-nav-group" key={title}>
+        <div className="ct-nav-head">
+          <h3 className="side-title">{title}</h3>
           {add && (
             <button type="button" className="icon-btn small" onClick={newBook} aria-label={t("contacts.manage.new", "New address book")}>
               <Plus size={16} />
             </button>
           )}
         </div>
-        <ul className="cal-list">
+        <ul className="ct-nav-list">
           {list.map((b) => (
             <BookRow key={b.id} b={b} active={scope.kind === "book" && scope.id === b.id} />
           ))}
@@ -150,18 +150,18 @@ function NavLists({ scope, books, all }: { scope: Scope; books: Book[]; all: Con
       </section>
     );
   return (
-    <div className="cal-groups">
+    <div className="ct-books">
       {section(t("contacts.side.mine", "My address books"), own, true)}
       {section(t("contacts.side.family", "Family"), family)}
       {section(t("contacts.side.shared", "Shared with me"), shared)}
-      <section className="cal-group">
-        <div className="cal-group-head">
-          <h3>{t("contacts.side.groups", "Groups")}</h3>
+      <section className="ct-nav-group">
+        <div className="ct-nav-head">
+          <h3 className="side-title">{t("contacts.side.groups", "Groups")}</h3>
           <button type="button" className="icon-btn small" onClick={() => editMembers("", all, (n) => navigate(groupPath(n)))} aria-label={t("contacts.group.new", "New group")}>
             <Plus size={16} />
           </button>
         </div>
-        <ul className="cal-list">
+        <ul className="ct-nav-list">
           {groups.length === 0 && <li className="muted ct-nav-empty">{t("contacts.side.no_groups", "Groups you make show here.")}</li>}
           {groups.map((g) => {
             const active = scope.kind === "group" && scope.name === g.name;
@@ -172,7 +172,7 @@ function NavLists({ scope, books, all }: { scope: Scope; books: Book[]; all: Con
                   <span className="ct-nav-name">{g.name}</span>
                   <span className="ct-nav-count figures">{g.count}</span>
                 </a>
-                <MoreButton className="icon-btn small cal-more" label={t("contacts.side.options", "Options for {name}", { name: g.name })}>
+                <MoreButton className="icon-btn small ct-nav-more" label={t("contacts.side.options", "Options for {name}", { name: g.name })}>
                   <Dropdown.Item className="menu-item" onSelect={() => editMembers(g.name, all, () => undefined)}>
                     <UserPlus size={17} /> {t("contacts.group.edit_members", "People in the group…")}
                   </Dropdown.Item>
@@ -201,18 +201,18 @@ function ListsPage({ scope, books, all }: { scope: Scope; books: Book[]; all: Co
       <section className="group">
         <ul className="cells">
           {[
-            ["/duplicates", t("contacts.dup.title", "Duplicates"), Merge, "indigo"],
-            ["/transfer", t("contacts.transfer.title", "Import & export"), Upload, "green"],
-          ].map(([to, label, I, tint]) => {
-            const Icon = I as typeof Merge;
+            ["/duplicates", t("contacts.dup.title", "Duplicates"), Copy],
+            ["/transfer", t("contacts.transfer.title", "Import & export"), Upload],
+          ].map(([to, label, I]) => {
+            const Icon = I as typeof Copy;
             return (
               <li key={to as string} className="with-chip">
                 <a className="row" href={to as string} onClick={(e) => link(e, to as string)}>
-                  <span className={`icon-chip ${tint as string}`}>
+                  <span className="icon-chip">
                     <Icon size={17} />
                   </span>
                   <span className="text">{label as string}</span>
-                  <CaretRight className="chev flip" size={16} />
+                  <CaretRight className="chev" size={16} />
                 </a>
               </li>
             );
@@ -227,7 +227,7 @@ function Row({ c, selected, onOpen }: { c: Contact; selected: boolean; onOpen: (
   return (
     <li>
       <button type="button" className="ct-row" data-selected={selected || undefined} onClick={onOpen} aria-current={selected ? "true" : undefined}>
-        <Avatar c={c} size={38} />
+        <Avatar c={c} size={40} />
         <span className="ct-row-text">
           <span className="ct-row-name">{c.displayName}</span>
           {c.company && c.kind === "person" ? <span className="ct-row-sub">{c.company}</span> : null}
@@ -238,16 +238,26 @@ function Row({ c, selected, onOpen }: { c: Contact; selected: boolean; onOpen: (
   );
 }
 
-function ListPane({ list, by, q, selected, onOpen, empty }: { list: Section[]; by: Settings["sortBy"]; q: string; selected: string | null; onOpen: (id: string) => void; empty: React.ReactNode }) {
+function ListPane({ list, favorites, selected, onOpen, empty }: { list: Section[]; favorites: Contact[]; selected: string | null; onOpen: (id: string) => void; empty: React.ReactNode }) {
   const scroller = useRef<HTMLDivElement>(null);
   const letters = list.map((s) => s.letter);
   const jump = (l: string) => scroller.current?.querySelector(`[data-letter="${CSS.escape(l)}"]`)?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  void by;
-  void q;
-  if (list.length === 0) return <div className="ct-list panel">{empty}</div>;
+  if (list.length === 0) return <div className="ct-list">{empty}</div>;
   return (
-    <div className="ct-list panel" ref={scroller}>
+    <div className="ct-list" ref={scroller}>
       <div className="ct-list-body">
+        {favorites.length > 0 && (
+          <ul className="ct-favs" aria-label={t("contacts.side.favorites", "Favourites")}>
+            {favorites.map((c) => (
+              <li key={c.id}>
+                <button type="button" onClick={() => onOpen(c.id)}>
+                  <Avatar c={c} size={56} />
+                  <span>{c.name.given || c.displayName}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
         {list.map((s) => (
           <section key={s.letter} data-letter={s.letter} className="ct-section">
             <h2 className="ct-letter" id={`ct-${s.letter}`}>
@@ -357,18 +367,16 @@ export function ContactsApp({ me }: { me: Me }) {
   });
 
   useNotifier();
-  const unread = useUnread();
   const places: Place[] = [
-    { path: "/", label: t("contacts.side.all", "All contacts"), icon: UserIcon, count: undefined, match: (p) => p === "/" || p === "/search" || p.startsWith("/contact/") },
-    { path: "/favorites", label: t("contacts.side.favorites", "Favourites"), icon: Star },
-    { path: "/duplicates", label: t("contacts.dup.title", "Duplicates"), icon: Merge },
+    { path: "/", label: t("contacts.side.all", "All contacts"), icon: Users, count: contacts.length, match: (p) => p === "/" || p === "/search" || p.startsWith("/contact/") },
+    { path: "/favorites", label: t("contacts.side.favorites", "Favourites"), icon: Star, count: contacts.filter((c) => c.favorite).length },
+    { path: "/duplicates", label: t("contacts.dup.title", "Duplicates"), icon: Copy },
     { path: "/transfer", label: t("contacts.transfer.title", "Import & export"), icon: Upload },
-    { path: "/notifications", label: t("contacts.notify.title", "Notifications"), icon: Bell, count: unread },
   ];
   const tabs: Place[] = [
     places[0],
     places[1],
-    { path: "/lists", label: t("contacts.side.lists_tab", "Lists"), icon: Folder, match: (p) => p === "/lists" || p.startsWith("/book/") || p.startsWith("/group/") },
+    { path: "/lists", label: t("contacts.side.lists_tab", "Lists"), icon: Hashtag, match: (p) => p === "/lists" || p.startsWith("/book/") || p.startsWith("/group/") },
     places[2],
   ];
 
@@ -385,23 +393,20 @@ export function ContactsApp({ me }: { me: Me }) {
       ))}
     </div>
   ) : nothingYet ? (
-    <div className="empty">
-      <strong>{t("contacts.list.empty", "No contacts yet")}</strong>
-      <p>{t("contacts.list.empty_text", "Add one, import a file, or add your OwnWing address book to your phone.")}</p>
-      <div className="empty-actions">
-        <button type="button" className="btn pill primary" onClick={startNew}>
-          <Plus size={16} weight="bold" /> {t("contacts.shell.new", "New contact")}
-        </button>
-        <button type="button" className="btn pill" onClick={() => navigate("/transfer")}>
-          {t("contacts.transfer.title", "Import & export")}
-        </button>
-      </div>
-    </div>
+    <Empty title={t("contacts.list.empty", "No contacts yet")} text={t("contacts.list.empty_text", "Add one, import a file, or add your OwnWing address book to your phone.")}>
+      <button type="button" className="btn pill primary" onClick={startNew}>
+        <Plus size={16} weight="bold" /> {t("contacts.shell.new", "New contact")}
+      </button>
+      <button type="button" className="btn pill" onClick={() => navigate("/transfer")}>
+        {t("contacts.transfer.title", "Import & export")}
+      </button>
+    </Empty>
   ) : (
-    <div className="empty">
-      <strong>{t("contacts.search.none", "Nothing found")}</strong>
-      <p>{q ? t("contacts.search.none_text", "Try other words.") : scope.kind === "favorites" ? t("contacts.list.no_favorites", "Tap the star on a card to keep someone here.") : t("contacts.list.none_here", "No one here yet.")}</p>
-    </div>
+    q ? (
+      <Empty bird="owen-think" title={t("contacts.search.none", "Nothing found")} text={t("contacts.search.none_text", "Try other words.")} />
+    ) : (
+      <Empty title={scope.kind === "favorites" ? t("contacts.list.no_favorites", "Tap the star on a card to keep someone here.") : t("contacts.list.none_here", "No one here yet.")} />
+    )
   );
 
   const detail = creating ? (
@@ -412,9 +417,9 @@ export function ContactsApp({ me }: { me: Me }) {
     ) : (
       <CardView key={current.id} c={current} books={bookList} onEdit={() => go({ edit: "1" })} onBack={back} />
     )
-  ) : (
+  ) : secs.length === 0 ? null : (
     <div className="ct-placeholder">
-      <UserIcon size={44} />
+      <img src={`/flock/${open && all ? "owen-think" : "owen"}.svg`} alt="" />
       <p>{open && all ? t("contacts.card.gone", "That contact isn't here any more.") : t("contacts.card.pick", "Pick someone from the list.")}</p>
     </div>
   );
@@ -445,11 +450,11 @@ export function ContactsApp({ me }: { me: Me }) {
   else if (scope.kind === "lists") body = <ListsPage scope={scope} books={bookList} all={contacts} />;
   else
     body = (
-      <div className="ct-page" data-detail={open || creating ? "1" : "0"}>
+      <div className="page ct-page" data-detail={open || creating ? "1" : "0"}>
         <PageHead title={title} sub={all ? t("contacts.list.count", "{n, plural, one {# contact} other {# contacts}}", { n: shown.length }) : undefined} tools={tools} />
         <div className="ct">
           <div className="ct-left">
-            <ListPane list={secs} by={by} q={q} selected={open} onOpen={(id) => navigate(withQuery(path, { c: id, edit: null, new: null }))} empty={empty} />
+            <ListPane list={secs} favorites={scope.kind === "all" && !q ? contacts.filter((c) => c.favorite) : []} selected={open} onOpen={(id) => navigate(withQuery(path, { c: id, edit: null, new: null }))} empty={empty} />
           </div>
           <div className="ct-right">{detail}</div>
         </div>

@@ -1,20 +1,13 @@
 package app.ownwing.files.ui
 
-import app.ownwing.ui.OwnWingSearchBar
-
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -29,10 +22,15 @@ import app.ownwing.app.sentence
 import app.ownwing.core.t
 import app.ownwing.files.FilesDocType
 import app.ownwing.files.FilesKind
-import app.ownwing.files.search
 import app.ownwing.files.FilesNode
 import app.ownwing.files.FilesSpace
+import app.ownwing.files.search
+import app.ownwing.ui.Bird
+import app.ownwing.ui.EmptyState
 import app.ownwing.ui.ErrorBanner
+import app.ownwing.ui.FilterChip
+import app.ownwing.ui.OwnWingSearchBar
+import app.ownwing.ui.RoomPage
 import app.ownwing.ui.symbols.Sym
 import kotlinx.coroutines.delay
 
@@ -77,9 +75,8 @@ fun SearchScreen(ctl: FilesController, nav: FilesNav) {
             error = null
         } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { error = e.sentence }
     }
-    Column(Modifier.fillMaxSize()) {
-        TopBar(t("android.files.search.title", "Search"), nav.pop)
-        OwnWingSearchBar(query, { query = it }, t("android.files.search.prompt_words", "Names and words in your drive"), Modifier.padding(horizontal = 16.dp))
+    RoomPage({ TopBar(t("android.files.search.title", "Search"), nav.pop) }) {
+        OwnWingSearchBar(query, { query = it }, t("android.files.search.prompt_words", "Names and words in your drive"), Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp))
         LazyRow(Modifier.padding(vertical = 4.dp), contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items(listOf(FilesKind.FOLDER, FilesKind.DOC, FilesKind.SHEET, FilesKind.SLIDES, FilesKind.PDF, FilesKind.IMAGE, FilesKind.VIDEO, FilesKind.AUDIO, FilesKind.ARCHIVE, FilesKind.CODE, FilesKind.TEXT)) { k ->
                 FilterChip(kind == k, { kind = if (kind == k) null else k }, { Text(kindLabel(k), fontSize = 13.sp) })
@@ -102,8 +99,9 @@ fun SearchScreen(ctl: FilesController, nav: FilesNav) {
         val found = results
         if (found == null) Text(t("android.files.search.hint_words", "Search every name in your drive, and the words inside your documents."), color = p.onSurfaceVariant, fontSize = 14.sp, modifier = Modifier.padding(24.dp))
         else {
-            Text(if (found.isEmpty()) t("android.files.search.none", "No matches") else t("android.files.search.count", "{count, plural, one {# result} other {# results}}", mapOf("count" to found.size)), color = p.onSurfaceVariant, fontSize = 13.sp, modifier = Modifier.padding(start = 20.dp, bottom = 4.dp))
-            NodeCollection(
+            if (found.isNotEmpty()) Text(t("android.files.search.count", "{count, plural, one {# result} other {# results}}", mapOf("count" to found.size)), color = p.onSurfaceVariant, fontSize = 13.sp, modifier = Modifier.padding(start = 20.dp, bottom = 4.dp))
+            if (found.isEmpty()) EmptyState(t("android.files.search.none", "No matches"), modifier = Modifier.weight(1f), bird = Bird.Think)
+            else NodeCollection(
                 ctl, found, FilesSpace.Own, true, null, false, "", selecting, selected, { selected = it; selecting = it.isNotEmpty() },
                 open = { n, list -> if (n.folder) nav.push(FilesRoute.Folder(n.id, n.name)) else nav.view(list.filter { !it.folder }, list.filter { !it.folder }.indexOfFirst { it.id == n.id }.coerceAtLeast(0), FilesSpace.Own, "owner") },
                 modifier = Modifier.weight(1f), showWhere = true, grid = false,

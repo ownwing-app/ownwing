@@ -52,9 +52,11 @@ struct PlacesScreen: View {
 
             if let n = points.value?.count {
                 Text(n == 0 ? t("ios.photos.no_photos_with_place", "No photos with a place yet") : t("ios.photos.photos_with_place", "{photos} with a place", ["photos": PhotosFormat.count(n, "photo")]))
-                    .font(.system(size: 13, weight: .semibold))
-                    .padding(.horizontal, 14).frame(height: 34)
-                    .glassEffect(.regular, in: Capsule())
+                    .typeface(.chip)
+                    .foregroundStyle(Brand.ink)
+                    .padding(.horizontal, 14).frame(height: 36)
+                    .background(Brand.surface, in: Capsule())
+                    .overlay(Capsule().strokeBorder(Brand.line, lineWidth: 1))
                     .padding(.top, 8)
             } else if let e = points.error {
                 ErrorBanner(e) { Task { await load() } }.padding(16)
@@ -78,7 +80,7 @@ struct PlacesScreen: View {
             .photosActions()
             .photosViewerHost()
             .presentationDetents([.medium, .large])
-            .presentationBackground(PhotosTokens.canvas)
+            .presentationBackground(Palette.bg)
         }
     }
 
@@ -147,19 +149,19 @@ struct PlacesScreen: View {
         let count: Int
         let accent: PhotosAccent
         var body: some View {
-            RemoteImage(url, headers: headers, maxPixel: 120, placeholder: PhotosTokens.tileEmpty)
+            RemoteImage(url, headers: headers, maxPixel: 120, placeholder: Brand.well)
                 .frame(width: 52, height: 52)
-                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: Metrics.photoRadius))
                 .padding(3)
-                .background(.white, in: RoundedRectangle(cornerRadius: 15, style: .continuous))
-                .shadow(color: .black.opacity(0.25), radius: 6, y: 3)
+                .background(.white, in: RoundedRectangle(cornerRadius: 13))
+                .overlay(RoundedRectangle(cornerRadius: 13).strokeBorder(Brand.night, lineWidth: 2))
                 .overlay(alignment: .topTrailing) {
                     if count > 1 {
                         Text(count >= 1000 ? "\(count / 1000)k" : PhotosFormat.number(count))
-                            .font(.system(size: 11.5, weight: .bold)).monospacedDigit()
+                            .font(.custom(Typeface.name, fixedSize: 12)).monospacedDigit()
                             .padding(.horizontal, 6).frame(minWidth: 22, minHeight: 22)
-                            .foregroundStyle(accent.ink)
-                            .background(accent.accent, in: Capsule())
+                            .foregroundStyle(accent.room.on)
+                            .background(accent.room.paint, in: Capsule())
                             .offset(x: 8, y: -8)
                     }
                 }

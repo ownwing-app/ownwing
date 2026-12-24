@@ -1,7 +1,6 @@
 // Renders index.html beside this file to docs/launch/linkedin-carousel.pdf (7 pages, 1080×1350),
 // and a PNG per slide into a folder you name, to check them by eye.
 //   PW=<a node_modules/playwright> node docs/launch/carousel/build.mjs [<png folder>]
-// The fonts come from docs/site's node_modules (npm ci there first).
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import path from "node:path";

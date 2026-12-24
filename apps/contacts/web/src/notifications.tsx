@@ -4,11 +4,11 @@
 // open, only after the person said yes). The same file, the same words, in every web app with its own server.
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { api } from "./api";
-import { Bell, X } from "./icons";
+import { Bell } from "./icons";
 import { t, tr } from "./i18n";
 import { navigate } from "./router";
 import { appName, Mark, PageHead } from "./shell";
-import { ask } from "./ui";
+import { Empty, ask } from "./ui";
 
 export interface Notice {
   id: string;
@@ -148,12 +148,12 @@ function Banner({ onDone }: { onDone: () => void }) {
     onDone();
   };
   return (
-    <div className="nt-banner panel" role="region">
+    <div className="notif-banner" role="region">
       <Bell size={20} />
-      <span className="nt-banner-text">{t("contacts.notify.alerts_ask", "Get alerts on this computer?")}</span>
+      <p>{t("contacts.notify.alerts_ask", "Get alerts on this computer?")}</p>
       <button
         type="button"
-        className="btn pill small primary"
+        className="notif-btn primary"
         onClick={() => {
           done();
           void Notification.requestPermission();
@@ -161,7 +161,7 @@ function Banner({ onDone }: { onDone: () => void }) {
       >
         {t("contacts.notify.turn_on", "Turn on")}
       </button>
-      <button type="button" className="btn pill small" onClick={done}>
+      <button type="button" className="notif-btn" onClick={done}>
         {t("contacts.notify.not_now", "Not now")}
       </button>
     </div>
@@ -243,18 +243,18 @@ export function NotificationsPage() {
   const anyUnread = !!items?.some((n) => !n.read);
 
   return (
-    <div className="page nt-page">
+    <div className="page notif-page">
       <PageHead
         title={t("contacts.notify.title", "Notifications")}
         tools={
           <>
             {anyUnread && (
-              <button type="button" className="btn pill" onClick={() => read()}>
+              <button type="button" className="tool-pill pill" onClick={() => read()}>
                 {t("contacts.notify.mark_all", "Mark all as read")}
               </button>
             )}
             {!!items?.length && (
-              <button type="button" className="btn pill" onClick={() => void clearAll()}>
+              <button type="button" className="tool-pill pill" onClick={() => void clearAll()}>
                 {t("contacts.notify.clear_all", "Clear all")}
               </button>
             )}
@@ -263,68 +263,48 @@ export function NotificationsPage() {
       />
       {offer && <Banner onDone={() => setOffer(false)} />}
       {error && !items && <p className="muted pad">{error}</p>}
-      {items && !items.length && (
-        <div className="nt-empty">
-          <Bell size={44} />
-          <strong>{t("contacts.notify.empty", "No notifications")}</strong>
-          <p>{t("contacts.notify.empty_body", "When your apps have something to tell you, it shows up here.")}</p>
-        </div>
-      )}
+      {items && !items.length && <Empty title={t("contacts.notify.empty", "No notifications")} text={t("contacts.notify.empty_body", "When your apps have something to tell you, it shows up here.")} />}
       {days.map((d) => (
-        <section key={d.key} className="nt-day">
-          <h2 className="nt-day-head">{dayTitle(d.time)}</h2>
-          <ul className="nt-list panel">
+        <section key={d.key} className="notif-day">
+          <h2 className="notif-day-title">{dayTitle(d.time)}</h2>
+          <ul className="notif-list">
             {d.rows.map((n) => (
-              <li key={n.id} className="nt-row" data-read={n.read || undefined}>
-                <div
-                  className="nt-hit"
-                  role={n.url ? "link" : "button"}
-                  tabIndex={0}
-                  onClick={() => go(n, n.url)}
-                  onKeyDown={(e) => {
-                    if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
-                      e.preventDefault();
-                      go(n, n.url);
-                    }
-                  }}
-                >
-                  <span className="nt-dot" aria-hidden />
-                  <Mark size={32} />
-                  <div className="nt-text">
-                    <div className="nt-title">
-                      <strong>{n.title}</strong>
-                      <time className="nt-time figures">{clock(n.time)}</time>
-                    </div>
-                    {n.body && <p className="nt-body">{n.body}</p>}
-                    {!!n.actions?.length && (
-                      <div className="nt-actions">
-                        {n.actions.map((a) => (
-                          <button
-                            key={a.id}
-                            type="button"
-                            className="btn pill small"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              go(n, a.url);
-                            }}
-                          >
-                            {a.title}
-                          </button>
-                        ))}
-                      </div>
-                    )}
+              <li key={n.id} className="notif" data-unread={!n.read || undefined}>
+                <span className="notif-dot" aria-hidden />
+                <Mark size={38} />
+                <div className="notif-text">
+                  <div className="notif-line">
+                    <button type="button" className="notif-title" onClick={() => go(n, n.url)} dir="auto">
+                      {n.title}
+                    </button>
+                    <span className="notif-end">
+                      <time className="notif-time">{clock(n.time)}</time>
+                      <button type="button" className="notif-clear" onClick={() => clear([n.id])}>
+                        {t("contacts.notify.clear", "Clear")}
+                      </button>
+                    </span>
                   </div>
+                  {n.body && (
+                    <p className="notif-body" dir="auto">
+                      {n.body}
+                    </p>
+                  )}
+                  {!!n.actions?.length && (
+                    <div className="notif-actions">
+                      {n.actions.map((a) => (
+                        <button key={a.id} type="button" className="notif-action" onClick={() => go(n, a.url)}>
+                          {a.title}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
-                <button type="button" className="nt-clear" onClick={() => clear([n.id])} aria-label={t("contacts.notify.clear", "Clear")} title={t("contacts.notify.clear", "Clear")}>
-                  <X size={14} weight="bold" />
-                  <span>{t("contacts.notify.clear", "Clear")}</span>
-                </button>
               </li>
             ))}
           </ul>
         </section>
       ))}
-      {next !== null && <div ref={more} className="nt-more" aria-hidden />}
+      {next !== null && <div ref={more} className="notif-end-mark" aria-hidden />}
     </div>
   );
 }

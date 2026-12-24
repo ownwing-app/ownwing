@@ -56,8 +56,7 @@ on the phone: [references/simulator.md](references/simulator.md).
   extension's module, its manifest `id`); they key the keychain and settings, and dev routes use them
   (`photos/`, `files/`).
 - No `.sensoryFeedback` (use `.ownwingSensory`), no ad-hoc colours where `Palette` / the module theme
-  has one, no glassmorphism outside the photo viewer (`tools/agent/memory/ownwing-design-language.md`;
-  `ownwing-design`).
+  has one, no glass, gradients or shadows (`ownwing-design`).
 - Don't rename a `ModuleID` raw value, keychain key or `UserDefaults` key; don't mutate a model in
   a view's `init` for a dev route (run it once from a `.task`).
 - New Swift files need no project edit (XcodeGen); don't commit `OwnWing.xcodeproj` or

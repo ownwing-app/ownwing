@@ -23,49 +23,47 @@ struct SharedScreen: View {
                 if shared.value?.family == true {
                     Button { push?(.shared(key: filesFamilyKey, id: nil, name: t("ios.files.family", "Family"))) } label: {
                         Label { VStack(alignment: .leading, spacing: 2) {
-                            Text(t("ios.files.family", "Family")).font(.body.weight(.semibold)).foregroundStyle(FilesTokens.ink)
-                            Text(t("ios.files.family.sub", "A space everyone in the family sees and adds to.")).font(.footnote).foregroundStyle(FilesTokens.ink3)
-                        } } icon: { Image(systemName: "house.fill").foregroundStyle(Iris.text) }
+                            Text(t("ios.files.family", "Family")).font(.body.weight(.semibold)).foregroundStyle(Palette.label)
+                            Text(t("ios.files.family.sub", "A space everyone in the family sees and adds to.")).font(.footnote).foregroundStyle(Palette.label2)
+                        } } icon: { Image(systemName: "house.fill").foregroundStyle(ModuleStyle.files.text) }
                     }
                 }
                 Button { push?(.links) } label: {
-                    Label(t("ios.files.links", "Links"), systemImage: "link").foregroundStyle(FilesTokens.ink)
+                    Label(t("ios.files.links", "Links"), systemImage: "link").foregroundStyle(Palette.label)
                 }
             }
             if let items = shared.value?.items {
-                Section(t("ios.files.shared.people", "From people")) {
+                Section(head: t("ios.files.shared.people", "From people")) {
                     if items.isEmpty {
-                        Text(t("ios.files.shared.empty", "When someone shares a file or a folder with you, it shows up here.")).font(.subheadline).foregroundStyle(FilesTokens.ink3)
+                        Text(t("ios.files.shared.empty", "When someone shares a file or a folder with you, it shows up here.")).font(.subheadline).foregroundStyle(Palette.label2)
                     }
                     ForEach(items) { it in
                         Button { open(it) } label: {
                             HStack(spacing: 14) {
                                 Glyph(node: it.node, sharedKey: it.id)
                                 VStack(alignment: .leading, spacing: 3) {
-                                    Text(it.node.name).font(.body.weight(.medium)).foregroundStyle(FilesTokens.ink).lineLimit(1).truncationMode(.middle)
-                                    Text(t("ios.files.shared.by", "{owner} · {role}", ["owner": it.owner.name, "role": it.role.label])).font(.footnote).foregroundStyle(FilesTokens.ink3).lineLimit(1)
+                                    Text(it.node.name).font(.callout.weight(.semibold)).foregroundStyle(Palette.label).lineLimit(1).truncationMode(.middle)
+                                    Text(t("ios.files.shared.by", "{owner} · {role}", ["owner": it.owner.name, "role": it.role.label])).font(.footnote).foregroundStyle(Palette.label2).lineLimit(1)
                                 }
                                 Spacer(minLength: 0)
-                                if it.shortcut { Image(systemName: "star.fill").font(.caption).foregroundStyle(Color(oklch: 0.78, 0.15, 85)) }
+                                if it.shortcut { Image(systemName: "star.fill").font(.caption).foregroundStyle(ModuleStyle.files.text) }
                             }
                         }
                         .swipeActions(edge: .leading) {
                             Button(it.shortcut ? t("ios.files.shortcut.remove", "Remove the shortcut") : t("ios.files.shortcut.add", "Add a shortcut"), systemImage: it.shortcut ? "star.slash" : "star") {
                                 Task { await toggle(it) }
                             }
-                            .tint(Color(oklch: 0.78, 0.15, 85))
+                            .tint(ModuleStyle.files.text)
                         }
                     }
                 }
             } else if let e = shared.error {
-                Text(e.localizedDescription).foregroundStyle(FilesTokens.ink3)
+                Text(e.localizedDescription).foregroundStyle(Palette.label2)
             } else {
                 ProgressView().frame(maxWidth: .infinity)
             }
         }
-        .scrollContentBackground(.hidden)
-        .background(FilesTokens.shell)
-        .navigationTitle(t("ios.files.tab.shared", "Shared"))
+        .roomTitle(t("ios.files.tab.shared", "Shared"))
         .filesChrome(root: true) { EmptyView() }
         .refreshable { await load() }
         .task(id: model.sharedTick) { await load() }
@@ -113,9 +111,9 @@ struct SharedFolderScreen: View {
                             HStack(spacing: 14) {
                                 Glyph(node: n, sharedKey: key)
                                 VStack(alignment: .leading, spacing: 3) {
-                                    Text(n.name).font(.body.weight(.medium)).foregroundStyle(FilesTokens.ink).lineLimit(1).truncationMode(.middle)
+                                    Text(n.name).font(.callout.weight(.semibold)).foregroundStyle(Palette.label).lineLimit(1).truncationMode(.middle)
                                     Text(n.folder ? n.modified.formatted(date: .abbreviated, time: .shortened) : "\(ByteCountFormatter.string(fromByteCount: n.size, countStyle: .file)) · \(n.modified.formatted(date: .abbreviated, time: .shortened))")
-                                        .font(.footnote).foregroundStyle(FilesTokens.ink3).lineLimit(1)
+                                        .font(.footnote).foregroundStyle(Palette.label2).lineLimit(1)
                                 }
                             }
                         }
@@ -126,25 +124,21 @@ struct SharedFolderScreen: View {
                             }
                         }
                     }
-                } header: {
-                    Text(key == filesFamilyKey ? t("ios.files.family.sub", "A space everyone in the family sees and adds to.") : l.role.label).textCase(nil)
-                }
+                } header: { SectionHead(key == filesFamilyKey ? t("ios.files.family.sub", "A space everyone in the family sees and adds to.") : l.role.label) }
                 if l.items.isEmpty {
                     Text(editor ? t("ios.files.shared.empty_editor", "Upload files or make a folder: everyone it is shared with sees them.") : t("ios.files.shared.empty_viewer", "Nothing here yet."))
-                        .font(.subheadline).foregroundStyle(FilesTokens.ink3)
+                        .font(.subheadline).foregroundStyle(Palette.label2)
                 }
             } else if let e = listing.error {
-                MessageView(symbol: "person.2.slash", title: t("ios.files.shared.gone", "This isn't shared with you any more"), message: e.localizedDescription, action: (t("ios.files.try_again", "Try again"), { Task { await load() } }))
-                    .listRowBackground(Color.clear)
+                MessageView(.owenThink, title: t("ios.files.shared.gone", "This isn't shared with you any more"), message: e.localizedDescription, action: (t("ios.files.try_again", "Try again"), { Task { await load() } }))
+                    .listRowInsets(.sheet).listRowSeparator(.hidden)
             } else {
                 ProgressView().frame(maxWidth: .infinity)
             }
         }
-        .scrollContentBackground(.hidden)
-        .background(FilesTokens.shell)
-        .navigationTitle(l?.folder.name ?? name)
+        .roomTitle(l?.folder.name ?? name)
         .toolbar {
-            ToolbarItemGroup(placement: .topBarTrailing) {
+            RoomTool { HStack(spacing: 16) {
                 if editor {
                     Menu {
                         Button(t("ios.files.new.upload_files", "Upload from Files"), systemImage: "doc.badge.plus") { importing = true }
@@ -158,6 +152,7 @@ struct SharedFolderScreen: View {
                     Button(t("ios.files.activity", "Activity"), systemImage: "clock.arrow.circlepath") { model.sheet = .activity(f.id, key: key, name: f.name) }
                 }
             }
+            .labelStyle(.iconOnly).frame(minHeight: 44) }
         }
         .refreshable { await load() }
         .task(id: model.sharedTick) { await load() }
@@ -249,7 +244,7 @@ struct LinksScreen: View {
             Section {
                 if let all = links.value {
                     if all.isEmpty {
-                        Text(t("ios.files.links.empty", "Share a file or a folder and make a link, or a file request for others to send you files.")).font(.subheadline).foregroundStyle(FilesTokens.ink3)
+                        Text(t("ios.files.links.empty", "Share a file or a folder and make a link, or a file request for others to send you files.")).font(.subheadline).foregroundStyle(Palette.label2)
                     }
                     ForEach(all) { l in
                         LinkRow(link: l)
@@ -257,7 +252,7 @@ struct LinksScreen: View {
                             .swipeActions { Button(t("ios.files.link.remove", "Remove the link"), systemImage: "trash", role: .destructive) { Task { await remove(l) } } }
                     }
                 } else if let e = links.error {
-                    Text(e.localizedDescription).foregroundStyle(FilesTokens.ink3)
+                    Text(e.localizedDescription).foregroundStyle(Palette.label2)
                 } else {
                     ProgressView().frame(maxWidth: .infinity)
                 }
@@ -265,9 +260,7 @@ struct LinksScreen: View {
                 Text(t("ios.files.link.home_only", "Links open only at home and on your tailnet, never from the internet."))
             }
         }
-        .scrollContentBackground(.hidden)
-        .background(FilesTokens.shell)
-        .navigationTitle(t("ios.files.links", "Links"))
+        .roomTitle(t("ios.files.links", "Links"))
         .refreshable { await load() }
         .task(id: model.sharedTick) { await load() }
     }
@@ -290,13 +283,13 @@ struct LinkRow: View {
     var body: some View {
         HStack(spacing: 14) {
             Image(systemName: link.isRequest ? "tray.and.arrow.down" : "link")
-                .font(.system(size: 18, weight: .medium)).foregroundStyle(Iris.text)
+                .font(.system(size: 18, weight: .medium)).foregroundStyle(ModuleStyle.files.text)
                 .frame(width: 40, height: 40)
-                .background(Iris.soft, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .background(ModuleStyle.files.soft, in: RoundedRectangle(cornerRadius: 12))
             VStack(alignment: .leading, spacing: 3) {
-                Text(link.node?.name ?? t("ios.files.links.gone", "An item no longer there")).font(.body.weight(.medium)).foregroundStyle(FilesTokens.ink).lineLimit(1)
+                Text(link.node?.name ?? t("ios.files.links.gone", "An item no longer there")).font(.callout.weight(.semibold)).foregroundStyle(Palette.label).lineLimit(1)
                 Text("\(link.isRequest ? t("ios.files.link.kind.request", "File request") : t("ios.files.link.kind.view", "Link to view")) · \(FilesRules.linkSummary(link))")
-                    .font(.footnote).foregroundStyle(FilesTokens.ink3).lineLimit(2)
+                    .font(.footnote).foregroundStyle(Palette.label2).lineLimit(2)
             }
         }
     }
@@ -352,7 +345,7 @@ struct SharingSheet: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            GroupedList {
                 if let s = sharing.value {
                     if family {
                         Section { Label(t("ios.files.share.family_space", "Everyone in the family already sees what is in Family."), systemImage: "house") }
@@ -361,13 +354,12 @@ struct SharingSheet: View {
                     }
                     if s.canLink { linksSection(s) }
                 } else if let e = sharing.error {
-                    Text(e.localizedDescription).foregroundStyle(FilesTokens.ink3)
+                    Text(e.localizedDescription).foregroundStyle(Palette.label2)
                 } else {
                     ProgressView().frame(maxWidth: .infinity)
                 }
             }
-            .scrollContentBackground(.hidden)
-            .background(FilesTokens.shell)
+            .background(Palette.bg)
             .navigationTitle(t("ios.files.share.title", "Share"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(t("ios.files.done", "Done")) { dismiss() }.fontWeight(.semibold) } }
@@ -377,7 +369,7 @@ struct SharingSheet: View {
 
     @ViewBuilder
     func peopleSection(_ s: FilesSharing) -> some View {
-        Section(t("ios.files.share.people", "People")) {
+        Section(head: t("ios.files.share.people", "People")) {
             ForEach(s.grants) { g in
                 HStack {
                     Label(g.grantee.isFamily ? t("ios.files.family.everyone", "Everyone in the family") : (g.grantee.name ?? ""), systemImage: g.grantee.isFamily ? "house" : "person.crop.circle")
@@ -392,7 +384,7 @@ struct SharingSheet: View {
             }
             let choices = people.map { FilesRules.shareChoices(people: $0, grants: s.grants) } ?? []
             if choices.isEmpty {
-                if s.grants.isEmpty { Text(t("ios.files.share.nobody", "No one else has opened Files yet. People appear here once they have signed in once.")).font(.footnote).foregroundStyle(FilesTokens.ink3) }
+                if s.grants.isEmpty { Text(t("ios.files.share.nobody", "No one else has opened Files yet. People appear here once they have signed in once.")).font(.footnote).foregroundStyle(Palette.label2) }
             } else {
                 Picker(t("ios.files.share.with", "Share with"), selection: Binding(get: { pick ?? choices[0] }, set: { pick = $0 })) {
                     ForEach(choices, id: \.self) { c in Text(c.isFamily ? t("ios.files.family.everyone", "Everyone in the family") : (c.name ?? "")).tag(c) }
@@ -418,16 +410,14 @@ struct SharingSheet: View {
                         Button(t("ios.files.link.copy", "Copy link"), systemImage: "doc.on.doc") { UIPasteboard.general.string = url; model.toaster.show(t("ios.files.toast.link_copied", "Link copied")) }
                         ShareLink(item: url) { Label(t("ios.files.link.send", "Send"), systemImage: "square.and.arrow.up") }
                     }
-                    Text(t("ios.files.link.copy_now", "Copy it now: Files keeps only a fingerprint of it and can't show it again.")).font(.caption).foregroundStyle(FilesTokens.ink3)
+                    Text(t("ios.files.link.copy_now", "Copy it now: Files keeps only a fingerprint of it and can't show it again.")).font(.caption).foregroundStyle(Palette.label2)
                 }
             }
             ForEach(s.links) { l in
                 LinkRow(link: l).contextMenu { LinkMenu(link: l) { await load() } }
                     .swipeActions { Button(t("ios.files.link.remove", "Remove the link"), systemImage: "trash", role: .destructive) { Task { await run { try await model.api.removeLink(l.id) } } } }
             }
-        } header: {
-            Text(t("ios.files.links", "Links"))
-        } footer: {
+        } header: { SectionHead(t("ios.files.links", "Links")) } footer: {
             Text(t("ios.files.link.home_only", "Links open only at home and on your tailnet, never from the internet."))
         }
         Section {
@@ -484,9 +474,8 @@ struct ActivitySheet: View {
 
     var body: some View {
         NavigationStack {
-            List { ActivityRows(items: items) }
-                .scrollContentBackground(.hidden)
-                .background(FilesTokens.shell)
+            GroupedList { ActivityRows(items: items) }
+                    .background(Palette.bg)
                 .navigationTitle(t("ios.files.activity", "Activity"))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar { ToolbarItem(placement: .confirmationAction) { Button(t("ios.files.done", "Done")) { dismiss() } } }
@@ -504,15 +493,15 @@ struct ActivityRows: View {
     let items: Loadable<[FilesActivity]>
     var body: some View {
         if let all = items.value {
-            if all.isEmpty { Text(t("ios.files.activity.none", "Nothing has happened here yet.")).foregroundStyle(FilesTokens.ink3) }
+            if all.isEmpty { Text(t("ios.files.activity.none", "Nothing has happened here yet.")).foregroundStyle(Palette.label2) }
             ForEach(all) { a in
                 VStack(alignment: .leading, spacing: 2) {
                     Text(a.sentence).font(.subheadline)
-                    Text(a.date.formatted(date: .abbreviated, time: .shortened)).font(.caption).foregroundStyle(FilesTokens.ink3)
+                    Text(a.date.formatted(date: .abbreviated, time: .shortened)).font(.caption).foregroundStyle(Palette.label2)
                 }
             }
         } else if let e = items.error {
-            Text(e.localizedDescription).foregroundStyle(FilesTokens.ink3)
+            Text(e.localizedDescription).foregroundStyle(Palette.label2)
         } else {
             ProgressView().frame(maxWidth: .infinity)
         }

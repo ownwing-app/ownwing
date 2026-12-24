@@ -3,8 +3,7 @@ import OwnWingCore
 import OwnWingUI
 
 /// Every app mark at the sizes the skill checks (`OWNWING_DEV_ROUTE=marks`, Debug builds only), with
-/// the launcher's grid under it: a look at `AppMark` without a signed-in dev server
-/// (.claude/skills/ownwing-icons).
+/// the launcher's grid under it: a look at `AppMark` without a signed-in dev server.
 struct DevMarks: View {
     static var shown: Bool {
         #if DEBUG
@@ -27,7 +26,7 @@ struct DevMarks: View {
                     HStack(alignment: .center, spacing: 14) {
                         AppMark(kind, size: 72)
                         AppMark(kind, size: 44)
-                        AppMark(kind, size: 29)
+                        AppMark(kind, size: 34)
                         AppMark(kind, size: 16)
                         Text(title).font(.system(size: 13, weight: .medium)).foregroundStyle(.secondary).lineLimit(1)
                     }

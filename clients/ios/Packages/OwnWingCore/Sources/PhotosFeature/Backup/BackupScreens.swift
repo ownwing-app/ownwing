@@ -22,12 +22,12 @@ struct BackupScreen: View {
 
     var body: some View {
         let s = backup.settings
-        Form {
+        GroupedList {
             // failing: what's wrong and its fix on top (off needs none here: the status and the switch say it)
             if let alert = backup.alert, alert.fix != .turnOn {
-                Section { BackupAlertCard(alert: alert, backup: backup, opensBackup: false).listRowInsets(EdgeInsets()).listRowBackground(Color.clear) }
+                Section { BackupAlertCard(alert: alert, backup: backup, opensBackup: false).listRowInsets(.sheet).listRowSeparator(.hidden) }
             }
-            Section { BackupStatusCard(backup: backup).listRowInsets(EdgeInsets()).listRowBackground(Color.clear) }
+            Section { BackupStatusCard(backup: backup).listRowInsets(.sheet).listRowSeparator(.hidden) }
 
             // what is going on, at the top: free up space, what is on the phone, what needs a look
             if s.enabled || backup.counts.done > 0 {
@@ -39,7 +39,7 @@ struct BackupScreen: View {
                         HStack {
                             Label(t("ios.photos.on_this_iphone", "On this iPhone"), systemImage: "iphone")
                             Spacer()
-                            Text(t("ios.photos.n_backed_up", "{n} backed up", ["n": backup.counts.done])).font(.footnote).monospacedDigit().foregroundStyle(PhotosTokens.ink3)
+                            Text(t("ios.photos.n_backed_up", "{n} backed up", ["n": backup.counts.done])).font(.footnote).monospacedDigit().foregroundStyle(Palette.label2)
                         }
                     }
                     .accessibilityIdentifier("backup.local")
@@ -50,7 +50,7 @@ struct BackupScreen: View {
                             Label(t("ios.photos.needs_a_look", "Needs a look"), systemImage: "exclamationmark.triangle")
                             Spacer()
                             if !backup.issues.isEmpty {
-                                Text("\(backup.issues.count)").monospacedDigit().foregroundStyle(PhotosTokens.danger)
+                                Text("\(backup.issues.count)").monospacedDigit().foregroundStyle(Palette.danger)
                             }
                         }
                     }
@@ -58,17 +58,17 @@ struct BackupScreen: View {
                     if backup.counts.gone > 0 {
                         Button { showDeleted = true } label: {
                             HStack {
-                                Label(t("ios.photos.deleted_in_ownwing_photos", "Deleted in OwnWing Photos"), systemImage: "trash.slash").foregroundStyle(PhotosTokens.ink)
+                                Label(t("ios.photos.deleted_in_ownwing_photos", "Deleted in OwnWing Photos"), systemImage: "trash.slash").foregroundStyle(Palette.label)
                                 Spacer()
-                                Text("\(BackupText.count(backup.counts.gone))").monospacedDigit().foregroundStyle(PhotosTokens.ink3)
-                                Image(systemName: "chevron.forward").font(.system(size: 13, weight: .semibold)).foregroundStyle(PhotosTokens.ink3.opacity(0.7))
+                                Text("\(BackupText.count(backup.counts.gone))").monospacedDigit().foregroundStyle(Palette.label2)
+                                Image(systemName: "chevron.forward").font(.system(size: 13, weight: .semibold)).foregroundStyle(Palette.label2.opacity(0.7))
                             }
                             .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("backup.deleted")
                     }
-                } header: { Text(t("ios.photos.activity", "Activity")) } footer: {
+                } header: { SectionHead(t("ios.photos.activity", "Activity")) } footer: {
                     Text(t("ios.photos.free_up_space_deletes_from", "Free up space deletes from this iPhone the photos and videos your server confirms it holds. Your server keeps every one."))
                 }
             }
@@ -105,7 +105,7 @@ struct BackupScreen: View {
                         Text(t("ios.photos.edited_version", "Edited version")).tag(BackupSettings.Edits.edited)
                         Text(t("ios.photos.original", "Original")).tag(BackupSettings.Edits.original)
                     }
-                } header: { Text(t("ios.photos.what", "What")) } footer: {
+                } header: { SectionHead(t("ios.photos.what", "What")) } footer: {
                     Text(s.edits == .edited
                          ? t("ios.photos.edits_note_edited", "What you see in Photos, with your edits. ProRAW photos keep their DNG too. Live Photos keep their motion.")
                          : t("ios.photos.edits_note_original", "The photo as it was taken, without your edits. Live Photos keep their motion."))
@@ -118,7 +118,7 @@ struct BackupScreen: View {
                     }
                     Toggle(t("ios.photos.back_up_in_low_power", "Back up in Low Power Mode"), isOn: bind(\.lowPower))
                     Toggle(t("ios.photos.only_while_charging", "Only while charging"), isOn: bind(\.chargingOnly)).accessibilityIdentifier("backup.charging")
-                } header: { Text(t("ios.photos.when", "When")) } footer: {
+                } header: { SectionHead(t("ios.photos.when", "When")) } footer: {
                     Text(t("ios.photos.low_data_mode_always_pauses", "Low Data Mode always pauses backup. Your server must be reachable from this iPhone."))
                 }
 
@@ -126,7 +126,7 @@ struct BackupScreen: View {
                     LabeledContent(t("ios.photos.saved_to", "Saved to"), value: t("ios.photos.saved_to_path", "Photos › {folder} › {device}", ["folder": backup.destination, "device": backup.device?.name ?? t("ios.photos.this_iphone", "this iPhone")]))
                     Button(t("ios.photos.rename_this_iphone", "Rename this iPhone")) { newName = backup.device?.name ?? ""; renaming = true }
                         .disabled(backup.device == nil)
-                } header: { Text(t("ios.photos.where", "Where")) } footer: {
+                } header: { SectionHead(t("ios.photos.where", "Where")) } footer: {
                     Text(backup.sorterMode == "active" || backup.sorterMode == nil
                          ? t("ios.photos.sorter_files_each", "Then the sorter files each one into Camera, Screenshots or the other folders by date, as it does for every upload.")
                          : t("ios.photos.sorter_not_filing", "The sorter is not filing uploads now, so they wait in Camera Uploads. Turn it on in Settings › Sorter."))
@@ -143,24 +143,21 @@ struct BackupScreen: View {
                     if backup.access == .notAsked {
                         Button(t("ios.photos.allow_access", "Allow access")) { Task { await backup.requestAccess() } }
                     }
-                } header: { Text(t("ios.photos.photo_access", "Photo access")) } footer: {
+                } header: { SectionHead(t("ios.photos.photo_access", "Photo access")) } footer: {
                     Text(t("ios.photos.with_selected_photos_only_ownwing", "With selected photos only, OwnWing Photos backs up just those."))
                 }
 
                 Section {
                     Button(t("ios.photos.check_everything_again", "Check everything again")) { backup.recheck(); Haptics.tap() }
-                    Button(t("ios.photos.forget_this_iphone_on_ownwing", "Forget this iPhone on OwnWing Photos"), role: .destructive) { confirmForget = true }
-                } header: { Text(t("ios.photos.advanced", "Advanced")) } footer: {
+                    Button(t("ios.photos.forget_this_iphone_on_ownwing", "Forget this iPhone on OwnWing Photos"), role: .destructive) { confirmForget = true }.foregroundStyle(Palette.danger)
+                } header: { SectionHead(t("ios.photos.advanced", "Advanced")) } footer: {
                     Text(t("ios.photos.checking_again_asks_your_server", "Checking again asks your server about every photo; nothing it already has is sent twice. Forgetting stops unfinished uploads and turns backup off; what is on your server stays."))
                 }
             }
         }
-        .scrollContentBackground(.hidden)
-        .background(PhotosTokens.canvas)
         .contentMargins(.bottom, FreeUpSpace.shared.showsButton ? 76 : 0, for: .scrollContent)
         .overlay(alignment: .bottom) { FreeUpButton().padding(.bottom, 10) }
-        .navigationTitle(t("ios.photos.backup", "Backup"))
-        .navigationBarTitleDisplayMode(.large)
+        .roomTitle(t("ios.photos.backup", "Backup"))
         .ownwingSensory(.selection, trigger: s)
         .sheet(isPresented: $onboarding) { BackupOnboarding(backup: backup) }
         .confirmationDialog(t("ios.photos.forget_this_iphone_on_ownwing_2", "Forget this iPhone on OwnWing Photos?"), isPresented: $confirmForget, titleVisibility: .visible) {
@@ -199,7 +196,7 @@ enum PHPhotoLibraryLimited {
     }
 }
 
-/// The card at the top: the ring, where things stand, what is going up now, pause or resume.
+/// The card at the top: where things stand, how much is done, what is going up now, pause or resume, and Bill.
 struct BackupStatusCard: View {
     let backup: PhotosBackup
     @Environment(\.photos) private var style
@@ -208,33 +205,34 @@ struct BackupStatusCard: View {
     var body: some View {
         let status = BackupText.status(backup.counts, gate: backup.gate, running: backup.running, lastBackup: backup.lastBackup)
         let paused: Bool = { if case .paused = backup.gate { return true } else { return false } }()
-        PhotosCard(padding: 18) {
+        Group {
             VStack(alignment: .leading, spacing: 16) {
-                HStack(spacing: 16) {
-                    ZStack {
-                        Ring(backup.counts.fraction, tint: backup.counts.failed > 0 ? PhotosTokens.danger : (backup.gate.canRun ? PhotosTokens.up : PhotosTokens.ink3), lineWidth: 6)
-                        Image(systemName: icon).font(.system(size: 20, weight: .semibold)).foregroundStyle(PhotosTokens.ink)
-                            .symbolEffect(.pulse, isActive: backup.running)
-                    }
-                    .frame(width: 58, height: 58)
-                    .animation(.spring(response: 0.35, dampingFraction: 1), value: backup.counts.fraction)
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text(status.title).font(.system(size: 18, weight: .semibold)).foregroundStyle(PhotosTokens.ink)
+                HStack(alignment: .bottom, spacing: 12) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Image(systemName: icon).font(.system(size: 18, weight: .semibold)).foregroundStyle(backup.counts.failed > 0 ? Palette.danger : style.room.text)
+                            .frame(height: 24)
+                        Text(status.title).typeface(.title).foregroundStyle(Palette.label)
+                            .fixedSize(horizontal: false, vertical: true)
                             .accessibilityIdentifier("backup.status")
-                        Text(status.detail).font(PhotosType.meta).foregroundStyle(PhotosTokens.ink2)
+                        Text(status.detail).font(PhotosType.meta).foregroundStyle(Brand.ink2)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     Spacer(minLength: 0)
+                    DrawingView(.bill, height: 104)
+                }
+                if backup.settings.enabled, backup.counts.pending > 0 {
+                    let total = backup.counts.done + backup.counts.pending
+                    if total <= 12 { PuzzleSteps(done: backup.counts.done, total: total) } else { Meter(backup.counts.fraction, track: Brand.surface) }
                 }
                 if backup.running, let name = backup.currentName {
                     HStack(spacing: 10) {
                         Group {
-                            if let thumb { Image(uiImage: thumb).resizable().scaledToFill() } else { PhotosTokens.tileEmpty }
+                            if let thumb { Image(uiImage: thumb).resizable().scaledToFill() } else { Brand.well }
                         }
-                        .frame(width: 34, height: 34).clipShape(RoundedRectangle(cornerRadius: PhotosTokens.rTile, style: .continuous))
+                        .frame(width: 34, height: 34).clipShape(RoundedRectangle(cornerRadius: Metrics.photoRadius))
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(name).font(.system(size: 14, weight: .medium)).lineLimit(1)
-                            Text(t("ios.photos.going_up_now", "Going up now")).font(.system(size: 12)).foregroundStyle(PhotosTokens.ink3)
+                            Text(name).font(.subheadline.weight(.medium)).lineLimit(1)
+                            Text(t("ios.photos.going_up_now", "Going up now")).font(.caption).foregroundStyle(Palette.label2)
                         }
                         Spacer()
                         ProgressView().controlSize(.small)
@@ -266,6 +264,9 @@ struct BackupStatusCard: View {
                 }
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(18)
+        .background(style.room.soft, in: RoundedRectangle(cornerRadius: Metrics.cardRadius))
         .padding(.vertical, 4)
         .accessibilityElement(children: .contain)
     }
@@ -293,8 +294,8 @@ struct BackupOnboarding: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
-                    Image(systemName: "photo.badge.arrow.down.fill").font(.system(size: 44, weight: .semibold)).foregroundStyle(PhotosTokens.ink)
-                    Text(t("ios.photos.back_up_this_iphone_to", "Back up this iPhone to OwnWing Photos")).font(PhotosType.title).tracking(PhotosType.titleTracking)
+                    DrawingView(.bill, height: 150)
+                    Text(t("ios.photos.back_up_this_iphone_to", "Back up this iPhone to OwnWing Photos")).typeface(.title)
                     VStack(alignment: .leading, spacing: 14) {
                         point("externaldrive", t("ios.photos.your_photos_and_videos_go", "Your photos and videos go to your own server, full quality, as they are in Photos."))
                         point("moon.zzz", t("ios.photos.it_keeps_going_when_ownwing", "It keeps going when OwnWing Photos is closed, and waits for Wi-Fi unless you allow mobile data."))
@@ -313,15 +314,15 @@ struct BackupOnboarding: View {
                 }
                 .padding(24)
             }
-            .background(PhotosTokens.canvas)
+            .background(Palette.bg)
         }
         .presentationDetents([.large])
     }
 
     func point(_ symbol: String, _ text: String) -> some View {
         HStack(alignment: .top, spacing: 14) {
-            Image(systemName: symbol).frame(width: 26).foregroundStyle(PhotosTokens.ink2)
-            Text(text).font(PhotosType.body).foregroundStyle(PhotosTokens.ink2).fixedSize(horizontal: false, vertical: true)
+            Image(systemName: symbol).frame(width: 26).foregroundStyle(Brand.ink2)
+            Text(text).font(PhotosType.body).foregroundStyle(Brand.ink2).fixedSize(horizontal: false, vertical: true)
         }
     }
 }
@@ -330,12 +331,12 @@ struct BackupOnboarding: View {
 struct BackupAlbumsScreen: View {
     let backup: PhotosBackup
     var body: some View {
-        List {
+        GroupedList {
             Section {
                 Button {
                     backup.update { $0.albums = [] }
                 } label: {
-                    HStack { Text(t("ios.photos.all_photos", "All photos")).foregroundStyle(PhotosTokens.ink); Spacer(); if backup.settings.albums.isEmpty { Image(systemName: "checkmark") } }
+                    HStack { Text(t("ios.photos.all_photos", "All photos")).foregroundStyle(Palette.label); Spacer(); if backup.settings.albums.isEmpty { Image(systemName: "checkmark") } }
                 }
             }
             Section {
@@ -347,8 +348,8 @@ struct BackupAlbumsScreen: View {
                     } label: {
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(a.title).foregroundStyle(PhotosTokens.ink)
-                                Text(PhotosFormat.count(a.count, "item")).font(.footnote).foregroundStyle(PhotosTokens.ink3)
+                                Text(a.title).foregroundStyle(Palette.label)
+                                Text(PhotosFormat.count(a.count, "item")).font(.footnote).foregroundStyle(Palette.label2)
                             }
                             Spacer()
                             if backup.settings.albums.contains(a.id) { Image(systemName: "checkmark") }
@@ -358,9 +359,7 @@ struct BackupAlbumsScreen: View {
                 }
             } footer: { Text(t("ios.photos.only_photos_in_the_chosen", "Only photos in the chosen albums are backed up.")) }
         }
-        .scrollContentBackground(.hidden)
-        .background(PhotosTokens.canvas)
-        .navigationTitle(t("ios.photos.albums", "Albums"))
+        .roomTitle(t("ios.photos.albums", "Albums"))
         .ownwingSensory(.selection, trigger: backup.settings.albums)
         .task { backup.loadAlbums() }
     }
@@ -374,15 +373,13 @@ struct BackupIssuesScreen: View {
             let l = backup.issues.filter { $0.kind == k }
             return l.isEmpty ? nil : (k, l)
         }
-        List {
+        GroupedList {
             if backup.issues.isEmpty {
-                PhotosEmpty(text: t("ios.photos.nothing_needs_a_look_every", "Nothing needs a look. Every photo went through or is on its way."), symbol: "checkmark.circle")
-                    .listRowBackground(Color.clear)
+                PhotosEmpty(text: t("ios.photos.nothing_needs_a_look_every", "Nothing needs a look. Every photo went through or is on its way."), bird: .owenCheer)
             } else {
                 Text(t("ios.photos.issues_intro", "{n, plural, one {# photo didn't go through. Tap Fix to choose what to do.} other {# photos didn't go through, grouped by what happened. Tap Fix on one, or fix a whole group below it.}}", ["n": backup.issues.count]))
-                    .font(PhotosType.body).foregroundStyle(PhotosTokens.ink2)
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets(top: 4, leading: 4, bottom: 4, trailing: 4))
+                    .font(PhotosType.body).foregroundStyle(Brand.ink2)
+                    .listRowSeparator(.hidden)
             }
             ForEach(groups, id: \.0) { kind, list in
                 Section {
@@ -393,6 +390,7 @@ struct BackupIssuesScreen: View {
                         Spacer()
                         Text("\(list.count)").monospacedDigit()
                     }
+                    .typeface(.label).foregroundStyle(Brand.ink2).textCase(nil)
                 } footer: {
                     VStack(alignment: .leading, spacing: 10) {
                         Text(kind.advice)
@@ -410,24 +408,22 @@ struct BackupIssuesScreen: View {
                     ForEach(backup.skippedByYou) { i in
                         HStack(spacing: 12) {
                             BackupThumb(backup: backup, key: i.id)
-                            Text(i.name).font(.system(size: 15, weight: .medium)).lineLimit(1)
+                            Text(i.name).font(.subheadline.weight(.medium)).lineLimit(1)
                             Spacer()
                             Button(t("ios.photos.back_up", "Back up")) { backup.backUpAgain(i) }.buttonStyle(.borderless)
                         }
                     }
-                } header: { Text(t("ios.photos.skipped_by_you", "Skipped by you")) } footer: {
+                } header: { SectionHead(t("ios.photos.skipped_by_you", "Skipped by you")) } footer: {
                     Text(t("ios.photos.these_stay_out_of_the", "These stay out of the backup until you bring them back."))
                 }
             }
         }
-        .scrollContentBackground(.hidden)
-        .background(PhotosTokens.canvas)
         .navigationTitle(t("ios.photos.needs_a_look", "Needs a look"))
         .navigationBarTitleDisplayMode(.inline)
         .animation(.spring(response: 0.35, dampingFraction: 1), value: backup.issues)
         .toolbar {
             if !backup.issues.isEmpty {
-                ToolbarItem(placement: .topBarTrailing) { Button(t("ios.photos.retry_all", "Retry all")) { backup.retryAll() }.accessibilityIdentifier("backup.retryAll") }
+                RoomTool { Button(t("ios.photos.retry_all", "Retry all")) { backup.retryAll() }.typeface(.label).accessibilityIdentifier("backup.retryAll") }
             }
         }
     }
@@ -442,10 +438,10 @@ struct BackupIssueRow: View {
         HStack(alignment: .top, spacing: 12) {
             BackupThumb(backup: backup, key: issue.id)
             VStack(alignment: .leading, spacing: 3) {
-                Text(issue.name).font(.system(size: 15, weight: .medium)).lineLimit(1)
-                Text(issue.reason).font(.footnote).foregroundStyle(PhotosTokens.ink2).lineLimit(2)
+                Text(issue.name).font(.subheadline.weight(.medium)).lineLimit(1)
+                Text(issue.reason).font(.footnote).foregroundStyle(Brand.ink2).lineLimit(2)
                 if issue.nextTry > Date() && issue.kind != .gone {
-                    Text(t("ios.photos.tries_again", "Tries again {when}", ["when": issue.nextTry.formatted(.relative(presentation: .named).locale(I18n.locale))])).font(.caption).foregroundStyle(PhotosTokens.ink3)
+                    Text(t("ios.photos.tries_again", "Tries again {when}", ["when": issue.nextTry.formatted(.relative(presentation: .named).locale(I18n.locale))])).font(.caption).foregroundStyle(Palette.label2)
                 }
             }
             Spacer(minLength: 6)
@@ -454,10 +450,10 @@ struct BackupIssueRow: View {
                     Button(role: f == .skip || f == .remove ? .destructive : nil) { Task { await backup.fix(f, [issue]) } } label: { Label(f.label, systemImage: f.symbol) }
                 }
             } label: {
-                Text(t("ios.photos.fix", "Fix")).font(.system(size: 14, weight: .semibold))
-                    .padding(.horizontal, 14).frame(minHeight: 32)
-                    .foregroundStyle(PhotosTokens.ink)
-                    .background(PhotosTokens.surface2, in: Capsule())
+                Text(t("ios.photos.fix", "Fix")).typeface(.chip)
+                    .padding(.horizontal, 14).frame(minHeight: 36)
+                    .foregroundStyle(Palette.label)
+                    .background(Palette.card2, in: Capsule())
             }
             .accessibilityIdentifier("backup.fix.\(issue.id)")
         }
@@ -469,7 +465,7 @@ struct BackupIssueRow: View {
         }
         .swipeActions(edge: .leading) {
             if fixes.contains(.retry) {
-                Button { Task { await backup.fix(.retry, [issue]) } } label: { Label(t("ios.photos.retry", "Retry"), systemImage: "arrow.clockwise") }.tint(PhotosTokens.up)
+                Button { Task { await backup.fix(.retry, [issue]) } } label: { Label(t("ios.photos.retry", "Retry"), systemImage: "arrow.clockwise") }.tint(Palette.success)
             }
         }
     }
@@ -497,8 +493,8 @@ struct BackupThumb: View {
     var body: some View {
         Color.clear
             .frame(width: 44, height: 44)
-            .overlay { if let image { Image(uiImage: image).resizable().scaledToFill() } else { PhotosTokens.tileEmpty } }
-            .clipShape(RoundedRectangle(cornerRadius: PhotosTokens.rTile, style: .continuous))
+            .overlay { if let image { Image(uiImage: image).resizable().scaledToFill() } else { Brand.well } }
+            .clipShape(RoundedRectangle(cornerRadius: Metrics.photoRadius))
             .task { image = await backup.thumbnail(key, side: 44) }
     }
 }
@@ -516,10 +512,10 @@ struct BackupLocalScreen: View {
                 }
             }
             .padding(.horizontal, 2)
-            Text(t("ios.photos.newest_n", "The newest {n} photos and videos on this iPhone.", ["n": items.count])).font(.footnote).foregroundStyle(PhotosTokens.ink3).padding()
+            Text(t("ios.photos.newest_n", "The newest {n} photos and videos on this iPhone.", ["n": items.count])).font(.footnote).foregroundStyle(Palette.label2).padding()
         }
-        .background(PhotosTokens.shell)
-        .navigationTitle(t("ios.photos.on_this_iphone", "On this iPhone"))
+        .background(Palette.bg)
+        .roomTitle(t("ios.photos.on_this_iphone", "On this iPhone"))
         .task { items = backup.recent(limit: 300) }
     }
 }
@@ -535,7 +531,7 @@ struct LocalTile: View {
         Color.clear
             .aspectRatio(1, contentMode: .fit)
             .overlay {
-                if let image { Image(uiImage: image).resizable().scaledToFill() } else { PhotosTokens.tileEmpty }
+                if let image { Image(uiImage: image).resizable().scaledToFill() } else { Brand.well }
             }
             .clipped()
             .overlay(alignment: .bottomTrailing) {
@@ -548,12 +544,12 @@ struct LocalTile: View {
             .accessibilityLabel(label)
     }
     var badge: (String, Color)? {
-        if gone && state == .done { return ("trash", Color.gray) }
+        if gone && state == .done { return ("trash", Brand.night) }
         switch state {
-        case .done: return ("checkmark", PhotosTokens.up)
-        case .uploading, .verifying: return ("arrow.up", Color.blue)
-        case .failed: return ("exclamationmark", PhotosTokens.danger)
-        case .queued: return ("clock", Color.gray)
+        case .done: return ("checkmark", Color(hex: 0x0B6E4F))
+        case .uploading, .verifying: return ("arrow.up", Brand.night)
+        case .failed: return ("exclamationmark", Color(hex: 0xB4233A))
+        case .queued: return ("clock", Brand.night)
         case .skipped, nil: return nil
         }
     }
@@ -585,15 +581,10 @@ struct DeletedInPhotosSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     VStack(alignment: .leading, spacing: 10) {
-                        Image(systemName: "trash.slash")
-                            .font(.system(size: 24, weight: .semibold))
-                            .foregroundStyle(style.accent.ink)
-                            .frame(width: 56, height: 56)
-                            .background(style.accent.accent, in: Circle())
-                        Text(t("ios.photos.deleted_in_ownwing_photos", "Deleted in OwnWing Photos")).font(PhotosType.title).tracking(PhotosType.titleTracking).foregroundStyle(PhotosTokens.ink)
+                        Text(t("ios.photos.deleted_in_ownwing_photos", "Deleted in OwnWing Photos")).typeface(.title).foregroundStyle(Palette.label)
                         Text(t("ios.photos.these_are_on_your_iphone", "These are on your iPhone but no longer in OwnWing Photos: in the OwnWing Photos trash, or deleted. Free up space leaves them alone."))
-                            .font(PhotosType.body).foregroundStyle(PhotosTokens.ink2).fixedSize(horizontal: false, vertical: true)
-                        Text(summary(total: list.count, trash: trash)).font(PhotosType.meta).foregroundStyle(PhotosTokens.ink3)
+                            .font(PhotosType.body).foregroundStyle(Brand.ink2).fixedSize(horizontal: false, vertical: true)
+                        Text(summary(total: list.count, trash: trash)).font(PhotosType.meta).foregroundStyle(Palette.label2)
                     }
                     LazyVGrid(columns: columns, spacing: 4) {
                         ForEach(list.prefix(60)) { p in
@@ -610,7 +601,7 @@ struct DeletedInPhotosSheet: View {
                         }
                     }
                     if list.count > 60 {
-                        Text(t("ios.photos.and_n_more", "and {n} more", ["n": list.count - 60])).font(.footnote).foregroundStyle(PhotosTokens.ink3)
+                        Text(t("ios.photos.and_n_more", "and {n} more", ["n": list.count - 60])).font(.footnote).foregroundStyle(Palette.label2)
                     }
                     VStack(alignment: .leading, spacing: 12) {
                         note("arrow.uturn.backward", trash > 0
@@ -624,7 +615,7 @@ struct DeletedInPhotosSheet: View {
                 .padding(.bottom, 24)
             }
             .scrollIndicators(.hidden)
-            .background(PhotosTokens.canvas)
+            .background(Palette.bg)
             .safeAreaInset(edge: .bottom) {
                 VStack(spacing: 10) {
                     Button {
@@ -644,7 +635,7 @@ struct DeletedInPhotosSheet: View {
                 .padding(.horizontal, 20)
                 .padding(.top, 10)
                 .padding(.bottom, 8)
-                .background { PhotosTokens.canvas.ignoresSafeArea(edges: .bottom) }
+                .background { Palette.bg.ignoresSafeArea(edges: .bottom) }
             }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -654,7 +645,7 @@ struct DeletedInPhotosSheet: View {
         }
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
-        .presentationCornerRadius(PhotosTokens.rSheet)
+        .presentationCornerRadius(Metrics.sheetRadius)
     }
 
     func summary(total: Int, trash: Int) -> String {
@@ -667,8 +658,8 @@ struct DeletedInPhotosSheet: View {
 
     func note(_ symbol: String, _ text: String) -> some View {
         HStack(alignment: .top, spacing: 12) {
-            Image(systemName: symbol).frame(width: 22).foregroundStyle(PhotosTokens.ink3)
-            Text(text).font(.footnote).foregroundStyle(PhotosTokens.ink2).fixedSize(horizontal: false, vertical: true)
+            Image(systemName: symbol).frame(width: 22).foregroundStyle(Palette.label2)
+            Text(text).font(.footnote).foregroundStyle(Brand.ink2).fixedSize(horizontal: false, vertical: true)
         }
     }
 }
@@ -676,18 +667,19 @@ struct DeletedInPhotosSheet: View {
 /// The ring around the account button (as Google Photos does): how much is safe while backup
 /// works, a dot when something needs a look.
 struct BackupAvatarRing: View {
+    @Environment(\.photos) private var style
     @State private var backup = PhotosBackup.shared
     var body: some View {
         let busy = backup.settings.enabled && backup.counts.pending > 0
         ZStack {
             if busy {
-                Ring(backup.counts.fraction, tint: backup.gate.canRun ? PhotosTokens.up : PhotosTokens.ink3, lineWidth: 2.5)
-                    .frame(width: 39, height: 39)
+                Ring(backup.counts.fraction, tint: style.room.on, lineWidth: 2.5)
+                    .frame(width: 44, height: 44)
             }
         }
         .overlay(alignment: .topTrailing) {
             if backup.settings.enabled && !backup.issues.isEmpty {
-                Circle().fill(PhotosTokens.danger).frame(width: 9, height: 9).overlay(Circle().stroke(PhotosTokens.shell, lineWidth: 1.5)).offset(x: 2, y: -2)
+                Circle().fill(Palette.danger).frame(width: 9, height: 9).overlay(Circle().stroke(style.room.paint, lineWidth: 1.5)).offset(x: 2, y: -2)
             }
         }
         .allowsHitTesting(false)
@@ -695,7 +687,7 @@ struct BackupAvatarRing: View {
     }
 }
 
-/// A floating glass pill on Photos' Home while backup is going, paused or has something to show;
+/// A card on Photos' Home while backup is going, paused or has something to show;
 /// an invitation once when backup was never turned on.
 struct BackupHomePill: View {
     @State private var backup = PhotosBackup.shared
@@ -713,17 +705,17 @@ struct BackupHomePill: View {
     func pill(icon: String, title: String, detail: String) -> some View {
         NavigationLink(value: PhotosRoute.backup) {
             HStack(spacing: 12) {
-                Image(systemName: icon).font(.system(size: 18, weight: .semibold)).foregroundStyle(PhotosTokens.ink)
+                Image(systemName: icon).typeface(.label).foregroundStyle(Palette.label)
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(title).font(.system(size: 15, weight: .semibold)).foregroundStyle(PhotosTokens.ink)
-                    Text(detail).font(.system(size: 12.5)).foregroundStyle(PhotosTokens.ink2)
+                    Text(title).typeface(.label).foregroundStyle(Palette.label)
+                    Text(detail).font(.footnote).foregroundStyle(Brand.ink2)
                 }
                 Spacer(minLength: 6)
-                Image(systemName: "chevron.forward").font(.system(size: 12, weight: .semibold)).foregroundStyle(PhotosTokens.ink3)
+                Image(systemName: "chevron.forward").font(.system(size: 12, weight: .semibold)).foregroundStyle(Palette.label2)
             }
             .padding(.horizontal, 16)
-            .padding(.vertical, 12)
-            .glassEffect(.regular.interactive(), in: Capsule())
+            .padding(.vertical, 14)
+            .background(Brand.well, in: RoundedRectangle(cornerRadius: Metrics.cardRadius))
         }
         .buttonStyle(.plain)
         .padding(.horizontal, 16)
@@ -759,7 +751,7 @@ struct BackupAlertCard: View {
             }
         }
         .padding(16)
-        .background(PhotosTokens.dangerSoft, in: RoundedRectangle(cornerRadius: PhotosTokens.rCard, style: .continuous))
+        .background(Brand.dangerSoft, in: RoundedRectangle(cornerRadius: Metrics.cardRadius))
         // Home's 16 pt edge; in the Backup page's list the row is already inset
         .padding(.horizontal, opensBackup ? 16 : 0)
         .accessibilityElement(children: .contain)
@@ -771,16 +763,16 @@ struct BackupAlertCard: View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: alert.fix == .turnOn ? "icloud.slash.fill" : "exclamationmark.icloud.fill")
                 .font(.system(size: 20, weight: .semibold))
-                .foregroundStyle(PhotosTokens.danger)
+                .foregroundStyle(Palette.danger)
                 .frame(width: 26)
             VStack(alignment: .leading, spacing: 2) {
-                Text(alert.title).font(.system(size: 16, weight: .semibold)).foregroundStyle(PhotosTokens.danger)
-                Text(alert.detail).font(.system(size: 13.5)).foregroundStyle(PhotosTokens.ink2)
+                Text(alert.title).typeface(.label).foregroundStyle(Palette.danger)
+                Text(alert.detail).font(.footnote).foregroundStyle(Brand.ink2)
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)
             if chevron {
-                Image(systemName: "chevron.forward").font(.system(size: 12, weight: .semibold)).foregroundStyle(PhotosTokens.ink3)
+                Image(systemName: "chevron.forward").font(.system(size: 12, weight: .semibold)).foregroundStyle(Palette.label2)
                     .padding(.top, 4)
             }
         }
@@ -822,10 +814,10 @@ struct BackupSettingsRow: View {
         // the ring stands where a Settings row's chip would
         SettingLabel(t("ios.photos.backup", "Backup"), subtitle: st.title) {
             ZStack {
-                Ring(backup.counts.fraction, tint: backup.gate.canRun ? PhotosTokens.up : PhotosTokens.ink3, lineWidth: 3)
+                Ring(backup.counts.fraction, tint: backup.gate.canRun ? Palette.success : Palette.label2, lineWidth: 3)
                 Image(systemName: "arrow.up").font(.system(size: 11, weight: .bold))
             }
-            .frame(width: 29, height: 29)
+            .frame(width: IconChip.size, height: IconChip.size)
         }
     }
 }

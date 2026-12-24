@@ -84,10 +84,18 @@ public enum I18n {
 
     /// Every language OwnWing knows, English first (the source); `spoken` are the ones this app has.
     public static let locales: [I18nLocale] = TABLE.map { c in
-        I18nLocale(code: c.0, bcp47: c.1, name: c.2, rightToLeft: c.3 == "rtl",
+        I18nLocale(code: c.0, bcp47: c.1, name: c.2, rightToLeft: c.3 == "rtl" || mirrored,
                    fallback: c.4.isEmpty ? nil : c.4, aliases: c.5.isEmpty ? [] : c.5.split(separator: " ").map(String.init))
     }
     public static let sourceLocale = "en"
+    /// `OWNWING_DEV_RTL=1` in a Debug build: every language reads right to left, to see the screens mirrored in English.
+    private static let mirrored: Bool = {
+        #if DEBUG
+        ProcessInfo.processInfo.environment["OWNWING_DEV_RTL"] == "1"
+        #else
+        false
+        #endif
+    }()
 
     private static let byTag: [String: String] = {
         var m: [String: String] = [:]

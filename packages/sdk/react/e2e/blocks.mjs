@@ -436,11 +436,11 @@ await test("gradients: CSS gradients in backgrounds, shapes, paths, a button and
   const hero = page.locator("[class*=ow-]", { hasText: /^Hello, Ada/ }).first();
   const card = page.getByText("Hello, Ada").locator("xpath=..");
   assert.match(await bgOf(card), /^linear-gradient\(135deg/);
-  // accent -> indigo is dark: light ink on the title and on the ink2 text (a hex with alpha)
-  assert.deepEqual(rgb(await page.getByText("Hello, Ada").evaluate((e) => getComputedStyle(e).color)), [255, 255, 255]);
+  // accent -> indigo is bright by day: dark ink on the title and on the ink2 text (a hex with alpha)
+  assert.deepEqual(rgb(await page.getByText("Hello, Ada").evaluate((e) => getComputedStyle(e).color)), [0, 0, 0]);
   const [r, g, b, a] = rgb(await page.getByText(/^Text on a gradient/).evaluate((e) => getComputedStyle(e).color));
-  assert.deepEqual([r, g, b], [255, 255, 255]);
-  assert.ok(Math.abs(a - 0.8) < 0.01, "ink2 is #FFFFFFCC");
+  assert.deepEqual([r, g, b], [0, 0, 0]);
+  assert.ok(Math.abs(a - 0.7) < 0.01, "ink2 is #000000B3");
   // accentSoft -> surface is light: dark ink
   assert.deepEqual(rgb(await page.getByText("4,210").evaluate((e) => getComputedStyle(e).color)), [0, 0, 0]);
   // a plain background ends the region (not tested by the example: put one in the tree)

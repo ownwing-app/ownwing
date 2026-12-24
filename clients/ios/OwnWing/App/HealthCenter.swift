@@ -64,7 +64,7 @@ final class HealthCenter {
     }
 
     #if DEBUG
-    static let sample = Link(id: "sample-notes", name: "Sample Notes", color: "#FFD60A", request: Health.Request(path: "/api/health", read: Health.Kind.allCases))
+    static let sample = Link(id: "sample-notes", name: "Sample Notes", color: "#FFC83D", request: Health.Request(path: "/api/health", read: Health.Kind.allCases))
     #endif
 
     // MARK: the person's answer (this phone's, this account's)

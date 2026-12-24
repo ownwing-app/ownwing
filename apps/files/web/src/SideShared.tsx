@@ -16,7 +16,8 @@ export function SideShared({ open }: { open: boolean }) {
   rows.push({ to: "/links", label: t("files.place.links", "Links"), icon: <LinkIcon size={20} /> });
   for (const c of cuts) rows.push({ to: sharedPath(c.id), label: c.node.name, icon: <FileIcon node={c.node} size={20} /> });
   return (
-    <nav className="side-nav panel side-shared" aria-label={t("files.sharing", "Sharing")}>
+    <nav className="side-nav side-shared" aria-label={t("files.sharing", "Sharing")}>
+      <h2 className="side-title">{t("files.sharing", "Sharing")}</h2>
       {rows.map((r) => {
         const on = path === r.to || path.startsWith(`${r.to}/`);
         return (

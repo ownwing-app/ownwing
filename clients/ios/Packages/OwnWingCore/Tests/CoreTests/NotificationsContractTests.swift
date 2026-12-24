@@ -36,7 +36,7 @@ final class NotificationsContractTests: XCTestCase {
         XCTAssertEqual(page.apps[0].name, "OwnWing")
         XCTAssertNil(page.apps[0].color)
         XCTAssertEqual(page.apps[0].unread, 0)
-        XCTAssertEqual(page.apps[1].color, "#F4CE23")
+        XCTAssertEqual(page.apps[1].color, "#FF7FA8")
         XCTAssertEqual(page.apps[1].url, "https://photos.example.com")
         XCTAssertEqual(page.apps[3].unread, 1)
     }

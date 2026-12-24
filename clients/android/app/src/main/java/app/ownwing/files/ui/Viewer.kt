@@ -1,14 +1,5 @@
 package app.ownwing.files.ui
 
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.material3.FloatingToolbarDefaults
-import androidx.compose.material3.HorizontalFloatingToolbar
-import androidx.compose.material3.LoadingIndicator
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.text.style.TextOverflow
-
-import androidx.compose.material3.MaterialTheme
 import android.graphics.BitmapFactory
 import android.graphics.pdf.PdfRenderer
 import android.media.MediaPlayer
@@ -27,9 +18,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.pager.HorizontalPager
@@ -38,12 +30,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.LoadingIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -67,9 +59,10 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.viewinterop.AndroidView
 import app.ownwing.app.sentence
 import app.ownwing.core.ModuleID
@@ -80,14 +73,16 @@ import app.ownwing.files.FilesOfficeBlock
 import app.ownwing.files.FilesOfficePreview
 import app.ownwing.files.FilesPreview
 import app.ownwing.files.FilesSpace
+import app.ownwing.ui.Button
+import app.ownwing.ui.DropdownMenu
 import app.ownwing.ui.ErrorBanner
-import app.ownwing.ui.ModuleLook
+import app.ownwing.ui.FilterChip
+import app.ownwing.ui.roomToolbarColors
 import app.ownwing.ui.symbols.Sym
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import java.io.File
 
 /**
  * The viewer, edge to edge on black: swipe between the files of a folder; pictures, video, audio, PDF, text and
@@ -103,7 +98,7 @@ fun ViewerScreen(ctl: FilesController, items: List<FilesNode>, start: Int, space
     val node = items.getOrNull(pager.currentPage) ?: return close()
     LaunchedEffect(node.id) { if (space.own) ctl.api.opened(node.id); zoomed = false; editing = false }
     // black behind the bars: light status and navigation icons while the viewer is open
-    if (!pane) app.ownwing.ui.SystemBarIcons(darkIcons = false)
+    if (!pane) app.ownwing.ui.SystemBarIcons(darkStatus = false)
     Box(Modifier.fillMaxSize().background(Color.Black)) {
         HorizontalPager(pager, Modifier.fillMaxSize(), userScrollEnabled = !zoomed && !editing, beyondViewportPageCount = 0, key = { items[it].id }) { page ->
             val n = items[page]
@@ -132,8 +127,8 @@ fun ViewerScreen(ctl: FilesController, items: List<FilesNode>, start: Int, space
 }
 
 /**
- * The viewer's own controls over the picture: a scrim under the status bar with the back arrow, the name and
- * "3 / 12", and a vibrant floating toolbar at the bottom (Star, Details, Send, Download, More with [menu]).
+ * The viewer's own controls over the picture: a dark strip under the status bar with the back arrow, the name and
+ * "3 / 12", and a floating toolbar at the bottom (Star, Details, Send, Download, More with [menu]).
  */
 @Composable
 fun BoxScope.ViewerChrome(
@@ -144,7 +139,7 @@ fun BoxScope.ViewerChrome(
     var more by remember { mutableStateOf(false) }
     val onDark = Color.White
     Row(
-        Modifier.align(Alignment.TopCenter).fillMaxWidth().background(Brush.verticalGradient(listOf(Color(0xB3000000), Color.Transparent))).statusBarsPadding().padding(start = 4.dp, end = 16.dp, top = 4.dp, bottom = 16.dp),
+        Modifier.align(Alignment.TopCenter).fillMaxWidth().background(Color.Black.copy(alpha = 0.55f)).statusBarsPadding().padding(start = 4.dp, end = 16.dp, top = 4.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconButton(onClick = onBack) { Icon(Sym.ArrowBack, t("android.files.back", "Back"), tint = onDark) }
@@ -154,7 +149,7 @@ fun BoxScope.ViewerChrome(
         }
     }
     if (!editing) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().navigationBarsPadding().padding(bottom = 16.dp), contentAlignment = Alignment.Center) {
-        HorizontalFloatingToolbar(expanded = true, colors = FloatingToolbarDefaults.vibrantFloatingToolbarColors()) {
+        HorizontalFloatingToolbar(expanded = true, colors = roomToolbarColors()) {
             if (canStar) IconButton(onClick = onStar) { Icon(if (starred) Sym.StarFill else Sym.Star, t("android.files.menu.star", "Star")) }
             IconButton(onClick = onDetails) { Icon(Sym.Info, t("android.files.menu.details", "Details")) }
             IconButton(onClick = onSend) { Icon(Sym.Share, t("android.files.menu.share_file", "Send to another app")) }
@@ -305,7 +300,7 @@ private fun TextPage(ctl: FilesController, n: FilesNode, space: FilesSpace, edit
             androidx.compose.foundation.text.BasicTextField(draft, { draft = it }, textStyle = androidx.compose.ui.text.TextStyle(color = p.onSurface, fontFamily = FontFamily.Monospace, fontSize = 13.sp), cursorBrush = androidx.compose.ui.graphics.SolidColor(p.primary),
                 modifier = Modifier.weight(1f).fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(p.surfaceContainer).padding(12.dp).testTag("files.editor"))
             Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = { setEditing(false) }) { Text(t("android.files.cancel", "Cancel")) }
+                FilledTonalButton(onClick = { setEditing(false) }) { Text(t("android.files.cancel", "Cancel")) }
                 Button(onClick = { ctl.launch { ctl.api.saveContent(n.id, draft, n.ver); ctl.changed++; setEditing(false); ctl.say(t("android.files.toast.saved_text", "Saved")) } }) { Text(t("android.files.sheet.save", "Save")) }
             }
         }
@@ -323,7 +318,7 @@ private fun OfficePage(ctl: FilesController, n: FilesNode, space: FilesSpace) {
     val state = loadWith("office:${space.key}:${n.id}:${n.ver}", ctl) { ctl.api.officePreview(n.id, space) }
     val prev = state.value
     when {
-        prev == null -> if (state.error != null) Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) { ErrorBanner(state.error); OutlinedButton(onClick = { ctl.openWith(n, space) }) { Text(t("android.files.viewer.open_with", "Open with…")) } } else Centered { LoadingIndicator() }
+        prev == null -> if (state.error != null) Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) { ErrorBanner(state.error); FilledTonalButton(onClick = { ctl.openWith(n, space) }) { Text(t("android.files.viewer.open_with", "Open with…")) } } else Centered { LoadingIndicator() }
         else -> OfficeBody(ctl, prev)
     }
 }

@@ -1,33 +1,23 @@
 package app.ownwing.photos.ui
 
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.foundation.background
-import androidx.compose.material3.Icon
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.draw.clip
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.FilledTonalButton
-import app.ownwing.ui.EmptyState
-import app.ownwing.ui.LoadingState
-import app.ownwing.ui.OwnWingGroup
-import app.ownwing.ui.OwnWingRow
 import android.os.Build
 import android.provider.MediaStore
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -35,17 +25,23 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import app.ownwing.core.t
 import app.ownwing.photos.BackupGone
 import app.ownwing.photos.BackupItemState
 import app.ownwing.photos.GoneRules
 import app.ownwing.photos.backup.BackupScheduler
 import app.ownwing.photos.backup.PhotosBackend
+import app.ownwing.ui.Bird
+import app.ownwing.ui.Button
+import app.ownwing.ui.EmptyState
+import app.ownwing.ui.LoadingState
+import app.ownwing.ui.OwnWingGroup
+import app.ownwing.ui.OwnWingRow
 import app.ownwing.ui.symbols.Sym
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -87,8 +83,8 @@ fun DeletedInPhotosScreen(model: PhotosModel, back: () -> Unit) {
     val items = list
     PhotosScreen(t("android.photos.deleted_in_photos", "Deleted in OwnWing Photos"), back) {
         if (items == null) { LoadingState(Modifier.fillMaxSize()); return@PhotosScreen }
-        if (items.isEmpty()) { EmptyState(Sym.DeleteSweep, t("android.photos.deleted_in_photos", "Deleted in OwnWing Photos"), t("android.photos.deleted_note", "These are on your phone but no longer in OwnWing Photos: in the OwnWing Photos trash, or deleted. Free up space leaves them alone."), Modifier.fillMaxSize()); return@PhotosScreen }
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (items.isEmpty()) { EmptyState(t("android.photos.deleted_in_photos", "Deleted in OwnWing Photos"), t("android.photos.deleted_note", "These are on your phone but no longer in OwnWing Photos: in the OwnWing Photos trash, or deleted. Free up space leaves them alone."), Modifier.fillMaxSize(), Bird.Bill); return@PhotosScreen }
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(t("android.photos.deleted_note", "These are on your phone but no longer in OwnWing Photos: in the OwnWing Photos trash, or deleted. Free up space leaves them alone."), color = p.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(horizontal = 4.dp))
             run {
                 val trash = items.count { it.inTrash }

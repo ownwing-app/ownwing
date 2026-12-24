@@ -28,7 +28,7 @@ struct AppPasswordsPage: View {
                     }
                     if !list.apps.isEmpty {
                         Button { adding = true } label: {
-                            SettingLabel(t("ios.apppw.add", "Add App Password")) { IconChip("plus", .blue) }
+                            SettingLabel(t("ios.apppw.add", "Add App Password")) { IconChip("plus") }
                         }
                         .foregroundStyle(Palette.accentText)
                         .accessibilityIdentifier("settings.apppw.add")
@@ -36,14 +36,12 @@ struct AppPasswordsPage: View {
                 } else {
                     Text(error ?? t("ios.settings.asking", "Asking OwnWing…")).foregroundStyle(error == nil ? Palette.label2 : Palette.danger)
                 }
-            } header: {
-                Text(t("ios.apppw.head", "Passwords"))
-            } footer: {
+            } header: { SectionHead(t("ios.apppw.head", "Passwords")) } footer: {
                 Text(t("ios.apppw.footer", "For the calendar, contacts and files apps that ask for a password instead of signing in with OwnWing. One per device; each is shown once. This iPhone's own Calendar, Reminders and Contacts are set up in Settings › This iPhone."))
             }
             if let list, list.passwords.count > 1 {
                 Section {
-                    Button(t("ios.apppw.revoke_all", "Revoke All"), role: .destructive) { askAll = true }
+                    Button(t("ios.apppw.revoke_all", "Revoke All"), role: .destructive) { askAll = true }.foregroundStyle(Palette.danger)
                         .frame(maxWidth: .infinity)
                         .foregroundStyle(Palette.danger)
                 }
@@ -126,10 +124,10 @@ enum AppPasswordApp {
 
     static func chip(_ id: String) -> IconChip {
         switch id {
-        case "calendar": IconChip("calendar", .red)
-        case "reminders": IconChip("checklist", .indigo)
-        case "contacts": IconChip("person.crop.circle.fill", .gray)
-        default: IconChip("folder.fill", .blue)
+        case "calendar": IconChip("calendar")
+        case "reminders": IconChip("checklist")
+        case "contacts": IconChip("person.crop.circle")
+        default: IconChip("folder")
         }
     }
 
@@ -144,7 +142,7 @@ struct AppPasswordRow: View {
 
     var body: some View {
         HStack(spacing: 14) {
-            IconChip("key.fill", .gray)
+            IconChip("key")
             VStack(alignment: .leading, spacing: 2) {
                 Text(password.name).foregroundStyle(Palette.label)
                 Text(AppPasswordApp.summary(password)).font(.footnote).foregroundStyle(Palette.label2)
@@ -179,7 +177,7 @@ struct AddAppPasswordSheet: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            GroupedList {
                 if let made {
                     Section {
                         LabeledContent(t("ios.apppw.username", "Username"), value: made.username)
@@ -194,21 +192,17 @@ struct AddAppPasswordSheet: View {
                             copied = true
                             Haptics.success()
                         } label: {
-                            SettingLabel(copied ? t("ios.apppw.copied", "Copied") : t("ios.apppw.copy", "Copy")) { IconChip(copied ? "checkmark" : "doc.on.doc", .blue) }
+                            SettingLabel(copied ? t("ios.apppw.copied", "Copied") : t("ios.apppw.copy", "Copy")) { IconChip(copied ? "checkmark" : "doc.on.doc") }
                         }
                         .foregroundStyle(Palette.accentText)
-                    } header: {
-                        Text(made.appPassword.name)
-                    } footer: {
+                    } header: { SectionHead(made.appPassword.name) } footer: {
                         Text(t("ios.apppw.made_footer", "Type it in the app's password field, with your username. It won't be shown again."))
                     }
                 } else {
                     Section {
                         TextField(t("ios.apppw.name_placeholder", "Alice's Mac"), text: $name)
                             .textInputAutocapitalization(.words)
-                    } header: {
-                        Text(t("ios.apppw.name", "Name"))
-                    } footer: {
+                    } header: { SectionHead(t("ios.apppw.name", "Name")) } footer: {
                         Text(t("ios.apppw.name_footer", "The device it's for, so you know which to revoke."))
                     }
                     Section {
@@ -223,9 +217,7 @@ struct AddAppPasswordSheet: View {
                                 }
                             }
                         }
-                    } header: {
-                        Text(t("ios.apppw.apps", "Apps"))
-                    } footer: {
+                    } header: { SectionHead(t("ios.apppw.apps", "Apps")) } footer: {
                         Text(error ?? t("ios.apppw.apps_footer", "Read only lets it see, never change."))
                             .foregroundStyle(error == nil ? Palette.label2 : Palette.danger)
                     }
@@ -290,7 +282,7 @@ struct DeviceSyncPage: View {
             Section {
                 Button { setUp() } label: {
                     HStack {
-                        SettingLabel(t("ios.sync.set_up", "Set Up in Safari"), external: true) { IconChip("arrow.down.circle.fill", .blue) }
+                        SettingLabel(t("ios.sync.set_up", "Set Up in Safari"), external: true) { IconChip("arrow.down.circle") }
                         if busy { ProgressView() }
                     }
                 }

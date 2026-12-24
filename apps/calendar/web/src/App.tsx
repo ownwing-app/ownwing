@@ -70,7 +70,7 @@ export function App() {
   }, [auth.state]);
 
   if (auth.state === "loading") return <div className="boot" />;
-  if (auth.state === "leaving") return <Leaving app={app} onCancel={() => setAuth({ state: "out" })} />;
+  if (auth.state === "leaving") return <Leaving onCancel={() => setAuth({ state: "out" })} />;
   if (auth.state === "out") return auth.error ? <CantOpen app={app} error={auth.error} /> : <Login app={app} />;
   return (
     <>

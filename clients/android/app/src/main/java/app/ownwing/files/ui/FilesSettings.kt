@@ -1,31 +1,24 @@
 package app.ownwing.files.ui
 
-import app.ownwing.ui.OwnWingRow
-import app.ownwing.ui.OwnWingGroup
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.Text
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import app.ownwing.core.t
 import app.ownwing.files.FilesFormat
 import app.ownwing.files.FilesRules
 import app.ownwing.ui.ErrorBanner
-import app.ownwing.ui.OwnWingRow
+import app.ownwing.ui.Meter
 import app.ownwing.ui.OwnWingGroup
+import app.ownwing.ui.OwnWingRow
 import app.ownwing.ui.OwnWingSwitch
 import app.ownwing.ui.PlainIcon
+import app.ownwing.ui.RoomPage
 import app.ownwing.ui.symbols.Sym
 
 /** Files' Settings, the iPhone's pages in Android's idiom (plain glyphs, no icon containers): Storage, Trash, Browsing, Vault and links, About. */
@@ -33,16 +26,15 @@ import app.ownwing.ui.symbols.Sym
 fun FilesSettingsScreen(ctl: FilesController, nav: FilesNav) {
     val p = MaterialTheme.colorScheme
     val me = rememberLoad(ctl, "me") { ctl.api.me() }
-    Column(Modifier.fillMaxSize()) {
-        TopBar(t("android.files.settings", "Files Settings"), nav.pop)
-        Column(Modifier.verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 24.dp)) {
+    RoomPage({ TopBar(t("android.files.settings", "Files Settings"), nav.pop) }) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 24.dp)) {
             me.error?.let { ErrorBanner(it, Modifier.padding(bottom = 12.dp)) }
             me.value?.storage?.let { s ->
                 val (used, of) = FilesRules.storageLine(s)
                 OwnWingGroup(t("android.files.settings.storage", "Storage"), t("android.files.settings.free", "{free} free on the server", mapOf("free" to FilesFormat.size(s.diskFree)))) {
                     OwnWingRow(t("android.files.settings.files", "Files"), FilesFormat.size(s.used), icon = { PlainIcon(Sym.Storage) })
                     OwnWingRow(t("android.files.tab.trash", "Trash"), FilesFormat.size(s.trash), icon = { PlainIcon(Sym.Delete) })
-                    androidx.compose.material3.LinearWavyProgressIndicator(progress = { if (of > 0) (used.toFloat() / of).coerceIn(0f, 1f) else 0f }, modifier = Modifier.fillMaxWidth().padding(16.dp))
+                    Meter(if (of > 0) (used.toFloat() / of).coerceIn(0f, 1f) else 0f, Modifier.fillMaxWidth().padding(16.dp))
                 }
             }
             OwnWingGroup(t("android.files.settings.places", "Places")) {

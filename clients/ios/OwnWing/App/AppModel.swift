@@ -383,7 +383,7 @@ final class AppModel {
             let module = AdaptiveModule.dev(examples: examples, route: "/api/ui/\(entry)", accessory: entry == name ? nil : "/api/ui/accessory")
             let m = ModuleID(rawValue: module.appID)
             ModuleCatalog.register(ModuleInfo(id: m, title: module.name, subtitle: "", symbol: "square.grid.2x2", appIDs: [module.appID], order: 1000))
-            ModuleLook.register(ModuleLook(mark: .monogram(id: module.appID, name: module.name, color: module.color), style: ModuleStyle(accent: Palette.accent, accent2: Palette.accent, accentInk: .white, accentSoft: Palette.accentSoft)), for: m)
+            ModuleLook.register(ModuleLook(mark: .monogram(id: module.appID, name: module.name, color: module.color)), for: m)
             adaptive[m] = module
             // English only, so OWNWING_DEV_LANGUAGE=fr shows the language notice
             directory.append(OwnWingID.AppEntry(id: module.appID, name: module.name, url: "http://127.0.0.1:9", core: false, languages: []))
@@ -399,12 +399,12 @@ final class AppModel {
             var table: [String: JSON] = [:]
             for (k, v) in routes.entries { table[k] = v }
             let name = rec["app"]["name"].string ?? id
-            let color = rec["app"]["color"].string.flatMap(Color.init(css:))
+            let color = rec["app"]["color"].string.flatMap(UInt32.init(css:))
             let module = AdaptiveModule.recorded(routes: table, appID: id, name: name, color: color, entry: entry, accessory: rec["accessory"].string)
             let m = ModuleID(rawValue: id)
-            let accent = color ?? Palette.accent
             ModuleCatalog.register(ModuleInfo(id: m, title: name, subtitle: "", symbol: "square.grid.2x2", appIDs: [id], order: 1000))
-            ModuleLook.register(ModuleLook(mark: .monogram(id: id, name: name, color: color), style: ModuleStyle(accent: accent, accent2: accent, accentInk: .white, accentSoft: accent.opacity(0.15))), for: m)
+            let logo = rec["app"]["mark"].string.flatMap { URL(string: "data:image/png;base64,\($0)") }
+            ModuleLook.register(ModuleLook(mark: .monogram(id: id, name: name, color: color, picture: logo)), for: m)
             adaptive[m] = module
             connected.insert(m)
             signedIn = true
@@ -416,10 +416,9 @@ final class AppModel {
             let m = ModuleID(rawValue: id)
             let value = token.split(separator: "=", maxSplits: 1).last.map(String.init) ?? token
             // its manifest's launcher colour and accessory, as OwnWing would give them (`_COLOR` "#EE5596", `_ACCESSORY` a path)
-            let color = env["OWNWING_DEV_EXT_COLOR"].flatMap(Color.init(css:))
-            let accent = color ?? Palette.accent
+            let color = env["OWNWING_DEV_EXT_COLOR"].flatMap(UInt32.init(css:))
             ModuleCatalog.register(ModuleInfo(id: m, title: id, subtitle: "", symbol: "square.grid.2x2", appIDs: [id], order: 1000))
-            ModuleLook.register(ModuleLook(mark: .monogram(id: id, name: id, color: color), style: color == nil ? ModuleLook.plain.style : ModuleStyle(accent: accent, accent2: accent, accentInk: .white, accentSoft: accent.opacity(0.15))), for: m)
+            ModuleLook.register(ModuleLook(mark: .monogram(id: id, name: id, color: color)), for: m)
             ServerSettings.setURL(u, for: m)
             let c = APIClient(module: m, baseURL: u, store: MemoryCredentialStore([id: .bearer(value)]))
             clients[m] = c
@@ -492,7 +491,7 @@ final class AppModel {
     var webApps: [OwnWingAppEntry] {
         directory.compactMap { a in
             guard ModuleID(appID: a.id) == nil, a.id != OwnWingID.clientID, let url = URL(string: a.url), url.scheme == "https" || url.scheme == "http" else { return nil }
-            return OwnWingAppEntry(id: a.id, title: a.name, subtitle: url.host ?? "", mark: .monogram(id: a.id, name: a.name, color: a.color.flatMap(Color.init(css:))), url: url, core: a.core)
+            return OwnWingAppEntry(id: a.id, title: a.name, subtitle: url.host ?? "", mark: .monogram(id: a.id, name: a.name, color: a.color.flatMap(UInt32.init(css:)), picture: a.mark.flatMap(URL.init(string:))), url: url, core: a.core)
         }
     }
 
@@ -728,12 +727,11 @@ final class AppModel {
             let known = AppModel.adaptiveIDs.contains(a.id)
             if !known && ModuleCatalog.info(m) != nil { continue }
             order += 1
-            let color = a.color.flatMap(Color.init(css:))
+            let color = a.color.flatMap(UInt32.init(css:))
+            ModuleLook.register(ModuleLook(mark: .monogram(id: a.id, name: a.name, color: color, picture: a.mark.flatMap(URL.init(string:)))), for: m)
             if !known {
                 AppModel.adaptiveIDs.insert(a.id)
                 ModuleCatalog.register(ModuleInfo(id: m, title: a.name, subtitle: t("ios.app.model.adaptive_subtitle", "Opens here, in the app"), symbol: "square.grid.2x2", appIDs: [a.id], order: order))
-                let accent = color ?? Palette.accent
-                ModuleLook.register(ModuleLook(mark: .monogram(id: a.id, name: a.name, color: color), style: ModuleStyle(accent: accent, accent2: accent, accentInk: .white, accentSoft: accent.opacity(0.15))), for: m)
             }
             let client = clients[m] ?? APIClient(module: m, baseURL: ServerSettings.url(for: m) ?? ServerSettings.unset, store: store)
             clients[m] = client

@@ -41,14 +41,10 @@ session, logout or events with OwnWing.
   `ownwing-id`.
 - **Names**: code folders and Swift types are new; env vars, crates, cookies, containers and
   databases keep `PHOTOS_*`, `FILES_*`, `photos_session`, `files_session`, `X-Files` (`tools/agent/design/ownwing.md` § Names). Search for both.
-- **Design**: the calm console inside each app (grey shell, white cards, black for structure, one
-  accent per app, green/red only for money and state, light or dark from OwnWing's `theme`):
-  `tools/agent/memory/ownwing-design-language.md`, `apps/photos/DESIGN.md`; Files
-  takes Photos' tokens with its iris accent (`apps/files/web/src/styles/tokens.css`). The frame
-  (top bar, the sidebar that opens and closes, search, avatar menu, phone header and tab bar) and the
-  settings page are the same in every app: `ownwing-design` › `references/app-shell.md`. Sign-in,
-  waiting and error pages are OwnWing's (`ownwing-design`); marks `ownwing-icons`. Design skills:
-  `impeccable` (each app keeps `.impeccable/`), `emil-design-eng` (third-party: installed per person, if at all).
+- **Design**: every app is a room painted in its own colour with the content on a plain sheet. Its look comes from
+  two generated files, `tokens.css` and `shell.css` (sources in `docs/brand/system`; Gabarito comes from `@fontsource-variable/gabarito`), and `app.css` holds only
+  what no other app has. The frame, rows, buttons, sheets and settings page are the same in every app: `ownwing-design`. Sign-in,
+  waiting and error pages are OwnWing's (`ownwing-design`); marks `ownwing-icons`.
 
 ## Don'ts
 

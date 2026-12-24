@@ -6,7 +6,7 @@ import OwnWingUI
 /// (apps/auth/web/src/search.tsx): the pages and rows of Settings, your apps, and for admins the
 /// people on the server. A hit opens its page (a person: their sheet in People).
 struct SettingsHit: Identifiable {
-    enum Icon { case chip(String, IconChip.Tone), app(ModuleID), person(String, String), ownwing }
+    enum Icon { case chip(String), app(ModuleID), person(String), ownwing }
     let id: String
     let title: String
     /// Where it lives ("Sign-in & security"), shown under the title.
@@ -36,42 +36,42 @@ extension SettingsHit {
         let server = t("ios.settings.server", "Server")
         var hits: [SettingsHit] = []
         if let p = person {
-            hits.append(SettingsHit(id: "account", title: t("ios.settings.search.account", "Your account"), place: p.name, icon: .person(p.name, p.sub), page: .profile))
+            hits.append(SettingsHit(id: "account", title: t("ios.settings.search.account", "Your account"), place: p.name, icon: .person(p.name), page: .profile))
         }
         hits += app.modules.map { m in SettingsHit(id: "app.\(m.rawValue)", title: m.title, place: appsPlace, icon: .app(m), page: .app(m)) }
         hits += [
-            .init(id: "security", title: SecurityPage.title, place: security, icon: .chip(Biometry.available ? Biometry.current.symbol : "lock.fill", .green), page: .security),
-            .init(id: "passkeys", title: t("ios.settings.passkeys", "Passkeys"), place: security, icon: .chip("person.badge.key.fill", .gray), page: .passkeys),
-            .init(id: "two-step", title: t("ios.settings.two_step", "Two-Step Codes"), place: security, icon: .chip("lock.shield.fill", .blue), page: .twoStep),
-            .init(id: "devices", title: t("ios.settings.devices", "Devices"), place: security, icon: .chip("laptopcomputer.and.iphone", .blue), page: .devices),
-            .init(id: "agents", title: t("ios.agents.title", "Connected Agents"), place: security, icon: .chip("chevron.left.forwardslash.chevron.right", .blue), page: .agents),
-            .init(id: "app-passwords", title: t("ios.apppw.title", "App Passwords"), place: security, icon: .chip("key.fill", .indigo), page: .appPasswords),
-            .init(id: "sync", title: t("ios.sync.title", "Calendar, Reminders & Contacts"), place: t("ios.settings.this_iphone", "This iPhone"), icon: .chip("calendar", .red), page: .deviceSync),
+            .init(id: "security", title: SecurityPage.title, place: security, icon: .chip(Biometry.available ? Biometry.current.symbol : "lock"), page: .security),
+            .init(id: "passkeys", title: t("ios.settings.passkeys", "Passkeys"), place: security, icon: .chip("person.badge.key"), page: .passkeys),
+            .init(id: "two-step", title: t("ios.settings.two_step", "Two-Step Codes"), place: security, icon: .chip("lock.shield"), page: .twoStep),
+            .init(id: "devices", title: t("ios.settings.devices", "Devices"), place: security, icon: .chip("laptopcomputer.and.iphone"), page: .devices),
+            .init(id: "agents", title: t("ios.agents.title", "Connected Agents"), place: security, icon: .chip("chevron.left.forwardslash.chevron.right"), page: .agents),
+            .init(id: "app-passwords", title: t("ios.apppw.title", "App Passwords"), place: security, icon: .chip("key"), page: .appPasswords),
+            .init(id: "sync", title: t("ios.sync.title", "Calendar, Reminders & Contacts"), place: t("ios.settings.this_iphone", "This iPhone"), icon: .chip("calendar"), page: .deviceSync),
         ]
         if admin {
             hits += [
-                .init(id: "people", title: t("ios.settings.people", "People"), place: peoplePlace, icon: .chip("person.2.fill", .indigo), page: .people),
-                .init(id: "groups", title: t("ios.settings.groups", "Groups"), place: peoplePlace, icon: .chip("person.3.fill", .indigo), page: .groups),
-                .init(id: "activity", title: t("ios.settings.activity", "Activity"), place: peoplePlace, icon: .chip("list.bullet.rectangle.fill", .gray), page: .activity),
-                .init(id: "sso", title: t("ios.settings.sso_apps", "Applications & Sites"), place: sso, icon: .chip("square.grid.2x2.fill", .purple), page: .sso, also: [sso]),
+                .init(id: "people", title: t("ios.settings.people", "People"), place: peoplePlace, icon: .chip("person.2"), page: .people),
+                .init(id: "groups", title: t("ios.settings.groups", "Groups"), place: peoplePlace, icon: .chip("person.3"), page: .groups),
+                .init(id: "activity", title: t("ios.settings.activity", "Activity"), place: peoplePlace, icon: .chip("list.bullet.rectangle"), page: .activity),
+                .init(id: "sso", title: t("ios.settings.sso_apps", "Applications & Sites"), place: sso, icon: .chip("square.grid.2x2"), page: .sso, also: [sso]),
             ]
-            hits += people.map { p in SettingsHit(id: "person.\(p.sub)", title: p.name, place: "@\(p.username)", icon: .person(p.name, p.sub), page: .person(p.sub), also: [p.username]) }
+            hits += people.map { p in SettingsHit(id: "person.\(p.sub)", title: p.name, place: "@\(p.username)", icon: .person(p.name), page: .person(p.sub), also: [p.username]) }
         }
         hits += [
-            .init(id: "appearance", title: t("ios.settings.appearance", "Appearance"), place: general, icon: .chip("circle.lefthalf.filled", .blue), page: .appearance),
-            .init(id: "notifications", title: t("ios.notifications.title", "Notifications"), place: general, icon: .chip("bell.badge.fill", .red), page: .notifications),
-            .init(id: "alerts", title: t("ios.notifications.alerts_device", "Alerts on this device"), place: general, icon: .chip("bell.badge.fill", .red), page: .notifications),
+            .init(id: "appearance", title: t("ios.settings.appearance", "Appearance"), place: general, icon: .chip("circle.lefthalf.filled"), page: .appearance),
+            .init(id: "notifications", title: t("ios.notifications.title", "Notifications"), place: general, icon: .chip("bell.badge"), page: .notifications),
+            .init(id: "alerts", title: t("ios.notifications.alerts_device", "Alerts on this device"), place: general, icon: .chip("bell.badge"), page: .notifications),
         ]
         if !app.health.links.isEmpty {
-            hits.append(.init(id: "health", title: t("ios.health.title", "Health"), place: general, icon: .chip("heart.fill", .pink), page: .health))
+            hits.append(.init(id: "health", title: t("ios.health.title", "Health"), place: general, icon: .chip("heart"), page: .health))
         }
         hits += [
-            .init(id: "language", title: t("ios.settings.language", "Language"), place: general, icon: .chip("globe", .teal), page: .language),
-            .init(id: "animations", title: t("ios.settings.animations", "Animations"), place: general, icon: .chip("sparkles", .purple), page: nil, anchor: "animations"),
-            .init(id: "haptics", title: t("ios.settings.haptics", "Haptics"), place: general, icon: .chip("hand.tap.fill", .pink), page: nil, anchor: "haptics"),
+            .init(id: "language", title: t("ios.settings.language", "Language"), place: general, icon: .chip("globe"), page: .language),
+            .init(id: "animations", title: t("ios.settings.animations", "Animations"), place: general, icon: .chip("sparkles"), page: nil, anchor: "animations"),
+            .init(id: "haptics", title: t("ios.settings.haptics", "Haptics"), place: general, icon: .chip("hand.tap"), page: nil, anchor: "haptics"),
             .init(id: "ownwing-id", title: t("ios.settings.ownwing_id", "OwnWing"), place: server, icon: .ownwing, page: .ownwingID),
-            .init(id: "certificate", title: t("ios.settings.certificate", "Certificate"), place: server, icon: .chip("checkmark.seal.fill", .gray), page: .certificate),
-            .init(id: "about", title: t("ios.settings.about", "About"), place: server, icon: .chip("info", .gray), page: .about),
+            .init(id: "certificate", title: t("ios.settings.certificate", "Certificate"), place: server, icon: .chip("checkmark.seal"), page: .certificate),
+            .init(id: "about", title: t("ios.settings.about", "About"), place: server, icon: .chip("info"), page: .about),
         ]
         return hits
     }
@@ -92,7 +92,7 @@ struct SettingsSearchResults: View {
                     HStack(spacing: 12) {
                         icon(hit.icon)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(hit.title).foregroundStyle(Palette.label)
+                            Text(hit.title).font(.callout.weight(.semibold)).foregroundStyle(Palette.label)
                             Text(hit.place).font(.footnote).foregroundStyle(Palette.label2).lineLimit(1)
                         }
                         Spacer(minLength: 8)
@@ -107,10 +107,10 @@ struct SettingsSearchResults: View {
 
     @ViewBuilder func icon(_ i: SettingsHit.Icon) -> some View {
         switch i {
-        case .chip(let symbol, let tone): IconChip(symbol, tone)
+        case .chip(let symbol): IconChip(symbol)
         case .app(let m): AppMark(m.mark, size: IconChip.size)
-        case .person(let name, let seed): OwnWingAvatar(name: name, seed: seed, size: 29)
-        case .ownwing: OwnWingMark(size: IconChip.size)
+        case .person(let name): OwnWingAvatar(name: name, size: IconChip.size)
+        case .ownwing: AppMark(.home, size: IconChip.size)
         }
     }
 }

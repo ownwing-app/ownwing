@@ -3,18 +3,18 @@
 // Back closes it and a link opens it.
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { ShareNetwork, ArrowCounterClockwise, Archive, CalendarBlank, FolderSimple, Heart, Images, MapPin, Trash, X, SquaresFour, Newspaper, Rows, GridFour, ListBullets, Minus, Plus, UsersThree } from "../icons";
+import * as Dropdown from "@radix-ui/react-dropdown-menu";
+import { ShareNetwork, ArrowCounterClockwise, Archive, CalendarBlank, Check, FolderSimple, Heart, Images, MapPin, Trash, X, SquaresFour, Newspaper, Rows, GridFour, ListBullets, Minus, Plus, UsersThree } from "../icons";
 import { FLAG, api, fetchTimeline, isFamily, type Timeline } from "../api";
 import { moveFamily, useTogether } from "./Together";
 import { Grid, type GridHandle } from "../grid/Grid";
 import type { View } from "../grid/layout";
-import { useSlideIndicator } from "../motion";
 import { Viewer } from "../viewer/Viewer";
 import { useActions } from "../actions";
-import { t } from "../i18n";
+import { t, tr } from "../i18n";
 import { navigate, useLocation } from "../router";
 import { GridSkeleton } from "../skeleton";
-import { useStuck } from "../shell";
+import { HeadTools, type Bird } from "../shell";
 
 interface Props {
   query: string; // timeline query, e.g. "view=library", or "search:q=..."
@@ -29,6 +29,8 @@ interface Props {
   shareDownload?: boolean;
   trash?: boolean;
   emptyText?: string;
+  /** the bird over it */
+  emptyBird?: Bird;
 }
 
 // the last few lists stay in memory, so going back to a page paints at once. Library views then
@@ -124,7 +126,7 @@ function useDayLabels(enabled: boolean) {
   return enabled ? labels : null;
 }
 
-export function PhotoList({ query, head, trash, emptyText, flat, fileAs, readonly, shareDownload, onOpenPhoto, selectionActions }: Props) {
+export function PhotoList({ query, head, trash, emptyText, emptyBird, flat, fileAs, readonly, shareDownload, onOpenPhoto, selectionActions }: Props) {
   const { family } = useTogether();
   const tl = useTimeline(query);
   const dayLabels = useDayLabels(!flat && !trash && !readonly);
@@ -251,7 +253,7 @@ export function PhotoList({ query, head, trash, emptyText, flat, fileAs, readonl
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
       // a dialog or menu on top owns Escape
-      if (document.querySelector(".sheet, .menu-pop")) return;
+      if (document.querySelector(".sheet, .menu")) return;
       if (e.key === "Escape" && selecting && photoId == null) clear();
       if ((e.key === "a") && (e.metaKey || e.ctrlKey) && tl && photoId == null && !(e.target as HTMLElement).closest("input,textarea")) {
         e.preventDefault();
@@ -274,25 +276,27 @@ export function PhotoList({ query, head, trash, emptyText, flat, fileAs, readonl
       {tl && (
         <>
           {!flat && tl.n > 0 && (
-            <ViewBar count={tl.n} kind={kind} sized={sized} size={size} noList={!!readonly}
-              onKind={(k) => setLook((cur) => ({ ...cur, kind: k }))} onZoom={zoom} />
+            <HeadTools inline={fileAs}>
+              <ViewTools count={tl.n} kind={kind} sized={sized} size={size} noList={!!readonly}
+                onKind={(k) => setLook((cur) => ({ ...cur, kind: k }))} onZoom={zoom} />
+            </HeadTools>
           )}
           <Grid ref={grid} timeline={tl} view={view} selected={selected} selecting={selecting}
             onOpen={(i) => (onOpenPhoto ? onOpenPhoto(tl.ids[i]) : setPhoto(tl.ids[i]))} onSelect={onSelect}
             onLongPress={(i) => !readonly && onSelect([tl.ids[i]], "toggle")}
-            hidden={photoId ?? undefined} emptyText={emptyText} dayLabels={dayLabels ?? undefined} />
+            hidden={photoId ?? undefined} emptyText={emptyText} emptyBird={emptyBird} dayLabels={dayLabels ?? undefined} />
         </>
       )}
       {selecting && !readonly && (
-        <div className="selbar" role="toolbar" aria-label={t("photos.list.selection", "Selection")}>
+        <div className="sel-bar" role="toolbar" aria-label={t("photos.list.selection", "Selection")}>
           <button className="icon-btn" onClick={clear} aria-label={t("photos.list.clear_selection", "Clear the selection")}><X size={20} /></button>
           <span className="sel-count">{t("photos.list.selected", "{count, plural, one {# selected} other {# selected}}", { count: selected.size })}</span>
           <div className="sel-actions">
             {selectionActions ? selectionActions(ids, clear) : trash ? (
-              <button className="btn primary" onClick={() => done(actions.restore(ids))}><ArrowCounterClockwise size={18} /> {t("photos.common.restore", "Restore")}</button>
+              <button className="sel-btn" onClick={() => done(actions.restore(ids))}><ArrowCounterClockwise size={18} /> {t("photos.common.restore", "Restore")}</button>
             ) : (
               <>
-                {fileAs && <button className="btn primary" onClick={() => actions.open({ kind: "fileas", ids })}>{t("photos.list.file_as", "File as…")}</button>}
+                {fileAs && <button className="sel-btn" onClick={() => actions.open({ kind: "fileas", ids })}>{t("photos.list.file_as", "File as…")}</button>}
                 <button className="icon-btn" title={favAll ? t("photos.list.unfavorite", "Remove from favorites") : t("photos.list.favorite", "Favorite")} onClick={() => done(actions.favorite(ids, !favAll))}><Heart size={20} weight={favAll ? "fill" : "regular"} /></button>
                 <button className="icon-btn" title={t("photos.list.add_to_album", "Add to an album")} onClick={() => actions.open({ kind: "album", ids })}><Images size={20} /></button>
                 {family && (ids.every(isFamily)
@@ -322,33 +326,49 @@ export function PhotoList({ query, head, trash, emptyText, flat, fileAs, readonl
   );
 }
 
-/** The view switcher: Stories, Grid, Squares, List with a sliding black pill, and zoom for the sized views. */
-function ViewBar({ count, kind, sized, size, noList, onKind, onZoom }: { count: number; kind: Kind; sized: boolean; size: Size; noList: boolean; onKind(k: Kind): void; onZoom(d: 1 | -1): void }) {
-  const { container, indicator } = useSlideIndicator<HTMLDivElement, HTMLSpanElement>(kind);
-  const all = kinds();
-  const shown = noList ? all.filter((k) => k.kind !== "list") : all;
-  const bar = useStuck<HTMLDivElement>();
+/** How the photos are shown, on the paint beside the page's title: Stories, Grid, Squares or List, and the size of
+ *  the sized ones. Phones have one round button and a menu. */
+function ViewTools({ count, kind, sized, size, noList, onKind, onZoom }: { count: number; kind: Kind; sized: boolean; size: Size; noList: boolean; onKind(k: Kind): void; onZoom(d: 1 | -1): void }) {
+  const shown = noList ? kinds().filter((k) => k.kind !== "list") : kinds();
+  const Now = shown.find((k) => k.kind === kind)?.icon ?? Rows;
+  const items = t("photos.list.items", "{count, plural, one {# item} other {# items}}", { count });
+  const smaller = t("photos.list.smaller", "Smaller"), larger = t("photos.list.larger", "Larger");
   return (
-    <div className="list-bar" ref={bar}>
-      <span className="list-count figures">{t("photos.list.items", "{count, plural, one {# item} other {# items}}", { count })}</span>
-      <span className="list-explain">{all.find((k) => k.kind === kind)?.note}</span>
-      <div className="view-tools">
-        {sized && (
-          <div className="zoom" role="group" aria-label={t("photos.list.size", "Size")}>
-            <button type="button" onClick={() => onZoom(-1)} disabled={size === "s"} aria-label={t("photos.list.smaller", "Smaller")} title={t("photos.list.smaller_hint", "Smaller (pinch or ctrl + scroll)")}><Minus size={16} weight="bold" /></button>
-            <button type="button" onClick={() => onZoom(1)} disabled={size === "l"} aria-label={t("photos.list.larger", "Larger")} title={t("photos.list.larger", "Larger")}><Plus size={16} weight="bold" /></button>
-          </div>
-        )}
-        <div className="density views" role="radiogroup" aria-label={t("photos.list.view", "View")} ref={container} data-slide>
-          <span ref={indicator} aria-hidden className="slide-ind" />
-          {shown.map(({ kind: k, label, icon: Icon }) => (
-            <button key={k} type="button" role="radio" aria-checked={kind === k} data-active={kind === k} title={label} aria-label={label} onClick={() => onKind(k)}>
-              <Icon size={17} weight={kind === k ? "fill" : "regular"} />
-              <span className="view-label">{label}</span>
-            </button>
-          ))}
+    <>
+      <span className="list-count figures">{items}</span>
+      {sized && (
+        <div className="zoom" role="group" aria-label={t("photos.list.size", "Size")}>
+          <button type="button" className="round pressable" onClick={() => onZoom(-1)} disabled={size === "s"} aria-label={smaller} title={t("photos.list.smaller_hint", "Smaller (pinch or ctrl + scroll)")}><Minus size={18} weight="bold" /></button>
+          <button type="button" className="round pressable" onClick={() => onZoom(1)} disabled={size === "l"} aria-label={larger} title={larger}><Plus size={18} weight="bold" /></button>
         </div>
+      )}
+      <div className="seg views" role="radiogroup" aria-label={t("photos.list.view", "View")}>
+        {shown.map(({ kind: k, label, note }) => (
+          <button key={k} type="button" role="radio" aria-checked={kind === k} title={note} onClick={() => onKind(k)}>
+            {label}
+          </button>
+        ))}
       </div>
-    </div>
+      <Dropdown.Root modal={false} dir={tr().dir}>
+        <Dropdown.Trigger className="view-menu round pressable" aria-label={t("photos.list.view", "View")}><Now size={22} /></Dropdown.Trigger>
+        <Dropdown.Portal>
+          <Dropdown.Content className="menu" align="end" sideOffset={8} collisionPadding={12}>
+            <Dropdown.Label className="menu-label figures">{items}</Dropdown.Label>
+            {shown.map(({ kind: k, label, icon: Icon }) => (
+              <Dropdown.Item key={k} className="menu-item" aria-current={kind === k || undefined} onSelect={() => onKind(k)}>
+                <Icon size={20} weight={kind === k ? "fill" : "regular"} /> {label} {kind === k && <Check size={18} weight="bold" className="menu-end" />}
+              </Dropdown.Item>
+            ))}
+            {sized && (
+              <>
+                <Dropdown.Separator className="menu-sep" />
+                <Dropdown.Item className="menu-item" disabled={size === "s"} onSelect={(e) => { e.preventDefault(); onZoom(-1); }}><Minus size={20} /> {smaller}</Dropdown.Item>
+                <Dropdown.Item className="menu-item" disabled={size === "l"} onSelect={(e) => { e.preventDefault(); onZoom(1); }}><Plus size={20} /> {larger}</Dropdown.Item>
+              </>
+            )}
+          </Dropdown.Content>
+        </Dropdown.Portal>
+      </Dropdown.Root>
+    </>
   );
 }

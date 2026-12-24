@@ -1,56 +1,31 @@
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import qrcode from "qrcode-generator";
 import { call, deviceKind, initials, rememberApps, tone, type Me } from "./api";
-import { LOGO_INK, LOGO_VIEWBOX, LOGO_WING } from "./logo";
 import { Glyph, Mark, type GlyphKind } from "./marks";
 import { follow } from "./router";
 import { t, tr } from "./i18n";
 
 // --- small pieces ------------------------------------------------------------------------------
 
-/** The activity indicator: eight spokes stepping round, label-2 (white on a filled button). */
-export function Spinner({ size = 20, onAccent = false, label }: { size?: number; onAccent?: boolean; label?: string }) {
-  return (
-    <svg className={`spinner${onAccent ? " on-accent" : ""}`} width={size} height={size} viewBox="0 0 20 20" role="img" aria-label={label ?? t("ui.loading", "Loading")}>
-      {Array.from({ length: 8 }, (_, i) => (
-        <rect key={i} x="9" y="1.5" width="2" height="5" rx="1" fill="currentColor" opacity={0.25 + (i / 8) * 0.75} transform={`rotate(${i * 45} 10 10)`} />
-      ))}
-    </svg>
-  );
+/** Waiting: a turning ring in the text's colour. */
+export function Spinner({ size = 20, label }: { size?: number; label?: string }) {
+  return <span className="spinner" style={{ width: size, height: size }} role="img" aria-label={label ?? t("ui.loading", "Loading")} />;
 }
 
 export function Avatar({ name, seed, size = 40 }: { name: string; seed: string; size?: number }) {
   return (
-    <span className="avatar" style={{ width: size, height: size, fontSize: size * 0.4, background: tone(seed) }} aria-hidden>
+    <span className="avatar" style={{ width: size, height: size, fontSize: size * 0.4, background: tone(seed), color: "#14183D" }} aria-hidden>
       {initials(name)}
     </span>
   );
 }
 
-/** A settings icon: the glyph in white on a rounded square of one of the family's colours. */
-export type ChipColor = "blue" | "green" | "indigo" | "cyan" | "red" | "gray";
-export function Chip({ glyph, color = "gray", big = false }: { glyph: GlyphKind; color?: ChipColor; big?: boolean }) {
+/** A row's icon: the glyph on a small tile of OwnWing's soft blue. */
+export function Chip({ glyph, big = false }: { glyph: GlyphKind; big?: boolean }) {
   return (
-    <span className={`chip ${color}${big ? " big" : ""}`} aria-hidden>
-      <Glyph kind={glyph} size={big ? 24 : 18} weight={2} />
+    <span className={`icon-chip${big ? " big" : ""}`} aria-hidden>
+      <Glyph kind={glyph} size={big ? 34 : 20} />
     </span>
-  );
-}
-
-/** The full logo (the symbol above the wordmark): the setup welcome and the about page only. */
-export function FullLogo({ width = 148 }: { width?: number }) {
-  const id = `wing${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
-  return (
-    <svg className="full-logo" style={{ width }} viewBox={LOGO_VIEWBOX} role="img" aria-label="OwnWing">
-      <defs>
-        <linearGradient id={id} x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
-          <stop offset="0" stopColor="#4A94FF" />
-          <stop offset="1" stopColor="#1060F0" />
-        </linearGradient>
-      </defs>
-      {LOGO_INK.map((d, i) => <path key={i} fillRule="evenodd" fill="currentColor" d={d} />)}
-      {LOGO_WING.map((d, i) => <path key={i} fillRule="evenodd" fill={`url(#${id})`} d={d} />)}
-    </svg>
   );
 }
 
@@ -158,18 +133,19 @@ export function FieldRow({ label, value, onChange, ...rest }: { label: string; v
   );
 }
 
-/** A page's top, under the frame's top bar: back to where it came from (a detail page), the title,
- * a line under it, and the page's own action at the end. */
-export function NavBar({ back, title, sub, trailing }: { back?: { href: string; label: string }; title: ReactNode; sub?: ReactNode; trailing?: ReactNode }) {
+/** A page's top on the paint: back to where it came from (a detail page), the title (beside what it is
+ * about: a person, an app), a line under it, and the page's own action at the end. */
+export function NavBar({ back, art, title, sub, trailing }: { back?: { href: string; label: string }; art?: ReactNode; title: ReactNode; sub?: ReactNode; trailing?: ReactNode }) {
   return (
-    <div className="page-head">
+    <div className={`page-head${art ? " with-art" : ""}`}>
+      {back && (
+        <a className="back" href={back.href} onClick={follow}>
+          <Glyph kind="back" size={16} weight={2.4} />
+          {back.label}
+        </a>
+      )}
+      {art}
       <div className="page-head-text">
-        {back && (
-          <a className="back" href={back.href} onClick={follow}>
-            <Glyph kind="back" size={15} weight={2.4} />
-            {back.label}
-          </a>
-        )}
         <h1 className="page-title">{title}</h1>
         {sub && <p className="page-sub">{sub}</p>}
       </div>
@@ -178,85 +154,90 @@ export function NavBar({ back, title, sub, trailing }: { back?: { href: string; 
   );
 }
 
-// --- brand moments: sign-in, waiting, errors ------------------------------------------------------
+// --- OwnWing's own pages: the door, waiting, errors ------------------------------------------------
 
-export function Foot() {
-  return (
-    <p className="brand-foot">
-      <Glyph kind="lock" size={12} weight={2} /> OwnWing · <bdi>{location.host}</bdi> · {t("brand.private", "private to your server")}
-    </p>
-  );
-}
-
-/** The small line under a title when an app sent you: "with OwnWing". */
+/** The line under a title when an app sent you: "with OwnWing". */
 export function WithOwnWing() {
   return (
     <span className="with-ownwing">
-      {t("brand.with", "with")} <Mark kind="home" size={16} bare /> OwnWing
+      {t("brand.with", "with")} <Mark kind="home" size={22} /> OwnWing
     </span>
   );
 }
 
-/** The sign-in pages' frame: a centred column on the grouped background, the footnote at the bottom. */
+/** The door (sign-in, an invite, setup, a consent): what to do at the start, the house with Owen and the
+ * key at the end; on a phone the house above, the words on a sheet. */
 export function BrandPage({ children }: { children: ReactNode }) {
   return (
-    <main className="brand-page">
-      <div className="brand-col">{children}</div>
-      <Foot />
+    <div className="door">
+      <main className="door-main">
+        <div className="door-col">{children}</div>
+      </main>
+      <div className="door-art" aria-hidden>
+        <img className="door-house" src="/flock/house.svg" alt="" />
+        <img className="door-owen" src="/flock/owen-key.svg" alt="" />
+      </div>
+    </div>
+  );
+}
+
+export type Bird = "owen" | "owen-think" | "owen-cheer" | "owen-sleep" | "owen-hello" | "owen-key" | "luna" | "bill" | "tap" | "nest";
+
+/** A quiet page: a bird on the floor, the words under it (docs/brand/system/moment.css). */
+export function Moment({ bird, badge, children }: { bird: Bird; badge?: ReactNode; children: ReactNode }) {
+  return (
+    <main className="ow-moment">
+      <div className="ow-sky">
+        <span className="ow-logo"><Mark kind="home" size={52} /></span>
+        <img src={`/flock/${bird}.svg`} alt="" />
+      </div>
+      <div className="ow-column">
+        {badge}
+        {children}
+      </div>
     </main>
   );
 }
 
-/** Waiting or redirecting: the mark of where you're going, a spinner and one sentence; "Cancel"
- * after three seconds. Never a blank page. */
+/** Waiting or redirecting: Owen with the key, where you're going, one sentence; "Cancel" after three
+ * seconds. Never a blank page. */
 export function Waiting({ mark, text, sub, onCancel }: { mark?: ReactNode; text: string; sub?: string; onCancel?: () => void }) {
-  const [late, setLate] = useState(false);
-  useEffect(() => {
-    const t = setTimeout(() => setLate(true), 3000);
-    return () => clearTimeout(t);
-  }, []);
   return (
-    <BrandPage>
-      <div className="waiting" role="status" aria-live="polite">
-        {mark ?? <Mark kind="home" size={64} />}
-        <p className="line"><Spinner label="" /> {text}</p>
-        {sub && <p className="sub">{sub}</p>}
-        {onCancel && <button className={`text-btn cancel${late ? " shown" : ""}`} onClick={onCancel} tabIndex={late ? 0 : -1}>{t("brand.cancel", "Cancel")}</button>}
-      </div>
-    </BrandPage>
+    <Moment bird="owen-key" badge={mark && <span className="moment-badge">{mark}</span>}>
+      <p className="ow-wait" role="status" aria-live="polite"><span className="ow-spin" aria-hidden /> {text}</p>
+      {sub && <p className="ow-text">{sub}</p>}
+      {onCancel && <button className="ow-text-btn ow-later" onClick={onCancel}>{t("brand.cancel", "Cancel")}</button>}
+    </Moment>
   );
 }
 
-/** Something went wrong, or isn't possible: a symbol in a soft circle (red only for real
- * failures), what happened, what to do, one button. */
-export function ErrorView({ symbol = "info", danger = false, art, title, text, action, secondary }: { symbol?: GlyphKind; danger?: boolean; art?: ReactNode; title: string; text: ReactNode; action: { label: string; href?: string; onClick?: () => void }; secondary?: { label: string; href?: string; onClick?: () => void } }) {
+/** Something went wrong, or isn't possible: a bird, what happened, what to do, one button. */
+export function ErrorView({ bird = "owen-think", badge, title, text, action }: { bird?: Bird; badge?: ReactNode; title: string; text: ReactNode; action: { label: string; href?: string; onClick?: () => void } }) {
   return (
-    <BrandPage>
-      <header className="brand-head">
-        {art ?? <span className={`symbol${danger ? " danger" : ""}`}><Glyph kind={symbol} size={36} weight={2} /></span>}
-        <h1 className="large-title">{title}</h1>
-        <p className="body">{text}</p>
-      </header>
-      <div className="brand-actions">
-        {action.href ? <a className="btn primary block" href={action.href}>{action.label}</a> : <button className="btn primary block" onClick={action.onClick}>{action.label}</button>}
-        {secondary && (secondary.href ? <a className="text-btn" href={secondary.href}>{secondary.label}</a> : <button className="text-btn" onClick={secondary.onClick}>{secondary.label}</button>)}
-      </div>
-    </BrandPage>
+    <Moment bird={bird} badge={badge && <span className="moment-badge">{badge}</span>}>
+      <h1 className="ow-title">{title}</h1>
+      <p className="ow-text">{text}</p>
+      {action.href ? <a className="ow-btn" href={action.href}>{action.label}</a> : <button className="ow-btn" onClick={action.onClick}>{action.label}</button>}
+    </Moment>
   );
 }
 
-/** The first moment of any page: the OwnWing tile and a spinner; or why it can't go on. */
+/** The first moment of any page: Owen and a spinner once it takes a while; or why it can't go on. */
 export function Loading({ error }: { error?: string | null }) {
   if (error) {
-    return <ErrorView symbol="alert" danger title={t("brand.offline", "Can't reach OwnWing")} text={error} action={{ label: t("brand.try_again", "Try again"), onClick: () => location.reload() }} />;
+    return <ErrorView bird="owen-sleep" title={t("brand.offline", "Can't reach OwnWing")} text={error} action={{ label: t("brand.try_again", "Try again"), onClick: () => location.reload() }} />;
   }
+  return <div className="booting"><Spinner size={28} /></div>;
+}
+
+/** Nothing here, on the sheet of a page: one bird, what it means, one sentence. */
+export function EmptyState({ bird, title, text }: { bird: string; title: string; text?: string }) {
   return (
-    <BrandPage>
-      <div className="waiting">
-        <Mark kind="home" size={64} />
-        <Spinner />
-      </div>
-    </BrandPage>
+    <div className="empty" role="status">
+      <span className="empty-art"><img src={`/flock/${bird}.svg`} alt="" /></span>
+      <strong>{title}</strong>
+      {text && <p>{text}</p>}
+    </div>
   );
 }
 
@@ -277,11 +258,11 @@ export function Sheet({ title, onClose, action, children, closeLabel }: { title:
   }, [onClose]);
   return (
     <div className="scrim" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <section className="sheet" role="dialog" aria-modal="true" aria-label={title}>
+      <section className="sheet wide form-sheet" role="dialog" aria-modal="true" aria-label={title}>
         <header>
-          <button className="text-btn" onClick={onClose} style={{ justifySelf: "start" }}>{closeLabel ?? t("brand.cancel", "Cancel")}</button>
+          <button className="text-btn" onClick={onClose}>{closeLabel ?? t("brand.cancel", "Cancel")}</button>
           <h2>{title}</h2>
-          <span style={{ justifySelf: "end" }}>{action}</span>
+          <span className="sheet-action">{action}</span>
         </header>
         {children}
       </section>
@@ -313,15 +294,13 @@ export function useConfirm(): { confirm: (a: Ask) => Promise<boolean>; dialog: R
     setAsk(null);
   };
   const dialog = ask && (
-    <div className="alert-scrim">
-      <div className="alert" role="alertdialog" aria-modal="true" aria-label={ask.title}>
-        <div className="body-text">
-          <h2>{ask.title}</h2>
-          {ask.message && <p>{ask.message}</p>}
-        </div>
-        <div className="buttons">
-          <button className="cancel" ref={ref} onClick={() => answer(false)}>{t("brand.cancel", "Cancel")}</button>
-          <button className={ask.destructive ? "destructive" : undefined} onClick={() => answer(true)}>{ask.confirm}</button>
+    <div className="scrim over">
+      <div className="sheet" role="alertdialog" aria-modal="true" aria-label={ask.title}>
+        <h2 className="sheet-title">{ask.title}</h2>
+        {ask.message && <p className="sheet-body">{ask.message}</p>}
+        <div className="sheet-actions">
+          <button className="btn" ref={ref} onClick={() => answer(false)}>{t("brand.cancel", "Cancel")}</button>
+          <button className={`btn ${ask.destructive ? "danger" : "primary"}`} onClick={() => answer(true)}>{ask.confirm}</button>
         </div>
       </div>
     </div>
@@ -342,7 +321,7 @@ export function QR({ text }: { text: string }) {
   return (
     <div className="qr" role="img" aria-label={t("ui.qr", "QR code of the link")}>
       <svg viewBox={`0 0 ${n} ${n}`} shapeRendering="crispEdges">
-        <path d={d} fill="#000" />
+        <path d={d} fill="#14183D" />
       </svg>
     </div>
   );
@@ -369,7 +348,7 @@ export function InviteLink({ link, name, expiresAt, purpose }: { link: string; n
           <div className="linkbox">
             <code>{link}</code>
             <button className="btn primary small" onClick={copy}>{copied ? t("ui.copied", "Copied") : t("ui.copy", "Copy")}</button>
-            {"share" in navigator && <button className="btn gray small" onClick={share}>{t("ui.share", "Share")}</button>}
+            {"share" in navigator && <button className="btn small" onClick={share}>{t("ui.share", "Share")}</button>}
           </div>
         </div>
       </li>

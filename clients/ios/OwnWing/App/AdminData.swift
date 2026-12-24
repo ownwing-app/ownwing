@@ -79,30 +79,26 @@ enum DevFixture {
 }
 #endif
 
-/// An application's mark: a module's own, OwnWing's for the phone app, a protected site's globe, or
+/// An application's mark: a module's own, OwnWing's for the phone app, a protected site's padlock, or
 /// an app this iPhone has no module for as a tile of its colour with its initial (the web shows its
 /// SVG icon; the phone draws no SVG).
 struct ApplicationMark: View {
     let id: String
     let name: String
     var kind = "web"
-    var size: CGFloat = 29
+    var size: CGFloat = IconChip.size
     @Environment(AppModel.self) private var app
 
     var body: some View {
         if kind == "proxy" {
-            ZStack {
-                RoundedRectangle(cornerRadius: size * 28 / 120, style: .continuous).fill(AppMark.Kind.plain.gradient)
-                Image(systemName: "globe").font(.system(size: size * 0.52, weight: .semibold)).foregroundStyle(.white)
-            }
-            .frame(width: size, height: size)
-            .accessibilityHidden(true)
+            AppMark(.site, size: size)
         } else if kind == "native" {
-            OwnWingMark(size: size)
+            AppMark(.home, size: size)
         } else if let m = ModuleID(appID: id) {
             AppMark(m.mark, size: size)
         } else {
-            AppMark(.monogram(id: id, name: name, color: app.directory.first { $0.id == id }?.color.flatMap(Color.init(css:))), size: size)
+            let entry = app.directory.first { $0.id == id }
+            AppMark(.monogram(id: id, name: name, color: entry?.color.flatMap(UInt32.init(css:)), picture: entry?.mark.flatMap(URL.init(string:))), size: size)
         }
     }
 }

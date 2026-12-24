@@ -9,6 +9,7 @@ import PhotosCore
 
 /// The floating "Free up 2.4 GB" button. Touch and hold to hide it until more is backed up.
 struct FreeUpButton: View {
+    @Environment(\.photos) private var style
     @State private var freeUp = FreeUpSpace.shared
     @State private var backup = PhotosBackup.shared
 
@@ -17,16 +18,17 @@ struct FreeUpButton: View {
             if freeUp.showsButton {
                 Button { freeUp.open() } label: {
                     Label(FreeUpText.button(freeUp.estimate.bytes), systemImage: FreeUpSpace.symbol)
-                        .font(.system(size: 15.5, weight: .semibold))
+                        .typeface(.label)
                         .monospacedDigit()
-                        .foregroundStyle(PhotosTokens.primaryInk)
+                        .foregroundStyle(style.room.text)
                         .padding(.horizontal, 22)
                         .frame(minHeight: 50)
                         .contentShape(Capsule())
                 }
                 .buttonStyle(.plain)
-                .glassEffect(.regular.tint(PhotosTokens.primary).interactive(), in: Capsule())
-                .shadow(color: .black.opacity(0.18), radius: 14, y: 6)
+                .background(style.room.soft, in: Capsule())
+                .overlay(Capsule().strokeBorder(Brand.line, lineWidth: 1))
+                .floats()
                 .contextMenu {
                     Button { freeUp.open() } label: { Label(t("ios.photos.free_up_space", "Free up space"), systemImage: FreeUpSpace.symbol) }
                     Button { freeUp.hideForNow() } label: { Label(t("ios.photos.hide_until_more_is_backed", "Hide until more is backed up"), systemImage: "eye.slash") }
@@ -48,18 +50,14 @@ struct FreeUpRow: View {
         let e = freeUp.estimate
         Button { freeUp.open() } label: {
             HStack(spacing: 12) {
-                Image(systemName: FreeUpSpace.symbol)
-                    .font(.system(size: 14, weight: .semibold))
-                    .foregroundStyle(PhotosTokens.primaryInk)
-                    .frame(width: 30, height: 30)
-                    .background(PhotosTokens.primary, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                IconChip(FreeUpSpace.symbol)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(t("ios.photos.free_up_space", "Free up space")).foregroundStyle(PhotosTokens.ink)
+                    Text(t("ios.photos.free_up_space", "Free up space")).foregroundStyle(Palette.label)
                     Text(!freeUp.hasBackedUp ? t("ios.photos.freeup.back_up_first", "Back up this iPhone first") : e.isEmpty ? t("ios.photos.freeup.nothing_ready", "Nothing on this iPhone is ready to go yet") : t("ios.photos.freeup.items_and_size", "{items} · {size}", ["items": FreeUpText.items(photos: e.photos, videos: e.videos), "size": BackupText.bytes(e.bytes)]))
-                        .font(.footnote).monospacedDigit().foregroundStyle(PhotosTokens.ink3)
+                        .font(.footnote).monospacedDigit().foregroundStyle(Palette.label2)
                 }
                 Spacer(minLength: 6)
-                Image(systemName: "chevron.forward").font(.system(size: 13, weight: .semibold)).foregroundStyle(PhotosTokens.ink3.opacity(0.7))
+                Image(systemName: "chevron.forward").font(.system(size: 13, weight: .semibold)).foregroundStyle(Palette.label2.opacity(0.7))
             }
             .contentShape(Rectangle())
         }
@@ -109,7 +107,7 @@ struct FreeUpSheet: View {
                 .animation(.spring(response: 0.35, dampingFraction: 1), value: freeUp.phase)
             }
             .scrollIndicators(.hidden)
-            .background(PhotosTokens.canvas)
+            .background(Palette.bg)
             .safeAreaInset(edge: .bottom) { action }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -120,7 +118,7 @@ struct FreeUpSheet: View {
         }
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
-        .presentationCornerRadius(PhotosTokens.rSheet)
+        .presentationCornerRadius(Metrics.sheetRadius)
         .ownwingSensory(.selection, trigger: freeUp.options)
     }
 
@@ -144,29 +142,23 @@ struct FreeUpSheet: View {
             }
         }()
         return VStack(alignment: .leading, spacing: 10) {
-            Image(systemName: icon)
-                .font(.system(size: 26, weight: .semibold))
-                .foregroundStyle(style.accent.ink)
-                .frame(width: 56, height: 56)
-                .background(style.accent.accent, in: Circle())
-                .contentTransition(.symbolEffect(.replace))
+            DrawingView(bird, height: 130)
             Text(title)
-                .font(PhotosType.title).tracking(PhotosType.titleTracking)
-                .foregroundStyle(PhotosTokens.ink)
+                .typeface(.title)
+                .foregroundStyle(Palette.label)
                 .monospacedDigit()
                 .contentTransition(.numericText())
                 .accessibilityIdentifier("freeup.title")
-            Text(detail).font(PhotosType.body).foregroundStyle(PhotosTokens.ink2).fixedSize(horizontal: false, vertical: true)
+            Text(detail).font(PhotosType.body).foregroundStyle(Brand.ink2).fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    var icon: String {
+    var bird: Drawing {
         switch freeUp.phase {
-        case .finished: return "checkmark"
-        case .failed: return "exclamationmark"
-        case .notBackedUp: return "arrow.up.circle"
-        default: return FreeUpSpace.symbol
+        case .finished: return .owenCheer
+        case .failed: return .owenSleep
+        default: return .bill
         }
     }
 
@@ -175,13 +167,13 @@ struct FreeUpSheet: View {
         return PhotosCard(padding: 18) {
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
-                    Text(t("ios.photos.checking_with_your_server", "Checking with your server")).font(.system(size: 16, weight: .semibold)).foregroundStyle(PhotosTokens.ink)
+                    Text(t("ios.photos.checking_with_your_server", "Checking with your server")).typeface(.label).foregroundStyle(Palette.label)
                     Spacer()
-                    Text(t("ios.photos.n_of_m", "{n} of {total}", ["n": done, "total": total])).font(PhotosType.meta).foregroundStyle(PhotosTokens.ink3)
+                    Text(t("ios.photos.n_of_m", "{n} of {total}", ["n": done, "total": total])).font(PhotosType.meta).foregroundStyle(Palette.label2)
                 }
-                ProgressView(value: Double(done), total: Double(max(total, 1))).tint(PhotosTokens.up)
+                Meter(Double(done) / Double(max(total, 1)), track: Brand.surface)
                 Text(t("ios.photos.each_file_is_read_on", "Each file is read on this iPhone and matched, byte for byte, with what your server holds right now."))
-                    .font(.footnote).foregroundStyle(PhotosTokens.ink3).fixedSize(horizontal: false, vertical: true)
+                    .font(.footnote).foregroundStyle(Palette.label2).fixedSize(horizontal: false, vertical: true)
             }
         }
         .accessibilityIdentifier("freeup.checking")
@@ -195,11 +187,11 @@ struct FreeUpSheet: View {
                 ForEach(keys, id: \.self) { FreeUpThumb(key: $0) }
                 if more > 0 {
                     Text("+\(BackupText.count(more))")
-                        .font(.system(size: 14, weight: .semibold)).monospacedDigit()
-                        .foregroundStyle(PhotosTokens.ink2)
+                        .typeface(.label).monospacedDigit()
+                        .foregroundStyle(Brand.ink2)
                         .padding(.horizontal, 14)
                         .frame(height: 76)
-                        .background(PhotosTokens.surface, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .background(Palette.card2, in: RoundedRectangle(cornerRadius: Metrics.photoRadius))
                 }
             }
             .padding(.horizontal, 20)
@@ -213,19 +205,19 @@ struct FreeUpSheet: View {
         return PhotosCard(padding: 0) {
             VStack(spacing: 0) {
                 HStack {
-                    Label(t("ios.photos.keep_recent_photos", "Keep recent photos"), systemImage: "calendar").foregroundStyle(PhotosTokens.ink)
+                    Label(t("ios.photos.keep_recent_photos", "Keep recent photos"), systemImage: "calendar").foregroundStyle(Palette.label)
                     Spacer()
                     Picker(t("ios.photos.keep_recent_photos", "Keep recent photos"), selection: $f.options.keepDays) {
                         ForEach(FreeUpOptions.dayChoices, id: \.self) { Text(FreeUpText.keepDays($0)).tag($0) }
                     }
                     .pickerStyle(.menu)
                     .labelsHidden()
-                    .tint(PhotosTokens.ink2)
+                    .tint(Brand.ink2)
                     .accessibilityIdentifier("freeup.keepDays")
                 }
                 .padding(.horizontal, 16).frame(minHeight: 52)
                 Divider().padding(.leading, 52)
-                Toggle(isOn: $f.options.keepFavorites) { Label(t("ios.photos.keep_favorites", "Keep favorites"), systemImage: "heart").foregroundStyle(PhotosTokens.ink) }
+                Toggle(isOn: $f.options.keepFavorites) { Label(t("ios.photos.keep_favorites", "Keep favorites"), systemImage: "heart").foregroundStyle(Palette.label) }
                     .padding(.horizontal, 16).frame(minHeight: 52)
                     .accessibilityIdentifier("freeup.keepFavorites")
             }
@@ -237,13 +229,13 @@ struct FreeUpSheet: View {
         let rows = FreeUpReason.allCases.compactMap { r in freeUp.plan.kept[r].map { (r, $0) } }
         if !rows.isEmpty {
             VStack(alignment: .leading, spacing: 8) {
-                Text(t("ios.photos.staying_on_this_iphone", "Staying on this iPhone")).font(PhotosType.label).foregroundStyle(PhotosTokens.ink3).textCase(.uppercase).padding(.leading, 4)
+                Text(t("ios.photos.staying_on_this_iphone", "Staying on this iPhone")).font(PhotosType.label).foregroundStyle(Brand.ink2)
                 PhotosCard(padding: 16) {
                     VStack(alignment: .leading, spacing: 10) {
                         ForEach(rows, id: \.0) { r, n in
                             HStack(spacing: 12) {
-                                Image(systemName: symbol(r)).frame(width: 22).foregroundStyle(PhotosTokens.ink3)
-                                Text(FreeUpText.reason(r, n)).font(.system(size: 15)).foregroundStyle(PhotosTokens.ink2).monospacedDigit()
+                                Image(systemName: symbol(r)).frame(width: 22).foregroundStyle(Palette.label2)
+                                Text(FreeUpText.reason(r, n)).font(.subheadline).foregroundStyle(Brand.ink2).monospacedDigit()
                             }
                         }
                     }
@@ -276,8 +268,8 @@ struct FreeUpSheet: View {
 
     func note(_ symbol: String, _ text: String) -> some View {
         HStack(alignment: .top, spacing: 12) {
-            Image(systemName: symbol).frame(width: 22).foregroundStyle(PhotosTokens.ink3)
-            Text(text).font(.footnote).foregroundStyle(PhotosTokens.ink2).fixedSize(horizontal: false, vertical: true)
+            Image(systemName: symbol).frame(width: 22).foregroundStyle(Palette.label2)
+            Text(text).font(.footnote).foregroundStyle(Brand.ink2).fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -291,7 +283,7 @@ struct FreeUpSheet: View {
 
     func failed(_ why: String) -> some View {
         PhotosCard(padding: 18) {
-            Text(why).font(PhotosType.body).foregroundStyle(PhotosTokens.ink2).fixedSize(horizontal: false, vertical: true)
+            Text(why).font(PhotosType.body).foregroundStyle(Brand.ink2).fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -309,7 +301,7 @@ struct FreeUpSheet: View {
                 } else {
                     Button { freeUp.delete() } label: {
                         HStack(spacing: 8) {
-                            if freeUp.phase == .deleting { ProgressView().tint(PhotosTokens.primaryInk) } else { Image(systemName: "trash") }
+                            if freeUp.phase == .deleting { ProgressView().tint(Brand.onInk) } else { Image(systemName: "trash") }
                             Text(freeUp.phase == .deleting ? t("ios.photos.freeup.checking_once_more", "Checking once more…") : FreeUpText.confirm(freeUp.plan)).monospacedDigit()
                         }
                         .frame(maxWidth: .infinity)
@@ -334,14 +326,9 @@ struct FreeUpSheet: View {
         .padding(.bottom, 8)
         // the notes scroll away under the button instead of showing through it
         .background {
-            PhotosTokens.canvas
+            Palette.bg
                 .ignoresSafeArea(edges: .bottom)
-                .overlay(alignment: .top) {
-                    LinearGradient(colors: [PhotosTokens.canvas.opacity(0), PhotosTokens.canvas], startPoint: .top, endPoint: .bottom)
-                        .frame(height: 28)
-                        .offset(y: -28)
-                        .allowsHitTesting(false)
-                }
+                .overlay(alignment: .top) { Rectangle().fill(Brand.line).frame(height: 1) }
         }
     }
 }
@@ -353,8 +340,8 @@ struct FreeUpThumb: View {
     var body: some View {
         Color.clear
             .frame(width: 76, height: 76)
-            .overlay { if let image { Image(uiImage: image).resizable().scaledToFill() } else { PhotosTokens.tileEmpty } }
-            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .overlay { if let image { Image(uiImage: image).resizable().scaledToFill() } else { Brand.well } }
+            .clipShape(RoundedRectangle(cornerRadius: Metrics.photoRadius))
             .task { image = await PhotosBackup.shared.thumbnail(key, side: 76) }
     }
 }

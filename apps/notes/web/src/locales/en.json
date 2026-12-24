@@ -28,6 +28,7 @@
   "notes.badge.shared": "Shared",
   "notes.cancel": "Cancel",
   "notes.cant_open.title": "Notes couldn't open",
+  "notes.chip.all": "All",
   "notes.close": "Close",
   "notes.color.blue": "Blue",
   "notes.color.default": "Default colour",
@@ -109,7 +110,6 @@
   "notes.folder.top": "No folder (All notes)",
   "notes.folders": "Folders",
   "notes.folders.none": "No folders yet",
-  "notes.foot": "Notes · with OwnWing",
   "notes.history": "Version history",
   "notes.history.keep": "Keep this moment",
   "notes.history.kept": "This version is kept",
@@ -231,7 +231,6 @@
   "notes.sidebar.hide": "Hide the sidebar",
   "notes.sidebar.show": "Show the sidebar",
   "notes.signin.continue": "Continue with OwnWing",
-  "notes.signin.foot": "OwnWing · private to your server",
   "notes.signin.intro": "Your notes on your own server: write, share with your family, edit together, on OwnWing.",
   "notes.signin.leaving": "Taking you to OwnWing to sign in…",
   "notes.signin.title": "Sign in to Notes",
@@ -254,9 +253,8 @@
   "notes.try_again": "Try again",
   "notes.undo": "Undo",
   "notes.untitled": "New note",
-  "notes.view.gallery": "Gallery",
+  "notes.view.cards": "Cards",
   "notes.view.label": "Show as",
   "notes.view.list": "List",
-  "notes.when.yesterday": "Yesterday",
-  "notes.with_ownwing": "with OwnWing"
+  "notes.when.yesterday": "Yesterday"
 }

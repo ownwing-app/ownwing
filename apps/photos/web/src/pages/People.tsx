@@ -8,7 +8,7 @@ import { PhotoList } from "./PhotoList";
 import { link, navigate } from "../router";
 import { num } from "../format";
 import { t } from "../i18n";
-import { PageHead } from "../shell";
+import { Empty, PageHead } from "../shell";
 import { PeopleSkeleton } from "../skeleton";
 import { ask } from "../confirm";
 import { useCached } from "../cache";
@@ -66,20 +66,20 @@ export function PeoplePage() {
       <PageHead title={t("photos.people.title", "People")} note={t("photos.people.intro", "Faces are found on your server (nothing leaves it) and grouped automatically. Name someone to search for them; merge the same person found twice.")}>
           {merging ? (
             <>
-              <button className="btn ghost" onClick={() => setMerging(null)}>{t("photos.common.cancel", "Cancel")}</button>
+              <button className="btn" onClick={() => setMerging(null)}>{t("photos.common.cancel", "Cancel")}</button>
               <button className="btn primary" disabled={merging.size < 2} onClick={merge}>{merging.size ? t("photos.people.merge_n", "Merge {count}", { count: merging.size }) : t("photos.people.merge", "Merge")}</button>
             </>
           ) : (
             <>
-              <button className="btn ghost" onClick={() => setShowHidden((v) => !v)}>{showHidden ? <Eye size={18} /> : <EyeSlash size={18} />} {showHidden ? t("photos.people.hide_hidden", "Hide hidden") : t("photos.people.show_hidden", "Show hidden")}</button>
-              <button className="btn ghost" onClick={() => setMerging(new Set())}><UsersThree size={18} /> {t("photos.people.merge", "Merge")}</button>
-              <a className="btn ghost" href="/pets" onClick={(e) => link(e, "/pets")}><Paw size={18} /> {t("photos.people.pets", "Pets")}</a>
+              <button className="btn" onClick={() => setShowHidden((v) => !v)}>{showHidden ? <Eye size={18} /> : <EyeSlash size={18} />} {showHidden ? t("photos.people.hide_hidden", "Hide hidden") : t("photos.people.show_hidden", "Show hidden")}</button>
+              <button className="btn" onClick={() => setMerging(new Set())}><UsersThree size={18} /> {t("photos.people.merge", "Merge")}</button>
+              <a className="btn" href="/pets" onClick={(e) => link(e, "/pets")}><Paw size={18} /> {t("photos.people.pets", "Pets")}</a>
             </>
           )}
       </PageHead>
       {!people && <PeopleSkeleton />}
       {!merging && <SamePerson />}
-      {people && people.length === 0 && <p className="grid-empty">{t("photos.people.empty", "No people yet. Faces appear here as photos are scanned.")}</p>}
+      {people && people.length === 0 && <Empty title={t("photos.people.none", "No people yet")}><p>{t("photos.people.empty_hint", "Faces appear here as photos are scanned.")}</p></Empty>}
       {named.length > 0 && <div className="people">{named.map(card)}</div>}
       {unnamed.length > 0 && (
         <>
@@ -125,10 +125,10 @@ function SamePerson() {
       <h2 className="people-h">{t("photos.people.same_title", "Same person?")}</h2>
       <div className="same-row">
         {pairs.map(({ a, b }) => (
-          <div key={`${a.id}-${b.id}`} className="same-card panel">
+          <div key={`${a.id}-${b.id}`} className="same-card">
             <div className="same-pair">{who(a)}{who(b)}</div>
             <div className="same-actions">
-              <button className="btn ghost" onClick={() => notSame(a, b)}><X size={16} /> {t("photos.people.not_same", "Not the same")}</button>
+              <button className="btn" onClick={() => notSame(a, b)}><X size={16} /> {t("photos.people.not_same", "Not the same")}</button>
               <button className="btn primary" onClick={() => merge(a, b)}><Check size={16} weight="bold" /> {t("photos.people.same", "Same person")}</button>
             </div>
           </div>
@@ -164,7 +164,7 @@ function MaybeFaces({ id, name }: { id: number; name: string | null }) {
     <section className="maybe">
       <div className="maybe-head">
         <h2 className="people-h">{name ? t("photos.people.maybe_named", "Maybe {name} too", { name }) : t("photos.people.maybe", "Maybe this person too")}</h2>
-        <button className="btn ghost" onClick={all}><Check size={16} weight="bold" /> {t("photos.people.all_are", "All {count} are", { count: faces.length })}</button>
+        <button className="btn" onClick={all}><Check size={16} weight="bold" /> {t("photos.people.all_are", "All {count} are", { count: faces.length })}</button>
       </div>
       <div className="maybe-row">
         {faces.map((f) => (
@@ -207,17 +207,20 @@ export function PersonPage({ id }: { id: number }) {
   };
   return (
     <PhotoList query={`view=person&person=${id}`} head={
-      <div className="person-head">
-        {p?.face && <img className="person-big" src={`/api/face/${p.face}`} alt="" />}
-        <form onSubmit={save} className="person-form">
-          <input className="person-input" value={name} onChange={(e) => setName(e.target.value)} onBlur={() => save()} placeholder={t("photos.people.add_name", "Add a name")} aria-label={t("photos.people.name", "Name")} dir="auto" />
-          <span className="person-sub">{p ? t("photos.people.photos", "{count, plural, one {# photo} other {# photos}}", { count: p.count }) : ""}</span>
-        </form>
-        <div className="head-actions">
-          <button className="btn ghost" onClick={hide}>{p?.hidden ? t("photos.people.show_in", "Show in People") : t("photos.people.hide", "Hide this person")}</button>
-        </div>
+      <>
+        <PageHead
+          title={
+            <form onSubmit={save} className="person-form">
+              {p?.face && <img className="person-big" src={`/api/face/${p.face}`} alt="" />}
+              <input className="person-input" value={name} onChange={(e) => setName(e.target.value)} onBlur={() => save()} placeholder={t("photos.people.add_name", "Add a name")} aria-label={t("photos.people.name", "Name")} dir="auto" />
+            </form>
+          }
+          note={p ? t("photos.people.photos", "{count, plural, one {# photo} other {# photos}}", { count: p.count }) : undefined}
+        >
+          <button className="btn" onClick={hide}>{p?.hidden ? t("photos.people.show_in", "Show in People") : t("photos.people.hide", "Hide this person")}</button>
+        </PageHead>
         <MaybeFaces id={id} name={p?.name ?? null} />
-      </div>
+      </>
     } />
   );
 }

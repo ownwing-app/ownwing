@@ -4,9 +4,9 @@ import OwnWingCore
 import OwnWingUI
 import ContactsCore
 
-/// Contacts, full screen inside OwnWing: the list with search, the A–Z letters and the filter
-/// (everyone, favourites, an address book, a group) at the bottom; a card opens on a tap; the way
-/// back to OwnWing top left, the account menu top right. Contacts' slate is the one accent.
+/// Contacts, full screen inside OwnWing: everyone, favourites and the address books in the floating bar,
+/// with New contact beside it; the list has search and the A–Z letters, and the top row what it shows
+/// (a book, a group); a card opens on a tap.
 public struct ContactsApp: View {
     @State private var model: ContactsModel
     /// Opened from OwnWing's Settings › Apps › Contacts: straight to its settings.
@@ -20,17 +20,32 @@ public struct ContactsApp: View {
     public var body: some View {
         @Bindable var model = model
         NavigationStack(path: $model.path) {
-            Group {
-                ContactsHome()
-            }
+            ContactsHome()
+                .roomStack()
                 .navigationDestination(for: ContactsRoute.self) { r in
-                    switch r {
-                    case .contact(let id): ContactDetail(id: id)
-                    case .settings: ContactsSettingsScreen()
-                    case .groups: GroupsScreen()
-                    case .duplicates: DuplicatesScreen()
+                    Group {
+                        switch r {
+                        case .contact(let id): ContactDetail(id: id)
+                        case .settings: ContactsSettingsScreen()
+                        case .groups: GroupsScreen()
+                        case .duplicates: DuplicatesScreen()
+                        }
                     }
+                    .roomPage()
                 }
+        }
+        .roomBar([
+            RoomPlace(ContactsPlace.all, t("ios.contacts.title", "Contacts"), symbol: "person.2"),
+            RoomPlace(ContactsPlace.favorites, t("ios.contacts.filter.favorites", "Favourites"), symbol: "star"),
+            RoomPlace(ContactsPlace.books, t("ios.contacts.books", "Address Books"), symbol: "book.closed"),
+        ], selection: Binding(get: { model.filter == .all ? .all : model.filter == .favorites ? .favorites : .books }, set: { place in
+            switch place {
+            case .all: model.path = []; model.filter = .all
+            case .favorites: model.path = []; model.filter = .favorites
+            case .books: model.sheet = .books
+            }
+        })) {
+            RoomMain(t("ios.contacts.new", "New contact")) { model.newContact() }
         }
         .reportsModuleDepth(model.path.count)
         // opened at an item from Home: closing it goes back to Home
@@ -47,7 +62,6 @@ public struct ContactsApp: View {
                 }
             }
             .environment(model)
-            .tint(ConTokens.accentText)
         }
         .sheet(item: $model.shareFile) { f in ShareSheet(items: [f.url]).presentationDetents([.medium, .large]) }
         .fileImporter(isPresented: $model.showImporter,
@@ -56,8 +70,8 @@ public struct ContactsApp: View {
             Task { await model.importFile(url, into: target) }
         }
         .overlay(alignment: .bottom) { ContactsToast(text: model.toast, error: model.toastIsError) }
-        .animation(.spring(duration: 0.35), value: model.toast)
-        .tint(ConTokens.accentText)
+        .animation(OwnWingMotion.everyday, value: model.toast)
+        .room(.contacts)
         .environment(model)
         .task {
             if entry == .settings { model.path = [.settings] }
@@ -74,6 +88,7 @@ public struct ContactsApp: View {
     }
 }
 
+private enum ContactsPlace: Hashable { case all, favorites, books }
 
 /// UIKit's share sheet (Save to Files is in it): SwiftUI's ShareLink can't wait for a download.
 struct ShareSheet: UIViewControllerRepresentable {
@@ -90,13 +105,8 @@ struct ContactsToast: View {
     let error: Bool
     var body: some View {
         if let text {
-            HStack(spacing: 10) {
-                if error { Image(systemName: "exclamationmark.circle.fill").foregroundStyle(Palette.danger) }
-                Text(text).font(.subheadline.weight(.medium)).lineLimit(3)
-            }
-            .padding(.horizontal, 18).padding(.vertical, 14)
-            .glassEffect(.regular, in: Capsule())
-            .padding(.horizontal, 16).padding(.bottom, 70)
+            ToastBar(text, symbol: error ? "exclamationmark.circle.fill" : nil) { EmptyView() }
+            .padding(.horizontal, 14).padding(.bottom, 92)
             .transition(.move(edge: .bottom).combined(with: .opacity))
         }
     }

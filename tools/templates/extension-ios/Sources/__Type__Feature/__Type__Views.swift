@@ -42,7 +42,7 @@ struct __Type__RootView: View {
                 Button(t("__key__.ios.ok", "OK"), role: .cancel) {}
             } message: { Text(model.actionError ?? "") }
         }
-        .tint(__Type__Module.look.style.accent)
+        .tint(__Type__Module.look.style.text)
         .task { await model.load() }
         #if DEBUG
         .task { await devRoute() }
@@ -121,7 +121,7 @@ struct __Type__RootView: View {
                     .font(.footnote).foregroundStyle(Palette.label2)
             }
             Spacer()
-            if current { Image(systemName: "target").foregroundStyle(__Type__Module.look.style.accent).accessibilityLabel(t("__key__.ios.task.current", "Current task")) }
+            if current { Image(systemName: "target").foregroundStyle(__Type__Module.look.style.text).accessibilityLabel(t("__key__.ios.task.current", "Current task")) }
         }
         .padding(.vertical, 2)
     }
@@ -196,7 +196,7 @@ struct __Type__Settings: View {
                 if let today = model.state.value?.today {
                     Section {
                         SettingLabel(t("__key__.ios.settings.goal", "Daily goal"), value: String(today.goal)) {
-                            IconChip("target", color: __Type__Module.look.style.accent)
+                            IconChip("target")
                         }
                     } header: {
                         Text("__Name__")
@@ -212,7 +212,7 @@ struct __Type__Settings: View {
                     Text(t("__key__.ios.settings.appearance_footer", "Light or dark is in your OwnWing account, the same in every OwnWing app."))
                 }
                 Section {
-                    SettingLabel(t("__key__.ios.settings.server", "Server"), value: server) { IconChip("server.rack", .gray) }
+                    SettingLabel(t("__key__.ios.settings.server", "Server"), value: server) { IconChip("server.rack") }
                 } header: {
                     Text(t("__key__.ios.settings.about", "About"))
                 }

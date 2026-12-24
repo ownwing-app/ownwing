@@ -1,0 +1,7 @@
+---
+// A command to copy (Base.astro's script does the copying).
+interface Props { cmd: string }
+const { cmd } = Astro.props;
+---
+
+<button type="button" class="cmd" data-copy={cmd} aria-label={`Copy ${cmd}`}><span>{cmd}</span><b>Copy</b></button>

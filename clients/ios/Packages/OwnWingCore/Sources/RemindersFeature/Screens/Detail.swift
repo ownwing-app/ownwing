@@ -48,7 +48,7 @@ struct ReminderDetail: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            GroupedList {
                 Section {
                     TextField(t("ios.reminders.detail.title", "Title"), text: $title)
                     TextField(t("ios.reminders.detail.notes", "Notes"), text: $notes, axis: .vertical).lineLimit(2...8)
@@ -83,14 +83,14 @@ struct ReminderDetail: View {
                     .disabled(reminder.parent != nil)
                 }
                 if reminder.parent == nil {
-                    Section(t("ios.reminders.detail.subtasks", "Subtasks")) {
+                    Section(head: t("ios.reminders.detail.subtasks", "Subtasks")) {
                         ForEach(subtasks) { s in
                             HStack(spacing: 10) {
                                 Button { Task { await model.setCompleted(s, !s.completed); await loadSubtasks() } } label: {
-                                    Image(systemName: s.completed ? "largecircle.fill.circle" : "circle").foregroundStyle(s.completed ? RemTokens.accentText : Palette.ink3)
+                                    ReminderCircle(done: s.completed, look: .reminders)
                                 }
                                 .buttonStyle(.plain)
-                                Text(s.title).foregroundStyle(s.completed ? Palette.ink3 : Palette.ink)
+                                Text(s.title).strikethrough(s.completed).foregroundStyle(s.completed ? Palette.label2 : Palette.label)
                             }
                         }
                         .onDelete { idx in
@@ -113,7 +113,7 @@ struct ReminderDetail: View {
                 }
                 if writable {
                     Section {
-                        Button(t("ios.reminders.detail.delete", "Delete Reminder"), role: .destructive) { confirmDelete = true }
+                        Button(t("ios.reminders.detail.delete", "Delete Reminder"), role: .destructive) { confirmDelete = true }.foregroundStyle(Palette.danger)
                     }
                 }
             }
@@ -181,31 +181,33 @@ struct ListEditor: View {
     init(list: CalCalendar?) {
         self.list = list
         _name = State(initialValue: list?.name ?? "")
-        _color = State(initialValue: list?.color ?? "#0a84ff")
-        _icon = State(initialValue: RemTokens.symbol(list?.icon))
+        _color = State(initialValue: list?.color ?? PickedColors.list)
+        _icon = State(initialValue: RemIcons.symbol(list?.icon))
     }
+
+    private var look: ModuleStyle { Color(css: color)?.room ?? .reminders }
 
     var body: some View {
         NavigationStack {
-            Form {
+            GroupedList {
                 Section {
                     VStack(spacing: 14) {
-                        Image(systemName: icon).font(.system(size: 34, weight: .semibold)).foregroundStyle(.white)
-                            .frame(width: 76, height: 76).background(Circle().fill(Color(css: color) ?? RemTokens.accent))
+                        Image(systemName: icon).font(.system(size: 34, weight: .semibold)).foregroundStyle(look.on)
+                            .frame(width: 76, height: 76).background(look.paint, in: Circle())
                         TextField(t("ios.reminders.list.name", "List Name"), text: $name)
-                            .multilineTextAlignment(.center).font(.title3.weight(.semibold))
-                            .padding(10).background(Palette.card2, in: RoundedRectangle(cornerRadius: 10))
+                            .multilineTextAlignment(.center).typeface(.heading)
+                            .padding(10).background(Palette.card2, in: RoundedRectangle(cornerRadius: Metrics.fieldRadius))
                     }
                     .frame(maxWidth: .infinity)
                 }
                 Section { SwatchPicker(color: $color) }
                 Section {
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 6), spacing: 12) {
-                        ForEach(RemTokens.icons, id: \.self) { s in
+                        ForEach(RemIcons.icons, id: \.self) { s in
                             Button { icon = s } label: {
                                 Image(systemName: s).frame(width: 40, height: 40)
-                                    .foregroundStyle(icon == s ? Color.white : Palette.ink2)
-                                    .background(Circle().fill(icon == s ? (Color(css: color) ?? RemTokens.accent) : Palette.card2))
+                                    .foregroundStyle(icon == s ? look.on : Brand.ink2)
+                                    .background(Circle().fill(icon == s ? look.paint : Palette.card2))
                             }
                             .buttonStyle(.plain)
                         }
@@ -246,15 +248,13 @@ struct RemindersSettingsScreen: View {
                 Section {
                     LabeledContent(t("ios.reminders.settings.dav_url", "Server"), value: dav.url).textSelection(.enabled)
                     LabeledContent(t("ios.reminders.settings.dav_user", "User name"), value: dav.username).textSelection(.enabled)
-                } header: {
-                    Text(t("ios.reminders.settings.dav", "Other reminders apps"))
-                } footer: {
+                } header: { SectionHead(t("ios.reminders.settings.dav", "Other reminders apps")) } footer: {
                     Text(t("ios.reminders.settings.dav_note", "Add a CalDAV account with these and an app password from OwnWing."))
                 }
             }
             Section { ModuleSettingsSignOut() }
         }
-        .navigationTitle(t("ios.reminders.settings.title", "Settings"))
+        .roomTitle(t("ios.reminders.settings.title", "Settings"))
         .task { if model.me.value == nil { await model.loadMe() } }
     }
 }

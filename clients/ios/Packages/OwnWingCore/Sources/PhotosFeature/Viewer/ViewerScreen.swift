@@ -49,7 +49,7 @@ private struct ViewerContent: View {
     var body: some View {
         NavigationStack(path: $path) {
             ZStack {
-                PhotosTokens.Dark.bg.opacity(1 - Double(pull) * 0.9).ignoresSafeArea()
+                Darkroom.bg.opacity(1 - Double(pull) * 0.9).ignoresSafeArea()
                 PhotoPager(items: list, current: $current, zoomed: $zoomed, pull: $pull, model: model,
                            currentKey: asset?.key, liveText: liveText,
                            chromeInsets: chrome ? (top: 110, bottom: 150) : (top: 0, bottom: 0),
@@ -92,7 +92,7 @@ private struct ViewerContent: View {
             }
             .photosActions()
             .presentationDetents([.medium, .large])
-            .presentationBackground(.regularMaterial)
+            .presentationBackground(Brand.surface)
         }
         .fullScreenCover(isPresented: $editing, onDismiss: { Task { await loadAsset() } }) {
             if let item { EditorScreen(item: item, asset: asset) }
@@ -116,29 +116,29 @@ private struct ViewerContent: View {
     var topBar: some View {
         HStack(spacing: 10) {
             Button(action: close) { Image(systemName: "chevron.down").font(.system(size: 17, weight: .semibold)).frame(width: chromeSide, height: chromeSide) }
-                .glassEffect(.regular.interactive(), in: Circle())
+                .background(Darkroom.bg2, in: Circle())
                 .accessibilityLabel(t("ios.photos.back_to_the_library", "Back to the library"))
             VStack(spacing: 1) {
-                Text(name).font(.system(size: 14, weight: .semibold)).lineLimit(1)
+                Text(name).typeface(.label).lineLimit(1)
                 if let it = item, !it.isUndated {
-                    Text("\(PhotosFormat.datelineShort(it.taken)) · \(PhotosFormat.clock(it.taken))").font(.system(size: 11.5)).foregroundStyle(PhotosTokens.Dark.ink2)
+                    Text("\(PhotosFormat.datelineShort(it.taken)) · \(PhotosFormat.clock(it.taken))").font(.system(size: 11.5)).foregroundStyle(Darkroom.ink2)
                 }
             }
             .frame(maxWidth: .infinity)
             Menu { moreMenu } label: { Image(systemName: "ellipsis").font(.system(size: 17, weight: .semibold)).frame(width: chromeSide, height: chromeSide) }
-                .glassEffect(.regular.interactive(), in: Circle())
+                .background(Darkroom.bg2, in: Circle())
                 .accessibilityLabel(t("ios.photos.more_actions", "More actions"))
         }
-        .foregroundStyle(PhotosTokens.Dark.ink)
+        .foregroundStyle(Darkroom.ink)
         .padding(.horizontal, 12)
         .padding(.top, 4)
     }
 
     var liveBadge: some View {
         Label(t("ios.photos.live", "LIVE"), systemImage: "livephoto")
-            .font(.system(size: 12, weight: .bold))
+            .typeface(.chip)
             .padding(.horizontal, 10).frame(height: 30)
-            .glassEffect(.regular.interactive(), in: Capsule())
+            .background(Darkroom.bg2, in: Capsule())
             .foregroundStyle(.white)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.leading, 16).padding(.top, 10)
@@ -153,18 +153,19 @@ private struct ViewerContent: View {
         if let it = item {
             VStack(alignment: .leading, spacing: 3) {
                 if it.isUndated {
-                    Text(t("ios.photos.no_date", "No date")).font(.system(size: 17, weight: .semibold))
+                    Text(t("ios.photos.no_date", "No date")).typeface(.heading)
                 } else {
-                    Text(PhotosFormat.dateline(it.taken)).font(.system(size: 17, weight: .semibold))
+                    Text(PhotosFormat.dateline(it.taken)).typeface(.heading)
                 }
                 let place = asset?.place?.label
-                if let place { Label(place, systemImage: "mappin").font(.system(size: 13.5)).foregroundStyle(PhotosTokens.Dark.ink2) }
+                if let place { Label(place, systemImage: "mappin").font(.system(size: 13.5)).foregroundStyle(Darkroom.ink2) }
                 if let d = asset?.description, !d.isEmpty { Text(d).font(.system(size: 14.5)).lineLimit(3) }
             }
-            .foregroundStyle(PhotosTokens.Dark.ink)
+            .foregroundStyle(Darkroom.ink)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 20).padding(.bottom, 10)
-            .shadow(color: .black.opacity(0.5), radius: 8)
+            .padding(.vertical, 8)
+            .background(Darkroom.bg.opacity(0.62))
             .allowsHitTesting(false)
         }
     }
@@ -176,12 +177,12 @@ private struct ViewerContent: View {
             barButton(fav ? "heart.fill" : "heart", fav ? t("ios.photos.remove_from_favorites", "Remove from favorites") : t("ios.photos.add_to_favorites", "Add to favorites")) {
                 Task { await model.favorite([current], !fav); await loadAsset() }
             }
-            .foregroundStyle(fav ? Color(oklch: 0.66, 0.2, 18) : PhotosTokens.Dark.ink)
+            .foregroundStyle(fav ? Brand.danger : Darkroom.ink)
             .ownwingSensory(.impact(weight: .light), trigger: fav)
             barButton("info.circle", t("ios.photos.details", "Details")) { info = true }
             if asset?.lines == true || liveText {
                 barButton(liveText ? "text.viewfinder" : "text.viewfinder", liveText ? t("ios.photos.done_with_text", "Done with the text") : t("ios.photos.select_text", "Select text in this photo")) { liveText.toggle() }
-                    .foregroundStyle(liveText ? style.accent.accent : PhotosTokens.Dark.ink)
+                    .foregroundStyle(liveText ? style.room.paint : Darkroom.ink)
             }
             if item?.isVideo == false { barButton("slider.horizontal.3", t("ios.photos.edit", "Edit")) { editing = true } }
             if item?.isTrashed == true || asset?.isTrashed == true {
@@ -190,9 +191,9 @@ private struct ViewerContent: View {
                 barButton("trash", t("ios.photos.move_to_trash", "Move to trash")) { actions.trash([current]) { removeCurrent() } }
             }
         }
-        .foregroundStyle(PhotosTokens.Dark.ink)
+        .foregroundStyle(Darkroom.ink)
         .frame(height: 54)
-        .glassEffect(.regular.interactive(), in: Capsule())
+        .background(Darkroom.bg2, in: Capsule())
         .frame(maxWidth: .infinity)
         .padding(.horizontal, 16).padding(.bottom, 6)
     }

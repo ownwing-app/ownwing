@@ -9,9 +9,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -27,6 +26,7 @@ import app.ownwing.app.sentence
 import app.ownwing.core.ModuleID
 import app.ownwing.core.t
 import app.ownwing.notes.NotesRules
+import app.ownwing.ui.Button
 import app.ownwing.ui.ErrorBanner
 import app.ownwing.ui.LoadingState
 import kotlinx.coroutines.launch
@@ -57,6 +57,6 @@ fun AddToNotesContent(subject: String, words: String, connected: Boolean, connec
         if (!connected) { if (connectError != null) ErrorBanner(connectError) else LoadingState() }
         failure?.let { ErrorBanner(it) }
         Button(save, Modifier.fillMaxWidth(), enabled = connected && !busy) { Text(t("android.notes.share_target.save", "Add to Notes")) }
-        OutlinedButton(cancel, Modifier.fillMaxWidth()) { Text(t("android.notes.cancel", "Cancel")) }
+        FilledTonalButton(cancel, Modifier.fillMaxWidth()) { Text(t("android.notes.cancel", "Cancel")) }
     }
 }

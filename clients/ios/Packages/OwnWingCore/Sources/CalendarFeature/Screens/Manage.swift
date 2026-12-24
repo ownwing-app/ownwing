@@ -20,10 +20,10 @@ struct CalendarsSheet: View {
 
     var body: some View {
         NavigationStack {
-            List {
+            GroupedList {
                 ForEach(CalGroups.of(model.calendarList, kind: .events), id: \.group) { g in
                     if !g.calendars.isEmpty {
-                        Section(Self.title(g.group)) {
+                        Section(head: Self.title(g.group)) {
                             ForEach(g.calendars) { c in row(c) }
                         }
                     }
@@ -106,16 +106,16 @@ struct CalendarsSheet: View {
             Button { Task { await model.setHidden(c, !c.hidden) } } label: {
                 Image(systemName: c.hidden ? "circle" : "checkmark.circle.fill")
                     .font(.title3)
-                    .foregroundStyle(Color(css: c.color) ?? Palette.ink3)
+                    .foregroundStyle(Color(css: c.color) ?? Palette.label2)
             }
             .buttonStyle(.plain)
             .accessibilityLabel(c.hidden ? t("ios.calendar.show", "Show") : t("ios.calendar.hide", "Hide"))
             VStack(alignment: .leading, spacing: 2) {
-                Text(c.name).foregroundStyle(Palette.ink)
+                Text(c.name).foregroundStyle(Palette.label)
                 if c.role != .owner || c.family {
-                    Text(c.family ? t("ios.calendar.family_owner", "Everyone in the family") : c.owner.display).font(.caption).foregroundStyle(Palette.ink3)
+                    Text(c.family ? t("ios.calendar.family_owner", "Everyone in the family") : c.owner.display).font(.caption).foregroundStyle(Palette.label2)
                 } else if !c.grants.isEmpty {
-                    Text(t("ios.calendar.shared_n", "{n, plural, one {Shared with # person} other {Shared with # people}}", ["n": c.grants.count])).font(.caption).foregroundStyle(Palette.ink3)
+                    Text(t("ios.calendar.shared_n", "{n, plural, one {Shared with # person} other {Shared with # people}}", ["n": c.grants.count])).font(.caption).foregroundStyle(Palette.label2)
                 }
             }
             Spacer()
@@ -123,7 +123,7 @@ struct CalendarsSheet: View {
                 if c.role == .owner && (c.source == .local || c.source == .subscription) {
                     Button(t("ios.calendar.rename", "Rename"), systemImage: "pencil") { newName = c.name; renaming = c }
                     Menu(t("ios.calendar.color", "Colour")) {
-                        ForEach(CalSwatches.all, id: \.self) { hex in
+                        ForEach(PickedColors.all, id: \.self) { hex in
                             Button { Task { await model.recolor(c, hex) } } label: {
                                 Label { Text(hex) } icon: { Image(systemName: "circle.fill").foregroundStyle(Color(css: hex) ?? .gray) }
                             }
@@ -148,7 +148,7 @@ struct CalendarsSheet: View {
                     Button(c.role == .owner ? t("ios.calendar.delete", "Delete") : t("ios.calendar.leave", "Leave"), systemImage: "trash", role: .destructive) { deleting = c }
                 }
             } label: {
-                Image(systemName: "ellipsis.circle").foregroundStyle(Palette.ink3)
+                Image(systemName: "ellipsis.circle").foregroundStyle(Palette.label2)
             }
         }
     }
@@ -168,7 +168,6 @@ struct ICSDocument: FileDocument {
 public struct GrantsSheet: View {
     let api: CalendarAPI
     let calendar: CalCalendar
-    let accent: Color
     let saved: (CalCalendar) -> Void
     @State private var grants: [CalGrant]
     @State private var people: [CalPerson] = []
@@ -177,25 +176,25 @@ public struct GrantsSheet: View {
     @State private var saving = false
     @Environment(\.dismiss) private var dismiss
 
-    public init(api: CalendarAPI, calendar: CalCalendar, accent: Color, saved: @escaping (CalCalendar) -> Void) {
-        self.api = api; self.calendar = calendar; self.accent = accent; self.saved = saved
+    public init(api: CalendarAPI, calendar: CalCalendar, saved: @escaping (CalCalendar) -> Void) {
+        self.api = api; self.calendar = calendar; self.saved = saved
         _grants = State(initialValue: calendar.grants)
     }
 
     public var body: some View {
         NavigationStack {
-            List {
+            GroupedList {
                 Section {
                     roleRow(name: t("ios.calendar.share.family", "Everyone in the family"), symbol: "house", grantee: .family)
                 } footer: {
                     Text(t("ios.calendar.share.family_note", "Everyone in your household sees it, now and later."))
                 }
-                Section(t("ios.calendar.share.people", "People")) {
+                Section(head: t("ios.calendar.share.people", "People")) {
                     ForEach(people.filter { $0.sub != me && $0.sub != calendar.owner.sub }) { p in
                         roleRow(name: p.display, symbol: nil, grantee: .init(kind: "person", sub: p.sub), person: p)
                     }
                     if people.filter({ $0.sub != me && $0.sub != calendar.owner.sub }).isEmpty {
-                        Text(t("ios.calendar.share.nobody", "No one else in your household has opened Calendar or Reminders yet.")).foregroundStyle(Palette.ink3)
+                        Text(t("ios.calendar.share.nobody", "No one else in your household has opened Calendar or Reminders yet.")).foregroundStyle(Palette.label2)
                     }
                 }
                 if let error { Section { Text(error).foregroundStyle(Palette.danger) } }
@@ -219,7 +218,6 @@ public struct GrantsSheet: View {
                     .disabled(saving || grants == calendar.grants)
                 }
             }
-            .tint(accent)
             .task {
                 people = (try? await api.people()) ?? []
                 me = try? await api.me().person.sub
@@ -237,9 +235,9 @@ public struct GrantsSheet: View {
     func roleRow(name: String, symbol: String?, grantee: CalGrant.Grantee, person: CalPerson? = nil) -> some View {
         HStack(spacing: 12) {
             if let person {
-                OwnWingAvatar(name: person.display, seed: person.sub, size: 32)
+                OwnWingAvatar(name: person.display, size: 32)
             } else if let symbol {
-                IconChip(symbol, color: accent)
+                IconChip(symbol)
             }
             Text(name)
             Spacer()
@@ -257,7 +255,7 @@ struct ShareCalendarSheet: View {
     let calendar: CalCalendar
     @Environment(CalendarModel.self) private var model
     var body: some View {
-        GrantsSheet(api: model.api, calendar: calendar, accent: CalTokens.accent) { _ in Task { await model.loadCalendars() } }
+        GrantsSheet(api: model.api, calendar: calendar) { _ in Task { await model.loadCalendars() } }
     }
 }
 
@@ -266,12 +264,12 @@ struct NewCalendarSheet: View {
     @Environment(CalendarModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var name = ""
-    @State private var color = CalSwatches.all[5]
+    @State private var color = PickedColors.calendar
     @State private var family = false
 
     var body: some View {
         NavigationStack {
-            Form {
+            GroupedList {
                 TextField(t("ios.calendar.name", "Name"), text: $name)
                 SwatchPicker(color: $color)
                 Toggle(t("ios.calendar.new.family", "For the whole family"), isOn: $family)
@@ -297,27 +295,6 @@ struct NewCalendarSheet: View {
     }
 }
 
-/// The swatches as a row of circles.
-public struct SwatchPicker: View {
-    @Binding var color: String
-    public init(color: Binding<String>) { _color = color }
-    public var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 10) {
-                ForEach(CalSwatches.all, id: \.self) { hex in
-                    Button { color = hex } label: {
-                        Circle().fill(Color(css: hex) ?? .gray).frame(width: 30, height: 30)
-                            .overlay { if color == hex { Image(systemName: "checkmark").font(.caption.weight(.bold)).foregroundStyle(.white) } }
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(hex)
-                }
-            }
-            .padding(.vertical, 4)
-        }
-    }
-}
-
 /// Subscribe to a calendar on the web (an .ics or webcal:// address).
 struct SubscribeSheet: View {
     @Environment(CalendarModel.self) private var model
@@ -328,7 +305,7 @@ struct SubscribeSheet: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            GroupedList {
                 Section {
                     TextField("webcal://…", text: $url).keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
                     TextField(t("ios.calendar.name_optional", "Name (optional)"), text: $name)
@@ -364,19 +341,19 @@ struct InvitationsScreen: View {
     @Environment(CalendarModel.self) private var model
 
     var body: some View {
-        List {
+        GroupedList {
             let list = model.invitations.value ?? []
             if list.isEmpty && !model.invitations.isLoading {
-                MessageView(symbol: "envelope.open", title: t("ios.calendar.invitations.empty", "No invitations"), message: t("ios.calendar.invitations.empty_note", "When someone invites you, it shows here."))
-                    .listRowBackground(Color.clear)
+                MessageView(.owenCheer, title: t("ios.calendar.invitations.empty", "No invitations"), message: t("ios.calendar.invitations.empty_note", "When someone invites you, it shows here."))
+                    .listRowInsets(.sheet).listRowSeparator(.hidden)
             }
             ForEach(list, id: \.key) { e in
                 Section {
                     Button { model.path.append(.event(e)) } label: {
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(e.title).font(.headline).foregroundStyle(Palette.ink)
-                            Text("\(CalFormat.day(e.startDate(model.cal))) · \(CalFormat.when(e, cal: model.cal))").font(.subheadline).foregroundStyle(Palette.ink3)
-                            if let o = e.organizer { Text(t("ios.calendar.invitations.from", "From {name}", ["name": o.display])).font(.subheadline).foregroundStyle(Palette.ink3) }
+                            Text(e.title).typeface(.heading).foregroundStyle(Palette.label)
+                            Text("\(CalFormat.day(e.startDate(model.cal))) · \(CalFormat.when(e, cal: model.cal))").font(.subheadline).foregroundStyle(Palette.label2)
+                            if let o = e.organizer { Text(t("ios.calendar.invitations.from", "From {name}", ["name": o.display])).font(.subheadline).foregroundStyle(Palette.label2) }
                         }
                     }
                     AnswerButtons(event: e)
@@ -384,7 +361,7 @@ struct InvitationsScreen: View {
             }
             if let err = model.invitations.error { ErrorBanner(err) { Task { await model.loadInvitations() } } }
         }
-        .navigationTitle(t("ios.calendar.invitations", "Invitations"))
+        .roomTitle(t("ios.calendar.invitations", "Invitations"))
         .refreshable { await model.loadInvitations() }
         .task { await model.loadInvitations() }
     }
@@ -416,15 +393,13 @@ struct CalendarSettingsScreen: View {
                 Section {
                     LabeledContent(t("ios.calendar.settings.dav_url", "Server"), value: dav.url).textSelection(.enabled)
                     LabeledContent(t("ios.calendar.settings.dav_user", "User name"), value: dav.username).textSelection(.enabled)
-                } header: {
-                    Text(t("ios.calendar.settings.dav", "Other calendar apps"))
-                } footer: {
+                } header: { SectionHead(t("ios.calendar.settings.dav", "Other calendar apps")) } footer: {
                     Text(t("ios.calendar.settings.dav_note", "Add a CalDAV account with these and an app password from OwnWing."))
                 }
             }
             Section { ModuleSettingsSignOut() }
         }
-        .navigationTitle(t("ios.calendar.settings.title", "Settings"))
+        .roomTitle(t("ios.calendar.settings.title", "Settings"))
         .task {
             await model.loadCountries()
             if model.me.value == nil { await model.loadMe() }
@@ -446,25 +421,26 @@ struct CalendarSearchScreen: View {
     @State private var results: Loadable<[CalSearch.Item]> = .idle
 
     var body: some View {
-        List {
+        GroupedList {
             ForEach(results.value ?? []) { it in
                 Button { Task { await open(it) } } label: {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(it.title).foregroundStyle(Palette.ink)
+                        Text(it.title).foregroundStyle(Palette.label)
                         HStack(spacing: 6) {
                             if let d = it.date.flatMap({ CalDates.date($0) }) { Text(CalFormat.shortDay(d)) }
                             if !it.subtitle.isEmpty { Text(it.subtitle).lineLimit(1) }
                         }
-                        .font(.subheadline).foregroundStyle(Palette.ink3)
+                        .font(.subheadline).foregroundStyle(Palette.label2)
                     }
                 }
             }
             if !query.isEmpty, results.value?.isEmpty == true {
-                Text(t("ios.calendar.search.none", "No events match “{q}”.", ["q": query])).foregroundStyle(Palette.ink3)
+                Text(t("ios.calendar.search.none", "No events match “{q}”.", ["q": query])).foregroundStyle(Palette.label2)
             }
             if let e = results.error { ErrorBanner(e) }
         }
         .navigationTitle(t("ios.calendar.search", "Search"))
+        .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: t("ios.calendar.search.prompt", "Events"))
         .task(id: query) {
             let q = query.trimmingCharacters(in: .whitespaces)

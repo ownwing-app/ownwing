@@ -61,16 +61,15 @@ struct ScanSaveSheet: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            GroupedList {
                 Section {
                     TextField(t("ios.files.sheet.name", "Name"), text: $name).autocorrectionDisabled()
                 } footer: {
-                    if let p = problem { Text(p).foregroundStyle(FilesTokens.danger) }
+                    if let p = problem { Text(p).foregroundStyle(Palette.danger) }
                 }
-                if let picker { Section(t("ios.files.sheet.where", "Where")) { FolderBrowserView(browser: picker) } }
+                if let picker { Section(head: t("ios.files.sheet.where", "Where")) { FolderBrowserView(browser: picker) } }
             }
-            .scrollContentBackground(.hidden)
-            .background(FilesTokens.shell)
+            .background(Palette.bg)
             .navigationTitle(t("ios.files.scan.title", "Scanned document"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

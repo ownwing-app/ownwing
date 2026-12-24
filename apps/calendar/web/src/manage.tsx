@@ -11,7 +11,8 @@ import { t } from "./i18n";
 import { ask, openDialog } from "./ui";
 import { fail } from "./undo";
 
-export const COLORS = ["#ff3b30", "#ff9500", "#ffcc00", "#34c759", "#64d2ff", "#0a84ff", "#5e5ce6", "#bf5af2", "#ff2d55", "#a2845e"];
+/** The brand's nine: coral, orange, gold, lime, green, teal, blue, violet, pink, steel. */
+export const COLORS = ["#ff6152", "#ff9a3d", "#ffc83d", "#a3d43b", "#2dbe8d", "#17b8c4", "#36a9ff", "#9a7bff", "#ff7fa8", "#8fa9cc"];
 
 /** A list's symbol, by the name the server keeps (`icon`). */
 export const LIST_ICONS: Record<string, Icon> = {
@@ -54,7 +55,7 @@ function Swatches({ value, onChange }: { value: string; onChange: (c: string) =>
 
 function CalendarForm({ cal, kind, close }: { cal?: Calendar; kind: "events" | "reminders"; close: () => void }) {
   const [name, setName] = useState(cal?.name ?? "");
-  const [color, setColor] = useState(cal?.color ?? (kind === "reminders" ? "#0a84ff" : "#ff3b30"));
+  const [color, setColor] = useState(cal?.color ?? (kind === "reminders" ? "#2dbe8d" : "#ff6152"));
   const [icon, setIcon] = useState(cal?.icon ?? "list");
   const [family, setFamily] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -262,7 +263,7 @@ export function importInto(cal: Calendar) {
 function SubscribeForm({ close }: { close: () => void }) {
   const [url, setUrl] = useState("");
   const [name, setName] = useState("");
-  const [color, setColor] = useState(COLORS[3]);
+  const [color, setColor] = useState(COLORS[4]);
   const [busy, setBusy] = useState(false);
   const field = useRef<HTMLInputElement>(null);
   const save = async () => {

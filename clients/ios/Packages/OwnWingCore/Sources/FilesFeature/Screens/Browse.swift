@@ -94,7 +94,9 @@ struct FolderScreen: View {
         let readonly = listing?.folder.readonly ?? false
         Group {
             if listing == nil, let e = state.error {
-                MessageView(symbol: "wifi.exclamationmark", title: t("ios.files.folder.missing", "This folder isn't here"), message: e.localizedDescription, action: (t("ios.files.try_again", "Try again"), { Task { await model.load(id) } }))
+                Moment(.owenSleep, title: t("ios.files.folder.missing", "This folder isn't here"), message: e.localizedDescription, floor: 0.52, height: 200) {
+                    Button(t("ios.files.try_again", "Try again")) { Task { await model.load(id) } }.buttonStyle(.room(.ink))
+                }
             } else if listing == nil {
                 ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if view == "grid" {
@@ -122,23 +124,21 @@ struct FolderScreen: View {
                                 }
                             } leading: {
                                 Button(n.starred ? t("ios.files.swipe.unstar", "Unstar") : t("ios.files.swipe.star", "Star" /* verb */), systemImage: n.starred ? "star.slash" : "star") { Task { await model.star([n], !n.starred) } }
-                                    .tint(Color(oklch: 0.78, 0.15, 85))
+                                    .tint(ModuleStyle.files.text)
                             }
                         }
                     } header: {
-                        header(listing!, items: items).textCase(nil).padding(.horizontal, -20)
+                        header(listing!, items: items).textCase(nil).listRowInsets(.sheet)
                     }
                     if items.isEmpty {
-                        empty(readonly: readonly).listRowBackground(Color.clear).listRowInsets(EdgeInsets())
+                        empty(readonly: readonly).listRowSeparator(.hidden).listRowInsets(.sheet)
                     }
                 }
-                .scrollContentBackground(.hidden)
                 .refreshable { await model.load(id) }
             }
         }
-        .background(FilesTokens.shell.ignoresSafeArea())
-        .navigationTitle(selection.title(else: title))
-        .navigationBarTitleDisplayMode(id == 1 ? .large : .inline)
+        .background(Palette.bg.ignoresSafeArea())
+        .roomTitle(selection.title(else: title))
         .filesChrome(root: root && !selection.on) {
             if !selection.on { tools(listing, title: title, readonly: readonly, empty: items.isEmpty) }
         }
@@ -158,7 +158,6 @@ struct FolderScreen: View {
                 Label(t("ios.files.view.list", "List"), systemImage: "list.bullet").tag("list")
                 Label(t("ios.files.view.grid", "Grid"), systemImage: "square.grid.2x2").tag("grid")
             }
-            // the Trash isn't a tab (the five are My Drive, Shared, Recent, Starred, search): it opens from here
             if id == 1 {
                 // the web's sidebar places that aren't tabs: Ask your files, Tidy up (P4), the Trash
                 Section {
@@ -167,17 +166,16 @@ struct FolderScreen: View {
                     Button(t("ios.files.tab.trash", "Trash"), systemImage: "trash") { push?(.trash) }
                 }
             }
-        } label: { Image(systemName: "line.3.horizontal.decrease") }
+        } label: { Image(systemName: "arrow.up.arrow.down").frame(minWidth: 30, minHeight: 44) }
         .accessibilityLabel(t("ios.files.sort_view", "Sort and view"))
         // the web's folder tools: the whole folder as a ZIP, its details (not My Drive itself)
         if id != 1, let folder = listing?.folder {
             Menu {
                 Button(t("ios.files.folder.download", "Download this folder (ZIP)"), systemImage: "arrow.down.circle") { Task { await model.share([folder]) } }
                 Button(t("ios.files.folder.details", "Folder details"), systemImage: "info.circle") { model.sheet = .info(folder) }
-            } label: { Image(systemName: "ellipsis") }
+            } label: { Image(systemName: "ellipsis").frame(minWidth: 30, minHeight: 44) }
             .accessibilityLabel(t("ios.files.folder.more", "This folder"))
         }
-        NewMenu(folder: id, name: title, readonly: readonly)
     }
 
     /// "3 folders · 3 files · 117 bytes"
@@ -191,33 +189,47 @@ struct FolderScreen: View {
     @ViewBuilder func header(_ l: FilesListing, items: [FilesNode]) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             if l.path.count > 1 { FolderCrumbs(path: l.path).padding(.horizontal, -10) }
+            if id == 1, let s = model.me.value?.storage { storage(s) }
             Text(summary(items))
-                .font(.subheadline).foregroundStyle(FilesTokens.ink3)
+                .font(.subheadline).foregroundStyle(Palette.label2)
             if let app = l.folder.app { AppNote(app: app, readonly: l.folder.readonly) }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.bottom, 6)
     }
 
+    /// What the drive holds of its place, at the top of My Drive.
+    func storage(_ s: FilesMe.Storage) -> some View {
+        let line = FilesRules.storageLine(s)
+        return VStack(spacing: 8) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(t("ios.files.settings.storage", "Storage")).typeface(.label).foregroundStyle(Brand.ink)
+                Spacer(minLength: 8)
+                Text(FilesFormat.bytes(line.used) + " " + t("ios.files.settings.of", "of {total}", ["total": FilesFormat.bytes(line.of)])).font(.subheadline).foregroundStyle(Brand.ink2).monospacedDigit()
+            }
+            Meter(Double(line.used) / Double(max(1, line.of)), track: Brand.surface)
+        }
+        .padding(16)
+        .background(ModuleStyle.files.soft, in: RoundedRectangle(cornerRadius: Metrics.cardRadius))
+        .accessibilityElement(children: .combine)
+        .padding(.bottom, 4)
+    }
+
     func empty(readonly: Bool) -> some View {
-        VStack(spacing: 10) {
-            Image(systemName: "arrow.up.doc").font(.system(size: 30, weight: .medium)).foregroundStyle(Iris.text)
-                .frame(width: 64, height: 64).background(Iris.soft, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-            Text(id == 1 ? t("ios.files.empty.drive", "Your drive is empty") : t("ios.files.empty.folder", "This folder is empty")).font(.headline).foregroundStyle(FilesTokens.ink)
-            Text(readonly ? t("ios.files.empty.app", "Its app puts files here.") : t("ios.files.empty.hint", "Add pictures from Photos, files from Files, or a folder."))
-                .font(.subheadline).foregroundStyle(FilesTokens.ink3).multilineTextAlignment(.center)
+        VStack(spacing: 14) {
+            MessageView(.owen, title: id == 1 ? t("ios.files.empty.drive", "Your drive is empty") : t("ios.files.empty.folder", "This folder is empty"),
+                        message: readonly ? t("ios.files.empty.app", "Its app puts files here.") : t("ios.files.empty.hint", "Add pictures from Photos, files from Files, or a folder."))
             if !readonly {
-                HStack {
+                HStack(spacing: 10) {
                     Button { model.picking = (.photos, id, model.folderName(id)) } label: { Label(t("ios.files.source.photos", "Photos"), systemImage: "photo.on.rectangle") }
-                        .buttonStyle(.borderedProminent).tint(FilesTokens.primary)
+                        .buttonStyle(.room(.main, wide: true, small: true))
                     Button { model.picking = (.files, id, model.folderName(id)) } label: { Label(t("ios.files.app", "Files"), systemImage: "folder") }
-                        .buttonStyle(.bordered)
+                        .buttonStyle(.room(.quiet, wide: true, small: true))
                 }
-                .padding(.top, 4)
             }
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 40)
+        .padding(.vertical, 8)
     }
 }
 
@@ -229,7 +241,7 @@ struct NewMenu: View {
     @Environment(FilesModel.self) private var model
 
     var body: some View {
-        Menu {
+        RoomMain(t("ios.files.new", "New" /* verb: add something */), menu: {
             if readonly {
                 Section(t("ios.files.new.managed", "Managed by its app: nothing can go in here from Files")) {}
             } else {
@@ -241,8 +253,7 @@ struct NewMenu: View {
                     Button(t("ios.files.new.scan", "Scan documents"), systemImage: "doc.viewfinder") { model.scanning = (folder, name) }
                 }
             }
-        } label: { Image(systemName: "plus") }
-        .accessibilityLabel(t("ios.files.new", "New" /* verb: add something */))
+        })
     }
 }
 
@@ -268,7 +279,9 @@ struct NodeListScreen: View {
         let items = kind == .starred ? (FilesSort(rawValue: sortRaw) ?? .name).sorted(state.value ?? [], descending: desc) : (state.value ?? [])
         Group {
             if state.value == nil, let e = state.error {
-                MessageView(symbol: "wifi.exclamationmark", title: t("ios.files.list.failed", "Couldn't load {title}", ["title": title]), message: e.localizedDescription, action: (t("ios.files.try_again", "Try again"), { Task { await load() } }))
+                Moment(.owenSleep, title: t("ios.files.list.failed", "Couldn't load {title}", ["title": title]), message: e.localizedDescription, floor: 0.52, height: 200) {
+                    Button(t("ios.files.try_again", "Try again")) { Task { await load() } }.buttonStyle(.room(.ink))
+                }
             } else if state.value == nil {
                 ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
@@ -280,39 +293,37 @@ struct NodeListScreen: View {
                             } trailing: {
                                 if kind == .trash {
                                     Button(t("ios.files.swipe.delete", "Delete" /* verb */), systemImage: "trash", role: .destructive) { model.askPurge([n]) }
-                                    Button(t("ios.files.menu.restore", "Restore"), systemImage: "arrow.uturn.backward") { Task { await model.restore([n]) } }.tint(Iris.text)
+                                    Button(t("ios.files.menu.restore", "Restore"), systemImage: "arrow.uturn.backward") { Task { await model.restore([n]) } }.tint(ModuleStyle.files.text)
                                 } else if !FilesRules.fixed(n) {
                                     Button(t("ios.files.swipe.trash", "Trash" /* verb */), systemImage: "trash", role: .destructive) { Task { await model.moveToTrash([n]) } }
                                 }
                             }
                         }
                     } header: {
-                        if let note { Text(note).textCase(nil).font(.subheadline).foregroundStyle(FilesTokens.ink3).padding(.horizontal, -20).padding(.bottom, 4) }
+                        if let note { Text(note).textCase(nil).font(.subheadline).foregroundStyle(Palette.label2).listRowInsets(.sheet).padding(.bottom, 4) }
                     }
                     if items.isEmpty {
-                        Text(emptyText).font(.subheadline).foregroundStyle(FilesTokens.ink3)
-                            .frame(maxWidth: .infinity).padding(.vertical, 40).listRowBackground(Color.clear)
+                        MessageView(.owen, title: emptyText).listRowInsets(.sheet).listRowSeparator(.hidden)
                     }
                 }
-                .scrollContentBackground(.hidden)
                 .refreshable { await load() }
             }
         }
-        .background(FilesTokens.shell.ignoresSafeArea())
-        .navigationTitle(selection.title(else: title))
+        .background(Palette.bg.ignoresSafeArea())
+        .roomTitle(selection.title(else: title))
         .filesChrome(root: root && !selection.on) {
             if !selection.on {
                 if kind == .starred {
                     Menu {
                         if !items.isEmpty { Section { FilesSelectButton(selection: $selection, inMenu: true) } }
                         FilesSortChoices()
-                    } label: { Image(systemName: "line.3.horizontal.decrease") }
+                    } label: { Image(systemName: "arrow.up.arrow.down").frame(minWidth: 30, minHeight: 44) }
                         .accessibilityLabel(t("ios.files.sort.by", "Sort by"))
                 } else if !items.isEmpty {
                     FilesSelectButton(selection: $selection)
                 }
                 if kind == .trash, !items.isEmpty {
-                    Button(t("ios.files.empty_action", "Empty" /* verb: empty the trash */), role: .destructive) { model.askEmptyTrash() }.tint(FilesTokens.danger)
+                    Button(t("ios.files.empty_action", "Empty" /* verb: empty the trash */)) { model.askEmptyTrash() }.typeface(.label)
                 }
             }
         }
@@ -374,10 +385,10 @@ struct SearchScreen: View {
                     .listRowSeparator(.hidden)
                 found
             }
-            .scrollContentBackground(.hidden)
         }
-        .background(FilesTokens.shell.ignoresSafeArea())
+        .background(Palette.bg.ignoresSafeArea())
         .navigationTitle(selection.title(else: t("ios.files.search.title", "Search")))
+        .navigationBarTitleDisplayMode(.inline)
         .filesChrome(root: !selection.on) {
             if !selection.on, !items.isEmpty { FilesSelectButton(selection: $selection) }
         }
@@ -417,7 +428,7 @@ struct SearchScreen: View {
                     }
                 }
                 .scrollIndicators(.hidden)
-                .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
+                .listRowInsets(EdgeInsets(top: 4, leading: Metrics.gutter, bottom: 4, trailing: Metrics.gutter))
                 .listRowBackground(Color.clear)
                 // the web's second row: when it changed, then Starred
                 ScrollView(.horizontal) {
@@ -429,7 +440,7 @@ struct SearchScreen: View {
                     }
                 }
                 .scrollIndicators(.hidden)
-                .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
+                .listRowInsets(EdgeInsets(top: 4, leading: Metrics.gutter, bottom: 4, trailing: Metrics.gutter))
                 .listRowBackground(Color.clear)
                 .accessibilityElement(children: .contain)
                 .accessibilityLabel(t("ios.files.search.when", "When"))
@@ -443,7 +454,7 @@ struct SearchScreen: View {
                         }
                     }
                     .scrollIndicators(.hidden)
-                    .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
+                    .listRowInsets(EdgeInsets(top: 4, leading: Metrics.gutter, bottom: 4, trailing: Metrics.gutter))
                     .listRowBackground(Color.clear)
                     .accessibilityElement(children: .contain)
                     .accessibilityLabel(t("ios.files.tags", "Tags"))
@@ -458,7 +469,7 @@ struct SearchScreen: View {
                     }
                 }
                 .scrollIndicators(.hidden)
-                .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
+                .listRowInsets(EdgeInsets(top: 4, leading: Metrics.gutter, bottom: 4, trailing: Metrics.gutter))
                 .listRowBackground(Color.clear)
                 .accessibilityElement(children: .contain)
                 .accessibilityLabel(t("ios.files.search.doctypes", "Document types"))
@@ -471,9 +482,7 @@ struct SearchScreen: View {
                     ForEach(hits) { n in
                         SelectableRow(node: n, list: hits, selection: $selection, showWhere: true) { model.open(n, in: hits) { push?($0) } }
                     }
-                } header: {
-                    Text(hits.isEmpty ? t("ios.files.search.none", "No matches") : FilesFormat.results(hits.count)).textCase(nil)
-                } footer: {
+                } header: { SectionHead(hits.isEmpty ? t("ios.files.search.none", "No matches") : FilesFormat.results(hits.count)) } footer: {
                     if hits.isEmpty {
                         Text(query.trimmingCharacters(in: .whitespaces).count < 3 ? t("ios.files.search.short", "Names are searched in any part; try a longer word.") : t("ios.files.search.other_words", "Names and the words inside documents are searched. Try another word, or fewer filters."))
                     }
@@ -481,24 +490,20 @@ struct SearchScreen: View {
             } else if results.isLoading {
                 ProgressView().frame(maxWidth: .infinity).listRowBackground(Color.clear)
             } else if let e = results.error {
-                Text(e.localizedDescription).foregroundStyle(FilesTokens.danger)
+                Text(e.localizedDescription).foregroundStyle(Palette.danger)
             } else {
-                Text(t("ios.files.search.hint_meaning", "Search every name in your drive, the words inside your documents and scans, and what they're about.")).font(.subheadline).foregroundStyle(FilesTokens.ink3).listRowBackground(Color.clear)
+                Text(t("ios.files.search.hint_meaning", "Search every name in your drive, the words inside your documents and scans, and what they're about.")).font(.subheadline).foregroundStyle(Palette.label2).listRowBackground(Color.clear)
             }
     }
 
     func chip(_ text: String, symbol: String? = nil, on: Bool, _ tap: @escaping () -> Void) -> some View {
         Button(action: { Haptics.selection(); tap() }) {
             HStack(spacing: 5) {
-                if let symbol { Image(systemName: symbol).font(.footnote.weight(.semibold)).foregroundStyle(on ? FilesTokens.primaryInk : Color(oklch: 0.78, 0.15, 85)) }
+                if let symbol { Image(systemName: symbol) }
                 Text(text)
             }
-            .font(.subheadline.weight(.medium))
-            .padding(.horizontal, 14).frame(height: 34)
-            .foregroundStyle(on ? FilesTokens.primaryInk : FilesTokens.ink2)
-            .background(on ? FilesTokens.primary : FilesTokens.surface, in: Capsule())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(ChoiceChip(on: on))
         .accessibilityAddTraits(on ? .isSelected : [])
     }
 }

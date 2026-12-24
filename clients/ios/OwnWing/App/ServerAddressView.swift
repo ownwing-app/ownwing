@@ -15,24 +15,20 @@ struct ServerAddressView: View {
 
     var body: some View {
         SignInPage(title: t("ios.app.signin.welcome", "Welcome to OwnWing"), subtitle: t("ios.app.signin.tagline", "Your agentic private cloud.")) {
-            Card(padding: SignInMetrics.cardPadding) {
-                VStack(alignment: .leading, spacing: SignInMetrics.spacing) {
-                    FieldRow(t("ios.app.signin.your_id", "Your OwnWing address")) {
-                        TextField(t("ios.app.signin.address_placeholder", "ownwing.example.com"), text: $text)
-                            .keyboardType(.URL).textContentType(.URL)
-                            .textInputAutocapitalization(.never).autocorrectionDisabled()
-                            .submitLabel(.continue).onSubmit(submit)
-                            .focused($focused)
-                    }
-                    Text(t("ios.app.signin.address_help", "The address you sign in at in a browser. Whoever runs your OwnWing can tell you."))
-                        .font(SignInMetrics.note).foregroundStyle(Palette.label2)
-                    if let error { ErrorLine(error) }
-                    SignInButton(prominent: true, busy: busy, title: t("ios.app.signin.continue", "Continue"), action: submit)
-                        .disabled(ServerSettings.normalize(text) == nil || busy)
-                }
+            FieldRow(t("ios.app.signin.your_id", "Your OwnWing address")) {
+                TextField(t("ios.app.signin.address_placeholder", "ownwing.example.com"), text: $text)
+                    .keyboardType(.URL).textContentType(.URL)
+                    .textInputAutocapitalization(.never).autocorrectionDisabled()
+                    .submitLabel(.continue).onSubmit(submit)
+                    .focused($focused)
             }
-            Label(t("ios.app.signin.talks_only", "OwnWing talks only to your server. Nothing goes anywhere else."), systemImage: "lock.fill")
-                .font(SignInMetrics.note).foregroundStyle(Palette.label2).multilineTextAlignment(.center)
+            Text(t("ios.app.signin.address_help", "The address you sign in at in a browser. Whoever runs your OwnWing can tell you."))
+                .font(.footnote).foregroundStyle(Palette.label2)
+            if let error { ErrorLine(error) }
+            SignInButton(busy: busy, title: t("ios.app.signin.continue", "Continue"), action: submit)
+                .disabled(ServerSettings.normalize(text) == nil || busy)
+            Label(t("ios.app.signin.talks_only", "OwnWing talks only to your server. Nothing goes anywhere else."), systemImage: "lock")
+                .font(.footnote).foregroundStyle(Palette.label2).frame(maxWidth: .infinity)
         }
     }
 

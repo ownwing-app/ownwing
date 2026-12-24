@@ -566,7 +566,7 @@ async fn new_book(State(app): St, Me(w): Me, Json(b): Json<Value>) -> R<Json<Val
     let a = app.clone();
     blocking(move || {
         let name = b["name"].as_str().map(str::trim).filter(|n| !n.is_empty() && n.chars().count() <= 80).ok_or_else(|| bad("name"))?.to_string();
-        let color = b["color"].as_str().filter(|c| color_ok(c)).unwrap_or("#34c759").to_ascii_lowercase();
+        let color = b["color"].as_str().filter(|c| color_ok(c)).unwrap_or("#17b8c4").to_ascii_lowercase();
         let c = a.store.create_coll(&w, b["family"].as_bool().unwrap_or(false), None, store::Meta { name, color, ..Default::default() })?;
         Ok(Json(book_json(&a, &c)))
     })

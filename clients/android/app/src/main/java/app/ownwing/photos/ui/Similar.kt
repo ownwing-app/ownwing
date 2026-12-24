@@ -1,9 +1,5 @@
 package app.ownwing.photos.ui
 
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.FilledTonalButton
-import app.ownwing.ui.EmptyState
-import app.ownwing.ui.LoadingState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -21,10 +17,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -38,7 +33,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.ownwing.app.sentence
@@ -48,6 +42,10 @@ import app.ownwing.photos.SimilarGroup
 import app.ownwing.photos.SimilarGroups
 import app.ownwing.photos.SimilarRules
 import app.ownwing.photos.similarGroups
+import app.ownwing.ui.Bird
+import app.ownwing.ui.Button
+import app.ownwing.ui.EmptyState
+import app.ownwing.ui.LoadingState
 import app.ownwing.ui.symbols.Sym
 
 /**
@@ -76,10 +74,10 @@ fun SimilarScreen(model: PhotosModel, open: OpenViewer, back: () -> Unit) {
 
     PhotosScreen(t("android.photos.similar_photos", "Similar photos"), back) {
         if (data != null && groups.isEmpty()) {
-            EmptyState(Sym.ContentCopy, t("android.photos.similar_photos", "Similar photos"), t("android.photos.no_near_duplicates", "No near-duplicates left. Bursts and retakes show up here as you take them."), Modifier.fillMaxSize())
+            EmptyState(t("android.photos.similar_photos", "Similar photos"), t("android.photos.no_near_duplicates", "No near-duplicates left. Bursts and retakes show up here as you take them."), Modifier.fillMaxSize(), Bird.Cheer)
             return@PhotosScreen
         }
-        LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(14.dp), contentPadding = androidx.compose.foundation.layout.PaddingValues(top = 4.dp, bottom = 24.dp)) {
+        LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(14.dp), contentPadding = androidx.compose.foundation.layout.PaddingValues(top = 16.dp, bottom = 24.dp)) {
             item {
                 Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     if (data != null) Text(

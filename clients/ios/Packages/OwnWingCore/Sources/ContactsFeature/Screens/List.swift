@@ -3,7 +3,7 @@ import OwnWingCore
 import OwnWingUI
 import ContactsCore
 
-/// A contact's picture, or their initials on a colour (a company: a building).
+/// A contact's picture, or their initials on Contacts' own soft colour (a company: a building).
 struct ContactAvatar: View {
     let contact: ConContact
     var size: CGFloat = 40
@@ -12,30 +12,26 @@ struct ContactAvatar: View {
     @Environment(ContactsModel.self) private var env: ContactsModel?
 
     var body: some View {
-        let m = model ?? env
-        if let url = m?.photoURL(contact), let headers = m?.headers {
-            RemoteImage(url, headers: headers, maxPixel: size * 3, contentMode: .fill, placeholder: OwnWingAvatar.tone(contact.uid))
-                .frame(width: size, height: size)
-                .clipShape(Circle())
-                .accessibilityHidden(true)
-        } else if contact.isCompany {
-            Image(systemName: "building.2.fill")
-                .font(.system(size: size * 0.42, weight: .semibold)).foregroundStyle(.white)
-                .frame(width: size, height: size)
-                .background(Color(hex: 0x8E8E93).gradient, in: Circle())
-                .accessibilityHidden(true)
-        } else {
-            Text(contact.initials)
-                .font(.system(size: size * 0.38, weight: .semibold)).foregroundStyle(.white)
-                .frame(width: size, height: size)
-                .background(OwnWingAvatar.tone(contact.uid).gradient, in: Circle())
-                .accessibilityHidden(true)
+        let m = model ?? env, look = ModuleStyle.contacts
+        Group {
+            if let url = m?.photoURL(contact), let headers = m?.headers {
+                RemoteImage(url, headers: headers, maxPixel: size * 3, contentMode: .fill, placeholder: look.soft)
+            } else if contact.isCompany {
+                Image(systemName: "building.2").font(.system(size: size * 0.4, weight: .semibold))
+            } else {
+                Text(contact.initials).font(.custom(Typeface.name, fixedSize: size * 0.38))
+            }
         }
+        .foregroundStyle(look.text)
+        .frame(width: size, height: size)
+        .background(look.soft)
+        .clipShape(Circle())
+        .accessibilityHidden(true)
     }
 }
 
-/// The main screen: contacts in A–Z sections with an index on the right, search, and the filter
-/// (everyone, favourites, a book, a group) in the bottom bar.
+/// The main screen: search, the favourites in a row, then contacts in A–Z sections with an index on the right;
+/// what it shows (everyone, favourites, a book, a group) is chosen in the top row.
 struct ContactsHome: View {
     @Environment(ContactsModel.self) private var model
 
@@ -44,16 +40,33 @@ struct ContactsHome: View {
         let sections = model.sections
         ScrollViewReader { proxy in
             GroupedList {
-                if let e = model.contacts.error { ErrorBanner(e) { Task { await model.refresh() } }.listRowBackground(Color.clear) }
+                if let e = model.contacts.error { ErrorBanner(e) { Task { await model.refresh() } }.listRowSeparator(.hidden) }
+                Section {
+                    HStack(spacing: 10) {
+                        Image(systemName: "magnifyingglass").foregroundStyle(Palette.label2)
+                        TextField(t("ios.contacts.search.prompt", "Search"), text: $model.query)
+                            .submitLabel(.search).autocorrectionDisabled()
+                        if !model.query.isEmpty {
+                            Button { model.query = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Palette.label2) }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel(t("ios.contacts.search.clear", "Clear search"))
+                        }
+                    }
+                    .searchWell()
+                    .listRowSeparator(.hidden)
+                    if model.query.isEmpty, model.filter == .all { favorites }
+                }
                 ForEach(sections) { s in
                     // the A–Z index scrolls to a letter by its id
                     letterSection(s).id(s.letter)
                 }
                 if sections.isEmpty && !model.contacts.isLoading {
-                    MessageView(symbol: model.query.isEmpty ? "person.crop.circle" : "magnifyingglass",
+                    MessageView(model.query.isEmpty ? .owen : .owenThink,
                                 title: model.query.isEmpty ? t("ios.contacts.empty", "No contacts") : t("ios.contacts.search.none", "No contacts match “{q}”.", ["q": model.query]),
                                 message: model.query.isEmpty ? t("ios.contacts.empty_note", "Add one with +, or import a file from the menu.") : nil)
-                        .listRowBackground(Color.clear)
+                        .listRowInsets(.sheet).listRowSeparator(.hidden)
+                } else {
+                    Text(countText).font(.footnote).foregroundStyle(Palette.label2).frame(maxWidth: .infinity).listRowSeparator(.hidden)
                 }
             }
             // the index sits in its own margin, never over a row's star
@@ -65,34 +78,43 @@ struct ContactsHome: View {
             }
         }
         .background(Palette.bg)
-        .navigationTitle(model.title)
-        .navigationBarTitleDisplayMode(.inline)
-        .searchable(text: $model.query, placement: .navigationBarDrawer(displayMode: .always), prompt: t("ios.contacts.search.prompt", "Search"))
+        .listSectionSpacing(4)
+        .roomTitle(model.title)
         .toolbar {
-            ToolbarItem(placement: .topBarLeading) { OwnWingHubButton() }
-            ToolbarItem(placement: .topBarTrailing) {
-                Button { model.newContact() } label: { Image(systemName: "plus") }
-                    .accessibilityLabel(t("ios.contacts.new", "New contact"))
-            }
-            ToolbarSpacer(.fixed, placement: .topBarTrailing)
-            ToolbarItem(placement: .topBarTrailing) {
-                ModuleAccountMenu(tint: ConTokens.accentText, extra: moreItems) { model.path.append(.settings) }
-            }
-            .sharedBackgroundVisibility(.hidden)
-            // the filter and Address Books in their own glass, the count between them as plain status text
-            // (Mail's "Updated just now", Notes' "N Notes"): never a capsule of its own
-            ToolbarItem(placement: .bottomBar) { FilterMenu() }
-            ToolbarSpacer(.flexible, placement: .bottomBar)
-            ToolbarItem(placement: .status) {
-                Text(countText).font(.footnote).foregroundStyle(Palette.ink3).lineLimit(1).fixedSize()
-            }
-            .sharedBackgroundVisibility(.hidden)
-            ToolbarSpacer(.flexible, placement: .bottomBar)
-            ToolbarItem(placement: .bottomBar) {
-                Button { model.sheet = .books } label: { Text(t("ios.contacts.books", "Address Books")) }
+            RoomTool(.topBarLeading) { OwnWingHubButton(.contacts) }
+            RoomTool {
+                HStack(spacing: 14) {
+                    FilterMenu()
+                    ModuleAccountMenu(extra: moreItems) { model.path.append(.settings) }
+                }
             }
         }
         .refreshable { await model.refresh() }
+    }
+
+    /// The favourites as faces, over everyone.
+    @ViewBuilder var favorites: some View {
+        let list = ConLayout.sorted(model.all.filter(\.favorite), by: model.settings.sortBy)
+        if !list.isEmpty {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(alignment: .top, spacing: 14) {
+                    ForEach(list) { c in
+                        Button { model.path.append(.contact(c.id)) } label: {
+                            VStack(spacing: 6) {
+                                ContactAvatar(contact: c, size: 56)
+                                Text(c.name.given.isEmpty ? c.shownName : c.name.given).font(.caption.weight(.semibold)).foregroundStyle(Brand.ink2).lineLimit(1)
+                            }
+                            .frame(width: 62)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(c.shownName)
+                    }
+                }
+                .padding(.horizontal, Metrics.gutter)
+            }
+            .listRowInsets(EdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 0))
+            .listRowSeparator(.hidden)
+        }
     }
 
     /// A letter's contacts under its header.
@@ -105,13 +127,11 @@ struct ContactsHome: View {
                             Button { Task { await model.setFavorite(c, !c.favorite) } } label: {
                                 Label(c.favorite ? t("ios.contacts.unfavorite", "Unfavourite") : t("ios.contacts.favorite", "Favourite"), systemImage: c.favorite ? "star.slash" : "star")
                             }
-                            .tint(.yellow)
+                            .tint(ModuleStyle.contacts.text)
                         }
                     }
             }
-        } header: {
-            Text(s.letter)
-        }
+        } header: { SectionHead(s.letter) }
     }
 
     var countText: String {
@@ -140,17 +160,17 @@ struct ContactRow: View {
         HStack(spacing: 12) {
             ContactAvatar(contact: contact, size: 40)
             VStack(alignment: .leading, spacing: 1) {
-                Text(contact.shownName).font(.body.weight(.medium)).foregroundStyle(Palette.ink).lineLimit(1)
-                if !contact.subtitle.isEmpty { Text(contact.subtitle).font(.caption).foregroundStyle(Palette.ink3).lineLimit(1) }
+                Text(contact.shownName).font(.callout.weight(.semibold)).foregroundStyle(Palette.label).lineLimit(1)
+                if !contact.subtitle.isEmpty { Text(contact.subtitle).font(.caption).foregroundStyle(Palette.label2).lineLimit(1) }
             }
             Spacer(minLength: 0)
-            if contact.favorite { Image(systemName: "star.fill").font(.caption).foregroundStyle(.yellow) }
+            if contact.favorite { Image(systemName: "star.fill").font(.caption).foregroundStyle(ModuleStyle.contacts.text) }
         }
         .contentShape(Rectangle())
     }
 }
 
-/// The bottom bar's filter: All, Favourites, each address book, each group.
+/// What the list shows: All, Favourites, each address book, each group.
 struct FilterMenu: View {
     @Environment(ContactsModel.self) private var model
 
@@ -176,9 +196,10 @@ struct FilterMenu: View {
                 }
             }
         } label: {
-            Label(model.title, systemImage: "line.3.horizontal.decrease.circle")
-                .labelStyle(.titleAndIcon).lineLimit(1)
+            Image(systemName: "line.3.horizontal.decrease").frame(minWidth: 30, minHeight: 44)
         }
+        .accessibilityLabel(t("ios.contacts.filter", "Show"))
+        .accessibilityValue(model.title)
     }
 }
 
@@ -193,7 +214,7 @@ struct SectionIndex: View {
             let h = geo.size.height
             VStack(spacing: 0) {
                 ForEach(letters, id: \.self) { l in
-                    Text(l).font(.system(size: 11, weight: .semibold)).foregroundStyle(ConTokens.accentText)
+                    Text(l).font(.system(size: 11, weight: .semibold)).foregroundStyle(ModuleStyle.contacts.text)
                         .frame(maxWidth: .infinity).frame(height: min(18, h / CGFloat(max(letters.count, 1))))
                 }
             }

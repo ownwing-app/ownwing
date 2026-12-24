@@ -6,6 +6,14 @@ import SwiftUI
 public enum OwnWingMotion {
     public static let key = "ownwing.motion" // "full" | "reduced"
 
+    /// Something landed: a piece in its place, a bird on its floor.
+    public static let landing = Animation.spring(duration: 0.5, bounce: 0.42)
+    /// Everything else that moves.
+    public static let everyday = Animation.spring(duration: 0.35, bounce: 0.15)
+
+    /// No motion of its own under a UI test: XCUITest waits for a still screen.
+    public static let still = ProcessInfo.processInfo.environment["OWNWING_DEV_STILL"] == "1"
+
     /// Applied once at the app's root: with motion reduced, every SwiftUI animation in the
     /// subtree is dropped, and `\.ownwingReducedMotion` tells views to skip their own loops.
     public struct Root: ViewModifier {

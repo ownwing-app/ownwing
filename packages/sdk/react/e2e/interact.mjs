@@ -121,8 +121,8 @@ await test("tasks: a row pushes the detail, Back pops it; the browser's back but
   await page.getByText("Call the plumber").click();
   await page.getByRole("button", { name: "Back" }).waitFor();
   await page.goBack();
+  await page.getByRole("button", { name: "Back", exact: true }).waitFor({ state: "detached" });
   await page.getByText("Call the plumber").waitFor();
-  assert.equal(await page.getByRole("button", { name: "Back" }).count(), 0);
 });
 
 await test("settings: toggles bind to state and call their action; a picker; the destructive row confirms and steps up", async ({ page, srv, open }) => {
@@ -205,9 +205,10 @@ await test("phone width: the tab bar and sheets from the bottom", async ({ page,
   await open("/api/ui/home");
   await page.getByText("Call the plumber").waitFor();
   await page.getByRole("button", { name: "New task" }).first().click();
+  await page.getByRole("dialog").evaluate((e) => Promise.all(e.getAnimations().map((a) => a.finished)));
   const d = await page.getByRole("dialog").boundingBox();
-  assert.ok(Math.abs(d.x) < 1 && Math.abs(d.width - 390) < 2, "the sheet fills the width");
-  assert.ok(d.y + d.height > 840, "and sits at the bottom");
+  assert.ok(Math.abs(d.x - 8) < 1 && Math.abs(d.width - 374) < 2, "the sheet fills the width, 8 from each edge");
+  assert.ok(Math.abs(d.y + d.height - 836) < 2, "and sits 8 from the bottom");
 });
 
 await browser.close();

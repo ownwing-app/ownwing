@@ -22,12 +22,12 @@ struct ProfilePage: View {
             if let p = person {
                 Section {
                     VStack(spacing: 8) {
-                        OwnWingAvatar(name: p.name, seed: p.sub, size: 88)
-                        Text(p.name).font(.title2.weight(.bold)).foregroundStyle(Palette.label)
+                        OwnWingAvatar(name: p.name, size: 88)
+                        Text(p.name).typeface(.title).foregroundStyle(Palette.label)
                         Text("@\(p.username)").font(.subheadline).foregroundStyle(Palette.label2)
                     }
                     .frame(maxWidth: .infinity)
-                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
                 }
                 Section {
                     LabeledContent(t("ios.settings.profile.name", "Name"), value: p.name)
@@ -43,7 +43,7 @@ struct ProfilePage: View {
             AccountStorageSection(storage: storage)
             AccountsSection()
             if !data.events.isEmpty {
-                Section(t("ios.settings.profile.recent", "Recent activity")) {
+                Section(head: t("ios.settings.profile.recent", "Recent activity")) {
                     ForEach(data.events) { e in
                         EventRow(event: e, names: person.map { [$0.sub: OwnWingID.you] } ?? [:], unknown: t("ios.settings.profile.an_admin", "An admin"))
                     }
@@ -51,7 +51,7 @@ struct ProfilePage: View {
             }
             Section {
                 Button { if let u = app.serverAddress { openURL(u) } } label: {
-                    SettingLabel(t("ios.settings.profile.safari", "OwnWing in Safari"), external: true) { IconChip("safari.fill", .blue) }
+                    SettingLabel(t("ios.settings.profile.safari", "OwnWing in Safari"), external: true) { IconChip("safari") }
                 }
                 .foregroundStyle(Palette.label)
             } footer: {
@@ -88,7 +88,7 @@ struct AppSettingsPage: View {
                 HStack(spacing: 16) {
                     AppMark(module.mark, size: 64)
                     VStack(alignment: .leading, spacing: 3) {
-                        Text(module.title).font(.title2.weight(.bold)).foregroundStyle(Palette.label)
+                        Text(module.title).typeface(.title).foregroundStyle(Palette.label)
                         Text(module.subtitle).font(.subheadline).foregroundStyle(Palette.label2).lineLimit(2)
                         status.font(.footnote.weight(.medium))
                     }
@@ -97,13 +97,13 @@ struct AppSettingsPage: View {
             }
             Section {
                 Button { open(.main) } label: {
-                    SettingLabel(t("ios.settings.app.open", "Open {app}", ["app": module.title])) { IconChip("arrow.up.forward.app.fill", .blue) }
+                    SettingLabel(t("ios.settings.app.open", "Open {app}", ["app": module.title])) { IconChip("arrow.up.forward.app") }
                 }
                 .foregroundStyle(Palette.label)
                 .accessibilityIdentifier("settings.app.open")
                 if hasSettings {
                     Button { open(.settings) } label: {
-                        SettingLabel(t("ios.settings.app.settings", "{app} Settings", ["app": module.title])) { IconChip("gearshape.fill", .gray) }
+                        SettingLabel(t("ios.settings.app.settings", "{app} Settings", ["app": module.title])) { IconChip("gearshape") }
                     }
                     .foregroundStyle(Palette.label)
                     .accessibilityIdentifier("settings.app.settings")
@@ -116,9 +116,7 @@ struct AppSettingsPage: View {
             Section {
                 ServerRow(module: module)
                 LabeledContent(t("ios.settings.app.status", "Status")) { status }
-            } header: {
-                Text(t("ios.settings.server", "Server"))
-            } footer: {
+            } header: { SectionHead(t("ios.settings.server", "Server")) } footer: {
                 Text(ServerSettings.override(for: module) != nil
                      ? t("ios.settings.app.server_typed", "Typed on this iPhone. Clear it to use the address OwnWing gives.")
                      : t("ios.settings.app.server_given", "From OwnWing. Type another address to use that one instead."))
@@ -179,9 +177,7 @@ struct SecurityPage: View {
                 }
                 Section {
                     Toggle(t("ios.settings.security.require", "Require {unlock}", ["unlock": Biometry.current.name]), isOn: Binding(get: { faceOnly }, set: { faceOnly = $0; Haptics.selection(); report() }))
-                } header: {
-                    Text(t("ios.settings.security.opening", "Opening OwnWing"))
-                } footer: {
+                } header: { SectionHead(t("ios.settings.security.opening", "Opening OwnWing")) } footer: {
                     Text(faceOnly
                          ? t("ios.settings.security.only_footer", "Only {unlock} opens OwnWing, never the iPhone passcode (it still works after too many misses). OwnWing locks after five minutes away.", ["unlock": Biometry.current.name])
                          : t("ios.settings.security.either_footer", "{unlock} opens OwnWing, or the iPhone passcode when {unlock} fails. OwnWing locks after five minutes away.", ["unlock": Biometry.current.name]))
@@ -234,7 +230,7 @@ struct PasskeysPage: View {
             if !child {
                 Section {
                     Button { if let u = app.serverAddress { openURL(u) } } label: {
-                        SettingLabel(t("ios.settings.passkeys.add", "Add a Passkey in Safari"), external: true) { IconChip("plus", .blue) }
+                        SettingLabel(t("ios.settings.passkeys.add", "Add a Passkey in Safari"), external: true) { IconChip("plus") }
                     }
                     .foregroundStyle(Palette.label)
                 } footer: {
@@ -265,7 +261,7 @@ struct DevicesPage: View {
                 let this = rows.filter(\.this)
                 let others = rows.filter { !$0.this }
                 if !this.isEmpty {
-                    Section(t("ios.settings.devices.this", "This iPhone")) {
+                    Section(head: t("ios.settings.devices.this", "This iPhone")) {
                         ForEach(this) { d in row(d) }
                     }
                 }
@@ -274,9 +270,7 @@ struct DevicesPage: View {
                         Text(t("ios.settings.devices.nowhere", "Nowhere else.")).foregroundStyle(Palette.label2)
                     }
                     ForEach(others) { d in row(d) }
-                } header: {
-                    Text(t("ios.settings.devices.others", "Other devices and browsers"))
-                } footer: {
+                } header: { SectionHead(t("ios.settings.devices.others", "Other devices and browsers")) } footer: {
                     Text(t("ios.settings.devices.footer", "Signing one out ends its OwnWing sign-in, so it needs to sign in again. In a browser, an app already open keeps its own session until it runs out."))
                 }
                 if !child && !others.isEmpty {
@@ -400,7 +394,7 @@ struct LanguagePage: View {
                     Button {
                         UIApplication.shared.open(URL(string: UIApplication.openSettingsURLString)!)
                     } label: {
-                        SettingLabel(t("ios.settings.language.open_settings", "iPhone Language Settings"), external: true) { IconChip("gearshape.fill", .gray) }
+                        SettingLabel(t("ios.settings.language.open_settings", "iPhone Language Settings"), external: true) { IconChip("gearshape") }
                     }
                     .foregroundStyle(Palette.label)
                 }
@@ -467,9 +461,7 @@ struct OwnWingIDPage: View {
         GroupedList {
             Section {
                 OwnWingIDRow()
-            } header: {
-                Text(t("ios.settings.server.address", "Address"))
-            } footer: {
+            } header: { SectionHead(t("ios.settings.server.address", "Address")) } footer: {
                 Text(t("ios.settings.server.address_footer", "The address you sign in at in a browser. A new one is checked before it's kept. Each app's own server is under Apps."))
             }
             Section {
@@ -490,9 +482,7 @@ struct CertificatePage: View {
                 step(2, t("ios.settings.cert.step2", "AirDrop or mail that file to this iPhone and open it."))
                 step(3, t("ios.settings.cert.step3", "Settings › Profile Downloaded › Install."))
                 step(4, t("ios.settings.cert.step4", "Settings › General › About › Certificate Trust Settings: turn the OwnWing root on."))
-            } header: {
-                Text(t("ios.settings.cert.header", "Your server's own certificate"))
-            } footer: {
+            } header: { SectionHead(t("ios.settings.cert.header", "Your server's own certificate")) } footer: {
                 Text(t("ios.settings.cert.footer", "Step 4 is easy to miss: an installed profile alone isn''t trusted by apps. Skip all this if your server''s certificates come from Let''s Encrypt."))
             }
         }
@@ -521,13 +511,13 @@ struct AboutPage: View {
         GroupedList {
             Section {
                 VStack(spacing: 10) {
-                    OwnWingMark(size: 84)
-                    Text("OwnWing").font(.title.weight(.bold)).foregroundStyle(Palette.label)
+                    AppMark(.home, size: 84)
+                    Text("OwnWing").typeface(.title).foregroundStyle(Palette.label)
                     Text(t("ios.settings.about.tagline", "Your agentic private cloud.")).font(.subheadline).foregroundStyle(Palette.label2)
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 8)
-                .listRowBackground(Color.clear)
+                .listRowSeparator(.hidden)
             }
             Section {
                 LabeledContent(t("ios.settings.about.version", "Version"), value: Self.version)

@@ -18,7 +18,7 @@ struct NameSheet: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            GroupedList {
                 Section {
                     TextField(t("ios.files.sheet.name", "Name"), text: $name, selection: $selection)
                         .focused($focused)
@@ -26,14 +26,13 @@ struct NameSheet: View {
                         .onSubmit { Task { await save() } }
                         .autocorrectionDisabled()
                 } footer: {
-                    if let p = problem { Text(p).foregroundStyle(FilesTokens.danger) }
+                    if let p = problem { Text(p).foregroundStyle(Palette.danger) }
                 }
                 if case .newFolder = mode, let picker {
-                    Section(t("ios.files.sheet.where", "Where")) { FolderBrowserView(browser: picker) }
+                    Section(head: t("ios.files.sheet.where", "Where")) { FolderBrowserView(browser: picker) }
                 }
             }
-            .scrollContentBackground(.hidden)
-            .background(FilesTokens.shell)
+            .background(Palette.bg)
             .navigationTitle(isRename ? t("ios.files.sheet.rename", "Rename") : t("ios.files.sheet.new_folder", "New folder"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -130,10 +129,10 @@ struct FolderBrowserView: View {
             ScrollView(.horizontal) {
                 HStack(spacing: 2) {
                     ForEach(Array(browser.path.enumerated()), id: \.element.id) { i, c in
-                        if i > 0 { Image(systemName: "chevron.forward").font(.caption2.weight(.bold)).foregroundStyle(FilesTokens.ink3) }
+                        if i > 0 { Image(systemName: "chevron.forward").font(.caption2.weight(.bold)).foregroundStyle(Palette.label2) }
                         Button(c.name) { Task { await browser.go(c.id) } }
                             .font(.subheadline.weight(i == browser.path.count - 1 ? .semibold : .medium))
-                            .foregroundStyle(i == browser.path.count - 1 ? FilesTokens.ink : FilesTokens.ink3)
+                            .foregroundStyle(i == browser.path.count - 1 ? Palette.label : Palette.label2)
                             .buttonStyle(.plain)
                             .padding(.horizontal, 4).frame(minHeight: 32)
                     }
@@ -142,16 +141,16 @@ struct FolderBrowserView: View {
             .scrollIndicators(.hidden)
             .defaultScrollAnchor(.trailing, for: .initialOffset)
             if let e = browser.error {
-                Text(e).font(.subheadline).foregroundStyle(FilesTokens.danger)
+                Text(e).font(.subheadline).foregroundStyle(Palette.danger)
             } else if let items = browser.items {
-                if items.isEmpty { Text(t("ios.files.sheet.no_folders", "No folders in here.")).font(.subheadline).foregroundStyle(FilesTokens.ink3).padding(.vertical, 8) }
+                if items.isEmpty { Text(t("ios.files.sheet.no_folders", "No folders in here.")).font(.subheadline).foregroundStyle(Palette.label2).padding(.vertical, 8) }
                 ForEach(items) { f in
                     Button { Task { await browser.go(f.id) } } label: {
                         HStack(spacing: 12) {
                             Glyph(node: f, size: 30)
-                            Text(f.name).foregroundStyle(FilesTokens.ink).lineLimit(1)
+                            Text(f.name).foregroundStyle(Palette.label).lineLimit(1)
                             Spacer()
-                            Image(systemName: f.readonly ? "lock.fill" : "chevron.forward").font(.caption.weight(.semibold)).foregroundStyle(FilesTokens.ink3)
+                            Image(systemName: f.readonly ? "lock.fill" : "chevron.forward").font(.caption.weight(.semibold)).foregroundStyle(Palette.label2)
                         }
                         .frame(minHeight: 40)
                         .contentShape(Rectangle())
@@ -177,22 +176,21 @@ struct MovePicker: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            GroupedList {
                 if let browser { Section { FolderBrowserView(browser: browser, skip: Set(nodes.map(\.id))) } }
             }
-            .scrollContentBackground(.hidden)
-            .background(FilesTokens.shell)
+            .background(Palette.bg)
             .navigationTitle(copy ? t("ios.files.sheet.copy_in", "Make a copy in…") : t("ios.files.sheet.move_to", "Move to…"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button(t("ios.files.cancel", "Cancel")) { dismiss() } }
-                ToolbarItem(placement: .bottomBar) {
+                ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         guard let b = browser else { return }
                         Task {
                             if let n = await model.createFolder(in: b.at, name: t("ios.files.sheet.new_folder", "New folder")) { await b.go(n.id) }
                         }
-                    } label: { Label(t("ios.files.sheet.new_folder", "New folder"), systemImage: "folder.badge.plus") }
+                    } label: { Label(t("ios.files.sheet.new_folder", "New folder"), systemImage: "folder.badge.plus").labelStyle(.iconOnly) }
                     .disabled(browser?.readonly ?? true)
                 }
                 ToolbarItem(placement: .confirmationAction) {
@@ -231,13 +229,13 @@ struct InfoSheet: View {
     var body: some View {
         let n = model.current(node)
         NavigationStack {
-            List {
+            GroupedList {
                 Section {
                     HStack(spacing: 14) {
                         Glyph(node: n, size: 56)
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(n.name).font(.headline).foregroundStyle(FilesTokens.ink).lineLimit(3)
-                            Text(n.folder ? t("ios.files.info.folder", "Folder") : t("ios.files.info.kind_size", "{kind} · {size}", ["kind": n.kind.single, "size": FilesFormat.bytes(n.size)])).font(.subheadline).foregroundStyle(FilesTokens.ink3)
+                            Text(n.name).typeface(.heading).foregroundStyle(Palette.label).lineLimit(3)
+                            Text(n.folder ? t("ios.files.info.folder", "Folder") : t("ios.files.info.kind_size", "{kind} · {size}", ["kind": n.kind.single, "size": FilesFormat.bytes(n.size)])).font(.subheadline).foregroundStyle(Palette.label2)
                         }
                     }
                     .padding(.vertical, 4)
@@ -259,26 +257,25 @@ struct InfoSheet: View {
                 // type, the guard, OCR, a summary, similar files (P4)
                 NodeAISection(node: n)
                 if let d = details.value {
-                    Section(t("ios.files.info.folder", "Folder")) {
+                    Section(head: t("ios.files.info.folder", "Folder")) {
                         Button {
                             dismiss()
                             Task { await model.showInDrive(n) }
                         } label: {
-                            Text(d.path.map(\.name).joined(separator: " / ")).foregroundStyle(Iris.text)
+                            Text(d.path.map(\.name).joined(separator: " / ")).foregroundStyle(ModuleStyle.files.text)
                         }
                         .disabled(n.isTrashed)
                     }
                     Section {
-                        Text(d.where).font(.system(.footnote, design: .monospaced)).foregroundStyle(FilesTokens.ink2).textSelection(.enabled)
+                        Text(d.where).font(.system(.footnote, design: .monospaced)).foregroundStyle(Brand.ink2).textSelection(.enabled)
                             .contextMenu { Button(t("ios.files.info.copy_path", "Copy path"), systemImage: "doc.on.doc") { UIPasteboard.general.string = d.where } }
-                    } header: { Text(t("ios.files.info.on_server", "On your server")) } footer: { Text(t("ios.files.info.plain_files", "Plain files: any other tool on your server sees the same.")) }
+                    } header: { SectionHead(t("ios.files.info.on_server", "On your server")) } footer: { Text(t("ios.files.info.plain_files", "Plain files: any other tool on your server sees the same.")) }
                 } else if let e = details.error {
-                    Text(e.localizedDescription).foregroundStyle(FilesTokens.danger)
+                    Text(e.localizedDescription).foregroundStyle(Palette.danger)
                 }
-                Section(t("ios.files.activity", "Activity")) { ActivityRows(items: activity) }
+                Section(head: t("ios.files.activity", "Activity")) { ActivityRows(items: activity) }
             }
-            .scrollContentBackground(.hidden)
-            .background(FilesTokens.shell)
+            .background(Palette.bg)
             .navigationTitle(t("ios.files.info.details", "Details"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -286,7 +283,7 @@ struct InfoSheet: View {
                 if !n.isTrashed {
                     ToolbarItem(placement: .topBarLeading) {
                         Button { Task { await model.star([n], !n.starred) } } label: {
-                            Image(systemName: n.starred ? "star.fill" : "star").foregroundStyle(n.starred ? Color(oklch: 0.78, 0.15, 85) : FilesTokens.ink2)
+                            Image(systemName: n.starred ? "star.fill" : "star").foregroundStyle(n.starred ? ModuleStyle.files.text : Brand.ink2)
                         }
                         .accessibilityLabel(n.starred ? t("ios.files.info.unstar", "Remove from Starred") : t("ios.files.info.star", "Add to Starred"))
                     }
@@ -303,7 +300,7 @@ struct InfoSheet: View {
     }
 
     func fact(_ label: String, _ value: String) -> some View {
-        LabeledContent(label) { Text(value).multilineTextAlignment(.trailing).foregroundStyle(FilesTokens.ink) }
+        LabeledContent(label) { Text(value).multilineTextAlignment(.trailing).foregroundStyle(Palette.label) }
             .font(.subheadline)
     }
 }
@@ -321,7 +318,7 @@ struct DecorateSheet: View {
                 VStack(alignment: .leading, spacing: 18) {
                     HStack(spacing: 10) {
                         Glyph(node: n, size: 44)
-                        Text(n.name).font(.headline).foregroundStyle(FilesTokens.ink)
+                        Text(n.name).font(.headline).foregroundStyle(Palette.label)
                     }
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 5), spacing: 10) {
                         swatch(nil, n.color == nil)
@@ -330,13 +327,13 @@ struct DecorateSheet: View {
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 6), spacing: 8) {
                         Button { Task { await model.decorate(n, emoji: .some(nil)) } } label: {
                             Image(systemName: "xmark").frame(maxWidth: .infinity, minHeight: 44)
-                                .background(n.emoji == nil ? Iris.soft : FilesTokens.surface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                                .background(n.emoji == nil ? ModuleStyle.files.soft : Palette.card, in: RoundedRectangle(cornerRadius: 12))
                         }
                         .buttonStyle(.plain).accessibilityLabel(t("ios.files.decorate.no_emoji", "No emoji"))
                         ForEach(FolderColor.emoji, id: \.self) { e in
                             Button { Task { await model.decorate(n, emoji: .some(e)) } } label: {
                                 Text(e).font(.title2).frame(maxWidth: .infinity, minHeight: 44)
-                                    .background(n.emoji == e ? Iris.soft : FilesTokens.surface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                                    .background(n.emoji == e ? ModuleStyle.files.soft : Palette.card, in: RoundedRectangle(cornerRadius: 12))
                             }
                             .buttonStyle(.plain)
                         }
@@ -344,7 +341,7 @@ struct DecorateSheet: View {
                 }
                 .padding(16)
             }
-            .background(FilesTokens.shell)
+            .background(Palette.bg)
             .navigationTitle(t("ios.files.decorate.title", "Colour and emoji"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(t("ios.files.done", "Done")) { dismiss() } } }
@@ -352,12 +349,12 @@ struct DecorateSheet: View {
         .presentationDetents([.medium, .large])
     }
 
-    func swatch(_ c: (name: String, hue: Double)?, _ on: Bool) -> some View {
+    func swatch(_ c: (name: String, color: UInt32)?, _ on: Bool) -> some View {
         Button { Task { await model.decorate(node, color: .some(c?.name)) } } label: {
             ZStack {
-                Circle().fill(c.map { FolderColor.swatch($0.hue) } ?? FilesTokens.surface)
-                    .overlay(Circle().stroke(FilesTokens.line, lineWidth: c == nil ? 1 : 0))
-                if on { Image(systemName: "checkmark").font(.system(size: 14, weight: .bold)).foregroundStyle(c == nil ? FilesTokens.ink : .white) }
+                Circle().fill(c.map { Color(hex: $0.color) } ?? Palette.card)
+                    .overlay(Circle().stroke(Palette.separator, lineWidth: c == nil ? 1 : 0))
+                if on { Image(systemName: "checkmark").font(.system(size: 14, weight: .bold)).foregroundStyle(c == nil ? Palette.label : Brand.night) }
             }
             .frame(width: 44, height: 44)
         }

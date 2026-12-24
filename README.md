@@ -21,8 +21,8 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-2f6fed"></a>
-  <a href="https://github.com/ownwing-app/ownwing/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ownwing-app/ownwing?color=2f6fed"></a>
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-3B6CFF"></a>
+  <a href="https://github.com/ownwing-app/ownwing/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ownwing-app/ownwing?color=3B6CFF"></a>
   <a href="https://discord.gg/jek3qUzUzv"><img alt="Discord" src="https://img.shields.io/badge/chat-Discord-5865F2?logo=discord&logoColor=white"></a>
 </p>
 

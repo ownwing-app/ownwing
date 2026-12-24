@@ -2,6 +2,7 @@
 // titles for hovering and an offscreen table of the points for screen readers (§ 9).
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import { evaluate, str, type Json } from "@ownwing/sdk/ui";
+import { chartColors } from "../runtime/room.ts";
 import { color } from "../runtime/style.ts";
 import { fillCss, fillSvg, patternSvg, readFill, type SvgPaint, type SvgPattern } from "../runtime/fill.ts";
 import { donutSlices, gaugeArc, gaugeFraction, innerRadiusOf, slicePath } from "../runtime/arc.ts";
@@ -9,14 +10,13 @@ import { SvgPatternDef } from "./content.tsx";
 import { ev, isMap, truthyJson, warn } from "../runtime/values.ts";
 import { Frame } from "./frame.tsx";
 import type { BlockProps } from "./block.tsx";
-import { useApp, useEval } from "./context.tsx";
+import { useApp, useEnv, useEval, useScreen } from "./context.tsx";
+import { accentVars } from "./screen.tsx";
 
 function Gradient({ id, p }: { id: string; p: SvgPaint }) {
   const stops = p.stops.map((st, i) => <stop key={i} offset={st.offset} style={{ stopColor: st.color }} />);
   return p.tag === "linearGradient" ? <linearGradient id={id} {...p.attrs}>{stops}</linearGradient> : <radialGradient id={id} {...p.attrs}>{stops}</radialGradient>;
 }
-
-const DEFAULT_COLORS = ["accent", "blue", "orange", "green", "purple", "pink", "teal", "yellow", "indigo", "brown", "mint", "gray"];
 
 export interface Point {
   x: Json;
@@ -76,9 +76,12 @@ export default function Chart({ block }: BlockProps) {
   const list = x.val(block.data);
   const items = Array.isArray(list) ? list : [];
   const { rtl } = useApp();
+  const { app } = useEnv();
+  const { ctrl } = useScreen();
   const cid = `c${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   const given = x.deep(block.colors);
-  const rawColors = Array.isArray(given) && given.length ? given : DEFAULT_COLORS;
+  const accent = accentVars(x.val(ctrl.doc.accent), String(x.env.colorScheme ?? "light"))?.["--piece"] ?? (isMap(app) ? String(app.color) : "");
+  const rawColors = Array.isArray(given) && given.length ? given : chartColors(accent);
   // each colour is a fill (README § 3): a gradient is an SVG paint over the mark's own box (`fill`) or the plot (`stroke`: a flat line has no box)
   const plot = { x: 44, y: 8, w: Math.max(1, width - 44 - 20), h: Math.max(1, height - 24 - 8) };
   const paints = rawColors.map((c, i) => {
@@ -130,11 +133,11 @@ export default function Chart({ block }: BlockProps) {
         <div className={`ow-gauge-box${half ? " is-half" : ""}`} style={{ width: g.width, height: g.height }}>
           <svg viewBox={`0 0 ${g.width} ${g.height}`} width={g.width} height={g.height} aria-hidden>
             {paint.def ? <defs>{paint.def}</defs> : null}
-            <path d={g.track} fill="none" stroke="var(--surface-2)" strokeWidth={g.lineWidth} strokeLinecap="round" />
+            <path d={g.track} fill="none" stroke="var(--track, var(--line))" strokeWidth={g.lineWidth} strokeLinecap="round" />
             {g.value ? <path d={g.value} fill="none" stroke={paint.stroke} strokeWidth={g.lineWidth} strokeLinecap="round" /> : null}
           </svg>
           {centerV || labelV ? (
-            <div className="ow-gauge-text" aria-hidden style={{ maxWidth: Math.max(0, g.radius * 1.5 - g.lineWidth / 2), fontSize: Math.max(12, Math.min(28, g.radius * 0.38)) }}>
+            <div className="ow-gauge-text" aria-hidden style={{ maxWidth: Math.max(0, g.radius * 1.5 - g.lineWidth / 2), fontSize: Math.max(13, Math.min(32, g.radius * 0.42)) }}>
               {centerV ? <span className="ow-gauge-value">{centerV}</span> : null}
               {labelV ? <span className="ow-gauge-label">{labelV}</span> : null}
             </div>
@@ -153,10 +156,14 @@ export default function Chart({ block }: BlockProps) {
   const cats = [...new Set(pts.map((p) => str(p.x)))];
   const colorOf = (key: string, i: number) => colors[(kind === "pie" || kind === "donut" ? cats.indexOf(key) : series.indexOf(key)) % colors.length] ?? colors[i % colors.length]!;
 
-  const padL = compact ? 2 : 44;
-  const padR = compact ? 2 : 20;
-  const padB = compact ? 3 : 24;
-  const padT = compact ? 3 : 8;
+  // a few bars of one series say their own numbers: each has its value over it, and there is no axis to read across
+  const said = !compact && kind === "bar" && series.length <= 1 && pts.length > 0 && pts.length <= 12 && pts.every((p) => p.y >= 0) && pts.length === cats.length && (xType === "category" || (dayAxis(cats)?.length ?? 99) <= 12) && x.val(block.yMin) === undefined;
+  const slotsN = said ? (xType === "date" ? dayAxis(cats)!.length : cats.length) : 0;
+  const numbered = said && pts.every((p) => fmt(p.y).length * 7.5 <= width / slotsN - 2);
+  const padL = compact ? 2 : numbered ? 0 : 44;
+  const padR = compact ? 2 : numbered ? 0 : 20;
+  const padB = compact ? 3 : 26;
+  const padT = compact ? 3 : numbered ? 26 : 8;
   const w = width;
   const plotW = w - padL - padR;
   const plotH = height - padB - padT;
@@ -174,7 +181,7 @@ export default function Chart({ block }: BlockProps) {
     hole = inner;
     // clockwise from the top (counter-clockwise in right-to-left); a lone slice is a whole ring
     body = donutSlices(totals, rtl).map((sl, i) => (
-      <path key={i} d={slicePath(cx, cy, r, inner, sl.a0, sl.a1)} fillRule="evenodd" fill={colors[i % colors.length]} stroke={compact ? "none" : "var(--surface)"} strokeWidth={2}><title>{`${cats[i]}: ${fmt(totals[i]!)}`}</title></path>
+      <path key={i} d={slicePath(cx, cy, r, inner, sl.a0, sl.a1)} fillRule="evenodd" fill={colors[i % colors.length]} stroke={compact ? "none" : "var(--backing, var(--surface))"} strokeWidth={2}><title>{`${cats[i]}: ${fmt(totals[i]!)}`}</title></path>
     ));
     legend = compact ? [] : cats.map((c, i) => ({ name: c, c: paints[i % paints.length]!.css }));
   } else {
@@ -195,9 +202,9 @@ export default function Chart({ block }: BlockProps) {
     const yMax = typeof x.val(block.yMax) === "number" ? (x.val(block.yMax) as number) : hiData || 1;
     const ty = compact ? [] : ticks(yMin, yMax);
     const lo = compact ? yMin : Math.min(yMin, ty[0] ?? yMin);
-    const hi = compact ? yMax : Math.max(yMax, ty[ty.length - 1] ?? yMax);
+    const hi = compact || numbered ? yMax : Math.max(yMax, ty[ty.length - 1] ?? yMax);
     const ypos = (v: number) => padT + plotH - ((v - lo) / (hi - lo || 1)) * plotH;
-    const grid = ty.map((v) => (
+    const grid = numbered ? [] : ty.map((v) => (
       <g key={v}>
         <line x1={padL} x2={w - padR} y1={ypos(v)} y2={ypos(v)} stroke="var(--line)" />
         <text x={padL - 6} y={ypos(v) + 4} textAnchor="end" className="ow-axis">{fmt(v)}</text>
@@ -209,10 +216,10 @@ export default function Chart({ block }: BlockProps) {
     const slotAt = (i: number) => padL + ((i + 0.5) / slots.length) * plotW;
     // whole days: a label under its own bar or point; else evenly along a number or a time, or under each category
     const xl = compact || !xs.length ? [] : days
-      ? labelled(days.length, Math.min(5, most)).map((i) => ({ label: fmtX(days[i]!), at: kind === "bar" ? slotAt(i) : xpos({ x: days[i]! } as Point) }))
+      ? labelled(days.length, numbered ? days.length : Math.min(5, most)).map((i) => ({ label: fmtX(days[i]!), at: kind === "bar" ? slotAt(i) : xpos({ x: days[i]! } as Point) }))
       : numeric
         ? [0, 0.25, 0.5, 0.75, 1].map((f) => ({ label: fmtX(xType === "date" ? new Date(xlo + f * (xhi - xlo)).toISOString().slice(0, 10) : xlo + f * (xhi - xlo)), at: padL + f * plotW }))
-        : cats.map((c, i) => ({ label: c, at: slotAt(i) })).filter((_, i) => i % Math.ceil(cats.length / Math.max(2, Math.floor(plotW / 56))) === 0);
+        : cats.map((c, i) => ({ label: c, at: slotAt(i) })).filter((_, i) => i % Math.ceil(cats.length / Math.max(2, Math.floor(plotW / 52))) === 0);
     const labels = xl.map((l, i) => <text key={i} x={l.at} y={height - 6} textAnchor="middle" className="ow-axis">{l.label}</text>);
     const names = series.length ? series : [""];
     legend = !compact && (series.length > 1 || (series.length === 1 && series[0] !== "")) ? series.map((s, i) => ({ name: s, c: paints[i % paints.length]!.css })) : [];
@@ -220,7 +227,10 @@ export default function Chart({ block }: BlockProps) {
     if (kind === "bar") {
       const slot = plotW / Math.max(1, slots.length);
       const place = new Map(slots.map((v, i) => [v, i]));
-      const bw = Math.max(2, Math.min(40, slot * 0.7 / (stacked ? 1 : names.length)));
+      const bw = Math.max(2, numbered ? Math.min(72, slot - 10) : Math.min(40, (slot * 0.76) / (stacked ? 1 : names.length)));
+      // among days with today in them, today stands out: the others are its soft ground (only for the app's own colour)
+      const todayAt = numbered && xType === "date" && rawColors[0] === "accent" ? str(evaluate("today()", {}, x.env).value as Json).slice(0, 10) : "";
+      const marked = todayAt !== "" && cats.includes(todayAt);
       const acc = new Map<string, number>();
       marks = pts.map((p, i) => {
         const si = names.indexOf(p.s);
@@ -231,7 +241,8 @@ export default function Chart({ block }: BlockProps) {
         const x0 = stacked ? cx - bw / 2 : cx - (bw * names.length) / 2 + si * bw;
         const y1 = ypos(base + Math.max(p.y, 0));
         const y0 = ypos(base + Math.min(p.y, 0));
-        return <rect key={i} x={x0} y={Math.min(y0, y1)} width={bw - (stacked ? 0 : 1)} height={Math.max(1, Math.abs(y0 - y1))} rx={3} fill={colorOf(p.s, si)}><title>{`${str(p.x)}${p.s ? ` · ${p.s}` : ""}: ${fmt(p.y)}`}</title></rect>;
+        const bar = <rect key={i} x={x0} y={Math.min(y0, y1)} width={bw - (stacked || numbered ? 0 : 2)} height={Math.max(1, Math.abs(y0 - y1))} rx={Math.min(10, bw / 3, Math.abs(y0 - y1) / 2)} fill={marked && str(p.x) !== todayAt ? "var(--accent-soft)" : colorOf(p.s, si)}><title>{`${str(p.x)}${p.s ? ` · ${p.s}` : ""}: ${fmt(p.y)}`}</title></rect>;
+        return numbered ? <g key={i}>{bar}<text x={cx} y={Math.min(y0, y1) - 8} textAnchor="middle" className="ow-bar-value">{fmt(p.y)}</text></g> : bar;
       });
     } else {
       marks = names.map((s, si) => {
@@ -245,8 +256,8 @@ export default function Chart({ block }: BlockProps) {
         return (
           <g key={si}>
             {kind === "area" ? <path d={`${d} L ${xpos(mine[mine.length - 1]!).toFixed(1)} ${ypos(Math.max(lo, 0))} L ${xpos(mine[0]!).toFixed(1)} ${ypos(Math.max(lo, 0))} Z`} fill={grad ? pt.fill : c} opacity={grad ? 1 : 0.18} /> : null}
-            <path d={d} fill="none" stroke={c} strokeWidth={compact ? 1.5 : 2} strokeLinejoin="round" strokeLinecap="round" />
-            {!compact && mine.length <= 40 ? mine.map((p, i) => <circle key={i} cx={xpos(p)} cy={ypos(p.y)} r={3} fill={c}><title>{`${fmtX(p.x)}: ${fmt(p.y)}`}</title></circle>) : null}
+            <path d={d} fill="none" stroke={c} strokeWidth={compact ? 2 : 3} strokeLinejoin="round" strokeLinecap="round" />
+            {!compact && mine.length <= 40 ? mine.map((p, i) => <circle key={i} cx={xpos(p)} cy={ypos(p.y)} r={mine.length <= 14 ? 4.5 : 8} fill={mine.length <= 14 ? c : "transparent"}><title>{`${fmtX(p.x)}: ${fmt(p.y)}`}</title></circle>) : null}
           </g>
         );
       });

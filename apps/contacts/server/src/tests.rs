@@ -301,7 +301,7 @@ async fn sharing_and_the_familys_book() {
     // sam can't write into alex's other-people's book he has no grant on
     assert_eq!(t.req("POST", "/api/contacts", &t.sam, Some(json!({ "book": "u_nobody/x", "name": {} }))).await.0, StatusCode::NOT_FOUND);
     // a new book and removing it
-    let (s, nb) = t.req("POST", "/api/books", &t.alex, Some(json!({ "name": "Work people", "color": "#ff9f0a" }))).await;
+    let (s, nb) = t.req("POST", "/api/books", &t.alex, Some(json!({ "name": "Work people", "color": "#ff9a3d" }))).await;
     assert_eq!((s, nb["id"].as_str()), (StatusCode::OK, Some("alex/work-people")));
     assert_eq!(t.req("DELETE", "/api/books/alex/work-people", &t.alex, None).await.0, StatusCode::OK);
 }

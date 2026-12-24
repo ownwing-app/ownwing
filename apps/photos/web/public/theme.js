@@ -7,7 +7,9 @@
   try {
     var t = localStorage.getItem("ownwing-theme");
     if (t === "light" || t === "dark") root.dataset.theme = t;
-    root.dataset.accent = localStorage.getItem("photos-accent") || "yellow";
+    // pink is Photos' own colour: no attribute
+    var a = localStorage.getItem("photos-accent");
+    if (a && / blue violet orchid coral orange lime green teal steel /.test(" " + a + " ")) root.dataset.accent = a;
     side = localStorage.getItem("ownwing-sidebar");
   } catch (e) {}
   root.dataset.sidebar = side === "open" || side === "closed" ? side : innerWidth >= 1100 ? "open" : "closed";

@@ -14,7 +14,7 @@ struct FolderNameSheet: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            GroupedList {
                 TextField(t("ios.notes.folder.name", "Name"), text: $name).focused($focused).submitLabel(.done).onSubmit(save)
             }
             .notesShell()
@@ -49,7 +49,7 @@ struct MoveSheet: View {
 
     var body: some View {
         NavigationStack {
-            List {
+            GroupedList {
                 row(nil, name: t("ios.notes.no_folder", "No folder"), depth: 0)
                 ForEach(tree(nil, 0), id: \.0.id) { f, depth in row(f.id, name: f.name, depth: depth) }
             }
@@ -71,10 +71,10 @@ struct MoveSheet: View {
             dismiss()
         } label: {
             HStack {
-                SettingLabel(name) { IconChip(id == nil ? "tray.fill" : "folder.fill", color: id == nil ? IconChip.Tone.gray.color : NotesTokens.accent) }
+                SettingLabel(name) { IconChip(id == nil ? "tray" : "folder") }
                     .padding(.leading, CGFloat(depth) * 18)
                 Spacer()
-                if note.folder == id { Image(systemName: "checkmark").font(.body.weight(.semibold)).foregroundStyle(NotesTokens.primary) }
+                if note.folder == id { Image(systemName: "checkmark").font(.body.weight(.bold)).foregroundStyle(ModuleStyle.notes.text) }
             }
             .contentShape(Rectangle())
         }
@@ -96,11 +96,11 @@ struct NotesShareSheet: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            GroupedList {
                 if let s = shares.value {
                     Section {
                         if grants.isEmpty {
-                            Text(t("ios.notes.share.only_you", "Only you can see this.")).foregroundStyle(NotesTokens.ink3)
+                            Text(t("ios.notes.share.only_you", "Only you can see this.")).foregroundStyle(Palette.label2)
                         }
                         ForEach(Array(grants.enumerated()), id: \.element.grantee) { i, g in
                             HStack(spacing: 14) {
@@ -117,22 +117,20 @@ struct NotesShareSheet: View {
                                         Text(grants[i].role == .editor ? t("ios.notes.share.editor", "Can edit") : t("ios.notes.share.viewer", "Can view"))
                                         Image(systemName: "chevron.up.chevron.down").font(.caption2.weight(.semibold))
                                     }
-                                    .foregroundStyle(NotesTokens.ink2)
+                                    .foregroundStyle(Brand.ink2)
                                 }
                             }
                             .swipeActions { Button(role: .destructive) { grants.remove(at: i) } label: { Label(t("ios.notes.share.remove", "Remove"), systemImage: "minus.circle") } }
                         }
-                    } header: {
-                        Text(t("ios.notes.share.with", "Shared with"))
-                    } footer: {
+                    } header: { SectionHead(t("ios.notes.share.with", "Shared with")) } footer: {
                         Text(kind == .folder ? t("ios.notes.share.folder_note", "Everything in the folder is shared the same way.") : t("ios.notes.share.note_note", "Editors see each other's changes live."))
                     }
                     let others = s.people.filter { p in !grants.contains { $0.grantee.sub == p.sub } }
                     if !others.isEmpty || !grants.contains(where: { $0.grantee.kind == .family }) {
-                    Section(t("ios.notes.share.add", "Add")) {
+                    Section(head: t("ios.notes.share.add", "Add")) {
                         if !grants.contains(where: { $0.grantee.kind == .family }) {
                             Button { grants.append(NotesGrant(grantee: .family, role: .viewer)) } label: {
-                                SettingLabel(t("ios.notes.share.family", "Everyone in the family")) { IconChip("house.fill", color: NotesTokens.accent) }
+                                SettingLabel(t("ios.notes.share.family", "Everyone in the family")) { IconChip("house") }
                                     .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
@@ -140,10 +138,10 @@ struct NotesShareSheet: View {
                         ForEach(others) { p in
                             Button { grants.append(NotesGrant(grantee: NotesGrantee(kind: .person, sub: p.sub), role: .viewer)) } label: {
                                 HStack(spacing: 14) {
-                                    OwnWingAvatar(name: p.name, seed: p.sub, size: 29)
-                                    Text(p.name).foregroundStyle(NotesTokens.ink)
+                                    OwnWingAvatar(name: p.name, size: IconChip.size)
+                                    Text(p.name).foregroundStyle(Palette.label)
                                     Spacer(minLength: 8)
-                                    Image(systemName: "plus.circle.fill").foregroundStyle(NotesTokens.accentText)
+                                    Image(systemName: "plus.circle.fill").foregroundStyle(ModuleStyle.notes.text)
                                 }
                                 .contentShape(Rectangle())
                             }
@@ -152,7 +150,7 @@ struct NotesShareSheet: View {
                     }
                     }
                 } else if let e = shares.error {
-                    Text(e.localizedDescription).foregroundStyle(NotesTokens.danger)
+                    Text(e.localizedDescription).foregroundStyle(Palette.danger)
                 } else {
                     ProgressView()
                 }
@@ -181,11 +179,11 @@ struct NotesShareSheet: View {
     @ViewBuilder func who(_ g: NotesGrantee, _ people: [NotesPerson]) -> some View {
         HStack(spacing: 14) {
             if g.kind == .family {
-                IconChip("house.fill", color: NotesTokens.accent)
+                IconChip("house")
             } else {
-                OwnWingAvatar(name: name(g, people), seed: g.sub, size: 29)
+                OwnWingAvatar(name: name(g, people), size: IconChip.size)
             }
-            Text(name(g, people)).foregroundStyle(NotesTokens.ink).lineLimit(2)
+            Text(name(g, people)).foregroundStyle(Palette.label).lineLimit(2)
         }
     }
 
@@ -215,13 +213,13 @@ struct VersionsSheet: View {
 
     var body: some View {
         NavigationStack {
-            List {
+            GroupedList {
                 ForEach(versions.value ?? []) { v in
                     NavigationLink(value: v) {
                         VStack(alignment: .leading, spacing: 3) {
-                            Text(NotesFormat.long(v.created)).font(.body.weight(.medium)).foregroundStyle(NotesTokens.ink)
+                            Text(NotesFormat.long(v.created)).font(.callout.weight(.semibold)).foregroundStyle(Palette.label)
                             Text([v.by?.name, t("ios.notes.versions.words", "{n, plural, one {# word} other {# words}}", ["n": v.words])].compactMap { $0 }.joined(separator: " · "))
-                                .font(.subheadline).foregroundStyle(NotesTokens.ink3)
+                                .font(.subheadline).foregroundStyle(Palette.label2)
                         }
                         .padding(.vertical, 4)
                     }
@@ -229,9 +227,9 @@ struct VersionsSheet: View {
             }
             .overlay {
                 if let e = versions.error {
-                    ContentUnavailableView(t("ios.notes.down", "Notes isn't answering"), systemImage: "exclamationmark.icloud", description: Text(e.localizedDescription))
+                    MessageView(.owenSleep, title: t("ios.notes.down", "Notes isn't answering"), message: e.localizedDescription)
                 } else if versions.value?.isEmpty == true {
-                    ContentUnavailableView(t("ios.notes.versions.none", "No earlier versions yet"), systemImage: "clock.arrow.circlepath", description: Text(t("ios.notes.versions.none_text", "Versions are kept as the note changes.")))
+                    MessageView(.owen, title: t("ios.notes.versions.none", "No earlier versions yet"), message: t("ios.notes.versions.none_text", "Versions are kept as the note changes."))
                 }
             }
             .notesShell()
@@ -248,11 +246,8 @@ struct VersionsSheet: View {
                     Task { try? await model.api.saveVersion(noteID); await load() }
                 } label: {
                     Label(t("ios.notes.versions.keep", "Keep this version"), systemImage: "bookmark")
-                        .font(.body.weight(.semibold)).frame(maxWidth: .infinity).frame(height: 50)
-                        .foregroundStyle(NotesTokens.primaryInk)
-                        .background(NotesTokens.primary, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.primary)
                 .padding(.horizontal, 16).padding(.vertical, 8)
             }
         }
@@ -280,7 +275,7 @@ struct VersionPreview: View {
                 ForEach(Array(blocks.enumerated()), id: \.offset) { _, b in
                     if b.kind.hasRuns || b.kind == .code {
                         Text(b.kind == .code ? AttributedString(b.text ?? "") : BlockRow.attributed(b.runs ?? []))
-                            .font(b.kind == .heading ? .title2.weight(.bold) : .body)
+                            .font(b.kind == .heading ? .display(.title) : .body)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     } else if b.kind == .divider {
                         Divider()
@@ -289,13 +284,13 @@ struct VersionPreview: View {
                     } else if b.kind == .table {
                         TableBlock(rows: b.rows ?? [])
                     } else {
-                        Text(b.plainText).foregroundStyle(NotesTokens.ink2)
+                        Text(b.plainText).foregroundStyle(Brand.ink2)
                     }
                 }
             }
             .padding(20)
         }
-        .background(NotesTokens.card)
+        .background(Palette.bg)
         .navigationTitle(NotesFormat.long(version.created))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

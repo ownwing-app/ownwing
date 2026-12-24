@@ -60,7 +60,7 @@ it on with the rest of `ui` in `/api/apps`.
 |---|---|---|
 | `version` | `1` | the spec's major version. A renderer that knows a lower one shows "Update the app to open this" (§ 13) |
 | `title`, `subtitle` | text | the navigation title (and a line under it on platforms that have one) |
-| `largeTitle` | bool, default false | iOS large title; Android a large top app bar; web a 34 px page title |
+| `largeTitle` | bool, default false | iOS large title; Android a large top app bar; web a 40 px page title (32 on a phone) |
 | `toolbar` | toolbar items | the navigation bar's buttons (§ 4.7) |
 | `state` | map | the screen's variables and their first values (§ 7) |
 | `data` | map of sources | what the screen reads from the extension (§ 6) |
@@ -190,14 +190,21 @@ It turns with the device (the app's orientations): lay it out with `env.orientat
 
   | Token | Web (CSS variable) | iPhone (OwnWingUI `Palette` / system) | Android (MaterialTheme) |
   |---|---|---|---|
-  | `accent`, `accentSoft` | `--accent`, `--accent-soft` | the extension's colour (`launcher.color`), its 15 % tint | `primary`, `primaryContainer` (from the extension's colour) |
-  | `ink`, `ink2`, `ink3` | `--ink`, `--ink-2`, `--ink-3` | `.primary`, `.secondary`, `.tertiary` label | `onSurface`, `onSurfaceVariant`, `outline` |
-  | `canvas`, `surface`, `surface2`, `surface3` | `--canvas`, `--surface`, `--surface-2`, `--surface-3` | grouped background, `secondarySystemGroupedBackground`, `tertiarySystemFill`, `secondarySystemFill` | `surface`, `surfaceContainer`, `surfaceContainerHigh`, `surfaceContainerHighest` |
-  | `line`, `lineStrong` | `--line`, `--line-strong` | `separator`, `opaqueSeparator` | `outlineVariant`, `outline` |
-  | `primary`, `primaryInk` | `--primary`, `--primary-ink` | `label`, `systemBackground` | `onSurface`, `surface` |
-  | `danger`, `success`, `warning` | `--danger`, the green and orange states | `.red`, `.green`, `.orange` | `error`, a green, an orange (light/dark pairs of Apple's) |
-  | `red` `orange` `yellow` `green` `mint` `teal` `cyan` `blue` `indigo` `purple` `pink` `brown` `gray` | Apple's system colours, light and dark values | `Color.red` … (`.gray` is `systemGray`) | the same sRGB values as Apple's, light and dark |
+  | `accent`, `accentSoft` | `--accent` (words: `--accent-text`), `--accent-soft` | `look.style`: `paint` (words: `text`), `soft`, of the extension's colour (`launcher.color`) | `room.paint` (words: `primary`), `primaryContainer` |
+  | `ink`, `ink2`, `ink3` | `--ink`, `--ink-2`, `--ink-3` | `Brand.ink`, `.ink2`, `.ink3` | `onSurface`, `onSurfaceVariant`, `outline` |
+  | `canvas`, `surface`, `surface2`, `surface3` | the sheet, `--ground`, `--well`, `--well` | `Palette.bg`, `.card`, `.card2`, `.card2` | `surface`, `surfaceContainer`, `surfaceContainerHigh`, `surfaceContainerHighest` |
+  | `line`, `lineStrong` | `--line`, `--line-strong` | `Palette.separator`, `.label3` | `outlineVariant`, `outline` |
+  | `primary`, `primaryInk` | `--ink`, `--on-ink` | `Brand.ink`, `Brand.onInk` | `onSurface`, `surface` |
+  | `danger`, `success`, `warning` | `--danger`, `--success`, `--ink` on `--gold-soft` | `Palette.danger`, `.success`, `.warning` | `error`, `success`, `warning` |
+  | `red` `orange` `yellow` `green` `mint` `teal` `cyan` `blue` `indigo` `purple` `pink` `brown` `gray` | the brand's colours (below) | the same | the same |
   | `clear` | transparent | `.clear` | `Color.Transparent` |
+
+  **The named colours** are the brand's, one table on every system: `red` #FF6152, `orange` #FF9A3D, `yellow` #FFC83D,
+  `green` #2DBE8D, `mint` #A3D43B, `teal` #17B8C4, `cyan` #36A9FF, `blue` #3B6CFF, `indigo` #323B78, `purple` #9A7BFF, `pink` #FF7FA8,
+  `brown` #D9A066, `gray` #8FA9CC. Each renderer works out its shades with the brand's one rule (`app()` in
+  `docs/brand/system/tokens.mjs`): as a **fill** (a chart mark, an event, a shape, a background) a named colour is its `paint`; as
+  **words or a thin icon** its `text` (4.5:1 on every ground); under an icon its `soft`. The accent follows the same rule.
+  Red and green here are hues; a state is `danger`, `success` or `warning`.
 
   A hex colour is drawn as given in both appearances; prefer tokens.
 - **Fills** (`fill`, revision 2): where a property takes a *fill*, it takes a colour (above) or a
@@ -275,19 +282,20 @@ It turns with the device (the app's orientations): lay it out with `env.orientat
 
   | Style | iOS | Android (Material 3) | Web size / weight (OwnWing's type, `ownwing-design` brand.md § 4) |
   |---|---|---|---|
-  | `largeTitle` | `.largeTitle` | `displaySmall` | 34 / 650 |
-  | `title` | `.title` | `headlineMedium` | 28 / 650 |
-  | `title2` | `.title2` | `headlineSmall` | 24 / 650 |
-  | `title3` | `.title3` | `titleLarge` | 20 / 640 |
-  | `headline` | `.headline` | `titleMedium` (semibold) | 16 / 600 |
+  | `largeTitle` | `.largeTitle` | `displaySmall` | Gabarito 40 / 800 |
+  | `title` | `.title` | `headlineMedium` | Gabarito 28 / 800 |
+  | `title2` | `.title2` | `headlineSmall` | Gabarito 24 / 800 |
+  | `title3` | `.title3` | `titleLarge` | Gabarito 20 / 800 |
+  | `headline` | `.headline` | `titleMedium` (semibold) | Gabarito 17 / 800 |
   | `body` (default) | `.body` | `bodyLarge` | 15 / 400, line height 1.5 |
-  | `callout` | `.callout` | `bodyMedium` | 15.5 / 400 |
-  | `subheadline` | `.subheadline` | `bodyMedium` | 14.5 / 400 |
-  | `footnote` | `.footnote` | `bodySmall` | 13 / 400 |
-  | `caption` | `.caption` | `labelMedium` | 12.5 / 400 |
-  | `caption2` | `.caption2` | `labelSmall` | 11.5 / 400 |
+  | `callout` | `.callout` | `bodyMedium` | 16 / 400 |
+  | `subheadline` | `.subheadline` | `bodyMedium` | 15 / 400 |
+  | `footnote` | `.footnote` | `bodySmall` | 14 / 400 |
+  | `caption` | `.caption` | `labelMedium` | 13 / 400 |
+  | `caption2` | `.caption2` | `labelSmall` | 13 / 400 |
 
-  Fonts are the platform's: SF Pro, Roboto (or the device's), Geist on the web (`--font`).
+  Titles are in Gabarito on every system; what is read is in the system's own face: SF Pro on the iPhone, Google Sans Flex on
+  Android, Geist on the web (`--font`, `--display`).
 - **Icons** (`icon`): a name from `icons.json` (113: `add`, `trash`, `calendar`, `chevronEnd`, …),
   drawn as the SF Symbol on the iPhone and the Material Symbol (Rounded) on Android and the web.
   `chevronStart`/`chevronEnd`/`arrowStart`/`arrowEnd` mirror in right-to-left. An unknown name
@@ -360,7 +368,7 @@ section, `absolute`): one item = one child. Its `as`/`indexAs` names are readabl
 | Block | Properties (default) | SwiftUI | Compose | Web |
 |---|---|---|---|---|
 | `list` | `children` (`section`s, `row`s, `repeat`s), `style` (`insetGrouped`; `grouped`, `plain`), `onRefresh` (pull to refresh), `onEnd` (near the last row: load more) | `List` + `.listStyle(.insetGrouped)`, `.refreshable`, `.onAppear` of the last row | `LazyColumn` of cards in grouped sections, `PullToRefreshBox` | the grouped rows of OwnWing (`apps/auth/web/src/styles.css`). On every client: a list inside a `scroll` with other blocks is drawn in the page's flow and stands on its container's edges, with no margin of its own (the page gives the margin); a page that mixes a list with other blocks puts them all in one `scroll` |
-| `settings` | `children` (`section`s), `onRefresh` | a `list` in Apple Settings' structure: rows' `icon` drawn as 29 pt icon chips (white glyph on `iconColor`) | same, chips | same, chips (`ownwing-design` § A settings screen) |
+| `settings` | `children` (`section`s), `onRefresh` | a `list` in Settings' structure: rows' `icon` drawn as icon chips (the glyph on its colour's soft ground) | same, chips | same, chips (`ownwing-design` § A settings screen) |
 | `section` | `header`, `footer`, `children` | `Section(header:footer:)` | a titled group card + footer text | group title, card, footer |
 | `row` | `title`, `subtitle`, `value` (trailing, `ink3`), `icon` + `iconColor` (`accent`), `image` (a leading thumbnail), `badge`, `accessory` (`none`; `chevron`, `check`, `info`), `role` (`destructive`: red title, and a red icon unless `iconColor` says otherwise), `content` (a block replacing title/subtitle), `trailing` (a block replacing value), `swipe`, `leadingSwipe` (`[{label, icon, role, tint, action}]`), `leading` (revision 3: a block replacing `icon`/`image`, § 4.12.5) | a `List` row, `.swipeActions(edge:)`, `.contextMenu`; in a list drawn in the page's own scroll, where SwiftUI has no swipe, the actions in a `…` menu | `ListItem`, `SwipeToDismissBox` with revealed actions | a row button; swipe on touch, the actions in a `…` menu otherwise |
 | `detail` | `title`, `subtitle`, `image` or `icon` (+ `iconColor`), `fields` (`[{label, value, copyable, onTap, if}]`), `children` | header + `LabeledContent` rows in a `List` | header + `ListItem(headline=label, trailing=value)` | header + label/value rows |
@@ -370,7 +378,7 @@ section, `absolute`): one item = one child. Its `as`/`indexAs` names are readabl
 | `menuButton` | `label`*, `items`* (menu items), `icon`, `iconOnly`, `style` | `Menu` | `DropdownMenu` | a popover menu |
 | `tabs` | `tabs`* (2–5 `{id, label, icon, body, badge}`; from revision 3 up to 12: the phones show the first four and a "More" tab listing the rest, iOS's own More list, an Android bottom sheet; the web's sidebar shows all), `bind` (the selected id; default the first) | `TabView` | `NavigationBar`; a `NavigationRail` on the start side when the window is wider than tall and under 480 dp tall (a phone on its side) | the first page's `tabs` are the app shell's places (`ownwing-design` `references/app-shell.md`): the sidebar from 768 wide (open 248, a 56 rail closed, the person's choice), the phone's floating tab bar below 768 and its More sheet; the page under them is a centred column; a place with id `settings` is also the avatar menu's Settings. Any other `tabs` block draws its own list |
 | `segmented` | `bind`*, `options`*, `onChange` | `Picker(.segmented)` | `SingleChoiceSegmentedButtonRow` | segmented pill |
-| `chart` | `kind`* (`line`, `bar`, `area`, `pie`; revision 3: `donut`, `gauge`, § 4.12.4), `compact` (revision 3: no axes, legend, grid or padding), `data`* (a list), `x`, `y`* (expressions on `item`), `series` (an expression grouping points; one colour each), `xType` (`category`; `date`, `number`), `yFormat` (`formatNumber`'s options for the axis and values), `stacked`, `colors` (default: `accent`, then `blue`, `orange`, `green`, `purple`, `pink`, `teal`, `yellow`, `indigo`, `brown`, `mint`, `gray`), `legend`, `yMin`, `yMax`, `height` (220) | Swift Charts | drawn on `Canvas` | SVG |
+| `chart` | `kind`* (`line`, `bar`, `area`, `pie`; revision 3: `donut`, `gauge`, § 4.12.4), `compact` (revision 3: no axes, legend, grid or padding), `data`* (a list), `x`, `y`* (expressions on `item`), `series` (an expression grouping points; one colour each), `xType` (`category`; `date`, `number`), `yFormat` (`formatNumber`'s options for the axis and values), `stacked`, `colors` (default: `accent`, then `cyan`, `yellow`, `green`, `pink`, `teal`, `orange`, `purple`, `brown`, `mint`, `gray`, without the one the accent already is), `legend`, `yMin`, `yMax`, `height` (220) | Swift Charts | drawn on `Canvas` | SVG |
 | `map` | `pins` (a list), `lat`, `lon`, `title`, `color` (expressions on `item`), `center {lat, lon}`, `zoom` (0–20), `onPin` (`event.item`), `height` | MapKit with the install's basemap | MapLibre | MapLibre GL |
 | `media` | `kind`* (`image`, `video`, `audio`, `file`), `src`*, `poster`, `title`, `alt`, `autoplay` (false; always muted), `loop`, `controls` (true) | `AsyncImage` / `VideoPlayer` / QuickLook | `ImageBitmap` / `VideoView` + `MediaPlayer` / an intent | `<img>`/`<video>`/`<audio>`/a new tab |
 | `empty` | `title`*, `icon`, `message`, `button {label, action}` | `ContentUnavailableView` | a centred column | the shell's empty state |

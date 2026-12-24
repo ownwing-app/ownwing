@@ -187,7 +187,7 @@ struct KeepPasscodeSheet: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            GroupedList {
                 Section {
                     SecureField(t("ios.settings.ownwing_passcode", "OwnWing passcode"), text: $passcode).textContentType(.password).submitLabel(.done).onSubmit(save)
                 } footer: {

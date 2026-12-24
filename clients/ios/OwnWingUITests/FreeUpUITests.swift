@@ -8,6 +8,7 @@ final class FreeUpUITests: XCTestCase {
     func launch(_ route: String) {
         continueAfterFailure = false
         app = XCUIApplication()
+        app.launchEnvironment["OWNWING_DEV_STILL"] = "1"
         app.launchEnvironment["OWNWING_DEV_BACKUP_DEMO"] = "1"
         app.launchEnvironment["OWNWING_DEV_OPEN"] = "photos"
         app.launchEnvironment["OWNWING_DEV_ROUTE"] = route

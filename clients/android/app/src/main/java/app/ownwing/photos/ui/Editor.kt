@@ -1,19 +1,5 @@
 package app.ownwing.photos.ui
 
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
-import androidx.compose.material3.HorizontalFloatingToolbar
-import androidx.compose.material3.LoadingIndicator
-import androidx.compose.material3.ToggleButton
-import androidx.compose.material3.ToggleButtonDefaults
-import app.ownwing.core.ModuleID
-import app.ownwing.ui.OwnWingSwitch
-import app.ownwing.ui.OwnWingTheme
-import app.ownwing.ui.SystemBarIcons
 import android.graphics.Bitmap
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
@@ -23,11 +9,13 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -38,22 +26,22 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LoadingIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.ToggleButton
+import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -68,22 +56,28 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import app.ownwing.core.ModuleID
 import app.ownwing.core.t
 import app.ownwing.photos.PhotoEdit
-import app.ownwing.photos.PhotosAPI
 import app.ownwing.photos.edit
 import app.ownwing.photos.previewEdit
 import app.ownwing.photos.revertEdit
 import app.ownwing.photos.saveEdit
+import app.ownwing.ui.AlertDialog
+import app.ownwing.ui.Button
+import app.ownwing.ui.FilterChip
+import app.ownwing.ui.OwnWingSwitch
+import app.ownwing.ui.OwnWingTheme
+import app.ownwing.ui.SystemBarIcons
+import app.ownwing.ui.inkToggleColors
+import app.ownwing.ui.roomToolbarColors
 import app.ownwing.ui.symbols.Sym
+import kotlin.math.abs
+import kotlin.math.hypot
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
-import kotlin.math.abs
-import kotlin.math.hypot
 
 private enum class EditMode { ADJUST, FILTERS, CROP }
 
@@ -209,7 +203,7 @@ private fun EditorBody(model: PhotosModel, id: Long, close: () -> Unit, previewB
     }
 
     BackHandler { if (dirty) confirmCancel = true else close() }
-    SystemBarIcons(darkIcons = false)
+    SystemBarIcons(darkStatus = false)
 
     Column(Modifier.fillMaxSize().background(p.surfaceContainerLowest).safeDrawingPadding()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -315,11 +309,11 @@ private fun EditorBody(model: PhotosModel, id: Long, close: () -> Unit, previewB
                 }
             }
             Box(Modifier.fillMaxWidth().padding(bottom = 12.dp), contentAlignment = Alignment.Center) {
-                HorizontalFloatingToolbar(expanded = true) {
+                HorizontalFloatingToolbar(expanded = true, colors = roomToolbarColors()) {
                     for (m in EditMode.entries) {
                         val label = when (m) { EditMode.ADJUST -> t("android.photos.adjust", "Adjust"); EditMode.FILTERS -> t("android.photos.filters", "Filters"); EditMode.CROP -> t("android.photos.crop", "Crop") }
                         val icon = when (m) { EditMode.ADJUST -> Sym.Tune; EditMode.FILTERS -> Sym.AutoAwesome; EditMode.CROP -> Sym.Crop }
-                        ToggleButton(checked = mode == m, onCheckedChange = { mode = m }) {
+                        ToggleButton(checked = mode == m, onCheckedChange = { mode = m }, colors = inkToggleColors()) {
                             Icon(icon, null, Modifier.size(ToggleButtonDefaults.IconSize))
                             Spacer(Modifier.size(ToggleButtonDefaults.IconSpacing))
                             Text(label, maxLines = 1)
@@ -357,7 +351,6 @@ private fun Chip(label: String, selected: Boolean, dot: Boolean = false, onClick
     val p = MaterialTheme.colorScheme
     FilterChip(
         selected, onClick, label = { Text(label) },
-        leadingIcon = if (selected) ({ Icon(Sym.Check, null, Modifier.size(FilterChipDefaults.IconSize)) }) else null,
         trailingIcon = if (dot && !selected) ({ Box(Modifier.size(6.dp).clip(CircleShape).background(p.primary)) }) else null,
     )
 }

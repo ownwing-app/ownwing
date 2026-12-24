@@ -1,6 +1,6 @@
 package app.ownwing.app
 
-import app.ownwing.ui.CookieAvatar
+import app.ownwing.ui.Avatar
 import app.ownwing.ui.OwnWingRow
 import app.ownwing.ui.OwnWingGroup
 import androidx.compose.material3.MaterialTheme
@@ -15,7 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
+import app.ownwing.ui.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -110,7 +110,7 @@ fun PeoplePage(app: AppModel, nav: Nav) {
         OwnWingGroup(footer = t("android.people.footer", "Tap someone for their apps and roles, a new sign-in link, or to remove them. Everything you change asks for a fingerprint.")) {
             data.people.forEach { p ->
                 val status = when (p.status) { "invited" -> t("android.people.invited", "Invited"); "suspended" -> t("android.people.paused", "Paused"); else -> kindName(p.kind) }
-                OwnWingRow(p.name, value = status, icon = { Avatar(p.name, p.sub, 40.dp) }, onClick = { nav.push(Screen.Settings(SettingsPage.PersonSheet(p.sub))) })
+                OwnWingRow(p.name, value = status, icon = { Avatar(p.name, 40.dp) }, onClick = { nav.push(Screen.Settings(SettingsPage.PersonSheet(p.sub))) })
             }
             OwnWingRow(t("android.people.add", "Add Person"), titleColor = MaterialTheme.colorScheme.primary, onClick = { adding = true })
             OwnWingRow(t("android.people.audit", "Everything that happened"), onClick = { nav.push(Screen.Settings(SettingsPage.Audit(null))) })
@@ -190,7 +190,7 @@ fun PersonSheetPage(app: AppModel, nav: Nav, sub: String) {
         fun change(block: suspend (String?) -> Unit) = app.attempt(scope, { error = it }) { app.confirmed(reason) { tok -> block(tok) }; reload() }
         error?.let { ErrorBanner(it, Modifier.padding(bottom = 12.dp)) }
         Column(Modifier.fillMaxWidth().padding(bottom = 16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            CookieAvatar(p.name, p.sub, 96.dp)
+            Avatar(p.name, 96.dp)
             Text(p.name, color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.headlineSmallEmphasized, modifier = Modifier.padding(top = 8.dp))
             Text("@${p.username}", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge)
         }

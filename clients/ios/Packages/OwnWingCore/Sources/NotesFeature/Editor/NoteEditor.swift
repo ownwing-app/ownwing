@@ -26,7 +26,8 @@ struct NoteEditorScreen: View {
                 ProgressView()
             }
         }
-        .background(NotesTokens.card)
+        .background(Palette.bg)
+        .hidesRoomBar()
         .navigationBarTitleDisplayMode(.inline)
         .task {
             if editor == nil {
@@ -47,7 +48,7 @@ struct NoteEditorScreen: View {
         case .loading:
             ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
         case .failed(let message):
-            ContentUnavailableView(t("ios.notes.cant_open", "Can't open this note"), systemImage: "exclamationmark.icloud", description: Text(message))
+            Moment(.owenSleep, title: t("ios.notes.cant_open", "Can't open this note"), message: message, floor: 0.52, height: 200)
         case .locked(let message):
             LockedNoteView(message: message) { Task { await editor.unlock() } }
         case .ready:
@@ -111,11 +112,13 @@ struct NoteEditorScreen: View {
     func readyToolbar(_ editor: NoteEditorModel) -> some ToolbarContent {
             ToolbarItem(placement: .principal) {
                 let title = NotesRules.title(editor.blocks)
-                Text(title.isEmpty ? t("ios.notes.untitled", "New note") : title).font(.headline).lineLimit(1)
+                Text(title.isEmpty ? t("ios.notes.untitled", "New note") : title).typeface(.heading).lineLimit(1)
             }
-            ToolbarItemGroup(placement: .topBarTrailing) {
-                if !editor.peers.isEmpty { PeersView(peers: editor.peers) }
-                menu(editor)
+            RoomTool {
+                HStack(spacing: 14) {
+                    if !editor.peers.isEmpty { PeersView(peers: editor.peers) }
+                    menu(editor)
+                }
             }
             if editor.canEdit {
                 ToolbarItemGroup(placement: .keyboard) {
@@ -134,7 +137,7 @@ struct NoteEditorScreen: View {
             return editor.summary.map { NotesFormat.long($0.updated) }
         }()
         if let text {
-            Text(text).font(.caption).foregroundStyle(NotesTokens.ink3).frame(maxWidth: .infinity)
+            Text(text).font(.caption).foregroundStyle(Palette.label2).frame(maxWidth: .infinity)
         }
     }
 
@@ -177,7 +180,7 @@ struct NoteEditorScreen: View {
                 }
             }
         } label: {
-            Image(systemName: "ellipsis")
+            Image(systemName: "ellipsis").frame(minWidth: 30, minHeight: 44)
         }
         .accessibilityLabel(t("ios.notes.more", "More"))
     }
@@ -252,19 +255,19 @@ struct BlockRow: View {
     @ViewBuilder var marker: some View {
         switch b.kind {
         case .bullet:
-            Text("•").font(font).foregroundStyle(NotesTokens.accentText)
+            Text("•").font(font).foregroundStyle(ModuleStyle.notes.text)
         case .ordered:
-            Text("\(number).").font(font).monospacedDigit().foregroundStyle(NotesTokens.ink2)
+            Text("\(number).").font(font).monospacedDigit().foregroundStyle(Brand.ink2)
         case .check:
             Button { editor.toggleCheck(item.id) } label: {
                 Image(systemName: b.checked == true ? "checkmark.circle.fill" : "circle")
                     .font(.title3)
-                    .foregroundStyle(b.checked == true ? NotesTokens.accentText : NotesTokens.ink3)
+                    .foregroundStyle(b.checked == true ? ModuleStyle.notes.text : Palette.label2)
             }
             .buttonStyle(.plain)
             .accessibilityLabel(b.checked == true ? t("ios.notes.check.done", "Done") : t("ios.notes.check.todo", "Not done"))
         case .quote:
-            RoundedRectangle(cornerRadius: 2).fill(NotesTokens.accent).frame(width: 4, height: 22)
+            RoundedRectangle(cornerRadius: 2).fill(ModuleStyle.notes.paint).frame(width: 4, height: 22)
         default:
             EmptyView()
         }
@@ -273,23 +276,23 @@ struct BlockRow: View {
     @ViewBuilder var blockContent: some View {
         switch b.kind {
         case .divider:
-            Rectangle().fill(Palette.line).frame(maxWidth: .infinity).frame(height: 1).padding(.vertical, 12)
+            Rectangle().fill(Palette.separator).frame(maxWidth: .infinity).frame(height: 1).padding(.vertical, 12)
         case .image:
-            RemoteImage(b.attachment.flatMap { model.attachmentURL($0) }, headers: model.headers, maxPixel: 1400, contentMode: .fit, placeholder: NotesTokens.card2)
+            RemoteImage(b.attachment.flatMap { model.attachmentURL($0) }, headers: model.headers, maxPixel: 1400, contentMode: .fit, placeholder: Palette.card2)
                 .frame(maxWidth: .infinity, minHeight: 120, maxHeight: 420)
-                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: 12))
                 .accessibilityLabel(b.name ?? t("ios.notes.picture", "Picture"))
         case .file:
             HStack(spacing: 10) {
-                Image(systemName: "doc.fill").font(.title2).foregroundStyle(NotesTokens.accentText)
+                Image(systemName: "doc.fill").font(.title2).foregroundStyle(ModuleStyle.notes.text)
                 VStack(alignment: .leading) {
                     Text(b.name ?? t("ios.notes.file", "File")).font(.subheadline.weight(.medium)).lineLimit(1)
-                    if let s = b.size { Text(NotesFormat.bytes(s)).font(.caption).foregroundStyle(NotesTokens.ink2) }
+                    if let s = b.size { Text(NotesFormat.bytes(s)).font(.caption).foregroundStyle(Brand.ink2) }
                 }
                 Spacer()
             }
             .padding(12)
-            .background(NotesTokens.card2, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .background(Palette.card2, in: RoundedRectangle(cornerRadius: 12))
         case .table:
             TableBlock(rows: b.rows ?? [])
         case .code:
@@ -298,7 +301,7 @@ struct BlockRow: View {
                 .focused(focus, equals: item.id)
                 .disabled(!editor.canEdit)
                 .padding(12)
-                .background(NotesTokens.card2, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .background(Palette.card2, in: RoundedRectangle(cornerRadius: 10))
         default:
             textContent
         }
@@ -322,7 +325,7 @@ struct BlockRow: View {
             Text(Self.attributed(runs))
                 .font(font)
                 .strikethrough(b.kind == .check && b.checked == true)
-                .foregroundStyle(b.kind == .quote ? NotesTokens.ink2 : NotesTokens.ink)
+                .foregroundStyle(b.kind == .quote ? Brand.ink2 : Palette.label)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(Rectangle())
                 .onTapGesture { if editor.canEdit { editor.editing = item.id } }
@@ -330,18 +333,18 @@ struct BlockRow: View {
     }
 
     func textColor(_ runs: [NotesRun]) -> Color {
-        if b.kind == .check && b.checked == true { return NotesTokens.ink2 }
-        if let c = runs.first?.color, runs.allSatisfy({ $0.color == c }), let col = NotesTokens.color(c) { return col }
-        return b.kind == .quote ? NotesTokens.ink2 : NotesTokens.ink
+        if b.kind == .check && b.checked == true { return Brand.ink2 }
+        if let c = runs.first?.color, runs.allSatisfy({ $0.color == c }), let col = NotesColors.color(c) { return col }
+        return b.kind == .quote ? Brand.ink2 : Palette.label
     }
 
     var font: Font {
         switch b.kind {
         case .heading:
             switch b.level ?? 1 {
-            case 1: .title.weight(.bold)
-            case 2: .title2.weight(.bold)
-            default: .title3.weight(.semibold)
+            case 1: .display(.number(30))
+            case 2: .display(.title)
+            default: .display(.heading)
             }
         case .quote: .body.italic()
         default: .body
@@ -359,7 +362,7 @@ struct BlockRow: View {
             if r.bold || r.italic || r.code { a.font = f }
             if r.underline { a.underlineStyle = .single }
             if r.strike { a.strikethroughStyle = .single }
-            if let c = NotesTokens.color(r.color) { a.foregroundColor = c }
+            if let c = NotesColors.color(r.color) { a.foregroundColor = c }
             if let l = r.link, let u = URL(string: l) { a.link = u; a.underlineStyle = .single }
             out += a
         }
@@ -379,8 +382,8 @@ struct TableBlock: View {
                             Text(cell).font(r == 0 ? .subheadline.weight(.semibold) : .subheadline)
                                 .padding(.horizontal, 10).padding(.vertical, 8)
                                 .frame(minWidth: 80, alignment: .leading)
-                                .background(r == 0 ? NotesTokens.card2 : .clear)
-                                .overlay(Rectangle().stroke(Palette.line, lineWidth: 0.5))
+                                .background(r == 0 ? Palette.card2 : .clear)
+                                .overlay(Rectangle().stroke(Palette.separator, lineWidth: 0.5))
                         }
                     }
                 }
@@ -421,7 +424,7 @@ struct FormatBar: View {
         mark(.strike, "strikethrough", t("ios.notes.strike", "Strikethrough"), runs)
         Menu {
             Button(t("ios.notes.color.none", "No colour")) { if let id { editor.color(id, nil) } }
-            ForEach(NotesTokens.colors, id: \.hex) { c in
+            ForEach(NotesColors.all, id: \.hex) { c in
                 Button(c.name) { if let id { editor.color(id, c.hex) } }
             }
         } label: {
@@ -450,7 +453,7 @@ struct FormatBar: View {
 
     func mark(_ m: NotesEditing.Mark, _ symbol: String, _ label: String, _ runs: [NotesRun]) -> some View {
         Button { if let id { editor.toggle(id, m) } } label: {
-            Image(systemName: symbol).barItem().foregroundStyle(NotesEditing.all(m, in: runs) ? NotesTokens.accentText : NotesTokens.ink)
+            Image(systemName: symbol).barItem().foregroundStyle(NotesEditing.all(m, in: runs) ? ModuleStyle.notes.text : Palette.label)
         }
         .accessibilityLabel(label)
     }
@@ -466,7 +469,7 @@ struct PeersView: View {
                     .font(.caption.weight(.bold)).foregroundStyle(.white)
                     .frame(width: 26, height: 26)
                     .background(p.color, in: Circle())
-                    .overlay(Circle().stroke(NotesTokens.card, lineWidth: 2))
+                    .overlay(Circle().stroke(ModuleStyle.notes.paint, lineWidth: 2))
             }
         }
         .accessibilityElement(children: .ignore)
@@ -479,25 +482,13 @@ struct LockedNoteView: View {
     let message: String
     let unlock: () -> Void
     var body: some View {
-        VStack(spacing: 16) {
-            Image(systemName: "lock.fill").font(.system(size: 30, weight: .semibold))
-                .foregroundStyle(NotesTokens.accentText)
-                .frame(width: 64, height: 64)
-                .background(NotesTokens.accentSoft, in: Circle())
-            Text(t("ios.notes.lock.title", "This note is locked")).font(.title3.weight(.semibold))
-            Text(t("ios.notes.lock.not_encryption", "A lock keeps a note out of sight until you confirm it's you. It isn't encryption: whoever runs your server can still read it."))
-                .font(.subheadline).foregroundStyle(NotesTokens.ink2).multilineTextAlignment(.center)
+        Moment(.luna, title: t("ios.notes.lock.title", "This note is locked"),
+               message: t("ios.notes.lock.not_encryption", "A lock keeps a note out of sight until you confirm it's you. It isn't encryption: whoever runs your server can still read it."), floor: 0.44) {
             Button(action: unlock) {
-                Label(t("ios.notes.lock.open", "Open with {biometry}", ["biometry": Biometry.name]), systemImage: Biometry.symbol).frame(maxWidth: .infinity)
+                Label(t("ios.notes.lock.open", "Open with {biometry}", ["biometry": Biometry.name]), systemImage: Biometry.symbol)
             }
-            .buttonStyle(.plain)
-            .font(.body.weight(.semibold)).foregroundStyle(NotesTokens.primaryInk)
-            .frame(height: 50)
-            .background(NotesTokens.primary, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .buttonStyle(.room(.ink))
         }
-        .padding(32)
-        .frame(maxWidth: 420)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .accessibilityHint(message)
     }
 }

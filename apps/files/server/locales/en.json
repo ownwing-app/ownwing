@@ -129,7 +129,6 @@
   "files.page.denied.title": "No access to Files",
   "files.page.expired.text": "It took too long, or it was started in another tab or browser. Start again from here.",
   "files.page.expired.title": "This sign-in expired",
-  "files.page.foot": "Files · with OwnWing",
   "files.page.no_code.text": "OwnWing's answer was missing its code. Try again.",
   "files.page.no_code.title": "Sign-in didn't finish",
   "files.page.not_set_up.text": "This server isn't connected to OwnWing yet. Whoever runs it can finish the setup.",

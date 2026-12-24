@@ -33,7 +33,7 @@ struct OfficePage: View {
                         }
                         if p.truncated {
                             Text(t("ios.files.office.truncated", "The preview shows the beginning. Use Quick Look or Share for all of it."))
-                                .font(.footnote).foregroundStyle(FilesTokens.Dark.ink2).multilineTextAlignment(.center)
+                                .font(.footnote).foregroundStyle(Darkroom.ink2).multilineTextAlignment(.center)
                         }
                         quickLookButton
                     }
@@ -47,7 +47,7 @@ struct OfficePage: View {
                     quickLookButton
                 }
             } else {
-                ProgressView(t("ios.files.viewer.opening", "Opening…")).tint(.white).foregroundStyle(FilesTokens.Dark.ink2)
+                ProgressView(t("ios.files.viewer.opening", "Opening…")).tint(.white).foregroundStyle(Darkroom.ink2)
             }
         }
         .quickLookPreview($quickLook)
@@ -66,7 +66,7 @@ struct OfficePage: View {
         } label: {
             Label(opening ? t("ios.files.viewer.opening", "Opening…") : t("ios.files.office.quick_look", "Quick Look"), systemImage: "eye")
                 .font(.subheadline.weight(.semibold)).padding(.horizontal, 18).frame(height: 44)
-                .foregroundStyle(FilesTokens.Dark.bg).background(FilesTokens.Dark.ink, in: Capsule())
+                .foregroundStyle(Darkroom.bg).background(Darkroom.ink, in: Capsule())
         }
         .buttonStyle(.plain)
         .disabled(opening)
@@ -81,7 +81,7 @@ struct OfficePage: View {
             SheetGrid(rows: s.rows)
             if s.totalRows > s.rows.count {
                 Text(t("ios.files.office.rows", "The first {shown} of {total} rows.", ["shown": s.rows.count, "total": s.totalRows]))
-                    .font(.footnote).foregroundStyle(FilesTokens.Dark.ink2)
+                    .font(.footnote).foregroundStyle(Darkroom.ink2)
             }
         }
     }
@@ -164,7 +164,7 @@ struct DocPaper: View {
         .foregroundStyle(Color.black.opacity(0.86))
         .padding(22)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.white, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+        .background(Color.white, in: RoundedRectangle(cornerRadius: 8))
         .environment(\.colorScheme, .light)
     }
 }
@@ -192,7 +192,7 @@ struct SheetGrid: View {
             }
             .foregroundStyle(Color.black.opacity(0.86))
             .background(Color.white)
-            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: 10))
         }
         .environment(\.colorScheme, .light)
     }
@@ -238,7 +238,7 @@ struct SlideCard: View {
         .foregroundStyle(Color.black.opacity(0.86))
         .padding(18)
         .frame(maxWidth: .infinity, minHeight: 190, alignment: .topLeading)
-        .background(Color.white, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .background(Color.white, in: RoundedRectangle(cornerRadius: 10))
         .environment(\.colorScheme, .light)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(t("ios.files.office.slide", "Slide {n}", ["n": slide.n]))
@@ -255,7 +255,7 @@ struct SlidePicture: View {
             if let image { Image(uiImage: image).resizable().scaledToFit() } else { Color.black.opacity(0.05) }
         }
         .frame(height: 120)
-        .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: 6))
         .task(id: path) { image = await ImageLoader.shared.image(await model.api.previewMediaURL(path), headers: model.headers, maxPixel: 1200) }
     }
 }
@@ -281,12 +281,11 @@ struct TextEditSheet: View {
                 .font(.system(size: 14, design: .monospaced))
                 .autocorrectionDisabled()
                 .textInputAutocapitalization(.never)
-                .scrollContentBackground(.hidden)
-                .padding(.horizontal, 10)
-                .background(FilesTokens.shell)
+                    .padding(.horizontal, 10)
+                .background(Palette.bg)
                 .safeAreaInset(edge: .bottom) {
                     if let error {
-                        Text(error).font(.footnote).foregroundStyle(FilesTokens.danger).padding(10).frame(maxWidth: .infinity).background(.bar)
+                        Text(error).font(.footnote).foregroundStyle(Palette.danger).padding(10).frame(maxWidth: .infinity).background(Brand.dangerSoft)
                     }
                 }
                 .navigationTitle(node.name)
@@ -334,10 +333,10 @@ struct SnippetText: View {
     let snippet: String
     var body: some View {
         FilesSnippet.parts(snippet).reduce(Text("")) { acc, p in
-            acc + (p.hit ? Text(p.text).bold().foregroundStyle(FilesTokens.ink) : Text(p.text))
+            acc + (p.hit ? Text(p.text).bold().foregroundStyle(Palette.label) : Text(p.text))
         }
         .font(.caption)
-        .foregroundStyle(FilesTokens.ink3)
+        .foregroundStyle(Palette.label2)
         .lineLimit(2)
     }
 }
@@ -360,7 +359,7 @@ struct NodeExtrasSections: View {
     var body: some View {
         Group {
             if !node.isTrashed {
-                Section(t("ios.files.tags", "Tags")) {
+                Section(head: t("ios.files.tags", "Tags")) {
                     if !tags.isEmpty {
                         ScrollView(.horizontal, showsIndicators: false) {
                             HStack(spacing: 6) {
@@ -373,8 +372,8 @@ struct NodeExtrasSections: View {
                                                 .accessibilityLabel(t("ios.files.tags.remove", "Remove the tag {tag}", ["tag": tg]))
                                         }
                                     }
-                                    .font(.subheadline.weight(.medium)).foregroundStyle(Iris.text)
-                                    .padding(.horizontal, 10).frame(height: 28).background(Iris.soft, in: Capsule())
+                                    .font(.subheadline.weight(.medium)).foregroundStyle(ModuleStyle.files.text)
+                                    .padding(.horizontal, 10).frame(height: 28).background(ModuleStyle.files.soft, in: Capsule())
                                 }
                             }
                         }
@@ -396,13 +395,13 @@ struct NodeExtrasSections: View {
                     if let v = versions {
                         if v.items.isEmpty {
                             Text(t("ios.files.versions.none", "No earlier versions. When you replace this file or edit it here, what it had is kept for {days} days.", ["days": v.keepDays]))
-                                .font(.footnote).foregroundStyle(FilesTokens.ink3)
+                                .font(.footnote).foregroundStyle(Palette.label2)
                         }
                         ForEach(v.items) { ver in versionRow(ver) }
                     } else {
                         ProgressView()
                     }
-                } header: { Text(t("ios.files.versions", "Versions")) }
+                } header: { SectionHead(t("ios.files.versions", "Versions")) }
             }
             // earlier days: only when the server shows the filesystem's snapshots to Files (else nothing)
             if node.folder && !node.isTrashed && !node.readonly && !node.vault && !days.isEmpty {
@@ -410,25 +409,25 @@ struct NodeExtrasSections: View {
                     ForEach(days) { d in
                         Button { openDay = d } label: {
                             HStack {
-                                Text(d.date?.formatted(date: .complete, time: .omitted) ?? d.day).foregroundStyle(FilesTokens.ink)
+                                Text(d.date?.formatted(date: .complete, time: .omitted) ?? d.day).foregroundStyle(Palette.label)
                                 Spacer()
-                                Text(t("ios.files.snapshots.items", "{count, plural, one {# item} other {# items}}", ["count": d.items])).font(.footnote).foregroundStyle(FilesTokens.ink3)
+                                Text(t("ios.files.snapshots.items", "{count, plural, one {# item} other {# items}}", ["count": d.items])).font(.footnote).foregroundStyle(Palette.label2)
                             }
                         }
                     }
-                } header: { Text(t("ios.files.snapshots", "Earlier days")) } footer: {
+                } header: { SectionHead(t("ios.files.snapshots", "Earlier days")) } footer: {
                     Text(t("ios.files.snapshots.note", "See this folder as it was on an earlier day and bring back what is missing or changed. Nothing is deleted, and a file that changed is kept as a version."))
                 }
             }
-            Section(t("ios.files.comments", "Comments")) {
+            Section(head: t("ios.files.comments", "Comments")) {
                 if let comments {
                     ForEach(comments) { c in
                         VStack(alignment: .leading, spacing: 3) {
                             HStack {
                                 Text(c.author.name).font(.subheadline.weight(.semibold))
-                                Text(c.date, style: .relative).font(.caption).foregroundStyle(FilesTokens.ink3)
+                                Text(c.date, style: .relative).font(.caption).foregroundStyle(Palette.label2)
                             }
-                            Text(c.body).font(.subheadline).foregroundStyle(FilesTokens.ink).textSelection(.enabled)
+                            Text(c.body).font(.subheadline).foregroundStyle(Palette.label).textSelection(.enabled)
                         }
                         .swipeActions {
                             if c.mine {
@@ -468,15 +467,15 @@ struct NodeExtrasSections: View {
     func versionRow(_ v: FilesVersion) -> some View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
-                Text(FilesFormat.long(v.modified)).font(.subheadline).foregroundStyle(FilesTokens.ink)
+                Text(FilesFormat.long(v.modified)).font(.subheadline).foregroundStyle(Palette.label)
                 Text(v.keep ? t("ios.files.versions.kept", "{size} · Kept forever", ["size": FilesFormat.bytes(v.size)]) : t("ios.files.versions.replaced", "{size} · Replaced {when}", ["size": FilesFormat.bytes(v.size), "when": v.replaced.formatted(.relative(presentation: .named))]))
-                    .font(.caption).foregroundStyle(FilesTokens.ink3)
+                    .font(.caption).foregroundStyle(Palette.label2)
                 if let via = v.via, !via.isEmpty {
-                    Text(t("ios.files.versions.via", "Through {tool}", ["tool": via])).font(.caption).foregroundStyle(FilesTokens.ink3)
+                    Text(t("ios.files.versions.via", "Through {tool}", ["tool": via])).font(.caption).foregroundStyle(Palette.label2)
                 }
             }
             Spacer()
-            if v.keep { Image(systemName: "star.fill").foregroundStyle(Color(oklch: 0.78, 0.15, 85)).accessibilityHidden(true) }
+            if v.keep { Image(systemName: "star.fill").foregroundStyle(ModuleStyle.files.text).accessibilityHidden(true) }
         }
         .contextMenu {
             if !node.readonly {
@@ -538,25 +537,25 @@ struct SnapshotDaySheet: View {
 
     var body: some View {
         NavigationStack {
-            List {
+            GroupedList {
                 if let items {
                     let differing = items.filter { $0.state != .same }
                     if differing.isEmpty {
-                        Text(t("ios.files.snapshots.same", "This folder already has everything it had that day.")).foregroundStyle(FilesTokens.ink3)
+                        Text(t("ios.files.snapshots.same", "This folder already has everything it had that day.")).foregroundStyle(Palette.label2)
                     }
                     ForEach(differing) { i in
                         Button {
                             if off.contains(i.name) { off.remove(i.name) } else { off.insert(i.name) }
                         } label: {
                             HStack(spacing: 12) {
-                                Image(systemName: off.contains(i.name) ? "circle" : "checkmark.circle.fill").foregroundStyle(off.contains(i.name) ? FilesTokens.ink3 : Iris.text)
+                                Image(systemName: off.contains(i.name) ? "circle" : "checkmark.circle.fill").foregroundStyle(off.contains(i.name) ? Palette.label2 : ModuleStyle.files.text)
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(i.name).foregroundStyle(FilesTokens.ink)
+                                    Text(i.name).foregroundStyle(Palette.label)
                                     Text(i.state == .missing ? t("ios.files.snapshots.missing", "Not here now") : t("ios.files.snapshots.changed", "Changed since"))
-                                        .font(.caption).foregroundStyle(FilesTokens.ink3)
+                                        .font(.caption).foregroundStyle(Palette.label2)
                                 }
                                 Spacer()
-                                if !i.folder { Text(FilesFormat.bytes(i.size)).font(.caption).foregroundStyle(FilesTokens.ink3) }
+                                if !i.folder { Text(FilesFormat.bytes(i.size)).font(.caption).foregroundStyle(Palette.label2) }
                             }
                         }
                     }
@@ -613,40 +612,26 @@ struct VaultScreen: View {
                     FolderScreen(id: node.id, name: node.name, root: false)
                         .safeAreaInset(edge: .top) { openBar(v) }
                 } else {
-                    ScrollView {
-                        VStack(spacing: 14) {
-                            Image(systemName: "lock.fill").font(.system(size: 30, weight: .semibold)).foregroundStyle(Iris.text)
-                                .frame(width: 72, height: 72).background(Iris.soft, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-                            Text(v.node == nil ? t("ios.files.vault.make_title", "Keep private files behind {biometry}", ["biometry": Biometry.name]) : t("ios.files.vault.locked", "The Vault is locked"))
-                                .font(.title3.weight(.semibold)).multilineTextAlignment(.center)
-                            Text(v.node == nil
-                                 ? t("ios.files.vault.make_text", "The Vault stays locked until you confirm it's you, then stays open for {minutes} minutes on this iPhone. Its files never show in Recent, Starred or search.", ["minutes": v.openMinutes])
-                                 : t("ios.files.vault.locked_text", "Confirm it's you to open it for {minutes} minutes.", ["minutes": v.openMinutes]))
-                                .font(.subheadline).foregroundStyle(FilesTokens.ink2).multilineTextAlignment(.center)
-                            Button { Task { if v.node == nil { await make() } else { await unlock() } } } label: {
-                                Text(v.node == nil ? t("ios.files.vault.make", "Make my Vault") : t("ios.files.vault.open", "Open with {biometry}", ["biometry": Biometry.name]))
-                                    .font(.headline).padding(.horizontal, 22).frame(height: 50)
-                                    .foregroundStyle(FilesTokens.primaryInk).background(FilesTokens.primary, in: Capsule())
-                            }
-                            .buttonStyle(.plain)
-                            .disabled(busy)
-                            Text(t("ios.files.vault.not_encryption", "A lock, not encryption: the files are stored as plain files on your server, like the rest of your drive."))
-                                .font(.footnote).foregroundStyle(FilesTokens.ink3).multilineTextAlignment(.center).padding(.top, 8)
+                    Moment(.luna, title: v.node == nil ? t("ios.files.vault.make_title", "Keep private files behind {biometry}", ["biometry": Biometry.name]) : t("ios.files.vault.locked", "The Vault is locked"),
+                           message: v.node == nil
+                               ? t("ios.files.vault.make_text", "The Vault stays locked until you confirm it's you, then stays open for {minutes} minutes on this iPhone. Its files never show in Recent, Starred or search.", ["minutes": v.openMinutes])
+                               : t("ios.files.vault.locked_text", "Confirm it's you to open it for {minutes} minutes.", ["minutes": v.openMinutes]), floor: 0.4) {
+                        Button { Task { if v.node == nil { await make() } else { await unlock() } } } label: {
+                            Text(v.node == nil ? t("ios.files.vault.make", "Make my Vault") : t("ios.files.vault.open", "Open with {biometry}", ["biometry": Biometry.name]))
                         }
-                        .padding(28)
-                        .frame(maxWidth: .infinity)
-                        .background(FilesTokens.surface, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-                        .padding(16)
+                        .buttonStyle(.room(.ink))
+                        .disabled(busy)
+                        Text(t("ios.files.vault.not_encryption", "A lock, not encryption: the files are stored as plain files on your server, like the rest of your drive."))
+                            .font(.footnote)
                     }
-                    .background(FilesTokens.shell)
                 }
             } else if let e = state.error {
-                Text(e.localizedDescription).foregroundStyle(FilesTokens.danger).padding()
+                Text(e.localizedDescription).foregroundStyle(Palette.danger).padding()
             } else {
                 ProgressView()
             }
         }
-        .navigationTitle(t("ios.files.vault", "Vault"))
+        .roomTitle(t("ios.files.vault", "Vault"))
         .task { await load() }
         .task(id: state.value?.until) {
             // it closes by itself: ask again when the time is up
@@ -664,9 +649,9 @@ struct VaultScreen: View {
             Button(t("ios.files.vault.lock", "Lock now")) { Task { await lock() } }.fontWeight(.semibold)
         }
         .font(.subheadline)
-        .foregroundStyle(Iris.text)
+        .foregroundStyle(ModuleStyle.files.text)
         .padding(.horizontal, 14).frame(height: 40)
-        .background(Iris.soft, in: Capsule())
+        .background(ModuleStyle.files.soft, in: Capsule())
         .padding(.horizontal, 12).padding(.vertical, 4)
     }
 

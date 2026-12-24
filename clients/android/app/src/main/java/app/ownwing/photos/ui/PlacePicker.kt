@@ -1,14 +1,12 @@
 package app.ownwing.photos.ui
 
-import app.ownwing.ui.isDark
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -21,9 +19,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -32,6 +30,9 @@ import app.ownwing.core.t
 import app.ownwing.photos.formatCoordinates
 import app.ownwing.photos.parseCoordinates
 import app.ownwing.photos.setPlace
+import app.ownwing.ui.Button
+import app.ownwing.ui.isDark
+import app.ownwing.ui.room
 import org.maplibre.android.MapLibre
 import org.maplibre.android.camera.CameraPosition
 import org.maplibre.android.camera.CameraUpdateFactory
@@ -82,6 +83,7 @@ fun PlacePickerSheet(model: PhotosModel, ids: List<Long>, onDone: () -> Unit, on
             if (a.lat != null && a.lon != null) { hadPlace = true; text = formatCoordinates(a.lat, a.lon) }
         }
     }
+    val dot = MaterialTheme.room.let { it.paint.toArgb() to it.onPaint.toArgb() }
     DisposableEffect(Unit) {
         view.getMapAsync { map ->
             map.uiSettings.isRotateGesturesEnabled = false
@@ -91,7 +93,7 @@ fun PlacePickerSheet(model: PhotosModel, ids: List<Long>, onDone: () -> Unit, on
             map.cameraPosition = CameraPosition.Builder().target(start?.let { LatLng(it.first, it.second) } ?: LatLng(30.0, 0.0)).zoom(if (start != null) 11.0 else 1.5).build()
             map.setStyle(Style.Builder().fromJson(mapStyle(ctx, model, p.isDark))) { style ->
                 style.addSource(GeoJsonSource("pick"))
-                style.addLayer(CircleLayer("pick", "pick").withProperties(PropertyFactory.circleRadius(9f), PropertyFactory.circleColor(0xFF1068F0.toInt()), PropertyFactory.circleStrokeColor(0xFFFFFFFF.toInt()), PropertyFactory.circleStrokeWidth(3f)))
+                style.addLayer(CircleLayer("pick", "pick").withProperties(PropertyFactory.circleRadius(9f), PropertyFactory.circleColor(dot.first), PropertyFactory.circleStrokeColor(dot.second), PropertyFactory.circleStrokeWidth(3f)))
                 mapRef = map
             }
             map.addOnMapClickListener { at -> text = formatCoordinates(at.latitude, at.longitude); true }
@@ -105,7 +107,7 @@ fun PlacePickerSheet(model: PhotosModel, ids: List<Long>, onDone: () -> Unit, on
         src.setGeoJson(spot?.let { "{\"type\":\"Point\",\"coordinates\":[${it.second},${it.first}]}" } ?: "{\"type\":\"FeatureCollection\",\"features\":[]}")
         if (spot != null && map.cameraPosition.zoom < 3) map.animateCamera(CameraUpdateFactory.newLatLngZoom(LatLng(spot.first, spot.second), 9.0))
     }
-    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = p.surfaceContainer) {
+    ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 28.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp)) {
             Text(t("android.photos.where_taken", "Where it was taken"), color = p.onSurface, style = MaterialTheme.typography.titleLarge)
             Text(t("android.photos.tap_the_map", "Tap the map, or paste coordinates from any map app."), color = p.onSurfaceVariant)

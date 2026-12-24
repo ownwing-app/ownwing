@@ -12,6 +12,7 @@ import { canEdit, exportAll, refreshAll } from "./manage";
 import { navigate } from "./router";
 import { initials, openAccount, PageHead } from "./shell";
 import { fail } from "./undo";
+import { Empty } from "./ui";
 import { Select } from "./select";
 
 function Group({ title, foot, children }: { title?: string; foot?: ReactNode; children: ReactNode }) {
@@ -46,7 +47,7 @@ export function SettingsPage({ me }: { me: Me }) {
               <span className="strong">{me.person.name}</span>
               <span className="sub">{t("contacts.settings.you_sub", "OwnWing account, devices and sign-in")}</span>
             </span>
-            <CaretRight className="chev flip" size={16} />
+            <CaretRight className="chev" size={16} />
           </button>
         </li>
       </Group>
@@ -62,7 +63,7 @@ export function SettingsPage({ me }: { me: Me }) {
         </li>
         <li className="with-chip">
           <div className="row">
-            <span className="icon-chip blue">
+            <span className="icon-chip">
               <UserCircle size={17} />
             </span>
             <span className="text">{t("contacts.settings.display", "Show names as")}</span>
@@ -76,7 +77,7 @@ export function SettingsPage({ me }: { me: Me }) {
       >
         <li className="with-chip">
           <div className="row">
-            <span className="icon-chip green">
+            <span className="icon-chip">
               <Phone size={17} />
             </span>
             <span className="text">{t("contacts.settings.dav_url", "CardDAV address")}</span>
@@ -98,31 +99,31 @@ export function SettingsPage({ me }: { me: Me }) {
         </li>
         <li className="with-chip">
           <button type="button" className="row" onClick={openAccount}>
-            <span className="icon-chip indigo">
+            <span className="icon-chip">
               <Merge size={17} />
             </span>
             <span className="text">{t("contacts.settings.app_passwords", "Make an app password")}</span>
-            <CaretRight className="chev flip" size={16} />
+            <CaretRight className="chev" size={16} />
           </button>
         </li>
       </Group>
       <Group title={t("contacts.settings.general", "General")} foot={t("contacts.settings.general_foot", "Light or dark and your language are set once in your OwnWing account, for every app.")}>
         <li className="with-chip">
           <button type="button" className="row" onClick={openAccount}>
-            <span className="icon-chip indigo">
+            <span className="icon-chip">
               <Palette size={17} />
             </span>
             <span className="text">{t("contacts.settings.appearance", "Light or dark")}</span>
-            <CaretRight className="chev flip" size={16} />
+            <CaretRight className="chev" size={16} />
           </button>
         </li>
         <li className="with-chip">
           <button type="button" className="row" onClick={openAccount}>
-            <span className="icon-chip cyan">
+            <span className="icon-chip">
               <Globe size={17} />
             </span>
             <span className="text">{t("contacts.settings.language", "Language")}</span>
-            <CaretRight className="chev flip" size={16} />
+            <CaretRight className="chev" size={16} />
           </button>
         </li>
       </Group>
@@ -172,7 +173,7 @@ function DuplicateCard({ set }: { set: DuplicateSet }) {
                 <span className="muted">{line(c) || c.company}</span>
               </span>
               <a
-                className="ow-text-btn"
+                className="link-btn"
                 href={`/?c=${encodeURIComponent(c.id)}`}
                 onClick={(e) => {
                   e.preventDefault();
@@ -209,10 +210,7 @@ export function DuplicatesPage() {
           </div>
         </div>
       ) : data.length === 0 ? (
-        <div className="empty">
-          <strong>{t("contacts.dup.none", "No duplicates")}</strong>
-          <p>{t("contacts.dup.none_text", "Every card is its own person.")}</p>
-        </div>
+        <Empty title={t("contacts.dup.none", "No duplicates")} text={t("contacts.dup.none_text", "Every card is its own person.")} />
       ) : (
         <div className="ct-dups">
           {data.map((s) => (
@@ -253,7 +251,7 @@ export function TransferPage({ books }: { books: Book[] }) {
       <Group title={t("contacts.transfer.import", "Import")} foot={t("contacts.transfer.import_foot", "A .vcf file from any contacts app, or a .csv from Google Contacts or Outlook. People already in the book are merged, not doubled.")}>
         <li className="with-chip">
           <div className="row">
-            <span className="icon-chip green">
+            <span className="icon-chip">
               <Upload size={17} />
             </span>
             <span className="text">{t("contacts.transfer.into", "Into")}</span>
@@ -262,7 +260,7 @@ export function TransferPage({ books }: { books: Book[] }) {
         </li>
         <li className="with-chip">
           <div className="row">
-            <span className="icon-chip blue">
+            <span className="icon-chip">
               <Merge size={17} />
             </span>
             <span className="text">{t("contacts.transfer.format", "File type")}</span>
@@ -294,7 +292,7 @@ export function TransferPage({ books }: { books: Book[] }) {
       <Group title={t("contacts.transfer.export", "Export")} foot={t("contacts.transfer.export_foot", "vCard keeps everything, photos too. CSV uses Google Contacts' columns. One card: its page's menu.")}>
         <li className="with-chip">
           <div className="row">
-            <span className="icon-chip green">
+            <span className="icon-chip">
               <Download size={17} />
             </span>
             <span className="text">{t("contacts.transfer.what", "What")}</span>
@@ -303,7 +301,7 @@ export function TransferPage({ books }: { books: Book[] }) {
         </li>
         <li className="with-chip">
           <div className="row">
-            <span className="icon-chip blue">
+            <span className="icon-chip">
               <Merge size={17} />
             </span>
             <span className="text">{t("contacts.transfer.format", "File type")}</span>

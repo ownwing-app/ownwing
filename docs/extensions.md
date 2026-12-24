@@ -344,38 +344,33 @@ true, for example `notes=Notes:ro,pomodoro=Pomodoro`. `ext add` and `ext remove`
 
 ## 6. The launcher icon
 
-Every OwnWing app has a mark in the same language, drawn on a 120 × 120 grid (the whole style,
-with every app's colours, is the `ownwing-icons` skill, `.claude/skills/ownwing-icons/SKILL.md`;
-the files are in `docs/brand/README.md`):
+Every OwnWing app has a logo in the same language, drawn on a 120 × 120 grid (the whole style, with every
+app's colour, is the `ownwing-icons` skill, `.claude/skills/ownwing-icons/SKILL.md`):
 
-- a tile of your own colour, corners `rx="28"`, a vertical gradient lighter at the top. Pick a hue
-  none of the apps use: Photos is yellow, Files periwinkle, Notes orange, Calendar red, Reminders
-  teal, Contacts slate, Pomodoro pink (`#FF7AB4` → `#E23A7E`), and the other extensions in your
-  `extensions/` their own (each manifest's `launcher.color`). Purple, green and brown are free;
-- **one** bold white glyph, `#FFFFFF`, soft and rounded (strokes about 10 units, round caps and
-  joins), about 84 units wide;
-- **one** accent in your hue's pale tint (Pomodoro: `#FFD6E8`, the time left); details are cut out
-  of the glyph, never outlined.
+- a tile of **your own bright colour**, flat, corners `rx="28"`, with an ink line (`#14183D`, 4.6). The colours kept
+  free for new apps are lime `#A3D43B`, clay `#D9A066`, orchid `#D986EA`, food `#FF9A3D` and steel `#8FA9CC`. Ink has to
+  read on it: the same colour is your app's paint on the web and its logo's tile on Home;
+- **one symbol** in the same ink line, about 72 units wide in the middle, at least 20 from every edge;
+- white first, **one part gold** (`#FFC83D`), the thing that matters. No gradient, shadow or letters.
 
-Pomodoro's round timer with its crown, the time left a pale wedge, `icon.svg` (the file is the
-drawing; to have `docs/brand/tools/marks.py` draw your mark and its variants from code, define it in
-your `.agents/brand/mark.py`, see `docs/brand/README.md`):
+You draw only the symbol, in `.agents/brand/mark.mjs`; `node docs/brand/system/assets.mjs <your folder>` writes `icon.svg`
+and any other size you name in it (a favicon, a home-screen icon):
 
-```svg
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-  <defs><linearGradient id="gpomodoro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7AB4"/>
-    <stop offset="1" stop-color="#E23A7E"/></linearGradient></defs>
-  <rect width="120" height="120" rx="28" fill="url(#gpomodoro)"/>
-  <rect x="50" y="13" width="20" height="10" rx="5" fill="#FFFFFF"/>
-  <circle cx="60" cy="65" r="34" fill="none" stroke="#FFFFFF" stroke-width="10"/>
-  <path d="M60 65 L60 43 A22 22 0 0 1 79.05 76 Z" fill="#FFD6E8" stroke="#FFD6E8" stroke-width="4" stroke-linejoin="round"/>
-</svg>
+```js
+export default {
+  color: '#A3D43B',
+  // F.p a filled path, F.o a circle, F.l a line; F.w white, F.y gold, F.k ink; 0, 0 is the middle of the tile
+  symbol: F => F.p('M-26 -36H26Q32 -36 32 -30V30Q32 36 26 36H-26Q-32 36 -32 30V-30Q-32 -36 -26 -36Z', F.w, 4.6)
+    + F.o(-17, -17, 6, F.y, 4.6) + F.l('M-3 -17H18', F.k, 4.6)
+    + F.l('M-19 2H18M-19 19H8', F.k, 4.6),
+  icons: { 'public/favicon.ico': 'ico', 'public/apple-touch-icon.png': ['bleed', 180] },
+};
 ```
 
 Name it in the manifest (`"launcher": { "icon": "icon.svg", "color": "#EE5596" }`) and serve it at
 `/icon.svg` too, for your own favicon and header (Pomodoro does, in
 [`extensions/pomodoro/src/app.ts`](../extensions/pomodoro/src/app.ts)). `ext new` draws a
-placeholder in your colour; replace it with your own glyph (the `ownwing-icons` skill).
+placeholder in your colour; replace its symbol with your own.
 
 ## 7. Package it and `./ownwing ext add`
 

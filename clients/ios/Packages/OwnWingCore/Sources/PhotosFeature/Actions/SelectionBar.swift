@@ -22,12 +22,14 @@ struct SelectionBar: View {
     var body: some View {
         VStack(spacing: 10) {
             HStack {
-                title.font(.system(size: 15, weight: .semibold))
+                title.typeface(.label)
                 Spacer()
-                selectAll.font(.system(size: 14, weight: .semibold))
+                selectAll.typeface(.chip).foregroundStyle(style.room.piece)
             }
+            .padding(.horizontal, 8)
             HStack(spacing: 0) { actionButtons }
                 .disabled(selection.isEmpty)
+                .opacity(selection.isEmpty ? 0.4 : 1)
         }
         .modifier(BarPlacement())
     }
@@ -57,13 +59,16 @@ struct SelectionBar: View {
         }
     }
 
-    /// The floating glass panel.
+    /// The floating bar, in ink, in the place of the app's.
     private struct BarPlacement: ViewModifier {
         func body(content: Content) -> some View {
             content
-                .padding(.horizontal, 16).padding(.vertical, 12)
-                .glassEffect(.regular, in: RoundedRectangle(cornerRadius: PhotosTokens.rSheet, style: .continuous))
-                .padding(.horizontal, 12).padding(.bottom, 6)
+                .buttonStyle(.plain)
+                .foregroundStyle(Brand.onBar)
+                .padding(.horizontal, 12).padding(.vertical, 12)
+                .background(Brand.bar, in: RoundedRectangle(cornerRadius: Metrics.sheetRadius))
+                .floats()
+                .padding(.horizontal, 14)
         }
     }
 
@@ -111,13 +116,12 @@ struct SelectionBar: View {
 
     @ViewBuilder func bar(_ title: String, _ symbol: String, role: ButtonRole? = nil, _ action: @escaping () -> Void) -> some View {
         Button(role: role, action: action) { item(title, symbol) }
-            .foregroundStyle(role == .destructive ? PhotosTokens.danger : PhotosTokens.ink)
     }
 
     func item(_ title: String, _ symbol: String) -> some View {
         VStack(spacing: 4) {
             Image(systemName: symbol).font(.system(size: 19, weight: .medium)).frame(height: 24)
-            Text(title).font(.system(size: 11, weight: .medium))
+            Text(title).font(.caption2.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.8)
         }
         .frame(maxWidth: .infinity)
         .contentShape(Rectangle())

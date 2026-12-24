@@ -178,7 +178,7 @@ export function Viewer({ timeline: tl, index, rectOf, onIndex, onClose, shareDow
     const on = (e: KeyboardEvent) => {
       if (editing || (e.target as HTMLElement).closest("input,textarea,[contenteditable],[role=dialog] [role=dialog]")) return;
       // a sheet or menu open over the viewer owns the keys (Escape closes it, not the viewer)
-      if (document.querySelector(".sheet, .menu-pop")) return;
+      if (document.querySelector(".sheet, .menu")) return;
       if (e.key === "Escape" && textOn) setText(false);
       else if (e.key === "Escape") close();
       else if (e.key === "ArrowRight") go(sgn());
@@ -386,7 +386,7 @@ export function Viewer({ timeline: tl, index, rectOf, onIndex, onClose, shareDow
     <div className={`viewer${chrome ? "" : " no-chrome"}${info ? " with-info" : ""}${textOn ? " text-mode" : ""}`} ref={root} role="dialog" aria-modal="true" aria-label={t("photos.viewer.dialog", "Photo")}>
       <div className="v-bg" />
       <header className="v-top">
-        <button className="v-btn" onClick={close} aria-label={t("photos.viewer.back_to_library", "Back to the library")}><ArrowLeft size={22} className="rtl-flip" /></button>
+        <button className="v-btn" onClick={close} aria-label={t("photos.viewer.back_to_library", "Back to the library")}><ArrowLeft size={22} /></button>
         <div className="v-title">
           <span>{dateline(tl.taken[index])}</span>
           {asset?.files[0] && <small dir="auto">{asset.files[0].path.split("/").pop()}</small>}
@@ -415,8 +415,8 @@ export function Viewer({ timeline: tl, index, rectOf, onIndex, onClose, shareDow
               lines={i === index ? lines : null} textOn={i === index && textOn} />
           ))}
         </div>
-        {vw >= 900 && index > 0 && <button className="v-nav prev" onClick={() => go(-1)} aria-label={t("photos.common.previous", "Previous")}><CaretLeft size={26} className="rtl-flip" /></button>}
-        {vw >= 900 && index < tl.n - 1 && <button className="v-nav next" onClick={() => go(1)} aria-label={t("photos.common.next", "Next")}><CaretRight size={26} className="rtl-flip" /></button>}
+        {vw >= 900 && index > 0 && <button className="v-nav prev" onClick={() => go(-1)} aria-label={t("photos.common.previous", "Previous")}><CaretLeft size={26} /></button>}
+        {vw >= 900 && index < tl.n - 1 && <button className="v-nav next" onClick={() => go(1)} aria-label={t("photos.common.next", "Next")}><CaretRight size={26} /></button>}
         {lines && lines.length > 0 && !editing && (
           <div className={`lt-tools${textOn ? " on" : ""}`}>
             {textOn && <button className="lt-copy" onClick={copyText}><Copy size={16} /> {hasSel ? t("photos.common.copy", "Copy") : t("photos.viewer.copy_all", "Copy all")}</button>}
@@ -490,14 +490,14 @@ function Slide({ tl, i, offset, current, vw, vh, live, lines, textOn }: {
   return (
     <div className={`slide${current ? " current" : ""}`} style={{ transform: `translateX(${offset * 100 * sgn()}%)` }}>
       <div className={`media${textOn ? " lt-on" : ""}`} ref={mediaRef} style={{ left: box.x, top: box.y, width: box.w, height: box.h }}>
-        <img className="lowres" src={thumbUrl(key, "l")} alt="" draggable={false} />
-        {!isVideo && <img className="preview" src={thumbUrl(key, "p")} alt="" draggable={false} decoding="async" />}
-        {!isVideo && full && <img className="full" src={fullUrl(id)} alt="" draggable={false} decoding="async" />}
+        <img src={thumbUrl(key, "l")} alt="" draggable={false} />
+        {!isVideo && <img src={thumbUrl(key, "p")} alt="" draggable={false} decoding="async" />}
+        {!isVideo && full && <img src={fullUrl(id)} alt="" draggable={false} decoding="async" />}
         {!isVideo && lines && lines.length > 0 && <LiveText lines={lines} w={box.w} h={box.h} on={textOn} />}
-        {isVideo && current && src && <video className="video" src={src} controls autoPlay playsInline />}
+        {isVideo && current && src && <video src={src} controls autoPlay playsInline />}
         {isVideo && preparing && <div className="v-preparing"><Play size={18} weight="fill" /> {t("photos.viewer.preparing_video", "Preparing this video for your browser…")}</div>}
         {isLive && current && live?.live_video_id && playing && (
-          <video className="video live-motion" src={videoUrl(live.live_video_id, canPlayHevc)} autoPlay muted playsInline onEnded={() => setPlaying(false)} />
+          <video src={videoUrl(live.live_video_id, canPlayHevc)} autoPlay muted playsInline onEnded={() => setPlaying(false)} />
         )}
       </div>
       {isLive && current && (

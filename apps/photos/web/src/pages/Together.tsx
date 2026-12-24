@@ -122,13 +122,13 @@ export function SharedAlbums() {
     <section className="shared-albums">
       <div className="section-head">
         <h2>{t("photos.shared.title", "Shared albums")}</h2>
-        <button className="btn ghost" onClick={create}><Plus size={17} weight="bold" /> {t("photos.shared.new", "New shared album")}</button>
+        <button className="btn" onClick={create}><Plus size={17} weight="bold" /> {t("photos.shared.new", "New shared album")}</button>
       </div>
       {!albums && <CardsSkeleton count={2} className="albums" />}
-      {albums && albums.albums.length === 0 && <p className="grid-empty">{t("photos.shared.empty", "No shared albums yet. Make one and invite people from your home, or the whole family.")}</p>}
+      {albums && albums.albums.length === 0 && <p className="muted">{t("photos.shared.empty", "No shared albums yet. Make one and invite people from your home, or the whole family.")}</p>}
       <div className="cards albums">
         {albums?.albums.map((a) => (
-          <a key={a.id} className="panel card panel-hover" href={`/shared/${a.id}`} onClick={(e) => link(e, `/shared/${a.id}`)}>
+          <a key={a.id} className="card" href={`/shared/${a.id}`} onClick={(e) => link(e, `/shared/${a.id}`)}>
             <span className="card-photo" style={{ backgroundImage: a.cover ? `url(/api/shared-albums/${a.id}/t/${a.cover}/l)` : undefined, backgroundColor: hex(a.color) }} />
             <span className="card-text">
               <span className="card-title" dir="auto">{a.name}</span>
@@ -207,7 +207,7 @@ export function SharedAlbumPage({ id }: { id: number }) {
       selectionActions={album.role === "viewer" ? undefined : (ids, clear) => {
         const removable = owner ? ids : mine(ids);
         return (
-          <button className="btn danger" disabled={removable.length === 0} onClick={() => run(api.del(`/api/shared-albums/${id}/items`, { ids: removable }), t("photos.shared.removed", "{count, plural, one {# photo removed from the album} other {# photos removed from the album}}", { count: removable.length })).then((ok) => ok && clear())}>
+          <button className="sel-btn danger" disabled={removable.length === 0} onClick={() => run(api.del(`/api/shared-albums/${id}/items`, { ids: removable }), t("photos.shared.removed", "{count, plural, one {# photo removed from the album} other {# photos removed from the album}}", { count: removable.length })).then((ok) => ok && clear())}>
             <Trash size={18} /> {t("photos.shared.remove", "Remove from the album")}
           </button>
         );
@@ -216,10 +216,10 @@ export function SharedAlbumPage({ id }: { id: number }) {
       head={
         <>
           <PageHead title={album.name} note={t("photos.shared.note", "Shared by {owner} · you are {role}", { owner: name(album.owner), role: roleLabel(album.role).toLowerCase() })}>
-            {owner && <button className="btn ghost" onClick={rename}>{t("photos.common.rename", "Rename")}</button>}
-            {owner ? <button className="btn ghost danger" onClick={remove}>{t("photos.albums.delete", "Delete album")}</button> : <button className="btn ghost danger" onClick={leave}>{t("photos.shared.leave", "Leave")}</button>}
+            {owner && <button className="btn" onClick={rename}>{t("photos.common.rename", "Rename")}</button>}
+            {owner ? <button className="btn danger" onClick={remove}>{t("photos.albums.delete", "Delete album")}</button> : <button className="btn danger" onClick={leave}>{t("photos.shared.leave", "Leave")}</button>}
           </PageHead>
-          <div className="panel shared-people">
+          <div className="shared-people">
             <h2>{t("photos.shared.people", "People")}</h2>
             <ul>
               <li><UsersThree size={18} /> <span dir="auto">{name(album.owner)}</span> <small>{roleLabel("owner")}{counts.get(album.owner) ? ` · ${t("photos.shared.added", "{count, plural, one {added #} other {added #}}", { count: counts.get(album.owner) ?? 0 })}` : ""}</small></li>
@@ -239,11 +239,11 @@ export function SharedAlbumPage({ id }: { id: number }) {
             </ul>
             {owner && (
               <form className="shared-invite" onSubmit={invite}>
-                <select value={who} onChange={(e) => setWho(e.target.value)} aria-label={t("photos.shared.invite_who", "Who")}>
+                <select className="field" value={who} onChange={(e) => setWho(e.target.value)} aria-label={t("photos.shared.invite_who", "Who")}>
                   <option value="family">{t("photos.shared.the_family", "The family")}</option>
                   {people?.people.map((p) => <option key={p.sub} value={p.sub}>{p.name ?? p.username}</option>)}
                 </select>
-                <select value={role} onChange={(e) => setRole(e.target.value as Grant["role"])} aria-label={t("photos.shared.invite_role", "As")}>
+                <select className="field" value={role} onChange={(e) => setRole(e.target.value as Grant["role"])} aria-label={t("photos.shared.invite_role", "As")}>
                   <option value="viewer">{roleLabel("viewer")}</option>
                   <option value="editor">{roleLabel("editor")}</option>
                 </select>

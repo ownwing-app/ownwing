@@ -17,6 +17,7 @@ import android.print.PrintDocumentInfo
 import android.print.PrintManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -30,9 +31,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -41,19 +41,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.relocation.bringIntoViewRequester
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FloatingToolbarDefaults
 import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -77,8 +71,8 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChanged
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -94,14 +88,16 @@ import app.ownwing.adaptive.doc.PdfFile
 import app.ownwing.adaptive.net.NotReachable
 import app.ownwing.adaptive.net.Paths
 import app.ownwing.core.t
+import app.ownwing.ui.Button
+import app.ownwing.ui.roomToolbarColors
 import app.ownwing.ui.symbols.Sym
+import java.io.File
+import java.io.FileOutputStream
+import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.File
-import java.io.FileOutputStream
-import java.util.UUID
 
 private const val MAX_PDF = 25L * 1024 * 1024
 private const val MAX_IMAGE = 10L * 1024 * 1024
@@ -346,7 +342,7 @@ private fun DocViewer(s: DocState, bar: Map<String, Boolean>?, actions: DocActio
 
 @Composable
 private fun Toolbar(flags: Map<String, Boolean>, s: DocState, zoom: Float, setZoom: (Float) -> Unit, page: Int, total: Int, a: DocActions?) {
-    HorizontalFloatingToolbar(expanded = true, colors = FloatingToolbarDefaults.standardFloatingToolbarColors()) {
+    HorizontalFloatingToolbar(expanded = true, colors = roomToolbarColors()) {
         if (flags["zoom"] == true) {
             IconButton({ setZoom((zoom / 1.25f).coerceIn(MIN_ZOOM, MAX_ZOOM)) }) { Icon(AdaptiveIcons.of("remove"), t("android.adaptive.zoom_out", "Zoom out")) }
             IconButton({ setZoom((zoom * 1.25f).coerceIn(MIN_ZOOM, MAX_ZOOM)) }) { Icon(AdaptiveIcons.of("add"), t("android.adaptive.zoom_in", "Zoom in")) }

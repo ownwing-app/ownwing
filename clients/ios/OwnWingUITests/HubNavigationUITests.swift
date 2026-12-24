@@ -10,6 +10,7 @@ final class HubNavigationUITests: XCTestCase {
     override func setUpWithError() throws {
         continueAfterFailure = false
         app = XCUIApplication()
+        app.launchEnvironment["OWNWING_DEV_STILL"] = "1"
         app.launchEnvironment["OWNWING_DEV_BACKUP_DEMO"] = "1"
     }
 
@@ -22,7 +23,7 @@ final class HubNavigationUITests: XCTestCase {
         back.tap()
         XCTAssertTrue(hub.waitForExistence(timeout: 6), "back on the hub", file: file, line: line)
         XCTAssertTrue(hub.isHittable, "the hub is on top", file: file, line: line)
-        XCTAssertFalse(app.staticTexts["Your apps"].exists, "not the app list", file: file, line: line)
+        XCTAssertFalse(app.staticTexts["launcher.title"].exists, "not the app list", file: file, line: line)
         XCTAssertFalse(app.navigationBars["Settings"].exists, "not Settings", file: file, line: line)
     }
 
@@ -30,6 +31,23 @@ final class HubNavigationUITests: XCTestCase {
         app.launchEnvironment["OWNWING_DEV_OPEN"] = "photos"
         app.launchEnvironment["OWNWING_DEV_ROUTE"] = "photos/home"
         app.launch()
+        assertBackLandsOnHub()
+    }
+
+    /// "All apps" in an app's menu opens the app list (`launcher.title`); closed, back is still the hub.
+    func testBackAfterTheAppList() throws {
+        app.launchEnvironment["OWNWING_DEV_OPEN"] = "photos"
+        app.launchEnvironment["OWNWING_DEV_ROUTE"] = "photos/home"
+        app.launch()
+        let account = app.buttons["Your account"].firstMatch
+        XCTAssertTrue(account.waitForExistence(timeout: 20), "Photos opened")
+        account.tap()
+        let all = app.buttons["All apps"]
+        XCTAssertTrue(all.waitForExistence(timeout: 5), "the menu has All apps")
+        all.tap()
+        XCTAssertTrue(app.staticTexts["launcher.title"].waitForExistence(timeout: 5), "the app list opened")
+        app.buttons["Close"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["launcher.title"].waitForNonExistence(timeout: 5), "and closed")
         assertBackLandsOnHub()
     }
 
@@ -81,12 +99,13 @@ final class HubNavigationUITests: XCTestCase {
         app.launch()
         XCTAssertTrue(back.waitForExistence(timeout: 20), "Photos opened")
         back.press(forDuration: 1.0)
-        let files = app.buttons["Files"]
+        // Home's own Files logo (hub.app.files) is still in the tree behind Photos
+        let files = app.buttons.matching(NSPredicate(format: "label == 'Files' AND identifier == ''")).firstMatch
         XCTAssertTrue(files.waitForExistence(timeout: 5), "the menu lists the other apps")
         files.tap()
         let filesScreen = app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'Files'")).firstMatch
         XCTAssertTrue(filesScreen.waitForExistence(timeout: 10), "Files opened")
-        XCTAssertFalse(app.buttons["Backup"].exists && app.tabBars.buttons["Memories"].exists, "Photos has gone")
+        XCTAssertFalse(app.buttons["Backup"].exists && app.buttons["Memories"].exists, "Photos has gone")
         assertBackLandsOnHub()
     }
 }

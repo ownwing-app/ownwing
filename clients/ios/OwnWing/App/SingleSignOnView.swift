@@ -26,7 +26,7 @@ struct SingleSignOnPage: View {
             Section {
                 Text(t("ios.settings.sso.about", "Each signs people in through OwnWing with OpenID Connect: a one-time code and PKCE, never a password."))
                     .font(.subheadline).foregroundStyle(Palette.label2)
-                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
             }
             Section {
                 let signIn = admin.apps.filter { $0.kind != "proxy" }
@@ -37,9 +37,7 @@ struct SingleSignOnPage: View {
                     }
                     .accessibilityIdentifier("settings.sso.app.\(a.id)")
                 }
-            } header: {
-                Text(t("ios.settings.sso.apps", "Applications"))
-            } footer: {
+            } header: { SectionHead(t("ios.settings.sso.apps", "Applications")) } footer: {
                 Text(t("ios.settings.sso.apps_footer", "Who may use an app is set per person and group in People & groups; what a role lets them do, in the app. Turning an app off, or back to owner only, signs out everyone it shuts out at once."))
             }
             Section {
@@ -53,9 +51,7 @@ struct SingleSignOnPage: View {
                 }
                 Button { adding = true } label: { Text(t("ios.settings.sso.site_add", "Protect a Site…")).foregroundStyle(Palette.accentText) }
                     .accessibilityIdentifier("settings.sso.site.add")
-            } header: {
-                Text(t("ios.settings.sso.sites", "Protected sites"))
-            } footer: {
+            } header: { SectionHead(t("ios.settings.sso.sites", "Protected sites")) } footer: {
                 Text(t("ios.settings.sso.sites_footer", "Sites with no sign-in of their own (a status page, an admin panel…): your proxy asks OwnWing about every request, so only the people you choose get in. Each needs a snippet in its proxy configuration, shown in the site."))
             }
         }
@@ -144,7 +140,7 @@ struct SSOAppPage: View {
     var dirty: Bool { guard let a = application, let d = draft else { return false }; return !d.changes(from: a).isEmpty }
 
     var body: some View {
-        Form {
+        GroupedList {
             if let a = application, draft != nil {
                 form(a)
             } else {
@@ -188,12 +184,12 @@ struct SSOAppPage: View {
         Section {
             VStack(spacing: 8) {
                 ApplicationMark(id: a.id, name: a.name, kind: a.kind, size: 72)
-                Text(a.name).font(.title2.weight(.bold)).foregroundStyle(Palette.label)
+                Text(a.name).typeface(.title).foregroundStyle(Palette.label)
                 Text(t("ios.settings.sso.app_line", "{kind} · {auth, select, secret {confidential (secret + PKCE)} other {public (PKCE)}} · changed {when}", ["kind": ssoKindWord(a), "auth": a.clientAuth == "secret" ? "secret" : "none", "when": agoText(a.updatedAt)]))
                     .font(.footnote).foregroundStyle(Palette.label2).multilineTextAlignment(.center)
             }
             .frame(maxWidth: .infinity)
-            .listRowBackground(Color.clear)
+            .listRowSeparator(.hidden)
         }
         if saved { Section { Text(t("ios.settings.sso.saved", "Saved.")).foregroundStyle(Palette.success) } }
         if let error { Section { Text(error).foregroundStyle(Palette.danger) } }
@@ -209,9 +205,7 @@ struct SSOAppPage: View {
         Section {
             check(t("ios.settings.sso.consent_no", "Don''t ask"), on: draft?.consent == "implicit") { draft?.consent = "implicit" }
             check(t("ios.settings.sso.consent_yes", "Ask first"), on: draft?.consent == "explicit") { draft?.consent = "explicit" }
-        } header: {
-            Text(t("ios.settings.sso.consent", "Ask before opening"))
-        } footer: {
+        } header: { SectionHead(t("ios.settings.sso.consent", "Ask before opening")) } footer: {
             Text(draft?.consent == "explicit" ? t("ios.settings.sso.consent_footer_explicit", "Each person agrees once to what it may do; again if that grows.") : t("ios.settings.sso.consent_footer_implicit", "Our own apps: opening one needs no question."))
         }
 
@@ -219,24 +213,20 @@ struct SSOAppPage: View {
             Section {
                 ForEach(roles) { r in
                     NavigationLink(value: SettingsPage.ssoRole(r.id, app: a.id)) {
-                        SettingLabel(OwnWingID.coreText(r.name), subtitle: r.scopes.map { s in OwnWingID.coreText(entry.scopes.first { $0.id == s }?.label ?? s) }.joined(separator: " · "), value: r.builtin ? t("ios.settings.sso.preset", "Preset") : nil) { IconChip("tag.fill", r.builtin ? .gray : .blue) }
+                        SettingLabel(OwnWingID.coreText(r.name), subtitle: r.scopes.map { s in OwnWingID.coreText(entry.scopes.first { $0.id == s }?.label ?? s) }.joined(separator: " · "), value: r.builtin ? t("ios.settings.sso.preset", "Preset") : nil) { IconChip("tag") }
                     }
                 }
                 NavigationLink(value: SettingsPage.ssoRole("new", app: a.id)) {
                     Text(t("ios.settings.sso.role_new", "New Role…")).foregroundStyle(Palette.accentText)
                 }
-            } header: {
-                Text(t("ios.settings.sso.roles", "Roles"))
-            } footer: {
+            } header: { SectionHead(t("ios.settings.sso.roles", "Roles")) } footer: {
                 Text(t("ios.settings.sso.roles_footer", "A role is what someone may do in this app. Presets come with the app and are fixed; your own roles can be changed, and everyone who has one is signed in again with the change."))
             }
             let kinds = AccountKind.allCases.filter { entry.defaults?[$0.rawValue] != nil }
             if !kinds.isEmpty {
                 Section {
                     ForEach(kinds) { k in LabeledContent(k.label, value: admin.roleName(entry.defaults?[k.rawValue] ?? "")) }
-                } header: {
-                    Text(t("ios.settings.sso.defaults", "New accounts get"))
-                } footer: {
+                } header: { SectionHead(t("ios.settings.sso.defaults", "New accounts get")) } footer: {
                     Text(t("ios.settings.sso.defaults_footer", "The role each kind of account starts with in this app, unless you choose another."))
                 }
             }
@@ -244,17 +234,13 @@ struct SSOAppPage: View {
 
         Section {
             addresses(d.redirects, label: t("ios.settings.sso.redirects", "Redirect addresses"))
-        } header: {
-            Text(t("ios.settings.sso.redirects", "Redirect addresses"))
-        } footer: {
+        } header: { SectionHead(t("ios.settings.sso.redirects", "Redirect addresses")) } footer: {
             Text(t("ios.settings.sso.redirects_footer", "One per line, matched exactly: where a sign-in sends people back with their code."))
         }
         if web {
             Section {
                 addresses(d.logouts, label: t("ios.settings.sso.logouts", "Sign-out addresses"))
-            } header: {
-                Text(t("ios.settings.sso.logouts", "Sign-out addresses"))
-            } footer: {
+            } header: { SectionHead(t("ios.settings.sso.logouts", "Sign-out addresses")) } footer: {
                 Text(t("ios.settings.sso.logouts_footer", "Where \"Sign out\" may send people back afterwards."))
             }
             Section {
@@ -264,9 +250,7 @@ struct SSOAppPage: View {
                         .multilineTextAlignment(.trailing)
                         .environment(\.layoutDirection, .leftToRight)
                 }
-            } header: {
-                Text(t("ios.settings.sso.events", "Events"))
-            } footer: {
+            } header: { SectionHead(t("ios.settings.sso.events", "Events")) } footer: {
                 Text(t("ios.settings.sso.events_footer", "On the server''s own network: where OwnWing tells it to drop someone (POST …/auth/events)."))
             }
         }
@@ -276,9 +260,7 @@ struct SSOAppPage: View {
             NumberRow(label: t("ios.settings.sso.token_access", "Access token"), unit: t("ios.settings.sso.unit_min", "min"), value: d.accessMinutes, range: 1...60)
             NumberRow(label: t("ios.settings.sso.token_idle", "Signed out when unused for"), unit: t("ios.settings.sso.unit_days", "days"), value: d.idle, range: 0...365)
             NumberRow(label: t("ios.settings.sso.token_max", "Signed out after at most"), unit: t("ios.settings.sso.unit_days", "days"), value: d.max, range: 0...365)
-        } header: {
-            Text(t("ios.settings.sso.tokens", "Tokens"))
-        } footer: {
+        } header: { SectionHead(t("ios.settings.sso.tokens", "Tokens")) } footer: {
             Text(t("ios.settings.sso.tokens_footer", "Refresh tokens change at every use; one used twice signs that device out everywhere. 0 and 0: none."))
         }
 
@@ -288,9 +270,7 @@ struct SSOAppPage: View {
             } else {
                 LabeledContent(t("ios.settings.sso.per_device", "One session per device"), value: t("ios.settings.sso.always", "Always"))
             }
-        } header: {
-            Text(t("ios.settings.sso.sessions", "Sessions"))
-        } footer: {
+        } header: { SectionHead(t("ios.settings.sso.sessions", "Sessions")) } footer: {
             Text(web ? t("ios.settings.sso.sessions_footer_web", "It understands the logout event, so signing one device out leaves the others signed in.") : t("ios.settings.sso.sessions_footer", "Each phone or iPad is its own session, listed on its person''s account page."))
         }
 
@@ -313,16 +293,14 @@ struct SSOAppPage: View {
                         .foregroundStyle(Palette.danger)
                         .disabled(busy)
                 }
-            } header: {
-                Text(t("ios.settings.sso.secret", "Client secret"))
-            } footer: {
+            } header: { SectionHead(t("ios.settings.sso.secret", "Client secret")) } footer: {
                 Text(secret != nil ? t("ios.settings.sso.secret_footer_shown", "Shown once. Put it in the app''s .env, then redeploy it.") : a.hasSecret ? t("ios.settings.sso.secret_footer_set", "It must send its secret with every code it trades in.") : t("ios.settings.sso.secret_footer_none", "None: the app proves itself with PKCE alone, which is enough for an app on your own server."))
             }
         }
 
         Section {
             NavigationLink(value: SettingsPage.activity) {
-                SettingLabel(t("ios.settings.activity", "Activity")) { IconChip("clock.fill", .red) }
+                SettingLabel(t("ios.settings.activity", "Activity")) { IconChip("clock") }
             }
         }
     }
@@ -430,7 +408,7 @@ struct SSOSitePage: View {
     var dirty: Bool { guard let s = site, let allow else { return false }; return allow != (s.allow ?? .init(admins: true, groups: [], people: [])) || enabled != s.enabled }
 
     var body: some View {
-        Form {
+        GroupedList {
             if let s = site, allow != nil {
                 form(s)
             } else {
@@ -472,7 +450,7 @@ struct SSOSitePage: View {
         Section {
             VStack(spacing: 8) {
                 ApplicationMark(id: s.id, name: s.name, kind: s.kind, size: 72)
-                Text(s.name).font(.title2.weight(.bold)).foregroundStyle(Palette.label)
+                Text(s.name).typeface(.title).foregroundStyle(Palette.label)
                 HStack(spacing: 4) {
                     if let host = s.host, let url = URL(string: "https://\(host)/") {
                         Button(host) { openURL(url) }.buttonStyle(.borderless).environment(\.layoutDirection, .leftToRight)
@@ -483,7 +461,7 @@ struct SSOSitePage: View {
                 .font(.footnote)
             }
             .frame(maxWidth: .infinity)
-            .listRowBackground(Color.clear)
+            .listRowSeparator(.hidden)
         }
         if let error { Section { Text(error).foregroundStyle(Palette.danger) } }
 
@@ -495,17 +473,17 @@ struct SSOSitePage: View {
 
         Section {
             Toggle(isOn: Binding(get: { allow?.admins ?? true }, set: { allow?.admins = $0 })) {
-                SettingLabel(t("ios.settings.sso.site_admins", "Every admin"), subtitle: t("ios.settings.sso.site_admins_sub", "You and anyone else whose account is an admin''s.")) { IconChip("lock.shield.fill", .blue) }
+                SettingLabel(t("ios.settings.sso.site_admins", "Every admin"), subtitle: t("ios.settings.sso.site_admins_sub", "You and anyone else whose account is an admin''s.")) { IconChip("lock.shield") }
             }
             ForEach(admin.groups) { g in
                 Toggle(isOn: Binding(get: { allow?.groups.contains(g.id) ?? false }, set: { on in allow?.groups = toggled(allow?.groups ?? [], g.id, on) })) {
-                    SettingLabel(g.name, subtitle: t("ios.settings.sso.site_group", "Group · {n, plural, one {# person} other {# people}}", ["n": g.members.count])) { IconChip("person.3.fill", .indigo) }
+                    SettingLabel(g.name, subtitle: t("ios.settings.sso.site_group", "Group · {n, plural, one {# person} other {# people}}", ["n": g.members.count])) { IconChip("person.3") }
                 }
             }
             ForEach(admin.people.filter { $0.kind != "admin" && $0.status != "suspended" }) { p in
                 Toggle(isOn: Binding(get: { allow?.people.contains(p.sub) ?? false }, set: { on in allow?.people = toggled(allow?.people ?? [], p.sub, on) })) {
                     HStack(spacing: 14) {
-                        Avatar(name: p.name, seed: p.sub, size: 29)
+                        OwnWingAvatar(name: p.name, size: 29)
                         VStack(alignment: .leading, spacing: 1) {
                             Text(p.name).foregroundStyle(Palette.label)
                             Text(t("ios.settings.people.row", "@{username} · {kind}", ["username": p.username, "kind": AccountKind.label(p.kind, owner: p.owner)])).font(.footnote).foregroundStyle(Palette.label2).lineLimit(1)
@@ -513,9 +491,7 @@ struct SSOSitePage: View {
                     }
                 }
             }
-        } header: {
-            Text(t("ios.settings.sso.site_who", "Who may open it"))
-        } footer: {
+        } header: { SectionHead(t("ios.settings.sso.site_who", "Who may open it")) } footer: {
             Text(t("ios.settings.sso.site_who_footer", "Taking someone off shuts the site for them within seconds."))
         }
 
@@ -527,7 +503,7 @@ struct SSOSitePage: View {
                     Text(s.npmSnippet ?? "").font(.caption.monospaced()).foregroundStyle(Palette.label).textSelection(.enabled).fixedSize()
                         .padding(10)
                 }
-                .background(Palette.card2, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .background(Palette.card2, in: RoundedRectangle(cornerRadius: Metrics.fieldRadius))
                 .environment(\.layoutDirection, .leftToRight)
             }
             .padding(.vertical, 4)
@@ -539,15 +515,13 @@ struct SSOSitePage: View {
             } label: {
                 Label(copied ? t("ios.settings.sso.copied", "Copied") : t("ios.settings.sso.site_copy", "Copy the Snippet"), systemImage: copied ? "checkmark" : "doc.on.doc")
             }
-        } header: {
-            Text(t("ios.settings.sso.site_proxy", "In your proxy"))
-        } footer: {
+        } header: { SectionHead(t("ios.settings.sso.site_proxy", "In your proxy")) } footer: {
             Text(t("ios.settings.sso.site_proxy_footer", "If the site''s own port is published on the server, it still answers there directly; OwnWing only guards its address."))
         }
 
         if s.builtin != true {
             Section {
-                Button(t("ios.settings.sso.site_remove", "Remove Site"), role: .destructive) { askRemove = true }
+                Button(t("ios.settings.sso.site_remove", "Remove Site"), role: .destructive) { askRemove = true }.foregroundStyle(Palette.danger)
                     .frame(maxWidth: .infinity)
                     .foregroundStyle(Palette.danger)
                     .disabled(busy)
@@ -612,7 +586,7 @@ struct AddSiteSheet: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            GroupedList {
                 Section {
                     TextField(t("ios.settings.sso.name", "Name"), text: $name, prompt: Text(verbatim: "Pi-hole"))
                         .onChange(of: name) { _, v in if v.count > 40 { name = String(v.prefix(40)) } }
@@ -682,7 +656,7 @@ struct SSORolePage: View {
     var dirty: Bool { guard let r = existing else { return true }; return name != r.name || Set(scopes) != Set(r.scopes) }
 
     var body: some View {
-        Form {
+        GroupedList {
             if id != "new" && existing == nil {
                 Section {
                     Text(!admin.loaded ? t("ios.settings.asking", "Asking OwnWing…") : t("ios.settings.sso.role_gone", "This role is gone.")).foregroundStyle(Palette.label2)
@@ -700,9 +674,7 @@ struct SSORolePage: View {
                                 }
                             }
                         }
-                    } header: {
-                        Text(t("ios.settings.sso.role_app", "App"))
-                    }
+                    } header: { SectionHead(t("ios.settings.sso.role_app", "App")) }
                 }
                 Section {
                     TextField(t("ios.settings.sso.name", "Name"), text: $name, prompt: Text(verbatim: "Pi-hole only"))
@@ -722,9 +694,7 @@ struct SSORolePage: View {
                             }
                             .disabled(locked)
                         }
-                    } header: {
-                        Text(t("ios.settings.sso.role_can", "What it lets them do in {app}", ["app": entry.name]))
-                    } footer: {
+                    } header: { SectionHead(t("ios.settings.sso.role_can", "What it lets them do in {app}", ["app": entry.name])) } footer: {
                         if !using.isEmpty {
                             Text(t("ios.settings.sso.role_using", "{names} {n, plural, one {has} other {have}} this role{locked, select, yes {} other {; saving signs them in again with the change}}.", ["names": using.map(\.name).formatted(.list(type: .and).locale(I18n.locale)), "n": using.count, "locked": locked ? "yes" : "no"]))
                         }
@@ -732,7 +702,7 @@ struct SSORolePage: View {
                 }
                 if existing != nil && !locked && using.isEmpty {
                     Section {
-                        Button(t("ios.settings.sso.role_delete", "Delete Role"), role: .destructive) { askDelete = true }
+                        Button(t("ios.settings.sso.role_delete", "Delete Role"), role: .destructive) { askDelete = true }.foregroundStyle(Palette.danger)
                             .frame(maxWidth: .infinity)
                             .foregroundStyle(Palette.danger)
                             .disabled(busy)

@@ -1,7 +1,7 @@
 {
   "calendars": [
     {
-      "color": "#0a84ff",
+      "color": "#ff6152",
       "count": 2,
       "ctag": "2",
       "family": false,
@@ -31,7 +31,7 @@
       "url": null
     },
     {
-      "color": "#ff9f0a",
+      "color": "#2dbe8d",
       "count": 2,
       "ctag": "4",
       "family": false,
@@ -53,7 +53,7 @@
       "url": null
     },
     {
-      "color": "#ff9f0a",
+      "color": "#2dbe8d",
       "count": 1,
       "ctag": "1",
       "family": false,
@@ -75,7 +75,7 @@
       "url": null
     },
     {
-      "color": "#ff375f",
+      "color": "#9a7bff",
       "count": 1,
       "ctag": "1",
       "family": true,
@@ -97,7 +97,7 @@
       "url": null
     },
     {
-      "color": "#bf5af2",
+      "color": "#ff9a3d",
       "count": 1,
       "ctag": "1",
       "family": true,
@@ -119,7 +119,7 @@
       "url": null
     },
     {
-      "color": "#64d2ff",
+      "color": "#36a9ff",
       "count": 1,
       "ctag": "1",
       "family": false,
@@ -141,7 +141,7 @@
       "url": null
     },
     {
-      "color": "#8e8e93",
+      "color": "#8fa9cc",
       "count": 0,
       "ctag": "CA",
       "family": false,
@@ -163,7 +163,7 @@
       "url": null
     },
     {
-      "color": "#ff6482",
+      "color": "#ff7fa8",
       "count": 0,
       "ctag": "0",
       "family": false,

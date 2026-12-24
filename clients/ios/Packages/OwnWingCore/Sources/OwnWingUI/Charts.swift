@@ -17,33 +17,13 @@ public struct Sparkline: View {
                 if fill {
                     AreaMark(x: .value("i", i), y: .value("v", v))
                         .interpolationMethod(.monotone)
-                        .foregroundStyle(LinearGradient(colors: [tint.opacity(0.28), tint.opacity(0)], startPoint: .top, endPoint: .bottom))
+                        .foregroundStyle(tint.opacity(0.16))
                 }
             }
         }
         .chartXAxis(.hidden)
         .chartYAxis(.hidden)
         .chartLegend(.hidden)
-    }
-}
-
-/// A usage bar (3–6pt pill): storage, memory, budgets.
-public struct UsageBar: View {
-    let fraction: Double
-    let tint: Color
-    let track: Color
-    let height: CGFloat
-    public init(_ fraction: Double, tint: Color, track: Color = .gray.opacity(0.2), height: CGFloat = 6) {
-        self.fraction = fraction; self.tint = tint; self.track = track; self.height = height
-    }
-    public var body: some View {
-        GeometryReader { g in
-            ZStack(alignment: .leading) {
-                Capsule().fill(track)
-                Capsule().fill(tint).frame(width: max(height, g.size.width * min(1, max(0, fraction))))
-            }
-        }
-        .frame(height: height)
     }
 }
 

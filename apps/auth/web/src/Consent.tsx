@@ -53,14 +53,14 @@ export function Consent() {
       <ul className="cells">
         {info.scopes.map((s) => (
           <li key={s.id} className="with-chip">
-            <div className="row"><span className="chip green"><Glyph kind="check" size={17} weight={2.4} /></span><span className="text"><span className="title">{coreText(s.label)}</span></span></div>
+            <div className="row"><span className="icon-chip"><Glyph kind="check" size={17} weight={2.4} /></span><span className="text"><span className="title">{coreText(s.label)}</span></span></div>
           </li>
         ))}
       </ul>
       <div className="brand-actions">
-        <button className="btn primary block" disabled={busy} onClick={allow}>{busy ? <Spinner onAccent label={t("consent.allowing", "Allowing")} /> : t("consent.allow", "Allow")}</button>
+        <button className="btn primary wide" disabled={busy} onClick={allow}>{busy ? <Spinner label={t("consent.allowing", "Allowing")} /> : t("consent.allow", "Allow")}</button>
         <a className="text-btn" href="/">{t("signin.not_now", "Not now")}</a>
-        {error && <p className="message error" role="alert" style={{ width: "100%" }}>{error}</p>}
+        {error && <p className="message error" role="alert">{error}</p>}
       </div>
     </BrandPage>
   );

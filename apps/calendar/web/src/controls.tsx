@@ -109,10 +109,10 @@ export function DateField({ value, onChange, min, label }: { value: string; onCh
         <div className="month-pop">
           <div className="mini-head">
             <strong>{monthYear(month)}</strong>
-            <button type="button" className="icon-btn small flip" onClick={() => setMonth(addMonths(month, -1))} aria-label={t("calendar.nav.prev_month", "Previous month")}>
+            <button type="button" className="icon-btn small" onClick={() => setMonth(addMonths(month, -1))} aria-label={t("calendar.nav.prev_month", "Previous month")}>
               <CaretLeft size={16} />
             </button>
-            <button type="button" className="icon-btn small flip" onClick={() => setMonth(addMonths(month, 1))} aria-label={t("calendar.nav.next_month", "Next month")}>
+            <button type="button" className="icon-btn small" onClick={() => setMonth(addMonths(month, 1))} aria-label={t("calendar.nav.next_month", "Next month")}>
               <CaretRight size={16} />
             </button>
           </div>

@@ -8,7 +8,7 @@ import CalendarFeature
 import RemindersFeature
 import ContactsFeature
 
-// Home's search and Today (`.claude/skills/ownwing-design/references/home.md`): both asked of OwnWing
+// Home's search and Today: both asked of OwnWing
 // ID with this phone's access token (`GET /api/search`, `GET /api/hub`), which asks each of the
 // person's apps. What they find opens in the app's module when this person has it, else in Safari.
 
@@ -30,7 +30,7 @@ final class HubSearch {
     private(set) var unavailable: [String] = []
     private var task: Task<Void, Never>?
 
-    /// At least 2 characters typed: the results replace what is under the field.
+    /// At least 2 characters typed: the results take the sheet.
     var active: Bool { WorkspaceSearch.query(text) != nil }
 
     func changed(_ app: AppModel) {
@@ -77,16 +77,16 @@ final class HubSearch {
     }
 }
 
-/// Home's search: a full pill, 48 high, a magnifier, a clear button once something is typed.
+/// Home's search on the paint: a magnifier, a clear button once something is typed.
 struct HubSearchField: View {
     @Bindable var search: HubSearch
     @Environment(AppModel.self) private var app
     @FocusState private var focused: Bool
 
     var body: some View {
-        HStack(spacing: 8) {
-            Image(systemName: "magnifyingglass").font(.system(size: 16, weight: .medium)).foregroundStyle(Palette.label2)
-            TextField(t("ios.app.hub.search.prompt", "Search your apps"), text: $search.text)
+        HStack(spacing: 12) {
+            Image(systemName: "magnifyingglass").font(.system(size: 18, weight: .medium)).foregroundStyle(Palette.label2)
+            TextField(text: $search.text, prompt: Text(t("ios.app.hub.search.prompt", "Search your apps")).foregroundStyle(Brand.ink3)) { Text(t("ios.app.hub.search.prompt", "Search your apps")) }
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .submitLabel(.search)
@@ -94,17 +94,16 @@ struct HubSearchField: View {
                 .accessibilityIdentifier("hub.search")
             if !search.text.isEmpty {
                 Button { search.clear(); focused = false } label: {
-                    Image(systemName: "xmark.circle.fill").foregroundStyle(Palette.label3)
+                    Image(systemName: "xmark.circle.fill").foregroundStyle(Palette.label3).frame(minWidth: 44, minHeight: 44)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(t("ios.app.hub.search.clear", "Clear search"))
             }
         }
-        .font(.system(size: 17))
-        .padding(.horizontal, 18)
-        .frame(height: 48)
-        .background(Palette.card, in: Capsule())
-        .overlay(Capsule().strokeBorder(Palette.separator, lineWidth: 0.5))
+        .font(.body).foregroundStyle(Brand.ink).tint(Brand.blueText)
+        .padding(.leading, 18).padding(.trailing, search.text.isEmpty ? 18 : 6)
+        .frame(minHeight: 50)
+        .background(Brand.surface, in: Capsule())
         .onChange(of: search.text) { _, _ in search.changed(app) }
     }
 }
@@ -119,7 +118,7 @@ struct HubSearchResults: View {
     @State private var settled = true
 
     var body: some View {
-        // each answer's rows arrive 30 ms apart (home.md § Arriving)
+        // each answer's rows arrive 30 ms apart
         TimelineView(.animation(paused: settled)) { clock in
             list.environment(\.hubArrivalMs, settled ? .infinity : clock.date.timeIntervalSince(search.answeredAt) * 1000)
         }
@@ -139,18 +138,24 @@ struct HubSearchResults: View {
         let starts = groups.indices.map { i in groups[..<i].reduce(0) { $0 + $1.items.count } }
         return VStack(alignment: .leading, spacing: HubLayout.groupGap) {
             if groups.isEmpty {
-                Text(search.searching || search.answered.isEmpty ? t("ios.app.hub.search.busy", "Searching…") : t("ios.app.hub.search.none", "No results for “{query}”", ["query": search.answered]))
-                    .font(.subheadline).foregroundStyle(Palette.label2)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 24)
+                if search.searching || search.answered.isEmpty {
+                    HStack(spacing: 10) {
+                        ProgressView()
+                        Text(t("ios.app.hub.search.busy", "Searching…"))
+                    }
+                    .foregroundStyle(Brand.ink2).frame(minHeight: 44)
+                } else {
+                    Text(t("ios.app.hub.search.none", "No results for “{query}”", ["query": search.answered]))
+                        .foregroundStyle(Brand.ink2).frame(minHeight: 44)
+                }
             }
             ForEach(Array(groups.enumerated()), id: \.element.id) { gi, g in
                 VStack(alignment: .leading, spacing: 8) {
                     HStack(spacing: 8) {
-                        HomeMark(source: app.homeMark(g.app, name: g.name), size: 20)
-                        Text(verbatim: g.name).font(.footnote.weight(.semibold)).foregroundStyle(Palette.label2)
+                        AppMark(app.homeMark(g.app, name: g.name), size: 22)
+                        Text(verbatim: g.name).typeface(.label).foregroundStyle(Brand.ink2)
                     }
-                    .padding(.horizontal, 4)
+                    .accessibilityElement(children: .combine).accessibilityAddTraits(.isHeader)
                     .arrive(30 * Double(starts[gi]), 300, rise: 10)
                     HubRows(g.items, inset: HubHitRow.textInset) { hit in
                         Button { open(g.app, hit.url, g.url, hit.title, hit.subtitle, hit.kind) } label: {
@@ -165,55 +170,51 @@ struct HubSearchResults: View {
             if !search.unavailable.isEmpty {
                 Text(t("ios.app.hub.search.unavailable", "Not searched: {apps}", ["apps": search.unavailable.formatted(.list(type: .and).locale(I18n.locale))]))
                     .font(.footnote).foregroundStyle(Palette.label2)
-                    .padding(.horizontal, 4)
             }
         }
     }
 }
 
-/// The grouped list's rows: inset, on the card colour, rounded, hairlines between (inset to the text).
+/// A group's rows on the sheet, hairlines between (inset to the text).
 struct HubRows<Item: Identifiable, Row: View>: View {
     let items: [Item]
     let inset: CGFloat
     let row: (Item) -> Row
 
-    init(_ items: [Item], inset: CGFloat = 64, @ViewBuilder row: @escaping (Item) -> Row) {
+    init(_ items: [Item], inset: CGFloat = 48, @ViewBuilder row: @escaping (Item) -> Row) {
         self.items = items; self.inset = inset; self.row = row
     }
 
     var body: some View {
         VStack(spacing: 0) {
             ForEach(Array(items.enumerated()), id: \.element.id) { i, item in
-                if i > 0 { Rectangle().fill(Palette.separator).frame(height: 0.5).padding(.leading, inset) }
+                if i > 0 { Rectangle().fill(Palette.separator).frame(height: 1).padding(.leading, inset) }
                 row(item)
             }
         }
-        .background(Palette.card, in: RoundedRectangle(cornerRadius: Metrics.cardRadius, style: .continuous))
-        .clipShape(RoundedRectangle(cornerRadius: Metrics.cardRadius, style: .continuous))
     }
 }
 
 /// A hit: its thumbnail (36, radius 8) or its app's mark, the title, the subtitle.
 struct HubHitRow: View {
     let hit: SearchHit
-    let mark: HomeMark.Source
+    let mark: AppMark.Kind
     let thumb: URL?
     let headers: [String: String]
 
     static let thumbSize: CGFloat = 36
-    static let inside: CGFloat = 16
     static let gap: CGFloat = 12
     /// where the hairlines between rows start: at the text
-    static let textInset: CGFloat = 64
+    static let textInset: CGFloat = 48
 
     var body: some View {
         HStack(spacing: Self.gap) {
             // the mark until the thumbnail has come (and when it doesn't)
-            HomeMark(source: mark, size: Self.thumbSize)
+            AppMark(mark, size: Self.thumbSize)
                 .overlay {
                     if let thumb {
                         RemoteImage(thumb, headers: headers, maxPixel: 108, placeholder: .clear)
-                            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                            .clipShape(RoundedRectangle(cornerRadius: Metrics.photoRadius))
                     }
                 }
             VStack(alignment: .leading, spacing: 2) {
@@ -224,7 +225,6 @@ struct HubHitRow: View {
             }
             Spacer(minLength: 0)
         }
-        .padding(.horizontal, Self.inside)
         .padding(.vertical, 8)
         .frame(minHeight: 52)
         .contentShape(Rectangle())
@@ -234,7 +234,7 @@ struct HubHitRow: View {
 
 // MARK: - Today
 
-/// Today on Home: OwnWing's `/api/hub`, at most 5 lines, already in time order.
+/// Today on Home: OwnWing's `/api/hub`, already in time order.
 @MainActor @Observable
 final class HubToday {
     private(set) var items: [TodayItem] = []
@@ -246,117 +246,96 @@ final class HubToday {
         // dev-sim.sh passes the contract's sample
         if app.devMode, let hub = DevFixture.data("OWNWING_DEV_HUB", OwnWingID.HubAnswer.self) {
             now = HubClock.now()
-            items = Array(hub.today.prefix(5))
+            items = hub.today
             return
         }
         #endif
         guard let hub = try? await app.ownwingID.hub() else { return }
         now = HubClock.now()
-        items = Array(hub.today.prefix(5))
+        items = hub.today
     }
 }
 
-/// Today as a bento (home.md § 5): Next in the accent on the left, two rows tall (alone, across both
-/// columns); on the right the Calendar and Reminders counts, each only when it has something.
-struct HubTodayBento: View {
+/// Today: Next, a card in its app's colour with the time large at the end; under it the rest of the day, four lines
+/// at most.
+struct HubTodayList: View {
     let items: [TodayItem]
     let now: Date
     let open: (TodayItem) -> Void
-    let openApp: (String) -> Void
     @Environment(AppModel.self) private var app
+    @Environment(\.dynamicTypeSize) private var type
+
+    static let lines = 4
 
     /// The first event of the day, else the first reminder due. OwnWing's Today already holds only
     /// what is still to come, so the first event in it is the next one (as on the web and Android).
-    var next: TodayItem? {
-        items.first { !$0.isReminder } ?? items.first(where: \.isReminder)
-    }
+    var next: TodayItem? { items.first { !$0.isReminder } ?? items.first }
 
     var body: some View {
-        let events = items.filter { !$0.isReminder }.count
-        let reminders = items.filter(\.isReminder).count
-        // the counts, in the order they arrive: Calendar, then Reminders (after Next)
-        let counts = [("calendar", events), ("reminders", reminders)].filter { $0.1 > 0 }
-        VStack(alignment: .leading, spacing: 12) {
-            HubSectionHead(text: t("ios.app.hub.today", "Today"))
-                .arrive(540, 300, rise: 0)
+        VStack(alignment: .leading, spacing: 14) {
+            Text(t("ios.app.hub.today", "Today")).typeface(.number(20)).foregroundStyle(Brand.ink)
+                .accessibilityAddTraits(.isHeader)
             if let next {
-                HStack(alignment: .top, spacing: HubLayout.cardGap) {
-                    nextCard(next, tall: !counts.isEmpty)
-                        .arrive(610, 520, rise: 18, from: 0.96)
-                    if !counts.isEmpty {
-                        VStack(spacing: HubLayout.cardGap) {
-                            ForEach(Array(counts.enumerated()), id: \.element.0) { i, c in
-                                countCard(c.0, c.1, delay: 680 + 70 * Double(i))
-                                    .arrive(680 + 70 * Double(i), 520, rise: 18, from: 0.96)
-                            }
-                        }
-                        .frame(maxWidth: .infinity, alignment: .top)
+                let rest = items.filter { $0 != next }
+                VStack(alignment: .leading, spacing: 8) {
+                    nextCard(next)
+                    if !rest.isEmpty {
+                        VStack(spacing: 0) { ForEach(rest.prefix(Self.lines)) { row($0) } }
+                    }
+                    if rest.count > Self.lines {
+                        Text(t("ios.app.hub.more_today", "{n, plural, one {# more today} other {# more today}}", ["n": rest.count - Self.lines]))
+                            .font(.subheadline).foregroundStyle(Brand.ink3)
                     }
                 }
             }
         }
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hub.today")
     }
 
-    func nextCard(_ i: TodayItem, tall: Bool) -> some View {
-        Button { open(i) } label: {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .top) {
-                    Text(t("ios.app.hub.next", "Next")).font(.system(size: HubLayout.small, weight: .semibold)).foregroundStyle(.white.opacity(0.8))
-                    Spacer(minLength: 8)
-                    HomeMark(source: app.homeMark(i.app, name: app.appName(i.app)), size: 20)
-                        .frame(width: 32, height: 32)
-                        .background(.white.opacity(0.2), in: Circle())
+    func nextCard(_ i: TodayItem) -> some View {
+        // large text: the time under the words
+        let line = type.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6)) : AnyLayout(HStackLayout(spacing: 12))
+        return Button { open(i) } label: {
+            line {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(t("ios.app.hub.next", "Next")).font(.subheadline)
+                    Text(verbatim: i.title).font(.body.weight(.semibold)).lineLimit(type.isAccessibilitySize ? 2 : 1)
+                    if let s = i.subtitle, !s.isEmpty { Text(verbatim: s).font(.subheadline).lineLimit(1) }
                 }
-                Spacer(minLength: 8)
-                Text(label(i.when(now: now))).font(.system(size: 34, weight: .bold)).tracking(-0.6).monospacedDigit()
-                    .lineLimit(1).minimumScaleFactor(0.6)
-                Text(verbatim: i.title).font(.system(size: HubLayout.cardTitle, weight: .semibold)).lineLimit(1)
-                    .padding(.top, 2)
-                if let s = i.subtitle, !s.isEmpty {
-                    Text(verbatim: s).font(.system(size: HubLayout.small)).foregroundStyle(.white.opacity(0.8)).lineLimit(1)
-                        .padding(.top, 1)
-                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                Text(label(i.when(now: now))).typeface(.number(30)).monospacedDigit()
+                    .lineLimit(1).minimumScaleFactor(0.6).layoutPriority(1)
             }
-            .foregroundStyle(.white)
-            .padding(14)
-            .frame(maxWidth: .infinity, minHeight: height(tall), maxHeight: height(tall), alignment: .leading)
-            .background(Palette.accent, in: RoundedRectangle(cornerRadius: HubLayout.cardRadius, style: .continuous))
-            .contentShape(RoundedRectangle(cornerRadius: HubLayout.cardRadius, style: .continuous))
+            .foregroundStyle(Brand.night)
+            .padding(.horizontal, 16).padding(.vertical, 14)
+            .background(Color(hex: app.homeMark(i.app, name: app.appName(i.app)).color), in: RoundedRectangle(cornerRadius: Metrics.cardRadius))
+            .contentShape(RoundedRectangle(cornerRadius: Metrics.cardRadius))
         }
         .buttonStyle(CardPress())
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("hub.today.next")
     }
 
-    /// a short card's height, or the tall one's: two short ones and the gap between them
-    func height(_ tall: Bool) -> CGFloat { tall ? 2 * HubLayout.todayHeight + HubLayout.cardGap : HubLayout.todayHeight }
-
-    func countCard(_ id: String, _ n: Int, delay: Double) -> some View {
-        Button { openApp(id) } label: {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .top) {
-                    Text(verbatim: app.appName(id)).font(.system(size: HubLayout.small, weight: .semibold)).foregroundStyle(Palette.label2).lineLimit(1)
-                    Spacer(minLength: 8)
-                    HomeMark(source: app.homeMark(id, name: app.appName(id)), size: 28)
+    func row(_ i: TodayItem) -> some View {
+        let time = Text(label(i.when(now: now))).font(.subheadline).monospacedDigit().foregroundStyle(Brand.ink2)
+        return Button { open(i) } label: {
+            HStack(spacing: 12) {
+                AppMark(app.homeMark(i.app, name: app.appName(i.app)), size: 36)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(verbatim: i.title).font(.body.weight(.semibold)).foregroundStyle(Brand.ink).lineLimit(type.isAccessibilitySize ? 2 : 1)
+                    if let s = i.subtitle, !s.isEmpty { Text(verbatim: s).font(.footnote).foregroundStyle(Brand.ink3).lineLimit(1) }
+                    if type.isAccessibilitySize { time }
                 }
-                Spacer(minLength: 0)
-                CountUp(value: n, delay: delay)
-                    .font(.system(size: 34, weight: .bold)).tracking(-0.6).monospacedDigit()
-                    .foregroundStyle(Palette.label)
-                    .lineLimit(1)
-                Text(id == "calendar" ? t("ios.app.hub.events_today", "{n, plural, one {event today} other {events today}}", ["n": n]) : t("ios.app.hub.reminders_due", "{n, plural, one {reminder due} other {reminders due}}", ["n": n]))
-                    .font(.system(size: HubLayout.small)).foregroundStyle(Palette.label2).lineLimit(1)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                if !type.isAccessibilitySize { time }
             }
-            .padding(14)
-            .frame(maxWidth: .infinity, minHeight: HubLayout.todayHeight, maxHeight: HubLayout.todayHeight, alignment: .leading)
-            .background(Palette.card, in: RoundedRectangle(cornerRadius: HubLayout.cardRadius, style: .continuous))
-            .contentShape(RoundedRectangle(cornerRadius: HubLayout.cardRadius, style: .continuous))
+            .frame(minHeight: 60)
+            .contentShape(Rectangle())
         }
         .buttonStyle(CardPress())
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(app.appName(id)), \(n) \(id == "calendar" ? t("ios.app.hub.events_today", "{n, plural, one {event today} other {events today}}", ["n": n]) : t("ios.app.hub.reminders_due", "{n, plural, one {reminder due} other {reminders due}}", ["n": n]))")
-        .accessibilityIdentifier("hub.today.\(id)")
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("hub.today.\(i.app).\(i.id)")
     }
 
     func label(_ w: TodayItem.When) -> String {
@@ -382,14 +361,11 @@ extension AppModel {
         ModuleID(appID: id)?.title ?? directory.first { $0.id == id }?.name ?? id
     }
 
-    /// An app's mark on Home: OwnWing's own apps (and a compiled module's) drawn, an extension's
-    /// own from `/api/apps` (`mark`), else its first letter on its launcher colour.
-    func homeMark(_ id: String, name: String) -> HomeMark.Source {
+    /// An app's logo: drawn when this iPhone has its module, else its own from `/api/apps` (`mark`), else its first letter.
+    func homeMark(_ id: String, name: String) -> AppMark.Kind {
+        if let m = ModuleID(appID: id), adaptive[m] == nil { return m.mark }
         let entry = directory.first { $0.id == id }
-        if let m = ModuleID(appID: id), adaptive[m] == nil, OwnWingID.isCoreApp(id) || entry?.mark == nil { return .drawn(m.mark) }
-        let color = entry?.color.flatMap(Color.init(css:)) ?? Color(hex: 0x636366)
-        if let u = entry?.mark.flatMap(URL.init(string:)) { return .image(u, color: color, name: name) }
-        return .letter(color: color, name: name)
+        return .monogram(id: id, name: name, color: entry?.color.flatMap(UInt32.init(css:)), picture: entry?.mark.flatMap(URL.init(string:)))
     }
 
     /// Opens a search hit or a Today line of app `appID`: in its module when this person has it, at

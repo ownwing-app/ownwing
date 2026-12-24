@@ -18,6 +18,11 @@ public enum ReminderSource: Hashable, Sendable {
 }
 
 /// Screens a Reminders navigation stack pushes.
+/// The floating bar's places: three of the smart lists, then every list.
+enum RemindersPlace: Hashable {
+    case smart(SmartList), lists
+}
+
 public enum RemindersRoute: Hashable {
     case source(ReminderSource)
     case settings
@@ -50,6 +55,22 @@ public final class RemindersModel {
     var lists: [String: Loadable<[Reminder]>] = [:]
     var people: [CalPerson] = []
     var path: [RemindersRoute] = []
+    /// the place open in the floating bar
+    var place: RemindersPlace = .smart(.today)
+    /// each tap on New asks the list on screen for its empty row
+    private(set) var asksNew = 0
+
+    /// New: a reminder in the list on screen (or in Today), a list on the lists' own page.
+    func new() {
+        if path.isEmpty, place == .lists { sheet = .newList; return }
+        if case .source? = path.last {} else { path = [] }
+        asksNew += 1
+    }
+
+    /// What was completed since midnight and the Today list no longer holds.
+    var doneToday: [Reminder] {
+        ReminderRules.doneToday(completed: reminders(.smart(.completed)).value ?? [], today: reminders(.smart(.today)).value ?? [])
+    }
     var sheet: RemindersSheet?
     var toast: String?
     var toastIsError = false
@@ -152,7 +173,7 @@ public final class RemindersModel {
 
     var allLists: [CalCalendar] { (calendars.value ?? []).filter { $0.kind == .reminders } }
     func list(_ id: String) -> CalCalendar? { allLists.first { $0.id == id } }
-    func color(of list: String) -> Color { Color(css: self.list(list)?.color ?? "") ?? Palette.ink3 }
+    func color(of list: String) -> Color { Color(css: self.list(list)?.color ?? "") ?? Color(css: PickedColors.fallback)! }
     var writableLists: [CalCalendar] { allLists.filter(\.writable) }
 
     func title(_ s: ReminderSource) -> String {
@@ -264,14 +285,14 @@ public final class RemindersModel {
 
     func createList(name: String, color: String, icon: String?, family: Bool) async {
         do {
-            let c = try await api.createCalendar(name: name, color: color, kind: .reminders, icon: RemTokens.wire(icon), family: family)
+            let c = try await api.createCalendar(name: name, color: color, kind: .reminders, icon: RemIcons.wire(icon), family: family)
             await loadLists()
             path.append(.source(.list(c.id)))
         } catch { fail(error) }
     }
 
     func editList(_ c: CalCalendar, name: String, color: String, icon: String?) async {
-        do { _ = try await api.updateCalendar(c.id, name: name, color: color, icon: .some(RemTokens.wire(icon))); await loadLists() } catch { fail(error) }
+        do { _ = try await api.updateCalendar(c.id, name: name, color: color, icon: .some(RemIcons.wire(icon))); await loadLists() } catch { fail(error) }
     }
 
     func deleteList(_ c: CalCalendar) async {
@@ -287,11 +308,7 @@ public final class RemindersModel {
     public var unauthorized: Bool { me.error?.isUnauthorized ?? false }
 }
 
-/// Reminders' teal, the web's accent (its mark's, dark enough for white text: 4.6:1).
-enum RemTokens {
-    static let accent = Color(hex: 0x008474)
-    /// the accent as text or a glyph (4.5:1 in both modes; `AccentText`)
-    static let accentText = Color(accentText: 0x008474)
+enum RemIcons {
     /// a list's symbol choices (SF Symbols; the web's names map to them)
     static let icons: [String] = ["list.bullet", "cart", "house", "briefcase", "book", "gift", "heart", "star", "leaf", "airplane", "graduationcap", "fork.knife"]
 

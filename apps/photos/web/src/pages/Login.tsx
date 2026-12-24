@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
-import { Mark } from "../shell";
+// Signing in, and the quiet pages around it: OwnWing's own (the ownwing-design skill), a bird on its blue floor. The
+// shapes are shell.css's `.ow-moment`, the same as OwnWing's sign-in and the servers' error pages.
+import { useEffect, useState, type ReactNode } from "react";
 import { t } from "../i18n";
 
 /** Sign-in goes through OwnWing; the server's /auth/login starts it and brings
@@ -17,25 +18,23 @@ function recentlyTried() {
   }
 }
 
-/** The activity indicator: eight spokes, the brightest leading (styles/app.css, `.ow-spin`). */
-export function Spinner() {
+/** A quiet page: OwnWing's logo, a bird, a line and one thing to do. */
+export function Moment({ bird, children }: { bird: "owen" | "owen-think" | "owen-sleep" | "luna"; children: ReactNode }) {
   return (
-    <svg className="ow-spin" viewBox="0 0 20 20" aria-hidden>
-      <g stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-        {[1, 0.24, 0.3, 0.38, 0.48, 0.6, 0.72, 0.86].map((o, i) => (
-          <path key={i} d="M10 1.75v3.5" opacity={o} transform={`rotate(${i * 45} 10 10)`} />
-        ))}
-      </g>
-    </svg>
+    <main className="ow-moment">
+      <div className="ow-sky">
+        <span className="ow-logo">
+          <img src="/icons/ownwing.svg" alt="OwnWing" />
+        </span>
+        <img src={`/flock/${bird}.svg`} alt="" />
+      </div>
+      <div className="ow-column">{children}</div>
+    </main>
   );
 }
 
 /** `auto`: go straight to OwnWing (first visit, expired session). After signing out the page
- * waits for the button, so signing out does not bounce straight back in.
- *
- * Both are OwnWing's brand moments (the ownwing-design skill), not Photos' own look: OwnWing's
- * tokens, the system font and the blue accent (`.ow-moment` in styles/app.css), Photos' mark and
- * "with OwnWing". */
+ * waits for the button, so signing out does not bounce straight back in. */
 export function Login({ auto }: { auto: boolean }) {
   // a second automatic trip within 30 s means the session did not stick (a cookie problem):
   // stop there and wait for the button rather than loop through OwnWing
@@ -51,45 +50,32 @@ export function Login({ auto }: { auto: boolean }) {
   }, [go]);
   if (go) {
     return (
-      <main className="ow-moment">
-        <div className="ow-column">
-          <Mark size={64} />
-          <p className="ow-wait" role="status">
-            <Spinner />
-            {t("photos.login.going", "Taking you to OwnWing to sign in…")}
-          </p>
-          {/* still here after 3 s (OwnWing slow or out of reach): a way back to the button */}
-          <button
-            type="button"
-            className="ow-text-btn ow-later"
-            onClick={() => {
-              window.stop();
-              setGo(false);
-            }}
-          >
-            {t("photos.common.cancel", "Cancel")}
-          </button>
-        </div>
-      </main>
+      <Moment bird="owen">
+        <p className="ow-wait" role="status">
+          <span className="ow-spin" aria-hidden />
+          {t("photos.login.going", "Taking you to OwnWing to sign in…")}
+        </p>
+        {/* still here after 3 s (OwnWing slow or out of reach): a way back to the button */}
+        <button
+          type="button"
+          className="ow-text-btn ow-later"
+          onClick={() => {
+            window.stop();
+            setGo(false);
+          }}
+        >
+          {t("photos.common.cancel", "Cancel")}
+        </button>
+      </Moment>
     );
   }
   return (
-    <main className="ow-moment">
-      <div className="ow-column">
-        <Mark size={64} />
-        <h1 className="ow-title">{t("photos.login.title", "Sign in to Photos")}</h1>
-        <p className="ow-with">
-          <img src="/icons/ownwing.svg" alt="" width={18} height={18} />
-          {t("photos.login.with_ownwing", "with OwnWing")}
-        </p>
-        <section className="ow-card">
-          <p>{t("photos.login.lede", "Your library on your own server. Sign in with a passkey (Face ID, Touch ID, Windows Hello or your phone) or your OwnWing passcode.")}</p>
-          <button type="button" className="ow-btn" onClick={signInWithOwnWing} autoFocus>
-            {t("photos.login.continue", "Continue with OwnWing")}
-          </button>
-        </section>
-        <p className="ow-foot">{t("photos.login.foot", "OwnWing · private to your server")}</p>
-      </div>
-    </main>
+    <Moment bird="owen">
+      <h1 className="ow-title">{t("photos.login.title", "Sign in to Photos")}</h1>
+      <p className="ow-text">{t("photos.login.lede", "Your library on your own server. Sign in with a passkey (Face ID, Touch ID, Windows Hello or your phone) or your OwnWing passcode.")}</p>
+      <button type="button" className="ow-btn" onClick={signInWithOwnWing} autoFocus>
+        {t("photos.login.continue", "Continue with OwnWing")}
+      </button>
+    </Moment>
   );
 }

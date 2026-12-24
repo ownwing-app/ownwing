@@ -24,10 +24,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -42,8 +40,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.ownwing.core.t
@@ -56,16 +52,19 @@ import app.ownwing.photos.PhotosAPI
 import app.ownwing.photos.SearchInfo
 import app.ownwing.photos.TimelineItem
 import app.ownwing.photos.TimelineQuery
+import app.ownwing.ui.Bird
+import app.ownwing.ui.Button
 import app.ownwing.ui.EmptyState
-import app.ownwing.ui.PlainIcon
-import app.ownwing.ui.SectionHeader
+import app.ownwing.ui.FilterChip
 import app.ownwing.ui.LoadingState
 import app.ownwing.ui.OwnWingGroup
 import app.ownwing.ui.OwnWingRow
 import app.ownwing.ui.OwnWingSearchBar
-import app.ownwing.ui.symbols.Sym
 import app.ownwing.ui.OwnWingSegmented
+import app.ownwing.ui.PlainIcon
+import app.ownwing.ui.SectionHeader
 import app.ownwing.ui.Space
+import app.ownwing.ui.symbols.Sym
 
 typealias OpenViewer = (List<TimelineItem>, Int, Long?) -> Unit
 typealias Push = (PhotosPlace) -> Unit
@@ -89,7 +88,7 @@ fun HomeScreen(model: PhotosModel, open: OpenViewer, push: Push) {
 fun HomeContent(model: PhotosModel, feed: HomeFeed, push: Push) {
     val p = MaterialTheme.colorScheme
     val favorites = t("android.photos.favorites", "Favorites")
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = 16.dp, bottom = 24.dp)) {
         item { PhotosSearchField({ push(PhotosPlace.SearchPage()) }) }
         val hero = feed.marquee.firstOrNull()
         if (hero != null) item {
@@ -181,12 +180,13 @@ fun LibraryContent(
         Box(Modifier.weight(1f)) {
             when {
                 items == null -> LoadingState(Modifier.fillMaxSize())
-                items.isEmpty() -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-                    PhotosSearchField({ push(PhotosPlace.SearchPage()) })
+                items.isEmpty() -> Column(Modifier.fillMaxSize()) {
+                    PhotosSearchField({ push(PhotosPlace.SearchPage()) }, Modifier.padding(top = 16.dp))
                     EmptyState(
-                        Sym.PhotoLibrary, t("android.photos.empty_library", "No photos yet"),
+                        t("android.photos.empty_library", "No photos yet"),
                         if (space == LibrarySpace.FAMILY) t("android.photos.empty.family_text", "The family library is empty. Select photos in your library and choose Move to the family library, or let your phone's backup add them (Settings › Family library).")
                         else t("android.photos.empty.library_text", "Turn on Backup on your phone, or add some to your library folder, and they appear here."),
+                        Modifier.weight(1f), if (space == LibrarySpace.FAMILY) Bird.Nest else Bird.Bill,
                         action = t("android.photos.backup", "Backup") to { push(PhotosPlace.Backup) },
                     )
                 }
@@ -245,8 +245,8 @@ fun CollectionScreen(model: PhotosModel, title: String, query: TimelineQuery, no
             Box(Modifier.weight(1f)) {
                 when {
                     items == null -> LoadingState(Modifier.fillMaxSize())
-                    items.isEmpty() -> if (inTrash) EmptyState(Sym.Delete, t("android.photos.empty_trash_title", "The trash is empty"), t("android.photos.empty.trash", "The trash is empty."))
-                        else EmptyState(Sym.PhotoLibrary, t("android.photos.empty", "Nothing here"), t("android.photos.empty.default", "Nothing here yet."))
+                    items.isEmpty() -> if (inTrash) EmptyState(t("android.photos.empty_trash_title", "The trash is empty"), t("android.photos.empty.trash", "The trash is empty."), Modifier.fillMaxSize(), Bird.Sleep)
+                        else EmptyState(t("android.photos.empty", "Nothing here"), t("android.photos.empty.default", "Nothing here yet."), Modifier.fillMaxSize())
                     else -> PhotoGrid(model, items, selection, byDay = query !is TimelineQuery.Range, onOpen = { open(items, it, null) })
                 }
             }
@@ -271,10 +271,10 @@ fun MemoriesScreen(model: PhotosModel, open: OpenViewer, push: Push) {
 @Composable
 fun MemoriesContent(model: PhotosModel, feed: MemoryFeed, push: Push) {
     if (feed.featured.isEmpty() && feed.shelves.isEmpty()) {
-        EmptyState(Sym.Movie, t("android.photos.tab.memories", "Memories"), t("android.photos.no_memories", "Memories appear as your library grows"), Modifier.fillMaxSize())
+        EmptyState(t("android.photos.tab.memories", "Memories"), t("android.photos.no_memories", "Memories appear as your library grows"), Modifier.fillMaxSize())
         return
     }
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = 16.dp, bottom = 24.dp)) {
         if (feed.featured.isNotEmpty()) item(key = "featured") {
             MemoryCarousel(model, feed.featured.map { m -> CarouselCardData(m.covers.firstOrNull(), m.title, m.count?.let { countText(it) }) { openMemory(m, push) } }, height = 280.dp)
         }
@@ -308,19 +308,19 @@ fun PeopleContent(model: PhotosModel, people: List<Person>, pairs: List<app.ownw
     val p = MaterialTheme.colorScheme
     val shown = people.filter { it.hidden == showHidden && (showHidden || (it.count ?: 0) > 0) }
     if (shown.isEmpty() && pairs.isEmpty()) {
-        EmptyState(Sym.Group, t("android.photos.tab.people", "People"), t("android.photos.empty.people", "People appear here once Photos has found faces in your library."), Modifier.fillMaxSize())
+        EmptyState(t("android.photos.tab.people", "People"), t("android.photos.empty.people", "People appear here once Photos has found faces in your library."), Modifier.fillMaxSize(), Bird.Nest)
         return
     }
     LazyVerticalGrid(GridCells.Adaptive(104.dp), Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (!showHidden && pairs.isNotEmpty()) item(span = { GridItemSpan(maxLineSpan) }) {
             val pair = pairs.first()
-            Column(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.extraLarge).background(p.secondaryContainer).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(t("android.photos.same_person", "Same person?"), color = p.onSecondaryContainer, style = MaterialTheme.typography.titleMedium)
+            Column(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.extraLarge).background(p.primaryContainer).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(t("android.photos.same_person", "Same person?"), color = p.onPrimaryContainer, style = MaterialTheme.typography.titleMedium)
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                     FaceImage(model, pair.a.face, 56); FaceImage(model, pair.b.face, 56)
                     Column(Modifier.weight(1f)) {
-                        Text(pair.a.name ?: t("android.photos.unnamed", "Unnamed"), color = p.onSecondaryContainer, style = MaterialTheme.typography.bodyLarge, maxLines = 1)
-                        Text(pair.b.name ?: t("android.photos.unnamed", "Unnamed"), color = p.onSecondaryContainer.copy(alpha = 0.8f), style = MaterialTheme.typography.bodyMedium, maxLines = 1)
+                        Text(pair.a.name ?: t("android.photos.unnamed", "Unnamed"), color = p.onPrimaryContainer, style = MaterialTheme.typography.bodyLarge, maxLines = 1)
+                        Text(pair.b.name ?: t("android.photos.unnamed", "Unnamed"), color = p.onPrimaryContainer.copy(alpha = 0.8f), style = MaterialTheme.typography.bodyMedium, maxLines = 1)
                     }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -413,17 +413,17 @@ fun MoreContent(push: Push) {
     }
 }
 
-/** A library shortcut as Google Photos' Collections draws it: a tonal card, the glyph over its name (Trash in the error tones). */
+/** A library shortcut: a soft card, the glyph over its name (Trash in the error tones). */
 @Composable
 private fun LibraryCard(title: String, icon: androidx.compose.ui.graphics.vector.ImageVector, modifier: Modifier, onClick: () -> Unit) {
     val c = MaterialTheme.colorScheme
     val trash = icon == Sym.Delete
     Column(
-        modifier.clip(MaterialTheme.shapes.largeIncreased).background(if (trash) c.errorContainer else c.secondaryContainer).clickable(onClick = onClick).padding(16.dp),
+        modifier.clip(MaterialTheme.shapes.largeIncreased).background(if (trash) c.errorContainer else c.primaryContainer).clickable(onClick = onClick).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
-        Icon(icon, null, tint = if (trash) c.onErrorContainer else c.onSecondaryContainer, modifier = Modifier.size(24.dp))
-        Text(title, style = MaterialTheme.typography.titleMedium, color = if (trash) c.onErrorContainer else c.onSecondaryContainer, maxLines = 1)
+        Icon(icon, null, tint = if (trash) c.onErrorContainer else c.onPrimaryContainer, modifier = Modifier.size(24.dp))
+        Text(title, style = MaterialTheme.typography.titleMedium, color = if (trash) c.onErrorContainer else c.onPrimaryContainer, maxLines = 1)
     }
 }
 
@@ -445,7 +445,7 @@ fun FolderScreen(model: PhotosModel, path: String, open: OpenViewer, push: Push,
                         }
                     }
                     if (items != null && items.isNotEmpty()) PhotoGrid(model, items, selection, byDay = false, onOpen = { open(items, it, null) })
-                    else if (items != null && list.folders.isEmpty()) EmptyState(Sym.Folder, t("android.photos.empty_folder", "Empty folder"), modifier = Modifier.fillMaxSize())
+                    else if (items != null && list.folders.isEmpty()) EmptyState(t("android.photos.empty_folder", "Empty folder"), modifier = Modifier.fillMaxSize())
                 }
             }
         }
@@ -471,7 +471,7 @@ fun SearchScreen(model: PhotosModel, initial: String, open: OpenViewer, back: ()
     }
     PhotosScreen(t("android.photos.search", "Search"), back, selection = selection, toolbar = { SelectionToolbar(model, selection) }) {
         Column(Modifier.fillMaxSize()) {
-            OwnWingSearchBar(text, { text = it }, t("android.photos.search_hint", "Search photos, people, places"), Modifier.padding(horizontal = 16.dp))
+            OwnWingSearchBar(text, { text = it }, t("android.photos.search_hint", "Search photos, people, places"), Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp))
             val r = result
             if (r != null) {
                 LazyRow(contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -480,7 +480,7 @@ fun SearchScreen(model: PhotosModel, initial: String, open: OpenViewer, back: ()
                     item { FilterChip(selected = byDate, onClick = { byDate = true }, label = { Text(t("android.photos.by_date", "By date")) }) }
                 }
                 Box(Modifier.weight(1f)) {
-                    if (r.first.isEmpty()) EmptyState(Sym.SearchOff, t("android.photos.no_results", "No photos found"), t("android.photos.nothing_matches_yet", "Nothing matches yet. Try other words, or another language."))
+                    if (r.first.isEmpty()) EmptyState(t("android.photos.no_results", "No photos found"), t("android.photos.nothing_matches_yet", "Nothing matches yet. Try other words, or another language."), Modifier.fillMaxSize(), Bird.Think)
                     else PhotoGrid(model, r.first, selection, byDay = false, onOpen = { open(r.first, it, null) })
                 }
             } else if (error != null) Text(error!!, color = p.error, modifier = Modifier.padding(16.dp))

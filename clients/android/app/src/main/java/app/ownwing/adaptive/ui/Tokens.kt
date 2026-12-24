@@ -1,12 +1,9 @@
 package app.ownwing.adaptive.ui
 
-import app.ownwing.ui.isDark
-import app.ownwing.ui.success
-import app.ownwing.ui.warning
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
@@ -15,24 +12,26 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.material3.ColorScheme
-import androidx.compose.ui.graphics.toArgb
-import com.materialkolor.hct.Hct
+import app.ownwing.ui.BrandFont
+import app.ownwing.ui.RoomColors
+import app.ownwing.ui.isDark
+import app.ownwing.ui.success
+import app.ownwing.ui.warning
 
-/** The extension's accent (its manifest colour, `launcher.color`): `accent`, and `accentSoft` its tint. */
+/** The `accent` token: the paint of the extension's room (its manifest colour, `launcher.color`), for fills; `accentSoft` is its soft ground. */
 val LocalAccent = compositionLocalOf<Color?> { null }
 
 /** The document's colour, space, radius and text style tokens (README § 3) in OwnWing's values. */
 object Tokens {
-    // the system hues in Google's palette (the iPhone keeps Apple's), a step lighter in the dark scheme
-    private val systemLight = mapOf(
-        "red" to 0xFFD93025, "orange" to 0xFFE8710A, "yellow" to 0xFFF9AB00, "green" to 0xFF1E8E3E, "mint" to 0xFF00897B, "teal" to 0xFF129EAF,
-        "cyan" to 0xFF1A9FD6, "blue" to 0xFF1A73E8, "indigo" to 0xFF5B5BD6, "purple" to 0xFF9334E6, "pink" to 0xFFD01884, "brown" to 0xFF8D6E63, "gray" to 0xFF80868B,
-    )
-    private val systemDark = mapOf(
-        "red" to 0xFFF28B82, "orange" to 0xFFFCAD70, "yellow" to 0xFFFDD663, "green" to 0xFF81C995, "mint" to 0xFF5BD4C4, "teal" to 0xFF78D9EC,
-        "cyan" to 0xFF8AB4F8, "blue" to 0xFF8AB4F8, "indigo" to 0xFFA0A0F0, "purple" to 0xFFD7AEFB, "pink" to 0xFFFF8BCB, "brown" to 0xFFBCAAA4, "gray" to 0xFF9AA0A6,
-    )
+    /** The colours a document names, each one of the brand's (README § 3): a room's `paint` as a fill, its `text` as words and glyphs. */
+    val named = mapOf(
+        "red" to 0xFFFF6152, "orange" to 0xFFFF9A3D, "yellow" to 0xFFFFC83D, "green" to 0xFF2DBE8D, "mint" to 0xFFA3D43B, "teal" to 0xFF17B8C4,
+        "cyan" to 0xFF36A9FF, "blue" to 0xFF3B6CFF, "indigo" to 0xFF323B78, "purple" to 0xFF9A7BFF, "pink" to 0xFFFF7FA8, "brown" to 0xFFD9A066, "gray" to 0xFF8FA9CC,
+    ).mapValues { RoomColors.of(Color(it.value)) }
+
+    /** The colour as words or a thin glyph (4.5:1 on every ground); [color] is the same one as a fill. */
+    fun words(v: Any?, p: ColorScheme, accent: Color?): Color? =
+        if (v == "accent") p.primary else named[v]?.text?.of(p.isDark) ?: color(v, p, accent)
 
     /** A colour token or `#RRGGBB[AA]`; null for anything else (the property takes its default). */
     fun color(v: Any?, p: ColorScheme, accent: Color?): Color? {
@@ -49,7 +48,7 @@ object Tokens {
         val a = accent ?: p.primary
         return when (s) {
             "accent" -> a
-            "accentSoft" -> a.copy(alpha = if (p.isDark) 0.22f else 0.14f)
+            "accentSoft" -> p.primaryContainer
             "ink" -> p.onSurface
             "ink2" -> p.onSurfaceVariant
             "ink3" -> p.outline
@@ -65,7 +64,7 @@ object Tokens {
             "success" -> p.success
             "warning" -> p.warning
             "clear" -> Color.Transparent
-            else -> (if (p.isDark) systemDark[s] else systemLight[s])?.let { Color(it) }
+            else -> named[s]?.paint?.of(p.isDark)
         }
     }
 
@@ -84,16 +83,18 @@ object Tokens {
 
     const val READABLE = 680
 
-    /** A text style at the default size (sp: the font scale applies), on M3's type scale: the family is the theme's Google Sans Flex. */
-    fun text(style: String?): TextStyle = when (style) {
-        "largeTitle" -> TextStyle(fontSize = 32.sp, lineHeight = 40.sp, fontWeight = FontWeight.Bold)
-        "title" -> TextStyle(fontSize = 28.sp, lineHeight = 36.sp, fontWeight = FontWeight.Bold)
-        "title2" -> TextStyle(fontSize = 24.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold)
-        "title3" -> TextStyle(fontSize = 20.sp, lineHeight = 28.sp, fontWeight = FontWeight.SemiBold)
-        "headline" -> TextStyle(fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold)
+    /** A text style at the default size (sp: the font scale applies), on M3's type scale: titles in Gabarito, what is read in Google Sans Flex. */
+    fun text(style: String?): TextStyle = plain(style).let { if (it.fontFamily == null) it.copy(fontFamily = BrandFont.family(it.fontSize)) else it }
+
+    private fun plain(style: String?): TextStyle = when (style) {
+        "largeTitle" -> TextStyle(fontSize = 32.sp, lineHeight = 40.sp, fontFamily = BrandFont.display, fontWeight = FontWeight.ExtraBold)
+        "title" -> TextStyle(fontSize = 28.sp, lineHeight = 36.sp, fontFamily = BrandFont.display, fontWeight = FontWeight.ExtraBold)
+        "title2" -> TextStyle(fontSize = 24.sp, lineHeight = 32.sp, fontFamily = BrandFont.display, fontWeight = FontWeight.ExtraBold)
+        "title3" -> TextStyle(fontSize = 20.sp, lineHeight = 28.sp, fontFamily = BrandFont.display, fontWeight = FontWeight.ExtraBold)
+        "headline" -> TextStyle(fontSize = 16.sp, lineHeight = 24.sp, fontFamily = BrandFont.display, fontWeight = FontWeight.ExtraBold)
         "callout" -> TextStyle(fontSize = 16.sp, lineHeight = 24.sp)
         "subheadline" -> TextStyle(fontSize = 14.sp, lineHeight = 20.sp)
-        "footnote" -> TextStyle(fontSize = 12.sp, lineHeight = 16.sp)
+        "footnote" -> TextStyle(fontSize = 13.sp, lineHeight = 16.sp)
         "caption" -> TextStyle(fontSize = 12.sp, lineHeight = 16.sp)
         "caption2" -> TextStyle(fontSize = 11.sp, lineHeight = 16.sp)
         else -> TextStyle(fontSize = 16.sp, lineHeight = 24.sp)
@@ -129,21 +130,9 @@ object Tokens {
 @Composable
 fun palette(): ColorScheme = MaterialTheme.colorScheme.withInk(LocalInk.current)
 
-/**
- * A document colour as a Material tonal pair (container, on-container), as Android 16's Settings circles do: the colour's hue
- * and chroma at fixed tones (light: container 90, glyph 10; dark: container 30, glyph 90). A near-grey colour stays grey.
- * Never a saturated fill with a white glyph.
- */
-fun tonalPair(c: Color, dark: Boolean): Pair<Color, Color> {
-    val h = Hct.fromInt(c.copy(alpha = 1f).toArgb())
-    val chroma = h.chroma.coerceAtMost(40.0)
-    fun tone(t: Double) = Color(Hct.from(h.hue, chroma, t).toInt())
-    return if (dark) tone(30.0) to tone(90.0) else tone(90.0) to tone(10.0)
-}
+/** A document colour as a soft ground and what stands on it: worked out as a room's own (`RoomColors`), so the glyph always reads. */
+fun tonalPair(c: Color, dark: Boolean): Pair<Color, Color> = RoomColors.of(c.copy(alpha = 1f)).let { it.soft.of(dark) to it.text.of(dark) }
 
 /** [tonalPair] in the current scheme's mode. */
 @Composable
-fun tonal(c: Color): Pair<Color, Color> {
-    val dark = MaterialTheme.colorScheme.isDark
-    return androidx.compose.runtime.remember(c, dark) { tonalPair(c, dark) }
-}
+fun tonal(c: Color): Pair<Color, Color> = tonalPair(c, MaterialTheme.colorScheme.isDark)

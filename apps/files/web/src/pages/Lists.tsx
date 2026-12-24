@@ -3,7 +3,7 @@ import { useEffect, useMemo } from "react";
 import * as act from "../actions";
 import { Files } from "../Files";
 import { sortNodes } from "../format";
-import { Clock, MagnifyingGlass, ShieldWarning, Star, Trash } from "../icons";
+import { ShieldWarning, Star, Trash } from "../icons";
 import { docTypeLabel, useAiStatus } from "../ai";
 import { navigate, useLocation } from "../router";
 import { PageHead } from "../shell";
@@ -22,7 +22,7 @@ export function Recent() {
       {!l.items ? (
         <ListSkeleton />
       ) : (
-        <Files items={l.items} mode="recent" empty={<Empty icon={<Clock size={30} />} title={t("files.recent.empty.title", "Nothing yet")} text={t("files.recent.empty.text", "Files you add, change or open show up here.")} />} />
+        <Files items={l.items} mode="recent" empty={<Empty bird="owen" title={t("files.recent.empty.title", "Nothing yet")} text={t("files.recent.empty.text", "Files you add, change or open show up here.")} />} />
       )}
     </div>
   );
@@ -39,7 +39,7 @@ export function Starred() {
       {!items ? (
         <ListSkeleton />
       ) : (
-        <Files items={items} mode="starred" empty={<Empty icon={<Star size={30} />} title={t("files.starred.empty.title", "No stars yet")} text={t("files.starred.empty.text", "Star a file or a folder (S) to find it here in one click.")} />} />
+        <Files items={items} mode="starred" empty={<Empty bird="owen" title={t("files.starred.empty.title", "No stars yet")} text={t("files.starred.empty.text", "Star a file or a folder (S) to find it here in one click.")} />} />
       )}
     </div>
   );
@@ -64,7 +64,7 @@ export function TrashPage({ days }: { days: number }) {
       {!l.items ? (
         <ListSkeleton />
       ) : (
-        <Files items={l.items} mode="trash" empty={<Empty icon={<Trash size={30} />} title={t("files.trash.empty.title", "The trash is empty")} text={t("files.trash.empty.text", "What you delete waits here before it leaves your server.")} />} />
+        <Files items={l.items} mode="trash" empty={<Empty bird="owen-cheer" title={t("files.trash.empty.title", "The trash is empty")} text={t("files.trash.empty.text", "What you delete waits here before it leaves your server.")} />} />
       )}
     </div>
   );
@@ -182,18 +182,19 @@ export function Search() {
         <Files
           items={l.items}
           mode="search"
-          empty={<Empty icon={<MagnifyingGlass size={30} />} title={t("files.search.none", "No matches")} text={q.length < 3 ? t("files.search.short", "Names are searched in any part; try a longer word.") : aiStatus?.ml && aiStatus.on ? t("files.search.other_words_meaning", "Names, the words inside documents and what they're about are searched. Try other words, or fewer filters.") : t("files.search.other_words", "Names and the words inside documents are searched. Try another word, or fewer filters.")} />}
+          empty={<Empty bird="owen-think" title={t("files.search.none", "No matches")} text={q.length < 3 ? t("files.search.short", "Names are searched in any part; try a longer word.") : aiStatus?.ml && aiStatus.on ? t("files.search.other_words_meaning", "Names, the words inside documents and what they're about are searched. Try other words, or fewer filters.") : t("files.search.other_words", "Names and the words inside documents are searched. Try another word, or fewer filters.")} />}
         />
       )}
     </div>
   );
 }
 
-export function Empty({ icon, title, text }: { icon: React.ReactNode; title: string; text: string }) {
+/** Nothing here: a bird, a line, a way on. Owen waits; Luna sleeps when search or sharing has nothing. */
+export function Empty({ bird = "owen", title, text }: { bird?: "owen" | "owen-think" | "owen-cheer" | "owen-sleep" | "luna" | "bill"; title: string; text: string }) {
   return (
     <div className="empty">
       <div className="empty-art" aria-hidden>
-        {icon}
+        <img src={`/flock/${bird}.svg`} alt="" />
       </div>
       <strong>{title}</strong>
       <p>{text}</p>

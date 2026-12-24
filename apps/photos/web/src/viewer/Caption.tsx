@@ -79,7 +79,7 @@ export function Caption({ asset, onClose }: { asset: Asset | null; onClose(): vo
       <button className="cap-line" onClick={() => actions.open({ kind: "rename", asset })}>
         <FileImage size={18} />
         <span>
-          <strong dir="auto" className="cap-file">{name}</strong>
+          <strong dir="auto">{name}</strong>
           <small className="figures">{[ext, mp, asset.width && `${asset.width} × ${asset.height}`, file && bytes(file.size), asset.duration_ms ? `${(asset.duration_ms / 1000).toFixed(1)} s` : null].filter(Boolean).join(" · ")}</small>
         </span>
         <PencilSimple size={14} className="cap-edit" />
@@ -102,7 +102,7 @@ export function Caption({ asset, onClose }: { asset: Asset | null; onClose(): vo
         </div>
       )}
       {asset.faces?.length > 0 && (
-        <div className="cap-line cap-faces">
+        <div className="cap-line">
           <UserCircle size={18} />
           <span className="cap-face-row">
             {asset.faces.map((f) => (
@@ -122,13 +122,13 @@ export function Caption({ asset, onClose }: { asset: Asset | null; onClose(): vo
         </span>
       </button>
       {asset.caption && (
-        <div className="cap-line cap-sees">
+        <div className="cap-line">
           <MagicWand size={18} />
           <span><small>{t("photos.caption.what_photos_sees", "What Photos sees")}</small><span className="cap-sees-text">{asset.caption}</span></span>
         </div>
       )}
       {asset.text && <PhotoText text={asset.text} />}
-      <button className={`cap-line cap-private${asset.private ? " on" : ""}`} onClick={() => actions.setPrivate([asset.id], !asset.private)}>
+      <button className={`cap-line${asset.private ? " on" : ""}`} onClick={() => actions.setPrivate([asset.id], !asset.private)}>
         {asset.private ? <Lock size={18} /> : <LockOpen size={18} />}
         <span>
           <strong>{asset.private ? t("photos.caption.private", "Private") : t("photos.caption.mark_private", "Mark private")}</strong>
@@ -160,7 +160,7 @@ function PhotoText({ text }: { text: string }) {
     }
   };
   return (
-    <div className="cap-line cap-ocr">
+    <div className="cap-line">
       <TextT size={18} />
       <span>
         <small>{t("photos.caption.text_in_photo", "Text in this photo")}</small>

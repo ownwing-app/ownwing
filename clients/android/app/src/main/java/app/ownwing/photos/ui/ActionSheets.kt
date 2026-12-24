@@ -1,43 +1,35 @@
 package app.ownwing.photos.ui
 
-import androidx.compose.material3.MaterialTheme
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.provider.MediaStore
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.rememberModalBottomSheetState
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.style.TextAlign
-import app.ownwing.ui.PlainIcon
-import app.ownwing.ui.symbols.Sym
-import androidx.compose.material3.Button
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.FilterChip
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -46,11 +38,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import app.ownwing.core.t
 import app.ownwing.photos.ActionBodies
 import app.ownwing.photos.FileAsOptions
@@ -63,10 +57,14 @@ import app.ownwing.photos.fileSorted
 import app.ownwing.photos.move
 import app.ownwing.photos.setPrivate
 import app.ownwing.photos.shareUrl
+import app.ownwing.ui.AlertDialog
+import app.ownwing.ui.Button
+import app.ownwing.ui.FilterChip
 import app.ownwing.ui.OwnWingSwitch
+import app.ownwing.ui.PlainIcon
+import app.ownwing.ui.symbols.Sym
 import java.time.LocalDate
 import java.time.LocalTime
-import java.time.ZoneId
 
 /** A sheet over some photos (the iPhone's `PhotoSheet`). */
 sealed interface PhotoSheet {
@@ -121,7 +119,7 @@ fun SheetColumn(title: String, content: @Composable ColumnScope.() -> Unit) {
     }
 }
 
-/** A share or action target as Google Photos draws it: a tonal circle over its label, in a row. */
+/** A share or action target as a tonal circle over its label, in a row. */
 @Composable
 fun SheetTarget(icon: ImageVector, label: String, onClick: () -> Unit) {
     Column(Modifier.width(80.dp).clip(MaterialTheme.shapes.large).clickable(onClick = onClick).padding(vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {

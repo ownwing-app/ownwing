@@ -110,8 +110,6 @@ case $cmd in
     M=$(host) || exit 1; lock
     sync_tree "$M" || exit 1
     rsync -az --delete -e "ssh ${KEY[*]}" --exclude .build --exclude '*.xcodeproj' --exclude Config.xcconfig "$REPO/clients/drive/" "$M:Developer/ownwing/clients/drive/" || exit 1
-    # OwnWing's tile for the sign-in page (clients/drive/page.html)
-    ssh "${KEY[@]}" "$M" 'mkdir -p ~/Developer/ownwing/docs/brand' && rsync -az -e "ssh ${KEY[*]}" "$REPO/docs/brand/ownwing-icon.svg" "$M:Developer/ownwing/docs/brand/" || exit 1
     if [ "${1:-}" = build ]; then
       # compiles the app and its Finder extension, unsigned (an SSH session can't sign)
       ssh "${KEY[@]}" "$M" "cd ~/Developer/ownwing && UNSIGNED=1 clients/drive/scripts/mac.sh"

@@ -18,7 +18,7 @@ struct SheetFrame<Content: View>: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            GroupedList {
                 content
                 if let note { Section { } footer: { Text(note) } }
             }
@@ -60,7 +60,7 @@ struct MoveSheet: View {
                         Button(t("ios.photos.photos", "Photos")) { path = "" }
                         let crumbs = path.isEmpty ? [] : path.split(separator: "/").map(String.init)
                         ForEach(Array(crumbs.enumerated()), id: \.offset) { i, c in
-                            Image(systemName: "chevron.forward").font(.caption2.weight(.bold)).foregroundStyle(PhotosTokens.ink3)
+                            Image(systemName: "chevron.forward").font(.caption2.weight(.bold)).foregroundStyle(Palette.label2)
                             Button(c) { path = crumbs.prefix(i + 1).joined(separator: "/") }
                         }
                     }
@@ -72,14 +72,14 @@ struct MoveSheet: View {
                         HStack {
                             Label(f.name, systemImage: "folder")
                             Spacer()
-                            if let c = f.count, c > 0 { Text(PhotosFormat.number(c)).foregroundStyle(PhotosTokens.ink3).monospacedDigit() }
-                            Image(systemName: "chevron.forward").font(.caption.weight(.semibold)).foregroundStyle(PhotosTokens.ink3)
+                            if let c = f.count, c > 0 { Text(PhotosFormat.number(c)).foregroundStyle(Palette.label2).monospacedDigit() }
+                            Image(systemName: "chevron.forward").font(.caption.weight(.semibold)).foregroundStyle(Palette.label2)
                         }
                     }
-                    .foregroundStyle(PhotosTokens.ink)
+                    .foregroundStyle(Palette.label)
                 }
                 HStack {
-                    Image(systemName: "folder.badge.plus").foregroundStyle(PhotosTokens.ink3)
+                    Image(systemName: "folder.badge.plus").foregroundStyle(Palette.label2)
                     TextField(t("ios.photos.new_folder_here", "New folder here"), text: $newName)
                         .onSubmit { let n = newName.trimmingCharacters(in: .whitespaces); if !n.isEmpty { Task { await move(path.isEmpty ? n : "\(path)/\(n)") } } }
                         .submitLabel(.go)
@@ -112,10 +112,10 @@ struct RenameSheet: View {
     var body: some View {
         SheetFrame(title: t("ios.photos.rename_the_file", "Rename the file"), note: asset?.isLive == true ? t("ios.photos.live_renamed", "The Live Photo's motion part is renamed with it.") : nil,
                    action: t("ios.photos.rename", "Rename"), busy: busy, disabled: stem.trimmingCharacters(in: .whitespaces).isEmpty, perform: save) {
-            Section(t("ios.photos.file_name", "File name")) {
+            Section(head: t("ios.photos.file_name", "File name")) {
                 HStack(spacing: 2) {
                     TextField(t("ios.photos.file_name", "File name"), text: $stem).textInputAutocapitalization(.never).autocorrectionDisabled()
-                    Text(ext).foregroundStyle(PhotosTokens.ink3)
+                    Text(ext).foregroundStyle(Palette.label2)
                 }
             }
         }
@@ -221,7 +221,7 @@ struct PlaceSheet: View {
             Section {
                 MapReader { proxy in
                     Map(position: $position) {
-                        if let c = parsed { Marker("", coordinate: c).tint(style.accent.accent) }
+                        if let c = parsed { Marker("", coordinate: c).tint(style.room.paint) }
                     }
                     .mapStyle(.standard(pointsOfInterest: .excludingAll))
                     .onTapGesture { p in
@@ -232,9 +232,9 @@ struct PlaceSheet: View {
                     }
                 }
                 .frame(height: 280)
-                .listRowInsets(EdgeInsets())
+                .listRowInsets(.sheet)
             }
-            Section(t("ios.photos.coordinates", "Coordinates")) {
+            Section(head: t("ios.photos.coordinates", "Coordinates")) {
                 TextField(t("ios.photos.45_5019_73_5674_paste", "45.5019, -73.5674 (paste from a map)"), text: $text).keyboardType(.numbersAndPunctuation)
             }
             if hadPlace || ids.count > 1 {
@@ -280,7 +280,7 @@ struct CaptionSheet: View {
 
     var body: some View {
         SheetFrame(title: t("ios.photos.caption", "Caption"), action: t("ios.photos.save_into_file", "Save into the file"), busy: busy, perform: save) {
-            Section(t("ios.photos.what_is_happening_here", "What is happening here")) {
+            Section(head: t("ios.photos.what_is_happening_here", "What is happening here")) {
                 TextField(t("ios.photos.iftar_chez_grand_m_re", "Iftar chez grand-mère, Rabat"), text: $text, axis: .vertical).lineLimit(3...8)
             }
         }
@@ -314,7 +314,7 @@ struct AlbumSheet: View {
         SheetFrame(title: t("ios.photos.add_photos_to_album", "Add {photos} to an album", ["photos": PhotosFormat.count(ids.count, "photo")]), note: t("ios.photos.albums_live_in_photos", "Albums live in Photos only; the files stay where they are.")) {
             Section {
                 HStack {
-                    Image(systemName: "plus.rectangle.on.rectangle").foregroundStyle(PhotosTokens.ink3)
+                    Image(systemName: "plus.rectangle.on.rectangle").foregroundStyle(Palette.label2)
                     TextField(t("ios.photos.new_album", "New album"), text: $newName).submitLabel(.done)
                         .onSubmit {
                             let n = newName.trimmingCharacters(in: .whitespaces)
@@ -328,25 +328,25 @@ struct AlbumSheet: View {
                 ForEach(albums ?? []) { a in
                     Button { Task { await model.addToAlbum(a, ids); dismiss() } } label: {
                         HStack(spacing: 12) {
-                            RemoteImage(a.cover.flatMap { model.thumb($0, .small) }, headers: model.headers, maxPixel: 120, placeholder: PhotosTokens.tileEmpty)
-                                .frame(width: 44, height: 44).clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                            RemoteImage(a.cover.flatMap { model.thumb($0, .small) }, headers: model.headers, maxPixel: 120, placeholder: Brand.well)
+                                .frame(width: 44, height: 44).clipShape(RoundedRectangle(cornerRadius: Metrics.photoRadius))
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(a.name).foregroundStyle(PhotosTokens.ink)
-                                Text(PhotosFormat.count(a.count ?? 0, "photo")).font(.footnote).foregroundStyle(PhotosTokens.ink3)
+                                Text(a.name).foregroundStyle(Palette.label)
+                                Text(PhotosFormat.count(a.count ?? 0, "photo")).font(.footnote).foregroundStyle(Palette.label2)
                             }
                         }
                     }
                 }
             }
             if !shared.isEmpty {
-                Section(t("ios.photos.shared.title", "Shared albums")) {
+                Section(head: t("ios.photos.shared.title", "Shared albums")) {
                     ForEach(shared) { a in
                         Button { Task { if await model.addToShared(a, ids) { dismiss() } } } label: {
                             HStack(spacing: 12) {
-                                Image(systemName: "person.2.fill").foregroundStyle(PhotosTokens.ink3).frame(width: 44, height: 44)
+                                Image(systemName: "person.2.fill").foregroundStyle(Palette.label2).frame(width: 44, height: 44)
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(a.name).foregroundStyle(PhotosTokens.ink)
-                                    Text(PhotosFormat.count(a.count, "photo")).font(.footnote).foregroundStyle(PhotosTokens.ink3)
+                                    Text(a.name).foregroundStyle(Palette.label)
+                                    Text(PhotosFormat.count(a.count, "photo")).font(.footnote).foregroundStyle(Palette.label2)
                                 }
                             }
                         }
@@ -385,8 +385,8 @@ struct FileAsSheet: View {
                 ForEach(Self.options, id: \.key) { o in
                     Button { Task { await model.fileAs(ids, o.key); dismiss() } } label: {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(o.label).foregroundStyle(PhotosTokens.ink)
-                            Text(o.folder).font(.footnote).foregroundStyle(PhotosTokens.ink3)
+                            Text(o.label).foregroundStyle(Palette.label)
+                            Text(o.folder).font(.footnote).foregroundStyle(Palette.label2)
                         }
                     }
                 }
@@ -425,7 +425,7 @@ struct ShareLinkSheet: View {
             SheetFrame(title: albumId != nil ? t("ios.photos.share_this_album", "Share this album") : t("ios.photos.share_photos", "Share {photos}", ["photos": PhotosFormat.count(ids.count, "photo")]),
                        note: t("ios.photos.link_works", "The link works for anyone who has it and can reach your server."),
                        action: t("ios.photos.create_the_link", "Create the link"), busy: busy, perform: create) {
-                Section(t("ios.photos.title_shown_to_them", "Title shown to them")) { TextField(t("ios.photos.weekend_in_rabat", "Weekend in Rabat"), text: $title) }
+                Section(head: t("ios.photos.title_shown_to_them", "Title shown to them")) { TextField(t("ios.photos.weekend_in_rabat", "Weekend in Rabat"), text: $title) }
                 Section {
                     Picker(t("ios.photos.expires", "Expires"), selection: $days) {
                         Text(t("ios.photos.in_a_day", "in a day")).tag(1)

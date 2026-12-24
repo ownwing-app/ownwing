@@ -34,7 +34,7 @@ export default defineConfig({
   server: {
     port: 5179,
     host: "127.0.0.1",
-    proxy: { "/api": "http://127.0.0.1:8099", "/t": "http://127.0.0.1:8099", "/auth": "http://127.0.0.1:8099" },
+    proxy: { "/api": "http://127.0.0.1:8099", "^/t/": "http://127.0.0.1:8099", "/auth": "http://127.0.0.1:8099" },
   },
   build: { target: "es2022", sourcemap: false, assetsInlineLimit: 0 },
   worker: { format: "es" },

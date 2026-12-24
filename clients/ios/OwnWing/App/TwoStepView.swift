@@ -24,7 +24,7 @@ struct TwoStepPage: View {
                     Haptics.selection()
                     if want { setup = true } else { askOff = true }
                 })) {
-                    SettingLabel(t("ios.settings.two_step", "Two-Step Codes")) { IconChip("lock.shield.fill", .blue) }
+                    SettingLabel(t("ios.settings.two_step", "Two-Step Codes")) { IconChip("lock.shield") }
                 }
                 .disabled(busy || data.account == nil || (on && child))
                 .accessibilityIdentifier("settings.two_step.toggle")
@@ -90,12 +90,12 @@ struct TwoStepSetupSheet: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            GroupedList {
                 if let setup {
                     Section {
                         if let url = URL(string: setup.uri) {
                             Button { openURL(url) } label: {
-                                SettingLabel(t("ios.settings.two_step.add_passwords", "Add to Passwords"), chevron: true) { IconChip("key.fill", .gray) }
+                                SettingLabel(t("ios.settings.two_step.add_passwords", "Add to Passwords"), chevron: true) { IconChip("key") }
                             }
                             .foregroundStyle(Palette.label)
                             .accessibilityIdentifier("settings.two_step.passwords")
@@ -103,14 +103,12 @@ struct TwoStepSetupSheet: View {
                         if let qr = QR.image(setup.uri) {
                             Image(uiImage: qr).interpolation(.none).resizable().scaledToFit()
                                 .frame(width: 180, height: 180).padding(12)
-                                .background(.white, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                                .background(.white, in: RoundedRectangle(cornerRadius: 16))
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 6)
                                 .accessibilityLabel(t("ios.settings.two_step.qr", "QR code of the key"))
                         }
-                    } header: {
-                        Text(t("ios.settings.two_step.add_header", "Add it to your authenticator"))
-                    } footer: {
+                    } header: { SectionHead(t("ios.settings.two_step.add_header", "Add it to your authenticator")) } footer: {
                         Text(t("ios.settings.two_step.add_footer", "Passwords keeps the codes and fills them in on this iPhone. For an authenticator on another device, scan the QR code or type the key."))
                     }
                     Section {
@@ -127,9 +125,7 @@ struct TwoStepSetupSheet: View {
                             }
                             .buttonStyle(.borderless)
                         }
-                    } header: {
-                        Text(t("ios.settings.two_step.key", "Or type this key"))
-                    }
+                    } header: { SectionHead(t("ios.settings.two_step.key", "Or type this key")) }
                     Section {
                         TextField(t("ios.settings.two_step.code", "Code"), text: $code, prompt: Text(verbatim: "000000"))
                             .keyboardType(.numberPad)
@@ -139,9 +135,7 @@ struct TwoStepSetupSheet: View {
                             .onChange(of: code) { _, v in code = String(v.filter(\.isNumber).prefix(6)) }
                             .onSubmit(confirm)
                             .accessibilityIdentifier("settings.two_step.code")
-                    } header: {
-                        Text(t("ios.settings.two_step.then", "Then the 6-digit code it shows"))
-                    } footer: {
+                    } header: { SectionHead(t("ios.settings.two_step.then", "Then the 6-digit code it shows")) } footer: {
                         if let message { Text(message.text).foregroundStyle(message.ok ? Palette.success : Palette.danger) }
                     }
                 } else {

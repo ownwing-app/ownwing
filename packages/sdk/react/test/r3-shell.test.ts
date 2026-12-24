@@ -9,6 +9,7 @@ import { badgeText } from "../src/runtime/badge.ts";
 import { PERSIST_LIMIT, PersistStore, clearAllPersisted } from "../src/runtime/persist.ts";
 import { decimalOf, EnvStore } from "../src/runtime/env.ts";
 import { accentVars } from "../src/ui/screen.tsx";
+import { PIECES, roomVars } from "../src/runtime/room.ts";
 import { accessoryDocument } from "../src/ui/accessory.tsx";
 import { ScreenController } from "../src/runtime/controller.ts";
 import { tick, world } from "./helpers.ts";
@@ -214,12 +215,11 @@ describe("env.decimal", () => {
 });
 
 describe("the accent", () => {
-  it("sets accent, its 15 % tint and the ink a fill asks for; nothing for what isn't a colour", () => {
+  it("sets the room of the colour: the fill, its words, its soft, the ink a fill asks for; nothing for what isn't a colour", () => {
     const v = accentVars("#FF0000", "light")!;
-    expect(v["--accent"]).toBe("#FF0000");
-    expect(v["--accent-soft"]).toContain("#FF0000 15%");
-    expect(v["--accent-ink"]).toMatch(/^#(fff|000)$/);
-    expect(accentVars("blue", "light")!["--accent"]).toBe("var(--c-blue)");
+    expect(v).toEqual(roomVars("#FF0000"));
+    expect(v["--accent-ink"]).toBe("light-dark(#14183D, #FFFFFF)");
+    expect(accentVars("blue", "light")).toEqual(roomVars(PIECES.blue));
     expect(accentVars(null, "light")).toBeNull();
     expect(accentVars("nope", "light")).toBeNull();
     expect(accentVars({ gradient: {} }, "light")).toBeNull();

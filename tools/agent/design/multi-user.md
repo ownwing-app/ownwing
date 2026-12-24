@@ -167,11 +167,7 @@ files resolve inside the person's folder.
 
 ## OwnWing web (ownwing.example.com)
 
-- **Redesigned in the OwnWing iOS look** (memory `ownwing-design-language`):
-  - a grey shell, white cards with 24 px continuous corners, black primary pills and the black
-    "where you are" marker;
-  - no frosted surfaces and no colour glow;
-  - GSAP-style rises.
+- **Its look** is OwnWing's (`docs/brand/system/book/`; the `ownwing-design` skill).
 - **Sign-in:** the apps strip is removed. "Sign in with Face ID / Touch ID" comes first; "Use a
   passcode" opens username plus passcode, and the browser remembers the last username.
 - **Account page:**
@@ -287,8 +283,7 @@ and its public key checked unchanged.
   API, `ownwing-id reset`/`people`; contract + vectors; the three apps verify them and still let
   in only the owner; Swift decodes `user`/`apps`. Not deployed. Deploy order: the three apps, then
   OwnWing (its first start creates `users.json` for the owner).
-- 2026-11-30 · Phase 2: OwnWing web in the OwnWing look (calm console: grey shell, white 24 px cards,
-  black pills, one accent card, no glass): sign-in without the apps strip (passkey first, or username +
+- 2026-11-30 · Phase 2: OwnWing web in the look of the time: sign-in without the apps strip (passkey first, or username +
   passcode), invite/reset page, "not your app" page, account page (your apps, passkeys, devices,
   passcode, activity), People (add + QR invite, kinds, apps and roles, pause, sign-in links, remove),
   roles editor, activity log. A re-sign-in replaces the browser's record. iOS: username sign-in,

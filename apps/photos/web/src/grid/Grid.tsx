@@ -9,6 +9,7 @@ import { FLAG, api, keyHex, thumbUrl, type Timeline } from "../api";
 import { bytes, clock, dateline, datelineShort, duration, monthLine } from "../format";
 import { t } from "../i18n";
 import type { Layout, View } from "./layout";
+import { Empty, type Bird } from "../shell";
 import { Scrubber } from "./Scrubber";
 
 // The grid's words. They live out here because the drawing code below names its tiles `t`.
@@ -41,6 +42,8 @@ interface Props {
   onSelect(ids: number[], mode: "toggle" | "add" | "range-to"): void;
   onLongPress(index: number): void;
   emptyText?: string;
+  /** the bird over it */
+  emptyBird?: Bird;
   hidden?: number; // asset id hidden while the viewer shows it
   dayLabels?: Record<string, string>; // day number -> main place that day
 }
@@ -205,7 +208,7 @@ export const Grid = forwardRef<GridHandle, Props>(function Grid(props, ref) {
       t.dataset.i = String(i);
       t.dataset.id = String(id);
       (t as HTMLAnchorElement).href = `#photo-${id}`;
-      t.className = isList ? "tile row" : "tile";
+      t.className = isList ? "tile line" : "tile";
       const f = tl.flags[i];
       if (f & FLAG.video) t.classList.add("is-video");
       if (f & FLAG.live) t.classList.add("is-live");
@@ -470,7 +473,7 @@ export const Grid = forwardRef<GridHandle, Props>(function Grid(props, ref) {
       if (!L || !el || index < 0 || index >= tl.n) return null;
       const r = el.getBoundingClientRect();
       if (L.view === "list") {
-        // the row's thumbnail (see .tile.row img in app.css)
+        // the row's thumbnail (see .tile.line img in app.css)
         const h = L.boxes[index * 4 + 3];
         return new DOMRect(r.left + 8, r.top + L.boxes[index * 4 + 1] + 6, h - 12, h - 12);
       }
@@ -496,7 +499,7 @@ export const Grid = forwardRef<GridHandle, Props>(function Grid(props, ref) {
   return (
     <div className={`grid-wrap view-${view}${props.selecting ? " selecting" : ""}`}>
       <div className="grid" ref={host} style={{ height: lay?.height ?? 0 }} aria-label={gridLabel()} role="list" />
-      {tl.n === 0 && <p className="grid-empty">{props.emptyText ?? emptyLabel()}</p>}
+      {tl.n === 0 && <Empty bird={props.emptyBird}><p>{props.emptyText ?? emptyLabel()}</p></Empty>}
       {lay && tl.n > 30 && view !== "flat" && <Scrubber layout={lay} timeline={tl} hostRef={host} />}
     </div>
   );

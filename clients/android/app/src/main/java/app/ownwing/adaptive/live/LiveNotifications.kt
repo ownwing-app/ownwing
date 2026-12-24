@@ -9,8 +9,9 @@ import android.content.Intent
 import android.graphics.drawable.Icon
 import android.net.Uri
 import android.os.Build
-import androidx.core.net.toUri
+import androidx.compose.ui.graphics.toArgb
 import androidx.core.app.NotificationCompat
+import androidx.core.net.toUri
 import app.ownwing.R
 import app.ownwing.adaptive.Durations
 import app.ownwing.adaptive.expr.CldrHolder
@@ -18,6 +19,7 @@ import app.ownwing.app.MainActivity
 import app.ownwing.core.AppEntry
 import app.ownwing.core.I18n
 import app.ownwing.core.t
+import app.ownwing.ui.Brand
 
 /**
  * How a live activity looks on Android (README § 2.2): an ongoing notification in its own quiet channel, on the lock screen,
@@ -143,7 +145,7 @@ class LiveNotifications(private val context: Context) {
         const val CHANNEL_ALERTS = "alerts"
         const val PROGRESS_MAX = 1000
         /** OwnWing's blue, when neither the activity nor the extension names a colour. */
-        const val DEFAULT_COLOR = 0xFF1A73E8.toInt()
+        val DEFAULT_COLOR = Brand.blue.day.toArgb()
         fun ongoingId(id: String) = LiveMath.code("live:$id")
         fun alertNotificationId(id: String, alertId: String) = LiveMath.code("alert:$id:$alertId")
     }

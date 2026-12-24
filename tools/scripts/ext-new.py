@@ -28,7 +28,7 @@ Nothing is left half-made: on any error every file it touched is put back. Writt
 """
 from __future__ import annotations
 
-import argparse, colorsys, glob, json, os, re, shutil, subprocess, sys
+import argparse, glob, json, os, re, shutil, subprocess, sys
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 TEMPLATE = os.path.join(REPO, "extensions", "pomodoro")
@@ -38,8 +38,9 @@ IOS_TEMPLATE = os.path.join(REPO, "tools", "templates", "extension-ios")
 RESERVED = {"photos", "files", "ownwing-ios", "ownwing-android", "ownwing-id", "home", "id", "caddy",
             "photos-ml", "www", "ios", "sdk", "schema", "pomodoro",
             "auth", "core", "ownwing", "templates"}
-# hues no core app or shipped extension uses (.claude/skills/ownwing-icons § Colours)
-FREE_HUES = ["#8E5BE8", "#13A898", "#3E9E4F", "#A8784F", "#6B7280"]
+# the brand's colours kept free for new apps (.claude/skills/ownwing-icons/references/colours.md)
+FREE_HUES = ["#A3D43B", "#D9A066", "#D986EA", "#FF9A3D", "#8FA9CC"]
+INK = "#14183D"  # every logo's line, and the words on its colour
 TEXT_EXT = (".ts", ".json", ".yaml", ".yml", ".md", ".svg", ".swift", ".tsx", ".js", ".mjs", ".cjs", ".sh")
 TEXT_NAMES = ("Dockerfile", ".dockerignore")
 
@@ -63,37 +64,36 @@ def hexrgb(c: str):
     return tuple(int(c[i:i + 2], 16) / 255 for i in (1, 3, 5))
 
 
-def rgbhex(r, g, b, prefix="#"):
-    return prefix + "".join(f"{round(max(0, min(1, v)) * 255):02X}" for v in (r, g, b))
+def contrast(a: str, b: str) -> float:
+    def lum(c):
+        r, g, b = (v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in hexrgb(c))
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+    x, y = sorted((lum(a), lum(b)), reverse=True)
+    return (x + 0.05) / (y + 0.05)
 
 
-def shades(color: str):
-    """The tile's gradient (top lighter), its pale accent and a dark soft wash, from one colour."""
-    h, l, s = colorsys.rgb_to_hls(*hexrgb(color))
-    top = rgbhex(*colorsys.hls_to_rgb(h, min(l + 0.14, 0.78), s))
-    bottom = rgbhex(*colorsys.hls_to_rgb(h, max(l - 0.09, 0.22), s))
-    pale = rgbhex(*colorsys.hls_to_rgb(h, 0.9, min(0.75, s + 0.1)))
-    soft_dark = rgbhex(*colorsys.hls_to_rgb(h, 0.15, s * 0.5))
-    return top, bottom, pale, soft_dark
+def bright(color: str) -> str:
+    """The colour itself, or lighter until ink reads on it (4.5:1): it is the app's logo, its room and its paint."""
+    out = color
+    for step in range(1, 21):
+        if contrast(out, INK) >= 4.5:
+            break
+        out = "#" + "".join(f"{round((v + (1 - v) * step / 20) * 255):02X}" for v in hexrgb(color))
+    return out
 
 
-def icon_svg(id_: str, name: str, top: str, bottom: str, pale: str) -> str:
-    g = "g" + re.sub(r"[^a-z0-9]", "", id_)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-  <!-- {name}: a placeholder list (three rows, the first pale) from ./ownwing ext new. Draw its own mark
-       with the ownwing-icons skill (.claude/skills/ownwing-icons), and the same drawing in the iPhone
-       module's AppMark.Kind (ios/Sources/*Feature/*Module.swift) if it has one. -->
-  <defs><linearGradient id="{g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{top}"/><stop offset="1" stop-color="{bottom}"/></linearGradient></defs>
-  <rect width="120" height="120" rx="28" fill="url(#{g})"/>
-  <g stroke-linecap="round" stroke-width="10" fill="none">
-    <path d="M42 38H98" stroke="{pale}"/>
-    <path d="M42 60H98M42 82H98" stroke="#FFFFFF"/>
-  </g>
-  <circle cx="24" cy="38" r="6.5" fill="{pale}"/>
-  <circle cx="24" cy="60" r="6.5" fill="#FFFFFF"/>
-  <circle cx="24" cy="82" r="6.5" fill="#FFFFFF"/>
-</svg>
-"""
+# a placeholder logo: a page with a list (the drawing docs/brand/system/assets.mjs makes from MARK)
+ICON = '''<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect x="2.300" y="2.300" width="115.400" height="115.400" rx="28" fill="{color}" stroke="#14183D" stroke-width="4.6"/><g transform="translate(60 60) rotate(0) scale(1 1)"><g transform="scale(1)"><path d="M-26 -36H26Q32 -36 32 -30V30Q32 36 26 36H-26Q-32 36 -32 30V-30Q-32 -36 -26 -36Z" fill="#fff" stroke="#14183D" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="-17" cy="-17" r="6" fill="#FFC83D" stroke="#14183D" stroke-width="4.6"/><path d="M-3 -17H18" fill="none" stroke="#14183D" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M-19 2H18M-19 19H8" fill="none" stroke="#14183D" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/></g></g></svg>'''
+
+MARK = '''// {name}'s logo: a placeholder (a page with a list) until it has its own; the ownwing-icons skill says how to
+// draw one. Then `node docs/brand/system/assets.mjs {id}` writes icon.svg{and_swift}.
+export default {{
+  color: '{color}',
+  symbol: F => F.p('M-26 -36H26Q32 -36 32 -30V30Q32 36 26 36H-26Q-32 36 -32 30V-30Q-32 -36 -26 -36Z', F.w, 4.6)
+    + F.o(-17, -17, 6, F.y, 4.6) + F.l('M-3 -17H18', F.k, 4.6)
+    + F.l('M-19 2H18M-19 19H8', F.k, 4.6),{swift}
+}};
+'''
 
 
 # Pomodoro's `Pomodoro` as code (the service class) and as a word of the timer's (a finished round), not
@@ -130,7 +130,6 @@ def rename_pomodoro(text: str, n: dict) -> str:
         (r":-pomodoro\}", f":-{id_}}}"),
         (r"<project>-pomodoro\b", f"<project>-{id_}"),
         (r"POMODORO", env),
-        (r"--tint:#[0-9A-Fa-f]{6}", f"--tint:{n['bottom']}"),
     ]
     for pat, rep in rules:
         text = re.sub(pat, rep if callable(rep) else (lambda _m, r=rep: r), text, flags=re.M)
@@ -143,8 +142,7 @@ def fill(text: str, n: dict) -> str:
     """tools/templates/extension-ios placeholders."""
     for k, v in (("__Type__", n["type"]), ("__camel__", n["camel"]), ("__id__", n["id"]), ("__key__", n["key"]),
                  ("__ENV__", n["env"]), ("__Name__", n["name"]), ("__Description__", n["description"]),
-                 ("__Order__", str(n["order"])), ("__TOP__", n["top"][1:]), ("__BOTTOM__", n["bottom"][1:]),
-                 ("__PALE__", n["pale"][1:]), ("__Accent__", n["color"][1:]), ("__SoftDark__", n["soft_dark"][1:])):
+                 ("__Order__", str(n["order"])), ("__Accent__", n["color"][1:])):
         text = text.replace(k, v)
     left = re.findall(r"__[A-Za-z]+__", text)
     if left:
@@ -192,7 +190,7 @@ draw them with native controls, so it has no web UI code{'' if n['ios'] else ' a
 | What OwnWing's Home search finds in it | `GET /api/search` in `src/app.ts` (`@ownwing/sdk/search`), the manifest's `search`, `contract/search.json` |
 | Its data: `/users/<username>/{n['name']}/` (each person's; `/data` is its own, unused yet) | `src/storage.ts` |
 | Its words, in the person's language | `src/i18n.ts`, `src/locales/` (written by `tools/scripts/i18n/i18n`) |
-| The launcher icon (a placeholder: draw its own with the ownwing-icons skill) | `icon.svg` |{ios}
+| The launcher icon (a placeholder: draw its own with the ownwing-icons skill) | `.agents/brand/mark.mjs` → `icon.svg` |{ios}
 | One container, no published ports | `Dockerfile`, `compose.yaml` |
 
 ## Roles
@@ -257,7 +255,7 @@ skills beside it). `tools/scripts/agent/sync-agents.sh` links its skills into `.
 | What the Home search finds | `GET /api/search` in `src/app.ts` (`rank`, `searchQuery`, `searchAnswer` from `@ownwing/sdk/search`), `contract/search.json`, a test | only what the person may see: their own items and the shared ones they may view; `url` a path on its own address; `docs/extensions.md` § Search |
 | A tool or resource for coding agents (MCP) | `src/mcp.ts` (`ownwingTool` per action, a resource `ownwing://{i}/<kind>/<id>`), `test/mcp.test.ts`; the path is `mcp.path` in `ownwing-extension.json`, mounted in `src/app.ts` | `@ownwing/sdk/mcp` checks the gateway's token; a write tool is `access: "write"`; never take a person's session there; `docs/extensions.md` § Your extension in coding agents |
 | A setting | `ownwing-extension.json` `settings`, read in `src/app.ts`, `compose.yaml` | name it `{n['env']}_…`; `./ownwing ext check` |
-| Its icon | `icon.svg` (the ownwing-icons skill){f', and `{T}Module.swift`' if n['ios'] else ''} | ext remove + ext add to refresh the launcher |
+| Its icon | `.agents/brand/mark.mjs` (the ownwing-icons skill), then `node docs/brand/system/assets.mjs {i}` writes `icon.svg`{f' and `{T}Mark.swift`' if n['ios'] else ''} | ext remove + ext add to refresh the launcher |
 | New or changed words | `t(…)` calls, then `tools/scripts/i18n/i18n extract`; English only, unless someone asked for a language (the ownwing-i18n skill) | never hand-edit `src/locales/` |
 | Its listing (the feature graphic, the captioned screenshots on the web, iPhone and Android, light and dark, the descriptions, what's new) | `store/listing.json` (its words and shots), then `tools/scripts/app-listing/make.sh extensions/{i}` (the pictures, from its demo data in `scripts/demo-data.mjs`) (the ownwing-app-listing skill) | part of finishing every change: a change to its screens (`sources`), icon, manifest or demo data makes it stale, and `checks.sh {i}` fails (`{i}-listing`) until it is made again; a new version needs its `whatsNew` |
 | The web renderer it serves, or its look | not this extension's: `packages/sdk/react` (`tools/agent/trees/ui.md`) draws every extension's screens; this one serves its build (`npm run web`, the `Dockerfile`'s `web` stage) | a look that only this extension needs is a screen made from primitives, not a fork of the renderer |{ios_rows}
@@ -376,15 +374,16 @@ def main(argv=None):
         color = a.color.upper()
         if not re.fullmatch(r"#[0-9A-F]{6}", color):
             die(f"--color {a.color!r}: #RRGGBB")
+        if bright(color) != color:
+            print(f"ownwing: {color} is too dark for a logo's ink line; using {bright(color)}", file=sys.stderr)
+            color = bright(color)
     orders = [m.get("launcher", {}).get("order", 0) for _, m in manifests()]
     order = a.order if a.order is not None else (max(orders + [0]) // 10 + 1) * 10
-    top, bottom, pale, soft_dark = shades(color)
     parts = id_.split("-")
     n = {
         "id": id_, "name": name, "description": description, "color": color, "order": order, "ios": a.ios,
         "key": id_.replace("-", "_"), "env": id_.replace("-", "_").upper(),
         "type": "".join(w.capitalize() for w in parts), "camel": parts[0] + "".join(w.capitalize() for w in parts[1:]),
-        "top": top, "bottom": bottom, "pale": pale, "soft_dark": soft_dark,
     }
     if not os.path.isfile(os.path.join(TEMPLATE, "ownwing-extension.json")):
         die("extensions/pomodoro (the template) is missing")
@@ -434,7 +433,8 @@ Next:
      test/app.test.ts, test/timer.test.ts and test/mcp.test.ts{native}.
      Roles: ownwing-extension.json auth.roles (and ROLE, hasScope(…) in src/app.ts).
      See it: npm run web && npm run build, then ./ownwing ext preview {id_} (it prints how to start the server).
-  3. Its icon: icon.svg is a placeholder list; draw its own with the ownwing-icons skill{f' (and the same in {n["type"]}Module.swift)' if ios else ''}.
+  3. Its icon is a placeholder: draw its own in .agents/brand/mark.mjs (the ownwing-icons skill), then
+     node docs/brand/system/assets.mjs {id_}
   4. New strings: tools/scripts/i18n/i18n extract (English is enough; another language: the ownwing-i18n skill).
   5. Its listing, once its screens are real: the ownwing-app-listing skill (store/listing.json, then
      tools/scripts/app-listing/make.sh {rel}); checks.sh {id_} fails until it exists and after its screens change.
@@ -473,7 +473,11 @@ def generate(n, dest, no_extract):
     if n["ios"]:
         m["ios"] = {"module": f"{n['type']}Module", "product": f"{n['type']}Feature"}
     open(os.path.join(dest, "ownwing-extension.json"), "w", encoding="utf-8").write(pretty(m) + "\n")
-    open(os.path.join(dest, "icon.svg"), "w", encoding="utf-8").write(icon_svg(id_, name, n["top"], n["bottom"], n["pale"]))
+    open(os.path.join(dest, "icon.svg"), "w", encoding="utf-8").write(ICON.replace("{color}", n["color"]) + "\n")
+    os.makedirs(os.path.join(dest, ".agents", "brand"), exist_ok=True)
+    swift = f"ios/Sources/{n['type']}Feature/{n['type']}Mark.swift"
+    open(os.path.join(dest, ".agents", "brand", "mark.mjs"), "w", encoding="utf-8").write(MARK.format(
+        name=name, id=id_, color=n["color"], and_swift=f" and {swift}" if n["ios"] else "", swift=f"\n  swift: '{swift}'," if n["ios"] else ""))
     open(os.path.join(dest, "README.md"), "w", encoding="utf-8").write(readme(n))
     # its agent guide (docs-paths.py requires a Common changes table for every app and extension)
     open(os.path.join(dest, "AGENTS.md"), "w", encoding="utf-8").write(agents_md(n))

@@ -13,7 +13,7 @@ struct StorageRows: View {
     let report: OwnWingID.StorageReport
 
     var body: some View {
-        SettingLabel(t("ios.settings.storage.total", "Total"), value: Format.bytes(Double(report.total))) { IconChip("internaldrive.fill", .gray) }
+        SettingLabel(t("ios.settings.storage.total", "Total"), value: Format.bytes(Double(report.total))) { IconChip("internaldrive") }
         if let used = report.used, let quota = report.quotaBytes {
             VStack(alignment: .leading, spacing: 6) {
                 ProgressView(value: used).tint(report.over ? Palette.danger : Palette.accent)
@@ -75,9 +75,7 @@ struct AccountStorageSection: View {
             let rows = StorageRows(report: report)
             Section {
                 rows
-            } header: {
-                Text(t("ios.settings.storage", "Storage"))
-            } footer: {
+            } header: { SectionHead(t("ios.settings.storage", "Storage")) } footer: {
                 Text(rows.footer ?? (report.quotaBytes != nil
                      ? t("ios.settings.storage.account_quota_footer", "Your admin set a storage limit. Over it, nothing stops working; they see it too.")
                      : t("ios.settings.storage.account_footer", "What your photos, files and everything else take on your server.")))
@@ -107,9 +105,7 @@ struct PersonStorageSection: View {
             } else {
                 Text(storage.failed ? t("ios.settings.storage.unknown", "OwnWing can''t say right now.") : t("ios.settings.asking", "Asking OwnWing…")).foregroundStyle(Palette.label2)
             }
-        } header: {
-            Text(t("ios.settings.storage", "Storage"))
-        } footer: {
+        } header: { SectionHead(t("ios.settings.storage", "Storage")) } footer: {
             Text(storage.report.flatMap { StorageRows(report: $0).footer } ?? t("ios.settings.storage.person_footer", "A soft limit: over it, {name} and the admins see it; nothing is refused.", ["name": name]))
         }
     }
@@ -135,7 +131,7 @@ struct QuotaPage: View {
     }
 
     var body: some View {
-        Form {
+        GroupedList {
             Section {
                 Toggle(isOn: $limited.animation()) {
                     SettingLabel(t("ios.settings.storage.limit_toggle", "Limit Storage")) { IconChip("gauge.with.dots.needle.67percent", color: Palette.warning) }
@@ -254,10 +250,10 @@ struct EraseSheet: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            GroupedList {
                 Section {
                     HStack(spacing: 14) {
-                        Avatar(name: person.name, seed: person.sub, size: 48)
+                        OwnWingAvatar(name: person.name, size: 48)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(person.name).font(.headline)
                             Text("@\(person.username)").font(.subheadline).foregroundStyle(Palette.label2)
@@ -293,9 +289,7 @@ struct EraseSheet: View {
             step(1, t("ios.settings.erase.step_export", "Every app exports {name}''s data into a folder on your server.", ["name": person.name]))
             step(2, t("ios.settings.erase.step_erase", "Each app then erases it."))
             step(3, t("ios.settings.erase.step_remove", "Their account is removed: signed out everywhere, and their username is never reused."))
-        } header: {
-            Text(t("ios.settings.erase.what", "What happens"))
-        } footer: {
+        } header: { SectionHead(t("ios.settings.erase.what", "What happens")) } footer: {
             Text(t("ios.settings.erase.safe", "If an export fails, nothing is erased."))
         }
         Section {
@@ -303,9 +297,7 @@ struct EraseSheet: View {
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .accessibilityIdentifier("erase.username")
-        } header: {
-            Text(t("ios.settings.erase.type", "Type {username} to confirm", ["username": person.username]))
-        }
+        } header: { SectionHead(t("ios.settings.erase.type", "Type {username} to confirm", ["username": person.username])) }
         Section {
             Button(role: .destructive, action: start) {
                 HStack {

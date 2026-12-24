@@ -1,29 +1,29 @@
 package app.ownwing.adaptive.ui
 
 import androidx.compose.foundation.background
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.graphics.Outline
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.clipPath
-import androidx.compose.ui.graphics.drawscope.withTransform
-import androidx.compose.runtime.Composable
+import androidx.compose.material3.ColorScheme
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.LinearGradientShader
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.RadialGradientShader
 import androidx.compose.ui.graphics.Shader
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.ShaderBrush
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.TileMode
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.drawscope.withTransform
 import app.ownwing.adaptive.Fills
-import androidx.compose.material3.ColorScheme
 import app.ownwing.adaptive.doc.Block
+import app.ownwing.ui.Brand
 
 /** The ink the current region takes (README § 3, the ink rule): set by a block or button whose `background` is a gradient; null otherwise. */
 val LocalInk = compositionLocalOf<Fills.Ink?> { null }
@@ -158,5 +158,5 @@ fun ColorScheme.withInk(ink: Fills.Ink?): ColorScheme {
     return copy(onSurface = hex(ink.ink), onSurfaceVariant = hex(ink.ink2), outline = hex(ink.ink3))
 }
 
-/** The ink on an accent-filled control (README § 2 `accent`, § 3): black above the 0.179 luminance threshold, else white. */
-fun inkOnAccent(accent: Color): Color = if (Fills.relativeLuminance(accent.red * 255.0, accent.green * 255.0, accent.blue * 255.0) > Fills.INK_THRESHOLD) Color.Black else Color.White
+/** The ink on an accent-filled control (README § 2 `accent`, § 3): OwnWing's ink above the 0.179 luminance threshold, else white. */
+fun inkOnAccent(accent: Color): Color = if (Fills.relativeLuminance(accent.red * 255.0, accent.green * 255.0, accent.blue * 255.0) > Fills.INK_THRESHOLD) Brand.ink.day else Color.White

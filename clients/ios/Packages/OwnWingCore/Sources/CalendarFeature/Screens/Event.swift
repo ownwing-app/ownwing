@@ -18,13 +18,13 @@ struct EventDetail: View {
             Section {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(event.title.isEmpty ? t("ios.calendar.untitled", "New event") : event.title)
-                        .font(.title2.weight(.bold)).foregroundStyle(Palette.ink)
-                    if !event.location.isEmpty { Text(event.location).foregroundStyle(Palette.ink2) }
-                    Text(CalFormat.day(event.startDate(cal))).foregroundStyle(Palette.ink2)
-                    Text(CalFormat.when(event, cal: cal)).foregroundStyle(Palette.ink2)
+                        .typeface(.title).foregroundStyle(Palette.label)
+                    if !event.location.isEmpty { Text(event.location).foregroundStyle(Brand.ink2) }
+                    Text(CalFormat.day(event.startDate(cal))).foregroundStyle(Brand.ink2)
+                    Text(CalFormat.when(event, cal: cal)).foregroundStyle(Brand.ink2)
                     if event.repeats {
                         Label(CalRepeatState(event.repeat ?? event.rrule.flatMap(CalRepeat.init(rrule:)), start: event.startDate(cal), calendar: cal).summary, systemImage: "repeat")
-                            .font(.subheadline).foregroundStyle(Palette.ink3)
+                            .font(.subheadline).foregroundStyle(Palette.label2)
                     }
                 }
                 .padding(.vertical, 4)
@@ -35,50 +35,50 @@ struct EventDetail: View {
                         Text(t("ios.calendar.event.calendar", "Calendar"))
                         Spacer()
                         Circle().fill(model.color(event)).frame(width: 10, height: 10)
-                        Text(calendar.name).foregroundStyle(Palette.ink3)
+                        Text(calendar.name).foregroundStyle(Palette.label2)
                     }
                     if !event.alerts.isEmpty {
                         HStack(alignment: .top) {
                             Text(t("ios.calendar.event.alerts", "Alerts"))
                             Spacer()
                             VStack(alignment: .trailing) {
-                                ForEach(event.alerts, id: \.self) { a in Text(CalAlerts.label(a.before)).foregroundStyle(Palette.ink3) }
+                                ForEach(event.alerts, id: \.self) { a in Text(CalAlerts.label(a.before)).foregroundStyle(Palette.label2) }
                             }
                         }
                     }
                     if !event.busy {
-                        HStack { Text(t("ios.calendar.event.show_as", "Show as")); Spacer(); Text(t("ios.calendar.event.free", "Free")).foregroundStyle(Palette.ink3) }
+                        HStack { Text(t("ios.calendar.event.show_as", "Show as")); Spacer(); Text(t("ios.calendar.event.free", "Free")).foregroundStyle(Palette.label2) }
                     }
                 }
             }
             if event.myStatus != nil {
-                Section(t("ios.calendar.event.your_answer", "Your answer")) {
+                Section(head: t("ios.calendar.event.your_answer", "Your answer")) {
                     AnswerButtons(event: event)
                 }
             }
             if !event.attendees.isEmpty {
-                Section(t("ios.calendar.event.invitees", "Invitees")) {
+                Section(head: t("ios.calendar.event.invitees", "Invitees")) {
                     if let o = event.organizer {
-                        HStack { Text(o.display); Spacer(); Text(t("ios.calendar.event.organizer", "Organizer")).foregroundStyle(Palette.ink3) }
+                        HStack { Text(o.display); Spacer(); Text(t("ios.calendar.event.organizer", "Organizer")).foregroundStyle(Palette.label2) }
                     }
                     ForEach(event.attendees) { a in
                         HStack {
                             Text(a.name)
                             Spacer()
-                            Text(Self.status(a.status)).foregroundStyle(a.status == .declined ? Palette.danger : Palette.ink3)
+                            Text(Self.status(a.status)).foregroundStyle(a.status == .declined ? Palette.danger : Palette.label2)
                         }
                     }
                 }
             }
             if !event.notes.isEmpty {
-                Section(t("ios.calendar.event.notes", "Notes")) { Text(event.notes).textSelection(.enabled) }
+                Section(head: t("ios.calendar.event.notes", "Notes")) { Text(event.notes).textSelection(.enabled) }
             }
             if !event.url.isEmpty, let u = URL(string: event.url) {
-                Section(t("ios.calendar.event.url", "URL")) { Link(event.url, destination: u) }
+                Section(head: t("ios.calendar.event.url", "URL")) { Link(event.url, destination: u) }
             }
             if !event.readonly && (calendar?.writable ?? false) {
                 Section {
-                    Button(t("ios.calendar.event.delete", "Delete Event"), role: .destructive) { confirmDelete = true }
+                    Button(t("ios.calendar.event.delete", "Delete Event"), role: .destructive) { confirmDelete = true }.foregroundStyle(Palette.danger)
                 }
             }
         }
@@ -86,7 +86,7 @@ struct EventDetail: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if !event.readonly && (calendar?.writable ?? false) {
-                Button(t("ios.calendar.edit", "Edit")) { model.edit(event) }
+                RoomTool { Button(t("ios.calendar.edit", "Edit")) { model.edit(event) }.typeface(.label) }
             }
         }
         .confirmationDialog(t("ios.calendar.event.delete_q", "Delete this event?"), isPresented: $confirmDelete, titleVisibility: .visible) {
@@ -115,14 +115,14 @@ struct AnswerButtons: View {
             answer(.tentative, t("ios.calendar.answer.maybe", "Maybe"))
             answer(.declined, t("ios.calendar.answer.decline", "Decline"))
         }
-        .buttonStyle(.bordered)
     }
 
     func answer(_ s: CalStatus, _ label: String) -> some View {
         Button { Task { await model.answer(event, s) } } label: {
             Text(label).frame(maxWidth: .infinity)
         }
-        .tint(event.myStatus == s ? CalTokens.accentText : Palette.ink3)
+        .buttonStyle(.room(event.myStatus == s ? .main : .quiet, wide: true, small: true))
+        .accessibilityAddTraits(event.myStatus == s ? .isSelected : [])
     }
 }
 
@@ -143,7 +143,7 @@ struct EventEditor: View {
     var body: some View {
         NavigationStack {
             ScrollViewReader { proxy in
-            Form {
+            GroupedList {
                 Section {
                     TextField(t("ios.calendar.editor.title", "Title"), text: $draft.title)
                     TextField(t("ios.calendar.editor.location", "Location"), text: $draft.location)
@@ -166,7 +166,7 @@ struct EventEditor: View {
                 Section {
                     Picker(t("ios.calendar.editor.calendar", "Calendar"), selection: $draft.calendar) {
                         ForEach(pickable) { c in
-                            Label { Text(c.name) } icon: { Image(systemName: "circle.fill").foregroundStyle(Color(css: c.color) ?? Palette.ink3) }.tag(c.id)
+                            Label { Text(c.name) } icon: { Image(systemName: "circle.fill").foregroundStyle(Color(css: c.color) ?? Palette.label2) }.tag(c.id)
                         }
                     }
                     NavigationLink {
@@ -176,12 +176,12 @@ struct EventEditor: View {
                             Text(t("ios.calendar.editor.invitees", "Invitees"))
                             Spacer()
                             Text(draft.attendees.isEmpty ? t("ios.calendar.editor.none", "None") : t("ios.calendar.editor.people_n", "{n, plural, one {# person} other {# people}}", ["n": draft.attendees.count]))
-                                .foregroundStyle(Palette.ink3)
+                                .foregroundStyle(Palette.label2)
                         }
                     }
                 }
                 if !draft.allDay && !draft.attendees.isEmpty {
-                    Section(t("ios.calendar.freebusy.title", "When everyone is free")) {
+                    Section(head: t("ios.calendar.freebusy.title", "When everyone is free")) {
                         FreeBusyRows(start: draft.start, end: draft.end, attendees: draft.attendees)
                     }
                     .id("freebusy")
@@ -233,6 +233,7 @@ struct EventEditor: View {
 public struct RepeatEditor: View {
     @Binding var state: CalRepeatState
     let start: Date
+    @Environment(\.room) private var room
 
     public init(state: Binding<CalRepeatState>, start: Date) {
         _state = state
@@ -258,8 +259,8 @@ public struct RepeatEditor: View {
                     Button { state.toggle(day: code) } label: {
                         Text(Self.dayLetter(code)).font(.footnote.weight(.semibold))
                             .frame(maxWidth: .infinity, minHeight: 32)
-                            .foregroundStyle(on ? Color.white : Palette.ink)
-                            .background(Circle().fill(on ? AnyShapeStyle(.tint) : AnyShapeStyle(Palette.card2)))
+                            .foregroundStyle(on ? room.on : Palette.label)
+                            .background(Circle().fill(on ? room.paint : Palette.card2))
                     }
                     .buttonStyle(.plain)
                 }
@@ -328,25 +329,26 @@ struct InviteesEditor: View {
     @Environment(CalendarModel.self) private var model
 
     var body: some View {
-        List {
+        GroupedList {
             let me = model.me.value?.person.sub
             ForEach(model.people.filter { $0.sub != me }) { p in
                 Button {
                     if let i = selected.firstIndex(of: p.sub) { selected.remove(at: i) } else { selected.append(p.sub) }
                 } label: {
                     HStack {
-                        OwnWingAvatar(name: p.display, seed: p.sub, size: 32)
-                        Text(p.display).foregroundStyle(Palette.ink)
+                        OwnWingAvatar(name: p.display, size: 32)
+                        Text(p.display).foregroundStyle(Palette.label)
                         Spacer()
-                        if selected.contains(p.sub) { Image(systemName: "checkmark").foregroundStyle(CalTokens.accentText) }
+                        if selected.contains(p.sub) { Image(systemName: "checkmark").foregroundStyle(ModuleStyle.calendar.text) }
                     }
                 }
             }
             if model.people.count <= 1 {
-                Text(t("ios.calendar.invitees.empty", "No one else in your household uses Calendar yet.")).foregroundStyle(Palette.ink3)
+                Text(t("ios.calendar.invitees.empty", "No one else in your household uses Calendar yet.")).foregroundStyle(Palette.label2)
             }
         }
         .navigationTitle(t("ios.calendar.editor.invitees", "Invitees"))
+        .navigationBarTitleDisplayMode(.inline)
         .task { await model.loadPeople() }
     }
 }
@@ -380,7 +382,7 @@ struct FreeBusyRows: View {
                 GeometryReader { g in
                     ForEach([CalFreeBusyRow.from, 12, 18, CalFreeBusyRow.to], id: \.self) { h in
                         let f = Double(h - CalFreeBusyRow.from) / Double(CalFreeBusyRow.to - CalFreeBusyRow.from)
-                        Text(String(format: "%02d:00", h)).font(.system(size: 9)).monospacedDigit().foregroundStyle(Palette.ink3)
+                        Text(String(format: "%02d:00", h)).font(.system(size: 9)).monospacedDigit().foregroundStyle(Palette.label2)
                             .fixedSize()
                             .position(x: min(max(g.size.width * f, 14), g.size.width - 14), y: 6)
                     }
@@ -392,25 +394,25 @@ struct FreeBusyRows: View {
                 let busy = answer.first { $0.sub == p.sub }?.busy ?? []
                 let clash = CalFreeBusyRow.clashes(busy, start: start, end: end)
                 HStack(spacing: 8) {
-                    OwnWingAvatar(name: p.display, seed: p.sub, size: 24)
+                    OwnWingAvatar(name: p.display, size: 24)
                     GeometryReader { g in
                         ZStack(alignment: .leading) {
                             RoundedRectangle(cornerRadius: 4).fill(Palette.card2)
                             ForEach(Array(busy.enumerated()), id: \.offset) { _, b in
                                 if let bs = CalDates.moment(b.start), let be = CalDates.moment(b.end) {
                                     let r = CalFreeBusyRow.bar(start: bs, end: be, day: day, calendar: cal)
-                                    RoundedRectangle(cornerRadius: 3).fill(Palette.ink3.opacity(0.55))
+                                    RoundedRectangle(cornerRadius: 3).fill(Palette.label2.opacity(0.55))
                                         .frame(width: g.size.width * r.width).offset(x: g.size.width * r.offset)
                                 }
                             }
                             let r = CalFreeBusyRow.bar(start: start, end: end, day: day, calendar: cal)
-                            RoundedRectangle(cornerRadius: 3).stroke(CalTokens.accent, lineWidth: 1.5)
+                            RoundedRectangle(cornerRadius: 3).stroke(ModuleStyle.calendar.paint, lineWidth: 1.5)
                                 .frame(width: g.size.width * r.width).offset(x: g.size.width * r.offset)
                         }
                     }
                     .frame(height: 18)
                     Text(clash ? t("ios.calendar.freebusy.busy", "Busy then") : t("ios.calendar.freebusy.free", "Free"))
-                        .font(.caption).foregroundStyle(clash ? Palette.danger : Palette.ink3)
+                        .font(.caption).foregroundStyle(clash ? Palette.danger : Palette.label2)
                         .frame(width: 62, alignment: .trailing)
                 }
                 .accessibilityElement(children: .combine)

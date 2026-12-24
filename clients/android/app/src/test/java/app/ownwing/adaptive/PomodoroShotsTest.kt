@@ -1,10 +1,15 @@
 package app.ownwing.adaptive
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import app.cash.paparazzi.DeviceConfig
 import app.cash.paparazzi.Paparazzi
+import app.ownwing.R
 import app.ownwing.adaptive.expr.AndroidCldr
 import app.ownwing.adaptive.expr.CldrHolder
 import app.ownwing.adaptive.expr.NumberOptions
@@ -18,6 +23,8 @@ import app.ownwing.adaptive.ui.LocalPreview
 import app.ownwing.adaptive.ui.LocalStartAtEnd
 import app.ownwing.adaptive.ui.ScreenHostImpl
 import app.ownwing.ui.OwnWingTheme
+import java.io.File
+import java.time.Instant
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -25,8 +32,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.Test
-import java.io.File
-import java.time.Instant
 
 /**
  * Pomodoro, the example extension, as still pictures: its four tabs and its idle screen, portrait and landscape,
@@ -70,15 +75,15 @@ object PomodoroShots {
         val path = if (screen == "idle") "/api/ui/idle" else "/api/ui/home"
         val model = open(path, routes, now)
         val accessory = if (screen == "idle") null else open("/api/ui/accessory", routes, now).let { m ->
-            AccessoryHost(m, ScreenHostImpl(m, CoroutineScope(Dispatchers.Unconfined), NoNav, NoEnv, pink, "Pomodoro", SnackbarHostState(), File(System.getProperty("java.io.tmpdir"))))
+            AccessoryHost(m, ScreenHostImpl(m, CoroutineScope(Dispatchers.Unconfined), NoNav, NoEnv, "Pomodoro", SnackbarHostState(), File(System.getProperty("java.io.tmpdir"))))
         }
         FrameBudget.main.newFrame()
         // the idle screen is dark by default; the light pictures are it switched to light (its sun button)
         app.ownwing.adaptive.ui.AmbientLook.set("pomodoro", !dark)
         p.snapshot("pomodoro_${screen}_${if (landscape) "landscape" else "portrait"}") {
-            OwnWingTheme(if (dark) "dark" else "light", seed = pink) {
+            OwnWingTheme(if (dark) "dark" else "light", seed = pink, mark = { h -> Image(painterResource(R.drawable.mark_pomodoro), null, Modifier.size(h)) }) {
                 CompositionLocalProvider(LocalPreview provides true, LocalStartAtEnd provides end) {
-                    AdaptiveScreen(model, NoNav, NoEnv, pink, "Pomodoro", isRoot = true, inSheet = false, onClose = {}, accessory = accessory)
+                    AdaptiveScreen(model, NoNav, NoEnv, "Pomodoro", isRoot = true, inSheet = false, onClose = {}, accessory = accessory)
                 }
             }
         }

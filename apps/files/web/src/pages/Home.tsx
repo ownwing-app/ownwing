@@ -4,10 +4,10 @@ import type { Me, Node } from "../api";
 import * as act from "../actions";
 import { Cover, Glyph } from "../filelook";
 import { bytes, greeting, when } from "../format";
-import { CaretRight, Clock, Folder, FolderAdd, HardDrive, Star, Upload, UploadFolder } from "../icons";
-import { BlurText, useEnter } from "../motion";
+import { CaretRight, Folder, FolderAdd, HardDrive, Upload, UploadFolder } from "../icons";
+import { useEnter } from "../motion";
 import { link, navigate } from "../router";
-import { pickFiles, pickFolder } from "../shell";
+import { PageHead, pickFiles, pickFolder } from "../shell";
 import { useList } from "../store";
 import { t } from "../i18n";
 
@@ -25,13 +25,10 @@ export function Home({ me }: { me: Me }) {
   const starItems = starred.items?.slice(0, 6) ?? [];
   return (
     <div className="page home" ref={ref}>
-      <header className="hello">
-        <BlurText as="h1" className="hello-title" text={t("files.home.hello", "{greeting}, {name}", { greeting: greeting(), name: first })} />
-        <p className="page-sub">{t("files.home.tagline", "Your files, on your own server.")}</p>
-      </header>
+      <PageHead title={t("files.home.hello", "{greeting}, {name}", { greeting: greeting(), name: first })} sub={t("files.home.tagline", "Your files, on your own server.")} />
 
       <div className="home-grid">
-        <a className="accent-card panel-hover" href="/settings" onClick={(e) => link(e, "/settings")} data-enter>
+        <a className="accent-card" href="/settings" onClick={(e) => link(e, "/settings")} data-enter>
           <span className="accent-kicker">
             <HardDrive size={18} /> {t("files.storage", "Storage")}
           </span>
@@ -76,7 +73,7 @@ export function Home({ me }: { me: Me }) {
       </div>
 
       <section className="home-section">
-        <SectionHead icon={<Clock size={18} />} title={t("files.place.recent", "Recent")} to="/recent" />
+        <SectionHead title={t("files.place.recent", "Recent")} to="/recent" />
         {recent.items && !recentItems.length && <p className="muted">{t("files.home.recent_empty", "Files you add or open show up here.")}</p>}
         <div className="cards">
           {recentItems.map((n) => (
@@ -87,11 +84,11 @@ export function Home({ me }: { me: Me }) {
 
       {starItems.length > 0 && (
         <section className="home-section">
-          <SectionHead icon={<Star size={18} />} title={t("files.place.starred", "Starred")} to="/starred" />
+          <SectionHead title={t("files.place.starred", "Starred")} to="/starred" />
           <div className="rows panel" data-enter>
             {starItems.map((n) => (
               <button key={n.id} className="mini-row" onClick={() => act.open(n, starItems)}>
-                <Glyph node={n} size={34} />
+                <Glyph node={n} size={26} />
                 <span className="mini-name">
                   <bdi>{n.name}</bdi>
                 </span>
@@ -106,12 +103,10 @@ export function Home({ me }: { me: Me }) {
   );
 }
 
-function SectionHead({ icon, title, to }: { icon: React.ReactNode; title: string; to: string }) {
+function SectionHead({ title, to }: { title: string; to: string }) {
   return (
     <div className="section-head">
-      <h2>
-        {icon} {title}
-      </h2>
+      <h2>{title}</h2>
       <a href={to} className="see-all" onClick={(e) => link(e, to)}>
         {t("files.see_all", "See all")} <CaretRight size={14} />
       </a>
@@ -121,7 +116,7 @@ function SectionHead({ icon, title, to }: { icon: React.ReactNode; title: string
 
 function Card({ n, list }: { n: Node; list: Node[] }) {
   return (
-    <button className="home-card panel-hover" onClick={() => act.open(n, list)} data-enter>
+    <button className="home-card" onClick={() => act.open(n, list)} data-enter>
       <Cover node={n} />
       <span className="card-label">
         <span className="card-name">

@@ -15,6 +15,8 @@ class PimLightShotsTest {
     @Test fun calendarDetail() = paparazzi.snapshot("calendar_detail_light") { PimShots.CalendarDetail(false) }
     @Test fun calendarEditor() = paparazzi.snapshot("calendar_editor_light") { PimShots.CalendarEditor(false) }
     @Test fun remindersHome() = paparazzi.snapshot("reminders_home_light") { PimShots.RemindersHomePage(false) }
+    @Test fun remindersToday() = paparazzi.snapshot("reminders_today_light") { PimShots.RemindersToday(false, 2) }
+    @Test fun remindersTodayDone() = paparazzi.snapshot("reminders_today_done_light") { PimShots.RemindersToday(false, 5) }
     @Test fun remindersList() = paparazzi.snapshot("reminders_list_light") { PimShots.RemindersListPage(false) }
     @Test fun contactsList() = paparazzi.snapshot("contacts_list_light") { PimShots.ContactsListPage(false) }
     @Test fun contactsDetail() = paparazzi.snapshot("contacts_detail_light") { PimShots.ContactsDetailPage(false) }
@@ -32,6 +34,8 @@ class PimDarkShotsTest {
     @Test fun calendarAgenda() = paparazzi.snapshot("calendar_agenda_dark") { PimShots.CalendarHome(true, CalMode.LIST) }
     @Test fun calendarEditor() = paparazzi.snapshot("calendar_editor_dark") { PimShots.CalendarEditor(true) }
     @Test fun remindersHome() = paparazzi.snapshot("reminders_home_dark") { PimShots.RemindersHomePage(true) }
+    @Test fun remindersToday() = paparazzi.snapshot("reminders_today_dark") { PimShots.RemindersToday(true, 2) }
+    @Test fun remindersTodayDone() = paparazzi.snapshot("reminders_today_done_dark") { PimShots.RemindersToday(true, 5) }
     @Test fun remindersList() = paparazzi.snapshot("reminders_list_dark") { PimShots.RemindersListPage(true) }
     @Test fun contactsList() = paparazzi.snapshot("contacts_list_dark") { PimShots.ContactsListPage(true) }
     @Test fun contactsDetail() = paparazzi.snapshot("contacts_detail_dark") { PimShots.ContactsDetailPage(true) }

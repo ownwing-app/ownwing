@@ -1,5 +1,6 @@
 // The Community apps catalog as the site uses it: src/data/community-apps.json (scripts/community-apps.mjs fetches
 // the Community apps index into it before every dev and build), plus the small helpers its pages share.
+import { roles } from "../../../brand/system/styles.mjs";
 import data from "../data/community-apps.json";
 import listingData from "../data/listings.json";
 
@@ -111,4 +112,10 @@ export function markdown(src = "") {
     }
   }
   return out.join("");
+}
+
+/** the room an app is shown in: its paint, what stands on it, as every OwnWing screen works them out from its colour */
+export function roomOf(a: CommunityApp) {
+  const r = roles(a.color && /^#[0-9a-f]{6}$/i.test(a.color) ? a.color : undefined);
+  return { paint: r.paint as [string, string], style: `--room:light-dark(${r.paint.join(",")});--on-room:light-dark(${r.on.join(",")});--piece:${r.piece}` };
 }

@@ -36,7 +36,9 @@ dev_env() {
   local contract=../../packages/contracts/auth
   for c in ACCOUNT:account PEOPLE:people CATALOG:catalog ACTIVITY:activity GROUPS:groups SSO:applications TOTP:totp \
     APPS:apps APP_PASSWORDS:app-passwords AGENTS:agents STORAGE:storage ERASE:erase HUB:hub SEARCH:search; do
-    DEV_ENV+=("OWNWING_DEV_${c%%:*}=$(tr -d '\n' < "$contract/${c#*:}.json")")
+    v=OWNWING_DEV_${c%%:*}
+    [ -n "${!v:-}" ] && continue # one set by hand stays (an install with no Today: OWNWING_DEV_HUB)
+    DEV_ENV+=("$v=$(tr -d '\n' < "$contract/${c#*:}.json")")
   done
   # OwnWing's notifications (packages/contracts/notifications): the list and Settings › Notifications
   DEV_ENV+=("OWNWING_DEV_NOTIFICATIONS=$(tr -d '\n' < ../../packages/contracts/notifications/list.json)"

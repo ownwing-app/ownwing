@@ -81,7 +81,7 @@ export default function PdfPages({ data, zoom, onLoaded, onCurrent, onFail, goTo
   useEffect(() => {
     const el = wrapRef.current;
     if (!el) return;
-    const measure = () => setWidth(el.clientWidth);
+    const measure = () => setWidth(el.clientWidth - 16); // between the column's own edges (`.ow-pdf-col`)
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
@@ -134,7 +134,7 @@ export default function PdfPages({ data, zoom, onLoaded, onCurrent, onFail, goTo
   const goPage = (n: number) => els.current[Math.max(0, Math.min(count - 1, n - 1))]?.scrollIntoView({ block: "start" });
 
   return (
-    <div className="ow-pdf-col" style={{ width: Math.max(width, cssW + 16) }}>
+    <div className="ow-pdf-col" style={{ width: Math.max(width, cssW) + 16 }}>
       {sizes.map(([w, h], i) => (
         <div
           key={i}

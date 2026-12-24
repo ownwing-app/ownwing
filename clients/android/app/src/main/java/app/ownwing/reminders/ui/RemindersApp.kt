@@ -1,38 +1,42 @@
 package app.ownwing.reminders.ui
 
-import app.ownwing.app.NotificationsBell
-import app.ownwing.ui.OwnWingRow
-import app.ownwing.ui.OwnWingGroup
-import androidx.compose.material3.MaterialTheme
-import app.ownwing.ui.ModuleAccountMenu
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.zIndex
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.DropdownMenu
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MaterialTheme.motionScheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -47,15 +51,25 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
 import app.ownwing.app.AppModel
 import app.ownwing.app.Nav
+import app.ownwing.app.NotificationsBell
 import app.ownwing.app.sentence
 import app.ownwing.calendar.CalCalendar
 import app.ownwing.calendar.CalDates
@@ -80,76 +94,62 @@ import app.ownwing.reminders.ReminderPatch
 import app.ownwing.reminders.ReminderRules
 import app.ownwing.reminders.RemindersModel
 import app.ownwing.reminders.SmartList
-import app.ownwing.ui.ChoiceRow
+import app.ownwing.ui.AssistChip
+import app.ownwing.ui.BarButton
+import app.ownwing.ui.Bird
+import app.ownwing.ui.Brand
+import app.ownwing.ui.Button
 import app.ownwing.ui.ConfirmDialog
 import app.ownwing.ui.Dot
+import app.ownwing.ui.DropdownMenu
+import app.ownwing.ui.EmptyState
 import app.ownwing.ui.ErrorBanner
+import app.ownwing.ui.FilterChip
+import app.ownwing.ui.FlatField
+import app.ownwing.ui.FloorScene
 import app.ownwing.ui.FormColumn
+import app.ownwing.ui.FormSection
+import app.ownwing.ui.IconTile
+import app.ownwing.ui.InkButton
+import app.ownwing.ui.InputChip
+import app.ownwing.ui.LoadingState
+import app.ownwing.ui.MaxSteps
+import app.ownwing.ui.Meter
+import app.ownwing.ui.ModuleAccountMenu
 import app.ownwing.ui.ModuleGate
-import app.ownwing.ui.ModuleLook
+import app.ownwing.ui.MomentText
+import app.ownwing.ui.OwnWingFab
+import app.ownwing.ui.OwnWingGroup
+import app.ownwing.ui.OwnWingRefresh
+import app.ownwing.ui.OwnWingRow
+import app.ownwing.ui.OwnWingSnackbar
+import app.ownwing.ui.OwnWingSnackbarHost
 import app.ownwing.ui.PimBar
 import app.ownwing.ui.PimField
-import app.ownwing.ui.OwnWingRow
-import app.ownwing.ui.LoadingState
-import app.ownwing.ui.OwnWingGroup
+import app.ownwing.ui.PimPage
+import app.ownwing.ui.PlainIcon
+import app.ownwing.ui.PuzzleSteps
+import app.ownwing.ui.RoomPage
+import app.ownwing.ui.RoomScaffold
+import app.ownwing.ui.RootTopBar
 import app.ownwing.ui.ShareEntry
 import app.ownwing.ui.ShareTarget
 import app.ownwing.ui.SharingEditor
 import app.ownwing.ui.SwatchPicker
 import app.ownwing.ui.SwitchRow
+import app.ownwing.ui.isDark
 import app.ownwing.ui.parseHex
+import app.ownwing.ui.rememberFabExpanded
+import app.ownwing.ui.rememberOwnWingSnackbar
 import app.ownwing.ui.rememberPickers
+import app.ownwing.ui.rememberRootScrollBehavior
+import app.ownwing.ui.room
+import app.ownwing.ui.softChipColors
 import app.ownwing.ui.symbols.Sym
-import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
-import androidx.compose.material3.InputChip
-import app.ownwing.ui.FlatField
-import app.ownwing.ui.FormSection
-import app.ownwing.ui.PlainIcon
-import androidx.compose.material3.AssistChip
-import androidx.compose.material3.AssistChipDefaults
-import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialShapes
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.toShape
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.material3.MaterialTheme.motionScheme
-import app.ownwing.ui.AccountItem
-import app.ownwing.ui.EmptyState
-import app.ownwing.ui.IconTile
-import app.ownwing.ui.OwnWingFab
-import app.ownwing.ui.OwnWingRefresh
-import app.ownwing.ui.OwnWingSnackbar
-import app.ownwing.ui.OwnWingSnackbarHost
-import app.ownwing.ui.PimPage
-import app.ownwing.ui.RootTopBar
-import app.ownwing.ui.SaveAction
-import app.ownwing.ui.extended
-import app.ownwing.ui.rememberFabExpanded
-import app.ownwing.ui.rememberOwnWingSnackbar
-import app.ownwing.ui.rememberRootScrollBehavior
-import app.ownwing.ui.PushedTopBar
+import kotlinx.coroutines.launch
 
 internal sealed interface RemPlace {
     data object Home : RemPlace
@@ -234,8 +234,7 @@ fun RemindersApp(app: AppModel, nav: Nav) {
 private fun RemindersSettingsScreen(model: RemindersModel, go: RemGo) {
     var dav by remember { mutableStateOf<app.ownwing.calendar.CalDav?>(null) }
     LaunchedEffect(Unit) { dav = runCatching { model.cal.me().dav }.getOrNull() }
-    Column(Modifier.fillMaxSize()) {
-        PimBar(t("android.reminders.settings", "Settings"), go.pop)
+    RoomPage({ PimBar(t("android.reminders.settings", "Settings"), go.pop) }) {
         FormColumn {
             dav?.let { d ->
                 OwnWingGroup(
@@ -250,25 +249,18 @@ private fun RemindersSettingsScreen(model: RemindersModel, go: RemGo) {
     }
 }
 
-/** How a smart list looks: its icon in a [MaterialShapes] shape on its colour. */
-private class SmartLook(val icon: ImageVector, val shape: androidx.graphics.shapes.RoundedPolygon, val container: Color, val content: Color)
-
-@Composable
-private fun SmartList.look(): SmartLook {
-    val c = MaterialTheme.colorScheme
-    val x = MaterialTheme.extended
-    return when (this) {
-        SmartList.TODAY -> SmartLook(Sym.Sunny, MaterialShapes.Sunny, c.primary, c.onPrimary)
-        SmartList.SCHEDULED -> SmartLook(Sym.CalendarMonth, MaterialShapes.Cookie9Sided, c.tertiary, c.onTertiary)
-        SmartList.FLAGGED -> SmartLook(Sym.Flag, MaterialShapes.Clover4Leaf, x.warning, x.onWarning)
-        SmartList.ALL -> SmartLook(Sym.Inbox, MaterialShapes.Cookie6Sided, c.secondary, c.onSecondary)
-        SmartList.COMPLETED -> SmartLook(Sym.CheckCircleFill, MaterialShapes.Flower, x.success, x.onSuccess)
+private val SmartList.icon: ImageVector
+    get() = when (this) {
+        SmartList.TODAY -> Sym.Sunny
+        SmartList.SCHEDULED -> Sym.CalendarMonth
+        SmartList.FLAGGED -> Sym.Flag
+        SmartList.ALL -> Sym.Inbox
+        SmartList.COMPLETED -> Sym.CheckCircleFill
     }
-}
 
 private val SMART_ORDER = listOf(SmartList.TODAY, SmartList.SCHEDULED, SmartList.FLAGGED, SmartList.ALL, SmartList.COMPLETED)
 
-/** Reminders' home: the smart lists as a grid of tonal cards, then your lists and the shared ones as segmented groups. */
+/** Reminders' home: the smart lists as a grid of cards, then your lists and the shared ones as segmented groups. */
 @Composable
 internal fun HomeScreen(model: RemindersModel, error: String?, go: RemGo) {
     val p = MaterialTheme.colorScheme
@@ -276,9 +268,8 @@ internal fun HomeScreen(model: RemindersModel, error: String?, go: RemGo) {
     val scope = rememberCoroutineScope()
     var refreshing by remember { mutableStateOf(false) }
     val columns = if (LocalConfiguration.current.screenWidthDp >= 600) 3 else 2
-    Scaffold(
+    RoomScaffold(
         modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
-        containerColor = p.surface,
         topBar = {
             RootTopBar(t("android.module.reminders", "Reminders"), scrollBehavior = scroll, actions = {
                 NotificationsBell(ModuleID.REMINDERS.id)
@@ -293,10 +284,10 @@ internal fun HomeScreen(model: RemindersModel, error: String?, go: RemGo) {
         snackbarHost = { OwnWingSnackbarHost(go.snack) },
     ) { padding ->
         OwnWingRefresh(refreshing, { scope.launch { refreshing = true; runCatching { model.reload() }; refreshing = false } }, Modifier.padding(padding)) {
-            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
+            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 16.dp)) {
                 error?.let { ErrorBanner(it, Modifier.padding(bottom = 12.dp)) }
                 if (!model.loaded && error == null) LoadingState()
-                if (model.loaded && model.lists.isEmpty()) EmptyState(Sym.CheckCircle, t("android.reminders.no_lists", "Add a list to start."), action = t("android.reminders.new_list", "Add List") to { go.push(RemPlace.ListEdit(null)) })
+                if (model.loaded && model.lists.isEmpty()) EmptyState(t("android.reminders.no_lists", "Add a list to start."), action = t("android.reminders.new_list", "Add List") to { go.push(RemPlace.ListEdit(null)) })
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.padding(bottom = 24.dp)) {
                     SMART_ORDER.chunked(columns).forEach { row ->
                         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -333,13 +324,12 @@ internal fun HomeScreen(model: RemindersModel, error: String?, go: RemGo) {
 @Composable
 private fun SmartTile(s: SmartList, count: Int, modifier: Modifier, open: () -> Unit) {
     val p = MaterialTheme.colorScheme
-    val look = s.look()
     Column(
         modifier.clip(MaterialTheme.shapes.largeIncreased).background(p.surfaceContainer).clickable(onClick = open).padding(16.dp).testTag("reminders.smart.${s.id}"),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(44.dp).clip(look.shape.toShape()).background(look.container), contentAlignment = Alignment.Center) { Icon(look.icon, null, tint = look.content, modifier = Modifier.size(24.dp)) }
+            IconTile(s.icon)
             Box(Modifier.weight(1f))
             Text(count.toString(), color = p.onSurface, style = MaterialTheme.typography.headlineMediumEmphasized.copy(fontFeatureSettings = "tnum"))
         }
@@ -360,13 +350,13 @@ private fun tileShape(i: Int, n: Int): Shape {
 @Composable
 internal fun ListScreen(
     model: RemindersModel, title: String, listColor: Color?, smart: SmartList?, list: CalCalendar?, go: RemGo, onUnauthorized: () -> Unit,
-    load: suspend () -> List<Reminder> = { model.items(smart, list) },
+    initial: List<Reminder>? = null, load: suspend () -> List<Reminder> = { model.items(smart, list) },
 ) {
     val p = MaterialTheme.colorScheme
     val zone = model.zone
-    val color = listColor ?: smart?.look()?.container ?: p.primary
+    val color = listColor ?: MaterialTheme.room.paint
     val scope = rememberCoroutineScope()
-    var items by remember { mutableStateOf<List<Reminder>?>(null) }
+    var items by remember { mutableStateOf(initial) }
     var error by remember { mutableStateOf<String?>(null) }
     var menu by remember { mutableStateOf(false) }
     var quickOpen by remember { mutableStateOf(false) }
@@ -377,8 +367,12 @@ internal fun ListScreen(
     val target: CalCalendar? = list ?: model.defaultList()
     val canAdd = target != null && target.writable && smart != SmartList.COMPLETED
     fun run(block: suspend () -> Unit) { scope.launch { try { block(); error = null } catch (e: Exception) { error = e.sentence } } }
+    val loaded = items != null
     val all = items ?: emptyList()
-    val shown = if (smart == SmartList.COMPLETED) all else ReminderRules.visible(all, model.showCompleted)
+    val shown = if (smart == SmartList.COMPLETED) all else ReminderRules.visible(all, model.showCompleted || smart == SmartList.TODAY)
+    // only Today counts what is done
+    val progress = smart == SmartList.TODAY && all.isNotEmpty()
+    val doneCount = all.count { it.completed }
     // the order while a row is dragged; the server's answer takes over when the list is read again
     var localOrder by remember(list?.id, model.version) { mutableStateOf<List<String>>(emptyList()) }
     val rows = ReminderRules.ordered(if (list != null) ReminderRules.withOrder(shown, localOrder) else shown)
@@ -405,10 +399,31 @@ internal fun ListScreen(
         }
     }
     val completedText = t("android.reminders.completed", "Completed")
-    Scaffold(
-        containerColor = p.surface,
+    val row: @Composable (Int, Reminder, Int) -> Unit = { i, r, depth ->
+        ReminderRow(r, depth, color, zone, model.list(r.listId)?.takeIf { smart != null }?.name, tileShape(i, rows.size),
+            dragHandle = if (list != null && depth == 0 && rows.count { it.second == 0 } > 1) DragHandle(
+                active = dragging == r.id, offset = if (dragging == r.id) dragY else 0f,
+                start = { dragging = r.id; dragY = 0f }, by = ::dragBy,
+                end = { dragging = null; dragY = 0f; run { model.reorder(rows) } },
+            ) else null,
+            onToggle = {
+                val done = !r.completed
+                run { model.complete(r, done) }
+                if (done) go.snack.show(completedText, onUndo = { run { model.complete(r, false) } })
+            },
+            onFlag = { run { model.flag(r, !r.flagged) } },
+            open = { go.push(RemPlace.Editor(r, r.listId, null, smart)) })
+    }
+    val scroll = rememberRootScrollBehavior()
+    RoomScaffold(
+        modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
         topBar = {
-            PushedTopBar(title, go.pop) {
+            RootTopBar(
+                title, subtitle = if (!loaded || progress || smart == SmartList.COMPLETED) null else t(
+                    "android.reminders.open_count", "{n, plural, =0 {Nothing to do} one {# reminder} other {# reminders}}", mapOf("n" to all.count { !it.completed }),
+                ), scrollBehavior = scroll, navigationIcon = { IconButton(go.pop) { Icon(Sym.ArrowBack, t("android.bars.back", "Back")) } },
+                below = if (progress) ({ DoneSteps(doneCount, all.size) }) else null,
+            ) {
                 if (list != null) Box {
                     IconButton({ menu = true }) { Icon(Sym.MoreVert, t("android.reminders.more", "More")) }
                     DropdownMenu(menu, { menu = false }) {
@@ -425,23 +440,22 @@ internal fun ListScreen(
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             error?.let { ErrorBanner(it, Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) }
-            LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = listState, contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 96.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                if (items == null && error == null) item { LoadingState() }
-                if (items != null && rows.isEmpty()) item { EmptyState(Sym.CheckCircle, t("android.reminders.empty", "No reminders."), modifier = Modifier.padding(vertical = 48.dp)) }
+            if (progress && doneCount == all.size) FloorScene(Bird.Cheer, Modifier.weight(1f).fillMaxWidth()) {
+                MomentText(
+                    t("android.reminders.today_done", "That's today done"),
+                    t("android.reminders.today_done_text", "{done} of {total}. Nothing left until tomorrow.", mapOf("done" to doneCount, "total" to all.size)),
+                )
+                InkButton(t("android.reminders.see_tomorrow", "See tomorrow"), { go.push(RemPlace.Smart(SmartList.SCHEDULED)) }, Modifier.padding(top = 12.dp))
+                // what was done stays within reach, to look back or to untick
+                Column(Modifier.fillMaxWidth().padding(top = 32.dp, bottom = 72.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    rows.forEachIndexed { i, (r, depth) -> row(i, r, depth) }
+                }
+            }
+            else if (loaded && rows.isEmpty()) EmptyState(t("android.reminders.empty", "No reminders."), modifier = Modifier.weight(1f), bird = if (smart != SmartList.COMPLETED && all.isNotEmpty() || smart == SmartList.TODAY) Bird.Cheer else Bird.Owen)
+            else LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = listState, contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 96.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                if (!loaded && error == null) item { LoadingState() }
                 itemsIndexed(rows, key = { _, row -> row.first.id }) { i, (r, depth) ->
-                    ReminderRow(r, depth, color, zone, model.list(r.listId)?.takeIf { smart != null }?.name, tileShape(i, rows.size),
-                        dragHandle = if (list != null && depth == 0 && rows.count { it.second == 0 } > 1) DragHandle(
-                            active = dragging == r.id, offset = if (dragging == r.id) dragY else 0f,
-                            start = { dragging = r.id; dragY = 0f }, by = ::dragBy,
-                            end = { dragging = null; dragY = 0f; run { model.reorder(rows) } },
-                        ) else null,
-                        onToggle = {
-                            val done = !r.completed
-                            run { model.complete(r, done) }
-                            if (done) go.snack.show(completedText, onUndo = { run { model.complete(r, false) } })
-                        },
-                        onFlag = { run { model.flag(r, !r.flagged) } },
-                        open = { go.push(RemPlace.Editor(r, r.listId, null, smart)) })
+                    row(i, r, depth)
                 }
             }
         }
@@ -477,11 +491,22 @@ private class DragHandle(val active: Boolean, val offset: Float, val start: () -
 @Composable
 internal fun RoundCheck(checked: Boolean, color: Color, onToggle: () -> Unit, label: String) {
     val fill by animateFloatAsState(if (checked) 1f else 0f, motionScheme.fastSpatialSpec(), label = "check")
-    val ink = if (color.luminance() > 0.6f) Color.Black else Color.White
+    val ink = if (color.luminance() > 0.179f) Brand.ink.day else Color.White
     Box(Modifier.size(48.dp).clip(CircleShape).clickable(role = Role.Checkbox, onClick = onToggle), contentAlignment = Alignment.Center) {
-        Box(Modifier.size(26.dp).border(2.dp, color, CircleShape))
+        Box(Modifier.size(26.dp).border(2.dp, if (checked) color else MaterialTheme.colorScheme.outline, CircleShape))
         Box(Modifier.size(26.dp * fill.coerceAtLeast(0f)).clip(CircleShape).background(color))
         if (fill > 0.3f) Icon(Sym.Check, label, tint = ink, modifier = Modifier.size(18.dp).graphicsLayer { scaleX = fill; scaleY = fill })
+    }
+}
+
+/** How far a list is, on the paint under its title: "3 of 7 done" and its pieces, a meter past twelve. */
+@Composable
+private fun DoneSteps(done: Int, total: Int) {
+    val room = MaterialTheme.room
+    Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        Text(t("android.reminders.done_of", "{done} of {total} done", mapOf("done" to done, "total" to total)), style = MaterialTheme.typography.titleMedium, color = room.onPaint)
+        if (total <= MaxSteps) PuzzleSteps(done, total, Modifier.weight(1f))
+        else Meter(done.toFloat() / total, Modifier.weight(1f), track = if (MaterialTheme.colorScheme.isDark) room.ground else room.onInk, color = room.ink)
     }
 }
 
@@ -500,7 +525,7 @@ private fun ReminderRow(r: Reminder, depth: Int, color: Color, zone: java.time.Z
         Column(Modifier.weight(1f).padding(top = 12.dp, bottom = 8.dp)) {
             Text(
                 (ReminderRules.priorityMarks(r.priority).let { if (it.isEmpty()) "" else "$it " }) + r.title,
-                color = if (r.completed) p.onSurfaceVariant else p.onSurface, style = MaterialTheme.typography.bodyLarge,
+                color = if (r.completed) p.onSurfaceVariant else p.onSurface, style = MaterialTheme.typography.bodyLargeEmphasized,
                 textDecoration = if (r.completed) TextDecoration.LineThrough else null,
             )
             r.notes.lineSequence().firstOrNull()?.takeIf { it.isNotBlank() }?.let { Text(it, color = p.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium, maxLines = 1) }
@@ -509,7 +534,7 @@ private fun ReminderRow(r: Reminder, depth: Int, color: Color, zone: java.time.Z
                 if (due != null) AssistChip(
                     open, { Text(due, style = MaterialTheme.typography.labelMedium) },
                     leadingIcon = { Icon(Sym.Schedule, null, Modifier.size(AssistChipDefaults.IconSize)) },
-                    colors = if (overdue && !r.completed) AssistChipDefaults.assistChipColors(containerColor = p.errorContainer, labelColor = p.onErrorContainer, leadingIconContentColor = p.onErrorContainer) else AssistChipDefaults.assistChipColors(),
+                    colors = if (overdue && !r.completed) AssistChipDefaults.assistChipColors(containerColor = p.errorContainer, labelColor = p.onErrorContainer, leadingIconContentColor = p.onErrorContainer) else softChipColors(),
                 )
                 if (listName != null) AssistChip(open, { Text(listName, style = MaterialTheme.typography.labelMedium) })
                 r.assignee?.let { AssistChip(open, { Text(it.display, style = MaterialTheme.typography.labelMedium) }) }
@@ -521,7 +546,7 @@ private fun ReminderRow(r: Reminder, depth: Int, color: Color, zone: java.time.Z
                 detectDragGestures(onDragStart = { handle?.start?.invoke() }, onDrag = { c, a -> c.consume(); handle?.by?.invoke(a.y) }, onDragEnd = { handle?.end?.invoke() }, onDragCancel = { handle?.end?.invoke() })
             },
         )
-        IconButton(onFlag) { Icon(if (r.flagged) Sym.FlagFill else Sym.Flag, t("android.reminders.flag", "Flag"), tint = if (r.flagged) MaterialTheme.extended.warning else p.outline) }
+        IconButton(onFlag) { Icon(if (r.flagged) Sym.FlagFill else Sym.Flag, t("android.reminders.flag", "Flag"), tint = if (r.flagged) p.onSurface else p.outline) }
     }
 }
 
@@ -577,12 +602,11 @@ internal fun ReminderEditor(model: RemindersModel, place: RemPlace.Editor, go: R
         place.parent?.let { b.parent(it.uid) }
         return b
     }
-    Column(Modifier.fillMaxSize()) {
-        PimBar(if (r == null) t("android.reminders.new_reminder", "New Reminder") else t("android.reminders.details", "Details"), go.pop) {
-            SaveAction(t("android.reminders.save", "Save"), {
+    RoomPage({ PimBar(if (r == null) t("android.reminders.new_reminder", "New Reminder") else t("android.reminders.details", "Details"), go.pop) {
+            BarButton(t("android.reminders.save", "Save"), {
                 run({ if (r == null) model.api.create(listId, title.trim(), patch()).also { model.reload() } else model.save(r, patch()) }) { go.pop() }
-            }, enabled = title.isNotBlank())
-        }
+            }, enabled = title.isNotBlank(), strong = true)
+        } }) {
         FormColumn {
             error?.let { ErrorBanner(it, Modifier.padding(bottom = 12.dp)) }
             FormSection(Sym.TaskAlt) { FlatField(title, { title = it }, t("android.reminders.title", "Title")) }
@@ -644,7 +668,7 @@ internal fun ReminderEditor(model: RemindersModel, place: RemPlace.Editor, go: R
                         androidx.compose.material3.Checkbox(s.completed, { run({ model.complete(s, it) }) })
                     })
                 }
-                Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     PimField(newSub, { newSub = it }, t("android.reminders.add_subtask", "Add subtask"), Modifier.weight(1f), icon = Sym.Add)
                     TextButton({ val s = newSub.trim(); newSub = ""; run({ model.add(r.listId, s, ReminderPatch().parent(r.uid)) }) }, enabled = newSub.isNotBlank()) { Text(t("android.reminders.add", "Add")) }
                 }
@@ -678,16 +702,15 @@ private fun ListEditScreen(model: RemindersModel, list: CalCalendar?, go: RemGo)
     val p = MaterialTheme.colorScheme
     val scope = rememberCoroutineScope()
     var name by remember { mutableStateOf(list?.name ?: "") }
-    var color by remember { mutableStateOf(list?.color ?: "#0a84ff") }
+    var color by remember { mutableStateOf(list?.color ?: "#2dbe8d") }
     var family by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     var askDelete by remember { mutableStateOf(false) }
     fun run(block: suspend () -> Unit, done: () -> Unit) { scope.launch { try { block(); done() } catch (e: Exception) { error = e.sentence } } }
     val editable = list == null || list.role == CalRole.OWNER
-    Column(Modifier.fillMaxSize()) {
-        PimBar(if (list == null) t("android.reminders.new_list_title", "New List") else t("android.reminders.list_info", "List Info"), go.pop) {
-            if (editable) SaveAction(t("android.reminders.save", "Save"), { run({ if (list == null) model.createList(name.trim(), color, family) else model.updateList(list, name.trim(), color) }) { go.pop() } }, enabled = name.isNotBlank())
-        }
+    RoomPage({ PimBar(if (list == null) t("android.reminders.new_list_title", "New List") else t("android.reminders.list_info", "List Info"), go.pop) {
+            if (editable) BarButton(t("android.reminders.save", "Save"), { run({ if (list == null) model.createList(name.trim(), color, family) else model.updateList(list, name.trim(), color) }) { go.pop() } }, enabled = name.isNotBlank(), strong = true)
+        } }) {
         FormColumn {
             error?.let { ErrorBanner(it, Modifier.padding(bottom = 12.dp)) }
             OwnWingGroup { PimField(name, { name = it }, t("android.reminders.list_name", "List name"), icon = Sym.List) }

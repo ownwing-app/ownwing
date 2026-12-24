@@ -362,8 +362,15 @@ describe("screens", () => {
     expect(text).toContain('"do":"allowNotifications"');
     expect(text).toContain("env.notifications == 'default'");
     expect(JSON.stringify(doc.onAppear ?? null)).not.toContain("allowNotifications");
-    // the ring around the timer is the round's full length; only a phone on its side lays it beside the controls
-    expect(text).toContain('"ring":{"total":"=coalesce(data.s.timer.total, 0)"');
+    // the timer's page is painted in Pomodoro's colour: the digits alone, one piece a round; the ring is the idle screen's
+    const timer = (doc.body as unknown as { tabs: { body: { background?: string } }[] }).tabs[0]!.body;
+    expect(timer.background).toBe("accent");
+    expect(JSON.stringify(timer)).toContain('"type":"timer","until":"=coalesce(data.s.timer.endsAt, 0)"');
+    expect(JSON.stringify(timer)).toContain('"type":"path"');
+    expect(JSON.stringify((await screen("/api/ui/idle", (await signIn(SAM)).session!)).doc)).toContain('"ring":{"total":"=coalesce(data.s.timer.total, 0)"');
+    // the phases and +5 min are in the "…" menu, on the timer's tab only
+    expect(doc.toolbar!.filter((i) => i.placement === "secondary").map((i) => [i.id, i.if])).toEqual(["focus", "short", "long", "extend"].map((id) => [id, "=state.tab == 'timer'"]));
+    // only a phone on its side lays the digits beside the controls
     expect(text).toContain("coalesce(env.orientation, 'portrait') == 'landscape' and coalesce(env.height, 800) < 500");
     // the page is named by the open place
     expect(doc.title).toContain("state.tab == 'tasks'");

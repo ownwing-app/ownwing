@@ -1,0 +1,22 @@
+/* The launch pictures (gallery/, carousel/): the brand on a page of its own size. Values: docs/brand/system/tokens.mjs. */
+@font-face { font-family: "Gabarito"; src: url("gallery/fonts/gabarito-latin-wght-normal.woff2") format("woff2"); font-weight: 400 900; }
+@font-face { font-family: "Geist"; src: url("gallery/fonts/geist-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Geist Mono"; src: url("gallery/fonts/geist-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+:root {
+  --ground: #F5F7FF; --surface: #FFFFFF; --well: #EAEFFD; --ink: #14183D; --ink-2: #434A77; --edge: #7E87B4;
+  --blue: #3667F6; --gold: #FFC83D; --night: #0A0D26; --dusk: #323B78;
+  --photos: #FF7FA8; --files: #36A9FF; --notes: #9A7BFF; --calendar: #FF6152; --reminders: #2DBE8D; --contacts: #17B8C4;
+  --font: "Geist", system-ui, sans-serif; --display: "Gabarito", system-ui, sans-serif; --mono: "Geist Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; margin: 0; }
+/* a page's paint, and the ink or white that stands on it */
+.on { --paint: var(--ground); --on: var(--ink); --on-2: var(--ink-2); background: var(--paint); color: var(--on); }
+.on.blue { --paint: var(--blue); --on: #FFFFFF; --on-2: #FFFFFF; }
+.on.night { --paint: var(--night); --on: #F3F5FF; --on-2: #C3CAF0; }
+.on.gold { --paint: var(--gold); --on-2: var(--ink); }
+.on.photos { --paint: var(--photos); --on-2: var(--ink); }
+.on.files { --paint: var(--files); --on-2: var(--ink); }
+.on.notes { --paint: var(--notes); --on-2: var(--ink); }
+.on.calendar { --paint: var(--calendar); --on-2: var(--ink); }
+.on.reminders { --paint: var(--reminders); --on-2: var(--ink); }
+h1, h2 { font-family: var(--display); font-weight: 800; letter-spacing: -0.03em; line-height: 0.98; text-wrap: balance; }

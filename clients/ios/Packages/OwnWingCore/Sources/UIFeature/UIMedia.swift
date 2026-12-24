@@ -23,8 +23,6 @@ struct UIChartBlock: View {
         let series: String
     }
 
-    static let palette = ["accent", "blue", "orange", "green", "purple", "pink", "teal", "yellow", "indigo", "brown", "mint", "gray"]
-
     func points() -> [Point] {
         guard let items = ctx.prop(block, "data").list else { return [] }
         var out: [Point] = []
@@ -80,9 +78,10 @@ struct UIChartBlock: View {
         let categories = kind == "pie" || kind == "donut" ? (Array(NSOrderedSet(array: pts.map { Expr.str($0.x) })) as? [String] ?? []) : series
         let entries = (ctx.prop(block, "colors").list ?? []).filter { UIFill.problem($0) == nil }
         let resolver = UIFillResolver(accent: ctx.accent, scheme: scheme)
+        let palette = UIStyle.series(accent: ctx.accent)
         let colors = categories.indices.map { i -> AnyShapeStyle in
             if !entries.isEmpty, let fill = UIFill.parse(entries[i % entries.count]) { return resolver.style(fill, width: 1, height: 1, rtl: direction == .rightToLeft) }
-            return AnyShapeStyle(UIStyle.color(Self.palette[i % Self.palette.count], accent: ctx.accent) ?? ctx.accent)
+            return AnyShapeStyle(palette[i % palette.count])
         }
         let legend = ctx.bool(block, "legend", false) && !compact
         let inner = max(0, min(0.9, ctx.number(block, "innerRadius") ?? 0.6))
@@ -224,7 +223,7 @@ struct UIMapBlock: View {
             }
         }
         .frame(height: CGFloat(ctx.number(block, "height") ?? 240))
-        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: 14))
     }
 }
 
@@ -248,7 +247,7 @@ struct UIMediaBlock: View {
                     let asset = AVURLAsset(url: url, options: same ? ["AVURLAssetHTTPHeaderFieldsKey": headers] : nil)
                     VideoPlayer(player: AVPlayer(playerItem: AVPlayerItem(asset: asset)))
                         .frame(height: kind == "audio" ? 64 : 240)
-                        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        .clipShape(RoundedRectangle(cornerRadius: 14))
                 }
             case "file":
                 Button { Task { preview = await download(url) } } label: {
@@ -256,7 +255,7 @@ struct UIMediaBlock: View {
                 }
                 .quickLookPreview($preview)
             default:
-                RemoteImage(url, headers: same ? headers : [:], maxPixel: 1600, contentMode: .fit, placeholder: Color(.tertiarySystemFill))
+                RemoteImage(url, headers: same ? headers : [:], maxPixel: 1600, contentMode: .fit, placeholder: Palette.card2)
                     .accessibilityLabel(ctx.text(block, "alt") ?? "")
             }
         }
@@ -325,7 +324,7 @@ struct UIGaugeBlock: View {
         VStack(spacing: 4) {
             ZStack {
                 ZStack {
-                    Arc(start: start, sweep: arc, inset: lineWidth / 2).stroke(Color(.tertiarySystemFill), style: stroke)
+                    Arc(start: start, sweep: arc, inset: lineWidth / 2).stroke(Palette.card2, style: stroke)
                     Arc(start: start, sweep: arc, inset: lineWidth / 2).trim(from: 0, to: fraction).stroke(style, style: stroke)
                 }
                 .frame(width: diameter, height: diameter)

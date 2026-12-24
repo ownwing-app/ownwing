@@ -70,7 +70,7 @@ export function TidyPage() {
             {sugg.map((s) => (
               <li key={s.item.id} className="sugg panel">
                 <button className="sugg-file" onClick={() => act.open(s.item, [s.item])}>
-                  <Glyph node={s.item} size={36} />
+                  <Glyph node={s.item} size={28} />
                   <span className="sugg-text">
                     <strong>
                       <bdi>{s.item.name}</bdi>
@@ -138,7 +138,7 @@ export function TidyPage() {
       {tips && tips.oldDownloads.items.length > 0 && <ListSection title={t("files.tidy.old_downloads", "Old downloads")} items={tips.oldDownloads.items} />}
       {tips && tips.installers.items.length > 0 && <ListSection title={t("files.tidy.installers", "Installers")} items={tips.installers.items} />}
       {tips && sugg?.length === 0 && dups?.length === 0 && tips.largest.length === 0 && (
-        <Empty icon={<Broom size={30} />} title={t("files.tidy.all_clear", "All tidy")} text={t("files.tidy.all_clear_text", "No copies, no big forgotten files, nothing to put away.")} />
+        <Empty bird="owen-cheer" title={t("files.tidy.all_clear", "All tidy")} text={t("files.tidy.all_clear_text", "No copies, no big forgotten files, nothing to put away.")} />
       )}
     </div>
   );

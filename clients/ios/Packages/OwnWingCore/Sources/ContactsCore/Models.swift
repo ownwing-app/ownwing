@@ -87,7 +87,7 @@ public struct ConBook: Codable, Sendable, Hashable, Identifiable {
         owner = c.lenient(.owner, ConPerson(sub: "", name: ""))
         slug = c.lenient(.slug, String(id.split(separator: "/").last ?? ""))
         name = c.lenient(.name, "")
-        color = c.lenient(.color, "#8e8e93")
+        color = c.lenient(.color, "#8fa9cc")
         role = c.lenient(.role, .viewer)
         readonly = c.lenient(.readonly, false)
         family = c.lenient(.family, false)

@@ -1,11 +1,18 @@
 ---
 name: ownwing-design-language
-description: OwnWing iOS app look: the calm console (grey shell, white 24pt cards, black structure, one accent per module) for every module, extensions' too
+description: OwnWing's look since the rebrand of 2026-12-23: a house of your own, every app a room in its own flat colour, ink-line drawings, the flock; and what the owner refused on the way
 metadata:
   type: project
 ---
 
-Chosen when Home was built (2026-11-29), from the apps' own DESIGN.md records the owner already approved: grey canvas and shell, white cards with 24 pt continuous corners, black (near-white in dark mode) for the main action and "where you are", a sliding black pill nav, one accent gradient card per screen, green/red only for money and state. Accents: Photos yellow `#F4CE23`→`#F9AD00` (dark ink `#211909`), Files iris (its one fixed accent); each extension brings its own accent and uses the same console on the iPhone, in light or dark, even when its web look is different. Light or dark is the suite's setting, kept in OwnWing. On the web every app shares one frame (2026-12-02, owner's request): the brand pill with a sidebar toggle, search last at the top right, every place in a sidebar that opens and closes (248 px / 56 px rail, the black indicator sliding between items), the user pill at its foot, one avatar and account menu, and settings in the Apple Settings structure with the same rows as the iPhone (`.claude/skills/ownwing-design/references/app-shell.md`).
+The owner asked for a full rebrand on 2026-12-23 and approved it design first, then built (decision 0025). The brand book is
+`docs/brand/system/book/`, every value `docs/brand/system/tokens.mjs`, the how-to the `ownwing-design` and `ownwing-icons` skills.
 
-**Why:** the owner pinned the calm console for the first app and asked for Photos, then every other iPhone module, to match it.
-**How to apply:** use `OwnWingUI` (`Palette`, `Card`, `AccentCard`, `StatTile`, `Chip`, `PrimaryButtonStyle`) rather than ad-hoc styles; GSAP-style motion on the web maps to SwiftUI springs (`.spring(duration: 0.3)`); the owner dislikes glassmorphism (tried and removed), so keep materials to the photo viewer's chrome. The app icon is OwnWing's mark (a house with an orange padlock inside, W1, 2026-12-01; `docs/brand/README.md`), one icon family with the web apps. Related: [[ios-native-only]].
+What the owner refused on the way, so nobody brings it back: any water, wave or liquid effect ("I don't like the water effect"); app logos
+cut as puzzle pieces (only the house is a puzzle, app logos are real tiles); the puzzle house as Home's launcher (Home is an app library since 2026-12-24); a symbol that comes out of its shape; the OwnWing logo in a box;
+birds with human mouths; abstract or loud pictures with too many colours; glass. The elements of the logo (cloud, folder with a keyhole, wing) are
+the owner's and stay.
+
+**Why:** a brand that tells one story (your things, your house, your key) on every system, and drawings made once so later apps stay cheap.
+**How to apply:** design a new screen or app with the parts that exist, show it before building when it is a new direction, and change a
+value or a drawing at its source, never in an app. Related: [[ios-native-only]].

@@ -1,24 +1,18 @@
 package app.ownwing.calendar.ui
 
-import app.ownwing.ui.extended
-import app.ownwing.ui.OwnWingGroup
-import app.ownwing.ui.OwnWingRow
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -29,7 +23,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.ownwing.app.AppModel
@@ -39,17 +32,17 @@ import app.ownwing.calendar.CalDates
 import app.ownwing.calendar.CalEventDraft
 import app.ownwing.calendar.CalFind
 import app.ownwing.calendar.CalFreeBusyPerson
-import app.ownwing.calendar.CalMode
 import app.ownwing.calendar.CalSearchItem
 import app.ownwing.calendar.CalendarModel
 import app.ownwing.core.t
 import app.ownwing.ui.ErrorBanner
 import app.ownwing.ui.FormColumn
-import app.ownwing.ui.ModuleLook
-import app.ownwing.core.ModuleID
+import app.ownwing.ui.OwnWingGroup
+import app.ownwing.ui.OwnWingRow
 import app.ownwing.ui.PimBar
 import app.ownwing.ui.PimField
-import app.ownwing.ui.OwnWingGroup
+import app.ownwing.ui.RoomPage
+import app.ownwing.ui.extended
 import kotlinx.coroutines.delay
 
 /** Search inside Calendar: `GET /api/search`, a tap opens the event. */
@@ -65,8 +58,7 @@ internal fun CalendarSearchScreen(app: AppModel, model: CalendarModel, go: CalGo
         delay(250)
         try { hits = model.search(q); error = null } catch (e: Exception) { error = e.sentence }
     }
-    Column(Modifier.fillMaxSize()) {
-        PimBar(t("android.calendar.search", "Search"), go.pop)
+    RoomPage({ PimBar(t("android.calendar.search", "Search"), go.pop) }) {
         FormColumn {
             error?.let { ErrorBanner(it, Modifier.padding(bottom = 12.dp)) }
             OwnWingGroup { PimField(q, { q = it }, t("android.calendar.search_events", "Search events")) }

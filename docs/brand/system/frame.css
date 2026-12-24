@@ -1,0 +1,20 @@
+/* A whole screen: ow-page on the web, ow-phone on a phone. ow-room paints it in the app's colour, with the title on the paint and the content on a sheet. */
+.ow-room>.top,.ow-room>.ttl,.ow .ow-room>.ttl,.ow-room .head h1{color:var(--on)}
+.ow-screen{position:relative;overflow:hidden;isolation:isolate}
+.ow .ow-room .side .ow-btn.main,.ow-room .side .ow-btn.main{background:var(--surface);color:var(--ink)}
+.ow-phone>*{position:absolute}.ow-phone .top{left:0;right:0;top:50px;height:48px;padding:0 10px 0 20px;display:flex;align-items:center;gap:2px}.ow-phone[data-system=android] .top{top:36px;padding:0 8px 0 16px}.ow-phone .top .ow-avatar{margin-left:6px}
+.ow-phone .top>.ow-icon,.ow-phone .top>.ow-mark{margin-right:auto}
+.ow-phone .ttl{left:20px;right:20px;font-size:40px;line-height:44px;letter-spacing:-.03em}
+.ow-phone .ow-sheet{left:0;right:0;bottom:0;padding:16px 16px 0;overflow:hidden;display:flex;flex-direction:column;gap:14px}.ow-phone .ow-sheet>*{flex:none}
+.ow-phone .bar{left:14px;right:14px;bottom:24px;display:flex;gap:10px}.ow-phone .bar .ow-bar{flex:1}.ow-phone .nav{left:0;right:0;bottom:0}.ow-phone .fab{right:16px;bottom:96px}
+.ow-page{height:max(920px,100vh);display:flex;flex-direction:column}.ow-page>*{position:relative}.ow-page>.ow-paint{position:absolute}
+.ow-page .top{display:flex;align-items:center;gap:14px;padding:20px 28px 0;height:68px}.ow-page .brand{display:flex;align-items:center;gap:12px}.ow-page .brand .ow-name{font-size:24px}.ow-page .top .ow-search{margin-left:auto;width:min(360px,40vw)}
+.ow-page .body{flex:1;display:flex;gap:24px;padding:0 24px 0 20px}.ow-page .side{flex:0 0 216px;padding-top:88px;display:flex;flex-direction:column}.ow-page .side .ow-btn{margin:0 0 14px;align-self:stretch;min-height:52px}.ow-page .side .you{display:flex;align-items:center;gap:10px;margin-top:auto;padding:12px 8px 20px;color:var(--on)}
+.ow-page .col{flex:1;min-width:0;display:flex;flex-direction:column}.ow-page .head{display:flex;align-items:flex-end;gap:16px;height:88px;padding:0 8px 16px;color:var(--on)}.ow-page .head h1{font-size:64px;line-height:.95;letter-spacing:-.04em;white-space:nowrap}.ow-page .head .ow-steps{margin-bottom:4px}.ow-page .head .ow-seg{background:var(--surface);margin-left:auto}.ow-page .head p{padding-bottom:6px}
+.ow-page .ow-sheet{flex:1;padding:20px 28px 0;overflow:hidden}
+.quietly[data-theme=dark]{background:var(--dusk)}
+/* a narrow window: the sidebar becomes one row that scrolls, above the title */
+@media(max-width:760px){.ow-page{height:auto;min-height:max(920px,100vh)}.ow-page .body{flex-direction:column;gap:0;padding:0 12px}
+.ow-page .top{padding:14px 12px 0;gap:10px}.ow-page .brand{flex:none}.ow-page .top .ow-search{width:auto;flex:1;min-width:0;height:44px;padding:0 14px}
+.ow-page .side{flex:none;flex-direction:row;gap:6px;padding:12px 12px 4px;margin:0 -12px;overflow-x:auto;scrollbar-width:none}.ow-page .side .ow-btn{flex:none;margin:0;width:auto;min-height:44px}.ow-page .side .ow-side{display:flex;color:inherit}.ow-page .side ul{display:flex}.ow-page .side a{white-space:nowrap;gap:8px}.ow-page .side a>small{margin:0}.ow-page .side>:not(.ow-btn):not(.ow-side),.ow-page .side h2{display:none}
+.ow-page .head{height:auto;flex-wrap:wrap;gap:10px;padding:22px 8px 14px}.ow-page .head h1{font-size:44px;width:100%}.ow-page .head p{display:none}.ow-page .head .ow-seg{margin:0;max-width:100%;overflow-x:auto}.ow-page .ow-sheet{padding:18px 16px 0;overflow-x:auto}}

@@ -43,7 +43,7 @@ extension UIRecordedServer {
 
 extension AdaptiveModule {
     /// A recorded extension (`UIRecordedServer`) opened on `entry`, in its manifest's colour, with its accessory.
-    public static func recorded(routes: [String: JSON], appID: String, name: String, color: Color?, entry: String, accessory: String?) -> AdaptiveModule {
+    public static func recorded(routes: [String: JSON], appID: String, name: String, color: UInt32?, entry: String, accessory: String?) -> AdaptiveModule {
         for (path, answer) in routes {
             if let data = answer["base64"].string.flatMap({ Data(base64Encoded: $0) }), let url = UIImageBlock.resolve(path, origin: UIRecordedServer.host) {
                 ImageLoader.shared.keep(data, for: url, maxPixel: 1200)

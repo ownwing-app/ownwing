@@ -3,7 +3,10 @@
 package app.ownwing.adaptive.ui
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -11,6 +14,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -18,60 +22,50 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.RoundRect
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.unit.IntSize
-import app.ownwing.ui.isDark
-import com.materialkolor.hct.Hct
-import androidx.compose.ui.graphics.toArgb
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.foundation.background
 import app.ownwing.adaptive.doc.Block
 import app.ownwing.adaptive.expr.Dates
 import app.ownwing.adaptive.expr.Evaluator
 import app.ownwing.adaptive.expr.Values
+import app.ownwing.ui.isDark
 
 private class Pt(val x: Any?, val xv: Double, val y: Double, val series: String)
 
-/**
- * The series colours when the document names none: the scheme's primary, tertiary and secondary, then the primary's hue
- * turned in steps of 60 degrees at a mid tone (readable on `surface` in light and dark).
- */
-private fun schemeSeries(p: androidx.compose.material3.ColorScheme, i: Int): Color {
-    val base = listOf(p.primary, p.tertiary, p.secondary)
-    if (i < base.size) return base[i]
-    val h = Hct.fromInt(p.primary.toArgb())
-    return Color(Hct.from((h.hue + 60.0 * (i - 2)) % 360.0, 48.0, if (p.isDark) 75.0 else 45.0).toInt())
+/** The series colours when the document names none (README § 4.3): the accent, then the named colours in an order that keeps neighbours apart. */
+private val Series = listOf("cyan", "yellow", "green", "pink", "teal", "orange", "purple", "brown", "mint", "gray").map(Tokens.named::getValue)
+
+private fun seriesColor(accent: Color, dark: Boolean, i: Int): Color {
+    if (i == 0) return accent
+    val rest = Series.map { it.paint.of(dark) }.filter { it != accent }
+    return rest[(i - 1) % rest.size]
 }
 
 /** A bar whose top corners are round (the bottom stays on the baseline, so stacked segments meet). */
@@ -119,7 +113,7 @@ fun ChartBlock(b: Block, ctx: Ctx) {
         pts.add(Pt(x, xv, y, s))
     }
     fun fillOf(i: Int): ResolvedFill = (colorNames?.let { resolveFill(it[i % it.size], p, ctx.host.accent, rtl) })
-        ?: schemeSeries(p, i).let { ResolvedFill(it, null, "accent", p, ctx.host.accent) }
+        ?: seriesColor(ctx.host.accent ?: p.primary, p.isDark, i).let { ResolvedFill(it, null, "accent", p, ctx.host.accent) }
     fun colorOf(i: Int) = fillOf(i).color
     fun DrawScope.fillPath(path: Path, f: ResolvedFill, alpha: Float = 1f, style: androidx.compose.ui.graphics.drawscope.DrawStyle = Fill) {
         if (f.solid != null) { drawPath(path, f.solid.copy(alpha = f.solid.alpha * alpha), style = style); return }

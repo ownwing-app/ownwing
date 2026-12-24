@@ -35,18 +35,22 @@ struct ModuleScreen: View {
                 NavigationStack {
                     Group {
                         if !app.isSetUp(module) {
-                            MessageView(symbol: "square.dashed", title: t("ios.app.root.not_set_up", "{app} isn't set up on this server", ["app": module.title]),
-                                        message: t("ios.app.root.ask_admin", "Ask whoever runs your OwnWing to turn it on, or enter its address in Settings › Apps › {app}.", ["app": module.title]))
+                            Moment(.owenThink, title: t("ios.app.root.not_set_up", "{app} isn't set up on this server", ["app": module.title]),
+                                   message: t("ios.app.root.ask_admin", "Ask whoever runs your OwnWing to turn it on, or enter its address in Settings › Apps › {app}.", ["app": module.title]))
                         } else if let e = app.connectErrors[module] {
-                            MessageView(symbol: "wifi.exclamationmark", title: t("ios.app.root.cant_reach", "Couldn't reach {app}", ["app": module.title]), message: e, action: (t("ios.app.root.try_again", "Try again"), { Task { await app.connect(module) } }))
+                            Moment(.owenSleep, title: t("ios.app.root.cant_reach", "Couldn't reach {app}", ["app": module.title]), message: e, floor: 0.52, height: 200) {
+                                Button(t("ios.app.root.try_again", "Try again")) { Task { await app.connect(module) } }.buttonStyle(.room(.ink))
+                            }
                         } else {
                             ProgressView(t("ios.app.root.connecting", "Connecting to {app}…", ["app": module.title])).task { await app.connect(module) }
                         }
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .shellBackground()
-                    .toolbar { ToolbarItem(placement: .topBarLeading) { OwnWingHubButton() } }
+                    .toolbar { RoomTool(.topBarLeading) { OwnWingHubButton(module.mark) } }
+                    .roomStack()
                 }
+                .room(module.style)
                 .reportsModuleDepth(0)
             }
         }

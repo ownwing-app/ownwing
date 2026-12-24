@@ -13,6 +13,7 @@ final class PhotosFolderBreadcrumbUITests: XCTestCase {
             throw XCTSkip("no Photos dev server")
         }
         app = XCUIApplication()
+        app.launchEnvironment["OWNWING_DEV_STILL"] = "1"
         app.launchEnvironment["OWNWING_DEV_PHOTOS_URL"] = url
         app.launchEnvironment["OWNWING_DEV_PHOTOS_COOKIE"] = cookie
         app.launchEnvironment["OWNWING_DEV_OPEN"] = "photos"

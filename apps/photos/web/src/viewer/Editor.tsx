@@ -11,7 +11,6 @@ import { ArrowUUpLeft, ArrowUUpRight, ArrowsCounterClockwise, FlipHorizontal, X,
 import { Glyph, type GlyphName } from "./glyphs";
 import { api, SAME_APP, type Asset } from "../api";
 import { changed } from "../actions";
-import { useSlideIndicator } from "../motion";
 import { ask } from "../confirm";
 import { t, tr } from "../i18n";
 import { autoLevels, cropRect, geometry, lumaHistogram, NO_LEVELS, shadeImage, shadeOf, view, type Geometry, type Levels, type Rect } from "./editMath";
@@ -336,14 +335,14 @@ export function Editor({ asset, onClose }: { asset: Asset; onClose(): void }) {
   return (
     <div className="editor" role="dialog" aria-label={t("photos.editor.dialog", "Edit photo")}>
       <header className="ed-top">
-        <button className="panel round pressable ed-cancel" onClick={leave} aria-label={t("photos.common.cancel", "Cancel")} title={t("photos.editor.cancel_hint", "Cancel (Esc)")}><X size={20} /></button>
-        <div className="panel pill ed-history">
+        <button className="round pressable ed-cancel" onClick={leave} aria-label={t("photos.common.cancel", "Cancel")} title={t("photos.editor.cancel_hint", "Cancel (Esc)")}><X size={20} /></button>
+        <div className="ed-history">
           <button className="icon-btn" onClick={undo} disabled={hist.i === 0} aria-label={t("photos.common.undo", "Undo")} title={t("photos.editor.undo_hint", "Undo (⌘Z)")}><ArrowUUpLeft size={19} /></button>
           <button className="icon-btn" onClick={redo} disabled={hist.i >= hist.stack.length - 1} aria-label={t("photos.editor.redo", "Redo")} title={t("photos.editor.redo_hint", "Redo (⇧⌘Z)")}><ArrowUUpRight size={19} /></button>
           <button className="icon-btn" onClick={() => { change({ ...EMPTY }); setMuted(new Set()); setAspect(null); }} disabled={isEmpty(e)} aria-label={t("photos.editor.reset_all", "Reset all")} title={t("photos.editor.reset_all", "Reset all")}><ArrowsCounterClockwise size={19} /></button>
         </div>
         <div className="ed-actions">
-          {asset.edited && <button className="btn ghost" disabled={busy} onClick={revert}>{t("photos.editor.revert", "Revert")}</button>}
+          {asset.edited && <button className="btn" disabled={busy} onClick={revert}>{t("photos.editor.revert", "Revert")}</button>}
           <button className="btn primary" disabled={busy || !dirty} onClick={save}>{busy ? t("photos.editor.saving", "Saving…") : t("photos.common.save", "Save")}</button>
         </div>
       </header>
@@ -364,7 +363,7 @@ export function Editor({ asset, onClose }: { asset: Asset; onClose(): void }) {
         {comparing && <span className="ed-badge">{t("photos.editor.original", "Original")}</span>}
       </div>
 
-      <div className="panel ed-panel">
+      <div className="ed-panel">
         {mode === "adjust" && (
           <>
             {tool === "auto" ? (
@@ -420,16 +419,17 @@ export function Editor({ asset, onClose }: { asset: Asset; onClose(): void }) {
               onChange={(v) => change({ straighten: v / 10 }, false)} onCommit={() => setE((cur) => { commit(cur); return cur; })} />
             <div className="ed-shapes" role="radiogroup" aria-label={t("photos.editor.shape", "Shape")}>
               {aspects().map((a) => {
-                // the shape as it will crop: the ratio drawn to scale, its numbers inside
+                // the shape as it will crop: the ratio drawn to scale, its numbers under it
                 const r = a.r === null ? 1.25 : a.r === -1 ? imgAr : a.r === 1 ? 1 : portrait ? a.r : 1 / a.r;
-                const box = 40;
+                const box = 28;
                 const w = r >= 1 ? box : Math.round(box * r);
                 const h = r >= 1 ? Math.round(box / r) : box;
                 const text = a.r === null ? t("photos.editor.shape_free", "Free") : a.r === -1 ? t("photos.editor.shape_orig", "Orig" /* short for Original, on a small shape button */) : a.r === 1 ? "1:1" : portrait ? a.label : a.label.split(":").reverse().join(":");
                 return (
                   <button key={a.label} type="button" role="radio" aria-checked={aspect === a.r} aria-label={a.r === null ? t("photos.editor.shape_free", "Free") : a.r === -1 ? t("photos.editor.shape_original", "Original shape") : text}
                     className={`ed-shape${aspect === a.r ? " on" : ""}`} onClick={() => pickAspect(a.r)}>
-                    <span className={`ed-shape-box${a.r === null ? " free" : ""}${w < 28 ? " narrow" : ""}`} style={{ width: w, height: h }}>{text}</span>
+                    <span className={a.r === null ? "ed-shape-box free" : "ed-shape-box"} style={{ width: w, height: h }} />
+                    <span>{text}</span>
                   </button>
                 );
               })}
@@ -452,13 +452,11 @@ export function Editor({ asset, onClose }: { asset: Asset; onClose(): void }) {
 }
 
 function Modes({ mode, onMode }: { mode: Mode; onMode(m: Mode): void }) {
-  const { container, indicator } = useSlideIndicator<HTMLDivElement, HTMLSpanElement>(mode);
   return (
-    <div className="density views ed-modes" role="tablist" aria-label={t("photos.editor.modes", "Edit")} ref={container} data-slide>
-      <span ref={indicator} aria-hidden className="slide-ind" />
+    <div className="seg ed-modes" role="tablist" aria-label={t("photos.editor.modes", "Edit")}>
       {modes().map(({ m, label }) => (
-        <button key={m} role="tab" aria-selected={mode === m} aria-checked={mode === m} data-active={mode === m} onClick={() => onMode(m)}>
-          <Glyph name={m} size={16} /> <span>{label}</span>
+        <button key={m} role="tab" aria-selected={mode === m} data-active={mode === m} onClick={() => onMode(m)}>
+          <Glyph name={m} size={18} /> <span>{label}</span>
         </button>
       ))}
     </div>
@@ -564,7 +562,15 @@ function Ruler({ label, value, min, max, onChange, onCommit, format, perUnit = 4
       </div>
       <div ref={host} className="ruler-track" role="slider" tabIndex={0} aria-label={label} aria-valuemin={min} aria-valuemax={max} aria-valuenow={value} aria-valuetext={shown}
         onPointerDown={onDown} onWheel={onWheel} onKeyDown={onKey} onDoubleClick={() => { onChange(min < 0 ? 0 : max); onCommit(); }}>
-        <div className="ruler-strip" style={{ width: span, transform: `translate3d(${offset}px,0,0)`, "--minor": `${minor * perUnit}px`, "--major": `${major * perUnit}px`, "--zero": `${(0 - min) * perUnit}px` } as CSSProperties} />
+        <div className="ruler-strip" style={{ width: span, transform: `translate3d(${offset}px,0,0)` }}>
+          <svg aria-hidden stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            {Array.from({ length: Math.floor((max - min) / minor) + 1 }, (_, i) => {
+              const v = min + i * minor;
+              const x = (v - min) * perUnit;
+              return <line key={v} x1={x} x2={x} y1={v % major ? "30%" : "5%"} y2={v % major ? "70%" : "95%"} stroke={v === 0 ? "#FFFFFF" : undefined} />;
+            })}
+          </svg>
+        </div>
         <span className="ruler-pointer" aria-hidden />
       </div>
     </div>

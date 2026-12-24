@@ -52,7 +52,7 @@ export function App() {
       <ContactsApp key={locale} me={auth.me} />
       <LanguageNotice app="Contacts" chosen={chosen} speaks={speaks} />
       <DialogHost />
-      <Toaster position="bottom-center" toastOptions={{ className: "toast" }} offset={{ bottom: 24 }} mobileOffset={{ bottom: 96 }} />
+      <Toaster position="bottom-center" toastOptions={{ className: "toast" }} offset={{ bottom: 24 }} mobileOffset={{ bottom: 92 }} />
     </>
   );
 }

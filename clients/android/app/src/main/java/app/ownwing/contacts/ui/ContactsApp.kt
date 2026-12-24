@@ -1,32 +1,5 @@
 package app.ownwing.contacts.ui
 
-import app.ownwing.app.NotificationsBell
-import app.ownwing.ui.LoadingState
-import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.gestures.detectVerticalDragGestures
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.material3.Scaffold
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalConfiguration
-import app.ownwing.core.ModuleID as ConModuleID
-import app.ownwing.ui.AccountItem
-import app.ownwing.ui.EmptyState
-import app.ownwing.ui.FastScrollThumb
-import app.ownwing.ui.OwnWingFab
-import app.ownwing.ui.OwnWingRefresh
-import app.ownwing.ui.OwnWingRow
-import app.ownwing.ui.OwnWingSearchBar
-import app.ownwing.ui.PimPage
-import app.ownwing.ui.RootTopBar
-import app.ownwing.ui.extended
-import app.ownwing.ui.rememberFabExpanded
-import app.ownwing.ui.rememberRootScrollBehavior
-import androidx.compose.material3.MaterialTheme
-import app.ownwing.ui.ModuleAccountMenu
 import android.graphics.BitmapFactory
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -36,23 +9,22 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -65,20 +37,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import app.ownwing.app.AppModel
 import app.ownwing.app.Nav
+import app.ownwing.app.NotificationsBell
 import app.ownwing.app.Screen
-import app.ownwing.photos.Person as PhotosPerson
-import androidx.compose.ui.input.pointer.pointerInput
 import app.ownwing.app.sentence
 import app.ownwing.contacts.ConBook
 import app.ownwing.contacts.ConContact
@@ -91,12 +61,29 @@ import app.ownwing.core.HomeReturn
 import app.ownwing.core.ModuleID
 import app.ownwing.core.isUnauthorized
 import app.ownwing.core.t
+import app.ownwing.photos.Person as PhotosPerson
+import app.ownwing.ui.AccountItem
 import app.ownwing.ui.Avatar
+import app.ownwing.ui.Bird
+import app.ownwing.ui.DropdownMenu
+import app.ownwing.ui.EmptyState
 import app.ownwing.ui.ErrorBanner
-import app.ownwing.ui.ModuleGate
-import app.ownwing.ui.ModuleLook
-import app.ownwing.ui.PimBar
+import app.ownwing.ui.FastScrollThumb
 import app.ownwing.ui.LoadingState
+import app.ownwing.ui.ModuleAccountMenu
+import app.ownwing.ui.ModuleGate
+import app.ownwing.ui.OwnWingFab
+import app.ownwing.ui.OwnWingRefresh
+import app.ownwing.ui.OwnWingSearchBar
+import app.ownwing.ui.PimPage
+import app.ownwing.ui.RoomPane
+import app.ownwing.ui.RoomRow
+import app.ownwing.ui.RoomScaffold
+import app.ownwing.ui.RootTopBar
+import app.ownwing.ui.extended
+import app.ownwing.ui.rememberFabExpanded
+import app.ownwing.ui.rememberRootScrollBehavior
+import app.ownwing.ui.segmentShape
 import app.ownwing.ui.symbols.Sym
 import kotlinx.coroutines.launch
 
@@ -116,9 +103,6 @@ internal sealed interface ConPlace {
 
 internal class ConGo(val push: (ConPlace) -> Unit, val pop: () -> Unit, val home: () -> Unit, val exit: () -> Unit)
 
-internal val conAccent get() = ModuleLook.of(ModuleID.CONTACTS).accent
-/** the accent as text or a glyph (`AccentText`); `conAccent` is for fills */
-internal val conAccentText: androidx.compose.ui.graphics.Color @androidx.compose.runtime.Composable get() = MaterialTheme.colorScheme.primary
 
 /**
  * Contacts on Android, the iPhone's ContactsFeature: the list with search and a fast scroller,
@@ -182,7 +166,7 @@ internal fun ContactAvatar(model: ContactsModel, c: ConContact, size: Dp = 40.dp
     LaunchedEffect(c.id, c.photoTag) { bytes = model.photo(c) }
     val bmp = remember(bytes) { bytes?.let { runCatching { BitmapFactory.decodeByteArray(it, 0, it.size) }.getOrNull() } }
     if (bmp != null) Image(bmp.asImageBitmap(), null, Modifier.size(size).clip(CircleShape), contentScale = ContentScale.Crop)
-    else Avatar(c.shownName, c.id, size)
+    else Avatar(c.shownName, size)
 }
 
 /** Contacts' home: the list; from 600 dp the list and the picked contact's card side by side. */
@@ -191,12 +175,12 @@ internal fun ContactsHome(model: ContactsModel, error: String?, you: ConYou?, go
     if (LocalConfiguration.current.screenWidthDp < 600) { ListScreen(model, error, you, go, thumbPreview = thumbPreview); return }
     var selected by remember { mutableStateOf(initial) }
     val paneGo = remember(go) { ConGo(go.push, { selected = null }, go.home, go.exit) }
-    Row(Modifier.fillMaxSize()) {
+    RoomRow {
         Box(Modifier.width(380.dp).fillMaxHeight()) { ListScreen(model, error, you, go, onOpen = { selected = it.id }) }
-        Box(Modifier.weight(1f).fillMaxHeight().padding(top = 8.dp, end = 16.dp, bottom = 16.dp).clip(MaterialTheme.shapes.extraLarge).background(MaterialTheme.colorScheme.surfaceContainerLow)) {
+        RoomPane(Modifier.weight(1f).padding(start = 12.dp)) {
             val id = selected
-            if (id == null) EmptyState(Sym.Person, t("android.contacts.select", "Select a contact"), modifier = Modifier.fillMaxSize())
-            else PimPage(Modifier.background(Color.Transparent)) { DetailScreen(model, id, paneGo, openPhotos) }
+            if (id == null) EmptyState(t("android.contacts.select", "Select a contact"), modifier = Modifier.fillMaxSize())
+            else PimPage { DetailScreen(model, id, paneGo, openPhotos) }
         }
     }
 }
@@ -223,9 +207,8 @@ internal fun ListScreen(model: ContactsModel, error: String?, you: ConYou?, go: 
     }
     val showYou = you != null && model.query.isEmpty() && model.filter == ConFilter.All
     val youCard = if (showYou) model.contacts.firstOrNull { it.displayName.equals(you?.name, ignoreCase = true) } else null
-    Scaffold(
+    RoomScaffold(
         modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
-        containerColor = p.surface,
         topBar = {
             RootTopBar(title, scrollBehavior = scroll, actions = {
                 Box {
@@ -260,7 +243,7 @@ internal fun ListScreen(model: ContactsModel, error: String?, you: ConYou?, go: 
         },
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
-            OwnWingSearchBar(model.query, { model.query = it }, t("android.contacts.search", "Search"), Modifier.padding(horizontal = 16.dp, vertical = 4.dp).testTag("contacts.search"))
+            OwnWingSearchBar(model.query, { model.query = it }, t("android.contacts.search", "Search"), Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 4.dp).testTag("contacts.search"))
             error?.let { ErrorBanner(it, Modifier.padding(16.dp)) }
             if (!model.loaded && error == null) LoadingState()
             OwnWingRefresh(refreshing, { scope.launch { refreshing = true; runCatching { model.loadAll() }; refreshing = false } }, Modifier.weight(1f).fillMaxWidth()) {
@@ -271,30 +254,31 @@ internal fun ListScreen(model: ContactsModel, error: String?, you: ConYou?, go: 
                     for (sec in sections) { marks += at to sec.letter; at += 1 + sec.contacts.size }
                     marks
                 }
-                Box(Modifier.fillMaxSize()) {
+                if (model.loaded && sections.isEmpty()) EmptyState(
+                    if (model.query.isEmpty()) t("android.contacts.empty", "No contacts.") else t("android.contacts.no_results", "No results."),
+                    modifier = Modifier.fillMaxSize(), bird = if (model.query.isEmpty()) Bird.Nest else Bird.Think,
+                ) else Box(Modifier.fillMaxSize()) {
                     LazyColumn(Modifier.fillMaxSize(), state = state, contentPadding = PaddingValues(start = 0.dp, end = 0.dp, top = 0.dp, bottom = 96.dp)) {
                         if (showYou && you != null) item(key = "you") {
                             YouCard(you, youCard?.subtitle?.ifEmpty { null }, Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 8.dp)) { youCard?.let(onOpen) }
                         }
-                        if (model.loaded && sections.isEmpty()) item {
-                            EmptyState(Sym.Person, if (model.query.isEmpty()) t("android.contacts.empty", "No contacts.") else t("android.contacts.no_results", "No results."), modifier = Modifier.padding(vertical = 48.dp))
-                        }
                         sections.forEach { s ->
                             stickyHeader(key = "letter-${s.letter}") {
                                 Text(
-                                    s.letter, color = p.primary, style = MaterialTheme.typography.titleMedium,
+                                    s.letter, color = p.onSurfaceVariant, style = MaterialTheme.typography.titleSmall,
                                     modifier = Modifier.fillMaxWidth().background(p.surface).padding(start = 24.dp, end = 16.dp, top = 12.dp, bottom = 4.dp),
                                 )
                             }
                             items(s.contacts.size, key = { s.contacts[it].id }) { i ->
                                 val c = s.contacts[i]
                                 Row(
-                                    Modifier.fillMaxWidth().clickable { onOpen(c) }.padding(start = 16.dp, end = 32.dp, top = 8.dp, bottom = 8.dp),
+                                    Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = if (i == s.contacts.lastIndex) 0.dp else 2.dp).clip(segmentShape(i == 0, i == s.contacts.lastIndex)).background(p.surfaceContainer)
+                                        .clickable { onOpen(c) }.heightIn(min = 64.dp).padding(horizontal = 16.dp, vertical = 10.dp),
                                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp),
                                 ) {
                                     ContactAvatar(model, c)
                                     Column(Modifier.weight(1f)) {
-                                        Text(ConLayout.displayed(c, model.settings.displayOrder), color = p.onSurface, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                        Text(ConLayout.displayed(c, model.settings.displayOrder), color = p.onSurface, style = MaterialTheme.typography.bodyLargeEmphasized, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                         if (c.subtitle.isNotEmpty()) Text(c.subtitle, color = p.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                     }
                                     if (c.favorite) Icon(Sym.StarFill, t("android.contacts.favorite", "Favorite"), tint = MaterialTheme.extended.warning, modifier = Modifier.size(20.dp))
@@ -309,15 +293,15 @@ internal fun ListScreen(model: ContactsModel, error: String?, you: ConYou?, go: 
     }
 }
 
-/** The signed-in person: a 56 dp avatar, the name, "You", on a tonal card. */
+/** The signed-in person: a 56 dp avatar, the name, "You", on a soft card. */
 @Composable
 private fun YouCard(you: ConYou, subtitle: String?, modifier: Modifier, onClick: () -> Unit) {
     val p = MaterialTheme.colorScheme
     Row(
-        modifier.fillMaxWidth().clip(MaterialTheme.shapes.extraLarge).background(p.surfaceContainerHigh).clickable(onClick = onClick).padding(16.dp),
+        modifier.fillMaxWidth().clip(MaterialTheme.shapes.large).background(p.primaryContainer).clickable(onClick = onClick).padding(16.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Avatar(you.name, you.sub, 56.dp)
+        Avatar(you.name, 56.dp, own = true)
         Column(Modifier.weight(1f)) {
             Text(you.name, color = p.onSurface, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(subtitle ?: t("android.contacts.you", "You"), color = p.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)

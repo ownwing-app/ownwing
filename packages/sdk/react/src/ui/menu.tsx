@@ -71,7 +71,7 @@ export function Menu({ items, anchor, onPick, onClose }: { items: Item[]; anchor
   useLayoutEffect(() => {
     const m = ref.current;
     if (!m) return;
-    const r = m.getBoundingClientRect();
+    const r = { width: m.offsetWidth, height: m.offsetHeight }; // its own size: it opens scaled down
     let x: number, y: number;
     if ("el" in anchor) {
       const a = anchor.el.getBoundingClientRect();

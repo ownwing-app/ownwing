@@ -6,8 +6,8 @@ import { ArrowRight, CaretLeft, CaretRight } from "../icons";
 import { api, thumbUrl } from "../api";
 import { link } from "../router";
 import { t, tr } from "../i18n";
-import { BlurText, useEnter } from "../motion";
-import { PageHead } from "../shell";
+import { RiseText, useEnter } from "../motion";
+import { Empty, PageHead } from "../shell";
 import { CardsSkeleton } from "../skeleton";
 
 export interface MemoryCover { key: string; color: number; id: number }
@@ -172,7 +172,7 @@ function Hero({ m }: { m: MemoryItem }) {
   return (
     <a className="mem-feature" href={href} onClick={(e) => link(e, href)} aria-label={t("photos.memories.feature_label", "{title}, {note}", { title: memoryTitle(m), note: memoryNote(m) })}>
       <span className="mem-feature-text">
-        <BlurText as="span" className="mem-feature-title" text={memoryTitle(m)} />
+        <RiseText as="span" className="mem-feature-title" text={memoryTitle(m)} />
         <span className="mem-feature-note figures" dir="auto">{memoryNote(m)}</span>
         <span className="mem-feature-meta">{t("photos.memories.picked", "{kind, select, on_this_day {On this day · picked for today} trip {Trip · picked for today} season {Season · picked for today} year {Year · picked for today} theme {Moment · picked for today} other {Person · picked for today}}", { kind: m.kind })}</span>
         <span className="btn primary mem-feature-go">{t("photos.memories.open", "Open memory")} <ArrowRight size={16} weight="bold" style={tr().dir === "rtl" ? { transform: "scaleX(-1)" } : undefined} /></span>
@@ -208,7 +208,7 @@ export function Shelf({ shelf, compact }: { shelf: MemoryShelf; compact?: boolea
   const flip = tr().dir === "rtl" ? { transform: "scaleX(-1)" } : undefined;
   const page = (dir: 1 | -1) => row.current?.scrollBy({ left: dir * (tr().dir === "rtl" ? -1 : 1) * row.current.clientWidth * 0.85, behavior: "smooth" });
   return (
-    <section className={`mem-shelf shelf-${shelf.id}${compact ? " compact" : ""}`} aria-label={shelfTitle(shelf)}>
+    <section className={`mem-shelf${compact ? " compact" : ""}`} aria-label={shelfTitle(shelf)}>
       <div className="mem-shelf-head">
         <h2>{shelfTitle(shelf)}</h2>
         <span className="mem-shelf-count figures">{shelf.memories.length}</span>
@@ -228,12 +228,14 @@ export function MemoriesPage() {
   const feed = useMemoryFeed();
   const ref = useEnter<HTMLDivElement>([feed?.shelves.length ?? 0]);
   return (
-    <div ref={ref} className="memories-page">
+    <>
       <PageHead title={t("photos.memories.title", "Memories")} note={t("photos.memories.intro", "Your library told as stories: this date in other years, trips away, moments the photos share, people, seasons and years.")} />
+      <div ref={ref}>
       {!feed && <CardsSkeleton count={4} className="albums" />}
       {feed?.featured && <Hero m={feed.featured} />}
       {feed?.shelves.map((s) => <Shelf key={s.id} shelf={s} />)}
-      {feed && !feed.shelves.length && <p className="grid-empty">{t("photos.memories.empty", "Memories appear as the library fills up: trips need photos with a place, moments need the search model.")}</p>}
-    </div>
+      {feed && !feed.shelves.length && <Empty title={t("photos.memories.none", "No memories yet")}><p>{t("photos.memories.empty_hint", "They appear as the library fills up: trips need photos with a place, moments need the search model.")}</p></Empty>}
+      </div>
+    </>
   );
 }

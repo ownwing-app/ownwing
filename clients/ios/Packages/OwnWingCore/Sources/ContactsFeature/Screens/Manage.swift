@@ -14,15 +14,15 @@ struct BooksSheet: View {
 
     var body: some View {
         NavigationStack {
-            List {
+            GroupedList {
                 Section {
                     Button { model.filter = .all; dismiss() } label: {
-                        SettingLabel(t("ios.contacts.filter.all", "All Contacts")) { IconChip("person.crop.circle.fill", .blue) }
+                        SettingLabel(t("ios.contacts.filter.all", "All Contacts")) { IconChip("person.crop.circle") }
                     }
                 }
                 ForEach(ConLayout.bookGroups(model.bookList), id: \.group) { g in
                     if !g.books.isEmpty {
-                        Section(Self.title(g.group)) { ForEach(g.books) { b in row(b) } }
+                        Section(head: Self.title(g.group)) { ForEach(g.books) { b in row(b) } }
                     }
                 }
             }
@@ -60,17 +60,17 @@ struct BooksSheet: View {
         HStack(spacing: 12) {
             Button { model.filter = .book(b.id); dismiss() } label: {
                 HStack(spacing: 12) {
-                    Circle().fill(Color(css: b.color) ?? Palette.ink3).frame(width: 12, height: 12)
+                    Circle().fill(Color(css: b.color) ?? Palette.label2).frame(width: 12, height: 12)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(b.name).foregroundStyle(Palette.ink)
+                        Text(b.name).foregroundStyle(Palette.label)
                         if b.role != .owner || b.family {
-                            Text(b.family ? t("ios.contacts.family_owner", "Everyone in the family") : b.owner.display).font(.caption).foregroundStyle(Palette.ink3)
+                            Text(b.family ? t("ios.contacts.family_owner", "Everyone in the family") : b.owner.display).font(.caption).foregroundStyle(Palette.label2)
                         } else if !b.grants.isEmpty {
-                            Text(t("ios.contacts.shared_n", "{n, plural, one {Shared with # person} other {Shared with # people}}", ["n": b.grants.count])).font(.caption).foregroundStyle(Palette.ink3)
+                            Text(t("ios.contacts.shared_n", "{n, plural, one {Shared with # person} other {Shared with # people}}", ["n": b.grants.count])).font(.caption).foregroundStyle(Palette.label2)
                         }
                     }
                     Spacer()
-                    Text("\(b.count)").foregroundStyle(Palette.ink3)
+                    Text("\(b.count)").foregroundStyle(Palette.label2)
                 }
             }
             .buttonStyle(.plain)
@@ -78,7 +78,7 @@ struct BooksSheet: View {
                 if b.role == .owner && !b.family {
                     Button(t("ios.contacts.rename", "Rename"), systemImage: "pencil") { newName = b.name; renaming = b }
                     Menu(t("ios.contacts.color", "Colour")) {
-                        ForEach(ConSwatches.all, id: \.self) { hex in
+                        ForEach(PickedColors.all, id: \.self) { hex in
                             Button { Task { await model.recolor(b, hex) } } label: {
                                 Label { Text(hex) } icon: { Image(systemName: "circle.fill").foregroundStyle(Color(css: hex) ?? .gray) }
                             }
@@ -100,7 +100,7 @@ struct BooksSheet: View {
                     Button(b.role == .owner ? t("ios.contacts.delete_book", "Delete") : t("ios.contacts.leave", "Leave"), systemImage: "trash", role: .destructive) { deleting = b }
                 }
             } label: {
-                Image(systemName: "ellipsis.circle").foregroundStyle(Palette.ink3)
+                Image(systemName: "ellipsis.circle").foregroundStyle(Palette.label2)
             }
         }
     }
@@ -111,26 +111,14 @@ struct NewBookSheet: View {
     @Environment(ContactsModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var name = ""
-    @State private var color = ConSwatches.all[3]
+    @State private var color = PickedColors.book
     @State private var family = false
 
     var body: some View {
         NavigationStack {
-            Form {
+            GroupedList {
                 TextField(t("ios.contacts.name", "Name"), text: $name)
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 10) {
-                        ForEach(ConSwatches.all, id: \.self) { hex in
-                            Button { color = hex } label: {
-                                Circle().fill(Color(css: hex) ?? .gray).frame(width: 30, height: 30)
-                                    .overlay { if color == hex { Image(systemName: "checkmark").font(.caption.weight(.bold)).foregroundStyle(.white) } }
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityLabel(hex)
-                        }
-                    }
-                    .padding(.vertical, 4)
-                }
+                SwatchPicker(color: $color)
                 Toggle(t("ios.contacts.new.family", "For the whole family"), isOn: $family)
             }
             .navigationTitle(t("ios.contacts.new_book", "New Address Book"))
@@ -175,16 +163,16 @@ struct ShareBookSheet: View {
 
     var body: some View {
         NavigationStack {
-            List {
+            GroupedList {
                 Section {
                     roleRow(name: t("ios.contacts.share.family", "Everyone in the family"), symbol: "house", grantee: .family)
                 } footer: {
                     Text(t("ios.contacts.share.family_note", "Everyone in your household sees it, now and later."))
                 }
-                Section(t("ios.contacts.share.people", "People")) {
+                Section(head: t("ios.contacts.share.people", "People")) {
                     ForEach(others) { p in roleRow(name: p.display, symbol: nil, grantee: .init(kind: "person", sub: p.sub), person: p) }
                     if others.isEmpty {
-                        Text(t("ios.contacts.share.nobody", "No one else in your household has opened Contacts yet.")).foregroundStyle(Palette.ink3)
+                        Text(t("ios.contacts.share.nobody", "No one else in your household has opened Contacts yet.")).foregroundStyle(Palette.label2)
                     }
                 }
                 if let error { Section { Text(error).foregroundStyle(Palette.danger) } }
@@ -225,9 +213,9 @@ struct ShareBookSheet: View {
     func roleRow(name: String, symbol: String?, grantee: ConGrant.Grantee, person: ConPerson? = nil) -> some View {
         HStack(spacing: 12) {
             if let person {
-                OwnWingAvatar(name: person.display, seed: person.sub, size: 32)
+                OwnWingAvatar(name: person.display, size: 32)
             } else if let symbol {
-                IconChip(symbol, color: ConTokens.accent)
+                IconChip(symbol)
             }
             Text(name)
             Spacer()
@@ -251,24 +239,24 @@ struct GroupsScreen: View {
     @State private var deleting: ConGroup?
 
     var body: some View {
-        List {
+        GroupedList {
             ForEach(model.groups) { g in
                 Button { model.filter = .group(g.name); model.path = [] } label: {
-                    SettingLabel(g.name, value: "\(g.count)") { IconChip("person.2.fill", .indigo) }
+                    SettingLabel(g.name, value: "\(g.count)") { IconChip("person.2") }
                 }
                 .swipeActions {
                     Button(t("ios.contacts.delete_group", "Delete"), role: .destructive) { deleting = g }
                     Button(t("ios.contacts.rename", "Rename")) { newName = g.name; renaming = g }.tint(.orange)
-                    Button(t("ios.contacts.members", "Members")) { model.sheet = .members(g.name) }.tint(.blue)
+                    Button(t("ios.contacts.members", "Members")) { model.sheet = .members(g.name) }.tint(ModuleStyle.contacts.text)
                 }
             }
             if model.groups.isEmpty {
-                emptyGroups.listRowBackground(Color.clear)
+                emptyGroups.listRowInsets(.sheet).listRowSeparator(.hidden)
             }
         }
-        .navigationTitle(t("ios.contacts.groups", "Groups"))
+        .roomTitle(t("ios.contacts.groups", "Groups"))
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
+            RoomTool {
                 Button { newName = ""; creating = true } label: { Image(systemName: "plus") }.accessibilityLabel(t("ios.contacts.new_group", "New group"))
             }
         }
@@ -296,7 +284,7 @@ struct GroupsScreen: View {
     }
 
     var emptyGroups: some View {
-        MessageView(symbol: "person.2", title: t("ios.contacts.groups.empty", "No groups"), message: t("ios.contacts.groups.empty_note", "A group is a label you put on contacts, like Family or Work."))
+        MessageView(.nest, title: t("ios.contacts.groups.empty", "No groups"), message: t("ios.contacts.groups.empty_note", "A group is a label you put on contacts, like Family or Work."))
     }
 }
 
@@ -313,19 +301,18 @@ struct GroupMembersSheet: View {
 
     var body: some View {
         NavigationStack {
-            List(candidates) { c in
+            GroupedList { ForEach(candidates) { c in
                 Button {
                     if members.contains(c.id) { members.remove(c.id) } else { members.insert(c.id) }
                 } label: {
                     HStack(spacing: 12) {
                         ContactAvatar(contact: c, size: 32)
-                        Text(c.shownName).foregroundStyle(Palette.ink)
+                        Text(c.shownName).foregroundStyle(Palette.label)
                         Spacer()
-                        if members.contains(c.id) { Image(systemName: "checkmark").foregroundStyle(ConTokens.accentText) }
+                        if members.contains(c.id) { Image(systemName: "checkmark").foregroundStyle(ModuleStyle.contacts.text) }
                     }
                 }
-            }
-            .listStyle(.plain)
+            } }
             .navigationTitle(group)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -360,7 +347,7 @@ struct DuplicatesScreen: View {
     @State private var merging: ConDuplicates.Group?
 
     var body: some View {
-        List {
+        GroupedList {
             let groups = model.duplicates.value ?? []
             if noDuplicates {
                 emptyDuplicates.listRowBackground(Color.clear)
@@ -372,23 +359,21 @@ struct DuplicatesScreen: View {
                             HStack(spacing: 12) {
                                 ContactAvatar(contact: c, size: 36)
                                 VStack(alignment: .leading, spacing: 1) {
-                                    Text(c.shownName).foregroundStyle(Palette.ink)
+                                    Text(c.shownName).foregroundStyle(Palette.label)
                                     let line = (c.phones.first?.value ?? c.emails.first?.value) ?? c.subtitle
-                                    if !line.isEmpty { Text(line).font(.caption).foregroundStyle(Palette.ink3) }
+                                    if !line.isEmpty { Text(line).font(.caption).foregroundStyle(Palette.label2) }
                                 }
                             }
                         }
                     }
                     Button { merging = g } label: {
-                        Label(t("ios.contacts.merge", "Merge {n} cards", ["n": g.contacts.count]), systemImage: "arrow.triangle.merge").foregroundStyle(ConTokens.accentText)
+                        Label(t("ios.contacts.merge", "Merge {n} cards", ["n": g.contacts.count]), systemImage: "arrow.triangle.merge").foregroundStyle(ModuleStyle.contacts.text)
                     }
-                } header: {
-                    Text(Self.reason(g.reason))
-                }
+                } header: { SectionHead(Self.reason(g.reason)) }
             }
             if let e = model.duplicates.error { ErrorBanner(e) { Task { await model.loadDuplicates() } } }
         }
-        .navigationTitle(t("ios.contacts.duplicates", "Duplicates"))
+        .roomTitle(t("ios.contacts.duplicates", "Duplicates"))
         .refreshable { await model.loadDuplicates() }
         .task { await model.loadDuplicates() }
         .confirmationDialog(t("ios.contacts.merge_q", "Merge these cards into one?"), isPresented: Binding(get: { merging != nil }, set: { if !$0 { merging = nil } }), titleVisibility: .visible) {
@@ -401,7 +386,7 @@ struct DuplicatesScreen: View {
     var noDuplicates: Bool { (model.duplicates.value ?? []).isEmpty && !model.duplicates.isLoading }
 
     var emptyDuplicates: some View {
-        MessageView(symbol: "checkmark.circle", title: t("ios.contacts.duplicates.none", "No duplicates"), message: t("ios.contacts.duplicates.none_note", "Contacts with the same name, email or phone show here."))
+        MessageView(.owenCheer, title: t("ios.contacts.duplicates.none", "No duplicates"), message: t("ios.contacts.duplicates.none_note", "Contacts with the same name, email or phone show here."))
     }
 
     static func reason(_ r: String) -> String {
@@ -427,11 +412,11 @@ struct PhotosLinkSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     Toggle(t("ios.contacts.photos.use_photo", "Use their photo from Photos"), isOn: $usePhoto)
-                        .padding(14).background(Palette.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        .padding(14).background(Palette.card2, in: RoundedRectangle(cornerRadius: 14))
                     if let e = people.error { ErrorBanner(e) { Task { await load() } } }
                     let list = people.value ?? []
                     if list.isEmpty && !people.isLoading && people.error == nil {
-                        MessageView(symbol: "person.crop.square", title: t("ios.contacts.photos.none", "No people in Photos yet"))
+                        MessageView(.owen, title: t("ios.contacts.photos.none", "No people in Photos yet"))
                     }
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 92), spacing: 14)], spacing: 14) {
                         ForEach(list) { p in
@@ -443,8 +428,8 @@ struct PhotosLinkSheet: View {
                             } label: {
                                 VStack(spacing: 6) {
                                     face(p).frame(width: 84, height: 84).clipShape(Circle())
-                                        .overlay { if contact.photosPerson?.id == p.id { Circle().stroke(ConTokens.accent, lineWidth: 3) } }
-                                    Text(p.name ?? t("ios.contacts.photos.unnamed_person", "Unnamed")).font(.caption).foregroundStyle(Palette.ink).lineLimit(1)
+                                        .overlay { if contact.photosPerson?.id == p.id { Circle().stroke(ModuleStyle.contacts.paint, lineWidth: 3) } }
+                                    Text(p.name ?? t("ios.contacts.photos.unnamed_person", "Unnamed")).font(.caption).foregroundStyle(Palette.label).lineLimit(1)
                                 }
                             }
                             .buttonStyle(.plain)
@@ -514,15 +499,13 @@ struct ContactsSettingsScreen: View {
                 Section {
                     LabeledContent(t("ios.contacts.settings.dav_url", "Server"), value: dav.url).textSelection(.enabled)
                     LabeledContent(t("ios.contacts.settings.dav_user", "User name"), value: dav.username).textSelection(.enabled)
-                } header: {
-                    Text(t("ios.contacts.settings.dav", "Other contacts apps"))
-                } footer: {
+                } header: { SectionHead(t("ios.contacts.settings.dav", "Other contacts apps")) } footer: {
                     Text(t("ios.contacts.settings.dav_note", "Add a CardDAV account with these and an app password from OwnWing."))
                 }
             }
             Section { ModuleSettingsSignOut() }
         }
-        .navigationTitle(t("ios.contacts.settings.title", "Settings"))
+        .roomTitle(t("ios.contacts.settings.title", "Settings"))
         .task { if model.me.value == nil { await model.loadMe() } }
     }
 }

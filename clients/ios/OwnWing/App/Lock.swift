@@ -13,6 +13,15 @@ final class Lock {
     /// "Face ID only": no iPhone-passcode fallback when opening OwnWing (Settings)
     static let faceOnlyKey = "ownwing.lock.faceOnly"
 
+    /// OWNWING_DEV_ROUTE=locked (Debug builds): the locked screen, for screenshots
+    static var shown: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.environment["OWNWING_DEV_ROUTE"] == "locked"
+        #else
+        false
+        #endif
+    }
+
     func didEnterBackground() { backgroundedAt = Date() }
 
     func willEnterForeground() {
@@ -21,6 +30,7 @@ final class Lock {
     }
 
     func unlock() async {
+        if Lock.shown { return }
         let ctx = LAContext()
         var e: NSError?
         // "Face ID only": the face, no iPhone passcode; but a Face ID that is locked out after too
@@ -59,25 +69,18 @@ final class Lock {
     }
 }
 
+/// Locked: Luna keeps watch until Face ID (or the iPhone's passcode) opens it.
 struct LockView: View {
     let lock: Lock
     var body: some View {
-        VStack(spacing: 14) {
-            Spacer()
-            OwnWingMark(size: 64)
-            Text(t("ios.app.lock.locked", "OwnWing is locked")).font(.title2.weight(.bold)).foregroundStyle(Palette.label)
-            Text(t("ios.app.lock.unlock_to_open", "Unlock with {biometry} to open your apps.", ["biometry": Biometry.current.name])).font(.subheadline).foregroundStyle(Palette.label2)
-            if let e = lock.error { Text(e).font(SignInMetrics.note).foregroundStyle(Palette.danger).multilineTextAlignment(.center) }
-            Spacer()
-            unlockButton
-                .buttonStyle(PrimaryButtonStyle())
-                .frame(maxWidth: 420)
-                .padding(.horizontal, 24)
-                .padding(.bottom, 24)
+        Moment(.luna, title: t("ios.app.lock.locked", "OwnWing is locked"),
+               message: t("ios.app.lock.unlock_to_open", "Unlock with {biometry} to open your apps.", ["biometry": Biometry.current.name]),
+               floor: 0.44, height: 230) {
+            if let e = lock.error { Text(e).font(.footnote.weight(.semibold)).multilineTextAlignment(.center) }
+            unlockButton.buttonStyle(.room(.ink))
         }
-        .multilineTextAlignment(.center)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Palette.bg.ignoresSafeArea())
+        .overlay(alignment: .topLeading) { AppMark(.home, size: 38).padding(.leading, 20).padding(.top, 5).accessibilityHidden(true) }
+        .room(.ownwing)
         .task { await lock.unlock() }
     }
 
@@ -117,88 +120,71 @@ struct OwnWingSignInView: View {
     /// Two-step codes: the 6-digit code from their authenticator (Passwords fills it in).
     func codeView(_ p: Pending) -> some View {
         SignInPage(title: t("ios.app.signin.code_title", "Enter your code"), subtitle: t("ios.app.signin.code_subtitle", "The 6-digit code from your authenticator app for OwnWing.")) {
-            Card(padding: SignInMetrics.cardPadding) {
-                VStack(alignment: .leading, spacing: SignInMetrics.spacing) {
-                    FieldRow(t("ios.app.signin.code", "Code")) {
-                        TextField(t("ios.app.signin.code_placeholder", "123 456"), text: $code)
-                            .textContentType(.oneTimeCode).keyboardType(.numberPad)
-                            .submitLabel(.go).onSubmit(submitCode)
-                    }
-                    if let error { ErrorLine(error) }
-                    SignInButton(prominent: true, busy: busy, title: t("ios.app.signin.continue", "Continue"), action: submitCode)
-                        .disabled(code.filter(\.isNumber).count != 6 || busy)
-                }
+            FieldRow(t("ios.app.signin.code", "Code")) {
+                TextField(t("ios.app.signin.code_placeholder", "123 456"), text: $code)
+                    .textContentType(.oneTimeCode).keyboardType(.numberPad)
+                    .submitLabel(.go).onSubmit(submitCode)
             }
+            if let error { ErrorLine(error) }
+            SignInButton(busy: busy, title: t("ios.app.signin.continue", "Continue"), action: submitCode)
+                .disabled(code.filter(\.isNumber).count != 6 || busy)
             Button(t("ios.app.signin.another_account", "Use Another Account")) { pending = nil; code = ""; error = nil }
-                .font(.body.weight(.medium)).foregroundStyle(Palette.accentText)
+                .typeface(.label).foregroundStyle(Palette.accentText).frame(maxWidth: .infinity, minHeight: 44)
             Text(t("ios.app.signin.lost_code", "Lost it? Your OwnWing admin can turn two-step codes off for you."))
-                .font(SignInMetrics.note).foregroundStyle(Palette.label2).multilineTextAlignment(.center)
+                .font(.footnote).foregroundStyle(Palette.label2).multilineTextAlignment(.center).frame(maxWidth: .infinity)
         }
     }
 
-    /// Username and passcode in one card; with Face ID sign-in on, a button above them that starts
-    /// Face ID only when tapped (it never starts by itself).
+    /// Username and passcode; with Face ID sign-in on, a second button that starts Face ID only when tapped (it
+    /// never starts by itself).
     var passcodeView: some View {
-        SignInPage(title: t("ios.app.signin.title", "Sign in to OwnWing"), subtitle: t("ios.app.signin.subtitle", "One sign-in for all your OwnWing apps.")) {
+        SignInPage(title: t("ios.app.signin.title", "Come on in"), subtitle: t("ios.app.signin.subtitle", "Sign in to OwnWing on {host}", ["host": app.ownwingIDHost])) {
             if let notice = app.signInNotice {
-                Label(notice, systemImage: "info.circle.fill")
-                    .font(SignInMetrics.note).foregroundStyle(Palette.accentText)
+                Label(notice, systemImage: "info.circle")
+                    .font(.footnote).foregroundStyle(Palette.label)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(14)
-                    .background(Palette.accentSoft, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .background(Palette.accentSoft, in: RoundedRectangle(cornerRadius: Metrics.fieldRadius))
             }
-            Card(padding: SignInMetrics.cardPadding) {
-                VStack(alignment: .leading, spacing: SignInMetrics.spacing) {
-                    if faceOn {
-                        Button(action: withFace) {
-                            Group {
-                                if busy && usingFace { ProgressView().tint(Palette.primaryInk).controlSize(.regular) } else { Label(t("ios.app.signin.with_biometry", "Sign in with {biometry}", ["biometry": Biometry.current.name]), systemImage: Biometry.current.symbol) }
-                            }
-                            .frame(maxWidth: .infinity)
-                        }
-                        .buttonStyle(PrimaryButtonStyle())
-                        .disabled(busy)
-                        OrDivider()
+            FieldRow(t("ios.app.signin.username", "Username")) {
+                TextField(t("ios.app.signin.username", "Username"), text: $username)
+                    .textContentType(.username).textInputAutocapitalization(.never).autocorrectionDisabled()
+            }
+            FieldRow(t("ios.app.signin.passcode", "Passcode")) {
+                SecureField(t("ios.app.signin.passcode", "Passcode"), text: $passcode).textContentType(.password).submitLabel(.go).onSubmit(submit)
+            }
+            if Biometry.available && !faceOn {
+                Toggle(isOn: $keepForFace) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(t("ios.app.signin.biometry_next_time", "Use {biometry} next time", ["biometry": Biometry.current.name])).font(.callout.weight(.semibold)).foregroundStyle(Palette.label)
+                        Text(t("ios.app.signin.passcode_stays", "The passcode stays on this iPhone, behind {biometry}.", ["biometry": Biometry.current.name])).font(.footnote).foregroundStyle(Palette.label2)
                     }
-                    FieldRow(t("ios.app.signin.username", "Username")) {
-                        TextField(t("ios.app.signin.username", "Username"), text: $username)
-                            .textContentType(.username).textInputAutocapitalization(.never).autocorrectionDisabled()
-                    }
-                    FieldRow(t("ios.app.signin.passcode", "Passcode")) {
-                        SecureField(t("ios.app.signin.passcode", "Passcode"), text: $passcode).textContentType(.password).submitLabel(.go).onSubmit(submit)
-                    }
-                    if Biometry.available && !faceOn {
-                        Toggle(isOn: $keepForFace) {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(t("ios.app.signin.biometry_next_time", "Use {biometry} next time", ["biometry": Biometry.current.name])).font(.subheadline.weight(.medium)).foregroundStyle(Palette.label)
-                                Text(t("ios.app.signin.passcode_stays", "The passcode stays on this iPhone, behind {biometry}.", ["biometry": Biometry.current.name])).font(.caption).foregroundStyle(Palette.label2)
-                            }
-                        }
-                        .tint(Palette.accent)
-                    }
-                    if let error { ErrorLine(error) }
-                    SignInButton(prominent: !faceOn, busy: busy && !usingFace, title: t("ios.app.signin.sign_in", "Sign In"), action: submit)
-                        .disabled(passcode.isEmpty || username.trimmingCharacters(in: .whitespaces).isEmpty || busy)
                 }
+                .tint(Palette.accent)
+            }
+            if let error { ErrorLine(error) }
+            SignInButton(busy: busy && !usingFace, title: t("ios.app.signin.sign_in", "Sign in"), action: submit)
+                .disabled(passcode.isEmpty || username.trimmingCharacters(in: .whitespaces).isEmpty || busy)
+            if faceOn {
+                Button(action: withFace) {
+                    if busy && usingFace { ProgressView().tint(Palette.accentText).controlSize(.regular) } else { Label(t("ios.app.signin.with_biometry", "Use {biometry}", ["biometry": Biometry.current.name]), systemImage: Biometry.current.symbol) }
+                }
+                .buttonStyle(.secondary)
+                .disabled(busy)
             }
             Text(t("ios.app.signin.new_here", "New here? Open the invite link you were sent, choose a passcode, then sign in here."))
-                .font(SignInMetrics.note).foregroundStyle(Palette.label2).multilineTextAlignment(.center)
-            VStack(spacing: 4) {
-                Label(t("ios.app.signin.private", "OwnWing · {host} · private to your server", ["host": app.ownwingIDHost]), systemImage: "lock.fill")
-                    .foregroundStyle(Palette.label2)
+                .font(.footnote).foregroundStyle(Palette.label2).multilineTextAlignment(.center).frame(maxWidth: .infinity)
+            Group {
                 if app.addingAccount {
                     // another person on this iPhone: back to whoever was open
                     Button(t("ios.app.signin.cancel_adding", "Cancel")) { Task { await app.cancelAddingAccount() } }
-                        .fontWeight(.medium).foregroundStyle(Palette.accentText)
-                        .disabled(busy)
                 } else {
-                    Button(t("ios.app.signin.another_server", "Use Another Server")) { app.changeServer() }
-                        .fontWeight(.medium).foregroundStyle(Palette.accentText)
-                        .disabled(busy)
+                    Button(t("ios.app.signin.another_server", "Use another server")) { app.changeServer() }
                 }
             }
-            .font(SignInMetrics.note)
-            .padding(.top, 4)
+            .typeface(.label).foregroundStyle(Palette.accentText)
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .disabled(busy)
         }
         // Face ID sign-in is each person's own (their username's)
         .onChange(of: username) { _, _ in faceOn = FaceSignIn.isOn }
@@ -295,16 +281,8 @@ extension OwnWingSignInView {
     }
 }
 
-/// The sign-in card's inside and the space between its parts.
-enum SignInMetrics {
-    static let cardPadding: CGFloat = Metrics.cardPadding
-    static let spacing: CGFloat = 14
-    /// a note under the card, a help line, a refusal
-    static let note: Font = .footnote
-}
-
-/// The sign-in screens' frame, as on OwnWing's web pages: the OwnWing mark, a title and a line, centred,
-/// then the content in a column no wider than a phone.
+/// The sign-in screens' frame: Owen brings the key to the house, both on the paint, and what to fill in is on the
+/// sheet under them, in a column no wider than a phone.
 struct SignInPage<Content: View>: View {
     let title: String
     let subtitle: String
@@ -312,62 +290,60 @@ struct SignInPage<Content: View>: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 20) {
-                VStack(spacing: 14) {
-                    OwnWingMark(size: 64)
-                    VStack(spacing: 6) {
-                        Text(title).font(.largeTitle.weight(.bold)).tracking(-0.4).foregroundStyle(Palette.label)
-                        Text(subtitle).font(.body).foregroundStyle(Palette.label2)
+            VStack(spacing: 0) {
+                SignInScene()
+                VStack(alignment: .leading, spacing: 16) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(title).typeface(.page).foregroundStyle(Palette.label).accessibilityAddTraits(.isHeader)
+                        Text(subtitle).font(.callout.weight(.medium)).foregroundStyle(Brand.ink2)
                     }
-                    .multilineTextAlignment(.center)
+                    content()
                 }
-                .padding(.top, 56)
-                .padding(.bottom, 8)
-                content()
+                .padding(.horizontal, 20).padding(.top, 26).padding(.bottom, 32)
+                .frame(maxWidth: 460)
+                .frame(maxWidth: .infinity)
+                .background(Brand.surface, in: UnevenRoundedRectangle(topLeadingRadius: Metrics.sheetRadius, topTrailingRadius: Metrics.sheetRadius))
+                .background(alignment: .top) { Brand.paint.frame(height: Metrics.sheetRadius) }
             }
-            .padding(.horizontal, 20)
-            .padding(.bottom, 32)
-            .frame(maxWidth: 460)
-            .frame(maxWidth: .infinity)
         }
         .scrollDismissesKeyboard(.interactively)
-        .background(Palette.bg.ignoresSafeArea())
-        .tint(Palette.accent)
+        .scrollBounceBehavior(.basedOnSize)
+        .background { VStack(spacing: 0) { SignInScene.sky.frame(height: 200); Brand.surface }.ignoresSafeArea() }
+        .room(.ownwing)
     }
 }
 
-/// The card's action: a full-width button (blue, or grey beside Face ID).
+/// The house on the paint, and Owen coming in with the key.
+private struct SignInScene: View {
+    static let sky = Color(light: 0xF5F7FF, dark: 0x323B78)
+
+    var body: some View {
+        ZStack(alignment: .bottom) {
+            VStack(spacing: 0) { Self.sky; Brand.paint.frame(height: 84) }
+            ZStack(alignment: .bottom) {
+                DrawingView(.house, height: 241, alive: true).offset(x: 34)
+                DrawingView(.owenKey, height: 116, alive: true).offset(x: -110, y: 6)
+            }
+            .padding(.bottom, 43)
+        }
+        .frame(height: 299)
+        .frame(maxWidth: .infinity)
+        .clipped()
+        .accessibilityHidden(true)
+    }
+}
+
+/// The page's action.
 struct SignInButton: View {
-    let prominent: Bool
     let busy: Bool
     let title: String
     let action: () -> Void
 
     var body: some View {
-        let button = Button(action: action) {
-            if busy {
-                ProgressView().tint(prominent ? Palette.primaryInk : Palette.accentText).controlSize(.regular)
-            } else {
-                Text(title)
-            }
+        Button(action: action) {
+            if busy { ProgressView().tint(Palette.accentInk).controlSize(.regular) } else { Text(title) }
         }
-        if prominent {
-            button.buttonStyle(PrimaryButtonStyle())
-        } else {
-            button.buttonStyle(SecondaryButtonStyle())
-        }
-    }
-}
-
-/// "or", between Face ID and the passcode.
-struct OrDivider: View {
-    var body: some View {
-        HStack(spacing: 12) {
-            Rectangle().fill(Palette.separator).frame(height: 0.5)
-            Text(t("ios.app.signin.or", "or")).font(.footnote.weight(.medium)).foregroundStyle(Palette.label2)
-            Rectangle().fill(Palette.separator).frame(height: 0.5)
-        }
-        .accessibilityHidden(true)
+        .buttonStyle(.primary)
     }
 }
 
@@ -376,6 +352,6 @@ struct ErrorLine: View {
     let text: String
     init(_ text: String) { self.text = text }
     var body: some View {
-        Label(text, systemImage: "exclamationmark.circle.fill").font(SignInMetrics.note).foregroundStyle(Palette.danger)
+        Label(text, systemImage: "exclamationmark.circle.fill").font(.footnote).foregroundStyle(Palette.danger)
     }
 }

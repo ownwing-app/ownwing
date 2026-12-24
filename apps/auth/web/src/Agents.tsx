@@ -83,14 +83,14 @@ function GrantGroups({ apps, canAdmin, grant, onChange, foot }: { apps: AgentApp
     <>
       <Group head={t("agents.apps", "Apps")} foot={foot ?? t("agents.apps.foot", "Read lets it look and search; read and write lets it change and delete too, as you. It never sees the Vault, locked notes or anyone else's things.")} footTone={foot ? "error" : undefined}>
         {apps.length === 0 && <li><div className="row empty">{t("agents.no_apps", "You have no apps to give it.")}</div></li>}
-        {apps.length > 1 && <Row icon={<Chip glyph="apps" color="blue" />} title={t("agents.access.all", "All apps")} trailing={<Picker label={t("agents.access.all", "All apps")} value={common} options={allOptions()} onChange={setAll} />} />}
+        {apps.length > 1 && <Row icon={<Chip glyph="apps" />} title={t("agents.access.all", "All apps")} trailing={<Picker label={t("agents.access.all", "All apps")} value={common} options={allOptions()} onChange={setAll} />} />}
         {apps.map((a) => (
-          <Row key={a.id} lead="mark" icon={<AppMark id={a.id} size={29} />} title={a.name} trailing={<Picker label={a.name} value={grant.apps[a.id] ?? "off"} options={options()} onChange={(v) => set(a.id, v)} />} />
+          <Row key={a.id} lead="mark" icon={<AppMark id={a.id} size={34} />} title={a.name} trailing={<Picker label={a.name} value={grant.apps[a.id] ?? "off"} options={options()} onChange={(v) => set(a.id, v)} />} />
         ))}
       </Group>
       {canAdmin && (
         <Group foot={t("agents.admin.foot", "People, roles, invitations and app passwords. Leave it off unless you ask the agent to manage OwnWing.")}>
-          <Row icon={<Chip glyph="shield" color="red" />} title={t("agents.admin", "Administer OwnWing")} trailing={<Toggle label={t("agents.admin", "Administer OwnWing")} checked={grant.admin} onChange={(admin) => onChange({ ...grant, admin })} />} />
+          <Row icon={<Chip glyph="shield" />} title={t("agents.admin", "Administer OwnWing")} trailing={<Toggle label={t("agents.admin", "Administer OwnWing")} checked={grant.admin} onChange={(admin) => onChange({ ...grant, admin })} />} />
         </Group>
       )}
     </>
@@ -150,19 +150,19 @@ export function AgentConsent() {
   return (
     <BrandPage>
       <header className="brand-head">
-        <Chip glyph="code" color="blue" big />
+        <Chip glyph="code" big />
         <h1 className="large-title">{t("agents.consent.title", "Connect {agent}?", { agent: a.name })}</h1>
         <WithOwnWing />
         <p className="body">{t("agents.consent.lede", "{agent} will use your apps as you, through OwnWing's MCP server: only the ones you choose, and only as far as you allow.", { agent: a.name })}</p>
       </header>
       <Group>
-        <Row icon={<Chip glyph="code" color="gray" />} title={t("agents.consent.agent", "Agent")} value={a.name} />
-        <Row icon={<Chip glyph="laptop" color="gray" />} title={t("agents.consent.where", "Runs")} sub={info.redirect} value={runsOn(a)} />
-        {info.software && <Row icon={<Chip glyph="tag" color="gray" />} title={t("agents.consent.client", "Client")} value={info.software} />}
+        <Row icon={<Chip glyph="code" />} title={t("agents.consent.agent", "Agent")} value={a.name} />
+        <Row icon={<Chip glyph="laptop" />} title={t("agents.consent.where", "Runs")} sub={info.redirect} value={runsOn(a)} />
+        {info.software && <Row icon={<Chip glyph="tag" />} title={t("agents.consent.client", "Client")} value={info.software} />}
       </Group>
       <GrantGroups apps={info.apps} canAdmin={info.canAdmin} grant={grant} onChange={setGrant} foot={error} />
       <div className="brand-actions">
-        <button className="btn primary block" disabled={busy} onClick={connect}>{busy ? <Spinner onAccent label={t("agents.consent.connecting", "Connecting")} /> : t("agents.consent.connect", "Connect")}</button>
+        <button className="btn primary wide" disabled={busy} onClick={connect}>{busy ? <Spinner label={t("agents.consent.connecting", "Connecting")} /> : t("agents.consent.connect", "Connect")}</button>
         <button className="text-btn" onClick={deny}>{t("agents.consent.deny", "Don't Connect")}</button>
         <p className="footnote">{info.fresh ? t("agents.consent.foot", "You can change or disconnect it any time in Sign-in & security › Connected agents.") : t("agents.consent.stepup", "You'll confirm it's you first.")}</p>
       </div>
@@ -192,7 +192,7 @@ export function AgentCode() {
   return (
     <BrandPage>
       <header className="brand-head">
-        <Chip glyph="code" color={code ? "blue" : "gray"} big />
+        <Chip glyph="code" big />
         <h1 className="large-title">{code ? t("agents.code.title", "Paste this code into your agent") : t("agents.code.none_title", "The agent wasn't connected")}</h1>
         <WithOwnWing />
         <p className="body">
@@ -210,7 +210,7 @@ export function AgentCode() {
               {copied ? <CopyDone size={18} /> : <Copy size={18} />}
             </button>
           </div>
-          <p className="footnote" style={{ textAlign: "center" }}>{t("agents.code.foot", "Only paste it into an agent you started yourself, just now.")}</p>
+          <p className="footnote">{t("agents.code.foot", "Only paste it into an agent you started yourself, just now.")}</p>
         </div>
       )}
     </BrandPage>
@@ -220,7 +220,7 @@ export function AgentCode() {
 /** The row on Sign-in & security that leads here. */
 export function AgentsRow() {
   const { data } = useApi<List>("/api/account/agents");
-  return <Row icon={<Chip glyph="code" color="blue" />} title={t("agents.title", "Connected agents")} value={data ? String(data.agents.length) : undefined} href="/security/agents" />;
+  return <Row icon={<Chip glyph="code" />} title={t("agents.title", "Connected agents")} value={data ? String(data.agents.length) : undefined} href="/security/agents" />;
 }
 
 /** A change that Save sent to a fresh sign-in (`call` leaves the page): kept for this tab, ten minutes, and saved when
@@ -292,7 +292,7 @@ export function Agents() {
         {!data && <Row title={<Spinner />} />}
         {data?.agents.length === 0 && <li><div className="row empty">{t("agents.empty", "No agents connected.")}</div></li>}
         {data?.agents.map((a) => (
-          <Row key={a.id} icon={<Chip glyph="code" color="blue" />} title={a.name} sub={`${summary(a, data.apps)} · ${lastSeen(a, data.apps)}`} onClick={() => edit(a)} chevron />
+          <Row key={a.id} icon={<Chip glyph="code" />} title={a.name} sub={`${summary(a, data.apps)} · ${lastSeen(a, data.apps)}`} onClick={() => edit(a)} chevron />
         ))}
       </Group>
       {shown && data && <EditSheet key={shown.id} agent={shown} left={editing ? null : (left?.grant ?? null)} apps={data.apps} canAdmin={data.canAdmin} onClose={() => edit(null)} onSaved={() => { edit(null); void reload(); }} onDisconnect={() => disconnect(shown)} />}

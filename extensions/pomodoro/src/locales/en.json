@@ -15,7 +15,6 @@
   "pomodoro.err.setting": "That setting isn't valid.",
   "pomodoro.err.unknown": "There's no such action.",
   "pomodoro.extend": "+5 min",
-  "pomodoro.foot": "Pomodoro · with OwnWing",
   "pomodoro.history": "History",
   "pomodoro.history.break": "Break",
   "pomodoro.history.day": "Pomodoros: {count} · focus: {time}",
@@ -26,7 +25,6 @@
   "pomodoro.idle": "Idle mode",
   "pomodoro.key.toggle": "Start or pause",
   "pomodoro.next": "Next: {phase}",
-  "pomodoro.notify.allow": "Allow",
   "pomodoro.notify.allow_long": "Allow notifications",
   "pomodoro.notify.ask": "Get a notification when a round ends",
   "pomodoro.notify.default": "Not asked yet",
@@ -46,6 +44,7 @@
   "pomodoro.reset": "Reset",
   "pomodoro.resume": "Resume",
   "pomodoro.round_of": "Round {round} of {rounds}",
+  "pomodoro.round_today": "Round {round} of {rounds}, {done} done today",
   "pomodoro.save": "Save",
   "pomodoro.selected": "Selected",
   "pomodoro.settings.auto": "Auto-start",
@@ -119,6 +118,5 @@
   "pomodoro.tasks.empty.text": "Add what you want to work on, and how many rounds it should take.",
   "pomodoro.tasks.footer": "Pomodoros done / estimated. Swipe to complete, delete or work on a task.",
   "pomodoro.today": "Today",
-  "pomodoro.today.of": "{done} of {goal}",
   "pomodoro.try_again": "Try again"
 }

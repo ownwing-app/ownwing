@@ -1,59 +1,35 @@
 package app.ownwing.contacts.ui
 
-import app.ownwing.core.appLocale
-import app.ownwing.ui.extended
-import app.ownwing.ui.LoadingState
-import app.ownwing.ui.OwnWingRow
-import app.ownwing.ui.OwnWingGroup
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.AssistChipDefaults
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.FilterChipDefaults
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.width
-import app.ownwing.ui.AddTextButton
-import app.ownwing.ui.Avatar
-import app.ownwing.ui.FlatField
-import app.ownwing.ui.FormSection
-import app.ownwing.ui.OwnWingSwitch
-import app.ownwing.ui.PlainIcon
 import android.content.Intent
 import android.graphics.BitmapFactory
-import androidx.activity.result.PickVisualMediaRequest
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.layout.ContentScale
-import app.ownwing.app.Nav
-import app.ownwing.app.Screen
-import app.ownwing.contacts.ConPhoto
-import app.ownwing.contacts.ConPhotosPersonRow
-import app.ownwing.core.ModuleID
-import app.ownwing.photos.Person as PhotosPerson
-import app.ownwing.ui.symbols.Sym
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.FilterChip
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.AssistChipDefaults
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -66,8 +42,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -85,32 +62,47 @@ import app.ownwing.contacts.ConGrantee
 import app.ownwing.contacts.ConLabeled
 import app.ownwing.contacts.ConLabels
 import app.ownwing.contacts.ConLayout
+import app.ownwing.contacts.ConPhoto
+import app.ownwing.contacts.ConPhotosPersonRow
 import app.ownwing.contacts.ConRelation
 import app.ownwing.contacts.ContactsModel
+import app.ownwing.core.appLocale
 import app.ownwing.core.t
-import app.ownwing.ui.Divider as UiDivider
+import app.ownwing.ui.AddTextButton
+import app.ownwing.ui.AssistChip
+import app.ownwing.ui.Avatar
+import app.ownwing.ui.BarButton
 import app.ownwing.ui.ChoiceRow
 import app.ownwing.ui.ConfirmDialog
 import app.ownwing.ui.Dot
+import app.ownwing.ui.DropdownMenu
 import app.ownwing.ui.ErrorBanner
+import app.ownwing.ui.FilterChip
+import app.ownwing.ui.FlatField
 import app.ownwing.ui.FormColumn
-import app.ownwing.ui.PimBar
-import androidx.compose.material3.AssistChip
-import app.ownwing.ui.IconTile
-import app.ownwing.ui.OwnWingTile
-import app.ownwing.ui.SaveAction
-import app.ownwing.ui.extended
-import app.ownwing.ui.PimField
-import app.ownwing.ui.OwnWingRow
+import app.ownwing.ui.FormSection
+import app.ownwing.ui.LoadingState
 import app.ownwing.ui.OwnWingGroup
+import app.ownwing.ui.OwnWingRow
+import app.ownwing.ui.OwnWingSwitch
+import app.ownwing.ui.OwnWingTile
+import app.ownwing.ui.PimBar
+import app.ownwing.ui.PimField
+import app.ownwing.ui.PlainIcon
+import app.ownwing.ui.RoomPage
 import app.ownwing.ui.ShareEntry
 import app.ownwing.ui.ShareTarget
 import app.ownwing.ui.SharingEditor
 import app.ownwing.ui.SwatchPicker
 import app.ownwing.ui.SwitchRow
+import app.ownwing.ui.extended
 import app.ownwing.ui.parseHex
 import app.ownwing.ui.rememberPickers
+import app.ownwing.ui.room
+import app.ownwing.ui.symbols.Sym
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @Composable
 private fun rememberRun(onError: (String?) -> Unit): (suspend () -> Unit, () -> Unit) -> Unit {
@@ -136,19 +128,18 @@ internal fun DetailScreen(model: ContactsModel, id: String, go: ConGo, openPhoto
         if (uri != null && c != null) run({ val bytes = model.api.export(c.id); context.contentResolver.openOutputStream(uri)?.use { it.write(bytes) } }) {}
     }
     if (c == null) {
-        Column(Modifier.fillMaxSize()) { PimBar("", go.pop) }
+        RoomPage({ PimBar("", go.pop) }) { }
         return
     }
     fun open(uri: String, action: String = Intent.ACTION_VIEW) { runCatching { context.startActivity(Intent(action, Uri.parse(uri)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
     /** The first icon of a group of rows: the others leave its place empty, as Google Contacts does. */
     fun lead(i: Int, icon: androidx.compose.ui.graphics.vector.ImageVector): (@Composable () -> Unit) = if (i == 0) ({ PlainIcon(icon) }) else ({ Box(Modifier.size(40.dp)) })
-    Column(Modifier.fillMaxSize()) {
-        PimBar("", go.pop) {
+    RoomPage({ PimBar("", go.pop) {
             if (c.writable) IconButton({ run({ model.setFavorite(c, !c.favorite) }) {} }) {
-                Icon(if (c.favorite) Sym.StarFill else Sym.Star, t("android.contacts.favorite", "Favorite"), tint = if (c.favorite) MaterialTheme.extended.warning else p.onSurfaceVariant)
+                Icon(if (c.favorite) Sym.StarFill else Sym.Star, t("android.contacts.favorite", "Favorite"))
             }
             if (c.writable) IconButton({ go.push(ConPlace.Editor(ConDraft.of(c), c)) }) { Icon(Sym.Edit, t("android.contacts.edit", "Edit")) }
-        }
+        } }) {
         FormColumn {
             error?.let { ErrorBanner(it, Modifier.padding(bottom = 12.dp)) }
             Column(Modifier.fillMaxWidth().padding(bottom = 20.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -206,12 +197,12 @@ private fun dateText(d: ConDate): String {
     return fmt.format(d.localDate())
 }
 
-/** A tonal action, as in Google Contacts: a 56 dp circle on `secondaryContainer` with a 24 dp glyph, its label under it. */
+/** An action: a 56 dp circle in the room's soft colour with a 24 dp glyph, its label under it. */
 @Composable
 private fun ActionButton(icon: androidx.compose.ui.graphics.vector.ImageVector, text: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val p = MaterialTheme.colorScheme
     Column(modifier.clip(MaterialTheme.shapes.large).clickable(onClick = onClick).padding(vertical = 4.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Box(Modifier.size(56.dp).clip(CircleShape).background(p.secondaryContainer), contentAlignment = Alignment.Center) { Icon(icon, null, tint = p.onSecondaryContainer, modifier = Modifier.size(24.dp)) }
+        Box(Modifier.size(56.dp).clip(CircleShape).background(p.primaryContainer), contentAlignment = Alignment.Center) { Icon(icon, null, tint = p.onPrimaryContainer, modifier = Modifier.size(24.dp)) }
         Text(text, color = p.onSurface, style = MaterialTheme.typography.labelMedium, maxLines = 1)
     }
 }
@@ -234,19 +225,18 @@ internal fun EditorScreen(model: ContactsModel, initial: ConDraft, original: Con
         if (uri != null && original != null) run({ model.setPhoto(original, withContext(Dispatchers.Default) { jpegSquare(context, uri) }) }) {}
     }
     val live = original?.let { o -> model.contacts.firstOrNull { it.id == o.id } ?: o }
-    Column(Modifier.fillMaxSize()) {
-        PimBar(if (original == null) t("android.contacts.new_contact", "New Contact") else t("android.contacts.edit_contact", "Edit Contact"), go.pop) {
-            SaveAction(t("android.contacts.save", "Save"), {
+    RoomPage({ PimBar(if (original == null) t("android.contacts.new_contact", "New Contact") else t("android.contacts.edit_contact", "Edit Contact"), go.pop) {
+            BarButton(t("android.contacts.save", "Save"), {
                 busy = true
                 run({ if (original == null) model.create(d) else model.save(original, d) }) { go.pop() }
-            }, enabled = d.valid && !busy)
-        }
+            }, enabled = d.valid && !busy, strong = true)
+        } }) {
         FormColumn {
             error?.let { ErrorBanner(it, Modifier.padding(bottom = 12.dp)) }
             Column(Modifier.fillMaxWidth().padding(bottom = 16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 val shown = listOf(d.name.given, d.name.family).filter { it.isNotBlank() }.joinToString(" ").ifEmpty { d.company }
                 if (live != null && live.hasPhoto) ContactAvatar(model, live, 96.dp)
-                else if (shown.isNotEmpty()) Avatar(shown, original?.id ?: shown, 96.dp)
+                else if (shown.isNotEmpty()) Avatar(shown, 96.dp)
                 else Box(Modifier.size(96.dp).clip(CircleShape).background(p.primaryContainer), contentAlignment = Alignment.Center) { Icon(Sym.Person, null, tint = p.onPrimaryContainer, modifier = Modifier.size(48.dp)) }
                 if (original != null && original.writable) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilledTonalButton({ pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }, contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
@@ -284,7 +274,7 @@ internal fun EditorScreen(model: ContactsModel, initial: ConDraft, original: Con
                 if (b == null) AddTextButton(t("android.contacts.add_birthday", "Add Birthday"), { pickers.date(java.time.LocalDate.now().minusYears(30)) { d = d.copy(birthday = ConDate(it.monthValue, it.dayOfMonth, it.year)) } }, Modifier.align(Alignment.Start))
                 else Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     AssistChip({ pickers.date(b.localDate()) { d = d.copy(birthday = ConDate(it.monthValue, it.dayOfMonth, if (b.year != null) it.year else null)) } }, { Text(dateText(b)) }, leadingIcon = { Icon(Sym.Cake, null, Modifier.size(AssistChipDefaults.IconSize)) })
-                    FilterChip(b.year != null, { d = d.copy(birthday = ConDate(b.month, b.day, if (b.year == null) 2000.coerceAtMost(java.time.LocalDate.now().year) else null)) }, { Text(t("android.contacts.with_year", "Include year")) }, leadingIcon = if (b.year != null) ({ Icon(Sym.Check, null, Modifier.size(FilterChipDefaults.IconSize)) }) else null)
+                    FilterChip(b.year != null, { d = d.copy(birthday = ConDate(b.month, b.day, if (b.year == null) 2000.coerceAtMost(java.time.LocalDate.now().year) else null)) }, { Text(t("android.contacts.with_year", "Include year")) })
                     Box(Modifier.weight(1f))
                     IconButton({ d = d.copy(birthday = null) }) { Icon(Sym.Close, t("android.contacts.remove", "Remove"), tint = p.onSurfaceVariant) }
                 }
@@ -314,7 +304,7 @@ internal fun EditorScreen(model: ContactsModel, initial: ConDraft, original: Con
             }
             FormSection(Sym.Label) {
                 androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    (model.groups.map { it.name } + d.groups).distinct().forEach { g -> FilterChip(g in d.groups, { d = d.copy(groups = if (g in d.groups) d.groups - g else d.groups + g) }, { Text(g) }, leadingIcon = if (g in d.groups) ({ Icon(Sym.Check, null, Modifier.size(FilterChipDefaults.IconSize)) }) else null) }
+                    (model.groups.map { it.name } + d.groups).distinct().forEach { g -> FilterChip(g in d.groups, { d = d.copy(groups = if (g in d.groups) d.groups - g else d.groups + g) }, { Text(g) }) }
                 }
                 FlatField(newGroup, { newGroup = it }, t("android.contacts.new_group", "New group"), trailing = {
                     TextButton({ val g = newGroup.trim(); if (g.isNotEmpty() && g !in d.groups) d = d.copy(groups = d.groups + g); newGroup = "" }, enabled = newGroup.isNotBlank()) { Text(t("android.contacts.add", "Add")) }
@@ -391,8 +381,7 @@ internal fun GroupsScreen(model: ContactsModel, go: ConGo) {
     var deleting by remember { mutableStateOf<String?>(null) }
     var text by remember { mutableStateOf("") }
     val run = rememberRun { error = it }
-    Column(Modifier.fillMaxSize()) {
-        PimBar(t("android.contacts.groups", "Groups"), go.pop)
+    RoomPage({ PimBar(t("android.contacts.groups", "Groups"), go.pop) }) {
         FormColumn {
             error?.let { ErrorBanner(it, Modifier.padding(bottom = 12.dp)) }
             if (model.groups.isEmpty()) Text(t("android.contacts.no_groups", "No groups yet. Add one from a contact's card."), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(16.dp))
@@ -400,7 +389,7 @@ internal fun GroupsScreen(model: ContactsModel, go: ConGo) {
                 model.groups.forEachIndexed { i, g ->
                     OwnWingRow(g.name, value = g.count.toString(), onClick = { model.filter = app.ownwing.contacts.ConFilter.Group(g.name); go.home() },
                         icon = { PlainIcon(Sym.Label) }, trailing = {
-                            TextButton({ text = g.name; renaming = g.name }) { Text(t("android.contacts.rename", "Rename"), color = conAccentText) }
+                            TextButton({ text = g.name; renaming = g.name }) { Text(t("android.contacts.rename", "Rename"), color = MaterialTheme.colorScheme.primary) }
                             TextButton({ deleting = g.name }) { Text(t("android.contacts.delete_short", "Delete"), color = MaterialTheme.colorScheme.error) }
                         })
                 }
@@ -408,8 +397,8 @@ internal fun GroupsScreen(model: ContactsModel, go: ConGo) {
         }
     }
     renaming?.let { from ->
-        androidx.compose.material3.AlertDialog(
-            { renaming = null }, containerColor = MaterialTheme.colorScheme.surfaceContainer, title = { Text(t("android.contacts.rename_group", "Rename Group")) },
+        app.ownwing.ui.AlertDialog(
+            { renaming = null }, title = { Text(t("android.contacts.rename_group", "Rename Group")) },
             text = { PimField(text, { text = it }, t("android.contacts.name", "Name")) },
             confirmButton = { TextButton({ val to = text.trim(); renaming = null; if (to.isNotEmpty() && to != from) run({ model.renameGroup(from, to) }) {} }) { Text(t("android.contacts.save", "Save")) } },
             dismissButton = { TextButton({ renaming = null }) { Text(t("android.pim.cancel", "Cancel")) } },
@@ -425,8 +414,7 @@ internal fun DuplicatesScreen(model: ContactsModel, go: ConGo) {
     var error by remember { mutableStateOf<String?>(null) }
     val run = rememberRun { error = it }
     androidx.compose.runtime.LaunchedEffect(model.contacts) { try { groups = model.api.duplicates() } catch (e: Exception) { error = e.sentence } }
-    Column(Modifier.fillMaxSize()) {
-        PimBar(t("android.contacts.duplicates", "Duplicates"), go.pop)
+    RoomPage({ PimBar(t("android.contacts.duplicates", "Duplicates"), go.pop) }) {
         FormColumn {
             error?.let { ErrorBanner(it, Modifier.padding(bottom = 12.dp)) }
             val list = groups
@@ -435,7 +423,7 @@ internal fun DuplicatesScreen(model: ContactsModel, go: ConGo) {
             list?.forEach { g ->
                 OwnWingGroup(header = if (g.reason == "name") t("android.contacts.dup_name", "Same name") else t("android.contacts.dup_other", "Same {what}", mapOf("what" to g.reason))) {
                     g.contacts.forEachIndexed { i, c -> OwnWingRow(c.shownName, value = listOf(c.phones.firstOrNull()?.value, c.emails.firstOrNull()?.value).filterNotNull().firstOrNull()) }
-                    OwnWingRow(t("android.contacts.merge", "Merge"), titleColor = conAccentText, onClick = { run({ model.merge(g.contacts.map { it.id }) }) {} })
+                    OwnWingRow(t("android.contacts.merge", "Merge"), titleColor = MaterialTheme.colorScheme.primary, onClick = { run({ model.merge(g.contacts.map { it.id }) }) {} })
                 }
             }
         }
@@ -446,8 +434,7 @@ internal fun DuplicatesScreen(model: ContactsModel, go: ConGo) {
 
 @Composable
 internal fun BooksScreen(model: ContactsModel, go: ConGo) {
-    Column(Modifier.fillMaxSize()) {
-        PimBar(t("android.contacts.books", "Address Books"), go.pop) { TextButton({ go.push(ConPlace.BookEdit(null)) }) { Text(t("android.contacts.new_book", "New"), color = conAccentText, fontWeight = FontWeight.SemiBold) } }
+    RoomPage({ PimBar(t("android.contacts.books", "Address Books"), go.pop) { BarButton(t("android.contacts.new_book", "New"), { go.push(ConPlace.BookEdit(null)) }) } }) {
         FormColumn {
             ConLayout.bookGroups(model.books).forEach { (kind, _, books) ->
                 if (books.isEmpty()) return@forEach
@@ -463,16 +450,15 @@ internal fun BooksScreen(model: ContactsModel, go: ConGo) {
 internal fun BookEditScreen(model: ContactsModel, book: ConBook?, go: ConGo) {
     val p = MaterialTheme.colorScheme
     var name by remember { mutableStateOf(book?.name ?: "") }
-    var color by remember { mutableStateOf(book?.color ?: "#34c759") }
+    var color by remember { mutableStateOf(book?.color ?: "#17b8c4") }
     var family by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     var askDelete by remember { mutableStateOf(false) }
     val run = rememberRun { error = it }
     val editable = book == null || book.role == "owner"
-    Column(Modifier.fillMaxSize()) {
-        PimBar(book?.name ?: t("android.contacts.new_book_title", "New Address Book"), go.pop) {
-            if (editable) TextButton({ run({ if (book == null) model.createBook(name.trim(), color, family) else model.updateBook(book, name.trim(), color) }) { go.pop() } }, enabled = name.isNotBlank()) { Text(t("android.contacts.save", "Save"), color = conAccentText, fontWeight = FontWeight.SemiBold) }
-        }
+    RoomPage({ PimBar(book?.name ?: t("android.contacts.new_book_title", "New Address Book"), go.pop) {
+            if (editable) BarButton(t("android.contacts.save", "Save"), { run({ if (book == null) model.createBook(name.trim(), color, family) else model.updateBook(book, name.trim(), color) }) { go.pop() } }, enabled = name.isNotBlank(), strong = true)
+        } }) {
         FormColumn {
             error?.let { ErrorBanner(it, Modifier.padding(bottom = 12.dp)) }
             OwnWingGroup { PimField(name, { name = it }, t("android.contacts.name", "Name")) }
@@ -526,8 +512,7 @@ internal fun ImportExportScreen(model: ContactsModel, go: ConGo) {
             model.loadAll()
         }) {}
     }
-    Column(Modifier.fillMaxSize()) {
-        PimBar(t("android.contacts.import_export", "Import & Export"), go.pop)
+    RoomPage({ PimBar(t("android.contacts.import_export", "Import & Export"), go.pop) }) {
         FormColumn {
             error?.let { ErrorBanner(it, Modifier.padding(bottom = 12.dp)) }
             message?.let { Text(it, color = MaterialTheme.extended.success, modifier = Modifier.padding(bottom = 12.dp)) }
@@ -548,8 +533,7 @@ internal fun ContactsSettingsScreen(model: ContactsModel, go: ConGo) {
     val run = rememberRun { error = it }
     val s = model.settings
     val opts = listOf("given" to t("android.contacts.first_name", "First name"), "family" to t("android.contacts.last_name", "Last name"))
-    Column(Modifier.fillMaxSize()) {
-        PimBar(t("android.contacts.settings", "Settings"), go.pop)
+    RoomPage({ PimBar(t("android.contacts.settings", "Settings"), go.pop) }) {
         FormColumn {
             error?.let { ErrorBanner(it, Modifier.padding(bottom = 12.dp)) }
             OwnWingGroup {
@@ -585,10 +569,9 @@ internal fun PhotosLinkScreen(model: ContactsModel, id: String, go: ConGo) {
     var error by remember { mutableStateOf<String?>(null) }
     val run = rememberRun { error = it }
     LaunchedEffect(Unit) { try { people = model.api.photosPeople().people } catch (e: Exception) { error = e.sentence; people = emptyList() } }
-    Column(Modifier.fillMaxSize()) {
-        PimBar(t("android.contacts.photos_title", "Person in Photos"), go.pop) {
-            if (c?.photosPerson != null) TextButton({ run({ model.link(c, null, false) }) { go.pop() } }) { Text(t("android.contacts.photos_unlink", "Unlink"), color = p.error) }
-        }
+    RoomPage({ PimBar(t("android.contacts.photos_title", "Person in Photos"), go.pop) {
+            if (c?.photosPerson != null) BarButton(t("android.contacts.photos_unlink", "Unlink"), { run({ model.link(c, null, false) }) { go.pop() } })
+        } }) {
         FormColumn {
             error?.let { ErrorBanner(it, Modifier.padding(bottom = 12.dp)) }
             OwnWingGroup { SwitchRow(t("android.contacts.photos_use_photo", "Use their photo from Photos"), usePhoto, { usePhoto = it }, icon = { PlainIcon(Sym.Image) }) }
@@ -601,7 +584,7 @@ internal fun PhotosLinkScreen(model: ContactsModel, id: String, go: ConGo) {
                             var bytes by remember(who.face) { mutableStateOf<ByteArray?>(null) }
                             LaunchedEffect(who.face) { bytes = who.face?.let { f -> runCatching { model.api.photosFace(f) }.getOrNull() } }
                             val bmp = remember(bytes) { bytes?.let { runCatching { BitmapFactory.decodeByteArray(it, 0, it.size) }.getOrNull() } }
-                            val ring = if (c?.photosPerson?.id == who.id) Modifier.border(3.dp, conAccent, CircleShape) else Modifier
+                            val ring = if (c?.photosPerson?.id == who.id) Modifier.border(3.dp, MaterialTheme.room.paint, CircleShape) else Modifier
                             Box(Modifier.size(84.dp).clip(CircleShape).background(p.surfaceContainer).then(ring)) {
                                 if (bmp != null) Image(bmp.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
                             }

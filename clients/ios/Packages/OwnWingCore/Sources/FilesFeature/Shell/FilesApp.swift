@@ -3,10 +3,10 @@ import OwnWingCore
 import OwnWingUI
 import FilesCore
 
-/// Files, full screen inside Home: the web's main places as five tabs (My Drive, Shared, Recent,
-/// Starred, and search; the Trash opens from My Drive's menu and Settings, the Vault from its folder
-/// in My Drive and Settings, Family and Links from Shared), the way back to OwnWing top left, the account menu top right (the same in every
-/// module), iris as the one accent. Light or dark is the app's (`ownwing.appearance`).
+/// Files, full screen inside Home: the web's main places in the floating bar (My Drive, Shared, Recent,
+/// Starred; the Trash opens from My Drive's menu and Settings, the Vault from its folder in My Drive and
+/// Settings, Family and Links from Shared) with New beside it, search in the top row, the way back to OwnWing
+/// top left, the account menu top right (the same in every module). Light or dark is the app's (`ownwing.appearance`).
 public struct FilesApp: View {
     @State private var model: FilesModel
     @State private var sharedPath: [FilesRoute] = []
@@ -25,33 +25,41 @@ public struct FilesApp: View {
         @Bindable var model = model
         TabView(selection: $model.tab) {
             Tab(t("ios.files.tab.drive", "My Drive"), systemImage: "externaldrive", value: FilesTab.drive) {
-                FilesStack(path: $model.drivePath, root: .drive) { FolderScreen(id: 1, name: t("ios.files.tab.drive", "My Drive"), root: true) }
+                FilesStack(path: $model.drivePath, root: .drive) { FolderScreen(id: 1, name: t("ios.files.tab.drive", "My Drive"), root: true) }.roomTab()
             }
             Tab(t("ios.files.tab.shared", "Shared"), systemImage: "person.2", value: FilesTab.shared) {
-                FilesStack(path: $sharedPath, root: .other) { SharedScreen() }
+                FilesStack(path: $sharedPath, root: .other) { SharedScreen() }.roomTab()
             }
             Tab(t("ios.files.tab.recent", "Recent"), systemImage: "clock", value: FilesTab.recent) {
-                FilesStack(path: $recentPath, root: .other) { NodeListScreen(kind: .recent) }
+                FilesStack(path: $recentPath, root: .other) { NodeListScreen(kind: .recent) }.roomTab()
             }
             Tab(t("ios.files.tab.starred", "Starred"), systemImage: "star", value: FilesTab.starred) {
-                FilesStack(path: $starredPath, root: .other) { NodeListScreen(kind: .starred) }
+                FilesStack(path: $starredPath, root: .other) { NodeListScreen(kind: .starred) }.roomTab()
             }
-            Tab(value: FilesTab.search, role: .search) {
-                FilesStack(path: $searchPath, root: .other) { SearchScreen() }
+            Tab(t("ios.files.search.title", "Search"), systemImage: "magnifyingglass", value: FilesTab.search) {
+                FilesStack(path: $searchPath, root: .other) { SearchScreen() }.roomTab()
             }
         }
-        .tabBarMinimizeBehavior(.onScrollDown)
+        .modifier(UploadAccessory())
+        .roomBar([
+            RoomPlace(FilesTab.drive, t("ios.files.tab.drive", "My Drive"), symbol: "folder"),
+            RoomPlace(FilesTab.shared, t("ios.files.tab.shared", "Shared"), symbol: "person.2"),
+            RoomPlace(FilesTab.recent, t("ios.files.tab.recent", "Recent"), symbol: "clock"),
+            RoomPlace(FilesTab.starred, t("ios.files.tab.starred", "Starred"), symbol: "star"),
+        ], selection: $model.tab) {
+            let here = folderHere
+            NewMenu(folder: here, name: model.folderName(here), readonly: model.listing(here).value?.folder.readonly ?? false)
+        }
         .ownwingSensory(.selection, trigger: model.tab)
         // opened at a folder or a file from Home: closing it goes back to Home; another tab lets it go
         .onChange(of: model.homeDepth, initial: true) { _, d in if model.homeReturn.moved(to: d) { goHome?.callAsFunction() } }
         .onChange(of: model.tab) { model.homeReturn.clear() }
-        .modifier(UploadAccessory())
         .modifier(FilesActionsHost(inViewer: false))
         .modifier(FilesPickers())
         .modifier(FilesToastHost(toaster: model.toaster, lift: 92))
         .fullScreenCover(item: $model.viewer) { _ in FilesViewer().environment(model) }
         .sheet(isPresented: Bindable(model.uploads).showList) { UploadList().environment(model) }
-        .tint(FilesTokens.primary)
+        .room(.files)
         .environment(model)
         .task {
             if entry == .settings { model.tab = .drive; model.drivePath = [.settings] }
@@ -65,6 +73,12 @@ public struct FilesApp: View {
         }
         .task { await model.listen() }
     }
+
+    /// The folder New adds to: the one on screen, else My Drive.
+    var folderHere: Int {
+        if model.tab == .drive, case .folder(let id, _)? = model.drivePath.last { return id }
+        return 1
+    }
 }
 
 /// A navigation stack for a tab: folder crumbs jump in it, the account menu's Settings pushes onto it.
@@ -77,18 +91,22 @@ struct FilesStack<Content: View>: View {
     var body: some View {
         NavigationStack(path: $path) {
             content
+                .roomStack()
                 .navigationDestination(for: FilesRoute.self) { r in
-                    switch r {
-                    case .folder(let id, let name): FolderScreen(id: id, name: name, root: false)
-                    case .settings: FilesSettingsScreen()
-                    case .vault: VaultScreen()
-                    case .shared(let key, let id, let name): SharedFolderScreen(key: key, id: id, name: name)
-                    case .links: LinksScreen()
-                    case .trash: NodeListScreen(kind: .trash, root: false)
-                    case .ask: AskScreen()
-                    case .tidy: TidyScreen()
-                    case .aiSettings: AISettingsScreen()
+                    Group {
+                        switch r {
+                        case .folder(let id, let name): FolderScreen(id: id, name: name, root: false)
+                        case .settings: FilesSettingsScreen()
+                        case .vault: VaultScreen()
+                        case .shared(let key, let id, let name): SharedFolderScreen(key: key, id: id, name: name)
+                        case .links: LinksScreen()
+                        case .trash: NodeListScreen(kind: .trash, root: false)
+                        case .ask: AskScreen()
+                        case .tidy: TidyScreen()
+                        case .aiSettings: AISettingsScreen()
+                        }
                     }
+                    .roomPage()
                 }
         }
         .reportsModuleDepth(path.count)
@@ -115,18 +133,29 @@ extension View {
 struct FilesChrome<T: View>: ViewModifier {
     let root: Bool
     let trailing: T
+    @Environment(FilesModel.self) private var model
     @Environment(\.filesPush) private var push
 
     func body(content: Content) -> some View {
+        let searching = model.tab == .search
         content.toolbar {
-            if root { ToolbarItem(placement: .topBarLeading) { OwnWingHubButton() } }
-            ToolbarItemGroup(placement: .topBarTrailing) { trailing }
             if root {
-                ToolbarSpacer(.fixed, placement: .topBarTrailing)
-                ToolbarItem(placement: .topBarTrailing) {
-                    ModuleAccountMenu(tint: Iris.text) { push?(.settings) }
+                RoomTool(.topBarLeading) {
+                    if searching {
+                        Button { model.closeSearch() } label: { Image(systemName: "chevron.backward").frame(width: 44, height: 44) }
+                            .accessibilityLabel(t("ios.files.search.close", "Close search"))
+                    } else { OwnWingHubButton(.files) }
                 }
-                .sharedBackgroundVisibility(.hidden)
+            }
+            RoomTool {
+                HStack(spacing: 14) {
+                    if root, !searching {
+                        Button { model.openSearch() } label: { Image(systemName: "magnifyingglass").frame(minWidth: 30, minHeight: 44) }
+                            .accessibilityLabel(t("ios.files.search.title", "Search"))
+                    }
+                    trailing
+                    if root { ModuleAccountMenu { push?(.settings) } }
+                }
             }
         }
     }
@@ -180,24 +209,17 @@ struct FilesActionsHost: ViewModifier {
     }
 }
 
-/// The toasts: a glass capsule above the tab bar, Undo on the right.
+/// The toasts: above the floating bar, Undo on the right.
 struct FilesToastHost: ViewModifier {
     let toaster: FilesToaster
     var lift: CGFloat = 92
     func body(content: Content) -> some View {
         content.overlay(alignment: .bottom) {
             if let toast = toaster.current {
-                HStack(spacing: 12) {
-                    if toast.isError { Image(systemName: "exclamationmark.circle.fill").foregroundStyle(FilesTokens.danger) }
-                    Text(toast.text).font(.subheadline.weight(.medium)).lineLimit(3)
-                    if toast.undo != nil {
-                        Spacer(minLength: 8)
-                        Button(t("ios.files.undo", "Undo")) { toaster.runUndo() }.font(.subheadline.weight(.bold)).foregroundStyle(Iris.text)
-                    }
+                ToastBar(toast.text, symbol: toast.isError ? "exclamationmark.circle.fill" : nil) {
+                    if toast.undo != nil { Button(t("ios.files.undo", "Undo")) { toaster.runUndo() }.buttonStyle(ToastButtonStyle()) }
                 }
-                .padding(.horizontal, 18).padding(.vertical, 14)
-                .glassEffect(.regular, in: Capsule())
-                .padding(.horizontal, 16).padding(.bottom, lift)
+                .padding(.horizontal, 14).padding(.bottom, lift)
                 .transition(.move(edge: .bottom).combined(with: .opacity))
                 .onTapGesture { toaster.dismiss() }
                 .id(toast.id)

@@ -1,6 +1,6 @@
 // One screen: its store, its navigation bar (back, title, toolbar), the offline mark, its search
 // field (in the shell's top bar) and the body (packages/contracts/ui/README.md §§ 2, 4.4, 12).
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { evaluate, str, type ScreenDocument } from "@ownwing/sdk/ui";
 import { runActions, type Host } from "../runtime/actions.ts";
@@ -14,12 +14,13 @@ import { Toolbar } from "./toolbar.tsx";
 import { useRun } from "./frame.tsx";
 import { truthyJson } from "../runtime/values.ts";
 import { t } from "../i18n/index.ts";
-import { checkFill, inkOn } from "@ownwing/sdk/ui";
-import { color } from "../runtime/style.ts";
+import { checkFill } from "@ownwing/sdk/ui";
+import { isPiece, PIECES, roomVars } from "../runtime/room.ts";
 import { resolveColor } from "./appearance.ts";
 import { Shortcut, ShortcutContext, ShortcutRegistry, useShortcutListener } from "./shortcuts.tsx";
 import { ambientSpec } from "../runtime/ambient.ts";
 import { useCompact } from "./compact.ts";
+import { PlacesContext } from "./places.tsx";
 import { tabTitle } from "../runtime/title.ts";
 import { Ambient } from "./ambient.tsx";
 
@@ -43,45 +44,13 @@ export function useBodySize(el: HTMLElement | null, on: boolean) {
   }, [el, on, env]);
 }
 
-/**
- * The width of the page's centred column (the first block in the body with a `maxWidth`, a few levels down), so the
- * header's title and toolbar sit on that column's edges: a page wider than the 760 column keeps them aligned.
- */
-export function useColumnWidth(el: HTMLElement | null, on: boolean): number | null {
-  const [width, setWidth] = useState<number | null>(null);
-  useEffect(() => {
-    if (!on || !el) return;
-    const find = (): number | null => {
-      let level: Element[] = [el];
-      for (let depth = 0; depth < 6 && level.length; depth++) {
-        for (const node of level) {
-          if (node === el || !(node instanceof HTMLElement)) continue;
-          const max = parseFloat(getComputedStyle(node).maxWidth);
-          // a page column, not a narrow control inside one
-          if (Number.isFinite(max) && max >= 600) return max;
-        }
-        level = level.flatMap((n) => [...n.children]);
-      }
-      return null;
-    };
-    const measure = () => setWidth(find());
-    measure();
-    if (typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [el, on]);
-  return width;
-}
-
-/** The CSS variables a screen's `accent` sets (README § 2, revision 3), or null when it has none. */
+/** The CSS variables a screen's `accent` sets (README § 2, revision 3), or null when it has none: the room's, from the
+ * colour's piece (runtime/room.ts). A gradient or a token without a piece of its own gives its colour as drawn. */
 export function accentVars(value: unknown, scheme: string): Record<string, string> | null {
-  if (typeof value !== "string" || !checkFill(value).ok) return null;
-  const css = color(value);
-  if (!css) return null;
-  const resolve = resolveColor(scheme);
-  const ink = inkOn(value, resolve, resolve("surface") ?? [255, 255, 255, 1]);
-  return { "--accent": css, "--accent-soft": `color-mix(in oklab, ${css} 15%, var(--surface))`, "--accent-ink": ink === "dark" ? "#000" : "#fff" };
+  if (typeof value !== "string" || !checkFill(value).ok || value === "accent" || value === "clear") return null;
+  if (isPiece(value)) return roomVars(PIECES[value]);
+  const c = resolveColor(scheme)(value);
+  return c ? roomVars(`#${c.slice(0, 3).map((n) => Math.round(n).toString(16).padStart(2, "0")).join("")}`) : null;
 }
 
 export interface ScreenViewProps {
@@ -154,6 +123,7 @@ function Chrome({ doc, host, mode, canBack, searchSlot, active, onAccent, regist
   const x = useEval();
   const env = useEnv();
   const { snap } = useScreen();
+  const places = useContext(PlacesContext);
   const title = doc.title === undefined ? "" : str(x.val(doc.title));
   const subtitle = doc.subtitle === undefined ? "" : str(x.val(doc.subtitle));
   const large = doc.largeTitle === true;
@@ -175,7 +145,6 @@ function Chrome({ doc, host, mode, canBack, searchSlot, active, onAccent, regist
   const [mainEl, setMainEl] = useState<HTMLElement | null>(null);
   const ambient = doc.ambient === undefined ? null : ambientSpec(x.deep(doc.ambient));
   useBodySize(ambient ? null : mainEl, active && measure !== false);
-  const column = useColumnWidth(ambient ? null : mainEl, active);
   const shortcuts = (doc.shortcuts ?? []).map((sc, i) => (sc.if === undefined || truthyJson(x.val(sc.if)) ? <Shortcut key={`${i}:${sc.keys}`} keys={sc.keys} run={() => void run(sc.action)} /> : null));
   // an ambient screen (revision 4, README § 2.3): no chrome, its own frame
   if (ambient)
@@ -187,9 +156,9 @@ function Chrome({ doc, host, mode, canBack, searchSlot, active, onAccent, regist
   const entries = x.expand([doc.body]);
   const wrapped = entries.length !== 1 || bodyNeedsScroll(entries[0]!.block);
   return (
-    <div className={`ow-screen is-${mode}`} style={accent || column ? ({ ...accent, ...(column ? { "--ow-column": `${column}px` } : {}) } as React.CSSProperties) : undefined} ref={(el) => void (registry.root = el)}>
+    <div className={`ow-screen is-${mode}${canBack ? " is-pushed" : ""}`} style={accent ?? undefined} ref={(el) => void (registry.root = el)}>
       {shortcuts}
-      <header className={`ow-nav${large ? " is-large" : ""}`}>
+      <header className="ow-nav">
         {mode === "page" && canBack ? (
           <button type="button" className="ow-tool is-icon ow-back" aria-label={t("ui.back", "Back")} onClick={() => host.back()}>
             <Icon name="chevronStart" size={24} />
@@ -201,10 +170,10 @@ function Chrome({ doc, host, mode, canBack, searchSlot, active, onAccent, regist
           </button>
         ) : null}
         <div className="ow-nav-title">
-          <h1>{title}</h1>
+          <h1 className={large ? "is-large" : undefined}>{title}</h1>
           {subtitle ? <p>{subtitle}</p> : null}
         </div>
-        <Toolbar items={doc.toolbar} />
+        <Toolbar items={doc.toolbar} places={places} page={mode === "page"} />
       </header>
       {offline ? (
         <div className="ow-offline" role="status">
@@ -248,7 +217,7 @@ function Search({ search }: { search: NonNullable<ScreenDocument["search"]> }) {
     return () => document.removeEventListener("keydown", k);
   }, []);
   const placeholder = search.placeholder === undefined ? t("ui.search", "Search") : str(x.val(search.placeholder));
-  // the phone's header: a round search button; tapped, the field takes the brand's place until it is left empty
+  // the phone's header: a round search button; tapped, the field takes the app's name's place until it is left empty
   const compact = useCompact();
   const [open, setOpen] = useState(false);
   const shown = !compact || open || text !== "";

@@ -5,18 +5,13 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -40,7 +35,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
@@ -51,18 +45,19 @@ import app.ownwing.core.ModuleID
 import app.ownwing.core.isUnauthorized
 import app.ownwing.core.t
 import app.ownwing.files.FilesFormat
-import app.ownwing.files.FilesKind
 import app.ownwing.files.FilesNode
 import app.ownwing.files.FilesRules
 import app.ownwing.files.FilesSpace
+import app.ownwing.ui.AlertDialog
+import app.ownwing.ui.Bird
 import app.ownwing.ui.EmptyState
-import app.ownwing.ui.LoadingState
 import app.ownwing.ui.PushedTopBar
+import app.ownwing.ui.RoomPage
 import app.ownwing.ui.symbols.Sym
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import java.text.DateFormat
 import java.util.Date
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /** What a load says: its value (kept while it reloads), its error, whether it is running. */
 class Loaded<T>(val value: T?, val error: String?, val loading: Boolean)
@@ -102,11 +97,11 @@ fun RowScope.ButtonGlyph(icon: ImageVector) {
 
 /** The folder colours as the web names them (`color` on a node). */
 val FOLDER_COLOURS: List<Pair<String, Color>> = listOf(
-    "red" to Color(0xFFFF453A), "orange" to Color(0xFFFF9F0A), "yellow" to Color(0xFFFFD60A), "green" to Color(0xFF30D158),
-    "teal" to Color(0xFF40C8E0), "blue" to Color(0xFF0A84FF), "iris" to Color(0xFF5E5CE6), "pink" to Color(0xFFFF375F), "grey" to Color(0xFF8E8E93),
+    "red" to Color(0xFFFF6152), "orange" to Color(0xFFFF9A3D), "yellow" to Color(0xFFFFC83D), "green" to Color(0xFF2DBE8D),
+    "teal" to Color(0xFF17B8C4), "blue" to Color(0xFF36A9FF), "iris" to Color(0xFF9A7BFF), "pink" to Color(0xFFFF7FA8), "grey" to Color(0xFF8FA9CC),
 )
 
-/** The colour a folder was given (the web's names), or null for the module's own. */
+/** The colour a folder was given (the web's names), or null for the room's own. */
 fun folderColor(name: String?): Color? = FOLDER_COLOURS.firstOrNull { it.first == name }?.second
 
 /** A small in-memory cache of decoded thumbnails, keyed by space, id and version. */
@@ -130,29 +125,24 @@ fun rememberNodeThumb(ctl: FilesHost, n: FilesNode, space: FilesSpace = FilesSpa
 }
 
 /**
- * A node's leading glyph, Drive's way: a folder is the plain folder glyph (in its own colour, or its emoji), a picture its
- * thumbnail in a small rounded square, anything else its kind's symbol on a tonal circle ([typeTone], [icon]). [size] is
- * 40 dp in a row, with the 24 dp symbol; [large] asks for the bigger thumbnail.
+ * A node's leading glyph, Drive's way: a folder is the folder glyph (in its own colour, or its emoji), a picture its
+ * thumbnail in a small rounded square, anything else its kind's symbol ([icon]) in the room's colour. [size] is
+ * 40 dp in a row, with the 26 dp symbol; [large] asks for the bigger thumbnail.
  */
 @Composable
 fun NodeGlyph(
     ctl: FilesHost, n: FilesNode, space: FilesSpace = FilesSpace.Own, size: Dp = 40.dp, large: Boolean = false,
-    modifier: Modifier = Modifier.size(size), iconSize: Dp = if (size >= 40.dp) 24.dp else size * 0.6f,
+    modifier: Modifier = Modifier.size(size), iconSize: Dp = if (size >= 40.dp) 26.dp else size * 0.6f,
 ) {
     val own = folderColor(n.color)
     val img = rememberNodeThumb(ctl, n, space, large)
     when {
         n.folder -> Box(modifier, contentAlignment = Alignment.Center) {
             if (n.emoji != null) Text(n.emoji, fontSize = (iconSize.value * 0.9f).sp)
-            else Icon(Sym.Folder, null, tint = own ?: MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(iconSize))
+            else Icon(Sym.FolderFill, null, tint = own ?: MaterialTheme.colorScheme.primary, modifier = Modifier.size(iconSize))
         }
         img != null -> Image(img, null, contentScale = ContentScale.Crop, modifier = modifier.clip(MaterialTheme.shapes.small).fileThumbTransition(n))
-        else -> {
-            val tone = typeTone(n.kind)
-            Box(modifier.clip(CircleShape).background(tone.container), contentAlignment = Alignment.Center) {
-                Icon(n.kind.icon(), null, tint = tone.content, modifier = Modifier.size(iconSize))
-            }
-        }
+        else -> Box(modifier, contentAlignment = Alignment.Center) { Icon(n.kind.icon(), null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(iconSize)) }
     }
 }
 
@@ -233,18 +223,11 @@ fun AppNote(app: String, readonly: Boolean, modifier: Modifier = Modifier) {
 /** Files isn't open yet: "Opening your files…" while OwnWing hands over, or "Files can't open" with the server's sentence and Try again (the web's sign-in, waiting and error pages, natively). */
 @Composable
 fun ConnectPage(ctl: FilesController, error: String?, back: () -> Unit) {
-    Column(Modifier.fillMaxSize()) {
-        TopBar(t("android.files.title", "Files"), back)
-        Column(Modifier.weight(1f).fillMaxWidth().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-            if (error == null) {
-                EmptyState(Sym.Folder, t("android.files.connect.opening", "Opening your files…"))
-                LoadingState()
-            } else {
-                EmptyState(
-                    Sym.Folder, t("android.files.connect.cant_open", "Files can't open"), error,
-                    action = t("android.files.connect.try_again", "Try again") to { ctl.launch { ctl.app.connect(ModuleID.FILES) } },
-                )
-            }
-        }
+    RoomPage({ TopBar(t("android.files.title", "Files"), back) }) {
+        if (error == null) EmptyState(t("android.files.connect.opening", "Opening your files…"), modifier = Modifier.weight(1f))
+        else EmptyState(
+            t("android.files.connect.cant_open", "Files can't open"), error, Modifier.weight(1f), Bird.Sleep,
+            t("android.files.connect.try_again", "Try again") to { ctl.launch { ctl.app.connect(ModuleID.FILES) } },
+        )
     }
 }

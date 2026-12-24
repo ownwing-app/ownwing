@@ -1,5 +1,5 @@
 // The motion grammar, shared with the other OwnWing apps: a strong ease-out for anything arriving or settling,
-// a gentle in-out for things moving across the screen, blur for things coming into focus.
+// a gentle in-out for things moving across the screen, words and cards rising into place.
 import { useLayoutEffect, useRef, type ElementType } from "react";
 import { flushSync } from "react-dom";
 import gsap from "gsap";
@@ -76,12 +76,12 @@ export function useSlideIndicator<C extends HTMLElement, I extends HTMLElement>(
   return { container, indicator };
 }
 
-/** Words arrive one by one out of a blur. They stay real words, so the title reads and selects normally. */
-export function BlurText({ text, as: Tag = "span", className, delay = 0 }: { text: string; as?: ElementType; className?: string; delay?: number }) {
+/** Words rise into place one by one. They stay real words, so the title reads and selects normally. */
+export function RiseText({ text, as: Tag = "span", className, delay = 0 }: { text: string; as?: ElementType; className?: string; delay?: number }) {
   const ref = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
     if (!ref.current || isBooting() || reduced()) return;
-    const tw = gsap.from(ref.current.querySelectorAll("[data-word]"), { opacity: 0, y: 10, filter: "blur(10px)", duration: 0.7, stagger: 0.07, delay, ease: "files.out", clearProps: "all" });
+    const tw = gsap.from(ref.current.querySelectorAll("[data-word]"), { opacity: 0, y: "0.45em", duration: 0.5, stagger: 0.05, delay, ease: "files.out", clearProps: "all" });
     return () => void tw.revert();
   }, [text, delay]);
   const words = text.split(" ");
@@ -100,7 +100,7 @@ export function BlurText({ text, as: Tag = "span", className, delay = 0 }: { tex
 }
 
 /**
- * Cards marked [data-enter] rise out of a soft blur in a cascade when a screen opens.
+ * Cards marked [data-enter] rise in a cascade when a screen opens.
  * Call again with new `deps` (content arrived) and only the newcomers animate.
  */
 export function useEnter<T extends HTMLElement>(deps: unknown[] = []) {
@@ -111,7 +111,7 @@ export function useEnter<T extends HTMLElement>(deps: unknown[] = []) {
     const items = [...root.querySelectorAll<HTMLElement>("[data-enter]:not([data-entered])")];
     items.forEach((el) => (el.dataset.entered = ""));
     if (!items.length) return;
-    gsap.from(items, { y: 18, scale: 0.985, opacity: 0, filter: "blur(8px)", duration: 0.65, stagger: { each: 0.06, amount: Math.min(0.5, items.length * 0.06) }, ease: "files.out", clearProps: "transform,opacity,filter" });
+    gsap.from(items, { y: 16, opacity: 0, duration: 0.45, stagger: { each: 0.06, amount: Math.min(0.5, items.length * 0.06) }, ease: "files.out", clearProps: "transform,opacity" });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
   return ref;
@@ -119,34 +119,16 @@ export function useEnter<T extends HTMLElement>(deps: unknown[] = []) {
 
 type VTDoc = Document & { startViewTransition?: (cb: () => void) => { finished: Promise<void> } };
 
-/**
- * Runs a look change as a View Transition: "theme" spreads the new light or dark look from `origin`
- * as a soft circle; "fade" cross-fades (an accent change, or any change under reduced motion).
- */
-export function transition(change: () => void, kind: "theme" | "fade", origin?: HTMLElement | { x: number; y: number } | null) {
+/** Runs a look change (light or dark, a room's colour) as a cross-fade. */
+export function transition(change: () => void) {
   const d = document as VTDoc;
   if (!d.startViewTransition || document.visibilityState !== "visible") {
     change();
     return;
   }
   const html = document.documentElement;
-  const k = kind === "theme" && reduced() ? "fade" : kind;
-  html.dataset.vt = k;
-  if (k === "theme") {
-    let x = innerWidth / 2;
-    let y = 0;
-    if (origin instanceof HTMLElement) {
-      const r = origin.getBoundingClientRect();
-      x = r.left + r.width / 2;
-      y = r.top + r.height / 2;
-    } else if (origin) ({ x, y } = origin);
-    const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 120;
-    html.style.setProperty("--vt-x", `${x}px`);
-    html.style.setProperty("--vt-y", `${y}px`);
-    html.style.setProperty("--vt-reach", `${reach}px`);
-  }
-  const t = d.startViewTransition(() => flushSync(change));
-  t.finished.finally(() => {
+  html.dataset.vt = "";
+  d.startViewTransition(() => flushSync(change)).finished.finally(() => {
     delete html.dataset.vt;
   });
 }

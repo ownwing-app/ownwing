@@ -133,7 +133,7 @@ final class SettingsData {
     }
 }
 
-/// Settings, in Apple Settings' structure (.claude/skills/ownwing-design § Settings): you first,
+/// Settings, on OwnWing's own paint: search, you first,
 /// then your apps, sign-in and security, people and single sign-on for admins, general, the server,
 /// and Sign Out alone at the end. Each row opens a page that repeats the pattern.
 struct SettingsScreen: View {
@@ -163,8 +163,9 @@ struct SettingsScreen: View {
     var body: some View {
         NavigationStack(path: $path) {
             list
+            .roomStack()
             .navigationDestination(for: SettingsPage.self) { page in
-                destination(page)
+                destination(page).roomPage()
             }
             .confirmationDialog(t("ios.settings.sign_out_title", "Sign out of OwnWing?"), isPresented: $confirmSignOut, titleVisibility: .visible) {
                 Button(t("ios.settings.sign_out", "Sign Out"), role: .destructive) {
@@ -174,6 +175,7 @@ struct SettingsScreen: View {
                 Text(t("ios.settings.sign_out_message", "Every app on this iPhone signs out. You'll need your passcode or {unlock} again.", ["unlock": Biometry.available ? Biometry.current.name : t("ios.settings.your_passcode", "your passcode")]))
             }
         }
+        .room(.ownwing)
         .environment(data)
         .environment(adminData)
         // a language picked here shows in the rest of the app once Settings is closed
@@ -219,7 +221,8 @@ struct SettingsScreen: View {
     /// Settings: every group on one screen, with search.
     var list: some View {
         ScrollViewReader { scroller in
-            List {
+            GroupedList {
+                searchField
                 if !query.trimmingCharacters(in: .whitespaces).isEmpty {
                     let q = query.trimmingCharacters(in: .whitespaces)
                     SettingsSearchResults(hits: SettingsHit.index(app: app, person: person, admin: admin, people: people).filter { $0.matches(q) }, open: open)
@@ -243,7 +246,6 @@ struct SettingsScreen: View {
                     scrollTarget = nil
                 }
             }
-            .searchable(text: $query, prompt: admin ? t("ios.settings.search.prompt_admin", "Search settings, apps and people") : t("ios.settings.search.prompt", "Search settings and apps"))
             .onChange(of: query) { _, q in
                 guard admin, !peopleAsked, !q.isEmpty else { return }
                 peopleAsked = true
@@ -263,23 +265,40 @@ struct SettingsScreen: View {
             }
             #endif
         }
-        .listStyle(.insetGrouped)
-        .navigationTitle(t("ios.settings.title", "Settings"))
-        .navigationBarTitleDisplayMode(.large)
+        .roomTitle(t("ios.settings.title", "Settings"))
         .toolbar {
-            ToolbarItem(placement: .confirmationAction) {
-                Button(t("ios.settings.done", "Done")) { dismiss() }.fontWeight(.semibold)
-            }
+            RoomTool(.topBarLeading) { AppMark(.home, size: 38).accessibilityHidden(true) }
+            RoomTool { Button(t("ios.settings.done", "Done")) { dismiss() }.typeface(.label) }
         }
     }
 
     // MARK: the groups
 
+    var searchField: some View {
+        Section {
+            HStack(spacing: 10) {
+                Image(systemName: "magnifyingglass").foregroundStyle(Palette.label2).accessibilityHidden(true)
+                TextField(admin ? t("ios.settings.search.prompt_admin", "Search settings, apps and people") : t("ios.settings.search.prompt", "Search settings and apps"), text: $query)
+                    .submitLabel(.search).autocorrectionDisabled().textInputAutocapitalization(.never)
+                    .accessibilityIdentifier("settings.search")
+                if !query.isEmpty {
+                    Button { query = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Palette.label2) }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(t("ios.settings.search.clear", "Clear search"))
+                }
+            }
+            .searchWell()
+            .listRowSeparator(.hidden)
+        }
+    }
+
     /// You first: your card, opening your OwnWing account.
     @ViewBuilder var personCard: some View {
         if let p = person {
             Section {
-                NavigationLink(value: SettingsPage.profile) { OwnWingPersonCard(name: p.name, seed: p.sub) }
+                Button { path.append(.profile) } label: { OwnWingPersonCard(name: p.name) }
+                    .buttonStyle(.plain)
+                    .listRowSeparator(.hidden)
                     .accessibilityIdentifier("settings.profile")
             }
         }
@@ -295,7 +314,7 @@ struct SettingsScreen: View {
             .foregroundStyle(Palette.danger)
             .accessibilityIdentifier("settings.signout")
         } footer: {
-            Label(privacy, systemImage: "lock.fill")
+            Label(privacy, systemImage: "lock")
                 .font(.footnote)
                 .frame(maxWidth: .infinity)
                 .padding(.top, 8)
@@ -312,9 +331,7 @@ struct SettingsScreen: View {
                 .accessibilityIdentifier("settings.app.\(m.rawValue)")
                 .id(m == app.modules.first ? "apps" : m.rawValue)
             }
-        } header: {
-            Text(t("ios.settings.apps", "Apps"))
-        } footer: {
+        } header: { SectionHead(t("ios.settings.apps", "Apps")) } footer: {
             Text(t("ios.settings.apps_footer", "Each app's own settings, and the server it talks to. Which apps you have is up to your OwnWing admin."))
         }
     }
@@ -322,29 +339,27 @@ struct SettingsScreen: View {
     var security: some View {
         Section {
             NavigationLink(value: SettingsPage.security) {
-                SettingLabel(SecurityPage.title) { IconChip(Biometry.available ? Biometry.current.symbol : "lock.fill", .green) }
+                SettingLabel(SecurityPage.title) { IconChip(Biometry.available ? Biometry.current.symbol : "lock") }
             }
             .id("security")
             NavigationLink(value: SettingsPage.passkeys) {
-                SettingLabel(t("ios.settings.passkeys", "Passkeys"), value: data.account.map { "\($0.passkeyList?.count ?? $0.passkeys)" }) { IconChip("person.badge.key.fill", .gray) }
+                SettingLabel(t("ios.settings.passkeys", "Passkeys"), value: data.account.map { "\($0.passkeyList?.count ?? $0.passkeys)" }) { IconChip("person.badge.key") }
             }
             NavigationLink(value: SettingsPage.twoStep) {
-                SettingLabel(t("ios.settings.two_step", "Two-Step Codes"), value: data.account?.mfa.map { $0 ? t("ios.settings.on", "On") : t("ios.settings.off", "Off") }) { IconChip("lock.shield.fill", .blue) }
+                SettingLabel(t("ios.settings.two_step", "Two-Step Codes"), value: data.account?.mfa.map { $0 ? t("ios.settings.on", "On") : t("ios.settings.off", "Off") }) { IconChip("lock.shield") }
             }
             NavigationLink(value: SettingsPage.devices) {
-                SettingLabel(t("ios.settings.devices", "Devices"), value: data.account.map { "\(SignedIn.all($0).count)" }) { IconChip("laptopcomputer.and.iphone", .blue) }
+                SettingLabel(t("ios.settings.devices", "Devices"), value: data.account.map { "\(SignedIn.all($0).count)" }) { IconChip("laptopcomputer.and.iphone") }
             }
             NavigationLink(value: SettingsPage.appPasswords) {
-                SettingLabel(t("ios.apppw.title", "App Passwords")) { IconChip("key.fill", .indigo) }
+                SettingLabel(t("ios.apppw.title", "App Passwords")) { IconChip("key") }
             }
             .accessibilityIdentifier("settings.app_passwords")
             NavigationLink(value: SettingsPage.agents) {
-                SettingLabel(t("ios.agents.title", "Connected Agents")) { IconChip("chevron.left.forwardslash.chevron.right", .blue) }
+                SettingLabel(t("ios.agents.title", "Connected Agents")) { IconChip("chevron.left.forwardslash.chevron.right") }
             }
             .accessibilityIdentifier("settings.agents")
-        } header: {
-            Text(t("ios.settings.security_header", "Sign-in & security"))
-        } footer: {
+        } header: { SectionHead(t("ios.settings.security_header", "Sign-in & security")) } footer: {
             Text(t("ios.settings.security_footer", "{lock} and the passcode keep OwnWing safe on this iPhone. Passkeys, two-step codes and devices are your OwnWing account everywhere.", ["lock": Biometry.available ? Biometry.current.name : t("ios.settings.the_lock", "The lock")]))
         }
     }
@@ -353,40 +368,34 @@ struct SettingsScreen: View {
     var thisDevice: some View {
         Section {
             NavigationLink(value: SettingsPage.deviceSync) {
-                SettingLabel(t("ios.sync.title", "Calendar, Reminders & Contacts")) { IconChip("calendar", .red) }
+                SettingLabel(t("ios.sync.title", "Calendar, Reminders & Contacts")) { IconChip("calendar") }
             }
             .id("this-iphone")
             .accessibilityIdentifier("settings.sync")
-        } header: {
-            Text(app.deviceKind == "ipad" ? t("ios.settings.this_ipad", "This iPad") : t("ios.settings.this_iphone", "This iPhone"))
-        }
+        } header: { SectionHead(app.deviceKind == "ipad" ? t("ios.settings.this_ipad", "This iPad") : t("ios.settings.this_iphone", "This iPhone")) }
     }
 
     var administration: some View {
         Group {
             Section {
                 NavigationLink(value: SettingsPage.people) {
-                    SettingLabel(t("ios.settings.people", "People")) { IconChip("person.2.fill", .indigo) }
+                    SettingLabel(t("ios.settings.people", "People")) { IconChip("person.2") }
                 }
                 .id("people")
                 NavigationLink(value: SettingsPage.groups) {
-                    SettingLabel(t("ios.settings.groups", "Groups")) { IconChip("person.3.fill", .indigo) }
+                    SettingLabel(t("ios.settings.groups", "Groups")) { IconChip("person.3") }
                 }
                 NavigationLink(value: SettingsPage.activity) {
-                    SettingLabel(t("ios.settings.activity", "Activity")) { IconChip("list.bullet.rectangle.fill", .gray) }
+                    SettingLabel(t("ios.settings.activity", "Activity")) { IconChip("list.bullet.rectangle") }
                 }
-            } header: {
-                Text(t("ios.settings.people_header", "People & groups"))
-            } footer: {
+            } header: { SectionHead(t("ios.settings.people_header", "People & groups")) } footer: {
                 Text(t("ios.settings.people_footer", "Everyone on your server, the apps each person has, and what happened at OwnWing. Every change asks for {unlock} first.", ["unlock": Biometry.available ? Biometry.current.name : t("ios.settings.your_passcode", "your passcode")]))
             }
             Section {
                 NavigationLink(value: SettingsPage.sso) {
-                    SettingLabel(t("ios.settings.sso_apps", "Applications & Sites")) { IconChip("square.grid.2x2.fill", .purple) }
+                    SettingLabel(t("ios.settings.sso_apps", "Applications & Sites")) { IconChip("square.grid.2x2") }
                 }
-            } header: {
-                Text(t("ios.settings.sso_header", "Single sign-on"))
-            } footer: {
+            } header: { SectionHead(t("ios.settings.sso_header", "Single sign-on")) } footer: {
                 Text(t("ios.settings.sso_footer", "The apps and protected sites that sign in with OwnWing, and their roles. Every change asks for {unlock} first.", ["unlock": Biometry.available ? Biometry.current.name : t("ios.settings.your_passcode", "your passcode")]))
             }
         }
@@ -395,37 +404,35 @@ struct SettingsScreen: View {
     var general: some View {
         Section {
             NavigationLink(value: SettingsPage.appearance) {
-                SettingLabel(t("ios.settings.appearance", "Appearance"), value: OwnWingAppearance(rawValue: appearance)?.label) { IconChip("circle.lefthalf.filled", .blue) }
+                SettingLabel(t("ios.settings.appearance", "Appearance"), value: OwnWingAppearance(rawValue: appearance)?.label) { IconChip("circle.lefthalf.filled") }
             }
             .id("general")
             NavigationLink(value: SettingsPage.notifications) {
-                SettingLabel(t("ios.notifications.title", "Notifications")) { IconChip("bell.badge.fill", .red) }
+                SettingLabel(t("ios.notifications.title", "Notifications")) { IconChip("bell.badge") }
             }
             .id("notifications")
             .accessibilityIdentifier("settings.notifications")
             if !app.health.links.isEmpty {
                 NavigationLink(value: SettingsPage.health) {
-                    SettingLabel(t("ios.health.title", "Health")) { IconChip("heart.fill", .pink) }
+                    SettingLabel(t("ios.health.title", "Health")) { IconChip("heart") }
                 }
                 .id("health")
                 .accessibilityIdentifier("settings.health")
             }
             NavigationLink(value: SettingsPage.language) {
-                SettingLabel(t("ios.settings.language", "Language"), value: app.language.summary) { IconChip("globe", .teal) }
+                SettingLabel(t("ios.settings.language", "Language"), value: app.language.summary) { IconChip("globe") }
             }
             Toggle(isOn: Binding(get: { motion == "full" && !systemReduced }, set: { motion = $0 ? "full" : "reduced" })) {
-                SettingLabel(t("ios.settings.animations", "Animations")) { IconChip("sparkles", .purple) }
+                SettingLabel(t("ios.settings.animations", "Animations")) { IconChip("sparkles") }
             }
             .disabled(systemReduced)
             .id("animations")
             Toggle(isOn: $haptics) {
-                SettingLabel(t("ios.settings.haptics", "Haptics")) { IconChip("hand.tap.fill", .pink) }
+                SettingLabel(t("ios.settings.haptics", "Haptics")) { IconChip("hand.tap") }
             }
             .id("haptics")
             .onChange(of: haptics) { _, on in if on { Haptics.success() } }
-        } header: {
-            Text(t("ios.settings.general", "General"))
-        } footer: {
+        } header: { SectionHead(t("ios.settings.general", "General")) } footer: {
             Text(systemReduced
                  ? t("ios.settings.general_footer_reduced", "Appearance is one setting for every app, here and on the web. Reduce Motion is on in iOS Settings, so OwnWing keeps still.")
                  : t("ios.settings.general_footer", "Appearance is one setting for every app, here and on the web. Animations and haptics are for this iPhone."))
@@ -435,18 +442,16 @@ struct SettingsScreen: View {
     var server: some View {
         Section {
             NavigationLink(value: SettingsPage.ownwingID) {
-                SettingLabel(t("ios.settings.ownwing_id", "OwnWing"), value: app.ownwingIDHost.isEmpty ? nil : app.ownwingIDHost) { OwnWingMark(size: IconChip.size) }
+                SettingLabel(t("ios.settings.ownwing_id", "OwnWing"), value: app.ownwingIDHost.isEmpty ? nil : app.ownwingIDHost) { AppMark(.home, size: IconChip.size) }
             }
             .id("server")
             NavigationLink(value: SettingsPage.certificate) {
-                SettingLabel(t("ios.settings.certificate", "Certificate")) { IconChip("checkmark.seal.fill", .gray) }
+                SettingLabel(t("ios.settings.certificate", "Certificate")) { IconChip("checkmark.seal") }
             }
             NavigationLink(value: SettingsPage.about) {
-                SettingLabel(t("ios.settings.about", "About"), value: AboutPage.version) { IconChip("info", .gray) }
+                SettingLabel(t("ios.settings.about", "About"), value: AboutPage.version) { IconChip("info") }
             }
-        } header: {
-            Text(t("ios.settings.server", "Server"))
-        } footer: {
+        } header: { SectionHead(t("ios.settings.server", "Server")) } footer: {
             Text(t("ios.settings.server_footer", "OwnWing talks only to your own server. Nothing goes anywhere else."))
         }
     }

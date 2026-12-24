@@ -25,25 +25,25 @@ function rows(me: Me): Hit[] {
   const security = t("settings.security", "Sign-in & security");
   const general = t("general.title", "General");
   const out: Hit[] = [
-    r("passcode", t("passcode.change", "Change passcode"), "/security", security, <Chip glyph="asterisk" color="gray" />),
-    r("two-step", t("totp.head", "Two-step codes"), "/security", security, <Chip glyph="shield" color="blue" />),
-    r("passkeys", t("passkeys.head", "Passkeys"), "/security", security, <Chip glyph="key" color="green" />),
-    r("devices", t("devices.title", "Devices and sessions"), "/security/devices", security, <Chip glyph="laptop" color="gray" />),
-    r("app-passwords", t("apppw.title", "App passwords"), "/security/app-passwords", security, <Chip glyph="key" color="indigo" />),
-    r("agents", t("agents.title", "Connected agents"), "/security/agents", security, <Chip glyph="code" color="blue" />),
-    r("appearance", t("general.appearance", "Appearance"), "/general", general, <Chip glyph="contrast" color="indigo" />),
-    r("notifications", t("notifications.title", "Notifications"), "/general/notifications", general, <Chip glyph="bell" color="red" />),
-    r("alerts", t("notifications.alerts", "Alerts on this computer"), "/general/notifications", t("notifications.title", "Notifications"), <Chip glyph="bell" color="red" />),
-    r("storage", t("storage.head", "Storage"), "/account", t("account.title", "Your account"), <Chip glyph="server" color="gray" />),
-    r("language", t("general.language", "Language"), "/general/language", general, <Chip glyph="globe" color="blue" />),
+    r("passcode", t("passcode.change", "Change passcode"), "/security", security, <Chip glyph="asterisk" />),
+    r("two-step", t("totp.head", "Two-step codes"), "/security", security, <Chip glyph="shield" />),
+    r("passkeys", t("passkeys.head", "Passkeys"), "/security", security, <Chip glyph="key" />),
+    r("devices", t("devices.title", "Devices and sessions"), "/security/devices", security, <Chip glyph="laptop" />),
+    r("app-passwords", t("apppw.title", "App passwords"), "/security/app-passwords", security, <Chip glyph="key" />),
+    r("agents", t("agents.title", "Connected agents"), "/security/agents", security, <Chip glyph="code" />),
+    r("appearance", t("general.appearance", "Appearance"), "/general", general, <Chip glyph="contrast" />),
+    r("notifications", t("notifications.title", "Notifications"), "/general/notifications", general, <Chip glyph="bell" />),
+    r("alerts", t("notifications.alerts", "Alerts on this computer"), "/general/notifications", t("notifications.title", "Notifications"), <Chip glyph="bell" />),
+    r("storage", t("storage.head", "Storage"), "/account", t("account.title", "Your account"), <Chip glyph="server" />),
+    r("language", t("general.language", "Language"), "/general/language", general, <Chip glyph="globe" />),
   ];
   if (me.admin) {
     const people = t("settings.people", "People & groups");
     const sso = t("settings.sso", "Single sign-on");
     out.push(
-      r("groups", t("people.groups", "Groups"), "/people", people, <Chip glyph="people" color="indigo" />),
-      r("applications", t("sso.apps", "Applications"), "/sso", sso, <Chip glyph="apps" color="cyan" />),
-      r("sites", t("sso.sites", "Protected sites"), "/sso", sso, <Chip glyph="lock" color="cyan" />),
+      r("groups", t("people.groups", "Groups"), "/people", people, <Chip glyph="people" />),
+      r("applications", t("sso.apps", "Applications"), "/sso", sso, <Chip glyph="apps" />),
+      r("sites", t("sso.sites", "Protected sites"), "/sso", sso, <Chip glyph="lock" />),
     );
   }
   return out;

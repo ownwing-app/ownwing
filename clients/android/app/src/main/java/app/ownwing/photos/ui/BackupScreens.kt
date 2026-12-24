@@ -1,24 +1,6 @@
 package app.ownwing.photos.ui
 
-import app.ownwing.ui.OwnWingSwitch
-import app.ownwing.ui.PlainIcon
-import app.ownwing.ui.extended
-import app.ownwing.ui.OwnWingRow
-import app.ownwing.ui.OwnWingGroup
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Icon
-import androidx.compose.ui.Alignment
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.LinearWavyProgressIndicator
-import androidx.compose.ui.graphics.vector.ImageVector
-import app.ownwing.ui.LoadingState
-import app.ownwing.ui.OwnWingTile
 import android.Manifest
-import android.content.Context
 import android.os.Build
 import android.provider.MediaStore
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -26,21 +8,24 @@ import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -52,21 +37,19 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import app.ownwing.app.AppModel
+import app.ownwing.core.appLocale
 import app.ownwing.core.t
 import app.ownwing.photos.BackupAlert
-import app.ownwing.photos.BackupConditions
-import app.ownwing.photos.BackupFix
-import app.ownwing.app.AppModel
-import app.ownwing.photos.backup.BackupHealth
-import androidx.compose.material3.ButtonDefaults
 import app.ownwing.photos.BackupDevice
+import app.ownwing.photos.BackupFix
 import app.ownwing.photos.BackupGate
 import app.ownwing.photos.BackupItemState
 import app.ownwing.photos.BackupSettings
@@ -76,18 +59,31 @@ import app.ownwing.photos.FileHash
 import app.ownwing.photos.FreeUpCandidate
 import app.ownwing.photos.FreeUpOptions
 import app.ownwing.photos.FreeUpPlan
-import app.ownwing.photos.FreeUpReason
 import app.ownwing.photos.FreeUpRules
-import app.ownwing.photos.Person
 import app.ownwing.photos.LocalAsset
+import app.ownwing.photos.Person
 import app.ownwing.photos.backup.BackupItem
 import app.ownwing.photos.backup.BackupScheduler
 import app.ownwing.photos.backup.BackupStatus
 import app.ownwing.photos.backup.PhotosBackend
 import app.ownwing.photos.backup.backupConditions
 import app.ownwing.photos.backup.hasMediaAccess
-import app.ownwing.ui.OwnWingRow
+import app.ownwing.ui.AlertDialog
+import app.ownwing.ui.Bird
+import app.ownwing.ui.Button
+import app.ownwing.ui.FilterChip
+import app.ownwing.ui.FloorScene
+import app.ownwing.ui.InkButton
+import app.ownwing.ui.LoadingState
+import app.ownwing.ui.MaxSteps
+import app.ownwing.ui.Meter
 import app.ownwing.ui.OwnWingGroup
+import app.ownwing.ui.OwnWingRow
+import app.ownwing.ui.OwnWingSwitch
+import app.ownwing.ui.OwnWingTile
+import app.ownwing.ui.PlainIcon
+import app.ownwing.ui.PuzzleSteps
+import app.ownwing.ui.room
 import app.ownwing.ui.symbols.Sym
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -104,7 +100,7 @@ private fun Toggle(title: String, checked: Boolean, last: Boolean = false, icon:
 }
 
 /**
- * Where backup stands, under the top bar: a rounded pill with the state, a wavy progress while it runs, and its actions.
+ * Where backup stands, under the top bar: a soft card with the state, a meter while it runs, and its actions.
  * With an [alert] (backup off or failing) it turns red (the theme's error container) and says the alert's words.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -126,9 +122,9 @@ fun BackupStatusPill(
             Icon(if (alert != null) Sym.Warning else if (running) Sym.CloudSync else Sym.CloudDone, null, tint = ink)
             Text(alert?.title ?: title, color = ink, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
         }
-        if (progress != null) LinearWavyProgressIndicator(progress = { progress }, Modifier.fillMaxWidth())
-        if (current != null) Text(current, color = ink.copy(alpha = 0.8f), style = MaterialTheme.typography.bodySmall, maxLines = 1)
-        Text(alert?.detail ?: detail, color = ink.copy(alpha = 0.8f), style = MaterialTheme.typography.bodyMedium)
+        if (progress != null) Meter(progress, Modifier.fillMaxWidth(), track = c.surface)
+        if (current != null) Text(current, color = ink, style = MaterialTheme.typography.bodySmall, maxLines = 1)
+        Text(alert?.detail ?: detail, color = ink, style = MaterialTheme.typography.bodyMedium)
         if (warning != null) Text(warning, color = ink, style = MaterialTheme.typography.labelLarge)
         content()
     }
@@ -271,7 +267,7 @@ fun BackupScreen(model: PhotosModel, push: Push, back: () -> Unit) {
             onNow = { BackupScheduler.runNow(ctx, settings) },
             onFolders = { pickFolders = true; scope.launch { folders = withContext(Dispatchers.IO) { b.media.folders() } } },
             onDevice = { renaming = it },
-            alert = alertState.alert,
+            alert = alertState.alert, home = if (progress.running && progress.total > 0) progress.done to progress.total else null,
             onFix = { fix -> alertState.fix(fix); settings = b.backupPrefs.settings },
         )
     }
@@ -294,18 +290,29 @@ fun BackupScreen(model: PhotosModel, push: Push, back: () -> Unit) {
     }
 }
 
-/** The backup page: the status pill, then the settings as segmented groups. State comes in, changes go out. */
+/** The backup page: Bill with how many photos are [home] of how many while it runs, else the status card; then the settings as segmented groups. State comes in, changes go out. */
 @Composable
 fun BackupPage(
     model: PhotosModel, settings: BackupSettings, statusTitle: String, statusDetail: String, running: Boolean, progress: Float?, current: String?, warning: String?,
     access: Boolean, goneCount: Int, devices: List<BackupDevice>, push: Push,
     onChange: (BackupSettings) -> Unit, onEnable: (Boolean) -> Unit, onAllow: () -> Unit, onNow: () -> Unit, onFolders: () -> Unit, onDevice: (BackupDevice) -> Unit,
-    alert: BackupAlert? = null, onFix: (BackupFix) -> Unit = {},
+    alert: BackupAlert? = null, onFix: (BackupFix) -> Unit = {}, home: Pair<Int, Int>? = null,
 ) {
     val now = System.currentTimeMillis()
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
         if (alert != null) BackupStatusPill(statusTitle, statusDetail, progress, current, warning, running = running, alert = alert) {
             BackupFixButton(alert, onFix)
+        }
+        else if (settings.enabled && home != null) FloorScene(Bird.Bill, Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp)) {
+            val (done, total) = home
+            val on = LocalContentColor.current
+            Text(java.text.NumberFormat.getIntegerInstance(appLocale).format(done), style = MaterialTheme.typography.displayLarge, color = on)
+            Text(t("android.photos.backup.home", "of {total, plural, one {# photo is home} other {# photos are home}}", mapOf("total" to total)), style = MaterialTheme.typography.titleLarge, color = on, textAlign = TextAlign.Center)
+            if (total <= MaxSteps) PuzzleSteps(done, total, Modifier.padding(vertical = 8.dp))
+            else Meter(done.toFloat() / total, Modifier.padding(vertical = 12.dp).fillMaxWidth(), track = MaterialTheme.colorScheme.surface, color = MaterialTheme.room.ink)
+            if (current != null) Text(current, color = on, style = MaterialTheme.typography.bodySmall, maxLines = 1)
+            if (warning != null) Text(warning, color = on, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
+            InkButton(t("android.photos.backup.pause_hour", "Pause for an hour"), { onChange(settings.copy(pausedUntil = now + 3600_000)) }, icon = Sym.Pause)
         }
         else if (settings.enabled) BackupStatusPill(statusTitle, statusDetail, progress, current, warning, running = running) {
             if (!access) FilledTonalButton(onClick = onAllow) { Text(t("android.photos.backup.allow", "Allow access to photos")) }
@@ -435,14 +442,14 @@ fun FreeUpScreen(model: PhotosModel, back: () -> Unit) {
                     Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         FreeUpOptions.dayChoices.forEach { d ->
                             val on = options.keepDays == d
-                            FilterChip(on, { options = options.copy(keepDays = d); b.backupPrefs.freeUp = options; plan = null }, label = { Text(if (d == 0) t("android.photos.freeup.nothing_recent", "None") else t("android.photos.freeup.days", "{n} days", mapOf("n" to d))) }, leadingIcon = if (on) ({ Icon(Sym.Check, null, Modifier.size(18.dp)) }) else null)
+                            FilterChip(on, { options = options.copy(keepDays = d); b.backupPrefs.freeUp = options; plan = null }, label = { Text(if (d == 0) t("android.photos.freeup.nothing_recent", "None") else t("android.photos.freeup.days", "{n} days", mapOf("n" to d))) })
                         }
                     }
                 }
                 Toggle(t("android.photos.freeup.favorites", "Favorites"), options.keepFavorites, last = true) { options = options.copy(keepFavorites = it); b.backupPrefs.freeUp = options; plan = null }
             }
             Button(onClick = { check() }, enabled = !checking && !deleting, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) { Text(if (checking) t("android.photos.freeup.checking", "Asking your server…") else t("android.photos.freeup.check", "Check what can go")) }
-            if (checking) LinearWavyProgressIndicator(Modifier.fillMaxWidth().padding(top = 16.dp))
+            if (checking) Meter(null, Modifier.fillMaxWidth().padding(top = 16.dp))
             note?.let { Text(it, color = p.onSurfaceVariant, modifier = Modifier.padding(top = 12.dp)) }
             plan?.let { pl ->
                 if (!pl.isEmpty) {

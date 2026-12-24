@@ -3,18 +3,19 @@
 // iPhone app (Photos › Backup); this is the web's view of it (docs/decisions/0006-phone-backup.md).
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Monitor, PencilSimple, Play, Trash } from "../icons";
+import { PencilSimple, Play, Trash } from "../icons";
 import { api } from "../api";
 import { ask } from "../confirm";
 import { bytes, num } from "../format";
 import { t } from "../i18n";
+import { Empty } from "../shell";
 import { ago } from "./ago";
 
 /** Marks where a code-styled value goes in a message (the placeholder is swapped for it after formatting). */
 const MARK = "\u0001";
 const withCode = (msg: string, value: string) => {
   const [a, b = ""] = msg.split(MARK);
-  return <>{a}<code className="set-code">{value}</code>{b}</>;
+  return <>{a}<code>{value}</code>{b}</>;
 };
 
 export interface BackupDevice {
@@ -102,63 +103,71 @@ export function BackupSection() {
     if (n && n !== d.name) await patch(d, { name: n }, t("photos.backup.renamed", "Renamed to {name}; new photos go to its new folder", { name: n }));
   };
 
-  if (error) return <p className="set-empty">{error}</p>;
-  if (!ov) return <p className="set-empty">…</p>;
+  if (error) return <Empty bird="owen-sleep" title={error} />;
+  if (!ov) return <div className="notif-wait" aria-busy />;
   return (
-    <>
+    <div>
       {ov.devices.length === 0 && (
-        <p className="set-empty">{t("photos.backup.none", "No phone backs up here yet. In the OwnWing app on your iPhone, open Photos › Backup and turn on Back up this iPhone. Photos already on your server are recognised and not sent again.")}</p>
+        <Empty bird="bill" title={t("photos.backup.none_title", "No phone backs up here yet")}>
+          <p>{t("photos.backup.none_hint", "In the OwnWing app on your iPhone, open Photos › Backup and turn on Back up this iPhone. Photos already on your server are recognised and not sent again.")}</p>
+        </Empty>
       )}
-      {ov.devices.map((d) => (
-        <div key={d.id} className="set-backup">
-          <div className="set-backup-head">
-            <Monitor size={20} />
-            <div className="set-backup-text">
+      {ov.devices.map((d) => {
+        const left = d.report?.pending ?? 0;
+        const issues = d.report?.issues ?? 0;
+        return (
+          <section key={d.id} className="phone">
+            <div className="phone-head">
               {renaming === d.id ? (
-                <input className="input set-backup-input" autoFocus value={name} aria-label={t("photos.backup.device_name", "Device name")} onChange={(e) => setName(e.target.value)}
+                <input className="field" autoFocus value={name} aria-label={t("photos.backup.device_name", "Device name")} onChange={(e) => setName(e.target.value)}
                   onKeyDown={(e) => { if (e.key === "Enter") saveName(d); if (e.key === "Escape") setRenaming(null); }} onBlur={() => saveName(d)} />
               ) : (
-                <span className="set-backup-name"><bdi>{d.name}</bdi>{d.model && <small> · <bdi>{d.model}</bdi></small>}</span>
+                <h2><bdi>{d.name}</bdi>{d.model && <small> <bdi>{d.model}</bdi></small>}</h2>
               )}
-              <small>{backupState(d)}{d.report?.current && d.report.state === "uploading" ? ` · ${d.report.current}` : ""}{d.report_at ? ` · ${t("photos.backup.heard_from", "heard from {when}", { when: ago(d.report_at) })}` : ""}</small>
+              <span className={`status${d.paused || issues > 0 ? "" : " ok"}`}>
+                {d.paused ? t("photos.backup.pill_paused", "Paused") : issues > 0 ? t("photos.backup.pill_issues", "{count} to look at", { count: issues }) : left ? t("photos.backup.pill_working", "Working") : t("photos.backup.state_up_to_date", "Up to date")}
+              </span>
             </div>
-            <span className={`set-pill${d.paused || (d.report?.issues ?? 0) > 0 ? "" : " ok"}`}>
-              {d.paused ? t("photos.backup.pill_paused", "Paused") : (d.report?.issues ?? 0) > 0 ? t("photos.backup.pill_issues", "{count} to look at", { count: d.report!.issues }) : d.report?.pending ? t("photos.backup.pill_working", "Working") : t("photos.backup.state_up_to_date", "Up to date")}
+            <p className="phone-num figures">{t("photos.backup.backed_up_count", "{count} backed up", { count: num.format(d.backed_up) })}</p>
+            {left > 0 && <div className="meter" aria-hidden><span style={{ width: `${(d.backed_up / (d.backed_up + left)) * 100}%` }} /></div>}
+            <p>{backupState(d)}{d.report?.current && d.report.state === "uploading" ? ` · ${d.report.current}` : ""}{d.report_at ? ` · ${t("photos.backup.heard_from", "heard from {when}", { when: ago(d.report_at) })}` : ""}</p>
+            <p className="phone-facts figures">
+              <span>{bytes(d.bytes)}</span>
+              <span>{t("photos.backup.last", "Last backup: {when}", { when: d.last_backup ? ago(d.last_backup) : t("photos.backup.never", "never") })}</span>
+              {left ? <span>{t("photos.backup.to_go", "{count} to go · {size}", { count: num.format(left), size: bytes(d.report!.pending_bytes) })}</span> : null}
+            </p>
+            <p className="phone-facts">{withCode(ov.sorter_mode === "active" ? t("photos.backup.into_sorted", "Into {folder}, then filed by the sorter.", { folder: MARK }) : t("photos.backup.into_left", "Into {folder}, then left there while the sorter is not filing.", { folder: MARK }), d.folder)}</p>
+            <div className="phone-actions">
+              {d.paused
+                ? <button type="button" className="btn primary" onClick={() => patch(d, { paused: false }, t("photos.backup.resumed", "{name} backs up again", { name: d.name }))}><Play size={18} weight="fill" /> {t("photos.backup.resume", "Resume")}</button>
+                : <button type="button" className="btn" onClick={() => patch(d, { paused: true }, t("photos.backup.paused", "{name} paused", { name: d.name }))}>{t("photos.backup.pause", "Pause")}</button>}
+              <button type="button" className="btn" onClick={() => { setName(d.name); setRenaming(d.id); }}><PencilSimple size={18} /> {t("photos.common.rename", "Rename")}</button>
+              <button type="button" className="btn danger" onClick={() => forget(d)}><Trash size={18} /> {t("photos.backup.forget", "Forget")}</button>
+            </div>
+          </section>
+        );
+      })}
+      <ul className="cells">
+        <li>
+          <div className="row wrap">
+            <span className="text">
+              <span className="strong">{t("photos.backup.space", "Space")}</span>
+              <span className="sub">{ov.storage.quota ? t("photos.backup.space_note_quota", "Backup pauses by itself when the server gets close to full, or when this library''s backup space is used up.") : t("photos.backup.space_note", "Backup pauses by itself when the server gets close to full.")}</span>
             </span>
+            <span className="value figures">{ov.storage.quota ? t("photos.backup.space_value_quota", "{used} backed up · {free} free · {quota} allowed", { used: bytes(ov.storage.used), free: bytes(ov.storage.free), quota: bytes(ov.storage.quota) }) : t("photos.backup.space_value", "{used} backed up · {free} free", { used: bytes(ov.storage.used), free: bytes(ov.storage.free) })}</span>
           </div>
-          <div className="set-backup-stats figures">
-            <span><b>{t("photos.backup.backed_up_count", "{count} backed up", { count: num.format(d.backed_up) })}</b></span>
-            <span><b>{bytes(d.bytes)}</b></span>
-            <span><b>{t("photos.backup.last", "Last backup: {when}", { when: d.last_backup ? ago(d.last_backup) : t("photos.backup.never", "never") })}</b></span>
-            {d.report?.pending ? <span><b>{t("photos.backup.to_go", "{count} to go · {size}", { count: num.format(d.report.pending), size: bytes(d.report.pending_bytes) })}</b></span> : null}
-          </div>
-          <p className="set-backup-where">{withCode(ov.sorter_mode === "active" ? t("photos.backup.into_sorted", "Into {folder}, then filed by the sorter.", { folder: MARK }) : t("photos.backup.into_left", "Into {folder}, then left there while the sorter is not filing.", { folder: MARK }), d.folder)}</p>
-          <div className="set-device-actions">
-            {d.paused
-              ? <button type="button" className="btn ghost set-btn" onClick={() => patch(d, { paused: false }, t("photos.backup.resumed", "{name} backs up again", { name: d.name }))}><Play size={16} /> {t("photos.backup.resume", "Resume")}</button>
-              : <button type="button" className="btn ghost set-btn" onClick={() => patch(d, { paused: true }, t("photos.backup.paused", "{name} paused", { name: d.name }))}>{t("photos.backup.pause", "Pause")}</button>}
-            <button type="button" className="btn ghost set-btn" onClick={() => { setName(d.name); setRenaming(d.id); }}><PencilSimple size={16} /> {t("photos.common.rename", "Rename")}</button>
-            <button type="button" className="btn ghost danger set-btn" onClick={() => forget(d)}><Trash size={16} /> {t("photos.backup.forget", "Forget")}</button>
-          </div>
-        </div>
-      ))}
-      <div className="set-row">
-        <div className="set-row-text">
-          <span className="set-label">{t("photos.backup.space", "Space")}</span>
-          <span className="set-note">{ov.storage.quota ? t("photos.backup.space_note_quota", "Backup pauses by itself when the server gets close to full, or when this library''s backup space is used up.") : t("photos.backup.space_note", "Backup pauses by itself when the server gets close to full.")}</span>
-        </div>
-        <div className="set-control-end">
-          <span className="set-value figures">{ov.storage.quota ? t("photos.backup.space_value_quota", "{used} backed up · {free} free · {quota} allowed", { used: bytes(ov.storage.used), free: bytes(ov.storage.free), quota: bytes(ov.storage.quota) }) : t("photos.backup.space_value", "{used} backed up · {free} free", { used: bytes(ov.storage.used), free: bytes(ov.storage.free) })}</span>
-        </div>
-      </div>
-      {ov.devices.length > 0 && (
-        <div className="set-row">
-          <div className="set-row-text">
-            <span className="set-label">{t("photos.backup.phone_space", "Space on the phone")}</span>
-            <span className="set-note">{t("photos.backup.phone_space_note", "Once photos are here, the phone can let them go: in the OwnWing app, Photos › Backup › Free up space deletes from the iPhone what this library holds, after checking each file with it. They stay here; the phone keeps them in Recently Deleted for 30 days.")}</span>
-          </div>
-        </div>
-      )}
-    </>
+        </li>
+        {ov.devices.length > 0 && (
+          <li>
+            <div className="row">
+              <span className="text">
+                <span className="strong">{t("photos.backup.phone_space", "Space on the phone")}</span>
+                <span className="sub">{t("photos.backup.phone_space_note", "Once photos are here, the phone can let them go: in the OwnWing app, Photos › Backup › Free up space deletes from the iPhone what this library holds, after checking each file with it. They stay here; the phone keeps them in Recently Deleted for 30 days.")}</span>
+              </span>
+            </div>
+          </li>
+        )}
+      </ul>
+    </div>
   );
 }

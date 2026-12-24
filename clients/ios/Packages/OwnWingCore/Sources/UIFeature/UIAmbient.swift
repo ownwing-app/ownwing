@@ -157,7 +157,7 @@ struct UIAmbientChrome: ViewModifier {
         return content
             .background(canvas.ignoresSafeArea())
             .toolbar(.hidden, for: .navigationBar)
-            .toolbar(.hidden, for: .tabBar)
+            .hidesRoomBar()
             .statusBarHidden(true)
             .persistentSystemOverlays(.hidden)
     }
@@ -202,7 +202,7 @@ struct UIAmbientChrome: ViewModifier {
                 .font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(.secondary)
                 .frame(width: 36, height: 36)
-                .background(.regularMaterial, in: Circle())
+                .background(Brand.well, in: Circle())
                 .frame(width: 44, height: 44)
                 .contentShape(Circle())
         }

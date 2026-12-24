@@ -23,19 +23,20 @@ import { AppContext, type AppValue } from "./context.tsx";
 import { ScreenView } from "./screen.tsx";
 import { Modal, frontModal, watchModals } from "./overlays.tsx";
 import { useCompact } from "./compact.ts";
-import { Icon } from "./icons.tsx";
 import { Menu, useMenuState } from "./menu.tsx";
 import { PlacesContext, type PlacesHost } from "./places.tsx";
-import { NotificationsBell, NotificationsPage, NotificationsPlace, useFeed } from "./notifications.tsx";
+import { NotificationsBell, NotificationsPage, useFeed } from "./notifications.tsx";
 import type { Feed } from "../runtime/notifications.ts";
 import { toggleSidebar, useSidebar } from "../runtime/sidebar.ts";
 import "./register.ts";
 import { widthStore } from "../runtime/table.ts";
+import { paintRoom } from "../runtime/room.ts";
+import { Bird } from "./bird.tsx";
 
 export interface AppInfo {
   id: string;
   name: string;
-  /** the extension's colour (`launcher.color`): the accent */
+  /** the extension's colour (`launcher.color`): its room is painted in it */
   color: string;
   /** the app's mark, a path on its own address (default `/icon.svg`) */
   icon?: string;
@@ -119,16 +120,8 @@ export function AdaptiveApp(props: AdaptiveAppProps) {
   }, [code]);
   const rtl = lang.dir === "rtl";
 
-  // accent: the extension's colour
-  useEffect(() => {
-    const r = document.documentElement.style;
-    r.setProperty("--accent", app.color);
-    r.setProperty("--accent-ink", "#fff");
-    return () => {
-      r.removeProperty("--accent");
-      r.removeProperty("--accent-ink");
-    };
-  }, [app.color]);
+  // the room: the page painted in the extension's colour (runtime/room.ts)
+  useLayoutEffect(() => paintRoom(app.color), [app.color]);
 
   const [signedOut, setSignedOut] = useState(false);
   const connectivity = useMemo(() => new Connectivity(), []);
@@ -272,6 +265,7 @@ function ShellIn({ entry, app, person, locale, signedOut, accessory, live, feed 
   }, [placesKey]);
   const claimed = places.on;
   const [placesSlot, setPlacesSlot] = useState<HTMLElement | null>(null);
+  const [addSlot, setAddSlot] = useState<HTMLElement | null>(null);
   const peek = useSidebarPeek(useSidebar() === "open" || !wide);
   // ⌘\ / Ctrl+\ opens and closes the sidebar (not while typing)
   useEffect(() => {
@@ -412,8 +406,8 @@ function ShellIn({ entry, app, person, locale, signedOut, accessory, live, feed 
   const topId = stack[stack.length - 1]?.id;
   const covered = pushes.length > 1;
   const placesHost = useMemo<PlacesHost>(
-    () => ({ slot: wide ? placesSlot : null, claim, covered, toRoot: () => history.go(-(stackRef.current.filter((x) => x.present === "push").length - 1)) }),
-    [wide, placesSlot, claim, covered],
+    () => ({ slot: wide ? placesSlot : null, add: wide && claimed ? addSlot : null, claim, covered, toRoot: () => history.go(-(stackRef.current.filter((x) => x.present === "push").length - 1)) }),
+    [wide, placesSlot, addSlot, claimed, claim, covered],
   );
 
   // the Notifications page (feed: the extension posts them): over the pages, an entry in the browser's history so Back closes it
@@ -432,9 +426,9 @@ function ShellIn({ entry, app, person, locale, signedOut, accessory, live, feed 
     if (history.state?.owNotes === 1) history.back();
     else setNotesOpen(false);
   }, []);
-  // choosing one of the app's places closes it
+  // choosing one of the app's places, or its New button, closes it
   const onSideClick = useCallback((e: React.MouseEvent) => {
-    if (e.target instanceof Element && e.target.closest('[role="tab"]')) closeNotes();
+    if (e.target instanceof Element && e.target.closest('[role="tab"], .ow-new')) closeNotes();
   }, [closeNotes]);
 
   if (signedOut) return <SignedOut app={app} />;
@@ -443,9 +437,9 @@ function ShellIn({ entry, app, person, locale, signedOut, accessory, live, feed 
   return (
     <div className={`ow-shell${sideShown ? " has-side" : ""}${notes ? " is-notes" : ""}`}>
       <div className="ow-top">
-        <div className="ow-brand-pill">
+        <div className="ow-brand-bar">
           <a className="ow-brand" href="/" aria-label={t("ui.home", "{app}, home", { app: app.name })}>
-            <img src={app.icon ?? "/icon.svg"} alt="" width={30} height={30} onError={(e) => ((e.currentTarget as HTMLImageElement).style.visibility = "hidden")} />
+            <img src={app.icon ?? "/icon.svg"} alt="" width={46} height={46} onError={(e) => ((e.currentTarget as HTMLImageElement).style.visibility = "hidden")} />
             <span>{app.name}</span>
           </a>
           {sideShown ? <SideToggle /> : null}
@@ -453,15 +447,13 @@ function ShellIn({ entry, app, person, locale, signedOut, accessory, live, feed 
         <div className="ow-top-gap" />
         <div className="ow-search-slot" ref={setSearchSlot} />
         <div className="ow-accessory-slot is-top" ref={setTopSlot} />
-        {feed && !sideShown ? <NotificationsBell feed={feed} on={notes} onOpen={notes ? closeNotes : openNotes} /> : null}
+        {feed ? <NotificationsBell feed={feed} on={notes} onOpen={notes ? closeNotes : openNotes} /> : null}
         {person && !sideShown ? <Avatar person={person} settings={places.settings} /> : null}
       </div>
       {wide ? (
         <aside className="ow-side" id="sidebar" ref={peek.ref} data-peek={peek.on || undefined} hidden={!sideShown}>
-          <nav className="ow-side-nav" aria-label={t("ui.places", "Places")} onClick={feed ? onSideClick : undefined}>
-            <div className="ow-side-places" ref={setPlacesSlot} />
-            {feed && sideShown ? <NotificationsPlace feed={feed} on={notes} onOpen={openNotes} /> : null}
-          </nav>
+          <div className="ow-side-add" ref={setAddSlot} onClick={feed ? onSideClick : undefined} />
+          <nav className="ow-side-nav" aria-label={t("ui.places", "Places")} onClick={feed ? onSideClick : undefined} ref={setPlacesSlot} />
           {person && sideShown ? (
             <div className="ow-side-foot">
               <Avatar person={person} settings={places.settings} pill />
@@ -476,7 +468,7 @@ function ShellIn({ entry, app, person, locale, signedOut, accessory, live, feed 
         ))}
         {notes ? (
           <div className="ow-entry">
-            <NotificationsPage feed={feed!} app={app} confirm={hostFor(stack[stack.length - 1] ?? { id: "", path: entry, present: "push", depth: 0, rev: 0 }).confirm} onBack={sideShown ? undefined : closeNotes} />
+            <NotificationsPage feed={feed!} app={app} confirm={hostFor(stack[stack.length - 1] ?? { id: "", path: entry, present: "push", depth: 0, rev: 0 }).confirm} onBack={closeNotes} />
           </div>
         ) : null}
       </div>
@@ -602,7 +594,7 @@ function EntryView(p: {
         <div className="ow-center" role="status" aria-label={t("ui.loading", "Loading")}><span className="ow-spinner" /></div>
       ) : state.s === "error" ? (
         <div className="ow-center">
-          <Icon name="error" size={40} style={{ color: "var(--ink-3)" }} />
+          <Bird name="think" />
           <p className="ow-center-msg">{state.message}</p>
           <button type="button" className="ow-btn is-secondary" onClick={() => setAttempt((n) => n + 1)}>{t("ui.retry", "Try again")}</button>
           {p.mode === "sheet" ? <button type="button" className="ow-btn is-plain" onClick={() => host.back()}>{t("ui.close", "Close")}</button> : null}
@@ -623,14 +615,17 @@ function EntryView(p: {
 
 function SignedOut({ app }: { app: AppInfo }) {
   return (
-    <div className="ow-signedout">
-      <div className="ow-card-big">
-        <img src={app.icon ?? "/icon.svg"} alt="" width={56} height={56} />
+    <main className="ow-quiet">
+      <div className="ow-quiet-sky">
+        <img className="ow-quiet-mark" src={app.icon ?? "/icon.svg"} alt="" width={52} height={52} />
+        <Bird name="sleep" />
+      </div>
+      <div className="ow-quiet-column">
         <h1>{t("ui.signedOut.title", "You're signed out")}</h1>
         <p>{t("ui.signedOut.body", "Sign in with OwnWing to open {app}.", { app: app.name })}</p>
-        <a className="ow-btn is-primary" href={`/auth/login?next=${encodeURIComponent(location.pathname + location.search)}`}>{t("ui.signIn", "Sign in")}</a>
+        <a className="ow-quiet-btn" href={`/auth/login?next=${encodeURIComponent(location.pathname + location.search)}`}>{t("ui.signIn", "Sign in")}</a>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -704,7 +699,7 @@ function Avatar({ person, settings, pill = false }: { person: PersonInfo; settin
   );
 }
 
-/** The brand pill's sidebar toggle: its icon says what it will do (collapse, or expand). */
+/** The sidebar's toggle, beside the app's name: its icon says what it will do (collapse, or expand). */
 function SideToggle() {
   const open = useSidebar() === "open";
   const label = open ? t("ui.sidebar.hide", "Hide the sidebar") : t("ui.sidebar.show", "Show the sidebar");

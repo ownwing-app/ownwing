@@ -95,7 +95,7 @@ struct UITimerRingView<Digits: View>: View {
     var body: some View {
         let width = CGFloat(UITimerRing.strokeWidth(ctx.eval(ring["width"]).number))
         let fixed = ctx.size(block, "width").points ?? ctx.size(block, "height").points
-        let track = ctx.color(ring["track"]) ?? UIStyle.color("surface3", accent: ctx.accent) ?? Color(.secondarySystemFill)
+        let track = ctx.color(ring["track"]) ?? UIStyle.color("surface3", accent: ctx.accent) ?? Palette.card2
         let fill = ctx.fill(ring["color"]) ?? .color("accent")
         let shape = ZStack {
             Circle().inset(by: width / 2).stroke(track, lineWidth: width)

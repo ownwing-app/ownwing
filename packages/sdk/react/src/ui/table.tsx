@@ -425,7 +425,7 @@ function CompactList({ m }: { m: Model }) {
       {shown.length === 0 && isMap(block.empty as Json) ? <Slot block={block.empty as Block} /> : null}
       {shown.length ? (
         <div className="ow-group">
-          <div className="ow-card" role="list">
+          <div className="ow-rows" role="list">
             {shown.map((row) => {
               const on = selected.has(row.key);
               const event = { key: row.key, item: row.item, index: row.index };
@@ -447,7 +447,7 @@ function CompactList({ m }: { m: Model }) {
       ) : null}
       {f ? (
         <div className="ow-group">
-          <div className="ow-card">
+          <div className="ow-rows">
             {columns.map((c, i) => (f[i] ? <div className="ow-cell" key={c.id}><div className="ow-row"><div className="ow-row-main"><div className="ow-row-title">{c.title}</div></div><span className="ow-row-value" dir="auto">{f[i]}</span></div></div> : null))}
           </div>
         </div>

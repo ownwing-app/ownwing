@@ -1,7 +1,7 @@
 /** Appearance: follow the system, or always light or dark (kept in this
  * browser). Applied before the first render, so the page never flashes the other theme. */
 export type Theme = "system" | "light" | "dark";
-const KEY = "hid-theme";
+const KEY = "ownwing-theme";
 
 export function getTheme(): Theme {
   try {

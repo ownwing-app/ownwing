@@ -1,23 +1,15 @@
 package app.ownwing.photos.ui
 
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.material3.FilledTonalButton
-import app.ownwing.ui.EmptyState
-import app.ownwing.ui.LoadingState
-import app.ownwing.ui.OwnWingGroup
-import app.ownwing.ui.OwnWingRow
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -27,21 +19,16 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.ToggleButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -55,9 +42,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import app.ownwing.app.sentence
 import app.ownwing.core.t
 import app.ownwing.photos.BackupText
@@ -72,6 +57,21 @@ import app.ownwing.photos.setSorterMode
 import app.ownwing.photos.sorter
 import app.ownwing.photos.sorterPlan
 import app.ownwing.photos.sorterReview
+import app.ownwing.ui.AlertDialog
+import app.ownwing.ui.BarButton
+import app.ownwing.ui.Bird
+import app.ownwing.ui.Button
+import app.ownwing.ui.DropdownMenu
+import app.ownwing.ui.EmptyState
+import app.ownwing.ui.FilterChip
+import app.ownwing.ui.LoadingState
+import app.ownwing.ui.Meter
+import app.ownwing.ui.OwnWingGroup
+import app.ownwing.ui.OwnWingRow
+import app.ownwing.ui.OwnWingSegmented
+import app.ownwing.ui.RoomPage
+import app.ownwing.ui.Space
+import app.ownwing.ui.roomToggleColors
 import app.ownwing.ui.symbols.Sym
 
 private const val DESK_FILE = "photos-ui"
@@ -133,7 +133,7 @@ fun DeskContent(
     val p = MaterialTheme.colorScheme
     var folder by remember { mutableStateOf("To review") }
     var tidy by remember { mutableStateOf<Pair<String, List<SorterPlanItem>>?>(null) }
-        LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(14.dp), contentPadding = PaddingValues(top = 4.dp, bottom = 96.dp)) {
+        LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(14.dp), contentPadding = PaddingValues(top = 16.dp, bottom = 96.dp)) {
             item { Text(t("android.photos.desk.note", "New phone uploads arrive in Camera Uploads; the sorter files them into Camera, Screenshots, Memes & graphics, Documents & receipts or Photos without camera info, by date. What it cannot tell waits below."), color = p.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(horizontal = 16.dp)) }
             val s = status
             if (s == null) {
@@ -234,19 +234,9 @@ private fun SorterCard(s: SorterStatus, setMode: (String) -> Unit) {
     DeskCard(t("android.photos.inbox_sorter", "Inbox sorter")) {
         val modes = listOf("active" to t("android.photos.files_uploads", "Files uploads"), "shadow" to t("android.photos.shadow", "Shadow"), "off" to t("android.photos.gate.paused", "Paused"))
         val big = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.3f
-        val colors = androidx.compose.material3.ToggleButtonDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest)
-        // a connected group in a row; at a large font each choice gets its own line
-        @Composable fun mode(i: Int, k: String, label: String, mod: Modifier) {
-            val shapes = when (i) {
-                0 -> androidx.compose.material3.ButtonGroupDefaults.connectedLeadingButtonShapes()
-                modes.lastIndex -> androidx.compose.material3.ButtonGroupDefaults.connectedTrailingButtonShapes()
-                else -> androidx.compose.material3.ButtonGroupDefaults.connectedMiddleButtonShapes()
-            }
-            if (big) androidx.compose.material3.ToggleButton(checked = s.mode == k, onCheckedChange = { setMode(k) }, modifier = mod, colors = colors) { Text(label, maxLines = 1, style = MaterialTheme.typography.labelLarge) }
-            else androidx.compose.material3.ToggleButton(checked = s.mode == k, onCheckedChange = { setMode(k) }, modifier = mod, shapes = shapes, colors = colors) { Text(label, maxLines = 1, style = MaterialTheme.typography.labelLarge) }
-        }
-        if (big) Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) { modes.forEachIndexed { i, (k, label) -> mode(i, k, label, Modifier.fillMaxWidth()) } }
-        else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(androidx.compose.material3.ButtonGroupDefaults.ConnectedSpaceBetween)) { modes.forEachIndexed { i, (k, label) -> mode(i, k, label, Modifier.weight(1f)) } }
+        // side by side; at a large font each choice gets its own line
+        if (big) modes.forEach { (k, label) -> ToggleButton(s.mode == k, { setMode(k) }, Modifier.fillMaxWidth(), colors = roomToggleColors()) { Text(label, maxLines = 1, style = MaterialTheme.typography.labelLarge) } }
+        else OwnWingSegmented(modes, { s.mode == it }, setMode, padding = Space.sm)
         Note(sorterNote(s.mode, desk = true))
         s.learned?.accuracy?.let { acc ->
             val l = s.learned!!
@@ -337,19 +327,18 @@ fun ReviewScreen(model: PhotosModel, start: Long?, prefill: Boolean, back: () ->
         }
     }
 
-    Column(Modifier.fillMaxSize()) {
-        PhotosBar(if (items.isEmpty()) t("android.photos.review", "Review") else t("android.photos.n_of_m", "{n} of {total}", mapOf("n" to minOf(index + 1, items.size), "total" to items.size)), { close() }, actions = {
-            TextButton(onClick = { confirming = true }, enabled = labels.isNotEmpty() && !applying) { Text(t("android.photos.apply_n", "Apply {n}", mapOf("n" to labels.size))) }
-        })
-        Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            androidx.compose.material3.FilterChip(tab == 0, { tab = 0 }, label = { Text(t("android.photos.photo", "Photo")) }, leadingIcon = if (tab == 0) ({ Icon(Sym.Check, null, Modifier.size(18.dp)) }) else null)
-            androidx.compose.material3.FilterChip(tab == 1, { tab = 1 }, label = { Text(t("android.photos.history_n", "History · {n}", mapOf("n" to labels.size))) }, leadingIcon = if (tab == 1) ({ Icon(Sym.Check, null, Modifier.size(18.dp)) }) else null)
+    RoomPage({ PhotosBar(if (items.isEmpty()) t("android.photos.review", "Review") else t("android.photos.n_of_m", "{n} of {total}", mapOf("n" to minOf(index + 1, items.size), "total" to items.size)), { close() }, actions = {
+            BarButton(t("android.photos.apply_n", "Apply {n}", mapOf("n" to labels.size)), { confirming = true }, enabled = labels.isNotEmpty() && !applying, strong = true)
+        }) }) {
+        Row(Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilterChip(tab == 0, { tab = 0 }, label = { Text(t("android.photos.photo", "Photo")) })
+            FilterChip(tab == 1, { tab = 1 }, label = { Text(t("android.photos.history_n", "History · {n}", mapOf("n" to labels.size))) })
         }
         Box(Modifier.weight(1f)) {
             if (tab == 1) HistoryList(model, items, labels, { id -> items.indexOfFirst { it.id.toString() == id }.takeIf { it >= 0 }?.let { index = it; tab = 0 } }) { id -> setLabels(labels - id) }
             else if (current != null) Deck(model, review!!, current, labels, ::label, ::prev, ::next, history.isNotEmpty(), { setLabels(labels - items.getOrNull(history.lastOrNull() ?: -1)?.id.toString()); prev() })
             else if (error != null) Text(error!!, color = p.error, modifier = Modifier.padding(16.dp))
-            else if (review != null) EmptyState(Sym.MoveToInbox, if (labels.isEmpty()) t("android.photos.nothing_in_to_review", "Nothing waiting in To review.") else t("android.photos.last_one", "That was the last one. Apply your labels when you're ready."), modifier = Modifier.fillMaxSize())
+            else if (review != null) EmptyState(if (labels.isEmpty()) t("android.photos.nothing_in_to_review", "Nothing waiting in To review.") else t("android.photos.last_one", "That was the last one. Apply your labels when you're ready."), modifier = Modifier.fillMaxSize(), bird = Bird.Cheer)
             else LoadingState(Modifier.fillMaxSize())
         }
     }
@@ -386,7 +375,7 @@ private fun Deck(
                 val v = it.scores?.getOrNull(i) ?: 0.0
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(n, color = p.onSurface, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.width(92.dp), maxLines = 1)
-                    androidx.compose.material3.LinearWavyProgressIndicator(progress = { v.toFloat().coerceIn(0f, 1f) }, Modifier.weight(1f), color = p.primary, trackColor = p.surfaceContainerHighest)
+                    Meter(v.toFloat().coerceIn(0f, 1f), Modifier.weight(1f), track = p.surfaceContainerHighest)
                     Text("${Math.round(v * 100)}%", color = p.onSurfaceVariant, style = MaterialTheme.typography.labelMedium, modifier = Modifier.width(44.dp))
                 }
             }
@@ -399,7 +388,7 @@ private fun Deck(
                     val suggested = it.suggest == c.key && !on
                     androidx.compose.material3.ToggleButton(
                         checked = on, onCheckedChange = { _ -> label(it, c.key) }, modifier = Modifier.weight(1f),
-                        colors = if (suggested) androidx.compose.material3.ToggleButtonDefaults.colors(containerColor = p.primaryContainer, contentColor = p.onPrimaryContainer) else androidx.compose.material3.ToggleButtonDefaults.colors(containerColor = p.surfaceContainerHigh),
+                        colors = if (suggested) androidx.compose.material3.ToggleButtonDefaults.colors(containerColor = p.primaryContainer, contentColor = p.onPrimaryContainer) else roomToggleColors(),
                     ) {
                         if (on) Icon(Sym.Check, null, Modifier.size(18.dp).padding(end = 0.dp))
                         Text(c.label, maxLines = 1, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(start = if (on) 6.dp else 0.dp))
@@ -421,7 +410,7 @@ private fun Deck(
 @Composable
 private fun HistoryList(model: PhotosModel, items: List<SorterReview.Item>, labels: Map<String, String>, open: (String) -> Unit, remove: (String) -> Unit) {
     val p = MaterialTheme.colorScheme
-    if (labels.isEmpty()) { EmptyState(Sym.MoveToInbox, t("android.photos.no_labels_yet", "No labels yet. Pick a folder for a photo and it shows up here."), modifier = Modifier.fillMaxSize()); return }
+    if (labels.isEmpty()) { EmptyState(t("android.photos.no_labels_yet", "No labels yet. Pick a folder for a photo and it shows up here."), modifier = Modifier.fillMaxSize()); return }
     val byId = items.associateBy { it.id.toString() }
     LazyColumn(Modifier.fillMaxSize()) {
         items(labels.entries.sortedBy { it.key.toLongOrNull() ?: 0 }, key = { it.key }) { (id, cat) ->

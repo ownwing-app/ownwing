@@ -15,7 +15,6 @@ import { Protocol } from "pmtiles";
 import { layers, namedFlavor } from "@protomaps/basemaps";
 import { api, thumbUrl } from "../api";
 import { navigate } from "../router";
-import { useStuck } from "../shell";
 import { num } from "../format";
 import { t, tr } from "../i18n";
 import { X } from "../icons";
@@ -199,7 +198,6 @@ function MapScrim() {
 /** The photos of one place, in a sheet that rises from the bottom over the map. */
 function PlaceSheet({ area }: { area: Area }) {
   const ref = useRef<HTMLDivElement>(null);
-  const head = useStuck<HTMLDivElement>();
   const going = useRef(false);
   const close = useCallback(() => {
     if (going.current) return;
@@ -212,7 +210,7 @@ function PlaceSheet({ area }: { area: Area }) {
   useEffect(() => {
     leave = close;
     const on = (e: KeyboardEvent) => {
-      if (e.key !== "Escape" || document.querySelector(".viewer, .sheet, .menu-pop, .confirm")) return;
+      if (e.key !== "Escape" || document.querySelector(".viewer, .sheet, .menu")) return;
       close();
     };
     window.addEventListener("keydown", on);
@@ -230,9 +228,9 @@ function PlaceSheet({ area }: { area: Area }) {
         query={`view=bbox&s=${area.s}&n=${area.n}&w=${area.w}&e=${area.e}`}
         head={
           <>
-            <div className="ps-head" ref={head}>
+            <div className="ps-head">
               <h1 dir="auto">{area.title}</h1>
-              <button type="button" className="icon-btn ps-close" onClick={close} aria-label={t("photos.map.close", "Close and go back to the map")} title={t("photos.map.back_esc", "Back to the map (Esc)")}><X size={20} /></button>
+              <button type="button" className="icon-btn" onClick={close} aria-label={t("photos.map.close", "Close and go back to the map")} title={t("photos.map.back_esc", "Back to the map (Esc)")}><X size={20} /></button>
             </div>
             <p className="ps-note">{t("photos.map.note", "Taken within this spot on the map.")}</p>
           </>

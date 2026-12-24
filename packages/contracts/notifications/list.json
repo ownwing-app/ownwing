@@ -62,21 +62,21 @@
         "app": "photos",
         "name": "Photos",
         "url": "https://photos.example.com",
-        "color": "#F4CE23",
+        "color": "#FF7FA8",
         "unread": 1
       },
       {
         "app": "files",
         "name": "Files",
         "url": "https://files.example.com",
-        "color": "#5B6CFF",
+        "color": "#36A9FF",
         "unread": 1
       },
       {
         "app": "reminders",
         "name": "Reminders",
         "url": "https://reminders.example.com",
-        "color": "#008474",
+        "color": "#2DBE8D",
         "unread": 1
       }
     ],

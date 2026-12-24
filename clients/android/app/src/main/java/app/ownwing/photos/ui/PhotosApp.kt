@@ -6,21 +6,15 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.only
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationRail
-import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -58,9 +52,14 @@ import app.ownwing.photos.TimelineQuery
 import app.ownwing.ui.ErrorBanner
 import app.ownwing.ui.LoadingState
 import app.ownwing.ui.OwnWingNavigationBar
+import app.ownwing.ui.OwnWingNavigationItem
+import app.ownwing.ui.OwnWingNavigationRail
+import app.ownwing.ui.OwnWingRailItem
 import app.ownwing.ui.OwnWingSnackbar
 import app.ownwing.ui.OwnWingSnackbarHost
 import app.ownwing.ui.PushedTopBar
+import app.ownwing.ui.RoomPage
+import app.ownwing.ui.RoomRow
 import app.ownwing.ui.rememberOwnWingSnackbar
 import app.ownwing.ui.symbols.Sym
 import kotlinx.coroutines.CoroutineScope
@@ -219,13 +218,11 @@ fun PhotosApp(app: AppModel, nav: Nav) {
 
     CompositionLocalProvider(LocalPhotosPush provides ::push, LocalOpenOrigin provides origin) {
         Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
-            Row(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))) {
-                if (showTabs && rail) PhotosRail(tab) { tab = it }
+            val screen: @Composable RowScope.() -> Unit = {
                 Column(Modifier.weight(1f)) {
                     Box(Modifier.weight(1f).then(if (showTabs && !rail) Modifier else Modifier.windowInsetsPadding(WindowInsets.navigationBars))) {
                         if (!connected) {
-                            Column(Modifier.fillMaxSize()) {
-                                PushedTopBar(t("android.photos.title", "Photos"), nav.pop)
+                            RoomPage({ PushedTopBar(t("android.photos.title", "Photos"), nav.pop) }) {
                                 val err = app.connectErrors[ModuleID.PHOTOS]
                                 Column(Modifier.padding(16.dp)) {
                                     if (err != null) ErrorBanner(err) else LoadingState()
@@ -263,6 +260,7 @@ fun PhotosApp(app: AppModel, nav: Nav) {
                     if (showTabs && !rail) PhotosNavigationBar(tab) { tab = it }
                 }
             }
+            if (showTabs && rail) RoomRow { PhotosRail(tab) { tab = it }; screen() } else Row(Modifier.fillMaxSize(), content = screen)
             viewer?.let { v -> Viewer(model, v, onClose = ::closeViewer, push = { viewer = null; push(it) }) }
         }
     }
@@ -271,7 +269,7 @@ fun PhotosApp(app: AppModel, nav: Nav) {
 @Composable
 fun PhotosNavigationBar(current: PhotosTab, select: (PhotosTab) -> Unit) {
     OwnWingNavigationBar {
-        for (s in tabSpecs()) NavigationBarItem(
+        for (s in tabSpecs()) OwnWingNavigationItem(
             selected = s.tab == current, onClick = { select(s.tab) },
             icon = { Icon(if (s.tab == current) s.filled else s.outlined, null) }, label = { Text(s.label, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
             modifier = Modifier.testTag("photos.tab.${s.tab.name.lowercase()}"),
@@ -281,9 +279,9 @@ fun PhotosNavigationBar(current: PhotosTab, select: (PhotosTab) -> Unit) {
 
 @Composable
 fun PhotosRail(current: PhotosTab, select: (PhotosTab) -> Unit) {
-    NavigationRail {
+    OwnWingNavigationRail {
         Column(Modifier.fillMaxHeight(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-            for (s in tabSpecs()) NavigationRailItem(
+            for (s in tabSpecs()) OwnWingRailItem(
                 selected = s.tab == current, onClick = { select(s.tab) },
                 icon = { Icon(if (s.tab == current) s.filled else s.outlined, null) }, label = { Text(s.label) },
                 modifier = Modifier.testTag("photos.tab.${s.tab.name.lowercase()}"),

@@ -6,8 +6,8 @@ import androidx.activity.compose.LocalActivityResultRegistryOwner
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,75 +15,45 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.ui.layout.onSizeChanged
-import app.ownwing.adaptive.LayoutMath
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.border
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.AssistChip
-import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.FilledIconButton
-import androidx.compose.material3.FilledTonalIconButton
-import androidx.compose.material3.LinearWavyProgressIndicator
-import androidx.compose.material3.LoadingIndicator
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.TimePickerDialog
-import androidx.compose.material3.ToggleButton
-import androidx.compose.material3.SwitchDefaults
-import androidx.compose.material3.ListItemDefaults
-import app.ownwing.ui.EmptyState
-import app.ownwing.ui.OwnWingSwitch
-import app.ownwing.ui.symbols.Sym
-import app.ownwing.ui.OwnWingGroup
-import app.ownwing.ui.OwnWingNavigationBar
-import app.ownwing.ui.OwnWingTile
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDialog
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.LoadingIndicator
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Slider
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TimePicker
+import androidx.compose.material3.TimePickerDialog
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.rememberTimePickerState
@@ -97,20 +67,43 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import app.ownwing.adaptive.FieldRules
+import app.ownwing.adaptive.LayoutMath
 import app.ownwing.adaptive.doc.Block
 import app.ownwing.adaptive.expr.CldrHolder
 import app.ownwing.adaptive.expr.Dates
 import app.ownwing.adaptive.expr.Values
 import app.ownwing.adaptive.model.StateStore
 import app.ownwing.core.t
+import app.ownwing.ui.SWATCHES
+import app.ownwing.ui.AlertDialog
+import app.ownwing.ui.AssistChip
+import app.ownwing.ui.Bird
+import app.ownwing.ui.Button
+import app.ownwing.ui.DropdownMenu
+import app.ownwing.ui.EmptyState
+import app.ownwing.ui.Meter
+import app.ownwing.ui.OwnWingGroup
+import app.ownwing.ui.OwnWingNavigationBar
+import app.ownwing.ui.OwnWingNavigationItem
+import app.ownwing.ui.OwnWingNavigationRail
+import app.ownwing.ui.OwnWingRailItem
+import app.ownwing.ui.OwnWingSegmented
+import app.ownwing.ui.OwnWingSwitch
+import app.ownwing.ui.OwnWingTile
+import app.ownwing.ui.paintButtonColors
+import app.ownwing.ui.symbols.Sym
 import kotlinx.coroutines.launch
 
 /** A form's values (`form.<name>`) and how each field checks itself (README § 4.3, Validation). */
@@ -153,11 +146,9 @@ fun FormBlock(b: Block, ctx: Ctx) {
             val role = c.v(submit["role"]) as? String
             Button(
                 onClick = { if (form.validate()) c.run(submit["action"]) },
-                modifier = Modifier.fillMaxWidth().heightIn(min = ButtonDefaults.MediumContainerHeight),
-                shapes = ButtonDefaults.shapes(),
-                contentPadding = ButtonDefaults.contentPaddingFor(ButtonDefaults.MediumContainerHeight),
-                colors = if (role == "destructive") ButtonDefaults.buttonColors(containerColor = palette().error) else (c.host.accent ?: palette().primary).let { a -> ButtonDefaults.buttonColors(containerColor = a, contentColor = inkOnAccent(a)) },
-            ) { Text(label, style = MaterialTheme.typography.titleMedium) }
+                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                colors = if (role == "destructive") ButtonDefaults.buttonColors(containerColor = palette().error, contentColor = palette().onError) else paintButtonColors(),
+            ) { Text(label) }
         }
     }
 }
@@ -279,7 +270,6 @@ fun FieldBlock(b: Block, ctx: Ctx) {
                 enabled = !disabled,
                 keyboardOptions = KeyboardOptions(keyboardType = when (kind) { "email" -> KeyboardType.Email; "url" -> KeyboardType.Uri; "phone" -> KeyboardType.Phone; "number" -> KeyboardType.Decimal; else -> KeyboardType.Text }),
                 modifier = Modifier.fillMaxWidth().trackTextFocus(ctx.host),
-                shape = MaterialTheme.shapes.large,
             )
         }
         "secret" -> Wrap { SecretField(label, (value as? String) ?: "", placeholder, err, !disabled, ctx.str(b, "autocomplete") ?: "new-password", ctx.host, { write(it, true); touched = true }) { write("", false) } }
@@ -340,7 +330,7 @@ private fun PickerField(b: Block, ctx: Ctx, label: String, value: Any?, err: Str
     when (style) {
         "segmented" -> Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
             Text(label, color = p.onSurface, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(bottom = 8.dp))
-            SegmentedRow(opts.map { it.first to it.second }, value, accent, onPick)
+            SegmentedRow(opts.map { it.first to it.second }, value, onPick)
         }
         "inline", "wheel" -> Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
             Text(label, color = p.onSurfaceVariant, style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
@@ -355,7 +345,7 @@ private fun PickerField(b: Block, ctx: Ctx, label: String, value: Any?, err: Str
                 ExposedDropdownMenuBox(expanded = open, onExpandedChange = { open = it }) {
                     OutlinedTextField(
                         value = current?.second ?: "", onValueChange = {}, readOnly = true, singleLine = true,
-                        label = { Text(label) }, isError = err != null, shape = MaterialTheme.shapes.large,
+                        label = { Text(label) }, isError = err != null,
                         trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = open) },
                         modifier = Modifier.fillMaxWidth().menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
                     )
@@ -372,27 +362,10 @@ private fun PickerField(b: Block, ctx: Ctx, label: String, value: Any?, err: Str
     }
 }
 
-/** A connected button group of toggle buttons (M3 Expressive's answer to the iOS segmented control); the chosen one is filled. */
-@OptIn(ExperimentalMaterial3Api::class)
+/** The segmented control ([OwnWingSegmented]) on a document's options. */
 @Composable
-fun SegmentedRow(options: List<Pair<Any?, String>>, value: Any?, accent: Color, onPick: (Any?) -> Unit, modifier: Modifier = Modifier.fillMaxWidth()) {
-    val p = palette()
-    Row(modifier, horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
-        options.forEachIndexed { i, o ->
-            val on = Values.equal(o.first, value)
-            ToggleButton(
-                checked = on, onCheckedChange = { onPick(o.first) },
-                modifier = Modifier.weight(1f).semantics { role = androidx.compose.ui.semantics.Role.RadioButton },
-                shapes = when (i) {
-                    0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
-                    options.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
-                    else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
-                },
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 4.dp),
-            ) { Text(o.second, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, style = MaterialTheme.typography.labelLarge) }
-        }
-    }
-}
+fun SegmentedRow(options: List<Pair<Any?, String>>, value: Any?, onPick: (Any?) -> Unit, modifier: Modifier = Modifier.fillMaxWidth()) =
+    OwnWingSegmented(options, { Values.equal(it, value) }, onPick, modifier, padding = 4.dp)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -435,10 +408,8 @@ private fun DateField(kind: String, label: String, value: String?, err: String?,
 
 @Composable
 private fun Chip(icon: String, text: String, onClick: () -> Unit) {
-    AssistChip(onClick = onClick, label = { Text(text, maxLines = 1) }, leadingIcon = { Icon(AdaptiveIcons.of(icon), null, Modifier.size(18.dp)) }, shape = androidx.compose.foundation.shape.CircleShape)
+    AssistChip(onClick = onClick, label = { Text(text, maxLines = 1) }, leadingIcon = { Icon(AdaptiveIcons.of(icon), null, Modifier.size(18.dp)) })
 }
-
-private val SWATCHES = listOf("#FF3B30", "#FF9500", "#FFCC00", "#34C759", "#00C7BE", "#32ADE6", "#007AFF", "#5856D6", "#AF52DE", "#FF2D55", "#A2845E", "#8E8E93")
 
 @Composable
 private fun ColorField(label: String, value: String?, ctx: Ctx, onPick: (String) -> Unit) {
@@ -520,7 +491,7 @@ fun ButtonBlock(b: Block, ctx: Ctx) {
     val content: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {
         if (running) LoadingIndicator(Modifier.size(iconSize + 4.dp), color = LocalContentColor.current)
         else if (icon != null) Icon(AdaptiveIcons.of(icon), null, Modifier.size(iconSize))
-        if (!iconOnly) { if (icon != null || running) Spacer(Modifier.width(size.gap.dp)); Text(label, style = if (small) MaterialTheme.typography.labelLarge else MaterialTheme.typography.titleMedium, maxLines = 1, softWrap = false) }
+        if (!iconOnly) { if (icon != null || running) Spacer(Modifier.width(size.gap.dp)); Text(label, style = if (small) MaterialTheme.typography.labelLarge else MaterialTheme.typography.titleSmall, maxLines = 1, softWrap = false) }
     }
     if (iconOnly) {
         val tint = if (style == "destructive") p.error else p.primary
@@ -602,7 +573,7 @@ fun SegmentedBlock(b: Block, ctx: Ctx) {
     val bind = ctx.str(b, "bind") ?: return
     val opts = optionsOf(ctx, b)
     val v = readPath(ctx.model.state, bind) ?: opts.firstOrNull()?.first
-    SegmentedRow(opts.map { it.first to it.second }, v, ctx.host.accent ?: p.primary, { x -> ctx.model.state.set(bind, x); b["onChange"]?.let { ctx.run(it, mapOf("event" to mapOf("value" to x))) } })
+    SegmentedRow(opts.map { it.first to it.second }, v, { x -> ctx.model.state.set(bind, x); b["onChange"]?.let { ctx.run(it, mapOf("event" to mapOf("value" to x))) } })
 }
 
 @Composable
@@ -614,8 +585,8 @@ fun ProgressBlock(b: Block, ctx: Ctx) {
     val accent = ctx.host.accent ?: p.primary
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (bar) {
-            if (value != null) LinearWavyProgressIndicator(progress = { value.toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth(), color = accent)
-            else LinearWavyProgressIndicator(modifier = Modifier.fillMaxWidth(), color = accent)
+            if (value != null) Meter(value.toFloat().coerceIn(0f, 1f), Modifier.fillMaxWidth(), color = accent)
+            else Meter(null, modifier = Modifier.fillMaxWidth(), color = accent)
         } else {
             if (value != null) LoadingIndicator(progress = { value.toFloat().coerceIn(0f, 1f) }, color = accent) else LoadingIndicator(color = accent)
         }
@@ -623,12 +594,23 @@ fun ProgressBlock(b: Block, ctx: Ctx) {
     }
 }
 
+/** The bird for a document's `empty`, from what its icon says. */
+private fun birdFor(icon: String?): Bird = when (icon) {
+    "search" -> Bird.Think
+    "check", "checkCircle", "checkmark" -> Bird.Cheer
+    "warning" -> Bird.Sleep
+    "lock", "key" -> Bird.Luna
+    "person", "people", "group", "share" -> Bird.Nest
+    "upload", "download" -> Bird.Bill
+    else -> Bird.Owen
+}
+
 @Composable
 fun EmptyBlock(b: Block, ctx: Ctx) {
     val btn = ctx.p(b, "button") as? Map<*, *>
     val raw = b["button"] as? Map<*, *>
     EmptyState(
-        icon = AdaptiveIcons.of(ctx.str(b, "icon") ?: "circle"), title = ctx.str(b, "title") ?: "", text = ctx.str(b, "message"),
+        ctx.str(b, "title") ?: "", ctx.str(b, "message"), bird = birdFor(ctx.str(b, "icon")),
         action = btn?.let { Values.str(it["label"]) to { ctx.run(raw?.get("action")) } },
     )
 }
@@ -672,16 +654,15 @@ fun TabsBlock(b: Block, ctx: Ctx) {
         }
     }
     if (rail) Row(Modifier.fillMaxSize()) {
-        val colors = androidx.compose.material3.NavigationRailItemDefaults.colors()
-        androidx.compose.material3.NavigationRail(Modifier.fillMaxHeight()) {
+        OwnWingNavigationRail(Modifier.fillMaxHeight()) {
             Spacer(Modifier.weight(1f))
             for (i in shown) {
                 val id = ids[i]
-                androidx.compose.material3.NavigationRailItem(selected = id == selected, onClick = { pick(id) }, icon = { TabIcon(i) }, label = { Text(ctx.v(tabs[i]["label"]) as? String ?: "", maxLines = 1) }, colors = colors)
+                OwnWingRailItem(selected = id == selected, onClick = { pick(id) }, icon = { TabIcon(i) }, label = { Text(ctx.v(tabs[i]["label"]) as? String ?: "", maxLines = 1) })
             }
-            if (rest.isNotEmpty()) androidx.compose.material3.NavigationRailItem(
+            if (rest.isNotEmpty()) OwnWingRailItem(
                 selected = rest.any { ids[it] == selected }, onClick = { more = true },
-                icon = { WithBadge(moreBadge, moreLabel) { Icon(AdaptiveIcons.of("more"), null) } }, label = { Text(moreLabel, maxLines = 1) }, colors = colors,
+                icon = { WithBadge(moreBadge, moreLabel) { Icon(AdaptiveIcons.of("more"), null) } }, label = { Text(moreLabel, maxLines = 1) },
             )
             Spacer(Modifier.weight(1f))
         }
@@ -692,25 +673,24 @@ fun TabsBlock(b: Block, ctx: Ctx) {
     } else Column(Modifier.fillMaxSize()) {
         page(Modifier.weight(1f))
         if (accessory != null) AccessoryPill(accessory)
-        val colors = androidx.compose.material3.NavigationBarItemDefaults.colors()
         OwnWingNavigationBar {
             for (i in shown) {
                 val id = ids[i]
-                NavigationBarItem(selected = id == selected, onClick = { pick(id) }, icon = { TabIcon(i) }, label = { Text(ctx.v(tabs[i]["label"]) as? String ?: "", maxLines = 1) }, colors = colors)
+                OwnWingNavigationItem(selected = id == selected, onClick = { pick(id) }, icon = { TabIcon(i) }, label = { Text(ctx.v(tabs[i]["label"]) as? String ?: "", maxLines = 1) })
             }
-            if (rest.isNotEmpty()) NavigationBarItem(
+            if (rest.isNotEmpty()) OwnWingNavigationItem(
                 selected = rest.any { ids[it] == selected }, onClick = { more = true },
-                icon = { WithBadge(moreBadge, moreLabel) { Icon(AdaptiveIcons.of("more"), null) } }, label = { Text(moreLabel, maxLines = 1) }, colors = colors,
+                icon = { WithBadge(moreBadge, moreLabel) { Icon(AdaptiveIcons.of("more"), null) } }, label = { Text(moreLabel, maxLines = 1) },
             )
         }
     }
-    if (more) MoreTabsSheet(rest.map { tabs[it] }, ctx, selected, accent, { more = false }) { id -> pick(id); more = false }
+    if (more) MoreTabsSheet(rest.map { tabs[it] }, ctx, selected, { more = false }) { id -> pick(id); more = false }
 }
 
 /** The tabs past the fourth, in a bottom sheet (revision 3; iOS's own More list). */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun MoreTabsSheet(tabs: List<Map<*, *>>, ctx: Ctx, selected: String, accent: Color, onDismiss: () -> Unit, onPick: (String) -> Unit) {
+private fun MoreTabsSheet(tabs: List<Map<*, *>>, ctx: Ctx, selected: String, onDismiss: () -> Unit, onPick: (String) -> Unit) {
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(Modifier.padding(bottom = 16.dp)) {
             for (t in tabs) {

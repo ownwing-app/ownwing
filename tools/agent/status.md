@@ -38,8 +38,7 @@ The product's state. An install's own state (what's deployed where, its open ite
   App Store are set aside past the launch (owner, 2026-12-04): Apple's reviewer needs a reachable
   demo server and account, which doesn't exist yet (build 1.0.0 (100000000) sits "Ready to Submit"; the next upload is 0.1.1 (100100), the launch version);
   until then the iPhone app is built with Xcode (`docs/iphone.md`). The
-  "later" rows in `parity.md`; on the phones the accent also tints text on dark backgrounds below
-  4.5:1 (needs a separate text colour per app, as the web has).
+  "later" rows in `parity.md`.
 - A `prefs` change (light or dark) shows on an app's next page load, not on an open page.
 - Not yet tried end to end: a family member's account across the apps.
 - OwnWing, not yet: App Attest at step-up key registration; per-session sign-out in the apps

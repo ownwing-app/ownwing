@@ -7,16 +7,16 @@ import app.ownwing.calendar.CalPerson
 import app.ownwing.calendar.CalRepeat
 import app.ownwing.calendar.CalendarAPI
 import app.ownwing.core.t
+import java.time.Instant
+import java.time.ZoneId
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
-import java.time.Instant
-import java.time.ZoneId
+import kotlinx.serialization.json.buildJsonObject
 
 /**
  * A reminder (`reminders.json` items, packages/contracts/calendar/README.md § Reminder), the iPhone's
@@ -60,8 +60,8 @@ data class Reminder(
 @Serializable data class RemindersAnswer(val reminders: List<Reminder> = emptyList())
 
 /** The smart lists (README § Smart lists). */
-enum class SmartList(val id: String, val color: Long) {
-    TODAY("today", 0xFF0A84FF), SCHEDULED("scheduled", 0xFFFF3B30), FLAGGED("flagged", 0xFFFF9500), COMPLETED("completed", 0xFF8E8E93), ALL("all", 0xFF3A3A3C);
+enum class SmartList(val id: String) {
+    TODAY("today"), SCHEDULED("scheduled"), FLAGGED("flagged"), COMPLETED("completed"), ALL("all");
 
     val title: String
         get() = when (this) {
@@ -146,6 +146,13 @@ object ReminderRules {
         5 -> t("android.reminders.priority.medium", "Medium")
         9 -> t("android.reminders.priority.low", "Low")
         else -> t("android.reminders.priority.none", "None")
+    }
+
+    /** Today and its progress: the [open] ones, then what was [completed] since midnight, each once. */
+    fun today(open: List<Reminder>, completed: List<Reminder>, zone: ZoneId, now: Instant = Instant.now()): List<Reminder> {
+        val midnight = CalDates.startOfDay(CalDates.day(now, zone), zone).toEpochMilli()
+        val ids = open.map { it.id }.toSet()
+        return open + completed.filter { (it.completedAt ?: 0) >= midnight && it.id !in ids }
     }
 
     /** A due as the server takes it: a date, or a moment when it has a time. */

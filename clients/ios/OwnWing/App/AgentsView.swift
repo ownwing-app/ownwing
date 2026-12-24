@@ -22,7 +22,7 @@ struct AgentsPage: View {
                         NavigationLink {
                             AgentPage(agent: a, apps: list.apps, canAdmin: list.canAdmin) { Task { await load() } }
                         } label: {
-                            SettingLabel(a.name, subtitle: "\(AgentText.summary(a, list.apps)) · \(AgentText.lastSeen(a, list.apps))") { IconChip("chevron.left.forwardslash.chevron.right", .blue) }
+                            SettingLabel(a.name, subtitle: "\(AgentText.summary(a, list.apps)) · \(AgentText.lastSeen(a, list.apps))") { IconChip("chevron.left.forwardslash.chevron.right") }
                         }
                     }
                 } else {
@@ -122,7 +122,7 @@ struct AgentPage: View {
                         Text(t("ios.agents.access_write", "Read and Write")).tag("write")
                         if allApps == "mixed" { Text(t("ios.agents.access_mixed", "Mixed")).tag("mixed") }
                     } label: {
-                        SettingLabel(t("ios.agents.all_apps", "All Apps")) { IconChip("square.grid.2x2.fill", .blue) }
+                        SettingLabel(t("ios.agents.all_apps", "All Apps")) { IconChip("square.grid.2x2") }
                     }
                 }
                 ForEach(apps) { a in
@@ -131,24 +131,22 @@ struct AgentPage: View {
                         Text(t("ios.agents.access_read", "Read")).tag("read")
                         Text(t("ios.agents.access_write", "Read and Write")).tag("write")
                     } label: {
-                        SettingLabel(a.name) { IconChip("app.fill", .gray) }
+                        SettingLabel(a.name) { IconChip("app") }
                     }
                 }
-            } header: {
-                Text(t("ios.agents.apps", "Apps"))
-            } footer: {
+            } header: { SectionHead(t("ios.agents.apps", "Apps")) } footer: {
                 Text(error ?? t("ios.agents.apps_footer", "Read lets it look and search; read and write lets it change and delete too, as you. It never sees the Vault, locked notes or anyone else's things."))
                     .foregroundStyle(error == nil ? Palette.label2 : Palette.danger)
             }
             if canAdmin {
                 Section {
-                    Toggle(isOn: $admin) { SettingLabel(t("ios.agents.admin", "Administer OwnWing")) { IconChip("lock.shield.fill", .red) } }
+                    Toggle(isOn: $admin) { SettingLabel(t("ios.agents.admin", "Administer OwnWing")) { IconChip("lock.shield") } }
                 } footer: {
                     Text(t("ios.agents.admin_footer", "People, roles, invitations and app passwords. Leave it off unless you ask the agent to manage OwnWing."))
                 }
             }
             Section {
-                Button(t("ios.agents.disconnect", "Disconnect"), role: .destructive) { asking = true }
+                Button(t("ios.agents.disconnect", "Disconnect"), role: .destructive) { asking = true }.foregroundStyle(Palette.danger)
                     .frame(maxWidth: .infinity)
                     .foregroundStyle(Palette.danger)
             }

@@ -1,6 +1,5 @@
 package app.ownwing.photos.ui
 
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -8,6 +7,7 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.calculateZoom
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -20,19 +20,13 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -42,19 +36,18 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import app.ownwing.core.t
 import app.ownwing.photos.GridHeads
 import app.ownwing.photos.GridLayout
 import app.ownwing.photos.GridView
 import app.ownwing.photos.PhotosAPI
 import app.ownwing.photos.TimelineItem
-import app.ownwing.ui.symbols.Sym
+import app.ownwing.ui.FilterChip
 
 /** This phone's choice of how photo lists show their photos (the iPhone's `photos.density`). */
 object LibraryView {
@@ -66,7 +59,7 @@ object LibraryView {
 }
 
 /**
- * The library's four views: Stories (a day led by its best photo, inset and rounded so it breathes), Grid
+ * The library's four views: Stories (a day led by its best photo), Grid
  * (rows at each photo's own shape, S/M/L), Squares and List, with datelines and places. The view chips stay
  * under the bar; a pinch changes the size. The layout is `GridLayout` (the iPhone's and the web's, ported);
  * only what is on screen is drawn. [header] scrolls away above the first dateline.
@@ -94,10 +87,10 @@ fun ViewSwitch(view: GridView, pick: (GridView.Family) -> Unit) {
         GridView.Family.SQUARES to t("android.photos.view.squares", "Squares"),
         GridView.Family.LIST to t("android.photos.view.list", "List"),
     )
-    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         labels.forEach { (f, label) ->
             val on = view.family == f
-            FilterChip(on, { pick(f) }, label = { Text(label) }, leadingIcon = if (on) ({ Icon(Sym.Check, null, Modifier.size(FilterChipDefaults.IconSize)) }) else null)
+            FilterChip(on, { pick(f) }, label = { Text(label) })
         }
     }
 }
@@ -112,9 +105,9 @@ fun LayoutGridBody(
     val scroll = rememberScrollState()
     var headerPx by remember { mutableIntStateOf(0) }
     selection?.shown = items
-    // Stories breathe (inset and rounded); the grids run edge to edge; the list has a page margin
-    val inset = when (view.family) { GridView.Family.STORIES -> 12f; GridView.Family.LIST -> 16f; else -> 0f }
-    val corner = if (view.family == GridView.Family.STORIES) 12.dp else 0.dp
+    // every view has the page's margin; the pictures have the pictures' corners
+    val inset = 16f
+    val corner = if (view.family == GridView.Family.STORIES) 14.dp else 10.dp
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val wDp = maxWidth.value - 2 * inset
         val layout = remember(items, view, wDp) { GridLayout.make(items, wDp, view) }
@@ -140,7 +133,7 @@ fun LayoutGridBody(
                     if (s.y + layout.header < top || s.y > bottom) continue
                     val title = GridHeads.title(view, s.key) ?: t("android.photos.no_date", "No date")
                     val note = if (s.key != -1L && view != GridView.GRID_S && view != GridView.SQUARES_S) dayLabels[s.key] else null
-                    Column(Modifier.offset(x = s.x.dp, y = s.y.dp).width(s.w.dp).height(layout.header.dp).padding(start = if (inset == 0f) 16.dp else 4.dp), verticalArrangement = Arrangement.Center) {
+                    Column(Modifier.offset(x = s.x.dp, y = s.y.dp).width(s.w.dp).height(layout.header.dp).padding(start = 0.dp), verticalArrangement = Arrangement.Center) {
                         Text(title, color = p.onSurface, style = if (layout.header < 40) MaterialTheme.typography.labelLarge else MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         // the dateline's room is fixed (GridLayout): at a large font the place gives way to the date
                         if (note != null && layout.header >= 44 && density.fontScale <= 1.3f) Text(note, color = p.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -170,7 +163,7 @@ private fun ListRow(model: PhotosModel, item: TimelineItem, selection: Selection
     val p = MaterialTheme.colorScheme
     val picked = selection?.ids?.contains(item.id) == true
     Row(
-        modifier.clip(MaterialTheme.shapes.large).background(if (picked) p.secondaryContainer else Color.Transparent)
+        modifier.clip(MaterialTheme.shapes.large).background(if (picked) p.primaryContainer else Color.Transparent)
             .combinedClickable(onLongClick = { selection?.toggle(item.id) }) { if (selection?.active == true) selection.toggle(item.id) else onOpen() }.padding(vertical = 6.dp, horizontal = 8.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
@@ -206,7 +199,7 @@ fun FolderCrumbs(path: String, push: Push) {
     val scroll = rememberScrollState()
     val segments = app.ownwing.photos.FolderPath(path).segments
     androidx.compose.runtime.LaunchedEffect(path) { scroll.scrollTo(scroll.maxValue) }
-    Row(Modifier.fillMaxWidth().horizontalScroll(scroll).padding(horizontal = 16.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().horizontalScroll(scroll).padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         segments.forEachIndexed { i, s ->
             if (i > 0) Text("›", color = p.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(horizontal = 6.dp))
             val label = if (i == 0) t("android.photos.folder_root", "Photos") else s.name

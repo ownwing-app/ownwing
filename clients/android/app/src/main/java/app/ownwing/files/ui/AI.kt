@@ -1,15 +1,11 @@
 package app.ownwing.files.ui
 
-import app.ownwing.ui.OwnWingRow
-import app.ownwing.ui.OwnWingGroup
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -17,11 +13,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.LoadingIndicator
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearWavyProgressIndicator
-import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.LoadingIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -34,7 +29,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -46,7 +40,6 @@ import app.ownwing.files.FilesAIRules
 import app.ownwing.files.FilesAIStatus
 import app.ownwing.files.FilesAskAnswer
 import app.ownwing.files.FilesDocType
-import app.ownwing.files.FilesDuplicates
 import app.ownwing.files.FilesFormat
 import app.ownwing.files.FilesNode
 import app.ownwing.files.FilesNodeAI
@@ -56,8 +49,8 @@ import app.ownwing.files.FilesSuggestion
 import app.ownwing.files.FilesSummaryAnswer
 import app.ownwing.files.FilesTips
 import app.ownwing.files.accept
-import app.ownwing.files.ask
 import app.ownwing.files.aiStatus
+import app.ownwing.files.ask
 import app.ownwing.files.dismiss
 import app.ownwing.files.duplicates
 import app.ownwing.files.nodeAI
@@ -67,12 +60,14 @@ import app.ownwing.files.similar
 import app.ownwing.files.suggestions
 import app.ownwing.files.summary
 import app.ownwing.files.tips
+import app.ownwing.ui.Button
 import app.ownwing.ui.ErrorBanner
-import app.ownwing.ui.PlainIcon
-import app.ownwing.ui.ModuleLook
-import app.ownwing.ui.OwnWingRow
+import app.ownwing.ui.Meter
 import app.ownwing.ui.OwnWingGroup
+import app.ownwing.ui.OwnWingRow
 import app.ownwing.ui.OwnWingSwitch
+import app.ownwing.ui.PlainIcon
+import app.ownwing.ui.RoomPage
 import app.ownwing.ui.symbols.Sym
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
@@ -141,7 +136,6 @@ private fun open(nav: FilesNav, n: FilesNode, list: List<FilesNode>) {
 @Composable
 fun AskScreen(ctl: FilesController, nav: FilesNav) {
     val p = MaterialTheme.colorScheme
-    val look = ModuleLook.of(app.ownwing.core.ModuleID.FILES)
     var question by remember { mutableStateOf("") }
     var asked by remember { mutableStateOf("") }
     var answer by remember { mutableStateOf<FilesAskAnswer?>(null) }
@@ -157,11 +151,10 @@ fun AskScreen(ctl: FilesController, nav: FilesNav) {
             try { answer = ctl.api.ask(q) } catch (e: CancellationException) { throw e } catch (e: Exception) { error = e.sentence; if (e.isUnauthorizedError()) ctl.fail(e) } finally { busy = false }
         }
     }
-    Column(Modifier.fillMaxSize()) {
-        TopBar(t("android.files.ask.title", "Ask your files"), nav.pop)
-        Column(Modifier.verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    RoomPage({ TopBar(t("android.files.ask.title", "Ask your files"), nav.pop) }) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             if (status?.gpu == false) NeedsGpuNote() else {
-                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(p.surfaceContainer).padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.large).background(p.surfaceContainer).padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     OutlinedTextField(question, { question = it }, placeholder = { Text(t("android.files.ask.prompt", "When does my lease end?")) }, maxLines = 4, modifier = Modifier.fillMaxWidth())
                     Button(onClick = ::ask, enabled = question.isNotBlank() && !busy, modifier = Modifier.fillMaxWidth()) {
                         ButtonGlyph(Sym.Send); Text(t("android.files.ask.ask", "Ask"))
@@ -169,22 +162,22 @@ fun AskScreen(ctl: FilesController, nav: FilesNav) {
                 }
                 Text(t("android.files.ask.note", "Answered from your own files by a model on your server. Nothing leaves it; the Vault and sensitive files are never read."), color = p.onSurfaceVariant, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 4.dp))
                 if (busy) Row(Modifier.padding(8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    LoadingIndicator(Modifier.size(20.dp), color = look.accent)
+                    LoadingIndicator(Modifier.size(20.dp))
                     Text(t("android.files.ask.thinking", "Reading your files…"), color = p.onSurfaceVariant)
                 }
                 error?.let { ErrorBanner(it) }
                 when (val a = answer) {
                     is FilesAskAnswer.Answer -> {
                         Text(asked, color = p.onSurfaceVariant, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 4.dp))
-                        Text(a.text, color = p.onSurface, fontSize = 16.sp, modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(p.surfaceContainer).padding(14.dp))
+                        Text(a.text, color = p.onSurface, fontSize = 16.sp, modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.large).background(p.surfaceContainer).padding(14.dp))
                         if (a.sources.isNotEmpty()) {
-                            Text(t("android.files.ask.sources", "From these files").uppercase(), color = p.onSurfaceVariant, fontSize = 13.sp, modifier = Modifier.padding(start = 4.dp))
-                            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(p.surfaceContainer)) {
+                            Text(t("android.files.ask.sources", "From these files"), color = p.onSurfaceVariant, fontSize = 13.sp, modifier = Modifier.padding(start = 4.dp))
+                            Column(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.large).background(p.surfaceContainer)) {
                                 for (s in FilesAIRules.ordered(a.sources, a.text)) {
                                     Row(Modifier.fillMaxWidth().clickable {
                                         ctl.launch { val d = ctl.api.details(s.id); nav.view(listOf(d.node), 0, FilesSpace.Own, "owner") }
                                     }.padding(14.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                                        Box(Modifier.size(24.dp).clip(CircleShape).background(p.primaryContainer), contentAlignment = Alignment.Center) { Text("${s.n}", color = p.primary, fontSize = 12.sp, fontWeight = FontWeight.Bold) }
+                                        Box(Modifier.size(24.dp).clip(CircleShape).background(p.primaryContainer), contentAlignment = Alignment.Center) { Text("${s.n}", color = p.onPrimaryContainer, fontSize = 12.sp, fontWeight = FontWeight.Bold) }
                                         Column(Modifier.weight(1f)) {
                                             Text(s.name, color = p.onSurface, fontSize = 16.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                             s.folderName?.let { Text(it, color = p.onSurfaceVariant, fontSize = 13.sp, maxLines = 1) }
@@ -210,7 +203,6 @@ private fun Throwable.isUnauthorizedError() = this is app.ownwing.core.ApiError.
 @Composable
 fun TidyScreen(ctl: FilesController, nav: FilesNav) {
     val p = MaterialTheme.colorScheme
-    val look = ModuleLook.of(app.ownwing.core.ModuleID.FILES)
     val tipsState = rememberLoad(ctl, "tidy:tips") { ctl.api.tips() }
     val dupsState = rememberLoad(ctl, "tidy:dups") { ctl.api.duplicates() }
     val sugState = rememberLoad(ctl, "tidy:suggestions") { ctl.api.suggestions() }
@@ -226,14 +218,13 @@ fun TidyScreen(ctl: FilesController, nav: FilesNav) {
     @Composable fun nodes(title: String, list: List<FilesNode>) {
         OwnWingGroup(title) { list.forEachIndexed { i, n -> AINodeRow(ctl, n) { open(nav, n, list) }; if (i < list.lastIndex) androidx.compose.material3.HorizontalDivider(Modifier.padding(start = 64.dp), thickness = 0.5.dp, color = p.outlineVariant) } }
     }
-    Column(Modifier.fillMaxSize()) {
-        TopBar(t("android.files.tidy.title", "Tidy up"), nav.pop)
-        Column(Modifier.verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 24.dp)) {
+    RoomPage({ TopBar(t("android.files.tidy.title", "Tidy up"), nav.pop) }) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 24.dp)) {
             OwnWingGroup(t("android.files.tidy.suggestions", "Suggestions"), t("android.files.tidy.suggestions_note", "Files left at the top of My Drive or in Downloads, and where they seem to belong. Nothing moves until you accept.")) {
                 val list = sugState.value?.filter { it.id !in gone }
                 when {
                     list == null && sugState.error != null -> ErrorBanner(sugState.error, Modifier.padding(12.dp))
-                    list == null -> Box(Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) { LoadingIndicator(color = look.accent) }
+                    list == null -> Box(Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) { LoadingIndicator() }
                     list.isEmpty() -> Text(t("android.files.tidy.no_suggestions", "Nothing to file away: the top of My Drive and Downloads are tidy."), color = p.onSurfaceVariant, modifier = Modifier.padding(16.dp))
                     else -> list.forEach { s ->
                         Column(Modifier.padding(vertical = 6.dp)) {
@@ -245,7 +236,7 @@ fun TidyScreen(ctl: FilesController, nav: FilesNav) {
                             }
                             Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                 Button({ act(s) { ctl.api.accept(s) } }, enabled = s.id !in busy, modifier = Modifier.weight(1f)) { Text(if (s.folder.isNew) t("android.files.tidy.accept_new", "Move to a new folder") else t("android.files.tidy.accept", "Move"), maxLines = 1) }
-                                OutlinedButton({ act(s) { ctl.api.dismiss(s) } }, enabled = s.id !in busy, modifier = Modifier.weight(1f)) { Text(t("android.files.tidy.dismiss", "Not now")) }
+                                FilledTonalButton({ act(s) { ctl.api.dismiss(s) } }, enabled = s.id !in busy, modifier = Modifier.weight(1f)) { Text(t("android.files.tidy.dismiss", "Not now")) }
                             }
                         }
                     }
@@ -274,7 +265,6 @@ fun TidyScreen(ctl: FilesController, nav: FilesNav) {
 @Composable
 fun AISettingsScreen(ctl: FilesController, nav: FilesNav) {
     val p = MaterialTheme.colorScheme
-    val look = ModuleLook.of(app.ownwing.core.ModuleID.FILES)
     var status by remember { mutableStateOf<FilesAIStatus?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
     var confirm by remember { mutableStateOf(false) }
@@ -286,12 +276,11 @@ fun AISettingsScreen(ctl: FilesController, nav: FilesNav) {
             delay(if (busy) 3_000 else 30_000)
         }
     }
-    Column(Modifier.fillMaxSize()) {
-        TopBar(t("android.files.ai.title", "Search & AI"), nav.pop)
-        Column(Modifier.verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 24.dp)) {
+    RoomPage({ TopBar(t("android.files.ai.title", "Search & AI"), nav.pop) }) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 24.dp)) {
             val s = status
             error?.let { ErrorBanner(it, Modifier.padding(bottom = 12.dp)) }
-            if (s == null) { if (error == null) Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) { LoadingIndicator(color = look.accent) } }
+            if (s == null) { if (error == null) Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) { LoadingIndicator() } }
             else {
                 OwnWingGroup(footer = t("android.files.ai.on_note", "Search by meaning, text in scans, document types, duplicates, tips and suggestions, for your own files. It all runs on your server; the Vault is never read.")) {
                     OwnWingRow(t("android.files.ai.on", "Search & AI"), icon = { PlainIcon(Sym.AutoAwesome) }, trailing = {
@@ -305,7 +294,7 @@ fun AISettingsScreen(ctl: FilesController, nav: FilesNav) {
                                 Text(if (s.done) t("android.files.ai.indexed_all", "All files read") else t("android.files.ai.indexing", "Reading your files…"), color = p.onSurface, fontSize = 17.sp, modifier = Modifier.weight(1f))
                                 Text(t("android.files.ai.progress", "{done} of {total}", mapOf("done" to s.indexed, "total" to s.total)), color = p.onSurfaceVariant, fontSize = 15.sp)
                             }
-                            LinearWavyProgressIndicator(progress = { s.progress }, modifier = Modifier.fillMaxWidth())
+                            Meter(s.progress, Modifier.fillMaxWidth())
                         }
                         OwnWingRow(t("android.files.ai.models", "Models"), if (s.ml) t("android.files.ai.models_on", "On the server") else t("android.files.ai.models_off", "Not reachable"), icon = { PlainIcon(Sym.Memory) })
                         OwnWingRow(t("android.files.ai.ask", "Ask and summaries"), if (s.gpu) t("android.files.ai.gpu_on", "On (GPU)") else t("android.files.ai.gpu_off", "Needs a GPU"), icon = { PlainIcon(Sym.ChatBubble) })

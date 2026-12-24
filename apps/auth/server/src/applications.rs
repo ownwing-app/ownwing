@@ -268,9 +268,9 @@ pub fn follow(a: &mut Application, s: &SeedApp) -> bool {
 
 /// The icons OwnWing serves for the core apps (`web/public/icons/<name>.svg`) and their
 /// colours, by their plain names (`users::CORE`). An extension's come from its manifest
-/// (`/icons/ext/<id>.svg`); any other app gets `app.svg` and ink.
-const ICONS: &[(&str, &str)] = &[("photos", "#F4CE23"), ("files", "#5B6CFF"), ("notes", "#BF4E0A"), ("calendar", "#C8282E"), ("reminders", "#008474"), ("contacts", "#5B6983")];
-const INK: &str = "#17181B";
+/// (`/icons/ext/<id>.svg`); any other app gets `app.svg` and its steel.
+const ICONS: &[(&str, &str)] = &[("photos", "#FF7FA8"), ("files", "#36A9FF"), ("notes", "#9A7BFF"), ("calendar", "#FF6152"), ("reminders", "#2DBE8D"), ("contacts", "#17B8C4")];
+const STEEL: &str = "#8FA9CC";
 
 /// A colour as the launcher takes it: `#RRGGBB`.
 pub fn valid_color(c: &str) -> bool {
@@ -343,7 +343,7 @@ impl Application {
             .clone()
             .or_else(|| ext.filter(|e| e.icon.is_some()).map(|e| format!("{issuer}/icons/ext/{}.svg", e.id)))
             .unwrap_or_else(|| format!("{issuer}/icons/{}.svg", known.map_or("app", |(k, _)| k)));
-        let color = self.color.clone().or_else(|| ext.and_then(|e| e.color.clone())).unwrap_or_else(|| known.map_or(INK, |(_, c)| c).to_string());
+        let color = self.color.clone().or_else(|| ext.and_then(|e| e.color.clone())).unwrap_or_else(|| known.map_or(STEEL, |(_, c)| c).to_string());
         let mut v = json!({ "id": self.id, "name": self.name, "url": self.home_url(), "icon": icon, "color": color, "core": crate::users::core(&self.id).is_some() });
         // the extension's own icon as a PNG, for the phones (they draw no SVG); none: they draw its letter on `color`
         if self.icon.is_none()

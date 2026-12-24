@@ -1,49 +1,28 @@
 package app.ownwing.adaptive.ui
 
-import app.ownwing.ui.isDark
-import app.ownwing.ui.warning
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.boundsInWindow
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ScrollState
-import androidx.compose.ui.layout.positionInParent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.ui.draw.clip
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeTopAppBar
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import java.io.File
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -55,32 +34,39 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import app.ownwing.adaptive.ActionHost
 import app.ownwing.adaptive.ToastAction
 import app.ownwing.adaptive.doc.Block
 import app.ownwing.adaptive.doc.ScreenDocument
 import app.ownwing.adaptive.expr.Evaluator
 import app.ownwing.adaptive.expr.Values
 import app.ownwing.adaptive.model.Phase
-import app.ownwing.adaptive.model.Scope
 import app.ownwing.adaptive.model.ScreenModel
 import app.ownwing.adaptive.net.Transport
+import app.ownwing.app.NotificationsBell
 import app.ownwing.core.t
+import app.ownwing.ui.AlertDialog
+import app.ownwing.ui.Bird
+import app.ownwing.ui.DropdownMenu
 import app.ownwing.ui.EmptyState
 import app.ownwing.ui.OwnWingSearchBar
-import app.ownwing.app.NotificationsBell
-import app.ownwing.ui.TitledTopBar
+import app.ownwing.ui.OwnWingTheme
+import app.ownwing.ui.RoomScaffold
 import app.ownwing.ui.RootTopBar
+import app.ownwing.ui.TitledTopBar
+import app.ownwing.ui.isDark
+import app.ownwing.ui.room
+import app.ownwing.ui.warning
+import java.io.File
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -119,14 +105,12 @@ class ScreenHostImpl(
     private val scope: CoroutineScope,
     private val navigator: AdaptiveNavigator,
     private val environment: AdaptiveEnvironment,
-    private val baseAccent: Color?,
     override val appName: String,
     val snackbar: SnackbarHostState,
     private val files: File,
 ) : ScreenHost, ScrollTargets {
-    /** The document's own `accent` (revision 3), replacing the extension's colour on this screen. */
-    var accentOverride by mutableStateOf<Color?>(null)
-    override val accent: Color? get() = accentOverride ?: baseAccent
+    /** The `accent` token: the paint of the room the screen is drawn in, set as it is composed. */
+    override var accent by mutableStateOf<Color?>(null)
     /** The key shortcuts of the screen (README § 4.4): the document's, the toolbar's, the buttons'. */
     val shortcuts = ShortcutRouter()
     /** Whether a text field has focus: a shortcut without `mod`, `ctrl` or `alt` waits. */
@@ -270,7 +254,6 @@ fun AdaptiveScreen(
     model: ScreenModel,
     navigator: AdaptiveNavigator,
     environment: AdaptiveEnvironment,
-    accent: Color?,
     appName: String,
     isRoot: Boolean,
     inSheet: Boolean,
@@ -283,7 +266,7 @@ fun AdaptiveScreen(
     val snackbar = accessory?.host?.snackbar ?: remember { SnackbarHostState() }
     val config = LocalConfiguration.current
     val context = LocalContext.current
-    val host = remember(model) { ScreenHostImpl(model, scope, navigator, environment, accent, appName, snackbar, File(context.cacheDir, "adaptive-downloads")) }
+    val host = remember(model) { ScreenHostImpl(model, scope, navigator, environment, appName, snackbar, File(context.cacheDir, "adaptive-downloads")) }
     // `download` with `save`: the system's save dialog, one launcher per screen
     if (androidx.activity.compose.LocalActivityResultRegistryOwner.current != null) {
         var waiting by remember { mutableStateOf<CompletableDeferred<android.net.Uri?>?>(null) }
@@ -327,23 +310,18 @@ fun AdaptiveScreen(
     val doc = (phase as? Phase.Ready)?.doc
     val title = doc?.title?.let { ctx.v(it)?.let { v -> Values.str(v) } } ?: ""
     val subtitle = doc?.subtitle?.let { ctx.v(it)?.let { v -> Values.str(v) } }
-    // revision 3: the document's `accent` replaces the extension's colour on this screen, and the shortcuts of the document and its toolbar
+    // revision 3: the document's `accent` paints this screen instead of the extension's colour
     val docAccent = doc?.accent?.let { Tokens.color(ctx.v(it), p, null) }
-    androidx.compose.runtime.SideEffect { host.accentOverride = docAccent }
     if (doc != null) DocumentShortcuts(doc, ctx, host)
-    val accent = host.accent
     val large = doc?.largeTitle == true && !inSheet
     val scroll = if (large) TopAppBarDefaults.exitUntilCollapsedScrollBehavior() else TopAppBarDefaults.pinnedScrollBehavior()
 
     // revision 4: an ambient screen (README § 2.3) draws its body alone, full screen
     val ambient = if (inSheet) null else doc?.let { app.ownwing.adaptive.AmbientSpec.of(it.raw["ambient"]) }
-    if (ambient != null) CompositionLocalProviders(accent, host) {
-        AmbientScreen(ambient, doc!!, title, ctx, host, snackbar, measure = true, onClose = onClose)
-        host.confirm?.let { ConfirmDialog(it) }
-    } else CompositionLocalProviders(accent, host) {
-        Scaffold(
-            modifier = modifier.shortcutKeys(host).then(if (large) Modifier.nestedScroll(scroll.nestedScrollConnection) else Modifier),
-            containerColor = p.surface,
+    Painted(docAccent, host) {
+        if (ambient != null) AmbientScreen(ambient, doc!!, title, ctx, host, snackbar, measure = true, onClose = onClose)
+        else Framed(
+            inSheet, modifier.shortcutKeys(host).then(if (large) Modifier.nestedScroll(scroll.nestedScrollConnection) else Modifier),
             snackbarHost = { SnackbarHost(snackbar) },
             // the pill above the home bar; a `tabs` body draws it above its navigation bar instead (LocalAccessory)
             bottomBar = { if (accessory != null && !inSheet && doc?.body?.type != "tabs") AccessoryPill(accessory) },
@@ -360,11 +338,11 @@ fun AdaptiveScreen(
         ) { pad ->
             Box(Modifier.fillMaxSize().padding(pad)) {
                 when (phase) {
-                    is Phase.Loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { androidx.compose.material3.LoadingIndicator(color = accent ?: p.primary) }
+                    is Phase.Loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { androidx.compose.material3.LoadingIndicator() }
                     is Phase.TooNew -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Placeholder(ctx) }
                     is Phase.TooLarge -> Message(t("android.adaptive.too_large", "This screen is too large."), null) {}
                     is Phase.Failed -> Message(phase.message, t("android.adaptive.retry", "Try again")) { model.reload() }
-                    is Phase.SignedOut -> Message(t("android.adaptive.signed_out", "You're signed out of {app}.", mapOf("app" to appName)), t("android.adaptive.retry", "Try again")) { model.reload() }
+                    is Phase.SignedOut -> Message(t("android.adaptive.signed_out", "You're signed out of {app}.", mapOf("app" to appName)), t("android.adaptive.retry", "Try again"), Bird.Luna) { model.reload() }
                     is Phase.Ready -> androidx.compose.runtime.CompositionLocalProvider(LocalAccessory provides accessory.takeIf { !inSheet && doc?.body?.type == "tabs" }) { ScreenBody(doc!!, ctx, host, measure = !inSheet) }
                 }
             }
@@ -373,9 +351,26 @@ fun AdaptiveScreen(
     }
 }
 
+/** The room a screen is drawn in: the extension's, or repainted in the document's own [accent]. The host's `accent` follows it. */
 @Composable
-private fun CompositionLocalProviders(accent: Color?, host: ScreenHostImpl, content: @Composable () -> Unit) =
-    androidx.compose.runtime.CompositionLocalProvider(LocalAccent provides accent, LocalAnimation provides host.animation, content = content)
+private fun Painted(accent: Color?, host: ScreenHostImpl, content: @Composable () -> Unit) {
+    val inside = @Composable {
+        val paint = MaterialTheme.room.paint
+        if (host.accent != paint) host.accent = paint
+        androidx.compose.runtime.CompositionLocalProvider(LocalAccent provides paint, LocalAnimation provides host.animation, content = content)
+    }
+    if (accent == null) inside() else OwnWingTheme(seed = accent, content = inside)
+}
+
+/** The room's frame, or in a bottom sheet a plain one: its bar lies on the sheet. */
+@Composable
+private fun Framed(
+    inSheet: Boolean, modifier: Modifier, snackbarHost: @Composable () -> Unit, bottomBar: @Composable () -> Unit, topBar: @Composable () -> Unit,
+    content: @Composable (androidx.compose.foundation.layout.PaddingValues) -> Unit,
+) {
+    if (inSheet) Scaffold(modifier, topBar, bottomBar, snackbarHost, containerColor = MaterialTheme.colorScheme.surface, content = content)
+    else RoomScaffold(modifier, topBar, bottomBar, snackbarHost, content = content)
+}
 
 /**
  * The document's body under the bar: the offline banner and the search field ([chrome]), then the body, scrolled when it
@@ -431,8 +426,8 @@ private fun OfflineBanner(model: ScreenModel, ctx: Ctx) {
 }
 
 @Composable
-private fun Message(text: String, action: String?, onAction: () -> Unit) {
-    EmptyState(AdaptiveIcons.of("warning"), text, modifier = Modifier.fillMaxSize(), action = action?.let { it to onAction })
+private fun Message(text: String, action: String?, bird: Bird = Bird.Sleep, onAction: () -> Unit) {
+    EmptyState(text, modifier = Modifier.fillMaxSize(), bird = bird, action = action?.let { it to onAction })
 }
 
 @Composable

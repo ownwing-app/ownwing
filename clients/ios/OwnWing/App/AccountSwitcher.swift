@@ -16,7 +16,7 @@ struct AccountsSection: View {
                         Task { await app.switchAccount(to: a.sub) }
                     } label: {
                         HStack(spacing: 12) {
-                            OwnWingAvatar(name: a.name, seed: a.sub, size: 32)
+                            OwnWingAvatar(name: a.name, size: 32)
                             VStack(alignment: .leading, spacing: 1) {
                                 Text(a.name).foregroundStyle(Palette.label)
                                 Text("@\(a.username)").font(.caption).foregroundStyle(Palette.label2)
@@ -31,13 +31,11 @@ struct AccountsSection: View {
                 Button {
                     Task { await app.beginAddingAccount() }
                 } label: {
-                    SettingLabel(t("ios.settings.accounts.add", "Add another account")) { IconChip("person.badge.plus", .blue) }
+                    SettingLabel(t("ios.settings.accounts.add", "Add another account")) { IconChip("person.badge.plus") }
                 }
                 .foregroundStyle(Palette.label)
                 .accessibilityIdentifier("settings.account.add")
-            } header: {
-                Text(app.accounts.others.isEmpty ? t("ios.settings.accounts.title_one", "Accounts on this iPhone") : t("ios.settings.accounts.switch", "Switch account"))
-            } footer: {
+            } header: { SectionHead(app.accounts.others.isEmpty ? t("ios.settings.accounts.title_one", "Accounts on this iPhone") : t("ios.settings.accounts.switch", "Switch account")) } footer: {
                 Text(t("ios.settings.accounts.footer", "Each person keeps their own sign-in and apps here. Signing out removes only the account that's open."))
             }
         }

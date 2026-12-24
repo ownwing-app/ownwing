@@ -34,7 +34,7 @@ struct RootView: View {
                 ServerAddressView()
             } else if !app.signedIn {
                 OwnWingSignInView()
-            } else if lock.locked && !app.devMode {
+            } else if lock.locked && (!app.devMode || Lock.shown) {
                 LockView(lock: lock)
             } else {
                 HubView(zoom: zoom)
@@ -59,7 +59,7 @@ struct RootView: View {
         .id("\(app.language.appliedRevision)-\(app.accountGeneration)")
         .modifier(LanguageEnvironment(language: app.language))
         // OwnWing's blue for everything the shell draws; each module sets its own inside it
-        .tint(Palette.accent)
+        .room(.ownwing)
         .preferredColorScheme(OwnWingAppearance(rawValue: appearance)?.scheme)
         .ownwingSensory(.impact(weight: .medium), trigger: app.openModule)
         .onChange(of: phase) { _, p in

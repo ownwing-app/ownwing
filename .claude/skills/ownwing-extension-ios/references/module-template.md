@@ -5,15 +5,19 @@ Read when writing the `OwnWingModule` conformance or making your screens screens
 ```swift
 public extension ModuleID { static let <id> = ModuleID(rawValue: "<id>") }   // the manifest's id
 
-public extension AppMark.Kind {                       // the launcher mark, drawn natively
-    static let <id> = AppMark.Kind(id: "<id>", top: Color(hex: 0x…), bottom: Color(hex: 0x…), pale: Color(hex: 0x…)) { k, ink in
-        AnyView(/* AppMark.path(k) { … } strokes and fills on the 120 grid: ownwing-icons */)
-    }
+public extension Drawing {                            // the logo, tile and symbol, on the 120 grid: one shape a line,
+    static let <id> = Drawing(0, 0, 120, 120, """     // fill|stroke|width|rule|part|jointX|jointY|clip|path (OwnWingUI/Drawing.swift)
+    FFFFFF|14183D|4.6||||||M…Z
+    """)
+}
+
+public extension AppMark.Kind {                       // that logo, and the one colour everything is worked out from
+    static let <id> = AppMark.Kind(id: "<id>", color: 0x…, drawing: .<id>)
 }
 
 @MainActor public final class <Name>Module: OwnWingModule {
     public static let info = ModuleInfo(id: .<id>, title: "<Name>", subtitle: "…", symbol: "<SF Symbol>", appIDs: ["<id>"], order: <launcher.order>)
-    public static let look = ModuleLook(mark: .<id>, style: ModuleStyle(accent: …, accent2: …, accentInk: …, accentSoft: …))
+    public static let look = ModuleLook(mark: .<id>)   // its paint, text and soft ground all come from the logo's colour
     public init(client: APIClient) { … }                                   // its base URL and credential
     public func signIn(ownwingToken: String, deviceName: String) async throws { … }
     public func signOut() async { … }

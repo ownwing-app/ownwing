@@ -40,4 +40,4 @@ iPhone's. It talks to the same servers and JSON as the web and the iPhone; it ne
   `clients/android/config.properties`.
 - **Core never names an extension**, here as everywhere.
 - Generated, never hand-edited: `app/src/main/assets/locales/*.json` (i18n), the launcher icon
-  drawables (`clients/android/scripts/icons.py`).
+  drawables (`docs/brand/system/assets.mjs`).

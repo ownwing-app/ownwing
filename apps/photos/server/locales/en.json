@@ -30,7 +30,6 @@
   "photos.notify.album_changed": "{name} added {count, plural, one {# photo} other {# photos}} to “{album}”",
   "photos.notify.backup_failed": "Photo backup is paused",
   "photos.notify.backup_failed_body": "There isn't enough space left for your photos.",
-  "photos.page.foot": "{app} · with OwnWing",
   "photos.page.guest.text": "Nothing in Photos is shared with you yet. Ask whoever runs OwnWing if you should have a library of your own.",
   "photos.page.guest.title": "Nothing here for you yet",
   "photos.page.offline.text": "Your library is starting, or stopped for a moment. Try again shortly.",

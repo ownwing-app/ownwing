@@ -1,5 +1,5 @@
-// Skeletons: while something loads, its shape is already on the page in soft grey blocks with a
-// light sweeping across them, so nothing jumps when the real content lands.
+// Skeletons: while something loads, its shape is already on the page in soft blocks that
+// breathe, so nothing jumps when the real content lands.
 import { t } from "./i18n";
 
 const rand = (i: number) => {
@@ -14,7 +14,7 @@ export function GridSkeleton() {
   return (
     <div className="skel-grid" aria-busy="true" aria-label={t("photos.skeleton.photos", "Loading photos")}>
       {rows.map((r) => (
-        <div key={r} className="skel-block">
+        <div key={r}>
           {r % 2 === 0 && <span className="skeleton skel-line" style={{ width: `${18 + rand(r) * 14}%` }} />}
           <div className="skel-row">
             {Array.from({ length: 4 + Math.floor(rand(r + 9) * 3) }, (_, i) => (
@@ -32,7 +32,7 @@ export function CardsSkeleton({ count = 6, className = "folders" }: { count?: nu
   return (
     <div className={`cards ${className}`} aria-busy="true" aria-label={t("photos.common.loading", "Loading…")}>
       {Array.from({ length: count }, (_, i) => (
-        <div key={i} className="panel card skel-card">
+        <div key={i} className="card">
           <span className="skeleton card-photo" />
           <span className="card-text">
             <span className="skeleton skel-line" style={{ width: `${55 + rand(i) * 30}%` }} />
@@ -49,7 +49,7 @@ export function PeopleSkeleton({ count = 14 }: { count?: number }) {
   return (
     <div className="people" aria-busy="true" aria-label={t("photos.skeleton.people", "Loading people")}>
       {Array.from({ length: count }, (_, i) => (
-        <div key={i} className="person skel-person">
+        <div key={i} className="person">
           <span className="skeleton person-face" />
           <span className="skeleton skel-line" style={{ width: `${50 + rand(i) * 25}%` }} />
           <span className="skeleton skel-line thin" style={{ width: "28%" }} />
@@ -59,7 +59,7 @@ export function PeopleSkeleton({ count = 14 }: { count?: number }) {
   );
 }
 
-/** A white card's worth of lines (the Desk's panels). */
+/** A card's worth of lines (the Desk's panels). */
 export function PanelSkeleton({ lines = 3 }: { lines?: number }) {
   return (
     <div className="desk-card skel-panel" aria-busy="true">

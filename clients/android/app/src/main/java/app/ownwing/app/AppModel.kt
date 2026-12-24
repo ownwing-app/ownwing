@@ -245,8 +245,6 @@ class AppModel(application: Application) : AndroidViewModel(application) {
         return adaptiveExtensions.getOrPut(id) { app.ownwing.adaptive.ui.AdaptiveExtension(this, e) }
     }
 
-    fun adaptiveAccent(e: AppEntry): androidx.compose.ui.graphics.Color = app.ownwing.ui.ModuleLook.of(e.color).accent
-
     /** Where an adaptive extension keeps its offline screens: per person, per extension (README § 12). */
     fun adaptiveCacheDir(extension: String): java.io.File =
         java.io.File(getApplication<Application>().filesDir, "adaptive/${person?.username ?: "_"}/$extension")

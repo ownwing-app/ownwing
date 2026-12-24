@@ -1,4 +1,4 @@
-// OwnWing Drive's two places: the menu under OwnWing's mark in the menu bar, and Settings.
+// OwnWing Drive's two places: the panel under OwnWing's mark in the menu bar, and Settings.
 import AppKit
 import DriveCore
 import OwnWingCore
@@ -11,10 +11,11 @@ struct OwnWingDriveApp: App {
 
     var body: some Scene {
         MenuBarExtra {
-            DriveMenu().environment(drive)
+            DrivePanel().environment(drive)
         } label: {
             MenuBarIcon().environment(drive)
         }
+        .menuBarExtraStyle(.window)
         Window(t("drive.settings.title", "OwnWing Drive Settings"), id: "settings") {
             SettingsScreen().environment(drive)
         }
@@ -62,27 +63,88 @@ struct MenuBarIcon: View {
     open(id: "settings")
 }
 
-struct DriveMenu: View {
+/// Files' colours (docs/brand/system/tokens.mjs): OwnWing Drive is Files on a computer.
+enum Room {
+    static let paint = Color(light: 0x36A9FF, dark: 0x266FAF)
+    static let onPaint = Color(light: 0x14183D, dark: 0xFFFFFF)
+    static let surface = Color(light: 0xFFFFFF, dark: 0x151A3D)
+    static let well = Color(light: 0xEAEFFD, dark: 0x20264F)
+    static let ink = Color(light: 0x14183D, dark: 0xF3F5FF)
+}
+
+extension Color {
+    init(light: UInt32, dark: UInt32) {
+        self.init(nsColor: NSColor(name: nil) { look in
+            let v = look.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua ? dark : light
+            return NSColor(srgbRed: CGFloat(v >> 16 & 255) / 255, green: CGFloat(v >> 8 & 255) / 255, blue: CGFloat(v & 255) / 255, alpha: 1)
+        })
+    }
+}
+
+/// The panel: what the drive is doing on Files' paint, then what you can do. It closes by itself when
+/// what it opened (Finder, the browser, Settings) comes to the front.
+struct DrivePanel: View {
     @Environment(Drive.self) private var drive
     @Environment(\.openWindow) private var openWindow
 
     var body: some View {
-        Text(drive.status)
-        if case .failed(let why) = drive.state {
-            Text(why)
-            Button(t("drive.menu.retry", "Try again")) { Task { await drive.renew() } }
+        VStack(spacing: 0) {
+            HStack(alignment: .top, spacing: 14) {
+                Image(nsImage: NSImage(named: "Mark") ?? NSApp.applicationIconImage).resizable().frame(width: 48, height: 48).accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(verbatim: "OwnWing Drive").font(.custom("Gabarito", size: 19).weight(.heavy))
+                    Text(drive.status).font(.system(size: 14))
+                    if case .failed(let why) = drive.state { Text(why).font(.system(size: 13)).fixedSize(horizontal: false, vertical: true) }
+                }
+                .padding(.top, 2)
+                Spacer(minLength: 0)
+            }
+            .foregroundStyle(Room.onPaint)
+            .padding(EdgeInsets(top: 18, leading: 18, bottom: 22, trailing: 16))
+            .background(Room.paint)
+            .accessibilityElement(children: .combine)
+            VStack(spacing: 2) {
+                if case .failed = drive.state {
+                    PanelRow(symbol: "arrow.clockwise", title: t("drive.menu.retry", "Try again")) { Task { await drive.renew() } }
+                }
+                if drive.account == nil {
+                    PanelRow(symbol: "key", title: t("drive.menu.signin", "Sign in…")) { showSettings(openWindow) }
+                } else {
+                    PanelRow(symbol: "folder", title: t("drive.menu.open", "Open in Finder")) { Task { await drive.open() } }.keyboardShortcut("o")
+                    PanelRow(symbol: "arrow.up.right", title: t("drive.menu.web", "Open Files on the web")) { drive.openOnTheWeb() }
+                }
+                PanelRow(symbol: "gearshape", title: t("drive.menu.settings", "Settings…")) { showSettings(openWindow) }.keyboardShortcut(",")
+                PanelRow(symbol: "xmark", title: t("drive.menu.quit", "Quit OwnWing Drive")) { NSApp.terminate(nil) }.keyboardShortcut("q")
+            }
+            .padding(8)
         }
-        Divider()
-        if drive.account == nil {
-            Button(t("drive.menu.signin", "Sign in…")) { showSettings(openWindow) }
-        } else {
-            Button(t("drive.menu.open", "Open in Finder")) { Task { await drive.open() } }.keyboardShortcut("o")
-            Button(t("drive.menu.web", "Open Files on the web")) { drive.openOnTheWeb() }
+        .frame(width: 318)
+        .background(Room.surface)
+    }
+}
+
+/// One thing the panel does: its symbol, its words, a soft well under the pointer.
+struct PanelRow: View {
+    let symbol: String
+    let title: String
+    let action: () -> Void
+    @State private var over = false
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 12) {
+                Image(systemName: symbol).font(.system(size: 16, weight: .medium)).frame(width: 22).accessibilityHidden(true)
+                Text(title).font(.system(size: 14, weight: .medium))
+                Spacer(minLength: 0)
+            }
+            .foregroundStyle(Room.ink)
+            .padding(.horizontal, 12)
+            .frame(height: 44)
+            .background(over ? Room.well : .clear, in: .rect(cornerRadius: 12))
+            .contentShape(.rect(cornerRadius: 12))
         }
-        Divider()
-        Button(t("drive.menu.settings", "Settings…")) { showSettings(openWindow) }.keyboardShortcut(",")
-        Divider()
-        Button(t("drive.menu.quit", "Quit OwnWing Drive")) { NSApp.terminate(nil) }.keyboardShortcut("q")
+        .buttonStyle(.plain)
+        .onHover { over = $0 }
     }
 }
 
@@ -142,6 +204,7 @@ struct SettingsScreen: View {
             }
         }
         .formStyle(.grouped)
+        .tint(Color(light: 0x3667F6, dark: 0x3B6CFF))
         .frame(width: 460)
         .fixedSize(horizontal: false, vertical: true)
         .confirmationDialog(t("drive.signout.title", "Sign out of OwnWing Drive?"), isPresented: $confirmSignOut) {

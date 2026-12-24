@@ -1,21 +1,21 @@
-// The app frame, shared by every OwnWing web app (.claude/skills/ownwing-design/references/app-shell.md):
-// a rounded shell on a darker canvas, a top bar of pills (the sidebar toggle and the brand, what is
-// being prepared, search last) and a sidebar with every place in Photos, in the iPhone's groups, that
-// opens with labels or closes to a rail, with the person at its foot. Phones get a slim header (brand,
-// search, the avatar) and a floating tab bar with a "More" sheet. Settings and Sign out are in the
-// account menu; light or dark is the person's OwnWing setting (packages/contracts/auth § Light or dark).
-import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+// The room, the same in every OwnWing web app (.claude/skills/ownwing-design/references/app-shell.md): the page is
+// painted in Photos' colour; along the top its icon and name, search and the bell; a sidebar on the paint with every
+// place, in the iPhone's groups, that opens with labels or closes to a rail, you at its foot; the title on the paint
+// and one sheet under it. Phones get a slim header and a floating ink bar with the open place as a drop of colour.
+// Settings and Sign out are in the account menu; light or dark is the person's OwnWing setting
+// (packages/contracts/auth § Light or dark).
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import * as Dropdown from "@radix-ui/react-dropdown-menu";
-import * as Dialog from "@radix-ui/react-dialog";
 import {
-  Aperture, Archive, ArrowUp, ArrowUpRight, Bell, Cards, Check, DotsThreeOutline, FilmStrip, FolderSimple, GearSix, GridFour, Heart, House, Images,
+  Aperture, Archive, ArrowUp, ArrowUpRight, Bell, Cards, Check, DotsThree, FilmStrip, FolderSimple, GearSix, GridFour, Heart, House, Images,
   Lock, MagnifyingGlass, MapTrifold, Memories, Paw, SidebarCollapse, SidebarExpand, SignOut, SquaresFour, Trash, Tray, User, UserCircle, X, type Icon } from "./icons";
 import type { Status } from "./api";
 import { leaveSearch, link, navigate } from "./router";
 import { num } from "./format";
 import { unreadLabel, useUnread } from "./notifications";
 import { t, tr } from "./i18n";
-import { BlurText, reduced, transition, useSlideIndicator } from "./motion";
+import { RiseText, reduced, transition, useSlideIndicator } from "./motion";
 
 /** OwnWing: the account (passcode, passkeys, devices, light or dark), through Photos' server, which knows its address. */
 export const OWNWING_ID_ACCOUNT = "/auth/account";
@@ -24,29 +24,33 @@ export const OWNWING_ID_APPS = "/auth/apps";
 
 /* ---------- appearance: the person's light or dark (OwnWing) and Photos' accent ---------- */
 
+/** The colours a person can give the room (tokens.css, `data-accent`), drawn as each one's bright piece. Pink is
+ *  Photos' own: no attribute. */
 export const ACCENTS = [
-  { id: "yellow", swatch: "oklch(0.86 0.17 95)", ink: "oklch(0.22 0.03 85)" },
-  { id: "orange", swatch: "oklch(0.66 0.2 37)" },
-  { id: "rose", swatch: "oklch(0.66 0.2 5)" },
-  { id: "violet", swatch: "oklch(0.62 0.21 290)" },
-  { id: "blue", swatch: "oklch(0.62 0.19 258)" },
-  { id: "teal", swatch: "oklch(0.66 0.12 190)" },
-  { id: "emerald", swatch: "oklch(0.64 0.15 158)" },
-  { id: "amber", swatch: "oklch(0.74 0.16 70)" },
-  { id: "graphite", swatch: "oklch(0.32 0.01 285)" },
+  { id: "pink", swatch: "#FF7FA8" },
+  { id: "blue", swatch: "#5B8CFF" },
+  { id: "violet", swatch: "#9A7BFF" },
+  { id: "orchid", swatch: "#D986EA" },
+  { id: "coral", swatch: "#FF6152" },
+  { id: "orange", swatch: "#FF9A3D" },
+  { id: "lime", swatch: "#A3D43B" },
+  { id: "green", swatch: "#2DBE8D" },
+  { id: "teal", swatch: "#17B8C4" },
+  { id: "steel", swatch: "#8FA9CC" },
 ] as const;
 /** The accent's name, in the page's language. */
 const accentName = (id: Accent): string =>
   ({
-    yellow: t("photos.accent.yellow", "Yellow"),
-    orange: t("photos.accent.orange", "Orange"),
-    rose: t("photos.accent.rose", "Rose"),
-    violet: t("photos.accent.violet", "Violet"),
+    pink: t("photos.accent.pink", "Pink"),
     blue: t("photos.accent.blue", "Blue"),
+    violet: t("photos.accent.violet", "Violet"),
+    orchid: t("photos.accent.orchid", "Orchid"),
+    coral: t("photos.accent.coral", "Coral"),
+    orange: t("photos.accent.orange", "Orange"),
+    lime: t("photos.accent.lime", "Lime"),
+    green: t("photos.accent.green", "Green"),
     teal: t("photos.accent.teal", "Teal"),
-    emerald: t("photos.accent.emerald", "Emerald"),
-    amber: t("photos.accent.amber", "Amber"),
-    graphite: t("photos.accent.graphite", "Graphite"),
+    steel: t("photos.accent.steel", "Steel"),
   })[id];
 type Accent = (typeof ACCENTS)[number]["id"];
 export type Theme = "system" | "light" | "dark";
@@ -74,26 +78,25 @@ const asTheme = (t: string | null | undefined): Theme => (t === "light" || t ===
 const lookListeners = new Set<() => void>();
 let look: Look = (() => {
   const a = read("photos-accent");
-  return { theme: asTheme(read(THEME_KEY)), accent: ACCENTS.some((x) => x.id === a) ? (a as Accent) : "yellow" };
+  return { theme: asTheme(read(THEME_KEY)), accent: ACCENTS.some((x) => x.id === a) ? (a as Accent) : "pink" };
 })();
-// Photos' own theme switch is gone (2026-11-30): its old key would only confuse
-try {
-  localStorage.removeItem("photos-theme");
-} catch {
-  /* storage off */
+/** The browser's own bar takes the colour of the room's paint. */
+function paintBar() {
+  const paint = getComputedStyle(document.documentElement).backgroundColor;
+  document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((el) => {
+    el.media = "all";
+    el.content = paint;
+  });
 }
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paintBar);
 
 function applyLook(l: Look) {
   const root = document.documentElement;
   if (l.theme === "system") delete root.dataset.theme;
   else root.dataset.theme = l.theme;
-  root.dataset.accent = l.accent;
-  const dark = l.theme === "dark" || (l.theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
-  document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((m) => {
-    m.dataset.media ??= m.media;
-    m.media = l.theme === "system" ? m.dataset.media : "all";
-    m.content = (l.theme === "system" ? m.dataset.media.includes("dark") : dark) ? "#18171a" : "#f2f1f3";
-  });
+  if (l.accent === "pink") delete root.dataset.accent;
+  else root.dataset.accent = l.accent;
+  paintBar();
 }
 applyLook(look);
 
@@ -109,7 +112,7 @@ const commitLook = (next: Look) => {
 export function setTheme(theme: string | null | undefined) {
   const t = asTheme(theme);
   write(THEME_KEY, t);
-  if (t !== look.theme) transition(() => commitLook({ ...look, theme: t }), "fade");
+  if (t !== look.theme) transition(() => commitLook({ ...look, theme: t }));
 }
 
 export function useLook() {
@@ -122,7 +125,7 @@ export function useLook() {
   );
   return {
     ...l,
-    setAccent: (accent: Accent) => accent !== look.accent && transition(() => commitLook({ ...look, accent }), "fade"),
+    setAccent: (accent: Accent) => accent !== look.accent && transition(() => commitLook({ ...look, accent })),
   };
 }
 
@@ -168,47 +171,15 @@ const moreGroups = (): readonly { title: string; places: readonly Place[] }[] =>
     ],
   },
   { title: t("photos.nav.group_backup", "Backup"), places: [{ path: "/backup", label: t("photos.nav.backup", "Backup"), icon: ArrowUp }] },
-  // one place, no title of its own (the More sheet hides a one-place group's label)
-  { title: "", places: [{ path: "/notifications", label: t("photos.notifications.title", "Notifications"), icon: Bell }] },
 ];
 const morePlaces = () => moreGroups().flatMap((g) => g.places);
 
 const isOn = (path: string, p: string) => (p === "/" ? path === "/" : path === p || path.startsWith(`${p}/`));
 const activeOf = (path: string, list: readonly { path: string }[]) => list.find((s) => isOn(path, s.path))?.path ?? "";
 
-/** Photos' mark (docs/brand/photos-mark.svg, the OwnWing icon style: .claude/skills/ownwing-icons): a
- *  pale sun over two white hills in a rounded frame, on the yellow-to-amber tile; in colour wherever
- *  it shows (the brand pill, the phone header, sign-in, share pages). */
+/** Photos' icon (docs/brand/system: the generator writes it). */
 export function Mark({ size = 34 }: { size?: number }) {
-  const id = `pm${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
-  return (
-    <svg className="mark" viewBox="0 0 120 120" width={size} height={size} aria-hidden>
-      <defs>
-        <linearGradient id={`${id}g`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#FFD54A" />
-          <stop offset="1" stopColor="#FF9F0A" />
-        </linearGradient>
-        <clipPath id={`${id}f`}>
-          <rect x="26" y="32" width="68" height="56" rx="12" />
-        </clipPath>
-      </defs>
-      <rect width="120" height="120" rx="28" fill={`url(#${id}g)`} />
-      <path d="M38 30 H82 A14 14 0 0 1 96 44 V76 A14 14 0 0 1 82 90 H38 A14 14 0 0 1 24 76 V44 A14 14 0 0 1 38 30 Z" fill="none" stroke="#FFFFFF" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="74" cy="48" r="8" fill="#FFF1C4" />
-      <path clipPath={`url(#${id}f)`} d="M20 96 V90 L50 61 A4 4 0 0 1 56 61 L66 73 L73 66 A4 4 0 0 1 79 66 L100 90 V96 Z" fill="#FFFFFF" />
-    </svg>
-  );
-}
-
-// the page has moved: the bars draw their hairline (see "a hairline under the lowest bar" in app.css)
-{
-  let raf = 0;
-  const mark = () => {
-    raf = 0;
-    document.documentElement.toggleAttribute("data-scrolled", window.scrollY > 0);
-  };
-  window.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(mark); }, { passive: true });
-  mark();
+  return <img className="mark" src="/icons/icon.svg" width={size} height={size} alt="" />;
 }
 
 /** Who is signed in, as `/api/session` says (from their OwnWing token). */
@@ -386,7 +357,7 @@ function useShellKeys() {
         toggleSidebar();
       } else if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey) {
         // a viewer, sheet or menu on top owns the keys
-        if (document.querySelector(".viewer, .sheet, .menu-pop, .confirm, .review-deck")) return;
+        if (document.querySelector(".viewer, .sheet, .menu, .review-deck")) return;
         const field = searchField();
         if (!field) return;
         e.preventDefault();
@@ -399,36 +370,49 @@ function useShellKeys() {
   }, []);
 }
 
-/** The top bar (wide screens): the brand pill (the mark and wordmark, the sidebar toggle), then what
- *  is being prepared, and search, always last. Places are never here: they are in the sidebar. */
+/** The top bar (wide screens): Photos' icon and name (home) with the sidebar's toggle, whose icon says what it will
+ *  do; then what is being prepared, search and the bell. */
 export function TopBar({ path, status }: { path: string; status: Status | null }) {
   const side = useSidebar();
   useShellKeys();
   const working = status ? status.jobs.thumbs + status.jobs.proxy + status.jobs.embed + status.jobs.faces : 0;
   const toggleLabel = side === "open" ? t("photos.nav.hide_sidebar", "Hide the sidebar") : t("photos.nav.show_sidebar", "Show the sidebar");
   return (
-    <header className="top" data-shell-top>
-      {/* the twin of the open sidebar's user pill, always its width: the mark and wordmark (home), and
-          the toggle at the end, whose icon says what it will do */}
-      <div className="panel pill brand-pill">
-        <a href="/" className="brand-link" onClick={(e) => link(e, "/")} aria-label={t("photos.nav.home_label", "Photos, home")}>
-          <Mark size={30} />
+    <header className="top">
+      <div className="logo-pill">
+        <a href="/" className="brand" onClick={(e) => link(e, "/")} aria-label={t("photos.nav.home_label", "Photos, home")}>
+          <Mark size={46} />
           <span className="wordmark">Photos</span>
         </a>
-        <button type="button" className="side-toggle" onClick={toggleSidebar} aria-expanded={side === "open"} aria-controls="sidebar"
+        <button type="button" className="side-toggle pressable" onClick={toggleSidebar} aria-expanded={side === "open"} aria-controls="sidebar"
           aria-label={toggleLabel} title={`${toggleLabel} (${isMac ? "⌘\\" : "Ctrl+\\"})`} aria-keyshortcuts={isMac ? "Meta+\\" : "Control+\\"}>
-          {side === "open" ? <SidebarCollapse size={20} className="rtl-flip" /> : <SidebarExpand size={20} className="rtl-flip" />}
+          {side === "open" ? <SidebarCollapse size={20} /> : <SidebarExpand size={20} />}
         </button>
       </div>
-      <div className="top-tools">
-        {working > 0 && (
-          <span className="panel pill working" title={t("photos.nav.working", "{count, plural, one {# item is being prepared: thumbnails, search and faces} other {# items are being prepared: thumbnails, search and faces}}", { count: working })}>
-            <span className="dot" /> <span className="figures">{num.format(working)}</span>
-          </span>
-        )}
-        <TopSearch path={path} total={status ? status.photos + status.videos : 0} />
-      </div>
+      {working > 0 && (
+        <span className="working" title={t("photos.nav.working", "{count, plural, one {# item is being prepared: thumbnails, search and faces} other {# items are being prepared: thumbnails, search and faces}}", { count: working })}>
+          <span className="spinner" aria-hidden /> <span className="figures">{num.format(working)}</span>
+        </span>
+      )}
+      <TopSearch path={path} total={status ? status.photos + status.videos : 0} />
+      <BellLink path={path} />
     </header>
+  );
+}
+
+/** What's new, with how many are unread: the place Notifications, in the top bar and the phone's header. */
+function BellLink({ path }: { path: string }) {
+  const unread = useUnread();
+  const on = path === "/notifications";
+  return (
+    <a href="/notifications" className="bell round pressable" onClick={(e) => link(e, "/notifications")} aria-label={unreadLabel(unread)} aria-current={on ? "page" : undefined}>
+      <Bell size={22} weight={on ? "fill" : "regular"} />
+      {unread > 0 && (
+        <span className="count figures" aria-hidden>
+          {unread > 99 ? "99+" : num.format(unread)}
+        </span>
+      )}
+    </a>
   );
 }
 
@@ -445,11 +429,11 @@ function TopSearch({ path, total }: { path: string; total: number }) {
   }
   const input = useRef<HTMLInputElement>(null);
   return (
-    <form className={`panel pill search-pill${own ? " stand-aside" : ""}`} aria-hidden={own || undefined} role="search" onSubmit={(e) => { e.preventDefault(); if (v.trim()) navigate(`/search?q=${encodeURIComponent(v.trim())}`); }}>
+    <form className={`search-pill${own ? " stand-aside" : ""}`} aria-hidden={own || undefined} role="search" onSubmit={(e) => { e.preventDefault(); if (v.trim()) navigate(`/search?q=${encodeURIComponent(v.trim())}`); }}>
       <MagnifyingGlass size={18} />
       <input ref={input} value={v} onChange={(e) => setV(e.target.value)} placeholder={total ? t("photos.nav.search_count", "{count, plural, one {Search # photo} other {Search # photos}}", { count: total }) : t("photos.nav.search_all", "Search your photos")} aria-label={t("photos.nav.search", "Search")} aria-keyshortcuts="/" dir="auto" enterKeyHint="search"
         onKeyDown={(e) => { if (e.key === "Escape") { setV(urlQ()); (e.target as HTMLInputElement).blur(); } }} />
-      {v ? <ClearButton onClear={() => { setV(""); if (location.pathname === "/search") leaveSearch(); else input.current?.focus(); }} /> : <kbd className="search-key" aria-hidden>/</kbd>}
+      {v ? <ClearButton onClear={() => { setV(""); if (location.pathname === "/search") leaveSearch(); else input.current?.focus(); }} /> : <kbd className="hint" aria-hidden>/</kbd>}
     </form>
   );
 }
@@ -472,7 +456,7 @@ function initials(a: Account | null) {
 /** The person's name to show: their name, else their username, else "Your account". */
 export const accountName = (a: Account | null) => a?.name?.trim() || a?.username || t("photos.nav.account", "Your account");
 
-/** The person's avatar: a circle in Photos' accent with their initials (a person's outline when
+/** The person's avatar: an ink circle with their initials (a person's outline when
  *  OwnWing has given neither name nor username). */
 export function Avatar({ account, size }: { account: Account | null; size?: number }) {
   const i = initials(account);
@@ -493,7 +477,7 @@ function AccountMenu({ account, onSignOut, placement }: { account: Account | nul
     // not modal: a modal menu locks the page's scrolling, which hides the scrollbar and widens the page
     <Dropdown.Root modal={false} dir={tr().dir}>
       {side ? (
-        <Dropdown.Trigger className="panel pill user-pill pressable" aria-label={label}>
+        <Dropdown.Trigger className="user-pill pressable" aria-label={label}>
           <Avatar account={account} />
           <span className="user-text">
             <span className="user-name"><bdi>{accountName(account)}</bdi></span>
@@ -506,24 +490,24 @@ function AccountMenu({ account, onSignOut, placement }: { account: Account | nul
         </Dropdown.Trigger>
       )}
       <Dropdown.Portal>
-        <Dropdown.Content className="menu-pop account-pop" side={side ? (tr().dir === "rtl" ? "left" : "right") : "bottom"} align="end" sideOffset={side ? 12 : 8} collisionPadding={12}>
+        <Dropdown.Content className="menu account-menu" side={side ? (tr().dir === "rtl" ? "left" : "right") : "bottom"} align="end" sideOffset={side ? 14 : 8} collisionPadding={12}>
           {account && (account.name || account.username) && (
-            <div className="account-who">
+            <div className="menu-head">
               <strong><bdi>{accountName(account)}</bdi></strong>
-              {account.username && <span><bdi>@{account.username}</bdi></span>}
+              {account.username && <bdi className="muted" dir="ltr">@{account.username}</bdi>}
             </div>
           )}
           <Dropdown.Item className="menu-item" onSelect={() => navigate("/settings")}><GearSix size={18} /> {t("photos.nav.settings", "Settings")}</Dropdown.Item>
           <Dropdown.Item className="menu-item" asChild>
             <a href={OWNWING_ID_ACCOUNT} target="_blank" rel="noreferrer">
               <UserCircle size={18} /> {t("photos.nav.ownwing_account", "Your OwnWing account")}
-              <ArrowUpRight size={16} className="menu-ext rtl-flip" />
+              <ArrowUpRight size={16} className="menu-end" />
             </a>
           </Dropdown.Item>
           <Dropdown.Item className="menu-item" asChild>
             <a href={OWNWING_ID_APPS} target="_blank" rel="noreferrer">
               <GridFour size={18} /> {t("photos.nav.all_apps", "All apps")}
-              <ArrowUpRight size={16} className="menu-ext rtl-flip" />
+              <ArrowUpRight size={16} className="menu-end" />
             </a>
           </Dropdown.Item>
           <Dropdown.Separator className="menu-sep" />
@@ -534,52 +518,47 @@ function AccountMenu({ account, onSignOut, placement }: { account: Account | nul
   );
 }
 
-export function AccentSwatches({ value, onChange, size = 30 }: { value: string; onChange(a: Accent): void; size?: number }) {
+export function AccentSwatches({ value, onChange }: { value: string; onChange(a: Accent): void }) {
   return (
     <div className="swatches" role="radiogroup" aria-label={t("photos.nav.accent", "Accent colour")}>
       {ACCENTS.map((a) => (
         <button key={a.id} type="button" role="radio" aria-checked={value === a.id} aria-label={accentName(a.id)} title={accentName(a.id)}
-          className="swatch pressable" style={{ background: a.swatch, width: size, height: size, ...("ink" in a ? { "--swatch-ink": a.ink } : {}) } as React.CSSProperties} onClick={() => onChange(a.id)}>
-          {value === a.id && <Check size={size * 0.5} weight="bold" />}
+          className={`swatch pressable${value === a.id ? " on" : ""}`} style={{ background: a.swatch }} onClick={() => onChange(a.id)}>
+          {value === a.id && <Check size={18} weight="bold" />}
         </button>
       ))}
     </div>
   );
 }
 
-/** One group of the sidebar: its title (not for the first), its places on a card, and the black
- *  indicator that slides to the open one. */
+/** One group of the sidebar: its title (not for the first), its places, and the ink capsule that slides to the open one. */
 function SideGroup({ title, places, path, status, open }: { title?: string; places: readonly Place[]; path: string; status: Status | null; open: boolean }) {
   const active = activeOf(path, places);
   const { container, indicator } = useSlideIndicator<HTMLDivElement, HTMLSpanElement>(active);
-  const unread = useUnread();
   return (
     <div className="side-group" role="group" aria-label={title || undefined}>
-      {title && <div className="side-title" aria-hidden><span>{title}</span></div>}
-      <div className="panel side-card">
+      {title && <div className="side-title" aria-hidden>{title}</div>}
         <div ref={container} data-slide className="slide-col">
           <span ref={indicator} aria-hidden className="slide-ind" />
           {places.map(({ path: p, label, icon: Icon }) => {
             const on = p === active;
-            const bell = p === "/notifications";
-            const count = bell ? unread : p === "/trash" && status?.trashed ? status.trashed : 0;
+            const count = p === "/trash" && status?.trashed ? status.trashed : 0;
             return (
-              <a key={p} href={p} data-active={on} aria-current={on ? "page" : undefined} aria-label={bell ? unreadLabel(count) : count ? t("photos.nav.place_count", "{place}, {count}", { place: label, count }) : undefined}
+              <a key={p} href={p} data-active={on} aria-current={on ? "page" : undefined} aria-label={count ? t("photos.nav.place_count", "{place}, {count}", { place: label, count }) : undefined}
                 title={open ? undefined : label} className="side-item" onClick={(e) => link(e, p)}>
                 <Icon size={20} weight={on ? "fill" : "regular"} />
                 <span className="side-label">{label}</span>
-                {count > 0 && <span className={`side-count figures${bell ? " accent" : ""}`}>{count > 99 ? "99+" : num.format(count)}</span>}
+                {count > 0 && <span className="side-count">{num.format(count)}</span>}
               </a>
             );
           })}
         </div>
-      </div>
     </div>
   );
 }
 
 /** The sidebar (wide screens): every place, the four main ones first, then the iPhone's More groups,
- *  and the person at its foot. Open, 248 px with labels; closed, a 56 px rail. The places scroll on
+ *  and the person at its foot. Open, with labels; closed, a rail of icons. The places scroll on
  *  short windows; the person always stays in view. */
 export function SideColumn({ path, status, account, onSignOut }: { path: string; status: Status | null; account: Account | null; onSignOut(): void }) {
   const open = useSidebar() === "open";
@@ -591,7 +570,7 @@ export function SideColumn({ path, status, account, onSignOut }: { path: string;
     places.current?.querySelector<HTMLElement>('[aria-current="page"]')?.scrollIntoView({ block: "nearest" });
   }, [path, open]);
   return (
-    <aside ref={ref} className="side" id="sidebar" data-shell-side data-peek={peek || undefined}>
+    <aside ref={ref} className="side" id="sidebar" data-peek={peek || undefined}>
       <nav ref={places} className="side-places" aria-label={t("photos.nav.sections", "Sections")}>
         <SideGroup places={tabs()} path={path} status={status} open={wide} />
         {moreGroups().map((g) => <SideGroup key={g.title} title={g.title} places={g.places} path={path} status={status} open={wide} />)}
@@ -603,112 +582,68 @@ export function SideColumn({ path, status, account, onSignOut }: { path: string;
   );
 }
 
-/** The name of the open page, for the phone header once the page's own title has scrolled away. */
-function titleOf(path: string) {
-  if (path === "/") return "";
-  if (path.startsWith("/folders/")) return decodeURIComponent(path.split("/").pop() ?? "");
-  const all = [...tabs(), ...morePlaces(), { path: "/settings", label: t("photos.nav.settings", "Settings") }, { path: "/search", label: t("photos.nav.search", "Search") }];
-  return all.find((s) => s.path !== "/" && isOn(path, s.path))?.label ?? "";
-}
-
-/** Phone header: the mark and wordmark, search, and the account. It stays at the top while the page
- *  scrolls; once the page's title has gone under it, the wordmark gives way to that title. */
+/** Phone header: the icon and name, search, the bell and the account. */
 export function MobileTop({ path, account, onSignOut }: { path: string; account: Account | null; onSignOut(): void }) {
-  const [state, setState] = useState<"top" | "scrolled" | "titled">("top");
-  useEffect(() => {
-    let raf = 0;
-    const on = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => setState(scrollY > 72 ? "titled" : scrollY > 4 ? "scrolled" : "top"));
-    };
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", on);
-      cancelAnimationFrame(raf);
-    };
-  }, [path]);
-  const title = titleOf(path);
-  const titled = state === "titled" && !!title;
   // a page with its own search field on screen needs no second one up here
   const ownSearch = path === "/search";
   return (
-    <header className={`mobile-top is-${state}${titled ? " has-title" : ""}`}>
-      <a href="/" className="mobile-brand pill panel" onClick={(e) => link(e, "/")} aria-label={t("photos.nav.home_label", "Photos, home")}>
-        <Mark size={28} />
-        <span className="mobile-names">
-          <span className="wordmark">Photos</span>
-          <span className="mobile-title" dir="auto" aria-hidden={!titled}>{title}</span>
-        </span>
+    <header className="mobile-top">
+      <a href="/" className="m-logo" onClick={(e) => link(e, "/")} aria-label={t("photos.nav.home_label", "Photos, home")}>
+        <Mark size={38} />
+        <span className="wordmark">Photos</span>
       </a>
-      <div className="mobile-tools">
-        <a href="/search" className={`panel round pressable mobile-search${ownSearch ? " stand-aside" : ""}`} aria-label={t("photos.nav.search", "Search")} aria-hidden={ownSearch || undefined} tabIndex={ownSearch ? -1 : undefined} onClick={(e) => link(e, "/search")}><MagnifyingGlass size={19} /></a>
-        <AccountMenu account={account} onSignOut={onSignOut} placement="header" />
-      </div>
+      {!ownSearch && <a href="/search" className="round pressable" aria-label={t("photos.nav.search", "Search")} onClick={(e) => link(e, "/search")}><MagnifyingGlass size={20} /></a>}
+      <BellLink path={path} />
+      <AccountMenu account={account} onSignOut={onSignOut} placement="header" />
     </header>
   );
 }
 
-/** Phone navigation: a floating pill whose black indicator slides to the open section and grows its
- *  label; More opens every other place, grouped as on the iPhone. */
+/** Phone navigation: a floating ink bar with the four main places (the open one a drop of the room's colour with its
+ *  name); every other place is behind More, grouped as on the iPhone, and shows there while it is open. */
 export function TabBar({ path, status }: { path: string; status: Status | null }) {
-  const [more, setMore] = useState(false);
-  const unread = useUnread();
   const tabList = tabs();
   const tab = activeOf(path, tabList);
-  const key = tab || (activeOf(path, morePlaces()) ? "more" : "");
-  const { container, indicator } = useSlideIndicator<HTMLDivElement, HTMLSpanElement>(key);
-  const go = (p: string) => {
-    setMore(false);
-    navigate(p);
-  };
+  const more = morePlaces().find((s) => isOn(path, s.path));
+  const { container, indicator } = useSlideIndicator<HTMLDivElement, HTMLSpanElement>(tab || more?.path || "");
   return (
-    <>
-      <nav aria-label={t("photos.nav.sections", "Sections")} className="tabbar">
-        <div ref={container} data-slide className="panel tabbar-pill">
-          <span ref={indicator} aria-hidden className="slide-ind" />
-          {tabList.map(({ path: p, label, icon: Icon }) => {
-            const on = p === key;
-            return (
-              <a key={p} href={p} data-active={on} aria-current={on ? "page" : undefined} aria-label={label} className={`tab${on ? " on" : ""}`} onClick={(e) => link(e, p)}>
-                <Icon size={21} weight={on ? "fill" : "regular"} />
-                {on && <span>{label}</span>}
-              </a>
-            );
-          })}
-          <button type="button" data-active={key === "more"} aria-label={t("photos.nav.more", "More")} className={`tab${key === "more" ? " on" : ""}`} onClick={() => setMore(true)}>
-            <DotsThreeOutline size={21} weight={key === "more" ? "fill" : "regular"} />
-            {key === "more" && <span>{t("photos.nav.more", "More")}</span>}
-          </button>
-        </div>
-      </nav>
-      <Dialog.Root open={more} onOpenChange={setMore}>
-        <Dialog.Portal>
-          <Dialog.Overlay className="sheet-scrim" />
-          <Dialog.Content className="sheet" aria-describedby={undefined}>
-            <div className="sheet-head">
-              <Dialog.Title className="sheet-title">{t("photos.nav.more", "More")}</Dialog.Title>
-              <Dialog.Close className="icon-btn" aria-label={t("photos.common.close", "Close")}><X size={20} /></Dialog.Close>
-            </div>
-            {moreGroups().map((g) => (
-              <section key={g.title} className="more-group" aria-label={g.title}>
-                {g.places.length > 1 && <h3 className="more-label">{g.title}</h3>}
-                <div className="more-grid">
+    <nav aria-label={t("photos.nav.sections", "Sections")} className="tab-bar pill">
+      <div ref={container} data-slide className="slide-row">
+        <span ref={indicator} aria-hidden className="slide-ind" />
+        {tabList.map(({ path: p, label, icon: Icon }) => {
+          const on = p === tab;
+          return (
+            <a key={p} href={p} data-active={on} aria-current={on ? "page" : undefined} aria-label={label} className="tab" onClick={(e) => link(e, p)}>
+              <Icon size={22} weight={on ? "fill" : "regular"} />
+              {on && <span className="tab-label">{label}</span>}
+            </a>
+          );
+        })}
+        <Dropdown.Root modal={false} dir={tr().dir}>
+          <Dropdown.Trigger asChild>
+            <button type="button" data-active={!!more} aria-label={t("photos.nav.more", "More")} className="tab">
+              {more ? <more.icon size={22} weight="fill" /> : <DotsThree size={22} weight="bold" />}
+              {more && <span className="tab-label">{more.label}</span>}
+            </button>
+          </Dropdown.Trigger>
+          <Dropdown.Portal>
+            <Dropdown.Content className="menu more-menu" side="top" align="end" sideOffset={16} collisionPadding={14}>
+              {moreGroups().map((g) => (
+                <Dropdown.Group key={g.title}>
+                  {g.places.length > 1 && <Dropdown.Label className="menu-label">{g.title}</Dropdown.Label>}
                   {g.places.map(({ path: p, label, icon: Icon }) => (
-                    <button key={p} type="button" className={`more-tile pressable${isOn(path, p) ? " on" : ""}`} onClick={() => go(p)}>
-                      <Icon size={24} />
-                      <span>{label}</span>
-                      {p === "/trash" && status?.trashed ? <small className="figures">{status.trashed}</small> : null}
-                      {p === "/notifications" && unread > 0 ? <small className="figures accent">{unread > 99 ? "99+" : num.format(unread)}</small> : null}
-                    </button>
+                    <Dropdown.Item key={p} className="menu-item" onSelect={() => navigate(p)}>
+                      <Icon size={20} weight={isOn(path, p) ? "fill" : "regular"} /> {label}
+                      {p === "/trash" && status?.trashed ? <span className="menu-end muted figures">{num.format(status.trashed)}</span> : null}
+                    </Dropdown.Item>
                   ))}
-                </div>
-              </section>
-            ))}
-          </Dialog.Content>
-        </Dialog.Portal>
-      </Dialog.Root>
-    </>
+                </Dropdown.Group>
+              ))}
+            </Dropdown.Content>
+          </Dropdown.Portal>
+        </Dropdown.Root>
+      </div>
+    </nav>
   );
 }
 
@@ -738,49 +673,53 @@ export function ToTop({ path }: { path: string }) {
   );
 }
 
-export function PageHead({ title, note, children, big }: { title: ReactNode; note?: ReactNode; children?: ReactNode; big?: boolean }) {
+/** The end of the title's line, where a list puts its own tools (HeadTools): the open page's, or none. */
+let headSlot: HTMLElement | null = null;
+const slotListeners = new Set<() => void>();
+const setHeadSlot = (el: HTMLElement | null) => {
+  headSlot = el;
+  slotListeners.forEach((l) => l());
+};
+const onHeadSlot = (fn: () => void) => {
+  slotListeners.add(fn);
+  return () => void slotListeners.delete(fn);
+};
+
+/** Tools of what the page shows, beside its title; over the content on a page with no title on the paint,
+ *  and for a list that is only a part of its page (`inline`). */
+export function HeadTools({ inline, children }: { inline?: boolean; children: ReactNode }) {
+  const slot = useSyncExternalStore(onHeadSlot, () => headSlot);
+  return slot && !inline ? createPortal(children, slot) : <div className="list-tools">{children}</div>;
+}
+
+/** A page's title on the paint: a line beside it, tools at the end. It stands first in the page: the sheet starts at
+ *  its foot. */
+export function PageHead({ title, note, children }: { title: ReactNode; note?: ReactNode; children?: ReactNode }) {
   return (
-    <div className={`page-head${big ? " big" : ""}`}>
+    <div className="page-head">
       <div className="page-head-text">
-        {typeof title === "string" ? <BlurText as="h1" text={title} /> : title}
-        {note && <p>{note}</p>}
+        {typeof title === "string" ? <RiseText as="h1" className="page-title" text={title} /> : title}
+        {note && <p className="page-sub">{note}</p>}
       </div>
-      {children && <div className="head-actions">{children}</div>}
+      <div className="page-tools">
+        {children}
+        <div ref={setHeadSlot} className="head-slot" />
+      </div>
     </div>
   );
 }
 
-/** Marks a sticky bar with data-stuck while it is pinned at its top offset (its fade shows only then). */
-export function useStuck<T extends HTMLElement>() {
-  const ref = useRef<T>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    let top = 0;
-    let raf = 0;
-    const measure = () => {
-      top = parseFloat(getComputedStyle(el).top) || 0;
-    };
-    const check = () => {
-      raf = 0;
-      el.toggleAttribute("data-stuck", scrollY > 0 && el.getBoundingClientRect().top <= top + 0.5);
-    };
-    const on = () => {
-      if (!raf) raf = requestAnimationFrame(check);
-    };
-    const onResize = () => {
-      measure();
-      on();
-    };
-    measure();
-    check();
-    window.addEventListener("scroll", on, { passive: true });
-    window.addEventListener("resize", onResize);
-    return () => {
-      window.removeEventListener("scroll", on);
-      window.removeEventListener("resize", onResize);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
-  return ref;
+export type Bird = "owen" | "owen-think" | "owen-cheer" | "owen-sleep" | "luna" | "bill";
+
+/** Nothing here: a bird, a line, and what fills the page. */
+export function Empty({ bird = "owen", title, children }: { bird?: Bird; title?: ReactNode; children?: ReactNode }) {
+  return (
+    <div className="empty">
+      <div className="empty-art" aria-hidden>
+        <img src={`/flock/${bird}.svg`} alt="" />
+      </div>
+      {title && <strong>{title}</strong>}
+      {children}
+    </div>
+  );
 }

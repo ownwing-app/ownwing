@@ -1,32 +1,25 @@
 package app.ownwing.security
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.ownwing.core.t
-import app.ownwing.ui.BrandCookie
+import app.ownwing.ui.Bird
+import app.ownwing.ui.FloorScene
+import app.ownwing.ui.InkButton
+import app.ownwing.ui.MomentText
+import app.ownwing.ui.SystemBarIcons
+import app.ownwing.ui.isDark
+import app.ownwing.ui.room
 import app.ownwing.ui.symbols.Sym
 import kotlinx.coroutines.launch
 
@@ -46,26 +39,12 @@ fun LockScreen(lock: AppLock) {
     LockContent(title, reason, ::unlock)
 }
 
-/** The lock's page: the OwnWing cookie, a `displaySmall` title and a full-width Unlock button at the bottom; the prompt itself is the system's. */
+/** The lock's page: Luna on her floor, what is locked and the one button; the prompt itself is the system's. */
 @Composable
 fun LockContent(title: String, reason: String, onUnlock: () -> Unit) {
-    val p = MaterialTheme.colorScheme
-    Column(
-        Modifier.fillMaxSize().background(p.surface).clickable(enabled = false) {}.safeDrawingPadding().padding(24.dp).testTag("lock"),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Column(Modifier.weight(1f).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically)) {
-            BrandCookie(136.dp)
-            Text(title, style = MaterialTheme.typography.displaySmallEmphasized, color = p.onSurface, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 20.dp))
-            Text(reason, style = MaterialTheme.typography.bodyLarge, color = p.onSurfaceVariant, textAlign = TextAlign.Center)
-        }
-        Button(
-            onClick = onUnlock, shapes = ButtonDefaults.shapes(),
-            modifier = Modifier.fillMaxWidth().heightIn(min = ButtonDefaults.MediumContainerHeight),
-            contentPadding = ButtonDefaults.contentPaddingFor(ButtonDefaults.MediumContainerHeight),
-        ) {
-            Icon(Sym.Fingerprint, null, Modifier.size(ButtonDefaults.iconSizeFor(ButtonDefaults.MediumContainerHeight)))
-            Text(t("android.lock.unlock", "Unlock"), Modifier.padding(start = 8.dp), style = MaterialTheme.typography.titleMedium)
-        }
+    SystemBarIcons(darkStatus = !MaterialTheme.colorScheme.isDark, darkNavigation = MaterialTheme.room.onPaint.luminance() < 0.5f)
+    FloorScene(Bird.Luna, Modifier.fillMaxSize().clickable(enabled = false) {}.testTag("lock"), level = 0.44f, birdHeight = 230.dp) {
+        MomentText(title, reason)
+        InkButton(t("android.lock.unlock", "Unlock"), onUnlock, Modifier.padding(top = 12.dp), icon = Sym.Fingerprint)
     }
 }

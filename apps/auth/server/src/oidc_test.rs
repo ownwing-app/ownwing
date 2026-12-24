@@ -543,8 +543,8 @@ async fn the_phone_signs_in_with_the_native_flow() {
     let apps = found["data"]["apps"].as_array().unwrap();
     let urls: Vec<(&str, &str)> = apps.iter().map(|a| (a["id"].as_str().unwrap(), a["url"].as_str().unwrap())).collect();
     assert_eq!(urls, [("photos", "https://photos.example.com"), ("notes", "https://notes.example.com"), ("calendar", "https://calendar.example.com"), ("reminders", "https://reminders.example.com"), ("contacts", "https://contacts.example.com"), ("sample-notes", "https://sample-notes.example.com")], "Files is off in these tests");
-    assert_eq!(apps[0], json!({ "id": "photos", "name": "Photos", "url": "https://photos.example.com", "icon": "https://ownwing.example.com/icons/photos.svg", "color": "#F4CE23", "core": true, "languages": crate::applications::languages("photos", None) }));
-    assert_eq!((apps[2]["icon"].as_str(), apps[2]["color"].as_str()), (Some("https://ownwing.example.com/icons/calendar.svg"), Some("#C8282E")));
+    assert_eq!(apps[0], json!({ "id": "photos", "name": "Photos", "url": "https://photos.example.com", "icon": "https://ownwing.example.com/icons/photos.svg", "color": "#FF7FA8", "core": true, "languages": crate::applications::languages("photos", None) }));
+    assert_eq!((apps[2]["icon"].as_str(), apps[2]["color"].as_str()), (Some("https://ownwing.example.com/icons/calendar.svg"), Some("#FF6152")));
     // an extension's tile: its manifest's colour and its own icon, served by OwnWing
     assert_eq!(apps[5], json!({ "id": "sample-notes", "name": "Sample Notes", "url": "https://sample-notes.example.com", "icon": "https://ownwing.example.com/icons/ext/sample-notes.svg", "color": "#FFD60A", "core": false, "ui": { "entry": "/api/ui/home", "accessory": "/api/ui/accessory", "live": "/api/live" }, "mark": "https://ownwing.example.com/icons/ext/sample-notes.png", "languages": [], "health": { "path": "/api/health", "read": ["steps", "workouts"] } }));
     // the same icon as a PNG for the phones, which draw no SVG

@@ -13,7 +13,7 @@ import { ask, openDialog } from "./ui";
 import { fail } from "./undo";
 import { Select } from "./select";
 
-export const COLORS = ["#34c759", "#0a84ff", "#ff9500", "#ff3b30", "#ffcc00", "#64d2ff", "#5e5ce6", "#bf5af2", "#ff2d55", "#a2845e"];
+export const COLORS = ["#ff6152", "#ff9a3d", "#ffc83d", "#a3d43b", "#2dbe8d", "#17b8c4", "#36a9ff", "#9a7bff", "#ff7fa8", "#8fa9cc"];
 
 const KEYS = ["books", "contacts", "duplicates", "photos"];
 export const refreshAll = () => invalidate(...KEYS);

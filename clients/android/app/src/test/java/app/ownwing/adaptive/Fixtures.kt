@@ -72,7 +72,7 @@ object Fixtures {
     /** The vectors' frozen moment: a Saturday in New York. */
     val env = linkedMapOf<String, Any?>(
         "locale" to "en-US", "timeZone" to "America/New_York", "now" to "2026-03-07T15:30:00Z", "firstWeekday" to 1.0, "hour12" to true, "platform" to "android",
-        "app" to linkedMapOf("id" to "sample", "name" to "Sample", "color" to "#5B6CFF"), "person" to linkedMapOf("sub" to "u_1", "name" to "Alice", "username" to "alice"),
+        "app" to linkedMapOf("id" to "sample", "name" to "Sample", "color" to "#36A9FF"), "person" to linkedMapOf("sub" to "u_1", "name" to "Alice", "username" to "alice"),
     )
 
     fun envStore() = EnvStore(env).also { it.ticking = false }
@@ -114,7 +114,7 @@ object Fixtures {
 
     /** A screen opened to the end of its first fetches: for a still picture. */
     fun open(path: String, transport: Transport = FakeTransport(routes()), cache: app.ownwing.adaptive.doc.ScreenCache? = null, scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)): ScreenModel {
-        val m = ScreenModel(path, ExtensionInfo("sample", "Sample", "#5B6CFF", emptyMap()), transport, cache, envStore(), scope)
+        val m = ScreenModel(path, ExtensionInfo("sample", "Sample", "#36A9FF", emptyMap()), transport, cache, envStore(), scope)
         runBlocking {
             m.load()
             var waited = 0

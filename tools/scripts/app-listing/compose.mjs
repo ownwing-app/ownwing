@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Step 3 of a listing's pictures: the feature graphic and the captioned screenshots, composed in HTML and CSS
-// (the raw shots in device frames on OwnWing's canvas, the headline in Geist, the app's mark and colour) and
+// (the raw shots in device frames on the app's own paint, the headline in Gabarito, the app's logo and name) and
 // photographed by Playwright, light and dark, as WebP into the extension's store/ folder; then the listing's
 // `generated` block (the pictures and the digest of what they were made from).
 //
@@ -12,6 +12,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { pathToFileURL } from "node:url";
+import { D, L, RESERVED, app } from "../../../docs/brand/system/tokens.mjs";
 import { RENDERER, REPO, playwright, readExtension } from "./lib.mjs";
 
 const [dir, work] = process.argv.slice(2);
@@ -20,11 +21,15 @@ if (!dir || !work) {
   process.exit(2);
 }
 const { ext, manifest, listing } = readExtension(dir);
-const accent = manifest.launcher?.color ?? "#1068F0";
+const room = app(manifest.launcher?.color ?? RESERVED.steel[0]);
 const icon = join(ext, manifest.launcher?.icon ?? "icon.svg");
-const fonts = join(RENDERER, "node_modules/@fontsource-variable/geist/files");
-const font = existsSync(fonts) ? readdirSync(fonts).find((f) => /latin-wght-normal\.woff2$/.test(f)) : null;
-if (!font) throw new Error(`Geist isn't installed: npm ci in ${relative(REPO, RENDERER)}`);
+const face = (family) => {
+  const dir = join(RENDERER, "node_modules/@fontsource-variable", family, "files");
+  const f = existsSync(dir) ? readdirSync(dir).find((n) => /latin-wght-normal\.woff2$/.test(n)) : null;
+  if (!f) throw new Error(`${family} isn't installed: npm ci in ${relative(REPO, RENDERER)}`);
+  return pathToFileURL(join(dir, f)).href;
+};
+const FONTS = { display: face("gabarito"), text: face("geist") };
 const SIZES = { feature: [1024, 500], web: [1920, 1200], iphone: [1080, 1920], android: [1080, 1920] };
 const PLATFORM_NAMES = { web: "Web", iphone: "iPhone", android: "Android" };
 
@@ -35,32 +40,29 @@ const raw = (platform, n, theme) => {
 };
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-// OwnWing's tokens (ownwing-design references/brand.md § 3), light and dark
-const TOKENS = {
-  light: { canvas: "oklch(0.925 0.004 300)", surface: "oklch(0.996 0.001 300)", surface2: "oklch(0.955 0.003 300)", line: "oklch(0.915 0.004 300)", ink: "oklch(0.2 0.006 285)", ink2: "oklch(0.44 0.006 285)", ink3: "oklch(0.54 0.006 285)", disc: 16, shadow: "0 48px 96px -40px oklch(0.25 0.03 285 / 0.45)" },
-  dark: { canvas: "oklch(0.13 0.004 285)", surface: "oklch(0.205 0.005 285)", surface2: "oklch(0.245 0.005 285)", line: "oklch(0.285 0.006 285)", ink: "oklch(0.965 0.003 285)", ink2: "oklch(0.8 0.004 285)", ink3: "oklch(0.68 0.005 285)", disc: 24, shadow: "0 48px 96px -40px oklch(0 0 0 / 0.7)" },
-};
-
+// The app's room: its paint, flat, with the words on it and the device drawn in the brand's ink line (docs/brand/system)
 function page(theme, [w, h], body) {
-  const t = TOKENS[theme];
+  const dark = theme === "dark" ? 1 : 0;
+  const t = dark ? D : L;
   return `<!doctype html><meta charset="utf-8"><style>
-@font-face { font-family: Geist; src: url("${pathToFileURL(join(fonts, font)).href}") format("woff2"); font-weight: 100 900; }
-:root { --canvas: ${t.canvas}; --surface: ${t.surface}; --surface-2: ${t.surface2}; --line: ${t.line}; --ink: ${t.ink}; --ink-2: ${t.ink2}; --ink-3: ${t.ink3}; --accent: ${accent}; --shadow: ${t.shadow}; color-scheme: ${theme}; }
+@font-face { font-family: Gabarito; src: url("${FONTS.display}") format("woff2"); font-weight: 400 900; }
+@font-face { font-family: Geist; src: url("${FONTS.text}") format("woff2"); font-weight: 100 900; }
+:root { --surface: ${t.surface}; --well: ${t.well}; --ink-3: ${t["ink-3"]}; --line: ${L.ink}; --paint: ${room.paint[dark]}; --on: ${room.on[dark]}; color-scheme: ${theme}; }
 * { box-sizing: border-box; margin: 0; }
 html, body { width: ${w}px; height: ${h}px; overflow: hidden; }
-body { position: relative; background: var(--canvas); color: var(--ink); font-family: Geist, sans-serif; font-optical-sizing: auto; -webkit-font-smoothing: antialiased; }
-.disc { position: absolute; border-radius: 50%; background: color-mix(in oklch, var(--accent) ${t.disc}%, transparent); }
-.brand { display: flex; align-items: center; gap: 0.5em; font-weight: 650; letter-spacing: -0.03em; line-height: 1; }
+body { position: relative; background: var(--paint); color: var(--on); font-family: Geist, sans-serif; -webkit-font-smoothing: antialiased; }
+.brand { display: flex; align-items: center; gap: 0.45em; font: 800 1em/1 Gabarito, sans-serif; letter-spacing: -0.03em; }
 .brand img { width: 1.9em; height: 1.9em; }
-h1 { font-weight: 650; letter-spacing: -0.035em; line-height: 1.04; text-wrap: balance; }
-p { color: var(--ink-2); line-height: 1.35; text-wrap: pretty; letter-spacing: -0.01em; }
-.device { position: absolute; background: #0d0d11; box-shadow: var(--shadow), 0 0 0 1.5px oklch(0.4 0.005 285 / 0.6); }
+h1 { font-family: Gabarito, sans-serif; font-weight: 800; letter-spacing: -0.035em; line-height: 1; text-wrap: balance; }
+p { line-height: 1.35; text-wrap: pretty; }
+.device { position: absolute; background: var(--line); }
 .device > img { display: block; width: 100%; }
 .island, .camera { position: absolute; left: 50%; transform: translateX(-50%); background: #000; border-radius: 999px; }
-.window { position: absolute; background: var(--surface); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow), 0 0 0 1px var(--line); }
-.bar { height: 60px; display: flex; align-items: center; padding: 0 22px; gap: 10px; border-bottom: 1px solid var(--line); }
-.bar i { width: 13px; height: 13px; border-radius: 50%; background: var(--ink-3); opacity: 0.35; }
-.address { margin-inline: auto; transform: translateX(-30px); width: 440px; height: 36px; border-radius: 999px; background: var(--surface-2); color: var(--ink-3); font-size: 16px; display: grid; place-items: center; letter-spacing: -0.01em; }
+.window { position: absolute; background: var(--surface); border: 8px solid var(--line); border-radius: 34px; overflow: hidden; }
+.bar { height: 60px; display: flex; align-items: center; padding: 0 22px; gap: 10px; border-bottom: 5px solid var(--line); }
+.bar i { width: 15px; height: 15px; border-radius: 50%; background: var(--on); border: 3px solid var(--line); }
+.bar i:nth-child(1) { background: #FFC83D; } .bar i:nth-child(2) { background: #fff; } .bar i:nth-child(3) { background: #A9C4FF; }
+.address { margin-inline: auto; transform: translateX(-34px); width: 440px; height: 36px; border-radius: 999px; background: var(--well); color: var(--ink-3); font-size: 17px; display: grid; place-items: center; }
 .window > img { display: block; width: 100%; }
 </style><body>${body}</body>`;
 }
@@ -91,7 +93,6 @@ function slide(shot, n, theme) {
   const [w, h] = SIZES[shot.platform];
   if (shot.platform === "web") {
     return page(theme, [w, h], `
-      <div class="disc" style="width:1500px;height:1500px;left:${w / 2 - 750}px;top:330px"></div>
       <div style="position:absolute;inset:84px 0 auto;display:grid;justify-items:center;gap:26px;text-align:center;padding:0 160px">
         ${brand(30)}
         <h1 style="font-size:72px;max-width:1400px">${esc(shot.headline)}</h1>
@@ -100,10 +101,9 @@ function slide(shot, n, theme) {
       ${browserWindow(src, 140, shot.caption ? 430 : 370, w - 280)}`);
   }
   return page(theme, [w, h], `
-    <div class="disc" style="width:1240px;height:1240px;left:${w / 2 - 620}px;top:700px"></div>
     <div style="position:absolute;inset:104px 84px auto;display:grid;gap:30px">
       ${brand(34)}
-      <h1 style="font-size:88px">${esc(shot.headline)}</h1>
+      <h1 style="font-size:104px">${esc(shot.headline)}</h1>
       ${shot.caption ? `<p style="font-size:36px">${esc(shot.caption)}</p>` : ""}
     </div>
     ${phone(shot.platform, src, (w - 760) / 2, shot.caption ? 720 : 640, 760)}`);
@@ -116,11 +116,10 @@ function feature(theme) {
   const platforms = [...new Set(shots.map((s) => s.platform))].sort((a, b) => Object.keys(PLATFORM_NAMES).indexOf(a) - Object.keys(PLATFORM_NAMES).indexOf(b));
   const device = hero.platform === "web" ? browserWindow(raw("web", hero.n, theme), 560, 70, 620) : phone(hero.platform, raw(hero.platform, hero.n, theme), 690, 52, 250);
   return page(theme, [w, h], `
-    <div class="disc" style="width:560px;height:560px;left:540px;top:90px"></div>
     <div style="position:absolute;left:64px;top:0;bottom:0;width:560px;display:grid;align-content:center;gap:22px">
       ${brand(34)}
       <h1 style="font-size:46px">${esc(listing.feature.headline)}</h1>
-      <p style="font-size:19px;color:var(--ink-3)">${platforms.map((p) => PLATFORM_NAMES[p]).join(" · ")}</p>
+      <p style="font-size:20px">${platforms.map((p) => PLATFORM_NAMES[p]).join(" · ")}</p>
     </div>
     ${device}`);
 }

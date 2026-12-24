@@ -39,7 +39,7 @@ struct DevLivePreview: View {
                 section(t("ios.live.preview.lock_screen", "Lock Screen")) {
                     ForEach(samples.indices, id: \.self) { i in
                         OwnWingLiveLockScreen(model: samples[i])
-                            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+                            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 24))
                     }
                 }
                 section(t("ios.live.preview.island", "Dynamic Island")) {
@@ -78,8 +78,8 @@ struct DevLivePreview: View {
                         }
                         .padding(.horizontal, 14).padding(.top, 14).padding(.bottom, 16)
                         .frame(maxWidth: 372)
-                        .background(Color.black, in: RoundedRectangle(cornerRadius: 44, style: .continuous))
-                        .overlay(RoundedRectangle(cornerRadius: 44, style: .continuous).strokeBorder(Color.white.opacity(0.14), lineWidth: 1))
+                        .background(Color.black, in: RoundedRectangle(cornerRadius: 44))
+                        .overlay(RoundedRectangle(cornerRadius: 44).strokeBorder(Color.white.opacity(0.14), lineWidth: 1))
                         .environment(\.colorScheme, .dark)
                     }
                 }

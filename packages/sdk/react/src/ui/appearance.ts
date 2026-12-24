@@ -1,5 +1,6 @@
 // What the page's CSS says: a token's colour in the current appearance (for the ink rule) and the theme's own ink.
 import { parseHex, type ResolveColor, type RGBA } from "@ownwing/sdk/ui";
+import { color } from "../runtime/style.ts";
 
 let canvas: CanvasRenderingContext2D | null | undefined;
 function pixel(css: string): RGBA | null {
@@ -19,7 +20,6 @@ function pixel(css: string): RGBA | null {
   return [d[0]!, d[1]!, d[2]!, d[3]! / 255];
 }
 
-const TOKEN_VAR: Record<string, string> = { accentSoft: "--accent-soft", lineStrong: "--line-strong", primaryInk: "--primary-ink", surface2: "--surface-2", surface3: "--surface-3", ink2: "--ink-2", ink3: "--ink-3" };
 const cache = new Map<string, RGBA | null>();
 let cacheKey = "";
 
@@ -34,9 +34,9 @@ export function resolveColor(scheme: string): ResolveColor {
     if (hex) return hex;
     if (cache.has(c)) return cache.get(c) ?? null;
     if (c === "clear") return [0, 0, 0, 0];
-    const name = /^(red|orange|yellow|green|mint|teal|cyan|blue|indigo|purple|pink|brown|gray)$/.test(c) ? `--c-${c}` : (TOKEN_VAR[c] ?? `--${c}`);
     const probe = document.createElement("span");
-    probe.style.color = `var(${name})`;
+    probe.style.color = color(c) ?? "transparent";
+    probe.style.colorScheme = scheme;
     probe.style.display = "none";
     document.documentElement.appendChild(probe);
     const css = getComputedStyle(probe).color;

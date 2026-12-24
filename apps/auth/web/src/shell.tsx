@@ -1,9 +1,8 @@
-// The app frame, the same in every OwnWing web app (.claude/skills/ownwing-design/references/app-shell.md),
-// as Files draws it (apps/files/web/src/shell.tsx): a rounded shell on a darker canvas; along the top
-// the brand pill (the OwnWing mark, the wordmark, the sidebar's toggle) and search, last; a sidebar
-// that opens (248px) and closes (a 56px rail, which peeks open over the page under a resting
-// pointer): the places in groups with a sliding black pill, and you at the foot. Phones get a slim
-// header (the brand, a round search button, the avatar) and a floating tab bar with More.
+// The room every OwnWing web app shares (.claude/skills/ownwing-design/references/app-shell.md), here OwnWing's
+// own blue: along the top the logo and its name (Home), the search and the bell; a sidebar on the paint
+// that opens and closes (a rail, which peeks open over the sheet under a resting pointer): the places in
+// groups, the open one an ink capsule, and you at the foot. Phones get a header (the logo, search, the
+// bell, the avatar) and a floating tab bar with More. Home has its own top (Home.tsx).
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { initials, type Me } from "./api";
@@ -14,7 +13,7 @@ import { Mark } from "./marks";
 import { follow, navigate } from "./router";
 import { phoneTabs, placeGroups, type Place, type Section } from "./places";
 import { SearchPill } from "./search";
-import { UnreadCount } from "./Notifications";
+import { BellLink, UnreadCount } from "./Notifications";
 import { signOut, useConfirm } from "./ui";
 import { t } from "./i18n";
 
@@ -34,50 +33,47 @@ export function useSidebarKey() {
   }, []);
 }
 
-/** Wide screens' top bar: the brand pill at the start, search last at the end. The brand pill is the
- *  twin of the open sidebar's user pill and never changes size; only its toggle's icon changes.
- *  `search` false: Home, whose own field is the search (one field on screen). */
-export function TopBar({ me, search = true }: { me: Me; search?: boolean }) {
+/** Wide screens' top bar: the logo and the sidebar's toggle at the start, search and the bell at the end. */
+export function TopBar({ me }: { me: Me }) {
   const open = useSidebar() === "open";
   const label = open ? t("sidebar.hide", "Hide the sidebar") : t("sidebar.show", "Show the sidebar");
   const Icon = open ? SidebarCollapse : SidebarExpand;
   return (
     <header className="top">
-      <div className="logo-pill pill panel">
+      <div className="logo-pill">
         <a href="/" className="brand" onClick={follow} aria-label={t("nav.home", "OwnWing, home")}>
-          <Mark kind="home" size={30} className="mark" />
+          <Mark kind="home" size={50} className="mark" />
           <span className="wordmark">OwnWing</span>
         </a>
         <button className="side-toggle pressable" onClick={toggleSidebar} aria-expanded={open} aria-controls="sidebar" aria-label={label} title={label}>
           <Icon size={20} />
         </button>
       </div>
-      {search && <SearchPill me={me} />}
+      <SearchPill me={me} />
+      <BellLink />
     </header>
   );
 }
 
-/** One group of places in its card, the open one under a sliding black pill. */
+/** One group of places, the open one under a sliding ink capsule. */
 function SideGroup({ title, places, section, open, onPick }: { title?: string; places: Place[]; section: Section; open: boolean; onPick: () => void }) {
   const active = places.some((p) => p.id === section) ? section : "";
   const { container, indicator } = useSlideIndicator<HTMLDivElement, HTMLSpanElement>(active);
   return (
     <div className="side-group" role="group" aria-label={title}>
-      {title && <div className="side-title" aria-hidden><span>{title}</span></div>}
-      <div className="panel side-card">
-        <div ref={container} data-slide className="slide-col">
-          <span ref={indicator} aria-hidden className="slide-ind" />
-          {places.map((p) => {
-            const on = p.id === active;
-            return (
-              <a key={p.id} href={p.path} data-active={on} aria-current={on ? "page" : undefined} title={open ? undefined : p.label} className="side-item" onClick={(e) => { follow(e); onPick(); }}>
-                <p.icon size={20} weight={on ? "fill" : "regular"} />
-                <span className="side-label">{p.label}</span>
-                {p.id === "notifications" && <UnreadCount />}
-              </a>
-            );
-          })}
-        </div>
+      {title && <div className="side-title" aria-hidden>{title}</div>}
+      <div ref={container} data-slide className="slide-col">
+        <span ref={indicator} aria-hidden className="slide-ind" />
+        {places.map((p) => {
+          const on = p.id === active;
+          return (
+            <a key={p.id} href={p.path} data-active={on} aria-current={on ? "page" : undefined} title={open ? undefined : p.label} className="side-item" onClick={(e) => { follow(e); onPick(); }}>
+              <p.icon size={20} weight={on ? "fill" : "regular"} />
+              <span className="side-label">{p.label}</span>
+              {p.id === "notifications" && <UnreadCount />}
+            </a>
+          );
+        })}
       </div>
     </div>
   );
@@ -149,9 +145,9 @@ export function SideColumn({ me, section }: { me: Me; section: Section }) {
   );
 }
 
-/** The person's avatar: a circle in the accent, their initials. */
+/** The person's avatar: their initials on an ink circle. */
 export function MeAvatar({ me }: { me: Me }) {
-  return <span className="avatar me" aria-hidden>{initials(me.user!.name || me.user!.username)}</span>;
+  return <span className="avatar" aria-hidden>{initials(me.user!.name || me.user!.username)}</span>;
 }
 
 /** The avatar menu, as in every OwnWing app: who you are, Your account, All apps (here, the Apps
@@ -184,7 +180,7 @@ export function UserMenu({ me, side = false }: { me: Me; side?: boolean }) {
   return (
     <div className={`menu-wrap${side ? " at-side" : ""}`} ref={wrap}>
       {side ? (
-        <button ref={trigger} className="user-pill pill panel pressable" aria-haspopup="menu" aria-expanded={open} data-state={open ? "open" : undefined} aria-label={named} title={t("account.title", "Your account")} onClick={() => setOpen(!open)}>
+        <button ref={trigger} className="user-pill pressable" aria-haspopup="menu" aria-expanded={open} data-state={open ? "open" : undefined} aria-label={named} title={t("account.title", "Your account")} onClick={() => setOpen(!open)}>
           <MeAvatar me={me} />
           <span className="user-text">
             <span className="user-name">{user.name}</span>
@@ -250,9 +246,9 @@ export function UserMenu({ me, side = false }: { me: Me; side?: boolean }) {
   );
 }
 
-/** Phones' header: the brand, then a round search button and the avatar. Searching, the field
- *  takes the brand's place. `search` false: Home, whose own field is the search. */
-export function MobileTop({ me, search = true }: { me: Me; search?: boolean }) {
+/** Phones' header: the logo, then a round search button, the bell and the avatar. Searching, the field
+ *  takes the logo's place. */
+export function MobileTop({ me }: { me: Me }) {
   const [searching, setSearching] = useState(false);
   return (
     <header className="mobile-top">
@@ -260,15 +256,14 @@ export function MobileTop({ me, search = true }: { me: Me; search?: boolean }) {
         <SearchPill me={me} phone onLeave={() => setSearching(false)} />
       ) : (
         <>
-          <a href="/" className="m-logo pill panel" onClick={follow} aria-label={t("nav.home", "OwnWing, home")}>
-            <Mark kind="home" size={28} className="mark" />
+          <a href="/" className="m-logo" onClick={follow} aria-label={t("nav.home", "OwnWing, home")}>
+            <Mark kind="home" size={42} className="mark" />
             <span className="wordmark">OwnWing</span>
           </a>
-          {search && (
-            <button className="m-search round panel pressable" onClick={() => setSearching(true)} aria-label={t("search.label", "Search")}>
-              <MagnifyingGlass size={20} />
-            </button>
-          )}
+          <button className="round pressable" onClick={() => setSearching(true)} aria-label={t("search.label", "Search")}>
+            <MagnifyingGlass size={22} />
+          </button>
+          <BellLink />
         </>
       )}
       <UserMenu me={me} />
@@ -276,7 +271,7 @@ export function MobileTop({ me, search = true }: { me: Me; search?: boolean }) {
   );
 }
 
-/** Phones' tab bar: a floating pill whose black indicator slides to the open place and shows its
+/** Phones' tab bar: an ink bar whose blue drop slides to the open place and shows its
  *  label; More opens every other place, in the sidebar's groups. */
 export function TabBar({ me, section }: { me: Me; section: Section }) {
   const { tabs, more } = phoneTabs(!!me.admin);
@@ -286,7 +281,7 @@ export function TabBar({ me, section }: { me: Me; section: Section }) {
   const { container, indicator } = useSlideIndicator<HTMLDivElement, HTMLSpanElement>(key);
   return (
     <>
-      <nav className="tab-bar pill panel" aria-label={t("nav.places", "Places")}>
+      <nav className="tab-bar pill" aria-label={t("nav.places", "Places")}>
         <div className="slide-row" ref={container} data-slide>
           <span className="slide-ind" ref={indicator} aria-hidden />
           {tabs.map((p) => {
@@ -311,7 +306,7 @@ export function TabBar({ me, section }: { me: Me; section: Section }) {
           {more.map((g, i) => (
             <section key={i} className="more-group" aria-label={g.title}>
               {g.title && <h3 className="more-label">{g.title}</h3>}
-              <div className="more-list panel">
+              <div className="more-list">
                 {g.places.map((p) => (
                   <a
                     key={p.id}

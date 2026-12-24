@@ -4,9 +4,9 @@ import OwnWingUI
 import RemindersCore
 import CalendarFeature
 
-/// Reminders, full screen inside OwnWing, Apple Reminders' layout: the smart lists as tiles
-/// (Today, Scheduled, Flagged, Completed, All), then your lists in the web's groups; a list
-/// screen with completion circles, inline add and indented subtasks; a detail sheet.
+/// Reminders, full screen inside OwnWing: Today, Scheduled, Flagged and your lists in the floating bar, with
+/// New beside it; Today counts what is done on the paint; a list has completion circles, an empty row to
+/// add to and indented subtasks; a reminder opens in a sheet.
 public struct RemindersApp: View {
     @State private var model: RemindersModel
     @Environment(\.moduleEntry) private var entry
@@ -19,13 +19,27 @@ public struct RemindersApp: View {
     public var body: some View {
         @Bindable var model = model
         NavigationStack(path: $model.path) {
-            RemindersHome()
-                .navigationDestination(for: RemindersRoute.self) { r in
-                    switch r {
-                    case .source(let s): ReminderListScreen(source: s)
-                    case .settings: RemindersSettingsScreen()
-                    }
+            Group {
+                switch model.place {
+                case .smart(let s): ReminderListScreen(source: .smart(s), root: true).id(s)
+                case .lists: RemindersHome()
                 }
+            }
+                .roomStack()
+                .navigationDestination(for: RemindersRoute.self) { r in
+                    Group {
+                        switch r {
+                        case .source(let s): ReminderListScreen(source: s)
+                        case .settings: RemindersSettingsScreen()
+                        }
+                    }
+                    .roomPage()
+                }
+        }
+        .roomBar([SmartList.today, .scheduled, .flagged].map { RoomPlace(RemindersPlace.smart($0), $0.title, symbol: $0.symbol) }
+                 + [RoomPlace(RemindersPlace.lists, t("ios.reminders.lists", "Lists"), symbol: "list.bullet")],
+                 selection: Binding(get: { model.place }, set: { model.path = []; model.place = $0 })) {
+            RoomMain(model.path.isEmpty && model.place == .lists ? t("ios.reminders.add_list", "Add List") : t("ios.reminders.new", "New Reminder")) { model.new() }
         }
         .reportsModuleDepth(model.path.count)
         // opened at an item from Home: closing it goes back to Home
@@ -36,14 +50,14 @@ public struct RemindersApp: View {
                 case .detail(let r): ReminderDetail(reminder: r)
                 case .newList: ListEditor(list: nil)
                 case .editList(let c): ListEditor(list: c)
-                case .share(let c): GrantsSheet(api: model.api, calendar: c, accent: RemTokens.accent) { _ in Task { await model.loadLists() } }
+                case .share(let c): GrantsSheet(api: model.api, calendar: c) { _ in Task { await model.loadLists() } }
                 }
             }
             .environment(model)
         }
         .overlay(alignment: .bottom) { RemindersToast(model: model) }
-        .animation(.spring(duration: 0.35), value: model.toast)
-        .tint(RemTokens.accentText)
+        .animation(OwnWingMotion.everyday, value: model.toast)
+        .room(.reminders)
         .environment(model)
         .task {
             if entry == .settings { model.path = [.settings] }
@@ -69,8 +83,7 @@ struct RemindersHome: View {
                 LazyVGrid(columns: Self.tileColumns, spacing: 12) {
                     ForEach(SmartList.allCases) { s in tile(s) }
                 }
-                .listRowInsets(EdgeInsets())
-                .listRowBackground(Color.clear)
+                .listRowInsets(.sheet)
                 .listRowSeparator(.hidden)
             }
             if let e = model.calendars.error ?? model.counts.error {
@@ -78,22 +91,16 @@ struct RemindersHome: View {
             }
             ForEach(CalGroups.of(model.calendars.value ?? [], kind: .reminders), id: \.group) { g in
                 if !g.calendars.isEmpty {
-                    Section(Self.title(g.group)) {
+                    Section(head: Self.title(g.group)) {
                         ForEach(g.calendars) { c in row(c) }
                     }
                 }
             }
         }
-        .navigationTitle(t("ios.reminders.app", "Reminders"))
+        .roomTitle(t("ios.reminders.lists", "Lists"))
         .toolbar {
-            ToolbarItem(placement: .topBarLeading) { OwnWingHubButton() }
-            ToolbarItem(placement: .topBarTrailing) {
-                ModuleAccountMenu(tint: RemTokens.accentText) { model.path.append(.settings) }
-            }
-            .sharedBackgroundVisibility(.hidden)
-            ToolbarItem(placement: .bottomBar) {
-                Button { model.sheet = .newList } label: { Label(t("ios.reminders.add_list", "Add List"), systemImage: "plus.circle.fill") }
-            }
+            RoomTool(.topBarLeading) { OwnWingHubButton(.reminders) }
+            RoomTool { ModuleAccountMenu { model.path.append(.settings) } }
         }
         .refreshable { await model.refresh() }
         .confirmationDialog(deleting.map { t("ios.reminders.delete_list_q", "Delete “{name}” and its reminders?", ["name": $0.name]) } ?? "",
@@ -120,19 +127,18 @@ struct RemindersHome: View {
 
     func tile(_ s: SmartList) -> some View {
         Button { model.path.append(.source(.smart(s))) } label: {
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 12) {
                 HStack {
-                    Image(systemName: s.symbol).font(.system(size: 16, weight: .bold)).foregroundStyle(.white)
-                        .frame(width: 32, height: 32).background(Circle().fill(Color(hex: s.color)))
+                    Image(systemName: s.symbol).font(.system(size: 20, weight: .semibold)).foregroundStyle(ModuleStyle.reminders.text).frame(height: 28)
                     Spacer()
                     if s != .completed {
-                        Text("\(model.counts.value.map(s.count(in:)) ?? 0)").font(.title2.weight(.bold)).foregroundStyle(Palette.ink).monospacedDigit()
+                        Text("\(model.counts.value.map(s.count(in:)) ?? 0)").typeface(.title).foregroundStyle(Palette.label).monospacedDigit()
                     }
                 }
-                Text(s.title).font(.subheadline.weight(.semibold)).foregroundStyle(Palette.ink2)
+                Text(s.title).typeface(.label).foregroundStyle(Palette.label)
             }
-            .padding(12)
-            .background(Palette.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .padding(14)
+            .background(ModuleStyle.reminders.soft, in: RoundedRectangle(cornerRadius: Metrics.cardRadius))
         }
         .buttonStyle(.plain)
     }
@@ -140,16 +146,15 @@ struct RemindersHome: View {
     func row(_ c: CalCalendar) -> some View {
         Button { model.path.append(.source(.list(c.id))) } label: {
             HStack(spacing: 12) {
-                Image(systemName: RemTokens.symbol(c.icon)).font(.system(size: 15, weight: .semibold)).foregroundStyle(.white)
-                    .frame(width: 32, height: 32).background(Circle().fill(Color(css: c.color) ?? Palette.ink3))
+                IconChip(RemIcons.symbol(c.icon), color: Color(css: c.color))
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(c.name).foregroundStyle(Palette.ink)
+                    Text(c.name).font(.callout.weight(.semibold)).foregroundStyle(Palette.label)
                     if c.role != .owner || c.family {
-                        Text(c.family ? t("ios.reminders.family_list", "Everyone in the family") : c.owner.display).font(.caption).foregroundStyle(Palette.ink3)
+                        Text(c.family ? t("ios.reminders.family_list", "Everyone in the family") : c.owner.display).font(.caption).foregroundStyle(Palette.label2)
                     }
                 }
                 Spacer()
-                Text("\(model.counts.value?.lists[c.id] ?? c.count)").foregroundStyle(Palette.ink3).monospacedDigit()
+                Text("\(model.counts.value?.lists[c.id] ?? c.count)").foregroundStyle(Palette.label2).monospacedDigit()
             }
             .contentShape(Rectangle())
         }
@@ -176,6 +181,8 @@ struct RemindersHome: View {
 /// circles, chips for due, flag, priority and who it is for; an inline row to add one.
 struct ReminderListScreen: View {
     let source: ReminderSource
+    /// a place of the floating bar: its large title, the way back to OwnWing and the account menu
+    var root = false
     @Environment(RemindersModel.self) private var model
     @State private var newTitle = ""
     @State private var showCompleted = false
@@ -189,16 +196,21 @@ struct ReminderListScreen: View {
             return ReminderRules.visible(all, showCompleted: showCompleted)
         }()
         let rows = ReminderRules.ordered(shown)
-        let tint: Color = {
-            switch source {
-            case .list(let id): model.color(of: id)
-            case .smart(let s): Color(hex: s.color)
-            }
-        }()
-        List {
+        let look: ModuleStyle = if case .list(let id) = source { model.color(of: id).room } else { .reminders }
+        let today = source == .smart(.today)
+        // Today's progress counts what was completed today, which the list itself may no longer hold
+        let done = today ? model.doneToday : [], total = all.count + done.count
+        let finished = today && total > 0 && all.allSatisfy(\.completed)
+        GroupedList {
             if let e = model.reminders(source).error { ErrorBanner(e) { Task { await model.load(source) } } }
+            if finished {
+                MessageView(.owenCheer, title: t("ios.reminders.done.title", "That’s today done"),
+                            message: t("ios.reminders.done.text", "{done} of {total}. Nothing left until tomorrow.", ["done": total, "total": total]),
+                            action: (t("ios.reminders.done.tomorrow", "See tomorrow"), { model.path = []; model.place = .smart(.scheduled) }))
+                    .listRowSeparator(.hidden)
+            }
             ForEach(rows, id: \.reminder.id) { row in
-                ReminderRow(reminder: row.reminder, depth: row.depth, showList: isSmart, tint: tint)
+                ReminderRow(reminder: row.reminder, depth: row.depth, showList: isSmart, look: look)
                     .moveDisabled(!canReorder || row.depth > 0)
             }
             .onMove { from, to in
@@ -206,9 +218,11 @@ struct ReminderListScreen: View {
                 guard let f = from.first, let ids = ReminderRules.moved(shown, from: f, to: to) else { return }
                 Task { await model.reorder(ids) }
             }
+            // today's reminders already done, struck through under the open ones
+            ForEach(done) { r in ReminderRow(reminder: r, depth: 0, showList: isSmart, look: look) }
             if canAdd {
                 HStack(spacing: 12) {
-                    Image(systemName: "circle").font(.title3).foregroundStyle(Palette.ink3)
+                    Image(systemName: "circle").font(.system(size: 26, weight: .light)).foregroundStyle(Brand.edge)
                     TextField(t("ios.reminders.new", "New Reminder"), text: $newTitle)
                         .focused($adding)
                         .submitLabel(.next)
@@ -221,38 +235,45 @@ struct ReminderListScreen: View {
                 }
             }
             if rows.isEmpty && !model.reminders(source).isLoading && !canAdd {
-                Text(t("ios.reminders.empty", "No reminders")).foregroundStyle(Palette.ink3)
+                MessageView(.owen, title: t("ios.reminders.empty", "No reminders")).listRowInsets(.sheet).listRowSeparator(.hidden)
             }
         }
-        .listStyle(.plain)
+        .onChange(of: model.asksNew) { if canAdd { adding = true } }
         .environment(\.editMode, $editMode)
         #if DEBUG
         .onAppear { if RemindersModel.devEditing { editMode = .active } }
         #endif
-        .navigationTitle(model.title(source))
+        .roomTitle(model.title(source)) {
+            if today, total > 0 {
+                DayDone(done: done.count + all.filter(\.completed).count, total: total)
+            } else if !isCompletedList, model.reminders(source).value != nil {
+                Text(t("ios.reminders.open_count", "{n, plural, =0 {Nothing to do} one {# reminder} other {# reminders}}", ["n": all.filter { !$0.completed }.count])).typeface(.label)
+            }
+        }
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Menu {
-                    if !isCompletedList {
-                        Button(showCompleted ? t("ios.reminders.hide_completed", "Hide Completed") : t("ios.reminders.show_completed", "Show Completed"), systemImage: showCompleted ? "eye.slash" : "eye") { showCompleted.toggle() }
-                    }
-                    if case .list(let id) = source, let c = model.list(id) {
-                        if c.role == .owner { Button(t("ios.reminders.list_info", "Show List Info"), systemImage: "info.circle") { model.sheet = .editList(c) } }
-                        if c.shareable { Button(t("ios.reminders.share", "Share List"), systemImage: "person.2") { model.sheet = .share(c) } }
-                    }
-                } label: { Image(systemName: "ellipsis.circle") }
-            }
-            if canReorder && rows.count > 1 {
-                ToolbarItem(placement: .topBarTrailing) { EditButton() }
-            }
-            if canAdd {
-                ToolbarItem(placement: .bottomBar) {
-                    Button { adding = true } label: { Label(t("ios.reminders.new", "New Reminder"), systemImage: "plus.circle.fill") }
+            if root { RoomTool(.topBarLeading) { OwnWingHubButton(.reminders) } }
+            RoomTool {
+                HStack(spacing: 14) {
+                    if canReorder && rows.count > 1 { EditButton().typeface(.label) }
+                    Menu {
+                        if !isCompletedList {
+                            Button(showCompleted ? t("ios.reminders.hide_completed", "Hide Completed") : t("ios.reminders.show_completed", "Show Completed"), systemImage: showCompleted ? "eye.slash" : "eye") { showCompleted.toggle() }
+                        }
+                        if case .list(let id) = source, let c = model.list(id) {
+                            if c.role == .owner { Button(t("ios.reminders.list_info", "Show List Info"), systemImage: "info.circle") { model.sheet = .editList(c) } }
+                            if c.shareable { Button(t("ios.reminders.share", "Share List"), systemImage: "person.2") { model.sheet = .share(c) } }
+                        }
+                    } label: { Image(systemName: "ellipsis").frame(minWidth: 30, minHeight: 44) }
+                        .accessibilityLabel(t("ios.reminders.more", "More"))
+                    if root { ModuleAccountMenu { model.path.append(.settings) } }
                 }
             }
         }
         .refreshable { await model.load(source) }
-        .task(id: source) { await model.load(source) }
+        .task(id: source) {
+            await model.load(source)
+            if source == .smart(.today) { await model.load(.smart(.completed)) }
+        }
     }
 
     /// A list you can write to (not a smart list: they follow their own rules): its rows can be dragged.
@@ -286,12 +307,26 @@ struct ReminderListScreen: View {
     }
 }
 
+/// "3 of 7 done" on the paint, a piece of the row in place for each.
+struct DayDone: View {
+    let done: Int
+    let total: Int
+    var body: some View {
+        HStack(spacing: 14) {
+            Text(t("ios.reminders.n_done", "{done} of {total} done", ["done": done, "total": total])).typeface(.label).fixedSize()
+            if total <= 14 { PuzzleSteps(done: done, total: total, width: 220) } else { Meter(Double(done) / Double(total)).frame(maxWidth: 220) }
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
 /// One reminder: its circle, title, notes, chips; a tap opens it, a swipe flags or deletes.
 struct ReminderRow: View {
     let reminder: Reminder
     let depth: Int
     let showList: Bool
-    let tint: Color
+    /// its list's colours
+    let look: ModuleStyle
     @Environment(RemindersModel.self) private var model
     @State private var done: Bool?
 
@@ -302,9 +337,7 @@ struct ReminderRow: View {
                 done = !completed
                 Task { await model.setCompleted(reminder, !completed) }
             } label: {
-                Image(systemName: completed ? "largecircle.fill.circle" : "circle")
-                    .font(.title3)
-                    .foregroundStyle(completed ? tint : Palette.ink3)
+                ReminderCircle(done: completed, look: look)
             }
             .buttonStyle(.plain)
             .ownwingSensory(.success, trigger: done)
@@ -312,16 +345,16 @@ struct ReminderRow: View {
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 4) {
                     let marks = ReminderRules.priorityMarks(reminder.priority)
-                    if !marks.isEmpty { Text(marks).foregroundStyle(tint).fontWeight(.bold) }
-                    Text(reminder.title).foregroundStyle(completed ? Palette.ink3 : Palette.ink)
+                    if !marks.isEmpty { Text(marks).foregroundStyle(look.text).fontWeight(.bold) }
+                    Text(reminder.title).font(.callout.weight(.semibold)).strikethrough(completed).foregroundStyle(completed ? Palette.label2 : Palette.label)
                 }
                 if !reminder.notes.isEmpty {
-                    Text(reminder.notes).font(.subheadline).foregroundStyle(Palette.ink3).lineLimit(2)
+                    Text(reminder.notes).font(.subheadline).foregroundStyle(Palette.label2).lineLimit(2)
                 }
                 chips
             }
             Spacer(minLength: 0)
-            if reminder.flagged { Image(systemName: "flag.fill").foregroundStyle(Color(hex: SmartList.flagged.color)) }
+            if reminder.flagged { Image(systemName: "flag.fill").foregroundStyle(Palette.label) }
         }
         .padding(.leading, CGFloat(depth) * 28)
         .contentShape(Rectangle())
@@ -331,7 +364,7 @@ struct ReminderRow: View {
             Button(reminder.flagged ? t("ios.reminders.unflag", "Unflag") : t("ios.reminders.flag", "Flag")) {
                 Task { await model.update(reminder, ReminderPatch(flagged: !reminder.flagged)) { $0.flagged.toggle() } }
             }
-            .tint(Color(hex: SmartList.flagged.color))
+            .tint(ModuleStyle.reminders.text)
         }
     }
 
@@ -341,16 +374,34 @@ struct ReminderRow: View {
         if due != nil || reminder.repeats || reminder.assignee != nil || list != nil {
             HStack(spacing: 6) {
                 if let due {
-                    Text(due).foregroundStyle(ReminderRules.overdue(reminder) ? Palette.danger : Palette.ink3)
+                    Text(due).foregroundStyle(ReminderRules.overdue(reminder) ? Palette.danger : Palette.label2)
                 }
-                if reminder.repeats { Image(systemName: "repeat").foregroundStyle(Palette.ink3) }
+                if reminder.repeats { Image(systemName: "repeat").foregroundStyle(Palette.label2) }
                 if let a = reminder.assignee {
-                    Label(a.display, systemImage: "person.fill").foregroundStyle(Palette.ink3)
+                    Label(a.display, systemImage: "person.fill").foregroundStyle(Palette.label2)
                 }
-                if let list { Text(list.name).foregroundStyle(Color(css: list.color) ?? Palette.ink3) }
+                if let list { Text(list.name).foregroundStyle(Palette.label2) }
             }
-            .font(.caption)
+            .font(.footnote)
         }
+    }
+}
+
+/// A reminder's circle: empty, or its list's paint with a check.
+struct ReminderCircle: View {
+    let done: Bool
+    let look: ModuleStyle
+    var body: some View {
+        ZStack {
+            if done {
+                Circle().fill(look.paint)
+                Image(systemName: "checkmark").font(.system(size: 12, weight: .bold)).foregroundStyle(look.on)
+            } else {
+                Circle().strokeBorder(Brand.edge, lineWidth: 2)
+            }
+        }
+        .frame(width: 26, height: 26)
+        .contentShape(Circle().inset(by: -9))
     }
 }
 
@@ -359,17 +410,10 @@ struct RemindersToast: View {
     let model: RemindersModel
     var body: some View {
         if let text = model.toast {
-            HStack(spacing: 12) {
-                if model.toastIsError { Image(systemName: "exclamationmark.circle.fill").foregroundStyle(Palette.danger) }
-                Text(text).font(.subheadline.weight(.medium)).lineLimit(3)
-                if model.undo != nil {
-                    Spacer(minLength: 8)
-                    Button(t("ios.reminders.undo", "Undo")) { model.runUndo() }.font(.subheadline.weight(.bold))
-                }
+            ToastBar(text, symbol: model.toastIsError ? "exclamationmark.circle.fill" : nil) {
+                if model.undo != nil { Button(t("ios.reminders.undo", "Undo")) { model.runUndo() }.buttonStyle(ToastButtonStyle()) }
             }
-            .padding(.horizontal, 18).padding(.vertical, 14)
-            .glassEffect(.regular, in: Capsule())
-            .padding(.horizontal, 16).padding(.bottom, 70)
+            .padding(.horizontal, 14).padding(.bottom, 92)
             .transition(.move(edge: .bottom).combined(with: .opacity))
         }
     }
@@ -408,7 +452,8 @@ extension RemindersModel {
     func applyDevRoute(_ r: String) {
         switch r {
         case "today", "scheduled", "flagged", "completed", "all":
-            if let s = SmartList(rawValue: r) { path = [.source(.smart(s))] }
+            if let s = SmartList(rawValue: r) { if [.today, .scheduled, .flagged].contains(s) { place = .smart(s) } else { path = [.source(.smart(s))] } }
+        case "lists": place = .lists
         case "settings": path = [.settings]
         case "new-list": sheet = .newList
         case let s where s.hasPrefix("list-"):

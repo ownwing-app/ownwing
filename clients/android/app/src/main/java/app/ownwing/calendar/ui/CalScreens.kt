@@ -1,36 +1,19 @@
 package app.ownwing.calendar.ui
 
-import app.ownwing.core.appLocale
-import app.ownwing.ui.OwnWingSwitch
-import app.ownwing.ui.PlainIcon
-import app.ownwing.ui.extended
-import app.ownwing.ui.OwnWingRow
-import app.ownwing.ui.OwnWingGroup
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AssistChip
-import androidx.compose.material3.InputChip
-import androidx.compose.foundation.layout.height
-import app.ownwing.ui.Avatar
-import app.ownwing.ui.IconTile
-import app.ownwing.ui.OwnWingTile
-import app.ownwing.ui.SaveAction
-import app.ownwing.ui.SectionHeader
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.FilterChip
+import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -64,34 +47,42 @@ import app.ownwing.calendar.CalScope
 import app.ownwing.calendar.CalSource
 import app.ownwing.calendar.CalStatus
 import app.ownwing.calendar.CalendarModel
-import app.ownwing.core.ModuleID
+import app.ownwing.core.appLocale
 import app.ownwing.core.t
-import app.ownwing.ui.ChooseDialog
+import app.ownwing.ui.AssistChip
+import app.ownwing.ui.Avatar
+import app.ownwing.ui.BarButton
 import app.ownwing.ui.ChoiceRow
+import app.ownwing.ui.ChooseDialog
 import app.ownwing.ui.ConfirmDialog
 import app.ownwing.ui.Dot
 import app.ownwing.ui.ErrorBanner
+import app.ownwing.ui.FilterChip
 import app.ownwing.ui.FormColumn
-import app.ownwing.ui.ModuleLook
+import app.ownwing.ui.InputChip
+import app.ownwing.ui.Metrics
+import app.ownwing.ui.OwnWingGroup
+import app.ownwing.ui.OwnWingRow
+import app.ownwing.ui.OwnWingSegmented
+import app.ownwing.ui.OwnWingSwitch
+import app.ownwing.ui.OwnWingTile
 import app.ownwing.ui.PimBar
 import app.ownwing.ui.PimField
-import app.ownwing.ui.SectionLabel
-import app.ownwing.ui.OwnWingRow
-import app.ownwing.ui.OwnWingGroup
+import app.ownwing.ui.PlainIcon
+import app.ownwing.ui.RoomPage
+import app.ownwing.ui.SectionHeader
 import app.ownwing.ui.ShareEntry
 import app.ownwing.ui.ShareTarget
 import app.ownwing.ui.SharingEditor
 import app.ownwing.ui.SwatchPicker
 import app.ownwing.ui.SwitchRow
+import app.ownwing.ui.extended
 import app.ownwing.ui.parseHex
 import app.ownwing.ui.rememberPickers
 import app.ownwing.ui.symbols.Sym
-import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.LocalDateTime
-import java.time.LocalTime
-import app.ownwing.ui.OwnWingSegmented
-import app.ownwing.ui.Metrics
+import kotlinx.coroutines.launch
 
 private val accentText: androidx.compose.ui.graphics.Color @androidx.compose.runtime.Composable get() = MaterialTheme.colorScheme.primary
 
@@ -121,15 +112,13 @@ internal fun EventDetail(me: String?, model: CalendarModel, event: CalEvent, go:
     val run = rememberRunner { error = it }
     val canEdit = !event.readonly && (cal?.writable ?: true)
     val mine = event.attendees.firstOrNull { it.sub == me }
-    Column(Modifier.fillMaxSize()) {
-        PimBar("", go.pop) {
+    RoomPage({ PimBar("", go.pop) {
             if (canEdit) IconButton({ go.push(CalPlace.Editor(CalEventDraft.of(event, zone), event)) }) { Icon(Sym.Edit, t("android.calendar.edit", "Edit")) }
-            if (canEdit) IconButton({ if (event.repeats) askScope = "delete" else askDelete = true }) { Icon(Sym.Delete, t("android.calendar.delete", "Delete Event"), tint = p.error) }
-        }
+            if (canEdit) IconButton({ if (event.repeats) askScope = "delete" else askDelete = true }) { Icon(Sym.Delete, t("android.calendar.delete", "Delete Event")) }
+        } }) {
         FormColumn {
             error?.let { ErrorBanner(it, Modifier.padding(bottom = 12.dp)) }
             Column(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.extraLarge).background(tonal(calColor, 0.22f))) {
-                Box(Modifier.fillMaxWidth().height(10.dp).background(calColor))
                 Column(Modifier.padding(horizontal = 24.dp, vertical = 20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(event.title.ifEmpty { t("android.calendar.untitled", "Untitled") }, color = p.onSurface, style = MaterialTheme.typography.headlineMedium)
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -152,7 +141,7 @@ internal fun EventDetail(me: String?, model: CalendarModel, event: CalEvent, go:
             }
             if (event.attendees.isNotEmpty() || event.organizer != null) OwnWingGroup {
                 event.organizer?.let { OwnWingRow(it.display, supporting = t("android.calendar.organizer", "Organizer"), icon = { PlainIcon(Sym.Group) }) }
-                event.attendees.forEachIndexed { i, a -> OwnWingRow(a.name, supporting = statusLabel(a.status), icon = if (event.organizer == null && i == 0) ({ PlainIcon(Sym.Group) }) else ({ Avatar(a.name, a.sub, 32.dp) })) }
+                event.attendees.forEachIndexed { i, a -> OwnWingRow(a.name, supporting = statusLabel(a.status), icon = if (event.organizer == null && i == 0) ({ PlainIcon(Sym.Group) }) else ({ Avatar(a.name, 32.dp) })) }
             }
             if (mine != null) {
                 SectionHeader(t("android.calendar.your_answer", "Your answer"))
@@ -203,12 +192,11 @@ internal fun EventEditor(me: String?, model: CalendarModel, initial: CalEventDra
         busy = true
         run({ if (original == null) model.create(d) else model.save(original, d, scope) }) { go.home() }
     }
-    Column(Modifier.fillMaxSize()) {
-        PimBar(if (original == null) t("android.calendar.new_event", "New event") else t("android.calendar.edit_event", "Edit event"), go.pop) {
-            SaveAction(t("android.calendar.save", "Save"), {
+    RoomPage({ PimBar(if (original == null) t("android.calendar.new_event", "New event") else t("android.calendar.edit_event", "Edit event"), go.pop) {
+            BarButton(t("android.calendar.save", "Save"), {
                 if (original != null && original.repeats) askScope = true else save(if (original?.occurrence != null) CalScope.ALL else null)
-            }, enabled = d.valid && !busy)
-        }
+            }, enabled = d.valid && !busy, strong = true)
+        } }) {
         FormColumn {
             error?.let { ErrorBanner(it, Modifier.padding(bottom = 12.dp)) }
             OwnWingGroup {
@@ -247,7 +235,7 @@ internal fun EventEditor(me: String?, model: CalendarModel, initial: CalEventDra
                             val on = who.sub in d.attendees
                             InputChip(
                                 on, { d = d.copy(attendees = if (on) d.attendees - who.sub else d.attendees + who.sub) }, { Text(who.display) },
-                                avatar = { Avatar(who.display, who.sub, 24.dp) },
+                                avatar = { Avatar(who.display, 24.dp) },
                                 trailingIcon = if (on) ({ Icon(Sym.Close, null, Modifier.size(18.dp)) }) else null,
                             )
                         }
@@ -339,10 +327,9 @@ internal fun CalendarsScreen(app: AppModel, model: CalendarModel, go: CalGo) {
     val p = MaterialTheme.colorScheme
     var error by remember { mutableStateOf<String?>(null) }
     val run = rememberRunner { error = it }
-    Column(Modifier.fillMaxSize()) {
-        PimBar(t("android.calendar.calendars", "Calendars"), go.pop) {
-            TextButton({ go.push(CalPlace.CalendarEdit(null)) }) { Text(t("android.calendar.new_calendar", "New"), color = accentText, fontWeight = FontWeight.SemiBold) }
-        }
+    RoomPage({ PimBar(t("android.calendar.calendars", "Calendars"), go.pop) {
+            BarButton(t("android.calendar.new_calendar", "New"), { go.push(CalPlace.CalendarEdit(null)) })
+        } }) {
         FormColumn {
             error?.let { ErrorBanner(it, Modifier.padding(bottom = 12.dp)) }
             CalGroups.of(model.calendars, CalKind.EVENTS).forEach { (group, list) ->
@@ -382,7 +369,7 @@ internal fun CalendarEditScreen(model: CalendarModel, calendar: CalCalendar?, go
     val subscribing = calendar === CALENDAR_SUBSCRIBE
     val existing = calendar?.takeIf { !subscribing }
     var name by remember { mutableStateOf(existing?.name ?: "") }
-    var color by remember { mutableStateOf(existing?.color ?: "#0a84ff") }
+    var color by remember { mutableStateOf(existing?.color ?: "#ff6152") }
     var family by remember { mutableStateOf(false) }
     var url by remember { mutableStateOf("") }
     var error by remember { mutableStateOf<String?>(null) }
@@ -406,9 +393,8 @@ internal fun CalendarEditScreen(model: CalendarModel, calendar: CalCalendar?, go
     }
     val editable = existing == null || existing.role == CalRole.OWNER || existing.source == CalSource.SUBSCRIPTION
     val title = when { subscribing -> t("android.calendar.subscribe_title", "Subscribe"); existing == null -> t("android.calendar.new_calendar_title", "New Calendar"); else -> existing.name }
-    Column(Modifier.fillMaxSize()) {
-        PimBar(title, go.pop) {
-            if (editable) SaveAction(t("android.calendar.save", "Save"), {
+    RoomPage({ PimBar(title, go.pop) {
+            if (editable) BarButton(t("android.calendar.save", "Save"), {
                 run({
                     when {
                         subscribing -> model.subscribe(url.trim(), name, color)
@@ -416,8 +402,8 @@ internal fun CalendarEditScreen(model: CalendarModel, calendar: CalCalendar?, go
                         else -> model.updateCalendar(existing, name.trim(), color)
                     }
                 }) { go.pop() }
-            }, enabled = if (subscribing) url.isNotBlank() else name.isNotBlank())
-        }
+            }, enabled = if (subscribing) url.isNotBlank() else name.isNotBlank(), strong = true)
+        } }) {
         FormColumn {
             error?.let { ErrorBanner(it, Modifier.padding(bottom = 12.dp)) }
             OwnWingGroup {
@@ -478,8 +464,7 @@ internal fun InvitationsScreen(model: CalendarModel, go: CalGo) {
     val p = MaterialTheme.colorScheme
     var error by remember { mutableStateOf<String?>(null) }
     val run = rememberRunner { error = it }
-    Column(Modifier.fillMaxSize()) {
-        PimBar(t("android.calendar.invitations", "Invitations"), go.pop)
+    RoomPage({ PimBar(t("android.calendar.invitations", "Invitations"), go.pop) }) {
         FormColumn {
             error?.let { ErrorBanner(it, Modifier.padding(bottom = 12.dp)) }
             if (model.invitations.isEmpty()) Text(t("android.calendar.no_invitations", "No invitations waiting."), color = p.onSurfaceVariant, modifier = Modifier.padding(16.dp))
@@ -509,8 +494,7 @@ internal fun CalendarSettingsScreen(model: CalendarModel, go: CalGo) {
     LaunchedEffect(Unit) { countries = runCatching { model.api.countries() }.getOrDefault(emptyList()) }
     val s = model.settings
     val days = listOf("" to t("android.calendar.week_start.language", "Language default"), "0" to dayLong(java.time.DayOfWeek.SUNDAY), "1" to dayLong(java.time.DayOfWeek.MONDAY), "2" to dayLong(java.time.DayOfWeek.TUESDAY), "3" to dayLong(java.time.DayOfWeek.WEDNESDAY), "4" to dayLong(java.time.DayOfWeek.THURSDAY), "5" to dayLong(java.time.DayOfWeek.FRIDAY), "6" to dayLong(java.time.DayOfWeek.SATURDAY))
-    Column(Modifier.fillMaxSize()) {
-        PimBar(t("android.calendar.settings", "Settings"), go.pop)
+    RoomPage({ PimBar(t("android.calendar.settings", "Settings"), go.pop) }) {
         FormColumn {
             error?.let { ErrorBanner(it, Modifier.padding(bottom = 12.dp)) }
             OwnWingGroup {

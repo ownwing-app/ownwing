@@ -1,49 +1,32 @@
 import SwiftUI
 import OwnWingCore
 
-// The rows of every settings screen, OwnWing's and each module's (ownwing-design § A settings
-// screen): an icon chip, a label, a value in `label-2`; the person's card first, Sign out last.
+// The rows of every settings screen, OwnWing's and each module's: an icon on its tile, a label, a value;
+// the person's card first, Sign out last.
 
-/// A 29 pt icon chip: a white glyph on a coloured rounded square, as Apple's Settings draws them.
+/// A row's icon on its tile: the app's own soft colour, the icon in its text colour.
 public struct IconChip: View {
-    /// The chip's side, for a mark or an avatar standing in a chip's place in a row.
-    public static let size: CGFloat = 29
+    /// The tile's side, for a logo or an avatar standing in its place in a row.
+    public static let size: CGFloat = 34
     let symbol: String
-    let color: Color
-    var glyph: Color = .white
-    public init(_ symbol: String, _ tone: Tone) { self.symbol = symbol; self.color = tone.color }
-    /// A module's own chip colours (its theme's tones, a state's colour), glyph white unless said.
-    public init(_ symbol: String, color: Color, glyph: Color = .white) { self.symbol = symbol; self.color = color; self.glyph = glyph }
-
-    /// The chips' colours: the system's, never OwnWing's retired orange.
-    public enum Tone: Sendable {
-        case blue, green, red, gray, indigo, purple, pink, teal
-        public var color: Color {
-            switch self {
-            case .blue: Color(hex: 0x1068F0)
-            case .green: Color(hex: 0x34C759)
-            case .red: Color(hex: 0xFF3B30)
-            case .gray: Color(hex: 0x8E8E93)
-            case .indigo: Color(hex: 0x5856D6)
-            case .purple: Color(hex: 0xAF52DE)
-            case .pink: Color(hex: 0xFF2D55)
-            case .teal: Color(hex: 0x30B0C7)
-            }
-        }
-    }
+    let color: Color?
+    @Environment(\.room) private var room
+    /// `color`: a thing's own (a calendar's, a list's) instead of the app's.
+    public init(_ symbol: String, color: Color? = nil) { self.symbol = symbol; self.color = color }
 
     public var body: some View {
+        let style = color?.room ?? room
         Image(systemName: symbol)
-            .font(.system(size: 15, weight: .semibold))
-            .foregroundStyle(glyph)
+            .font(.system(size: 16, weight: .semibold))
+            .foregroundStyle(style.text)
             .frame(width: Self.size, height: Self.size)
-            .background(color.gradient, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
+            .background(style.soft, in: RoundedRectangle(cornerRadius: 11))
             .accessibilityHidden(true)
     }
 }
 
 /// A Settings row: its chip, its label (a line under it when there is a `subtitle`), and a value on
-/// the right in `label-2`. `external`: it opens Safari, so it ends with an arrow; `chevron`: a
+/// the right. `external`: it opens Safari, so it ends with an arrow; `chevron`: a
 /// button that opens a page (a `NavigationLink` draws its own).
 public struct SettingLabel<Icon: View>: View {
     let title: String
@@ -61,7 +44,7 @@ public struct SettingLabel<Icon: View>: View {
         HStack(spacing: 8) {
             Label {
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(title).foregroundStyle(Palette.label).lineLimit(1)
+                    Text(title).fontWeight(.medium).foregroundStyle(Palette.label).lineLimit(2)
                     if let subtitle { Text(subtitle).font(.footnote).foregroundStyle(Palette.label2).lineLimit(2) }
                 }
             } icon: {
@@ -90,21 +73,24 @@ public struct SettingLabelStyle: LabelStyle {
     }
 }
 
-/// The person's card that opens every settings screen, as Apple's Settings opens with your Apple
-/// Account: their avatar, their name, "OwnWing account, devices and sign-in".
+/// The person's card that opens every settings screen: their initials, their name, "OwnWing account, devices and sign-in".
 public struct OwnWingPersonCard: View {
     let name: String
-    let seed: String
-    public init(name: String, seed: String) { self.name = name; self.seed = seed }
+    @Environment(\.room) private var room
+    public init(name: String) { self.name = name }
     public var body: some View {
         HStack(spacing: 14) {
-            OwnWingAvatar(name: name, seed: seed, size: 60)
+            OwnWingAvatar(name: name, me: true, size: 52)
             VStack(alignment: .leading, spacing: 2) {
-                Text(name).font(.title2.weight(.semibold)).foregroundStyle(Palette.label).lineLimit(1)
-                Text(t("ios.settings.profile_subtitle", "OwnWing account, devices and sign-in")).font(.subheadline).foregroundStyle(Palette.label2).lineLimit(1)
+                Text(name).typeface(.number(20)).foregroundStyle(Palette.label).lineLimit(1)
+                Text(t("ios.settings.profile_subtitle", "OwnWing account, devices and sign-in")).font(.subheadline).foregroundStyle(Brand.ink2)
             }
+            Spacer(minLength: 8)
+            Image(systemName: "chevron.forward").font(.footnote.weight(.semibold)).foregroundStyle(Palette.label)
         }
-        .padding(.vertical, 4)
+        .padding(16)
+        .background(room.soft, in: RoundedRectangle(cornerRadius: Metrics.cardRadius))
+        .contentShape(Rectangle())
     }
 }
 
@@ -119,14 +105,11 @@ public struct ModuleSettingsYou: View {
         if let account {
             Section {
                 Button { if let open { open() } else { account.openAccount() } } label: {
-                    HStack {
-                        OwnWingPersonCard(name: account.name, seed: account.sub)
-                        Spacer(minLength: 8)
-                        Image(systemName: "chevron.forward").font(.footnote.weight(.semibold)).foregroundStyle(Palette.label3)
-                    }
-                    .contentShape(Rectangle())
+                    OwnWingPersonCard(name: account.name)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(PressStyle())
+                .listRowInsets(.sheet)
+                .listRowSeparator(.hidden)
                 .accessibilityIdentifier("module.settings.account")
             }
         }
@@ -142,7 +125,7 @@ public struct ModuleSettingsScheme: View {
     public var body: some View {
         if let account {
             Button { if let open { open() } else { account.openAccount() } } label: {
-                SettingLabel(t("ios.ui.light_or_dark", "Light or dark"), value: t("ios.ui.your_account", "Your OwnWing account"), chevron: true) { IconChip("circle.lefthalf.filled", .blue) }
+                SettingLabel(t("ios.ui.light_or_dark", "Light or dark"), value: t("ios.ui.your_account", "Your OwnWing account"), chevron: true) { IconChip("circle.lefthalf.filled") }
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -159,9 +142,10 @@ public struct ModuleSettingsSignOut: View {
         if let account {
             Section {
                 Button(role: .destructive) { confirm = true } label: {
-                    Text(t("ios.ui.sign_out", "Sign out")).frame(maxWidth: .infinity)
+                    Text(t("ios.ui.sign_out", "Sign out"))
                 }
-                .foregroundStyle(Palette.danger)
+                .buttonStyle(.room(.danger, wide: true, small: true))
+                .listRowSeparator(.hidden)
                 .accessibilityIdentifier("module.settings.signout")
                 .ownwingSignOutConfirmation(isPresented: $confirm, account: account)
             }

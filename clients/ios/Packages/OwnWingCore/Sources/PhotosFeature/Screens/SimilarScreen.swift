@@ -37,9 +37,8 @@ struct SimilarScreen: View {
             }
             .padding(.bottom, 100)
         }
+        .names(page: t("ios.photos.similar_photos", "Similar photos"))
         .photosPage()
-        .navigationTitle(t("ios.photos.similar_photos", "Similar photos"))
-        .navigationBarTitleDisplayMode(.inline)
         .task(id: model.generation) { await load() }
     }
 
@@ -58,7 +57,7 @@ struct SimilarScreen: View {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(PhotosFormat.dateline(g.taken)).font(PhotosType.dateline)
-                    Text(t("ios.photos.clock_and_count", "{time} · {photos}", ["time": PhotosFormat.clock(g.taken), "photos": PhotosFormat.count(g.photos.count, "photo")])).font(PhotosType.meta).foregroundStyle(PhotosTokens.ink3)
+                    Text(t("ios.photos.clock_and_count", "{time} · {photos}", ["time": PhotosFormat.clock(g.taken), "photos": PhotosFormat.count(g.photos.count, "photo")])).font(PhotosType.meta).foregroundStyle(Palette.label2)
                 }
                 Spacer()
                 Button(t("ios.photos.keep_all", "Keep all")) { withAnimation(style.spring) { keptRaw = (keptWhole.union([g.id])).map(String.init).joined(separator: ",") } }
@@ -71,18 +70,18 @@ struct SimilarScreen: View {
                     ForEach(g.photos) { p in
                         let kept = keep(g) == p.id
                         Button { withAnimation(style.spring) { pick[g.id] = p.id }; Haptics.selection() } label: {
-                            RemoteImage(model.thumb(p.key, .medium), headers: model.headers, maxPixel: 500, placeholder: PhotosTokens.tileEmpty)
+                            RemoteImage(model.thumb(p.key, .medium), headers: model.headers, maxPixel: 500, placeholder: Brand.well)
                                 .frame(width: 150 * aspect(p), height: 150)
-                                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                                .clipShape(RoundedRectangle(cornerRadius: Metrics.photoRadius))
                                 .overlay {
-                                    RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                        .strokeBorder(kept ? style.accent.accent : .clear, lineWidth: 3)
+                                    RoundedRectangle(cornerRadius: Metrics.photoRadius)
+                                        .strokeBorder(kept ? style.room.paint : .clear, lineWidth: 3)
                                 }
                                 .overlay(alignment: .topTrailing) {
                                     if kept {
                                         Image(systemName: "checkmark").font(.system(size: 11, weight: .heavy))
-                                            .foregroundStyle(style.accent.ink).frame(width: 24, height: 24)
-                                            .background(style.accent.accent, in: Circle()).padding(6)
+                                            .foregroundStyle(style.room.on).frame(width: 24, height: 24)
+                                            .background(style.room.paint, in: Circle()).padding(6)
                                     }
                                 }
                                 .overlay(alignment: .bottomLeading) {
@@ -98,11 +97,11 @@ struct SimilarScreen: View {
             }
             .padding(.horizontal, -16)
             NavigationLink(value: PhotosRoute.moreLike(g.id)) {
-                Label(t("ios.photos.see_them_larger", "See them larger"), systemImage: "arrow.up.left.and.arrow.down.right").font(.system(size: 13.5, weight: .semibold)).foregroundStyle(style.accent.text)
+                Label(t("ios.photos.see_them_larger", "See them larger"), systemImage: "arrow.up.left.and.arrow.down.right").font(.system(size: 13.5, weight: .semibold)).foregroundStyle(style.room.text)
             }
         }
         .padding(16)
-        .background(PhotosTokens.surface, in: RoundedRectangle(cornerRadius: PhotosTokens.rCard, style: .continuous))
+        .background(Palette.card2, in: RoundedRectangle(cornerRadius: Metrics.cardRadius))
         .padding(.horizontal, Metrics.gutter)
     }
 

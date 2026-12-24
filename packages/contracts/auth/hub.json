@@ -10,7 +10,7 @@
         "start": 1792940400000,
         "end": 1792941300000,
         "allDay": false,
-        "color": "#0A84FF",
+        "color": "#FF6152",
         "app": "calendar"
       },
       {
@@ -19,7 +19,7 @@
         "kind": "reminder",
         "url": "https://reminders.example.com/reminder/alex/reminders/r1",
         "due": 1792944000000,
-        "color": "#FF9500",
+        "color": "#2DBE8D",
         "app": "reminders"
       },
       {
@@ -31,7 +31,7 @@
         "start": 1792951200000,
         "end": 1792954800000,
         "allDay": false,
-        "color": "#FF3B30",
+        "color": "#36A9FF",
         "app": "calendar"
       }
     ]

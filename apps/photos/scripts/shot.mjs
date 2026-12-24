@@ -1,11 +1,11 @@
 // Screenshots of the running app at desktop and phone sizes (light/dark), signed in.
-// Usage: BASE=http://127.0.0.1:8097 node scripts/shot.mjs /path ...   -> .impeccable/review/
+// Usage: BASE=http://127.0.0.1:8097 node scripts/shot.mjs /path ...   -> .data/shots/
 // Signs in with a dev OwnWing token (scripts/dev-signin.mjs; test and review servers only).
 import { chromium } from "@playwright/test";
 import { execFileSync } from "node:child_process";
 import { mkdirSync } from "node:fs";
 const BASE = process.env.BASE ?? "http://127.0.0.1:8097";
-const OUT = process.env.OUT ?? new URL("../.impeccable/review/", import.meta.url).pathname;
+const OUT = process.env.OUT ?? new URL("../.data/shots/", import.meta.url).pathname;
 mkdirSync(OUT, { recursive: true });
 const paths = process.argv.slice(2).length ? process.argv.slice(2) : ["/"];
 const themes = (process.env.THEMES ?? "light").split(",");

@@ -8,6 +8,7 @@ import { t, tr } from "../i18n/index.ts";
 import type { Client } from "../runtime/client.ts";
 import type { Host } from "../runtime/actions.ts";
 import { Feed, POLL_MS, answerAsk, sectionsByDay, shouldAsk, showAlerts, unreadBadge, type NotificationItem } from "../runtime/notifications.ts";
+import { Bird } from "./bird.tsx";
 import { Icon } from "./icons.tsx";
 
 /** The feed of this app's notifications, polled every 60 s while the page is open (and on coming back to it). */
@@ -58,22 +59,7 @@ function openItem(it: NotificationItem, feed: Feed, url = it.url) {
 
 const label = (unread: number) => (unread > 0 ? t("ui.notifications.unread", "Notifications, {count} unread", { count: unread }) : t("ui.notifications", "Notifications"));
 
-/** The sidebar's place, under the app's own places. */
-export function NotificationsPlace({ feed, on, onOpen }: { feed: Feed; on: boolean; onOpen: () => void }) {
-  const { unread } = useFeedState(feed);
-  const badge = unreadBadge(unread);
-  return (
-    <div className="ow-side-list ow-side-extra">
-      <button type="button" className={on ? "is-on" : undefined} aria-current={on ? "page" : undefined} aria-label={label(unread)} onClick={onOpen}>
-        <Icon name="bell" size={20} />
-        <span className="ow-place-label">{t("ui.notifications", "Notifications")}</span>
-        {badge ? <span className="ow-count ow-unread">{badge}</span> : null}
-      </button>
-    </div>
-  );
-}
-
-/** The top bar's bell (phone width, or an app without places). */
+/** The top bar's bell. */
 export function NotificationsBell({ feed, on, onOpen }: { feed: Feed; on: boolean; onOpen: () => void }) {
   const { unread } = useFeedState(feed);
   const badge = unreadBadge(unread);
@@ -81,7 +67,7 @@ export function NotificationsBell({ feed, on, onOpen }: { feed: Feed; on: boolea
   return (
     <button type="button" className={`ow-bell${on ? " is-on" : ""}`} aria-label={name} title={name} aria-pressed={on} onClick={onOpen}>
       <Icon name="bell" size={22} />
-      {badge ? <span className="ow-bell-badge" aria-hidden>{badge}</span> : null}
+      {badge ? <span className="ow-count" aria-hidden>{badge}</span> : null}
     </button>
   );
 }
@@ -113,14 +99,14 @@ export function NotificationsPage({ feed, app, confirm, onBack }: { feed: Feed; 
   const unread = st.items.some((i) => !i.read) || st.unread > 0;
   return (
     <div className="ow-screen is-page ow-notes-page">
-      <header className="ow-nav is-large">
+      <header className="ow-nav">
         {onBack ? (
           <button type="button" className="ow-tool is-icon ow-back" aria-label={t("ui.back", "Back")} onClick={onBack}>
             <Icon name="chevronStart" size={24} />
           </button>
         ) : null}
         <div className="ow-nav-title">
-          <h1>{t("ui.notifications", "Notifications")}</h1>
+          <h1 className="is-large">{t("ui.notifications", "Notifications")}</h1>
         </div>
         <div className="ow-toolbar">
           {unread ? (
@@ -150,15 +136,15 @@ export function NotificationsPage({ feed, app, confirm, onBack }: { feed: Feed; 
           ) : st.items.length === 0 ? (
             st.failed ? (
               <div className="ow-center">
-                <Icon name="error" size={40} style={{ color: "var(--ink-3)" }} />
+                <Bird name="think" />
                 <p className="ow-center-msg">{t("ui.error.generic", "Something went wrong")}</p>
                 <button type="button" className="ow-btn is-secondary" onClick={() => void feed.load()}>{t("ui.retry", "Try again")}</button>
               </div>
             ) : (
-              <div className="ow-center ow-notes-empty">
-                <Icon name="bell" size={44} />
-                <h2>{t("ui.notifications.empty", "No notifications")}</h2>
-                <p>{t("ui.notifications.empty.body", "When your apps have something to tell you, it shows up here.")}</p>
+              <div className="ow-empty is-alone">
+                <Bird name="sleep" />
+                <h2 className="ow-empty-title">{t("ui.notifications.empty", "No notifications")}</h2>
+                <p className="ow-empty-msg">{t("ui.notifications.empty.body", "When your apps have something to tell you, it shows up here.")}</p>
               </div>
             )
           ) : (
@@ -186,7 +172,7 @@ function Row({ it, feed, icon }: { it: NotificationItem; feed: Feed; icon: strin
     <li className={`ow-note${it.read ? "" : " is-unread"}`}>
       <button type="button" className="ow-note-main" onClick={() => openItem(it, feed)}>
         <span className="ow-note-dot" aria-hidden />
-        <img className="ow-note-mark" src={icon} alt="" width={32} height={32} />
+        <img className="ow-note-mark" src={icon} alt="" width={38} height={38} />
         <span className="ow-note-text">
           <span className="ow-note-head">
             <span className="ow-note-title">{it.title}</span>

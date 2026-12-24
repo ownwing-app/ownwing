@@ -1,55 +1,72 @@
 package app.ownwing.ui
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TimePickerDialog
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.rememberTimePickerState
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import app.ownwing.app.AppModel
 import app.ownwing.app.Nav
 import app.ownwing.core.ModuleID
@@ -57,27 +74,6 @@ import app.ownwing.core.t
 import app.ownwing.ui.symbols.Sym
 import java.time.LocalDate
 import java.time.LocalTime
-
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.gestures.detectVerticalDragGestures
-import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.IntOffset
 import kotlinx.coroutines.launch
 
 /*
@@ -85,10 +81,11 @@ import kotlinx.coroutines.launch
  * rows, a colour picker, date and time pickers, and the sharing editor (the iPhone's Manage screens).
  */
 
-val SWATCHES = listOf("#ff3b30", "#ff9500", "#ffcc00", "#34c759", "#00c7be", "#0a84ff", "#5e5ce6", "#af52de", "#ff2d55", "#8e8e93")
+/** The colours a person picks for a calendar, a list or an address book, the same ten in the same order on every system. */
+val SWATCHES = listOf("#ff6152", "#ff9a3d", "#ffc83d", "#a3d43b", "#2dbe8d", "#17b8c4", "#36a9ff", "#9a7bff", "#ff7fa8", "#8fa9cc")
 
-/** `#rrggbb` → a colour; grey when it isn't one. */
-fun parseHex(hex: String?, fallback: Color = Color(0xFF8E8E93)): Color {
+/** `#rrggbb` → a colour; steel when it isn't one. */
+fun parseHex(hex: String?, fallback: Color = Brand.pieces.getValue("steel")): Color {
     val v = hex?.removePrefix("#")?.takeIf { it.length == 6 }?.toLongOrNull(16) ?: return fallback
     return Color(0xFF000000 or v)
 }
@@ -104,17 +101,16 @@ fun ModuleGate(app: AppModel, module: ModuleID, nav: Nav, content: @Composable (
         content()
         return
     }
-    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface).safeDrawingPadding(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        PimBar(module.title, nav.pop)
+    RoomPage({ PimBar(module.title, nav.pop) }) {
         val err = app.connectErrors[module]
-        if (err != null) ErrorBanner(err, Modifier.padding(horizontal = 16.dp)) else LoadingState()
+        if (err != null) ErrorBanner(err, Modifier.padding(16.dp)) else LoadingState()
     }
 }
 
 /** A scrolling form. */
 @Composable
 fun FormColumn(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    Column(modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp)) { content() }
+    Column(modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp)) { content() }
 }
 
 /** A text field in a tile of a segmented group: an M3 `OutlinedTextField`, 12 dp inside the tile, with an optional leading [icon] ([PlainIcon]) in the gutter. */
@@ -129,7 +125,6 @@ fun PimField(
             OutlinedTextField(
                 value, onChange, modifier = modifier.weight(1f, fill = true).padding(horizontal = 12.dp, vertical = 8.dp), label = { Text(label) },
                 singleLine = singleLine, minLines = minLines, keyboardOptions = KeyboardOptions(keyboardType = keyboard),
-                shape = MaterialTheme.shapes.large,
             )
         }
     }
@@ -155,7 +150,7 @@ fun FlatField(
 ) {
     OutlinedTextField(
         value, onChange, modifier = modifier.fillMaxWidth(), label = { Text(label) }, singleLine = singleLine, minLines = minLines,
-        keyboardOptions = KeyboardOptions(keyboardType = keyboard), shape = MaterialTheme.shapes.large, trailingIcon = trailing,
+        keyboardOptions = KeyboardOptions(keyboardType = keyboard), trailingIcon = trailing,
     )
 }
 
@@ -239,7 +234,7 @@ fun SwatchPicker(selected: String, onPick: (String) -> Unit) {
                 Box(
                     Modifier.size(44.dp).clip(CircleShape).background(parseHex(hex)).let { if (on) it.border(3.dp, ring, CircleShape) else it }.clickable { onPick(hex) },
                     contentAlignment = Alignment.Center,
-                ) { if (on) Icon(Sym.Check, null, tint = Color.White, modifier = Modifier.size(22.dp)) }
+                ) { if (on) Icon(Sym.Check, null, tint = Brand.ink.day, modifier = Modifier.size(22.dp)) }
             }
         }
     }
@@ -330,8 +325,7 @@ fun SharingEditor(title: String, people: List<ShareTarget>, current: List<ShareE
         entries = entries.filterNot { it.kind == kind && it.sub == sub } + if (role == "none") emptyList() else listOf(ShareEntry(kind, sub, role))
     }
     val roles = listOf("none" to t("android.pim.share.not_shared", "Not shared"), "viewer" to t("android.pim.share.viewer", "Can view"), "editor" to t("android.pim.share.editor", "Can edit"))
-    Column(Modifier.fillMaxSize().background(p.surface).safeDrawingPadding()) {
-        PimBar(title, onBack) { TextButton({ onSave(entries) }) { Text(t("android.pim.save", "Save"), color = p.primary, fontWeight = FontWeight.SemiBold) } }
+    RoomPage({ PimBar(title, onBack) { BarButton(t("android.pim.save", "Save"), { onSave(entries) }, strong = true) } }, Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))) {
         FormColumn {
             if (allowFamily) OwnWingGroup(footer = t("android.pim.share.family_footer", "The whole family sees it.")) {
                 ChoiceRow(t("android.pim.share.family", "Family"), roleOf("family", ""), roles, { set("family", "", it) })
@@ -363,14 +357,9 @@ fun Dot(color: Color, size: androidx.compose.ui.unit.Dp = 12.dp) {
 fun RowScope.Grow() = Box(Modifier.weight(1f))
 
 
-/** A pushed screen's page: `surface`, padded by the system bars and the keyboard (root screens use a `Scaffold` and its bars instead). */
+/** Around a pushed screen ([app.ownwing.ui.RoomPage]): it ends above the navigation bar and the keyboard. */
 @Composable
 fun PimPage(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    Box(modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface).safeDrawingPadding()) { content() }
+    Box(modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))) { content() }
 }
 
-/** The editor's one main action in its top bar: a filled `Button` ("Save"), 8 dp from the edge. */
-@Composable
-fun SaveAction(text: String, onClick: () -> Unit, enabled: Boolean = true) {
-    Button(onClick, enabled = enabled, modifier = Modifier.padding(end = 8.dp)) { Text(text) }
-}

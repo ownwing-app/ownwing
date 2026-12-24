@@ -118,7 +118,7 @@ platform, the file, its address, size and SHA-256 (the app checks the hash befor
 F-Droid builds OwnWing from this repository itself, from each `v*` tag.
 
 - **The store text and screenshots** live here, in `clients/android/app/fastlane/metadata/android/en-US/` (title, short
-  and full description, `changelogs/<versionCode>.txt`, `images/phoneScreenshots/`). F-Droid reads
+  and full description, `changelogs/<versionCode>.txt`, `images/phoneScreenshots/`, drawn from the app by `clients/android/scripts/store-shots.sh`). F-Droid reads
   them at each tag: its tooling looks for `fastlane/metadata/android/<locale>` at the repository root
   or directly in the build's `subdir` (`clients/android/app` in the entry's draft), so the folder sits
   in the module, beside `build.gradle.kts`.

@@ -3,23 +3,17 @@ package app.ownwing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationRail
-import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
@@ -41,13 +35,11 @@ import app.ownwing.files.ui.FilesHost
 import app.ownwing.files.ui.FilesNav
 import app.ownwing.files.ui.FilesSheet
 import app.ownwing.files.ui.FolderContent
-import app.ownwing.files.ui.Loaded
 import app.ownwing.files.ui.PlaceLabel
 import app.ownwing.files.ui.SaveSheetContent
-import app.ownwing.files.ui.SortSheetContent
-import app.ownwing.files.ui.NodeCollection
 import app.ownwing.files.ui.Section
 import app.ownwing.files.ui.ShareBody
+import app.ownwing.files.ui.SortSheetContent
 import app.ownwing.files.ui.TagsGroup
 import app.ownwing.files.ui.TopBar
 import app.ownwing.files.ui.VaultLocked
@@ -55,13 +47,19 @@ import app.ownwing.files.ui.ViewerChrome
 import app.ownwing.ui.Avatar
 import app.ownwing.ui.FabAction
 import app.ownwing.ui.OwnWingNavigationBar
+import app.ownwing.ui.OwnWingNavigationItem
+import app.ownwing.ui.OwnWingNavigationRail
+import app.ownwing.ui.OwnWingRailItem
 import app.ownwing.ui.OwnWingTheme
+import app.ownwing.ui.RoomPage
+import app.ownwing.ui.RoomPane
+import app.ownwing.ui.RoomRow
 import app.ownwing.ui.symbols.Sym
 import com.android.resources.LayoutDirection
+import java.io.File
 import kotlinx.coroutines.Job
 import org.junit.Rule
 import org.junit.Test
-import java.io.File
 
 /** A host with nothing behind it: the lists draw from the fixtures and every action does nothing. */
 private class PreviewHost(override val viewGrid: Boolean = false) : FilesHost {
@@ -94,7 +92,7 @@ object FilesShots {
         FilesNode(id = id, parent = 1, name = name, kind = kind, size = size, mtime = 1796287159367, added = 1796287159367, starred = starred, tags = tags, mime = when (kind) { FilesKind.PDF -> "application/pdf"; FilesKind.IMAGE -> "image/jpeg"; else -> "" })
 
     private val children: FilesListing = load<FilesListing>("files/children.json").let { l ->
-        l.copy(items = l.items.filter { it.folder }.take(4) + listOf(
+        l.copy(items = l.items.filter { it.folder }.take(4).zip(listOf("Archive", "Documents", "Lake house", "Photos")) { f, name -> f.copy(name = name) } + listOf(
             file(40, "Lease agreement.pdf", FilesKind.PDF, 482_000, starred = true, tags = listOf("home", "legal")),
             file(41, "Budget 2026.xlsx", FilesKind.SHEET, 96_000),
             file(42, "Trip itinerary.docx", FilesKind.DOC, 38_000),
@@ -112,7 +110,7 @@ object FilesShots {
         FabAction("New folder", Sym.Folder) {}, FabAction("Scan documents", Sym.Folder) {},
     )
 
-    @Composable private fun Avatar32() = Avatar("Alice Martin", "a", 32.dp)
+    @Composable private fun Avatar32() = Avatar("Alice Martin", 32.dp, own = true)
 
     @Composable
     private fun Page(content: @Composable () -> Unit) = Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) { content() }
@@ -120,10 +118,10 @@ object FilesShots {
     @Composable
     private fun Places(arabic: Boolean) {
         OwnWingNavigationBar {
-            NavigationBarItem(true, {}, { Icon(Sym.Folder, null) }, label = { PlaceLabel(if (arabic) "مساحتي" else "My Drive") })
-            NavigationBarItem(false, {}, { Icon(Sym.Group, null) }, label = { PlaceLabel(if (arabic) "المشاركة" else "Shared") })
-            NavigationBarItem(false, {}, { Icon(Sym.History, null) }, label = { PlaceLabel(if (arabic) "الأخيرة" else "Recent") })
-            NavigationBarItem(false, {}, { Icon(Sym.Star, null) }, label = { PlaceLabel(if (arabic) "المميزة" else "Starred") })
+            OwnWingNavigationItem(true, {}, { Icon(Sym.Folder, null) }, label = { PlaceLabel(if (arabic) "مساحتي" else "My Drive") })
+            OwnWingNavigationItem(false, {}, { Icon(Sym.Group, null) }, label = { PlaceLabel(if (arabic) "المشاركة" else "Shared") })
+            OwnWingNavigationItem(false, {}, { Icon(Sym.History, null) }, label = { PlaceLabel(if (arabic) "الأخيرة" else "Recent") })
+            OwnWingNavigationItem(false, {}, { Icon(Sym.Star, null) }, label = { PlaceLabel(if (arabic) "المميزة" else "Starred") })
         }
     }
 
@@ -190,23 +188,23 @@ object FilesShots {
     }
 
     @Composable
-    fun Vault() = Page { Column { TopBar("Vault", {}); VaultLocked(true, false, emptyList(), {}, {}, Modifier.weight(1f)) } }
+    fun Vault() = RoomPage({ TopBar("Vault", {}) }) { VaultLocked(true, false, emptyList(), {}, {}, Modifier.weight(1f)) }
 
     @Composable
     fun WidePane() = Page {
-        Row(Modifier.fillMaxSize()) {
-            NavigationRail(containerColor = MaterialTheme.colorScheme.surface) {
+        RoomRow {
+            OwnWingNavigationRail {
                 Box(Modifier.weight(1f))
-                NavigationRailItem(true, {}, { Icon(Sym.Folder, null) }, label = { Text("My Drive") })
-                NavigationRailItem(false, {}, { Icon(Sym.Group, null) }, label = { Text("Shared") })
-                NavigationRailItem(false, {}, { Icon(Sym.History, null) }, label = { Text("Recent") })
-                NavigationRailItem(false, {}, { Icon(Sym.Star, null) }, label = { Text("Starred") })
+                OwnWingRailItem(true, {}, { Icon(Sym.Folder, null) }, label = { Text("My Drive") })
+                OwnWingRailItem(false, {}, { Icon(Sym.Group, null) }, label = { Text("Shared") })
+                OwnWingRailItem(false, {}, { Icon(Sym.History, null) }, label = { Text("Recent") })
+                OwnWingRailItem(false, {}, { Icon(Sym.Star, null) }, label = { Text("Starred") })
                 Box(Modifier.weight(1f))
             }
             Box(Modifier.width(412.dp).fillMaxSize()) {
                 FolderContent(PreviewHost(), nav, "wide", FilesSpace.Own, "My Drive", rootBar = true, root = true, listing = children, state = null, canEdit = true, storage = storage, open = { _, _ -> }, fabActions = fab, account = { Avatar32() })
             }
-            Box(Modifier.weight(1f).fillMaxSize().padding(end = 16.dp, top = 8.dp, bottom = 8.dp).clip(MaterialTheme.shapes.extraLarge).background(Color.Black)) { Viewer() }
+            RoomPane(Modifier.weight(1f).padding(start = 12.dp)) { Viewer() }
         }
     }
 }

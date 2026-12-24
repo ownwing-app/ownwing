@@ -1,5 +1,4 @@
 {
-  "brand.private": "private to your server",
   "err.access_token_lives_1_to": "An access token lives 1 to 60 minutes.",
   "err.admins_only": "Only an admin can do this.",
   "err.agent_someone_elses": "This agent is connected to someone else's account. Connect it again from your own computer.",

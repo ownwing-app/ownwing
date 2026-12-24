@@ -138,7 +138,7 @@ struct UIPlaceholder: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity)
-        .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .background(Palette.card2, in: RoundedRectangle(cornerRadius: 14))
         .accessibilityElement(children: .combine)
     }
 }
@@ -224,9 +224,9 @@ struct UIPaintMods: ViewModifier {
         let bg = b["background"] != nil && b.type != "button" ? c.fill(b["background"]) : nil
         let border = b["border"] != nil ? c.eval(b["border"]) : nil
         let shadow = c.text(b, "shadow")
-        let shape = RoundedRectangle(cornerRadius: radius ?? 0, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: radius ?? 0)
         let hasBorder = border?.map != nil
-        let borderColor = c.color(border?["color"]) ?? Color(.separator)
+        let borderColor = c.color(border?["color"]) ?? Palette.separator
         let borderWidth = CGFloat(border?["width"].number ?? 1)
         let blur: CGFloat = shadow == "lg" ? 16 : (shadow == "md" ? 8 : 3)
         let drop: CGFloat = shadow == "lg" ? 8 : (shadow == "md" ? 3 : 1)
@@ -608,7 +608,6 @@ struct UIScrollBlock: View {
         let refresh = block.actions("onRefresh")
         ScrollViewReader { proxy in
             ScrollView(axes, showsIndicators: ctx.bool(block, "indicators", true)) {
-                if let tabTitle { tabTitle.view.padding(.horizontal, 16).padding(.bottom, 8) }
                 Group {
                     if axes == .horizontal {
                         if lazy { LazyHStack(spacing: spacing) { items } } else { HStack(spacing: spacing) { items } }
@@ -618,7 +617,7 @@ struct UIScrollBlock: View {
                 }
                 .uiIf(paged) { $0.scrollTargetLayout() }
             }
-            .modifier(UITabTitleScroll(title: tabTitle))
+            .modifier(UITabTitleScroll(title: axes == .horizontal ? nil : tabTitle))
             .scrollPosition($position)
             .defaultScrollAnchor(UIDev.scrollEnd && axes == .vertical ? .bottom : nil)
             .uiIf(paged) { $0.scrollTargetBehavior(.paging) }
@@ -650,7 +649,7 @@ struct UIDivider: View {
     let ctx: UICtx
     var body: some View {
         Rectangle()
-            .fill(ctx.color(block["color"]) ?? Color(.separator))
+            .fill(ctx.color(block["color"]) ?? Palette.separator)
             .frame(height: 0.5)
             .frame(maxWidth: .infinity)
             .padding(.leading, ctx.space(block["inset"]))
@@ -773,7 +772,7 @@ struct UIImageBlock: View {
         let decorative = ctx.bool(block, "decorative", false)
         // same address: the session's headers; another host: none (the token never leaves)
         let same = url.flatMap { u in origin.map { $0.host == u.host } } ?? false
-        RemoteImage(url, headers: same ? headers : [:], maxPixel: 1200, contentMode: fit ? .fit : .fill, placeholder: Color(.tertiarySystemFill))
+        RemoteImage(url, headers: same ? headers : [:], maxPixel: 1200, contentMode: fit ? .fit : .fill, placeholder: Palette.card2)
             .overlay { if url == nil, let p = ctx.text(block, "placeholder") { Image(systemName: UIStyle.symbol(p)).foregroundStyle(.secondary) } }
             .accessibilityLabel(ctx.text(block, "alt") ?? "")
             .accessibilityHidden(decorative)
@@ -806,7 +805,7 @@ struct UIShapeBlock: View {
         switch kind {
         case "circle": paint(Circle(), fill, stroke, style)
         case "capsule": paint(Capsule(style: .continuous), fill, stroke, style)
-        case "rounded": paint(RoundedRectangle(cornerRadius: r, style: .continuous), fill, stroke, style)
+        case "rounded": paint(RoundedRectangle(cornerRadius: r), fill, stroke, style)
         default: paint(Rectangle(), fill, stroke, style)
         }
     }
