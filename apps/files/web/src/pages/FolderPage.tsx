@@ -77,7 +77,7 @@ export function FolderPage({ id }: { id: number }) {
               empty={
                 <div className="empty">
                   <div className="empty-art" aria-hidden>
-                    <img src="/flock/owen.svg" alt="" />
+                    <img src="/flock/folder-empty.svg" alt="" />
                   </div>
                   <strong>{id === 1 ? t("files.empty.drive", "Your drive is empty") : t("files.empty.folder", "This folder is empty")}</strong>
                   {readonly ? <p>{t("files.empty.app", "Its app puts files here.")}</p> : <p>{t("files.empty.drop", "Drop files or folders anywhere on this page, or:")}</p>}

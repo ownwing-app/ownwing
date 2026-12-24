@@ -8,7 +8,7 @@ paint, ink, words and birds. It has the same screens, words and features as the 
 
 **Never on Android:** trailing chevrons on rows, iOS segmented controls, centred iOS-style titles, sheets with a
 "Done" in the corner, Apple's greys. **Never in the brand:** a gradient, a wave on the wall, the OwnWing mark in a box, an app's
-logo as a puzzle piece (only the house is a puzzle), a tint generated from a seed.
+logo as a puzzle piece, a tint generated from a seed.
 
 ## Foundation (`app/src/main/java/app/ownwing/ui/`)
 
@@ -47,7 +47,7 @@ puts the whole frame on `ground`, and the paint is then only the floor its bird 
 | Search | `OwnWingSearchBar`: a 56 dp pill on `well` at the top of the sheet, expanding to its results | an outlined text box |
 | Groups of rows | **segmented lists**: `OwnWingGroup { OwnWingRow(…) }`, each row a tile on `ground`, 2 dp apart, the group's outer corners 20 dp, inner 4 dp; a `SectionHeader` in ink above | cards with hairlines |
 | A row | `OwnWingRow`: leading 40 dp `IconTile` (a circle on the room's soft ground, its glyph in the room's words colour), headline `bodyLarge`, supporting `bodyMedium`, trailing a value, a `Switch`, a count or a `⋮`. 56/72/88 dp tall; no chevrons | chevrons, 44 pt iOS rows |
-| An app's logo (a bar, Settings, a search result) | `ModuleMark`, `AppMark`, `MarkImage`: the generated tile (its colour, the ink line, the symbol inside it); OwnWing's own mark is `OwnWingMark`, free, never on a tile | a circle crop, a puzzle piece, a box round OwnWing's mark |
+| An app's logo (a bar, Settings, a search result) | `ModuleMark`, `AppMark`, `MarkImage`: the generated tile (its colour, the symbol inside it); OwnWing's own mark is `OwnWingMark`, free, never on a tile | a circle crop, a puzzle piece, a box round OwnWing's mark |
 | The main action | `OwnWingFab` in the room's bright `piece` with ink on it, ink on a quiet screen's floor, shrinking to its icon on scroll (`rememberFabExpanded`); several create actions: `OwnWingFabMenu` | a lone round "+" |
 | Switching views (Day/Week/Month, Grid/List) | `OwnWingSegmented`, a connected button group: the chosen one takes the room's paint | iOS segmented control |
 | Actions on a selection, an editor's tools, a viewer's tools | `HorizontalFloatingToolbar` in ink (`roomToolbarColors`), at the bottom, above the navigation bar | a bottom sheet of icons |

@@ -227,9 +227,9 @@ struct VersionsSheet: View {
             }
             .overlay {
                 if let e = versions.error {
-                    MessageView(.owenSleep, title: t("ios.notes.down", "Notes isn't answering"), message: e.localizedDescription)
+                    MessageView(.offline, title: t("ios.notes.down", "Notes isn't answering"), message: e.localizedDescription)
                 } else if versions.value?.isEmpty == true {
-                    MessageView(.owen, title: t("ios.notes.versions.none", "No earlier versions yet"), message: t("ios.notes.versions.none_text", "Versions are kept as the note changes."))
+                    MessageView(.nothingRecent, title: t("ios.notes.versions.none", "No earlier versions yet"), message: t("ios.notes.versions.none_text", "Versions are kept as the note changes."))
                 }
             }
             .notesShell()

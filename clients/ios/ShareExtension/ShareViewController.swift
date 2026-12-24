@@ -145,11 +145,11 @@ struct ShareView: View {
         NavigationStack {
             Group {
                 if !model.signedIn {
-                    Moment(.luna, title: t("ios.share.signed_out", "Sign in to OwnWing first"), message: t("ios.share.signed_out_hint", "Open OwnWing and sign in to Files, then share again."))
+                    Moment(.locked, title: t("ios.share.signed_out", "Sign in to OwnWing first"), message: t("ios.share.signed_out_hint", "Open OwnWing and sign in to Files, then share again."))
                 } else if model.loading {
                     ProgressView()
                 } else if model.files.isEmpty {
-                    Moment(.owen, title: t("ios.share.nothing", "Nothing to save"), message: t("ios.share.nothing_hint", "OwnWing saves files, photos and videos."))
+                    Moment(.folderEmpty, title: t("ios.share.nothing", "Nothing to save"), message: t("ios.share.nothing_hint", "OwnWing saves files, photos and videos."))
                 } else {
                     content
                 }

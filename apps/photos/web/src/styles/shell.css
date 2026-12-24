@@ -49,11 +49,11 @@ kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; 
 .round { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; }
 .pressable, .btn { transition: scale .12s var(--ease-out), background-color .16s, color .16s; }
 .pressable:active:not(:disabled), .btn:active:not(:disabled) { scale: 0.97; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border: 2px solid transparent; border-radius: var(--r-pill); background: var(--accent-soft); color: var(--accent-text); font: 800 16px/1 var(--display); white-space: nowrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 22px; border: 0; border-radius: var(--r-pill); background: var(--accent-soft); color: var(--accent-text); font: 800 16px/1 var(--display); white-space: nowrap; }
 .btn:hover:not(:disabled) { background: color-mix(in srgb, var(--accent-soft), var(--accent-text) 10%); }
-.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--ink); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
 .btn.primary:hover:not(:disabled) { background: var(--accent-hover); }
-.btn:disabled { background: var(--well); color: var(--ink-3); border-color: transparent; }
+.btn:disabled { background: var(--well); color: var(--ink-3); }
 .btn.danger, .btn.danger-soft { background: var(--danger-soft); color: var(--danger); }
 .btn.danger:hover:not(:disabled), .btn.danger-soft:hover:not(:disabled) { background: color-mix(in srgb, var(--danger-soft), var(--danger) 12%); }
 .btn.wide { width: 100%; min-height: 52px; font-size: 17px; }
@@ -76,7 +76,6 @@ kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; 
 /* ---------- the room ---------- */
 .top, .side, .mobile-top, .tab-bar, .fab-wrap { display: none; }
 .top, .side, .mobile-top, .page-head { color: var(--ink); }
-:is(.top, .side, .mobile-top, .page-head) :focus-visible { outline-color: var(--ink); }
 .mark { display: block; flex: none; }
 .wordmark { font: 800 24px/1 var(--display); letter-spacing: -0.02em; }
 .brand, .m-logo { display: flex; align-items: center; gap: 12px; min-width: 0; white-space: nowrap; }
@@ -94,12 +93,12 @@ kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; 
 .page-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .tool-pill { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; font: 800 15px/1 var(--display); }
 .page-head :is(.tool-pill, .tool-btn) { background: none; color: inherit; } .page-head .tool-pill:hover { background: var(--hover); }
-.page-head .btn { border-color: var(--ink); background: var(--surface); color: var(--ink); }
+.page-head .btn { background: var(--surface); color: var(--ink); }
 /* one centred column */
 .settings > :not(.page-head) { width: 100%; max-width: 720px; margin-inline: auto; }
 
 .search-pill { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px; border-radius: var(--r-pill); background: var(--surface); color: var(--ink-3); cursor: text; }
-.search-pill:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
+.search-pill:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
 .search-pill input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font-size: 15px; color: var(--ink); text-overflow: ellipsis; }
 .search-pill input::placeholder { color: var(--ink-3); opacity: 1; }
 .search-pill input::-webkit-search-cancel-button { display: none; }
@@ -108,7 +107,7 @@ kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; 
 .bell { position: relative; }
 .count { position: absolute; top: 2px; inset-inline-end: 0; display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 99px; background: var(--ink); color: var(--on-ink); font: 800 12px/1 var(--display); }
 
-.new-pill { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 20px; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); font: 800 16px/1 var(--display); overflow: hidden; white-space: nowrap; }
+.new-pill { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 22px; border: 0; background: var(--surface); color: var(--ink); font: 800 16px/1 var(--display); overflow: hidden; white-space: nowrap; }
 .new-pill svg { flex: none; }
 .slide-col { position: relative; display: flex; flex-direction: column; gap: 2px; }
 .slide-row { position: relative; display: flex; align-items: center; }
@@ -168,7 +167,6 @@ kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; 
   .tab svg { flex: none; }
   .tab[data-active="true"] { flex: none; max-width: 56%; padding: 0 16px; color: #14183D; }
   .tab-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.2; }
-  .tab-bar :focus-visible { outline-color: var(--ink); }
   .fab-wrap { position: fixed; z-index: 40; display: block; inset-inline-end: max(14px, var(--safe-e)); bottom: calc(var(--safe-b) + 14px); }
   .fab { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--piece); color: #14183D; box-shadow: var(--shadow-float); }
 }
@@ -208,7 +206,7 @@ textarea.field { height: auto; padding-block: 12px; }
 .swatches { display: flex; flex-wrap: wrap; gap: 10px; }
 .swatch { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: #14183D; }
 .swatch.none { background: var(--well); color: var(--ink); }
-.swatch.on { box-shadow: 0 0 0 3px var(--surface), 0 0 0 6px var(--ink); }
+.swatch.on { box-shadow: 0 0 0 3px var(--surface), 0 0 0 6px var(--accent-text); }
 .keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 24px; margin: 0; }
 .keys div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .keys dt { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; } .keys dd { margin: 0; color: var(--ink-2); text-align: end; }
@@ -297,15 +295,15 @@ textarea.field { height: auto; padding-block: 12px; }
 .empty { display: grid; justify-items: center; align-content: center; gap: 8px; min-height: min(56dvh, 460px); padding: 32px 20px; text-align: center; color: var(--ink-2); }
 .empty strong { font: 800 28px/1.1 var(--display); letter-spacing: -0.02em; color: var(--ink); }
 .empty p { max-width: 36ch; font-size: 16px; }
-/* by night the bird stands at a window at dusk: its ink lines need a lighter ground than the sheet */
-.empty-art { margin-bottom: 8px; padding: 14px 26px 0; border-radius: var(--r-card); background: light-dark(transparent, var(--dusk)); } .empty-art img { display: block; height: 150px; width: auto; }
+/* the bird stands at a window: it is drawn without a line, and its white front needs a colour behind it */
+.empty-art { margin-bottom: 8px; padding: 14px 26px 0; border-radius: var(--r-card); background: light-dark(var(--accent-soft), var(--dusk)); } .empty-art img { display: block; height: 150px; width: auto; }
 .empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
 
 /* ---------- the quiet pages: sign-in, waiting, locked, an error. OwnWing's own, whatever the app: a bird standing on
    its blue floor. The servers draw the same page (docs/brand/system/moment.css) ---------- */
 /* a bird stands on the floor, the words are under it */
 .ow-moment { --floor: light-dark(#3667F6, #323B78); min-height: 100dvh; display: grid; grid-template-rows: minmax(210px, 46dvh) 1fr; background: var(--floor); color: #FFFFFF; font: 400 17px/1.45 var(--font); text-align: center; }
-.ow-sky { position: relative; display: grid; place-items: end center; background: var(--ground); }
+.ow-sky { position: relative; display: grid; place-items: end center; background: light-dark(#DCE6FF, #24306B); }
 .ow-sky > img, .ow-sky > svg { display: block; width: auto; height: min(34dvh, 250px); margin-bottom: -17px; }
 .ow-logo { position: absolute; top: max(22px, env(safe-area-inset-top)); inset-inline-start: 24px; display: block; }
 .ow-logo svg, .ow-logo img { display: block; width: 52px; height: 52px; }

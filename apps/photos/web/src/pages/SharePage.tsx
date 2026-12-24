@@ -30,7 +30,7 @@ export function SharePage({ token }: { token: string }) {
   };
   if (err) {
     return (
-      <Moment bird="owen-think">
+      <Moment bird={err.gone ? "gone" : "broken"}>
         <h1 className="ow-title">{err.gone ? t("photos.share.gone", "This link does not exist (any more).") : err.message}</h1>
       </Moment>
     );
@@ -38,7 +38,7 @@ export function SharePage({ token }: { token: string }) {
   if (!info) return <div className="boot" />;
   if (info.locked) {
     return (
-      <Moment bird="luna">
+      <Moment bird="locked">
         <h1 className="ow-title">{t("photos.share.locked", "These photos are protected by a password.")}</h1>
         <form className="ow-card" onSubmit={unlock}>
           <input className="field" type="password" autoFocus autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} aria-label={t("photos.share.password", "Password")} placeholder={t("photos.share.password", "Password")} aria-invalid={!!wrong || undefined} />

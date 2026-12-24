@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-24T14:49:50Z",
+  "generated": "2026-12-24T15:26:23Z",
   "apps": [
     {
       "id": "nutrition",
@@ -57,7 +57,7 @@
       "summary": "A focus timer with tasks, goals and stats, on every device",
       "description": "Work in focused rounds with short and long breaks, follow your tasks and daily goal, and see your streaks and history. A timer started on the phone runs on the web too.\n\nThe Lock Screen, the Dynamic Island and Android's notification show it with pause, resume and skip, and an idle mode turns the phone or tablet into a desk clock.\n\nSigns in with OwnWing, keeps its data on your machine, and draws its screens natively on the web, iPhone and Android. This is the example extension that ships with OwnWing: copy it to start your own app.\n",
       "repo": "https://github.com/ownwing-app/ownwing",
-      "ref": "20199ae83c4a35ad609f9eee29ec966f8e2165a7",
+      "ref": "7ad909ae6c7b7677014852eeb7d8c76bfdc78a4b",
       "path": "extensions/pomodoro",
       "author": {
         "name": "OwnWing",
@@ -68,8 +68,8 @@
         "productivity"
       ],
       "needs": [],
-      "commit": "20199ae83c4a35ad609f9eee29ec966f8e2165a7",
-      "updated": "2026-12-24T11:49:16-03:00",
+      "commit": "7ad909ae6c7b7677014852eeb7d8c76bfdc78a4b",
+      "updated": "2026-12-24T12:26:00-03:00",
       "version": "0.1.0",
       "color": "#EE5596",
       "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTIwIDEyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB4PSIyLjMwMCIgeT0iMi4zMDAiIHdpZHRoPSIxMTUuNDAwIiBoZWlnaHQ9IjExNS40MDAiIHJ4PSIyOCIgZmlsbD0iI0VFNTU5NiIgc3Ryb2tlPSIjMTQxODNEIiBzdHJva2Utd2lkdGg9IjQuNiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwIDYwKSByb3RhdGUoMCkgc2NhbGUoMSAxKSI+PGcgdHJhbnNmb3JtPSJzY2FsZSgxKSI+PHBhdGggZD0iTS00IC00MUg0UTcgLTQxIDcgLTM4Vi0zMFE3IC0yNyA0IC0yN0gtNFEtNyAtMjcgLTcgLTMwVi0zOFEtNyAtNDEgLTQgLTQxWiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMTQxODNEIiBzdHJva2Utd2lkdGg9IjQuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTI3IC0yNUwzMyAtMzEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE0MTgzRCIgc3Ryb2tlLXdpZHRoPSI3LjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjAiIGN5PSI1IiByPSIzMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMTQxODNEIiBzdHJva2Utd2lkdGg9IjQuNiIvPjxwYXRoIGQ9Ik0wIDVWLTE4QTIzIDIzIDAgMCAxIDE5LjkwMCAxNi41MDBaIiBmaWxsPSIjRkZDODNEIiBzdHJva2U9IiMxNDE4M0QiIHN0cm9rZS13aWR0aD0iNC42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIwIiBjeT0iNSIgcj0iNCIgZmlsbD0iIzE0MTgzRCIgLz48L2c+PC9nPjwvc3ZnPgo=",

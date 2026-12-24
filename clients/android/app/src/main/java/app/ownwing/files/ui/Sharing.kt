@@ -243,7 +243,7 @@ fun LinksScreen(ctl: FilesController, nav: FilesNav) {
         state.error?.let { ErrorBanner(it, Modifier.padding(horizontal = 16.dp)) }
         val links = state.value
         if (links == null && state.error == null) LoadingState(Modifier.fillMaxSize())
-        if (links != null && links.isEmpty()) EmptyState(t("android.files.links.none", "No links yet. Make one from an item's Share sheet."), modifier = Modifier.weight(1f), bird = Bird.Nest)
+        if (links != null && links.isEmpty()) EmptyState(Bird.NoLinks, t("android.files.links.none", "No links yet. Make one from an item's Share sheet."), modifier = Modifier.weight(1f))
         Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp)) {
             links?.groupBy { it.node?.id }?.values?.forEach { group ->
                 OwnWingGroup(group.first().node?.name ?: "") { group.forEach { l -> LinkRow(l) { ctl.launch { ctl.api.removeLink(l.id); again++ } } } }
@@ -267,7 +267,7 @@ fun SharedScreen(ctl: FilesController, nav: FilesNav) {
         state.error?.let { ErrorBanner(it, Modifier.padding(horizontal = 16.dp)) }
         val shared = state.value
         if (shared == null) { if (state.error == null) LoadingState(Modifier.fillMaxSize()); return@RoomPage }
-        if (!shared.family && shared.items.isEmpty()) { EmptyState(t("android.files.shared.none", "Nothing has been shared with you yet."), modifier = Modifier.weight(1f), bird = Bird.Nest); return@RoomPage }
+        if (!shared.family && shared.items.isEmpty()) { EmptyState(Bird.NothingShared, t("android.files.shared.none", "Nothing has been shared with you yet."), modifier = Modifier.weight(1f)); return@RoomPage }
         Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp)) {
             if (shared.family) OwnWingGroup {
                 OwnWingRow(
@@ -331,7 +331,7 @@ fun VaultScreen(ctl: FilesController, nav: FilesNav) {
 /** The locked Vault: Luna at the door, what it is, and the fingerprint button ([exists] null while it loads, false before it is made). */
 @Composable
 fun VaultLocked(exists: Boolean?, busy: Boolean, errors: List<String>, onMake: () -> Unit, onUnlock: () -> Unit, modifier: Modifier = Modifier) {
-    FloorScene(Bird.Luna, modifier.fillMaxWidth(), level = 0.44f, birdHeight = 230.dp) {
+    FloorScene(Bird.Locked, modifier.fillMaxWidth(), level = 0.44f, birdHeight = 230.dp) {
         MomentText(t("android.files.vault", "Vault"), t("android.files.vault.note", "The Vault opens only after you confirm it's you. It's a lock, not encryption: its files are plain files on your server. It never appears in Recent, Starred or search, and is never shared."))
         errors.forEach { ErrorBanner(it) }
         if (exists == false) InkButton(t("android.files.vault.make", "Make a Vault"), onMake, Modifier.padding(top = 12.dp), enabled = !busy)

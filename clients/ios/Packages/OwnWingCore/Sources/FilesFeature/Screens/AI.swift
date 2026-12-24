@@ -32,7 +32,7 @@ struct SensitiveMark: View {
 struct NeedsGPUNote: View {
     var message: String?
     var body: some View {
-        MessageView(.owenThink, title: t("ios.files.ai.needs_gpu_title", "Needs a GPU"),
+        MessageView(.switchedOff, title: t("ios.files.ai.needs_gpu_title", "Needs a GPU"),
                     message: message?.isEmpty == false ? message! : t("ios.files.ai.needs_gpu", "Ask and summaries run on a local language model, which needs a GPU on your server. Search by meaning, text in scans, types, duplicates and tips work without one."))
             .listRowInsets(.sheet).listRowSeparator(.hidden)
     }

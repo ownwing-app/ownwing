@@ -344,7 +344,7 @@ struct InvitationsScreen: View {
         GroupedList {
             let list = model.invitations.value ?? []
             if list.isEmpty && !model.invitations.isLoading {
-                MessageView(.owenCheer, title: t("ios.calendar.invitations.empty", "No invitations"), message: t("ios.calendar.invitations.empty_note", "When someone invites you, it shows here."))
+                MessageView(.nothingShared, title: t("ios.calendar.invitations.empty", "No invitations"), message: t("ios.calendar.invitations.empty_note", "When someone invites you, it shows here."))
                     .listRowInsets(.sheet).listRowSeparator(.hidden)
             }
             ForEach(list, id: \.key) { e in

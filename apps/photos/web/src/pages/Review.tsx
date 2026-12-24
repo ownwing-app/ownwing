@@ -373,7 +373,7 @@ export function ReviewDeck({ open, start, prefill, onClose, onPreview }: {
             </div>
           )}
           {items && items.length === 0 && (
-            <Empty bird="owen-cheer"><p>{t("photos.review.empty", "Nothing waits in To review. The sorter was sure about everything.")}</p><button className="btn primary" onClick={close}>{t("photos.review.to_desk", "Back to the Desk")}</button></Empty>
+            <Empty bird="all-sorted"><p>{t("photos.review.empty", "Nothing waits in To review. The sorter was sure about everything.")}</p><button className="btn primary" onClick={close}>{t("photos.review.to_desk", "Back to the Desk")}</button></Empty>
           )}
 
           {items && items.length > 0 && (
@@ -381,7 +381,7 @@ export function ReviewDeck({ open, start, prefill, onClose, onPreview }: {
               <section className="rv-left">
                 {atEnd || !item ? (
                   <div className="rv-stage rv-end-card">
-                    <img src="/flock/owen-cheer.svg" alt="" />
+                    <span className="empty-art"><img src="/flock/all-sorted.svg" alt="" /></span>
                     <p>{labelled.length ? t("photos.review.end_labelled", "You have labelled {done} of {total}. Check them in the History, then apply.", { done: num.format(labelled.length), total: num.format(items.length) }) : t("photos.review.end", "You reached the end of To review.")}</p>
                     <button className="btn" onClick={() => { setAt(0); setDir("back"); }}>{t("photos.review.first", "Back to the first photo")}</button>
                   </div>

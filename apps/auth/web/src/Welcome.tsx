@@ -42,7 +42,7 @@ export function Welcome() {
   if (offer) return <OfferPasskey onDone={() => setLeaving(true)} />;
   if (!info) {
     if (!error) return <Loading />;
-    return <ErrorView title={t("welcome.broken", "This link doesn't work")} text={error} action={{ label: t("welcome.to_signin", "Go to sign-in"), href: "/signin" }} />;
+    return <ErrorView bird="gone" title={t("welcome.broken", "This link doesn't work")} text={error} action={{ label: t("welcome.to_signin", "Go to sign-in"), href: "/signin" }} />;
   }
   const first = info.user.name.split(" ")[0];
   const invite = info.purpose === "invite";

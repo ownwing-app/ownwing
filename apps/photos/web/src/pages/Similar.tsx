@@ -71,7 +71,7 @@ export function SimilarPage() {
         )}
       </PageHead>
       {!data && <CardsSkeleton count={4} />}
-      {data && !groups.length && <Empty bird="owen-cheer" title={t("photos.similar.done", "No near-duplicates left")}><p>{t("photos.similar.done_hint", "Bursts and retakes show up here as you take them.")}</p></Empty>}
+      {data && !groups.length && <Empty bird="no-duplicates" title={t("photos.similar.done", "No near-duplicates left")}><p>{t("photos.similar.done_hint", "Bursts and retakes show up here as you take them.")}</p></Empty>}
       <div>
         {groups.slice(0, shown).map((g) => <SimilarGroup key={g.photos[0].id} g={g} keep={keepOf(g)} onPick={(id) => setPick((p) => ({ ...p, [g.photos[0].id]: id }))}
           onTrash={() => actions.trash(extraIds(g))} onKeepAll={() => keepWhole(g)} />)}

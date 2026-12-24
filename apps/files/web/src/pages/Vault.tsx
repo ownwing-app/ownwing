@@ -90,8 +90,8 @@ export function VaultPage() {
 function VaultCard({ title, text, action, onAction }: { title: string; text: string; action: string; onAction: () => void }) {
   return (
     <div className="vault-card">
-      <span className="vault-art" aria-hidden>
-        <img src="/flock/luna.svg" alt="" />
+      <span className="empty-art" aria-hidden>
+        <img src="/flock/locked.svg" alt="" />
       </span>
       <strong>{title}</strong>
       <p>{text}</p>

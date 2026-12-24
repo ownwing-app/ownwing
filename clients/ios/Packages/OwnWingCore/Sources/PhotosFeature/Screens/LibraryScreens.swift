@@ -165,7 +165,7 @@ struct AccentSwatches: View {
                     ZStack {
                         Circle().fill(a.room.piece).frame(width: size, height: size)
                         if selection == a.rawValue {
-                            Circle().strokeBorder(Palette.label, lineWidth: 2).frame(width: size + 6, height: size + 6)
+                            Circle().strokeBorder(a.room.text, lineWidth: 2).frame(width: size + 6, height: size + 6)
                             Image(systemName: "checkmark").font(.system(size: size * 0.36, weight: .heavy)).foregroundStyle(Brand.night)
                         }
                     }

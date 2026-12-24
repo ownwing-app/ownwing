@@ -22,7 +22,7 @@ public struct Moment<Actions: View>: View {
             let top = g.safeAreaInsets.top, level = (g.size.height + top + g.safeAreaInsets.bottom) * floor - top
             ZStack(alignment: .top) {
                 VStack(spacing: 0) {
-                    (scheme == .dark ? Brand.dusk : Brand.ground).frame(height: level + top)
+                    (scheme == .dark ? Brand.dusk : Brand.blueSoft).frame(height: level + top)
                     room.paint
                 }
                 .ignoresSafeArea()
@@ -88,7 +88,7 @@ public struct MessageView: View {
                 .offset(y: 13)
                 .frame(maxWidth: .infinity)
                 .padding(.top, 24)
-                .background(scheme == .dark ? Brand.dusk : Brand.ground)
+                .background(scheme == .dark ? Brand.dusk : Brand.blueSoft)
                 .zIndex(1)
             MomentWords(title: title, message: message, small: true) {
                 if let action { Button(action.label, action: action.run).buttonStyle(.room(.ink, small: true)) }

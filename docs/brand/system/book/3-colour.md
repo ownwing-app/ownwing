@@ -5,8 +5,8 @@ Ink, white and sky do most of the work. One strong colour says where you are.
 ## The family
 
 - **OwnWing blue** `blue` is for the logo, the roof and drawings. For a floor or a button with white text use `paint`, a hair darker, so the words pass 4.5:1.
-- **Ink** `ink` draws every outline and sets the text. It is a blue-black, never pure black.
-- **Gold** `gold` means a key, light, or a door that opens. It is also the text selection. In a logo it is the one thing that matters: the folder the key opens, the marked day, the tick. Nothing else is gold.
+- **Ink** `ink` sets the text and fills a dark capsule. It never draws a line around something. It is a blue-black, never pure black.
+- **Gold** `gold` means a key, light, or a door that opens. It is also the text selection. In a logo it is the one thing that matters: the beak, the folder, the marked day, the tick. Nothing else is gold.
 - **Grey** `rent-grey` belongs to somebody else's house. A grey room means "not yours", so never use it for a normal state in an app.
 
 ## App colours

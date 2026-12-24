@@ -181,10 +181,8 @@ export function BrandPage({ children }: { children: ReactNode }) {
   );
 }
 
-export type Bird = "owen" | "owen-think" | "owen-cheer" | "owen-sleep" | "owen-hello" | "owen-key" | "luna" | "bill" | "tap" | "nest";
-
 /** A quiet page: a bird on the floor, the words under it (docs/brand/system/moment.css). */
-export function Moment({ bird, badge, children }: { bird: Bird; badge?: ReactNode; children: ReactNode }) {
+export function Moment({ bird, badge, children }: { bird: string; badge?: ReactNode; children: ReactNode }) {
   return (
     <main className="ow-moment">
       <div className="ow-sky">
@@ -212,7 +210,7 @@ export function Waiting({ mark, text, sub, onCancel }: { mark?: ReactNode; text:
 }
 
 /** Something went wrong, or isn't possible: a bird, what happened, what to do, one button. */
-export function ErrorView({ bird = "owen-think", badge, title, text, action }: { bird?: Bird; badge?: ReactNode; title: string; text: ReactNode; action: { label: string; href?: string; onClick?: () => void } }) {
+export function ErrorView({ bird, badge, title, text, action }: { bird: string; badge?: ReactNode; title: string; text: ReactNode; action: { label: string; href?: string; onClick?: () => void } }) {
   return (
     <Moment bird={bird} badge={badge && <span className="moment-badge">{badge}</span>}>
       <h1 className="ow-title">{title}</h1>
@@ -225,7 +223,7 @@ export function ErrorView({ bird = "owen-think", badge, title, text, action }: {
 /** The first moment of any page: Owen and a spinner once it takes a while; or why it can't go on. */
 export function Loading({ error }: { error?: string | null }) {
   if (error) {
-    return <ErrorView bird="owen-sleep" title={t("brand.offline", "Can't reach OwnWing")} text={error} action={{ label: t("brand.try_again", "Try again"), onClick: () => location.reload() }} />;
+    return <ErrorView bird="offline" title={t("brand.offline", "Can't reach OwnWing")} text={error} action={{ label: t("brand.try_again", "Try again"), onClick: () => location.reload() }} />;
   }
   return <div className="booting"><Spinner size={28} /></div>;
 }

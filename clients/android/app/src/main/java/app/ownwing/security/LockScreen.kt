@@ -43,7 +43,7 @@ fun LockScreen(lock: AppLock) {
 @Composable
 fun LockContent(title: String, reason: String, onUnlock: () -> Unit) {
     SystemBarIcons(darkStatus = !MaterialTheme.colorScheme.isDark, darkNavigation = MaterialTheme.room.onPaint.luminance() < 0.5f)
-    FloorScene(Bird.Luna, Modifier.fillMaxSize().clickable(enabled = false) {}.testTag("lock"), level = 0.44f, birdHeight = 230.dp) {
+    FloorScene(Bird.Locked, Modifier.fillMaxSize().clickable(enabled = false) {}.testTag("lock"), level = 0.44f, birdHeight = 230.dp) {
         MomentText(title, reason)
         InkButton(t("android.lock.unlock", "Unlock"), onUnlock, Modifier.padding(top = 12.dp), icon = Sym.Fingerprint)
     }

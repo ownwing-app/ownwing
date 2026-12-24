@@ -698,16 +698,6 @@ pub fn icon_response(svg: Option<&str>) -> axum::response::Response {
 pub mod tests {
     use super::*;
 
-    /// `packages/contracts/auth/pomodoro-mark.png`: what `/icons/ext/pomodoro.png` answers for Pomodoro,
-    /// the example extension (the phones' screenshots draw it): `cargo test dump_pomodoro_mark -- --ignored`.
-    #[test]
-    #[ignore]
-    fn dump_pomodoro_mark() {
-        let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../..");
-        let svg = std::fs::read_to_string(root.join("extensions/pomodoro/icon.svg")).unwrap();
-        std::fs::write(root.join("packages/contracts/auth/pomodoro-mark.png"), icon_png("pomodoro", &svg).unwrap()).unwrap();
-    }
-
     #[test]
     fn an_icon_becomes_a_png_of_the_tile_size() {
         let svg = r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="27" fill="#2FBF71"/></svg>"##;

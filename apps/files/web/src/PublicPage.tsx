@@ -75,7 +75,7 @@ export function PublicPage({ token }: { token: string }) {
     document.title = info?.title ?? t("files.public.title", "Shared with you · Files");
   }, [info]);
   return (
-    <Moment bird={err ? "owen-sleep" : info?.locked ? "luna" : "bill"}>
+    <Moment bird={err ? (err.status === 403 ? "not-yours" : "gone") : info?.locked ? "locked" : "bill"}>
       <div className="public-column">
         {err ? (
           <section className="public-problem">

@@ -4,9 +4,7 @@ import type { ReactNode } from "react";
 import { signIn, signOut, stayHere, type Me } from "./api";
 import { t } from "./i18n";
 
-type Bird = "owen" | "owen-sleep" | "luna";
-
-export function Moment({ bird, children }: { bird: Bird; children: ReactNode }) {
+export function Moment({ bird, children }: { bird: string; children: ReactNode }) {
   return (
     <main className="ow-moment">
       <div className="ow-sky">
@@ -23,7 +21,7 @@ export function Moment({ bird, children }: { bird: Bird; children: ReactNode }) 
 /** Signed out (after Sign out, or a cancelled trip): the button, never an automatic bounce. */
 export function Login() {
   return (
-    <Moment bird="owen">
+    <Moment bird="owen-key">
       <h1 className="ow-title">{t("notes.signin.title", "Sign in to Notes")}</h1>
       <p className="ow-text">{t("notes.signin.intro", "Your notes on your own server: write, share with your family, edit together, on OwnWing.")}</p>
       <button type="button" className="ow-btn" onClick={signIn}>
@@ -36,7 +34,7 @@ export function Login() {
 /** Off to OwnWing (signIn() already left); after 3 s, a way back to the button. */
 export function Leaving({ onCancel }: { onCancel: () => void }) {
   return (
-    <Moment bird="owen">
+    <Moment bird="owen-key">
       <p className="ow-wait" role="status">
         <span className="ow-spin" aria-hidden />
         {t("notes.signin.leaving", "Taking you to OwnWing to sign in…")}
@@ -56,7 +54,7 @@ export function Leaving({ onCancel }: { onCancel: () => void }) {
 }
 
 /** What stops Notes from opening: a bird, a title, one sentence, one button. */
-function Problem({ bird, title, text, action, onAction }: { bird: Bird; title: string; text: string; action: string; onAction: () => void }) {
+function Problem({ bird, title, text, action, onAction }: { bird: string; title: string; text: string; action: string; onAction: () => void }) {
   return (
     <Moment bird={bird}>
       <h1 className="ow-title">{title}</h1>
@@ -72,7 +70,7 @@ function Problem({ bird, title, text, action, onAction }: { bird: Bird; title: s
 
 /** Notes couldn't say who you are (the server, the network). */
 export function CantOpen({ error }: { error: string }) {
-  return <Problem bird="owen-sleep" title={t("notes.cant_open.title", "Notes couldn't open")} text={error} action={t("notes.try_again", "Try again")} onAction={signIn} />;
+  return <Problem bird="broken" title={t("notes.cant_open.title", "Notes couldn't open")} text={error} action={t("notes.try_again", "Try again")} onAction={signIn} />;
 }
 
 /** Signed in, but the OwnWing role has no notes of their own. */
@@ -80,7 +78,7 @@ export function NoNotes({ me }: { me: Me }) {
   const first = me.person.name.split(" ")[0];
   return (
     <Problem
-      bird="luna"
+      bird="not-yours"
       title={t("notes.no_notes.title", "No notes for you yet, {name}", { name: first })}
       text={t("notes.no_notes.text", "Your OwnWing role doesn't include Notes. Ask an admin for the “Own notes” role.")}
       action={t("notes.menu.sign_out", "Sign out")}

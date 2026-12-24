@@ -7,17 +7,17 @@ body { position: relative; font-family: var(--font); -webkit-font-smoothing: ant
 .copy { position: absolute; left: 64px; top: 176px; width: 420px; }
 .copy h1 { font-size: 66px; }
 .copy p { margin-top: 20px; font-size: 21px; line-height: 1.4; color: var(--on-2); }
-/* devices are drawn like everything else: an ink line, flat, no shadow */
+/* devices are drawn like everything else: flat, in a white frame, no shadow */
 .laptop { position: absolute; }
-.laptop .screen { border: 6px solid var(--ink); border-radius: 20px 20px 8px 8px; overflow: hidden; background: var(--surface); aspect-ratio: 8 / 5; }
+.laptop .screen { border: 6px solid var(--surface); border-radius: 20px 20px 8px 8px; overflow: hidden; background: var(--surface); aspect-ratio: 8 / 5; }
 .laptop .screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.laptop .base { height: 16px; margin: -3px -5% 0; background: var(--surface); border: 4px solid var(--ink); border-radius: 4px 4px 14px 14px; }
-.phone { position: absolute; border: 6px solid var(--ink); border-radius: 38px; overflow: hidden; background: var(--surface); }
+.laptop .base { height: 16px; margin: -3px -5% 0; background: #A9C4FF; border-radius: 4px 4px 14px 14px; }
+.phone { position: absolute; border: 6px solid var(--surface); border-radius: 38px; overflow: hidden; background: var(--surface); }
 .phone img { display: block; width: 100%; }
 .phone.android { border-radius: 28px; }
 .bird { position: absolute; }
 .floor { position: absolute; left: 0; right: 0; bottom: 0; background: var(--blue); }
-.term { position: absolute; border: 4px solid var(--ink); border-radius: 20px; background: var(--night); color: #F3F5FF; overflow: hidden; }
+.term { position: absolute; border-radius: 20px; background: var(--night); color: #F3F5FF; overflow: hidden; }
 .term .bar { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; background: var(--dusk); }
 .term .bar i { width: 12px; height: 12px; border-radius: 50%; background: var(--gold); }
 .term .bar i:nth-child(2) { background: var(--reminders); } .term .bar i:nth-child(3) { background: var(--photos); }

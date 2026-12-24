@@ -11,7 +11,7 @@ Everything of the frame sits straight on the wall: no cards, no pills round it.
 1. **Top row**: the app's logo (46) and its name, a link to the app's first page, with the sidebar's toggle
    beside it; then, at the end, the app's own tools if it has any, **search** (a white capsule, `/` focuses it,
    Escape clears) and the **bell** with its unread count.
-2. **Sidebar**: the main action first (a white capsule with an ink outline: New), then the places in groups (a small title above every
+2. **Sidebar**: the main action first (a white capsule on the pale wall: New), then the places in groups (a small title above every
    group but the first), the open one an ink capsule that slides; a count at the item's end; the app's extras
    (Files' storage); **you at the foot**, which opens the account menu.
 3. **The page**: its title large on the wall with one line beside it (a count, a status) and the page's

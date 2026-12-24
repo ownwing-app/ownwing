@@ -14,7 +14,7 @@ import { useActions } from "../actions";
 import { t, tr } from "../i18n";
 import { navigate, useLocation } from "../router";
 import { GridSkeleton } from "../skeleton";
-import { HeadTools, type Bird } from "../shell";
+import { HeadTools } from "../shell";
 
 interface Props {
   query: string; // timeline query, e.g. "view=library", or "search:q=..."
@@ -30,7 +30,7 @@ interface Props {
   trash?: boolean;
   emptyText?: string;
   /** the bird over it */
-  emptyBird?: Bird;
+  emptyBird?: string;
 }
 
 // the last few lists stay in memory, so going back to a page paints at once. Library views then

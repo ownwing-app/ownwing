@@ -342,7 +342,7 @@ fun AdaptiveScreen(
                     is Phase.TooNew -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Placeholder(ctx) }
                     is Phase.TooLarge -> Message(t("android.adaptive.too_large", "This screen is too large."), null) {}
                     is Phase.Failed -> Message(phase.message, t("android.adaptive.retry", "Try again")) { model.reload() }
-                    is Phase.SignedOut -> Message(t("android.adaptive.signed_out", "You're signed out of {app}.", mapOf("app" to appName)), t("android.adaptive.retry", "Try again"), Bird.Luna) { model.reload() }
+                    is Phase.SignedOut -> Message(t("android.adaptive.signed_out", "You're signed out of {app}.", mapOf("app" to appName)), t("android.adaptive.retry", "Try again"), Bird.Locked) { model.reload() }
                     is Phase.Ready -> androidx.compose.runtime.CompositionLocalProvider(LocalAccessory provides accessory.takeIf { !inSheet && doc?.body?.type == "tabs" }) { ScreenBody(doc!!, ctx, host, measure = !inSheet) }
                 }
             }
@@ -426,8 +426,8 @@ private fun OfflineBanner(model: ScreenModel, ctx: Ctx) {
 }
 
 @Composable
-private fun Message(text: String, action: String?, bird: Bird = Bird.Sleep, onAction: () -> Unit) {
-    EmptyState(text, modifier = Modifier.fillMaxSize(), bird = bird, action = action?.let { it to onAction })
+private fun Message(text: String, action: String?, bird: Bird = Bird.Broken, onAction: () -> Unit) {
+    EmptyState(bird, text, modifier = Modifier.fillMaxSize(), action = action?.let { it to onAction })
 }
 
 @Composable

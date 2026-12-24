@@ -38,12 +38,12 @@ export function AskPage() {
       <PageHead title={t("files.place.ask", "Ask")} sub={t("files.ask.sub", "Questions answered from your own files, by a model on your server. Nothing leaves it.")} />
       {status && !gpu ? (
         <Empty
-          bird="owen-think"
+          bird="ask"
           title={t("files.ask.needs_gpu.title", "Ask needs a GPU")}
           text={t("files.ask.needs_gpu.text", "Answers and summaries come from a language model that runs on the server's GPU, and this server has none set up. Search by meaning, text in scans, document types, duplicates and tidy-up tips all work without one.")}
         />
       ) : status && !status.on ? (
-        <Empty bird="owen-think" title={t("files.ask.off.title", "Search & AI is off")} text={t("files.ask.off.text", "Turn it on in Settings to ask your files.")} />
+        <Empty bird="switched-off" title={t("files.ask.off.title", "Search & AI is off")} text={t("files.ask.off.text", "Turn it on in Settings to ask your files.")} />
       ) : (
         <>
           <form

@@ -2,7 +2,7 @@
 @font-face { font-family: "Gabarito"; src: url("fonts/gabarito.woff2") format("woff2"); font-weight: 400 900; font-display: block; }
 @font-face { font-family: "Geist"; src: url("fonts/geist.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
 @font-face { font-family: "Geist Mono"; src: url("fonts/geist-mono.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
-:root { --sky: #F5F7FF; --ink: #14183D; --blue: #3667F6; --gold: #FFC83D; --dusk: #323B78; --stone: #C8CDDC;
+:root { --sky: #DCE6FF; --ink: #14183D; --blue: #3667F6; --gold: #FFC83D; --dusk: #323B78; --stone: #C8CDDC;
   --photos: #FF7FA8; --files: #36A9FF; --notes: #9A7BFF; --calendar: #FF6152; --pomodoro: #EE5596; --orange: #FF9A3D; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--sky); }
@@ -17,12 +17,12 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
 .say .m { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.16em 0.06em 0.24em; margin: -0.16em -0.06em -0.24em; }
 .say .w { display: inline-block; }
 .say.big { font-size: 208px; }
-.chip { position: absolute; display: flex; align-items: center; gap: 18px; height: 84px; padding: 0 36px; border-radius: 42px; background: #fff; border: 5px solid var(--ink); font-family: "Gabarito", sans-serif; font-weight: 800; font-size: 40px; letter-spacing: -0.01em; white-space: nowrap; }
+.chip { position: absolute; display: flex; align-items: center; gap: 18px; height: 84px; padding: 0 36px; border-radius: 42px; background: #fff; font-family: "Gabarito", sans-serif; font-weight: 800; font-size: 40px; letter-spacing: -0.01em; white-space: nowrap; }
 .chip svg { width: 52px; height: 52px; margin-left: -10px; }
-/* devices, drawn like everything else: an ink line, flat */
+/* devices, drawn like everything else: flat, in a white frame */
 .laptop { position: absolute; }
-.laptop .scr { border: 8px solid var(--ink); border-radius: 28px 28px 10px 10px; overflow: hidden; background: #fff; aspect-ratio: 8 / 5; }
+.laptop .scr { border: 8px solid #fff; border-radius: 28px 28px 10px 10px; overflow: hidden; background: #fff; aspect-ratio: 8 / 5; }
 .laptop img, .phone img { display: block; width: 100%; }
-.laptop .base { height: 26px; margin: -4px -5% 0; background: #fff; border: 6px solid var(--ink); border-radius: 6px 6px 22px 22px; }
-.phone { position: absolute; border: 8px solid var(--ink); border-radius: 56px; overflow: hidden; background: #fff; }
+.laptop .base { height: 26px; margin: -4px -5% 0; background: #A9C4FF; border-radius: 6px 6px 22px 22px; }
+.phone { position: absolute; border: 8px solid #fff; border-radius: 56px; overflow: hidden; background: #fff; }
 .phone.android { border-radius: 40px; }

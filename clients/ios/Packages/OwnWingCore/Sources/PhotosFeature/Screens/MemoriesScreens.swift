@@ -28,7 +28,7 @@ struct MemoriesScreen: View {
                         }
                     }
                     if feed.shelves.isEmpty && feed.featured == nil {
-                        PhotosEmpty(text: t("ios.photos.memories_appear_as_the_library", "Memories appear as the library fills up: trips need photos with a place, moments need the search model."))
+                        PhotosEmpty(bird: .noMemories, text: t("ios.photos.memories_appear_as_the_library", "Memories appear as the library fills up: trips need photos with a place, moments need the search model."))
                     }
                 } else if let e = model.memories.error {
                     ErrorBanner(e) { Task { await model.loadMemories() } }.padding(.horizontal, Metrics.gutter)
@@ -144,7 +144,7 @@ struct MemoryScreen: View {
         if let q = memory.timeline {
             PhotoListScreen(query: q, title: memory.title) { PageHead(memory.title, note: memoryNote(memory)) }
         } else {
-            PhotosEmpty(text: t("ios.photos.this_memory_has_no_photos", "This memory has no photos any more."))
+            PhotosEmpty(bird: .noMemories, text: t("ios.photos.this_memory_has_no_photos", "This memory has no photos any more."))
         }
     }
 }

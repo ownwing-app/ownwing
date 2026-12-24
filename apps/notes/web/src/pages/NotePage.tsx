@@ -55,7 +55,7 @@ export function NotePage({ id, me }: { id: string; me: Me }) {
   if (current.state === "error")
     return (
       <div className="page note-page">
-        <Empty bird="owen-think" title={t("notes.open.failed", "This note couldn't open")} text={current.error} />
+        <Empty bird="broken" title={t("notes.open.failed", "This note couldn't open")} text={current.error} />
       </div>
     );
   if (current.state === "locked") return <LockedCard id={id} />;
@@ -68,7 +68,7 @@ function LockedCard({ id }: { id: string }) {
   return (
     <div className="page note-page">
       <Empty
-        bird="luna"
+        bird="locked"
         title={t("notes.locked.title", "Locked note")}
         text={t("notes.locked.text", "Locked notes need a fresh check with OwnWing. This isn't encryption: whoever runs the server can read it.")}
         action={

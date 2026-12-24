@@ -54,7 +54,7 @@ class Room(
     companion object {
         fun of(c: RoomColors, dark: Boolean) = Room(
             c.paint.of(dark), c.on.of(dark), c.piece, Brand.ink.day, Brand.ink.of(dark), Brand.onInk.of(dark),
-            Brand.bar.of(dark), Brand.onBar.of(dark), if (dark) Brand.dusk.night else Brand.ground.day, c.soft.of(dark),
+            Brand.bar.of(dark), Brand.onBar.of(dark), if (dark) Brand.dusk.night else Brand.blueSoft.day, c.soft.of(dark),
         )
 
         /** The same parts from the phone's wallpaper. */

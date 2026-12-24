@@ -5,9 +5,7 @@ import { signIn, stayHere, type AppName } from "./api";
 import { appName } from "./shell";
 import { t } from "./i18n";
 
-type Bird = "owen" | "owen-sleep";
-
-function Moment({ bird, children }: { bird: Bird; children: ReactNode }) {
+function Moment({ bird, children }: { bird: string; children: ReactNode }) {
   return (
     <main className="ow-moment">
       <div className="ow-sky">
@@ -24,7 +22,7 @@ function Moment({ bird, children }: { bird: Bird; children: ReactNode }) {
 /** Signed out (after Sign out, or a cancelled trip): the button, never an automatic bounce. */
 export function Login({ app }: { app: AppName }) {
   return (
-    <Moment bird="owen">
+    <Moment bird="owen-key">
       <h1 className="ow-title">{t("calendar.signin.title", "Sign in to {app}", { app: appName(app) })}</h1>
       <p className="ow-text">{app === "reminders" ? t("reminders.signin.intro", "Your lists on your own server, shared with your family, on OwnWing.") : t("calendar.signin.intro", "Your days on your own server, shared with your family, on OwnWing.")}</p>
       <button type="button" className="ow-btn" onClick={signIn}>
@@ -37,7 +35,7 @@ export function Login({ app }: { app: AppName }) {
 /** Off to OwnWing (signIn() already left); after 3 s, a way back to the button. */
 export function Leaving({ onCancel }: { onCancel: () => void }) {
   return (
-    <Moment bird="owen">
+    <Moment bird="owen-key">
       <p className="ow-wait" role="status">
         <span className="ow-spin" aria-hidden />
         {t("calendar.signin.leaving", "Taking you to OwnWing to sign in…")}
@@ -59,7 +57,7 @@ export function Leaving({ onCancel }: { onCancel: () => void }) {
 /** The app couldn't say who you are (the server, the network). */
 export function CantOpen({ app, error }: { app: AppName; error: string }) {
   return (
-    <Moment bird="owen-sleep">
+    <Moment bird="broken">
       <h1 className="ow-title">{t("calendar.signin.cant_open", "{app} couldn''t open", { app: appName(app) })}</h1>
       <p className="ow-text" role="alert">
         {error}

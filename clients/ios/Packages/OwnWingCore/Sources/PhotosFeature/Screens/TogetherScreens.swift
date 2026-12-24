@@ -37,7 +37,7 @@ struct SharedAlbumsSection: View {
                 }
                 .padding(.horizontal, Metrics.gutter)
                 if let list = albums {
-                    if list.isEmpty { PhotosEmpty(text: t("ios.photos.shared.empty", "No shared albums yet. Make one and invite people from your home, or the whole family.")) }
+                    if list.isEmpty { PhotosEmpty(bird: .noAlbums, text: t("ios.photos.shared.empty", "No shared albums yet. Make one and invite people from your home, or the whole family.")) }
                     LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 16) {
                         ForEach(list) { a in
                             NavigationLink(value: PhotosRoute.sharedAlbum(a)) { card(a) }.buttonStyle(.plain)

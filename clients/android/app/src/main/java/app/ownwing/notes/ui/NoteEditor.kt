@@ -375,7 +375,7 @@ fun NoteEditorContent(ui: EditorUi, ops: EditorOps, chrome: EditorChrome, snackb
 /** A locked note: Luna at the door, why, and the fingerprint. */
 @Composable
 fun LockedHero(unlock: () -> Unit) {
-    FloorScene(Bird.Luna, Modifier.fillMaxSize(), level = 0.44f, birdHeight = 230.dp) {
+    FloorScene(Bird.Locked, Modifier.fillMaxSize(), level = 0.44f, birdHeight = 230.dp) {
         MomentText(t("android.notes.locked_title", "This note is locked"), t("android.notes.locked_note", "Confirm it's you with your fingerprint or face unlock. A lock, not encryption: the server can read your notes."))
         InkButton(t("android.notes.unlock", "Unlock"), unlock, Modifier.padding(top = 12.dp).testTag("notes.unlock"), icon = Sym.Fingerprint)
     }

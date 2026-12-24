@@ -11,7 +11,7 @@ public struct RoomColors: Hashable, Sendable {
         public init(_ light: UInt32, _ dark: UInt32) { self.light = light; self.dark = dark }
     }
 
-    /// The bright colour itself: the app's puzzle piece, its logo tile, its place in the bar.
+    /// The bright colour itself: the app's logo tile, its place in the bar.
     public let piece: UInt32
     /// The room: behind the top row and the title.
     public let paint: Pair

@@ -6,10 +6,9 @@ how it speaks, looks and moves, and how to add to it.
 | Folder, file | What it is |
 |---|---|
 | `system/` | The design system's source: every value (`tokens.mjs`), the logos (`draw.mjs`), the web apps' shared stylesheet (`shell.css`), the quiet page (`moment.css`), and the generator (`assets.mjs`). Its [README](system/README.md) |
-| `flock/` | The birds, the house, the keys and the pieces (`flock.js`), who the birds are (`personas.md`), a page that shows them all (`index.html`) |
-| `ownwing-source.svg` | The owner's first drawing (2026-12-01), kept as drawn: the elements every version keeps |
-| `ownwing-logo.svg`, `-dark.svg` | The logo with its name, for light and dark grounds |
-| `ownwing-mark.svg` | The logo alone, standing free: the one to use |
+| `flock/` | The birds, the house, the key and the hammer (`flock.js`), who the birds are (`personas.md`), a page that shows them all (`index.html`) |
+| `ownwing-logo.svg`, `-dark.svg`, `-blue.svg` | The logo with its name, for light, dark and blue grounds |
+| `ownwing-mark.svg` | The logo alone, a bird that is a house, standing free: the one to use |
 | `ownwing-mark-ink.svg`, `-white.svg` | One colour, for printing or engraving |
 | `ownwing-icon.svg` | On blue to the edge: only for a home-screen icon |
 | `<app>-mark.svg` | Each app's logo |

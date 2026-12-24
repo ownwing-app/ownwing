@@ -30,16 +30,17 @@ The colour never shows an amount. An amount you can count is a row of plain bars
 
 | Token | Value | Use |
 |---|---|---|
-| `spring` | 0.5 s, bounce 0.42 | Anything that lands: a piece, a sheet, the drop in the bar |
+| `spring` | 0.5 s, bounce 0.42 | Anything that lands: a window, a sheet, the drop in the bar |
 | `spring-firm` | 0.35 s, bounce 0.15 | Everyday work: a switch, a row, a menu |
 | `press` | 120 ms, scale 0.97 | A finger on a control |
 | `fade` | 160 ms | Text and colour that change in place |
 | `ripple` | 16 ms between letters | A title that arrives |
 
-- **Things land. They don't fade in.** A piece clicks, a sheet settles, a bird touches down.
-- **Pieces, sheets and birds move. The wall doesn't.** When the room changes, its colour changes in place with `fade`.
+- **Things land. They don't fade in.** A window lights, a sheet settles, a bird touches down.
+- **Windows, sheets and birds move. The wall doesn't.** When the room changes, its colour changes in place with `fade`.
 - **Things you do a hundred times a day don't perform.** Opening a file, ticking a box and typing get `spring-firm` or nothing.
-- **One big moment** per film or page. In an app only for finishing: the last piece of the day clicks in and Owen cheers.
+- **A logo stays put.** When a film goes through the apps, the logo keeps its place and its size, and what is around it changes.
+- **One big moment** per film or page. In an app only for finishing: the last bar of the day fills and Owen cheers.
 - Motion can be interrupted at any point and never blocks a tap.
 - On a phone a landing comes with a light tap of haptics at the same instant.
 - With reduced motion everything is in place, and only opacity changes.

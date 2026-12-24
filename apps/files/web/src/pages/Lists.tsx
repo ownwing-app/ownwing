@@ -22,7 +22,7 @@ export function Recent() {
       {!l.items ? (
         <ListSkeleton />
       ) : (
-        <Files items={l.items} mode="recent" empty={<Empty bird="owen" title={t("files.recent.empty.title", "Nothing yet")} text={t("files.recent.empty.text", "Files you add, change or open show up here.")} />} />
+        <Files items={l.items} mode="recent" empty={<Empty bird="nothing-recent" title={t("files.recent.empty.title", "Nothing yet")} text={t("files.recent.empty.text", "Files you add, change or open show up here.")} />} />
       )}
     </div>
   );
@@ -39,7 +39,7 @@ export function Starred() {
       {!items ? (
         <ListSkeleton />
       ) : (
-        <Files items={items} mode="starred" empty={<Empty bird="owen" title={t("files.starred.empty.title", "No stars yet")} text={t("files.starred.empty.text", "Star a file or a folder (S) to find it here in one click.")} />} />
+        <Files items={items} mode="starred" empty={<Empty bird="no-star" title={t("files.starred.empty.title", "No stars yet")} text={t("files.starred.empty.text", "Star a file or a folder (S) to find it here in one click.")} />} />
       )}
     </div>
   );
@@ -64,7 +64,7 @@ export function TrashPage({ days }: { days: number }) {
       {!l.items ? (
         <ListSkeleton />
       ) : (
-        <Files items={l.items} mode="trash" empty={<Empty bird="owen-cheer" title={t("files.trash.empty.title", "The trash is empty")} text={t("files.trash.empty.text", "What you delete waits here before it leaves your server.")} />} />
+        <Files items={l.items} mode="trash" empty={<Empty bird="trash-empty" title={t("files.trash.empty.title", "The trash is empty")} text={t("files.trash.empty.text", "What you delete waits here before it leaves your server.")} />} />
       )}
     </div>
   );
@@ -182,15 +182,15 @@ export function Search() {
         <Files
           items={l.items}
           mode="search"
-          empty={<Empty bird="owen-think" title={t("files.search.none", "No matches")} text={q.length < 3 ? t("files.search.short", "Names are searched in any part; try a longer word.") : aiStatus?.ml && aiStatus.on ? t("files.search.other_words_meaning", "Names, the words inside documents and what they're about are searched. Try other words, or fewer filters.") : t("files.search.other_words", "Names and the words inside documents are searched. Try another word, or fewer filters.")} />}
+          empty={<Empty bird="nothing-found" title={t("files.search.none", "No matches")} text={q.length < 3 ? t("files.search.short", "Names are searched in any part; try a longer word.") : aiStatus?.ml && aiStatus.on ? t("files.search.other_words_meaning", "Names, the words inside documents and what they're about are searched. Try other words, or fewer filters.") : t("files.search.other_words", "Names and the words inside documents are searched. Try another word, or fewer filters.")} />}
         />
       )}
     </div>
   );
 }
 
-/** Nothing here: a bird, a line, a way on. Owen waits; Luna sleeps when search or sharing has nothing. */
-export function Empty({ bird = "owen", title, text }: { bird?: "owen" | "owen-think" | "owen-cheer" | "owen-sleep" | "luna" | "bill"; title: string; text: string }) {
+/** Nothing here: the scene that says it (docs/brand/flock/scenes.js), a line, a way on. */
+export function Empty({ bird, title, text }: { bird: string; title: string; text: string }) {
   return (
     <div className="empty">
       <div className="empty-art" aria-hidden>

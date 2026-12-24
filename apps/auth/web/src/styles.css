@@ -7,8 +7,8 @@
 .text-btn:hover:not(:disabled) { background: var(--hover); }
 .text-btn:disabled { color: var(--ink-3); }
 .text-btn.danger { color: var(--danger); } .text-btn.danger:disabled { color: var(--ink-3); }
-.page-head .text-btn { border: 2px solid var(--ink); background: var(--surface); color: var(--ink); } .page-head .text-btn:hover:not(:disabled) { background: var(--well); } .page-head .text-btn:disabled { opacity: .6; }
-.letter-mark { display: grid; place-items: center; flex: none; border: solid #14183D; color: #14183D; font-family: var(--display); font-weight: 800; line-height: 1; }
+.page-head .text-btn { background: var(--surface); color: var(--ink); } .page-head .text-btn:hover:not(:disabled) { background: var(--well); } .page-head .text-btn:disabled { opacity: .6; }
+.letter-mark { display: grid; place-items: center; flex: none; color: #14183D; font-family: var(--display); font-weight: 800; line-height: 1; }
 .footnote { font-size: 14px; line-height: 1.45; color: var(--ink-3); }
 .caption { font-size: 14px; font-weight: 400; color: var(--ink-3); }
 .message { margin: 0; padding: 12px 16px; border-radius: var(--r-control); font-size: 15px; line-height: 1.4; }
@@ -54,7 +54,7 @@
 .looks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 8px 0 12px; }
 .look { display: grid; justify-items: center; gap: 10px; padding: 12px 8px; border-radius: var(--r-card); font: 800 15px/1 var(--display); }
 .look:hover { background: var(--well); } .look[aria-pressed="true"] { background: var(--accent-soft); }
-.look .screen { display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 132px; aspect-ratio: 4 / 3; border: 2.5px solid #14183D; border-radius: 16px; overflow: hidden; }
+.look .screen { display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 132px; aspect-ratio: 4 / 3; box-shadow: 0 0 0 1px var(--line); border-radius: 16px; overflow: hidden; }
 .look .screen > span { display: grid; align-items: end; padding-top: 34%; } .look b { display: grid; align-content: start; gap: 6px; height: 100%; padding: 10px 8px; } .look .screen > :first-child b { border-start-start-radius: 9px; margin-inline-start: 8px; } .look .screen > :last-child b { border-start-end-radius: 9px; margin-inline-end: 8px; }
 .look i { display: block; height: 6px; border-radius: 3px; }
 .look .check { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--edge); color: transparent; }
@@ -62,7 +62,7 @@
 
 /* links and codes to hand over: always dark on white */
 .invite { display: grid; justify-items: center; gap: 16px; padding: 20px 0; text-align: center; }
-.qr { width: 200px; height: 200px; padding: 14px; border-radius: var(--r-card); background: #FFFFFF; border: 2.5px solid #14183D; } .qr svg { display: block; width: 100%; height: 100%; }
+.qr { width: 200px; height: 200px; padding: 14px; border-radius: var(--r-card); background: #FFFFFF; } .qr svg { display: block; width: 100%; height: 100%; }
 .linkbox { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 52px; padding: 7px 7px 7px 18px; border-radius: 26px; background: var(--well); text-align: start; }
 [dir="rtl"] .linkbox { padding: 7px 18px 7px 7px; }
 .linkbox code { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-2); }
@@ -163,9 +163,9 @@
 .door { min-height: 100dvh; display: grid; grid-template-columns: minmax(400px, 1fr) minmax(0, 1.25fr); background: var(--ground); color: var(--ink); }
 .door-main { display: grid; align-content: center; padding: 48px clamp(24px, 7vw, 112px); }
 .door-col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; width: 100%; max-width: 440px; margin-inline: auto; }
-.door-art { position: sticky; top: 0; height: 100dvh; overflow: hidden; background: linear-gradient(var(--paint) 0 0) no-repeat 0 100% / 100% 30.4%; }
+.door-art { position: sticky; top: 0; height: 100dvh; overflow: hidden; background: light-dark(var(--blue-soft), var(--dusk)) linear-gradient(var(--paint) 0 0) no-repeat 0 100% / 100% 30.4%; }
 .door-art img { position: absolute; display: block; }
-.door-house { width: min(71%, 62dvh); inset-inline-start: 20%; bottom: 24.6%; } .door-owen { width: min(45.6%, 40dvh); inset-inline-start: 0; bottom: 24%; }
+.door-house { width: min(71%, 66dvh); inset-inline-start: 26%; bottom: 24.6%; } .door-owen { width: min(47%, 43dvh); inset-inline-start: 0; bottom: 24%; }
 [dir="rtl"] .door-art { direction: ltr; }
 .brand-head { display: grid; justify-items: start; gap: 12px; }
 .large-title { font-size: clamp(38px, 4.4vw, 60px); line-height: .98; letter-spacing: -.04em; overflow-wrap: anywhere; }
@@ -180,7 +180,7 @@
 .moment-badge { display: block; margin-bottom: 14px; }
 @media (max-width: 767px) {
   .door { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; } .door-art { order: -1; position: relative; height: clamp(230px, 40dvh, 346px); background-size: 100% 26%; }
-  .door-house { width: auto; height: 76%; inset-inline-start: 50%; translate: -35% 0; bottom: 14%; } .door-owen { width: auto; height: 34%; inset-inline-start: 5%; bottom: 12.6%; }
+  .door-house { width: auto; height: 70%; inset-inline-start: 50%; translate: -34% 0; bottom: 14%; } .door-owen { width: auto; height: 32%; inset-inline-start: 1%; bottom: 12.6%; }
   .door-main { align-content: start; position: relative; margin-top: -22px; padding: 26px 20px max(32px, var(--safe-b)); border-radius: var(--r-sheet) var(--r-sheet) 0 0; background: var(--surface); }
   .large-title { font-size: 40px; } .brand-head > img { display: none; }
 }

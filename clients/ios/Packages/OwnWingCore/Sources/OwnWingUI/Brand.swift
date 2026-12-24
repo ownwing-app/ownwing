@@ -39,7 +39,7 @@ public enum Brand {
     public static let gold = Color(light: 0xFFC83D, dark: 0xFFC83D)
     /// The ground of a warning, with `ink` text.
     public static let goldSoft = Color(light: 0xFFF1CC, dark: 0x4A3D1C)
-    /// The dark ground a bird can stand on.
+    /// The night ground a bird stands on.
     public static let dusk = Color(light: 0x323B78, dark: 0x323B78)
     /// Destructive words, errors, on `surface`, `ground` and `danger-soft`.
     public static let danger = Color(light: 0xB4233A, dark: 0xFF9CA6)

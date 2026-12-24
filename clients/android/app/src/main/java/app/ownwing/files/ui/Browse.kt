@@ -376,7 +376,7 @@ fun NodeCollection(
     ctl: FilesHost, items: List<FilesNode>?, space: FilesSpace, canEdit: Boolean, state: Loaded<*>?, trash: Boolean, empty: String,
     selecting: Boolean, selected: Set<Int>, onSelected: (Set<Int>) -> Unit, open: (FilesNode, List<FilesNode>) -> Unit,
     modifier: Modifier = Modifier, showWhere: Boolean = false, grid: Boolean = ctl.viewGrid && !trash,
-    header: (@Composable () -> Unit)? = null, emptyBird: Bird = Bird.Owen, emptyAction: Pair<String, () -> Unit>? = null,
+    header: (@Composable () -> Unit)? = null, emptyBird: Bird = Bird.FolderEmpty, emptyAction: Pair<String, () -> Unit>? = null,
 ) {
     when {
         state?.error != null && items == null -> ErrorBanner(state.error, modifier.padding(16.dp))
@@ -393,7 +393,7 @@ fun NodeCollection(
             OwnWingRefresh(pulled, { if (state != null) { pulled = true; ctl.changed++ } }, modifier) {
                 if (items.isEmpty()) Column(Modifier.fillMaxSize()) {
                     if (header != null) Box(Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp)) { header() }
-                    EmptyState(empty, modifier = Modifier.weight(1f), bird = emptyBird, action = emptyAction)
+                    EmptyState(emptyBird, empty, modifier = Modifier.weight(1f), action = emptyAction)
                 } else if (grid) {
                     LazyVerticalGrid(GridCells.Adaptive(160.dp), Modifier.fillMaxSize().testTag("files.grid"), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = ctl.listBottom), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         if (header != null) item(span = { GridItemSpan(maxLineSpan) }) { header() }
@@ -550,7 +550,7 @@ fun NodeListScreen(ctl: FilesController, title: String, kind: String, nav: Files
                 ctl, items, FilesSpace.Own, true, state, trash, empty, selecting, selected, { selected = it },
                 open = { n, list -> if (trash) ctl.sheet = FilesSheet.Details(n) else if (n.folder) nav.push(FilesRoute.Folder(n.id, n.name)) else nav.view(list.filter { !it.folder }, list.filter { !it.folder }.indexOfFirst { it.id == n.id }.coerceAtLeast(0), FilesSpace.Own, "owner") },
                 modifier = Modifier.weight(1f), showWhere = true, grid = false,
-                emptyBird = if (trash) Bird.Sleep else Bird.Owen,
+                emptyBird = when (kind) { "recent" -> Bird.NothingRecent; "starred" -> Bird.NoStar; else -> Bird.TrashEmpty },
             )
         }
         if (selecting && selected.isNotEmpty()) SelectionBar(ctl, items.orEmpty().filter { it.id in selected }, FilesSpace.Own, true, trash, Modifier.align(Alignment.BottomCenter)) { selecting = false; selected = emptySet() }

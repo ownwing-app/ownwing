@@ -73,7 +73,7 @@ public enum Palette {
 /// An app's colours on screen (`RoomColors`, by day and by night).
 public struct ModuleStyle: Sendable, Equatable {
     public let colors: RoomColors
-    /// The bright colour, the same day and night: its place in the bar, its puzzle piece. Ink on it.
+    /// The bright colour, the same day and night: its place in the bar. Ink on it.
     public let piece: Color
     /// The app's main button, what is chosen, and the floor of a quiet page.
     public let paint: Color

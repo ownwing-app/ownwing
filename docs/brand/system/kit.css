@@ -15,7 +15,7 @@
 .ow .ow-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:var(--radius-control);font:800 16px/1 var(--font-display);white-space:nowrap;transition:transform .12s,background-color .16s}
 .ow .ow-btn:active{transform:scale(.97)}.ow .ow-btn.wide{width:100%}.ow .ow-btn.big{min-height:52px;font-size:17px}.ow .ow-btn.small{min-height:36px;padding:0 14px;font-size:15px}
 .ow .ow-btn.main{background:var(--a);color:var(--on)}.ow .ow-btn.quiet{background:var(--as);color:var(--at)}.ow .ow-btn.plain{color:var(--at)}.ow .ow-btn.danger{background:var(--danger-soft);color:var(--danger)}
-.ow[data-system=web] .ow-btn.main,.ow-web .ow-btn.main{border:var(--size-outline-app) solid var(--ink)}.ow[data-system=web] .ow-btn.line{border:var(--size-outline-app) solid var(--ink);background:var(--surface)}.ow .ow-btn.line{background:var(--well)}
+.ow[data-system=web] .ow-btn.line{background:var(--surface)}.ow .ow-btn.line{background:var(--well)}
 .ow .ow-btn[disabled]{background:var(--well);color:var(--ink-3);border-color:transparent!important;cursor:default}
 .ow .ow-round{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;flex:none}.ow[data-system=android] .ow-round{width:48px;height:48px}.ow .ow-round:hover{background:color-mix(in srgb,currentColor 9%,transparent)}
 .ow .ow-round.on{background:var(--as);color:var(--at)}
@@ -26,7 +26,7 @@
 .ow-field{display:grid;gap:6px}.ow-field>span{font-size:14px;color:var(--ink-2)}.ow .ow-field input{width:100%;height:52px;padding:0 16px;border-radius:var(--radius-field);border:1.5px solid var(--edge);background:var(--surface);color:var(--ink);font-size:16px}
 .ow-field.bad>input{border-color:var(--danger)}.ow-field.bad>em{font-style:normal;font-size:13px;color:var(--danger)}
 .ow .ow-switch{position:relative;width:52px;height:32px;border-radius:99px;background:var(--surface);border:2px solid var(--edge);flex:none}.ow-switch::after{content:"";position:absolute;left:5px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--edge);transition:transform .35s cubic-bezier(.34,1.3,.64,1)}
-.ow .ow-switch.on{background:var(--a);border-color:var(--ink)}.ow .ow-switch.on::after{width:22px;height:22px;margin-top:-11px;left:auto;right:3px;background:var(--on)}
+.ow .ow-switch.on{background:var(--a);border-color:var(--a)}.ow .ow-switch.on::after{width:22px;height:22px;margin-top:-11px;left:auto;right:3px;background:var(--on)}
 .ow[data-system=ios] .ow-switch{border:0;background:var(--line)}.ow[data-system=ios] .ow-switch::after{width:28px;height:28px;margin-top:-14px;left:2px;background:#fff}.ow[data-system=ios] .ow-switch.on{background:var(--at)}.ow[data-system=ios] .ow-switch.on::after{left:auto;right:2px;background:var(--surface)}
 .ow[data-system=android] .ow-switch.on{border-color:var(--at);background:var(--at)}.ow[data-system=android] .ow-switch.on::after{background:var(--surface)}
 .ow .ow-check{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--edge);flex:none;color:transparent}.ow .ow-check.on{background:var(--a);border-color:var(--a);color:var(--on)}

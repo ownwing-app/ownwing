@@ -49,7 +49,7 @@ export function Setup() {
   if (!needed) {
     return (
       <ErrorView
-        bird="owen-cheer"
+        bird="welcome"
         title={t("setup.done.title", "OwnWing is set up")}
         text={t("setup.done.text", "Its owner already has an account. Sign in, or ask your OwnWing admin for an invite.")}
         action={{ label: t("welcome.to_signin", "Go to sign-in"), href: "/signin" }}

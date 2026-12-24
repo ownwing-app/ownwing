@@ -183,7 +183,7 @@ export function Inbox() {
       {!state ? (
         error ? <p className="group-foot error" role="alert">{error}</p> : <div className="notif-wait"><Spinner /></div>
       ) : state.items.length === 0 ? (
-        <EmptyState bird="owen" title={t("notifications.empty", "No notifications")} text={t("notifications.empty.detail", "When your apps have something to tell you, it shows up here.")} />
+        <EmptyState bird="quiet" title={t("notifications.empty", "No notifications")} text={t("notifications.empty.detail", "When your apps have something to tell you, it shows up here.")} />
       ) : (
         <div className="notif-days">
           {byDay(state.items, now).map((d) => (

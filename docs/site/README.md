@@ -43,5 +43,5 @@ The domain `ownwing.app` uses Cloudflare's nameservers, and the project's Custom
 
 ## Design
 
-The design system in `docs/brand/system/` (the `ownwing-design` skill): flat paint that never moves, birds, pieces and words that
+The design system in `docs/brand/system/` (the `ownwing-design` skill): flat paint that never moves, birds, windows and words that
 do, plain sheets, Gabarito for titles and Geist for reading. No gradients, glows, invented numbers, quotes or logos.

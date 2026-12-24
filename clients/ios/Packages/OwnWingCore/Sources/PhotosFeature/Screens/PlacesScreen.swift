@@ -154,7 +154,6 @@ struct PlacesScreen: View {
                 .clipShape(RoundedRectangle(cornerRadius: Metrics.photoRadius))
                 .padding(3)
                 .background(.white, in: RoundedRectangle(cornerRadius: 13))
-                .overlay(RoundedRectangle(cornerRadius: 13).strokeBorder(Brand.night, lineWidth: 2))
                 .overlay(alignment: .topTrailing) {
                     if count > 1 {
                         Text(count >= 1000 ? "\(count / 1000)k" : PhotosFormat.number(count))

@@ -258,13 +258,13 @@ class BrowseActions(
 @Composable
 private fun EmptyPlace(ui: BrowseUi, a: BrowseActions, modifier: Modifier) {
     val (bird, title, text) = when {
-        ui.trash -> Triple(Bird.Sleep, t("android.notes.nothing.trash", "The trash is empty"), t("android.notes.nothing.trash_text", "Deleted notes stay here for {days, plural, one {# day} other {# days}}.", mapOf("days" to ui.trashDays)))
-        ui.place is NotesPlace.View && ui.place.view == NotesView.PINNED -> Triple(Bird.Owen, t("android.notes.nothing.pinned", "No pinned notes"), t("android.notes.nothing.pinned_text", "Pin a note to keep it at the top."))
-        ui.place is NotesPlace.View && ui.place.view == NotesView.LOCKED -> Triple(Bird.Luna, t("android.notes.nothing.locked", "No locked notes"), t("android.notes.nothing.locked_text", "Lock a note from its menu to keep it behind your fingerprint or face unlock."))
-        ui.place is NotesPlace.View && ui.place.view == NotesView.SHARED -> Triple(Bird.Nest, t("android.notes.nothing.shared", "Nothing shared with you"), t("android.notes.nothing.shared_text", "Notes and folders others share with you show here."))
-        else -> Triple(Bird.Owen, t("android.notes.nothing.notes", "No notes yet"), t("android.notes.nothing.notes_text", "Tap the pencil to write one."))
+        ui.trash -> Triple(Bird.TrashEmpty, t("android.notes.nothing.trash", "The trash is empty"), t("android.notes.nothing.trash_text", "Deleted notes stay here for {days, plural, one {# day} other {# days}}.", mapOf("days" to ui.trashDays)))
+        ui.place is NotesPlace.View && ui.place.view == NotesView.PINNED -> Triple(Bird.NothingPinned, t("android.notes.nothing.pinned", "No pinned notes"), t("android.notes.nothing.pinned_text", "Pin a note to keep it at the top."))
+        ui.place is NotesPlace.View && ui.place.view == NotesView.LOCKED -> Triple(Bird.Locked, t("android.notes.nothing.locked", "No locked notes"), t("android.notes.nothing.locked_text", "Lock a note from its menu to keep it behind your fingerprint or face unlock."))
+        ui.place is NotesPlace.View && ui.place.view == NotesView.SHARED -> Triple(Bird.NothingShared, t("android.notes.nothing.shared", "Nothing shared with you"), t("android.notes.nothing.shared_text", "Notes and folders others share with you show here."))
+        else -> Triple(Bird.FirstNote, t("android.notes.nothing.notes", "No notes yet"), t("android.notes.nothing.notes_text", "Tap the pencil to write one."))
     }
-    EmptyState(title, text, modifier, bird, action = if (ui.canAdd && !ui.trash && !(ui.place is NotesPlace.View && ui.place.view in listOf(NotesView.PINNED, NotesView.LOCKED, NotesView.SHARED))) t("android.notes.new_note", "New note") to a.newNote else null)
+    EmptyState(bird, title, text, modifier, action = if (ui.canAdd && !ui.trash && !(ui.place is NotesPlace.View && ui.place.view in listOf(NotesView.PINNED, NotesView.LOCKED, NotesView.SHARED))) t("android.notes.new_note", "New note") to a.newNote else null)
 }
 
 /** Places as chips: All, Pinned, Locked, the top folders, the tags, and New folder. */
@@ -451,7 +451,7 @@ fun RoundCheck(checked: Boolean, onChange: (Boolean) -> Unit, enabled: Boolean, 
 @Composable
 fun NothingOpen(modifier: Modifier = Modifier) {
     Box(modifier.fillMaxSize()) {
-        EmptyState(t("android.notes.select", "Select a note"), t("android.notes.select_text", "Pick one from the list, or write a new one."), Modifier.fillMaxSize())
+        EmptyState(Bird.PickOne, t("android.notes.select", "Select a note"), t("android.notes.select_text", "Pick one from the list, or write a new one."), Modifier.fillMaxSize())
     }
 }
 

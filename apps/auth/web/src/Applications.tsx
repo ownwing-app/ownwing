@@ -80,7 +80,7 @@ export function AppPage({ id }: PaneProps & { id: string }) {
   const app = apps?.find((a) => a.id === id);
   useTitle(app?.name ?? t("sso.app", "Application"));
   if (!apps) return <NavBar back={sso()} title={<Spinner />} />;
-  if (!app || app.kind === "proxy") return (<><NavBar back={sso()} title={t("sso.app", "Application")} /><EmptyState bird="owen-think" title={t("sso.app.none", "No such application.")} /></>);
+  if (!app || app.kind === "proxy") return (<><NavBar back={sso()} title={t("sso.app", "Application")} /><EmptyState bird="gone" title={t("sso.app.none", "No such application.")} /></>);
   return <AppForm key={app.id} app={app} catalog={catalog} onChanged={reload} />;
 }
 
@@ -244,7 +244,7 @@ export function SitePage({ id }: PaneProps & { id: string }) {
   const app = apps?.find((a) => a.id === id);
   useTitle(app?.name ?? t("sso.kind.proxy", "Protected site"));
   if (!apps) return <NavBar back={sso()} title={<Spinner />} />;
-  if (!app || app.kind !== "proxy") return (<><NavBar back={sso()} title={t("sso.kind.proxy", "Protected site")} /><EmptyState bird="owen-think" title={t("sso.site.none", "No such site.")} /></>);
+  if (!app || app.kind !== "proxy") return (<><NavBar back={sso()} title={t("sso.kind.proxy", "Protected site")} /><EmptyState bird="gone" title={t("sso.site.none", "No such site.")} /></>);
   return <SiteForm key={app.id} app={app} people={people} groups={groups} onChanged={reload} />;
 }
 
@@ -345,7 +345,7 @@ export function RolePage({ id, app }: PaneProps & { id: string; app: string | nu
   const existing = id === "new" ? null : catalog?.roles.find((r) => r.id === id) ?? null;
   useTitle(existing?.name ?? t("role.new", "New role"));
   if (!catalog) return <NavBar back={sso()} title={<Spinner />} />;
-  if (id !== "new" && !existing) return (<><NavBar back={sso()} title={t("role.one", "Role")} /><EmptyState bird="owen-think" title={t("role.gone", "This role is gone.")} /></>);
+  if (id !== "new" && !existing) return (<><NavBar back={sso()} title={t("role.one", "Role")} /><EmptyState bird="gone" title={t("role.gone", "This role is gone.")} /></>);
   return <RoleForm key={existing?.id ?? `new:${app}`} existing={existing} start={app} catalog={catalog} people={people} onChanged={reload} />;
 }
 

@@ -41,46 +41,35 @@ const mid=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)retur
 const seen=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'0px'});$$('section').forEach(s=>seen.observe(s));
 
 /* 6: Tap builds the app you type */
-const tower=$('#tower'),TINT=['#FF9A3D','#A9C4FF','#EE5596'];let floors=0,built=0,job;
+const tower=$('#tower'),TINT=['#FF9A3D','#A9C4FF','#EE5596'];let built=0,job;
 const build=name=>{
-  job?.progress(1);if(floors===3){tower.innerHTML='';floors=0}const tint=TINT[built++%3],big=$('.make .giant');
-  $('.over',tower)?.remove();tower.insertAdjacentHTML('beforeend',`<g>${Scenes.added(floors,tint)}</g><g class="over">${Scenes.roof(floors)}</g>`);
-  const g=$$('.fresh',tower).pop(),lid=$('.lid',tower);$('.ini',g).textContent=name[0].toUpperCase();$('.nm',g).textContent=name;$('.nm',g).setAttribute('font-size',Math.min(19,165/name.length));floors++;
+  job?.progress(1);const tint=TINT[built++%3],big=$('.make .giant'),old=tower.firstElementChild;
+  tower.insertAdjacentHTML('beforeend',`<g>${Scenes.fitted(tint)}</g>`);const now=tower.lastElementChild,g=$('.fresh',now);$('.ini',g).textContent=name[0].toUpperCase();
   $('#slug').textContent=name.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'my-app';
-  const show=()=>{paint.make.color(tint);say(big,name);big.style.fontSize=Math.min(innerWidth*(phone.matches?.2:.13),big.offsetWidth/(name.length*.56))+'px'};
-  const near=floors===1?-142:0;if(!moves){show();return $('.tapper').setAttribute('transform',`translate(${near} 0)`)}
-  const li=$$('.log li');
-  job=G.timeline().to('.tapper',{x:near,duration:.45,ease:'power3.inOut'},0).fromTo('.pecker',{rotation:0,svgOrigin:'0 0'},{rotation:9,duration:.09,repeat:9,yoyo:true,ease:'power1.inOut'},0)
-   .fromTo('.chips path',{opacity:1,x:0,y:0},{opacity:0,x:i=>[-26,-40,-8][i],y:i=>[-40,-6,-60][i],duration:.32,repeat:2,ease:'power2.out'},.1).set('.chips path',{opacity:0})
-   .fromTo(g,{x:130,y:-110,rotation:26,opacity:0,svgOrigin:'0 0'},{x:0,y:0,rotation:0,opacity:1,duration:.75,ease:'power3.inOut'},.45).call(()=>{show();navigator.vibrate?.(12)},null,1.18).fromTo(g,{scale:1},{scale:1.07,duration:.09,repeat:1,yoyo:true,immediateRender:false},1.18)
-   .fromTo(li,{opacity:.25,x:-8},{opacity:1,x:0,duration:.35,stagger:.28,ease:'power3.out'},.5);
-  if(lid)job.fromTo(lid,{y:-120,opacity:0},{y:0,opacity:1,duration:LAND,ease:land},1.15);
+  const show=()=>{old?.remove();paint.make.color(tint);say(big,name);big.style.fontSize=Math.min(innerWidth*(phone.matches?.2:.13),big.offsetWidth/(name.length*.56))+'px'};
+  if(!moves)return show();
+  // the window slides into its frame; three strikes of the hammer, and it lights
+  const arm='.tapper .arm',hits=[.72,1.04,1.36],lit=hits[2]+.1;job=G.timeline();
+  if(old)job.to($('.fresh',old),{y:70,rotation:-16,opacity:0,svgOrigin:'0 0',duration:.3,ease:'power2.in'},0);
+  job.fromTo('.tapper',{x:90},{x:0,duration:.45,ease:'power3.out'},0).fromTo(g,{x:90,y:-120,rotation:24,opacity:0,svgOrigin:'0 0'},{x:7,y:-3,rotation:5,opacity:1,duration:.5,ease:'power3.inOut'},.15);
+  hits.forEach((t,i)=>job.fromTo(arm,{rotation:-14,svgOrigin:'0 0'},{rotation:Scenes.HIT,duration:.1,ease:'power3.in',immediateRender:false},t).to(arm,{rotation:i<2?-14:0,duration:.2,ease:'power2.out'},t+.12)
+   .to(g,{x:[4,2,0][i],y:[-2,-1,0][i],rotation:[3,1,0][i],duration:.06,ease:'power2.out'},t+.1)
+   .fromTo('.chips path',{opacity:1,x:0,y:0},{opacity:0,x:i=>[22,30,8][i],y:i=>[-30,-6,-44][i],duration:.26,ease:'power2.out',immediateRender:false},t+.1));
+  job.call(()=>{show();navigator.vibrate?.(12)},null,lit).fromTo(g,{scale:1},{scale:1.09,duration:.09,repeat:1,yoyo:true,immediateRender:false},lit)
+   .fromTo($$('.log li'),{opacity:.25,x:-8},{opacity:1,x:0,duration:.35,stagger:.28,ease:'power3.out'},.5);
 };
 if(moves)G.set('.chips path',{opacity:0});else $('.chips')?.remove();
 $('#make').addEventListener('submit',e=>{e.preventDefault();const i=$('#idea'),v=i.value.trim();build(v||'Chores');i.value=''});
 $$('.ideas button').forEach(b=>b.addEventListener('click',()=>build(b.textContent)));
 
-/* 5: the house is a puzzle. Each piece is cut to the size its words need, so it fits at any width */
-const home=$('.home'),all=$$('.piece');let list=all;$('.perch').innerHTML=Scenes.perch();
-const cutout=()=>{
-  const at=e=>+getComputedStyle(e).order;list=[...all].sort((a,b)=>at(a)-at(b));
-  const n=+getComputedStyle(home).getPropertyValue('--n'),small=home.clientWidth<480,R=small?13:19,N=R*.58,W=Math.round(home.clientWidth);
-  const top=$('.top');top.innerHTML=Scenes.gable(W,top.clientHeight,n,small?16:42,R);home.classList.add('made');
-  list.forEach((e,i)=>{const q=$('.p',e),w=q.offsetWidth,h=q.offsetHeight,row=i/n|0,col=i%n,slot=e.classList.contains('slot'),rows=list.length/n;
-    const edges={t:row?-1:1,r:col<n-1?1:0,b:row<rows-1?1:0,l:col?-1:0};
-    $$('.cut,.way',q).forEach(x=>x.remove());q.insertAdjacentHTML('afterbegin',Scenes.piece(w,h,edges,{R,N,y:small?52:70},slot?'none':getComputedStyle(e).getPropertyValue('--c').trim(),slot));
-    if(e.classList.contains('door'))q.insertAdjacentHTML('beforeend',Scenes.doorway(w,h).replace('<svg','<svg class="way"'))});
-};
+/* 5: the house, seen from the front. The page builds its walls and windows; the roof is drawn to their width */
+const home=$('.home'),all=$$('.home li'),windows=all.filter(e=>Object.keys(NAME).some(n=>e.classList.contains(n)));$('.perch').innerHTML=Scenes.perch();$('.home .door').innerHTML=Scenes.door();
+const roof=()=>{const top=$('.top');top.innerHTML=Scenes.eaves(Math.round(home.clientWidth),top.clientHeight,home.clientWidth<480?12:34)};
 const named=$('.named');named.innerHTML='<b></b>';
-// the ground under the house takes the colour and the name of a piece, or OwnWing's own
+// the ground under the house takes the colour and the name of a window, or OwnWing's own
 const call=e=>{const k=e&&Object.keys(NAME).find(n=>e.classList.contains(n));paint.rooms.color(k?getComputedStyle(e).getPropertyValue('--c').trim():BLUE);named.style.setProperty('--on',k?'var(--ink)':'#fff');say(named,k?NAME[k]:'Home')};
-let clicked=!moves;all.forEach(e=>{if(!Object.keys(NAME).some(n=>e.classList.contains(n)))return;e.addEventListener('pointerenter',v=>v.pointerType==='mouse'&&clicked&&call(e));e.addEventListener('pointerleave',v=>v.pointerType==='mouse'&&clicked&&call(null));e.addEventListener('click',v=>v.pointerType!=='mouse'&&clicked&&call(e))});
-cutout();let wide=innerWidth;addEventListener('resize',()=>{if(innerWidth!==wide){wide=innerWidth;cutout();level()}});document.fonts?.ready.then(()=>{cutout();level()});
-// with a mouse, a piece can be picked up; it clicks back when you let go
-if(moves)all.filter(e=>!e.classList.contains('slot')).forEach(e=>{const q=$('.p',e);let s;
-  e.addEventListener('pointerdown',v=>{if(v.pointerType!=='mouse'||v.button)return;s=[v.clientX,v.clientY];e.setPointerCapture(v.pointerId);e.classList.add('held');G.to(q,{rotation:-3,scale:1.03,duration:.2,ease:'power3.out',overwrite:'auto'})});
-  e.addEventListener('pointermove',v=>s&&G.set(q,{x:v.clientX-s[0],y:v.clientY-s[1]}));
-  for(const n of['pointerup','pointercancel'])e.addEventListener(n,()=>{if(!s)return;s=null;G.to(q,{x:0,y:0,rotation:0,scale:1,duration:LAND,ease:land,overwrite:true,onComplete:()=>e.classList.remove('held')})})});
+let ready=!moves;windows.forEach(e=>{e.addEventListener('pointerenter',v=>v.pointerType==='mouse'&&ready&&call(e));e.addEventListener('pointerleave',v=>v.pointerType==='mouse'&&ready&&call(null));e.addEventListener('click',v=>v.pointerType!=='mouse'&&ready&&call(e))});
+roof();let wide=innerWidth;addEventListener('resize',()=>{if(innerWidth!==wide){wide=innerWidth;roof();level()}});document.fonts?.ready.then(()=>level());
 
 /* 8: the light. The gold is the lantern's; its edge is the control, and the photos under it show their files */
 const wall=$('#wall'),pull=$('.pull'),files=$('.files'),glow={f:.5};paint.night.cuts.push({el:files,u:files});
@@ -99,9 +88,9 @@ pull.addEventListener('keydown',e=>{const d={ArrowUp:1,ArrowRight:1,ArrowDown:-1
 /* the scenes that depend on the screen's shape, and everything GSAP drives */
 let ctx,flown=false;
 // where every edge belongs, worked out again when the page changes shape
-const level=()=>{const art=$('#s-hero');art.style.transform='';if(!phone.matches){const h=$('h1'),r=h.getBoundingClientRect(),want=r.bottom-hostOf('hero').getBoundingClientRect().top+parseFloat(getComputedStyle(h).fontSize)*.16;const g0=ground('hero'),top=hostOf('hero').getBoundingClientRect().top,dock=$('.dock').getBoundingClientRect(),owl=$('#s-hero .luna').getBoundingClientRect();
-  // on a small screen the house gets smaller, so that Luna stays clear of the bar
-  const z=owl.left<dock.right+20?clamp((want-dock.height-28)/(g0-(owl.top-top)),.6,1):1;art.style.transformOrigin=`100% ${g0.toFixed(1)}px`;art.style.transform=`translateY(${(want-g0).toFixed(1)}px) scale(${z.toFixed(3)})`}paint.night.grip=null;
+const level=()=>{const art=$('#s-hero');art.style.transform='';if(!phone.matches){const h=$('h1'),r=h.getBoundingClientRect(),want=r.bottom-hostOf('hero').getBoundingClientRect().top+parseFloat(getComputedStyle(h).fontSize)*.16;const g0=ground('hero'),dock=$('.dock').getBoundingClientRect(),tip=place('hero',...Scenes.chimney(false)),left=hostOf('hero').getBoundingClientRect().left;
+  // on a small screen the house gets smaller, so that its chimney stays clear of the bar
+  const z=tip.x+left<dock.right+20?clamp((want-dock.height-28)/(g0-tip.y),.6,1):1;art.style.transformOrigin=`100% ${g0.toFixed(1)}px`;art.style.transform=`translateY(${(want-g0).toFixed(1)}px) scale(${z.toFixed(3)})`}paint.night.grip=null;
   for(const n of['hero','rent','moving','plumbing','make','street','start'])paint[n].to(ground(n),true);
   paint.rooms.to(home.getBoundingClientRect().bottom-scene('rooms').getBoundingClientRect().top-12,true);Paint.measure();light(glow.f,true)};
 const draw=()=>{
@@ -141,24 +130,20 @@ const draw=()=>{
      .to('.swap span:first-child',{opacity:0,y:-14,duration:.3},1.5).fromTo('.swap span:last-child',{opacity:0,y:14},{opacity:1,y:0,duration:.35},1.75)
      .fromTo('.late',{y:-260,opacity:0},{y:0,opacity:1,duration:LAND,stagger:.14,ease:land},2.1).fromTo('.owenland',{x:-900,y:-200},{x:0,y:0,duration:.8,ease:'power2.out'},2.3).to({},{duration:.5});
 
-    /* 5: the pieces lie about, then click together from the ground up; the roof goes on and Owen lands on it */
-    const one=+getComputedStyle(home).getPropertyValue('--n')===2,z=ph?.34:one?.6:1,rows=list.length/(one?2:4);
-    const LIE=[[-150,-70,-16],[70,-110,11],[-60,-90,-9],[170,-40,18],[-190,120,14],[60,170,-12],[-40,130,17]];
-    const j=G.timeline({scrollTrigger:once('.home',ph?'top 45%':'top 58%')});let t=0;clicked=false;say(named,'Home');
-    for(let r=rows-1;r>=0;r--)list.forEach((e,i)=>{if((i/(one?2:4)|0)!==r||e.classList.contains('slot'))return;const[x,y,a]=LIE[i%7];
-      j.fromTo(e,{x:x*z,y:y*z,rotation:a},{x:0,y:0,rotation:0,duration:.62,ease:'power3.inOut'},t).fromTo($('.p',e),{scale:1},{scale:1.035,duration:.09,repeat:1,yoyo:true,ease:'power1.out',immediateRender:false},t+.6).call(()=>call(e),null,t+.6);t+=.2});
-    j.fromTo('.top',{y:-95*z,rotation:-5},{y:0,rotation:0,duration:LAND,ease:land},t+.3).call(()=>{call(null);clicked=true},null,t+.55)
-     .fromTo('.perch',{x:-420*z,y:-190*z,opacity:0},{x:0,y:0,opacity:1,duration:.8,ease:'power3.out'},t+.85)
-     .fromTo('.home .door .door',{scaleX:1},{scaleX:.32,duration:.6,ease:'power3.inOut'},t+1.1)
-     .fromTo('.slot',{scale:1},{scale:1.05,duration:.45,repeat:3,yoyo:true,ease:'sine.inOut'},t+1.5);
+    /* 5: the roof comes down on the walls, Owen lands on it, and the windows light one by one */
+    const j=G.timeline({scrollTrigger:once('.home',ph?'top 45%':'top 58%')});ready=false;say(named,'Home');
+    j.fromTo('.top',{y:-90},{y:0,duration:LAND,ease:land},0).fromTo('.perch',{x:-420,y:-190,opacity:0},{x:0,y:0,opacity:1,duration:.8,ease:'power3.out'},.35);
+    windows.forEach((e,i)=>{const t=.7+i*.34,c=getComputedStyle(e).getPropertyValue('--c').trim();
+      j.fromTo($('.pane',e),{backgroundColor:'#323B78'},{backgroundColor:c,duration:.12,ease:'none'},t).fromTo($('.pane svg',e),{opacity:0,scale:.7},{opacity:1,scale:1,duration:LAND,ease:land},t).call(()=>call(e),null,t+.02)});
+    const t=.7+windows.length*.34;j.call(()=>{call(null);ready=true},null,t+.35).fromTo('.home .door .door',{scaleX:1},{scaleX:.32,duration:.6,ease:'power3.inOut'},t+.1).fromTo('.slot .pane',{scale:1},{scale:1.05,duration:.45,repeat:3,yoyo:true,ease:'sine.inOut'},t+.5);
 
     /* 6 */
-    ScrollTrigger.create({trigger:'.make',start:'top 45%',once:true,onEnter:()=>floors||build('Chores')});
+    ScrollTrigger.create({trigger:'.make',start:'top 45%',once:true,onEnter:()=>built||build('Chores')});
 
     /* 7 */
-    const B0=ph?430:600,W=ph?960:1860,N=ph?3:5,st=ph?270:330,x0=ph?110:130,w=$$('#s-street .own');G.set(w,{opacity:0});
+    const B0=ph?430:600,W=ph?960:1860,N=ph?3:5,st=ph?270:330,x0=ph?118:142,w=$$('#s-street .own');G.set(w,{opacity:0});
     const p=G.timeline({scrollTrigger:{trigger:'.street .art',start:'top 72%',toggleActions:'play pause resume reset'},repeat:-1,repeatDelay:3});p.set(w,{opacity:0},0).fromTo('.postie',{x:-160-B0},{x:W-B0,duration:N*1.1,ease:'none'},0).fromTo('.postie',{y:0},{y:-34,duration:.55,repeat:N*2-1,yoyo:true,ease:'sine.inOut'},0);
-    w.slice(0,N).forEach((e,i)=>p.fromTo(e,{opacity:0,scale:.6},{opacity:1,scale:1,duration:.5,ease:land},(x0+i*st+(ph?170:180))/(W+160)*N*1.1));p.to({},{duration:2});
+    w.slice(0,N).forEach((e,i)=>p.fromTo(e,{opacity:0,scale:.6},{opacity:1,scale:1,duration:.5,ease:land},(x0+i*st+(ph?112:134))/(W+160)*N*1.1));p.to({},{duration:2});
 
     /* 8 */
     if(!touched){light(0,true);ScrollTrigger.create({trigger:'#wall',start:'top 55%',once:true,onEnter:()=>{if(!touched){light(.5)}}})}

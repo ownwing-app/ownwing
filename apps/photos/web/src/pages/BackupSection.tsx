@@ -103,12 +103,12 @@ export function BackupSection() {
     if (n && n !== d.name) await patch(d, { name: n }, t("photos.backup.renamed", "Renamed to {name}; new photos go to its new folder", { name: n }));
   };
 
-  if (error) return <Empty bird="owen-sleep" title={error} />;
+  if (error) return <Empty bird="offline" title={error} />;
   if (!ov) return <div className="notif-wait" aria-busy />;
   return (
     <div>
       {ov.devices.length === 0 && (
-        <Empty bird="bill" title={t("photos.backup.none_title", "No phone backs up here yet")}>
+        <Empty bird="no-phone" title={t("photos.backup.none_title", "No phone backs up here yet")}>
           <p>{t("photos.backup.none_hint", "In the OwnWing app on your iPhone, open Photos › Backup and turn on Back up this iPhone. Photos already on your server are recognised and not sent again.")}</p>
         </Empty>
       )}

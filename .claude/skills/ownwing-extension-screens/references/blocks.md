@@ -46,7 +46,7 @@ path that opened the screen (`navigate` to `/api/ui/tasks/new?id=3` gives `param
 | `chart({kind, data, x, y, series, ...})` | `line`, `bar`, `area`, `pie`; `data` an expression giving a list; `x`, `y` expressions on `item`; `xType: "date"`, `yFormat`, `stacked`, `colors`, `legend`, `height` |
 | `map({pins, lat, lon, title, onPin})` | pins on the install's map |
 | `media({kind, src})` | an image, video, audio or file |
-| `empty({title, icon, message, button})` | the empty state |
+| `empty({title, icon, message, button})` | the empty state; the icon also picks the bird's scene (`packages/contracts/ui/scenes.json`) |
 | `sheet({presented, body, onDismiss})` | a modal (`presented` an expression on state; `onDismiss` must make it false) |
 | `alert({presented, title, onDismiss, buttons})` | a dialog |
 | `progress({value, style})` | a spinner (no value) or a bar (`value` 0–1) |

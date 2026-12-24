@@ -34,7 +34,10 @@ export const flatten=s=>{const out=[],clips={},stack=[{m:I}];let clip=null;
  for(const[,end,tag,attr]of s.matchAll(/<(\/?)(\w+)((?:\s+[\w:-]+="[^"]*")*)\s*\/?>/g)){const a=Object.fromEntries([...attr.matchAll(/([\w:-]+)="([^"]*)"/g)].map(q=>[q[1],q[2]])),top=stack.at(-1);
   if(tag==='clipPath'){clip=end?null:a.id;continue}if(tag==='text'||tag==='svg')continue;
   if(tag==='g'){if(end){stack.pop();continue}const m=mul(top.m,matrix(a.transform)),st={...top,m};if(a.class){st.part=a.class.split(' ')[0];st.x=num(m[4]);st.y=num(m[5])}const u=a['clip-path']?.match(/#([^)]+)/)?.[1];if(u)st.clip=clips[u];stack.push(st);continue}
-  if(end)continue;const m=mul(top.m,matrix(a.transform)),d=absolute(outline(tag,a),m);if(clip){clips[clip]=d;continue}
+  if(end)continue;const m=mul(top.m,matrix(a.transform)),d=absolute(outline(tag,a),m);
+  // an eye closes about its own middle, wherever its group stands
+  if(top.part==='eye'&&!top.eye&&a.cx){const x=+a.cx,y=+a.cy;top.eye=true;top.x=num(m[0]*x+m[2]*y+m[4]);top.y=num(m[1]*x+m[3]*y+m[5])}
+ if(clip){clips[clip]=d;continue}
   const fill=a.fill&&a.fill!=='none'?full(a.fill):null,stroke=a.stroke&&a.stroke!=='none'?full(a.stroke):null;if(!fill&&!stroke)continue;
   const z=Math.sqrt(Math.abs(m[0]*m[3]-m[1]*m[2]));if(a['stroke-dasharray']){out.push({d:dots(d,+a['stroke-dasharray'].split(' ')[1]*z,num(+a['stroke-width']*z/2)),fill:stroke,stroke:null,width:0,dots:true,clip:top.clip,part:top.part,x:top.x,y:top.y});continue}
   out.push({d,fill,stroke,width:stroke?num(+(a['stroke-width']??1)*Math.sqrt(Math.abs(m[0]*m[3]-m[1]*m[2]))):0,even:a['fill-rule']==='evenodd',clip:top.clip,part:top.part,x:top.x,y:top.y})}

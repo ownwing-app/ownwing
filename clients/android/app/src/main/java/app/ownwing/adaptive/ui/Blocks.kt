@@ -110,7 +110,8 @@ private fun Content(b: Block, ctx: Ctx) {
 @Composable
 fun Placeholder(ctx: Ctx, modifier: Modifier = Modifier) {
     app.ownwing.ui.EmptyState(
-        t("android.adaptive.newer", "This needs a newer version of the app"), modifier = modifier, bird = app.ownwing.ui.Bird.Think,
+        app.ownwing.ui.Bird.Broken,
+        t("android.adaptive.newer", "This needs a newer version of the app"), modifier = modifier,
         action = t("android.adaptive.update", "Update") to { ctx.host.update() },
     )
 }

@@ -179,7 +179,7 @@ internal fun ContactsHome(model: ContactsModel, error: String?, you: ConYou?, go
         Box(Modifier.width(380.dp).fillMaxHeight()) { ListScreen(model, error, you, go, onOpen = { selected = it.id }) }
         RoomPane(Modifier.weight(1f).padding(start = 12.dp)) {
             val id = selected
-            if (id == null) EmptyState(t("android.contacts.select", "Select a contact"), modifier = Modifier.fillMaxSize())
+            if (id == null) EmptyState(Bird.PickOne, t("android.contacts.select", "Select a contact"), modifier = Modifier.fillMaxSize())
             else PimPage { DetailScreen(model, id, paneGo, openPhotos) }
         }
     }
@@ -255,8 +255,9 @@ internal fun ListScreen(model: ContactsModel, error: String?, you: ConYou?, go: 
                     marks
                 }
                 if (model.loaded && sections.isEmpty()) EmptyState(
+                    if (model.query.isEmpty()) Bird.NoContacts else Bird.NothingFound,
                     if (model.query.isEmpty()) t("android.contacts.empty", "No contacts.") else t("android.contacts.no_results", "No results."),
-                    modifier = Modifier.fillMaxSize(), bird = if (model.query.isEmpty()) Bird.Nest else Bird.Think,
+                    modifier = Modifier.fillMaxSize(),
                 ) else Box(Modifier.fillMaxSize()) {
                     LazyColumn(Modifier.fillMaxSize(), state = state, contentPadding = PaddingValues(start = 0.dp, end = 0.dp, top = 0.dp, bottom = 96.dp)) {
                         if (showYou && you != null) item(key = "you") {

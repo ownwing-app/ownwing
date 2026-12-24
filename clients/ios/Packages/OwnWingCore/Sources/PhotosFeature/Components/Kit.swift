@@ -130,8 +130,8 @@ struct PhotosChip: View {
 
 /// Nothing here yet: a bird and a line saying what will be.
 struct PhotosEmpty: View {
+    let bird: Drawing
     let text: String
-    var bird: Drawing = .owen
     var body: some View {
         MessageView(bird, title: text)
             .padding(.horizontal, Metrics.gutter)

@@ -48,7 +48,7 @@ struct NoteEditorScreen: View {
         case .loading:
             ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
         case .failed(let message):
-            Moment(.owenSleep, title: t("ios.notes.cant_open", "Can't open this note"), message: message, floor: 0.52, height: 200)
+            Moment(.broken, title: t("ios.notes.cant_open", "Can't open this note"), message: message, floor: 0.52, height: 200)
         case .locked(let message):
             LockedNoteView(message: message) { Task { await editor.unlock() } }
         case .ready:
@@ -482,7 +482,7 @@ struct LockedNoteView: View {
     let message: String
     let unlock: () -> Void
     var body: some View {
-        Moment(.luna, title: t("ios.notes.lock.title", "This note is locked"),
+        Moment(.locked, title: t("ios.notes.lock.title", "This note is locked"),
                message: t("ios.notes.lock.not_encryption", "A lock keeps a note out of sight until you confirm it's you. It isn't encryption: whoever runs your server can still read it."), floor: 0.44) {
             Button(action: unlock) {
                 Label(t("ios.notes.lock.open", "Open with {biometry}", ["biometry": Biometry.name]), systemImage: Biometry.symbol)

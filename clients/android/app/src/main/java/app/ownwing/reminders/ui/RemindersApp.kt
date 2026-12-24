@@ -287,7 +287,7 @@ internal fun HomeScreen(model: RemindersModel, error: String?, go: RemGo) {
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 16.dp)) {
                 error?.let { ErrorBanner(it, Modifier.padding(bottom = 12.dp)) }
                 if (!model.loaded && error == null) LoadingState()
-                if (model.loaded && model.lists.isEmpty()) EmptyState(t("android.reminders.no_lists", "Add a list to start."), action = t("android.reminders.new_list", "Add List") to { go.push(RemPlace.ListEdit(null)) })
+                if (model.loaded && model.lists.isEmpty()) EmptyState(Bird.NothingTicked, t("android.reminders.no_lists", "Add a list to start."), action = t("android.reminders.new_list", "Add List") to { go.push(RemPlace.ListEdit(null)) })
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.padding(bottom = 24.dp)) {
                     SMART_ORDER.chunked(columns).forEach { row ->
                         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -440,7 +440,7 @@ internal fun ListScreen(
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             error?.let { ErrorBanner(it, Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) }
-            if (progress && doneCount == all.size) FloorScene(Bird.Cheer, Modifier.weight(1f).fillMaxWidth()) {
+            if (progress && doneCount == all.size) FloorScene(Bird.TodayDone, Modifier.weight(1f).fillMaxWidth()) {
                 MomentText(
                     t("android.reminders.today_done", "That's today done"),
                     t("android.reminders.today_done_text", "{done} of {total}. Nothing left until tomorrow.", mapOf("done" to doneCount, "total" to all.size)),
@@ -451,7 +451,7 @@ internal fun ListScreen(
                     rows.forEachIndexed { i, (r, depth) -> row(i, r, depth) }
                 }
             }
-            else if (loaded && rows.isEmpty()) EmptyState(t("android.reminders.empty", "No reminders."), modifier = Modifier.weight(1f), bird = if (smart != SmartList.COMPLETED && all.isNotEmpty() || smart == SmartList.TODAY) Bird.Cheer else Bird.Owen)
+            else if (loaded && rows.isEmpty()) EmptyState(if (smart == SmartList.COMPLETED) Bird.NothingTicked else Bird.AllSorted, t("android.reminders.empty", "No reminders."), modifier = Modifier.weight(1f))
             else LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = listState, contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 96.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 if (!loaded && error == null) item { LoadingState() }
                 itemsIndexed(rows, key = { _, row -> row.first.id }) { i, (r, depth) ->

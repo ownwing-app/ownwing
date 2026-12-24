@@ -514,14 +514,14 @@ struct UIEmpty: View {
     @Environment(\.uiWholePage) private var whole
     var body: some View {
         let title = ctx.text(block, "title") ?? "", message = ctx.text(block, "message")
-        let button = block["button"]?.map
+        let button = block["button"]?.map, bird = Drawing.scene(icon: ctx.text(block, "icon"))
         let act = { if let button { ctx.fire(UIScreenAction.list(button["action"])) } }
         if whole {
-            Moment(.owen, title: title, message: message) {
+            Moment(bird, title: title, message: message) {
                 if let button { Button(ctx.text(button["label"]) ?? "", action: act).buttonStyle(.room(.ink)) }
             }
         } else {
-            MessageView(.owen, title: title, message: message, action: button.map { (label: ctx.text($0["label"]) ?? "", run: act) })
+            MessageView(bird, title: title, message: message, action: button.map { (label: ctx.text($0["label"]) ?? "", run: act) })
         }
     }
 }

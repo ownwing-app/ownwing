@@ -10,7 +10,8 @@ Everything that looks like OwnWing starts here. Change the source, generate, loo
 | `kit.css`, `frame.css`, `apps.css.mjs` | The parts, a whole screen's frame, each app's colour |
 | `components.mjs` | Each part's preview and guideline |
 | `book/` | The brand book |
-| `draw.mjs`, `../flock/flock.js` | The master drawings: the logo, the flock, the pieces, the house |
+| `draw.mjs`, `../flock/flock.js` | The master drawings: the logo, the flock, the house, the key |
+| `../flock/scenes.js` | The quiet pages: one scene for each message, with the bird doing what it says |
 | `community.mjs` | The banner on the community apps repository's page (`node community.mjs <out.png>`) |
 | `screens.mjs`, `screens.css` | The approved app previews: what each screen should look like on each system |
 

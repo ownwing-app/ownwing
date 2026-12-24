@@ -138,7 +138,7 @@ export function TidyPage() {
       {tips && tips.oldDownloads.items.length > 0 && <ListSection title={t("files.tidy.old_downloads", "Old downloads")} items={tips.oldDownloads.items} />}
       {tips && tips.installers.items.length > 0 && <ListSection title={t("files.tidy.installers", "Installers")} items={tips.installers.items} />}
       {tips && sugg?.length === 0 && dups?.length === 0 && tips.largest.length === 0 && (
-        <Empty bird="owen-cheer" title={t("files.tidy.all_clear", "All tidy")} text={t("files.tidy.all_clear_text", "No copies, no big forgotten files, nothing to put away.")} />
+        <Empty bird="all-tidy" title={t("files.tidy.all_clear", "All tidy")} text={t("files.tidy.all_clear_text", "No copies, no big forgotten files, nothing to put away.")} />
       )}
     </div>
   );

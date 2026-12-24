@@ -10,7 +10,7 @@
         box.innerHTML = `<div class="flood" style="position:absolute;inset:0"><div class="ground" style="background:var(--sky)"></div>${svg(`<rect class="floor" y="${FLOOR}" width="1920" height="${1080 - FLOOR}" fill="var(--blue)"/>`)}</div>`
           + `<div class="cam" style="position:absolute;inset:0">${laptop("l1", "web-home.webp", ...L)}${svg(ring("r1", [30, 442, 1030, 500], 30) + ring("r2", [1085, 442, 480, 440], 30) + ring("r3", [48, 280, 730, 94], 44))}</div>`
           + phone("p1", "ios-hub.webp", 990, 330, 262) + phone("p2 android", "and-hub.webp", 1300, 344, 254)
-          + svg(put(1590, FLOOR + 40, 0.62, () => g("fam", F.mabel()), -1) + put(1800, FLOOR + 40, 0.62, () => g("fam", F.chick(0, 0.52)), -1) + put(880, FLOOR + 40, 0.62, () => g("fam", F.chick(0, 0.46, "happy"))) + put(1690, FLOOR, 0.8, () => g("owen", F.sit()), -1))
+          + svg(put(1590, FLOOR + 40, 0.62, () => g("fam", F.mabel()), -1) + put(1800, FLOOR + 40, 0.62, () => g("fam", F.chick(0, 0.52)), -1) + put(880, FLOOR + 40, 0.62, () => g("fam", F.chick(0, 0.46, "happy"))) + put(1730, FLOOR, 0.62, () => g("owen", F.owen({ hold: 1 })), -1))
           + say("t1", "Home", 110, 380, "font-size:230px") + say("t2", "One sign-in for the whole family", 0, 84, "left:0;width:1920px;text-align:center;font-size:112px")
           + label("k1", "Web", 440, 236) + label("k2", "iPhone", 1032, 236) + label("k3", "Android", 1326, 236);
         const tH = at("d1", "home"), tF = at("d2", "whole") - 0.35;

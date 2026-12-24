@@ -79,7 +79,7 @@ export function PeoplePage() {
       </PageHead>
       {!people && <PeopleSkeleton />}
       {!merging && <SamePerson />}
-      {people && people.length === 0 && <Empty title={t("photos.people.none", "No people yet")}><p>{t("photos.people.empty_hint", "Faces appear here as photos are scanned.")}</p></Empty>}
+      {people && people.length === 0 && <Empty bird="no-faces" title={t("photos.people.none", "No people yet")}><p>{t("photos.people.empty_hint", "Faces appear here as photos are scanned.")}</p></Empty>}
       {named.length > 0 && <div className="people">{named.map(card)}</div>}
       {unnamed.length > 0 && (
         <>
@@ -206,7 +206,7 @@ export function PersonPage({ id }: { id: number }) {
     if (!p.hidden) navigate("/people");
   };
   return (
-    <PhotoList query={`view=person&person=${id}`} head={
+    <PhotoList query={`view=person&person=${id}`} emptyBird="no-faces" head={
       <>
         <PageHead
           title={

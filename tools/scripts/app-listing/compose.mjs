@@ -13,6 +13,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { join, relative } from "node:path";
 import { pathToFileURL } from "node:url";
 import { D, L } from "../../../docs/brand/system/tokens.mjs";
+import { V } from "../../../docs/brand/system/styles.mjs";
 import { RENDERER, REPO, playwright, readExtension } from "./lib.mjs";
 
 const [dir, work] = process.argv.slice(2);
@@ -39,15 +40,15 @@ const raw = (platform, n, theme) => {
 };
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-// A picture of the app stands on the app's pale colour, never on its paint: the painted screen and the logo are in the full
-// colour, and a colour never sits on itself (docs/brand/system/book/3-colour.md)
+// A picture of the app stands on OwnWing's pale blue in a white frame, no dark line: the app's own pale walls and its
+// full-colour logo both stand out, and a colour never sits on itself (docs/brand/system/book/3-colour.md)
 function page(theme, [w, h], body) {
   const dark = theme === "dark" ? 1 : 0;
   const t = dark ? D : L;
   return `<!doctype html><meta charset="utf-8"><style>
 @font-face { font-family: Gabarito; src: url("${FONTS.display}") format("woff2"); font-weight: 400 900; }
 @font-face { font-family: Geist; src: url("${FONTS.text}") format("woff2"); font-weight: 100 900; }
-:root { --surface: ${t.surface}; --well: ${t.well}; --ink-3: ${t["ink-3"]}; --line: ${L.ink}; --ground: ${t.ground}; --on: ${t.ink}; color-scheme: ${theme}; }
+:root { --surface: ${t.surface}; --well: ${t.well}; --ink-3: ${t["ink-3"]}; --frame: ${dark ? "#3A4580" : "#FFFFFF"}; --ground: ${V["blue-soft"][dark]}; --on: ${t.ink}; color-scheme: ${theme}; }
 * { box-sizing: border-box; margin: 0; }
 html, body { width: ${w}px; height: ${h}px; overflow: hidden; }
 body { position: relative; background: var(--ground); color: var(--on); font-family: Geist, sans-serif; -webkit-font-smoothing: antialiased; }
@@ -55,13 +56,13 @@ body { position: relative; background: var(--ground); color: var(--on); font-fam
 .brand img { width: 1.9em; height: 1.9em; }
 h1 { font-family: Gabarito, sans-serif; font-weight: 800; letter-spacing: -0.035em; line-height: 1; text-wrap: balance; }
 p { line-height: 1.35; text-wrap: pretty; }
-.device { position: absolute; background: var(--line); }
+.device { position: absolute; background: var(--frame); }
 .device > img { display: block; width: 100%; }
 .island, .camera { position: absolute; left: 50%; transform: translateX(-50%); background: #000; border-radius: 999px; }
-.window { position: absolute; background: var(--surface); border: 8px solid var(--line); border-radius: 34px; overflow: hidden; }
-.bar { height: 60px; display: flex; align-items: center; padding: 0 22px; gap: 10px; border-bottom: 5px solid var(--line); }
-.bar i { width: 15px; height: 15px; border-radius: 50%; background: var(--on); border: 3px solid var(--line); }
-.bar i:nth-child(1) { background: #FFC83D; } .bar i:nth-child(2) { background: #fff; } .bar i:nth-child(3) { background: #A9C4FF; }
+.window { position: absolute; background: var(--surface); border: 8px solid var(--frame); border-radius: 34px; overflow: hidden; }
+.bar { height: 60px; display: flex; align-items: center; padding: 0 22px; gap: 10px; }
+.bar i { width: 15px; height: 15px; border-radius: 50%; background: var(--on); }
+.bar i:nth-child(1) { background: #FFC83D; } .bar i:nth-child(2) { background: #3B6CFF; } .bar i:nth-child(3) { background: #A9C4FF; }
 .address { margin-inline: auto; transform: translateX(-34px); width: 440px; height: 36px; border-radius: 999px; background: var(--well); color: var(--ink-3); font-size: 17px; display: grid; place-items: center; }
 .window > img { display: block; width: 100%; }
 </style><body>${body}</body>`;

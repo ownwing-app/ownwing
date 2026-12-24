@@ -224,9 +224,9 @@ fun AppNote(app: String, readonly: Boolean, modifier: Modifier = Modifier) {
 @Composable
 fun ConnectPage(ctl: FilesController, error: String?, back: () -> Unit) {
     RoomPage({ TopBar(t("android.files.title", "Files"), back) }) {
-        if (error == null) EmptyState(t("android.files.connect.opening", "Opening your files…"), modifier = Modifier.weight(1f))
+        if (error == null) EmptyState(Bird.NotReady, t("android.files.connect.opening", "Opening your files…"), modifier = Modifier.weight(1f))
         else EmptyState(
-            t("android.files.connect.cant_open", "Files can't open"), error, Modifier.weight(1f), Bird.Sleep,
+            Bird.Offline, t("android.files.connect.cant_open", "Files can't open"), error, Modifier.weight(1f),
             t("android.files.connect.try_again", "Try again") to { ctl.launch { ctl.app.connect(ModuleID.FILES) } },
         )
     }

@@ -152,7 +152,7 @@ export function SharedAlbumPage({ id }: { id: number }) {
   const [people] = useCached<{ people: SharingPerson[] }>(album?.role === "owner" ? "/api/sharing/people" : null);
   const [who, setWho] = useState("family");
   const [role, setRole] = useState<Grant["role"]>("viewer");
-  if (!album) return <PhotoList query={`shared:${id}`} readonly head={<PageHead title={t("photos.shared.album", "Shared album")} />} />;
+  if (!album) return <PhotoList query={`shared:${id}`} emptyBird="no-albums" readonly head={<PageHead title={t("photos.shared.album", "Shared album")} />} />;
   const owner = album.role === "owner";
   const name = (sub: string) => (sub === "_family" ? t("photos.shared.the_family", "The family") : album.names[sub] ?? t("photos.shared.someone", "Someone"));
   const counts = new Map<string, number>();
@@ -203,6 +203,7 @@ export function SharedAlbumPage({ id }: { id: number }) {
   return (
     <PhotoList
       query={`shared:${id}`}
+      emptyBird="no-albums"
       shareDownload
       selectionActions={album.role === "viewer" ? undefined : (ids, clear) => {
         const removable = owner ? ids : mine(ids);

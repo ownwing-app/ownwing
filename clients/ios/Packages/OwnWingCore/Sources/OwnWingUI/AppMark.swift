@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// An app's logo: its symbol on a tile of its colour, both in ink line (docs/brand/system/book/2-logo.md).
+/// An app's logo: its symbol on a tile of its colour, flat, no line around either (docs/brand/system/book/2-logo.md).
 /// OwnWing's own stands free, never on a tile. An app without a drawing shows its first letter on its tile.
 public struct AppMark: View {
     /// One app's logo. An extension's native module has its own: `Kind(id:color:drawing:)`, the drawing in the
@@ -92,14 +92,13 @@ private struct AppPicture<Drawn: View>: View {
 }
 
 public extension Brand {
-    /// The line and the words on every bright colour, day and night.
+    /// The words on every bright colour, day and night.
     static let night = Color(hex: 0x14183D)
 }
 
 extension Drawing {
     /// An empty tile of a colour, the shape every app's logo stands on.
     static func tile(_ color: UInt32) -> Drawing {
-        let line = String(format: "%06X|14183D|4.6||||||", color)
-        return Drawing(0, 0, 120, 120, line + "M30.3 2.3L89.7 2.3C105.16 2.3 117.7 14.84 117.7 30.3L117.7 89.7C117.7 105.16 105.16 117.7 89.7 117.7L30.3 117.7C14.84 117.7 2.3 105.16 2.3 89.7L2.3 30.3C2.3 14.84 14.84 2.3 30.3 2.3Z")
+        Drawing(0, 0, 120, 120, String(format: "%06X||||||||", color) + "M30 0L90 0C106.57 0 120 13.43 120 30L120 90C120 106.57 106.57 120 90 120L30 120C13.43 120 0 106.57 0 90L0 30C0 13.43 13.43 0 30 0Z")
     }
 }

@@ -2,29 +2,28 @@
   <div data-composition-id="rooms" data-width="1920" data-height="1080">
     <div class="part"></div>
     <script>
-      // 3. Every app is a room: Photos' room grows into the page, the others click on as puzzle pieces, each plain with a floor in its
+      // 3. Every app is a room: Photos' window grows into the page, the others slide over it, each plain with a floor in its
       // colour (a logo and the app's own screens never stand on their own colour)
       Film.part("rooms", ({ box, tl, $, at, tip, lands, pop, leaves, len, F }) => {
-        const { svg, icon, laptop, phone, say } = Film, k = F.k, FLOOR = 900, SKY = "#F5F7FF", floor = (c) => `<rect class="floor" x="-80" y="${FLOOR}" width="2300" height="${1080 - FLOOR}" fill="${c}"/>`;
-        // a page as a piece: a tab on its left edge fits the socket nobody sees under the page before it
-        const page = (id, c, inner) => { const d = `d="${F.jig(2100, 1300, { l: 1 }, { R: 92, N: 54, y: 700 })}" transform="translate(-4 -110)"`;
-          return `<div class="page ${id}" style="position:absolute;inset:0">${svg(`<clipPath id="pg-${id}"><path ${d}/></clipPath><path ${d} fill="${SKY}"/><g clip-path="url(#pg-${id})">${floor(c)}</g><path ${d} fill="none" stroke="${k}" stroke-width="10"/>`)}${inner}</div>`; };
+        const { svg, icon, laptop, phone, say } = Film, k = F.k, FLOOR = 900, SKY = "#DCE6FF", floor = (c) => `<rect class="floor" x="-80" y="${FLOOR}" width="2300" height="${1080 - FLOOR}" fill="${c}"/>`;
+        const page = (id, c, inner) => { const d = `d="M0 -20H2100V1100H0Z"`;
+          return `<div class="page ${id}" style="position:absolute;inset:0">${svg(`<clipPath id="pg-${id}"><path ${d}/></clipPath><path ${d} fill="${SKY}"/><g clip-path="url(#pg-${id})">${floor(c)}</g><path ${d} fill="none" stroke="#fff" stroke-width="10"/>`)}${inner}</div>`; };
         const head = (app, name) => `<div class="logo-${app}" style="position:absolute;left:110px;top:110px">${icon(app, 150)}</div>` + say("n-" + app, name, 296, 96, "font-size:172px");
-        const face = (i, x, draw, c, name) => `<div class="face" style="position:absolute;left:${x}px;top:636px;width:200px;text-align:center;font:800 42px Gabarito">${svg(`<clipPath id="fc${i}"><circle r="92"/></clipPath><circle r="92" fill="${c}"/><g clip-path="url(#fc${i})">${draw()}</g><circle r="92" fill="none" stroke="${k}" stroke-width="7"/>`, 'viewBox="-98 -98 196 196" width="196" height="196"')}${name}</div>`;
+        const face = (i, x, draw, c, name) => `<div class="face" style="position:absolute;left:${x}px;top:636px;width:200px;text-align:center;font:800 42px Gabarito">${svg(`<clipPath id="fc${i}"><circle r="92"/></clipPath><circle r="92" fill="${c}"/><g clip-path="url(#fc${i})">${draw()}</g><circle r="92" fill="none" stroke="#fff" stroke-width="7"/>`, 'viewBox="-98 -98 196 196" width="196" height="196"')}${name}</div>`;
         const chip = (cls, t, x, y) => `<div class="chip ${cls}" style="left:${x}px;top:${y}px">${t}</div>`;
-        const [px, py] = [1330 - 300, 900 - 375];
-        box.innerHTML = `<div class="grow" style="position:absolute;inset:0">${svg(`<g transform="translate(${px + 75} ${py + 93})"><g class="tile"><path d="${F.jig(150, 187.5, { t: 1, r: 1, b: 1 }, { R: 18, N: 10.5, y: 48 })}" transform="translate(-75 -93)" fill="${F.APP.photo}" stroke="${k}" stroke-width="6"/></g></g>`)}</div>`
+        const [px, py] = F.spot("photo").map((v, i) => [1330, 900][i] + 1.5 * v); // where the scene before left it
+        box.innerHTML = `<div class="grow" style="position:absolute;inset:0">${svg(`<g transform="translate(${px} ${py})"><g class="tile"><path d="${F.round4(-49, -52, 99, 105, 9)}" fill="${F.APP.photo}"/></g></g>`)}</div>`
           + `<div class="page photos" style="position:absolute;inset:0">${svg(floor(F.APP.photo))}${say("every", ["Every app", "is a room"], 110, 400, "font-size:208px")}${head("photo", "Photos")}${laptop("l1", "web-photos.webp", 850, 320, 900)}${phone("p1", "ios-photos.webp", 1500, 330, 330)}`
           + face(0, 110, () => Film.put(-66, 190, 0.7, () => F.owen()), F.lb, "Owen") + face(1, 330, () => Film.put(-66, 190, 0.7, () => F.mabel()), "#fff", "Mabel") + face(2, 550, () => Film.put(-66, 190, 0.7, () => F.tap()), F.m, "Tap") + `</div>`
           + page("files", F.APP.file, head("file", "Files") + laptop("l2", "web-files.webp", 860, 285, 960) + chip("k1", "In Finder", 110, 400) + chip("k2", "In File Explorer", 110, 520) + chip("k3", "Every version kept", 110, 640))
           + page("cal", F.APP.cal, say("n-three", ["Calendar", "Reminders", "Contacts"], 296, 130, "font-size:128px;line-height:1.36") + ["cal", "todo", "who"].map((a, i) => `<div class="three" style="position:absolute;left:110px;top:${140 + i * 174}px">${icon(a, 146)}</div>`).join("") + laptop("l3", "web-calendar.webp", 960, 330, 880) + phone("p3 android", "and-contacts.webp", 1010, 370, 290) + phone("p4", "ios-calendar.webp", 1540, 350, 320) + chip("k4", "In sync with your phone", 110, 780))
           + page("notes", F.APP.note, head("note", "Notes") + laptop("l4", "web-notes.webp", 800, 285, 960) + phone("p5", "ios-notes.webp", 1510, 350, 320) + chip("k5", "Together, live", 110, 420) + chip("k6", "Offline too", 110, 540));
         const tP = at("c1", "photos"), t2 = at("c2", "files") - 0.42, t3 = at("c3", "calendar") - 0.42, t4 = at("c4", "notes") - 0.42;
-        tl.fromTo($(".tile"), { scale: 1, svgOrigin: "0 0" }, { scale: 26, duration: 0.6, ease: "power3.in" }, 0.02).to($(".tile path"), { fill: SKY, duration: 0.34, ease: "power1.in" }, 0.26).fromTo($(".photos .floor"), { y: 190 }, { y: 0, duration: 0.45, ease: "power4.out" }, 0.56);
+        tl.fromTo($(".tile"), { scale: 1, svgOrigin: "0 0" }, { scale: 46, duration: 0.6, ease: "power3.in" }, 0.02).to($(".tile path"), { fill: SKY, duration: 0.34, ease: "power1.in" }, 0.26).fromTo($(".photos .floor"), { y: 190 }, { y: 0, duration: 0.45, ease: "power4.out" }, 0.56);
         tip(".every", at("c1", "every") + 0.02, tP - 0.4);
         pop(".logo-photo", tP - 0.1); tip(".n-photo", tP);
         lands(".l1", at("c1", "backs") - 0.1, { y: 900 }); lands(".p1", at("c1", "phone") - 0.2, { y: 900, rotation: 8 }); pop(".face", at("c1", "faces") - 0.1, { stagger: 0.16 });
-        // a piece slides in from the right, clicks, and the page before gives a little
+        // a page slides in from the right, and the one before gives a little
         const click = (cls, before, t) => { gsap.set($(cls), { x: 2150 }); tl.fromTo($(cls), { x: 2150 }, { x: 0, duration: 0.5, ease: "power3.in" }, t - 0.08).to($(cls), { keyframes: [{ x: 26, duration: 0.09, ease: "power2.out" }, { x: 0, duration: 0.12, ease: "power2.in" }] }, t + 0.42).to($(before), { x: -60, duration: 0.12, ease: "power2.out" }, t + 0.4).set($(before), { opacity: 0 }, t + 0.7); };
         click(".files", ".photos", t2); tip(".n-file", at("c2", "files")); lands(".l2", at("c2", "files") + 0.15, { y: 900 });
         pop(".k1", at("c2", "finder") - 0.1); pop(".k2", at("c2", "explorer") - 0.35); pop(".k3", at("c2", "version") - 0.1);

@@ -84,6 +84,7 @@ import app.ownwing.core.t
 import app.ownwing.ui.AppMark
 import app.ownwing.ui.ConfirmDialog
 import app.ownwing.ui.DropdownMenu
+import app.ownwing.ui.Bird
 import app.ownwing.ui.EmptyState
 import app.ownwing.ui.LoadingState
 import app.ownwing.ui.LocalAccountHost
@@ -230,6 +231,7 @@ fun NotificationsContent(ui: NotificationsUi, act: NotificationsActions, onBack:
             if (ui.isEmpty && !ui.loading && ui.error == null) Column(Modifier.fillMaxSize()) {
                 if (ui.banner) Box(Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp)) { AlertsBanner(act.turnOn, act.notNow) }
                 EmptyState(
+                    Bird.Quiet,
                     t("android.notifications.empty", "No notifications"),
                     t("android.notifications.empty_text", "When your apps have something to tell you, it shows up here."),
                     Modifier.weight(1f),

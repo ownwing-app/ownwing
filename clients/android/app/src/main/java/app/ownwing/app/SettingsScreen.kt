@@ -38,6 +38,7 @@ import app.ownwing.core.ModuleID
 import app.ownwing.core.t
 import app.ownwing.ui.AppMark
 import app.ownwing.ui.Avatar
+import app.ownwing.ui.Bird
 import app.ownwing.ui.EmptyState
 import app.ownwing.ui.ErrorBanner
 import app.ownwing.ui.LoadingState
@@ -105,7 +106,7 @@ fun SettingsScreen(app: AppModel, nav: Nav, page: SettingsPage) {
             RoomRow {
                 Box(Modifier.width(380.dp).fillMaxHeight()) { SettingsPane(app, nav, SettingsPage.Main, onBack = nav.home, go = replace) }
                 RoomPane(Modifier.weight(1f).padding(horizontal = 12.dp)) {
-                    if (page == SettingsPage.Main) EmptyState(t("android.settings.title", "Settings"), modifier = Modifier.fillMaxSize())
+                    if (page == SettingsPage.Main) EmptyState(Bird.PickOne, t("android.settings.title", "Settings"), modifier = Modifier.fillMaxSize())
                     else SettingsPane(app, nav, page, onBack = if (below != null && below != SettingsPage.Main) nav.pop else null)
                 }
             }

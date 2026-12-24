@@ -204,7 +204,7 @@ struct ReminderListScreen: View {
         GroupedList {
             if let e = model.reminders(source).error { ErrorBanner(e) { Task { await model.load(source) } } }
             if finished {
-                MessageView(.owenCheer, title: t("ios.reminders.done.title", "That’s today done"),
+                MessageView(.todayDone, title: t("ios.reminders.done.title", "That’s today done"),
                             message: t("ios.reminders.done.text", "{done} of {total}. Nothing left until tomorrow.", ["done": total, "total": total]),
                             action: (t("ios.reminders.done.tomorrow", "See tomorrow"), { model.path = []; model.place = .smart(.scheduled) }))
                     .listRowSeparator(.hidden)
@@ -235,7 +235,7 @@ struct ReminderListScreen: View {
                 }
             }
             if rows.isEmpty && !model.reminders(source).isLoading && !canAdd {
-                MessageView(.owen, title: t("ios.reminders.empty", "No reminders")).listRowInsets(.sheet).listRowSeparator(.hidden)
+                MessageView(source == .smart(.completed) ? .nothingTicked : .allSorted, title: t("ios.reminders.empty", "No reminders")).listRowInsets(.sheet).listRowSeparator(.hidden)
             }
         }
         .onChange(of: model.asksNew) { if canAdd { adding = true } }

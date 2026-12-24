@@ -61,6 +61,7 @@ import app.ownwing.files.FilesCrumb
 import app.ownwing.files.FilesFormat
 import app.ownwing.files.FilesNode
 import app.ownwing.files.FilesSpace
+import app.ownwing.ui.Bird
 import app.ownwing.ui.EmptyState
 import app.ownwing.ui.Meter
 import app.ownwing.ui.OwnWingNavigationBar
@@ -224,7 +225,7 @@ fun FilesApp(app: AppModel, nav: Nav) {
             }
             if (sideBySide) RoomPane(Modifier.weight(1f).padding(start = 12.dp)) {
                 val v = viewer
-                if (v == null) EmptyState(t("android.files.title", "Files"), modifier = Modifier.fillMaxSize())
+                if (v == null) EmptyState(Bird.PickOne, t("android.files.title", "Files"), modifier = Modifier.fillMaxSize())
                 else key(v) { ViewerScreen(ctl, v.items, v.index, v.space, v.role, pane = true) { closeViewer() } }
             }
         }

@@ -347,10 +347,10 @@ true, for example `notes=Notes:ro,pomodoro=Pomodoro`. `ext add` and `ext remove`
 Every OwnWing app has a logo in the same language, drawn on a 120 × 120 grid (the whole style, with every
 app's colour, is the `ownwing-icons` skill, `.claude/skills/ownwing-icons/SKILL.md`):
 
-- a tile of **your own bright colour**, flat, corners `rx="28"`, with an ink line (`#14183D`, 4.6). The colours kept
+- a tile of **your own bright colour**, flat, corners `rx="30"`, no line around it. The colours kept
   free for new apps are lime `#A3D43B`, clay `#D9A066`, orchid `#D986EA`, food `#FF9A3D` and steel `#8FA9CC`. Ink has to
   read on it: your logo's tile and main button take it, and a pale tone of it is the wall behind your app's screens;
-- **one symbol** in the same ink line, about 72 units wide in the middle, at least 20 from every edge;
+- **one symbol** in flat shapes with no outline, about 72 units wide in the middle, at least 20 from every edge;
 - white first, **one part gold** (`#FFC83D`), the thing that matters. No gradient, shadow or letters.
 
 You draw only the symbol, in `.agents/brand/mark.mjs`; `node docs/brand/system/assets.mjs <your folder>` writes `icon.svg`
@@ -359,10 +359,9 @@ and any other size you name in it (a favicon, a home-screen icon):
 ```js
 export default {
   color: '#A3D43B',
-  // F.p a filled path, F.o a circle, F.l a line; F.w white, F.y gold, F.k ink; 0, 0 is the middle of the tile
-  symbol: F => F.p('M-26 -36H26Q32 -36 32 -30V30Q32 36 26 36H-26Q-32 36 -32 30V-30Q-32 -36 -26 -36Z', F.w, 4.6)
-    + F.o(-17, -17, 6, F.y, 4.6) + F.l('M-3 -17H18', F.k, 4.6)
-    + F.l('M-19 2H18M-19 19H8', F.k, 4.6),
+  // F.p a filled path, F.o a circle, F.l a line; F.w white, F.y gold, F.b and F.lb blue, F.k2 the dark blue of small lines; 0, 0 is the middle of the tile
+  symbol: F => F.p('M-22 -36H8L26 -18V30Q26 36 20 36H-22Q-28 36 -28 30V-30Q-28 -36 -22 -36Z', F.w, 4.6)
+    + F.o(-13, -15, 6.5, F.y) + F.l('M-14 4H13M-14 20H5', F.k2, 5),
   icons: { 'public/favicon.ico': 'ico', 'public/apple-touch-icon.png': ['bleed', 180] },
 };
 ```

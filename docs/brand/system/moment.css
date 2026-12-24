@@ -1,6 +1,6 @@
 /* a bird stands on the floor, the words are under it */
 .ow-moment { --floor: light-dark(#3667F6, #323B78); min-height: 100dvh; display: grid; grid-template-rows: minmax(210px, 46dvh) 1fr; background: var(--floor); color: #FFFFFF; font: 400 17px/1.45 var(--font); text-align: center; }
-.ow-sky { position: relative; display: grid; place-items: end center; background: var(--ground); }
+.ow-sky { position: relative; display: grid; place-items: end center; background: light-dark(#DCE6FF, #24306B); }
 .ow-sky > img, .ow-sky > svg { display: block; width: auto; height: min(34dvh, 250px); margin-bottom: -17px; }
 .ow-logo { position: absolute; top: max(22px, env(safe-area-inset-top)); inset-inline-start: 24px; display: block; }
 .ow-logo svg, .ow-logo img { display: block; width: 52px; height: 52px; }

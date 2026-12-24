@@ -375,7 +375,7 @@ struct BackupIssuesScreen: View {
         }
         GroupedList {
             if backup.issues.isEmpty {
-                PhotosEmpty(text: t("ios.photos.nothing_needs_a_look_every", "Nothing needs a look. Every photo went through or is on its way."), bird: .owenCheer)
+                PhotosEmpty(bird: .allSorted, text: t("ios.photos.nothing_needs_a_look_every", "Nothing needs a look. Every photo went through or is on its way."))
             } else {
                 Text(t("ios.photos.issues_intro", "{n, plural, one {# photo didn't go through. Tap Fix to choose what to do.} other {# photos didn't go through, grouped by what happened. Tap Fix on one, or fix a whole group below it.}}", ["n": backup.issues.count]))
                     .font(PhotosType.body).foregroundStyle(Brand.ink2)

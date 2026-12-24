@@ -73,7 +73,7 @@ final class Lock {
 struct LockView: View {
     let lock: Lock
     var body: some View {
-        Moment(.luna, title: t("ios.app.lock.locked", "OwnWing is locked"),
+        Moment(.locked, title: t("ios.app.lock.locked", "OwnWing is locked"),
                message: t("ios.app.lock.unlock_to_open", "Unlock with {biometry} to open your apps.", ["biometry": Biometry.current.name]),
                floor: 0.44, height: 230) {
             if let e = lock.error { Text(e).font(.footnote.weight(.semibold)).multilineTextAlignment(.center) }
@@ -321,8 +321,8 @@ private struct SignInScene: View {
         ZStack(alignment: .bottom) {
             VStack(spacing: 0) { Self.sky; Brand.paint.frame(height: 84) }
             ZStack(alignment: .bottom) {
-                DrawingView(.house, height: 241, alive: true).offset(x: 34)
-                DrawingView(.owenKey, height: 116, alive: true).offset(x: -110, y: 6)
+                DrawingView(.house, height: 222, alive: true).offset(x: 50)
+                DrawingView(.owenKey, height: 106, alive: true).offset(x: -98, y: 6)
             }
             .padding(.bottom, 43)
         }

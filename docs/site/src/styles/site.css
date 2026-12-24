@@ -3,7 +3,7 @@
    app's: painted, its title on the paint, its content on a sheet (.room below). */
 @import "./tokens.css";
 
-:root { --sky: var(--ground); --mist: var(--blue-soft); --out: var(--ease-out); --land: cubic-bezier(.34, 1.56, .64, 1); --gut: clamp(20px, 5vw, 72px); --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; accent-color: var(--blue); }
+:root { --sky: var(--blue-soft); --mist: var(--blue-soft); --out: var(--ease-out); --land: cubic-bezier(.34, 1.56, .64, 1); --gut: clamp(20px, 5vw, 72px); --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; accent-color: var(--blue); }
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--sky); color: var(--ink); font: 400 17px/1.6 var(--font); overflow-x: clip; }
@@ -32,10 +32,10 @@ code { font: 500 15px/1.5 var(--mono); overflow-wrap: anywhere; }
 .logo { display: flex; align-items: center; gap: 10px; font: 800 22px/1 var(--display); letter-spacing: -.02em; text-decoration: none; }
 
 /* buttons, and a command to copy */
-.btn, .cmd { font: 800 17px/1 var(--display); color: var(--ink); background: var(--surface); border: 3px solid var(--ink); border-radius: 99px; cursor: pointer; transition: transform .16s var(--out), background-color .16s; }
+.btn, .cmd { font: 800 17px/1 var(--display); color: var(--ink); background: var(--surface); border: 0; border-radius: 99px; cursor: pointer; transition: transform .16s var(--out), background-color .16s; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; text-decoration: none; }
 .btn.small { min-height: 44px; padding: 0 18px; } .btn.blue { background: var(--deep); color: #fff; }
-.cmd { display: inline-flex; align-items: center; min-height: 52px; max-width: 100%; padding: 0 6px 0 20px; gap: 18px; background: #14183D; color: #fff; border-color: #14183D; }
+.cmd { display: inline-flex; align-items: center; min-height: 52px; max-width: 100%; padding: 0 6px 0 20px; gap: 18px; background: #14183D; color: #fff; }
 .cmd span { font: 500 17px/1 var(--mono); white-space: nowrap; } .cmd b { flex: none; width: 80px; padding: 11px 0; border-radius: 99px; background: var(--gold); color: #14183D; text-align: center; }
 .cmd.big { min-height: 68px; padding: 0 10px 0 26px; } .cmd.big span { font-size: clamp(17px, 2vw, 22px); } .cmd.big b { padding: 15px 0; width: 92px; }
 .btn:active, .cmd:active { transform: scale(.97); }
@@ -60,7 +60,7 @@ img.bird { position: absolute; right: 24px; bottom: -3px; width: clamp(130px, 15
 .sheet { position: relative; flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: clamp(24px, 4vw, 56px); padding-bottom: clamp(72px, 9vw, 120px); background: var(--surface); color: var(--ink); border-radius: var(--r-sheet) var(--r-sheet) 0 0; }
 .sheet h2 { font-size: clamp(26px, 2.6vw, 34px); }
 .sheet .cmd { min-height: 48px; padding-left: 18px; justify-content: space-between; } .sheet .cmd span { font-size: 15px; overflow-x: auto; scrollbar-width: none; line-height: 1.6; } .sheet .cmd b { padding: 9px 0; width: 74px; font-size: 15px; }
-:root[data-theme="dark"] .sheet .cmd { border-color: var(--line-strong); background: var(--ground); }
+:root[data-theme="dark"] .sheet .cmd { background: var(--ground); }
 .sheet :not(pre) > code { padding: 2px 7px; border-radius: 6px; background: var(--well); font-size: .88em; }
 
 @media (max-width: 900px) {

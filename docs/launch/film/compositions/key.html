@@ -2,34 +2,35 @@
   <div data-composition-id="key" data-width="1920" data-height="1080">
     <div class="part"></div>
     <script>
-      // 2. The key falls into the dark and brings the light; the house rises and its rooms click in
+      // 2. The key falls into the dark and brings the light; the house rises, Owen takes the key and the windows light
       Film.part("key", ({ box, tl, $, at, tip, lands, leaves, nod, blink, F }) => {
-        const { svg, put, g, say } = Film, FLOOR = 900, H = [1330, FLOOR, 1.5];
-        const loads = F.ROOMS.map(([a, c, r]) => { const [x, y] = F.spot(c, r); return `<g transform="translate(${H[0] + H[2] * (x + 50)} ${H[1] + H[2] * (y + 62)})">${g("room", F.size(H[2], () => F.at(-50, -62, F.room(a, c, r))))}</g>`; }).join("");
+        const { svg, put, g, say } = Film, FLOOR = 900, H = [1330, FLOOR, 1.5], Z = 0.72, OX = 776; // Owen's place: his key ends before the door
+        const loads = F.ROOMS.map((q) => { const [x, y] = F.spot(q); return `<g transform="translate(${H[0] + H[2] * x} ${H[1] + H[2] * y})">${g("room", F.size(H[2], () => F.room(q)))}</g>`; }).join("");
         box.innerHTML = `<div class="light" style="position:absolute;inset:0"><div class="ground" style="background:var(--sky)"></div>${svg(`<rect y="${FLOOR}" width="1920" height="${1080 - FLOOR}" fill="var(--blue)"/>` + g("drift", put(1010, 200, 0.9, () => F.cloud(0, 0))) + g("drift", put(1740, 210, 0.8, () => F.cloud(0, 0))))}</div>`
           + svg(`<clipPath id="above"><rect width="1920" height="${FLOOR}"/></clipPath><g clip-path="url(#above)">${put(...H, () => g("home", F.house({ lit: false })))}</g>` + loads
-            + put(H[0], FLOOR - 434 * H[2] + 6, 0.52, () => g("luna", F.luna()))
-            + `<g transform="translate(960 ${FLOOR})">${g("key", F.size(2.7, () => F.at(-160, 0, F.key())))}</g>`
-            + put(750, FLOOR, 0.72, () => g("perched", F.sit())))
+            + put(H[0] + F.LEDGE[0] * H[2], FLOOR + F.LEDGE[1] * H[2] + 5, 0.5, () => g("luna", F.luna()), -1)
+            + `<g transform="translate(960 ${FLOOR})">${g("bigkey", F.size(2.7, () => F.at(-160, 0, F.key())))}</g>`
+            + put(OX, FLOOR, Z, () => g("waits", F.owen()) + g("holds", F.owen({ hold: 1 }))))
           + say("t1", ["A house", "of your own"], 110, 100) + `<img class="logo" src="assets/brand/ownwing-logo.svg" alt="" style="position:absolute;left:104px;top:120px;width:760px">` + say("t2", ["Your agentic", "private cloud"], 110, 350, "font-size:92px");
         const tKey = at("b1", "key"), tHouse = at("b1", "house"), tOwn = at("b2", "ownwing"), tHome = at("b2", "home");
-        gsap.set($(".key,.room"), { svgOrigin: "0 0" });
-        tl.fromTo($(".key"), { y: -1250, rotation: -34 }, { y: 0, rotation: 0, duration: 0.5, ease: "power3.in" }, tKey - 0.42)
-          .to($(".key"), { keyframes: [{ y: -90, rotation: 5, duration: 0.16, ease: "power2.out" }, { y: 0, rotation: 0, duration: 0.15, ease: "power2.in" }] }, tKey + 0.08);
+        gsap.set($(".bigkey,.room"), { svgOrigin: "0 0" });
+        tl.fromTo($(".bigkey"), { y: -1250, rotation: -34 }, { y: 0, rotation: 0, duration: 0.5, ease: "power3.in" }, tKey - 0.42)
+          .to($(".bigkey"), { keyframes: [{ y: -90, rotation: 5, duration: 0.16, ease: "power2.out" }, { y: 0, rotation: 0, duration: 0.15, ease: "power2.in" }] }, tKey + 0.08);
         tl.fromTo($(".light"), { clipPath: `circle(0px at 960px ${FLOOR}px)` }, { clipPath: `circle(1500px at 960px ${FLOOR}px)`, duration: 0.6, ease: "power2.inOut" }, tKey + 0.02);
         tl.fromTo($(".drift"), { x: -40 }, { x: 60, duration: 9, ease: "none" }, 0);
-        // the house comes up out of the ground; the key hops over to where Owen will sit on it
-        tl.to($(".key"), { x: -233, scale: 0.72 / 2.7, duration: 0.7, ease: "power3.inOut" }, tHouse - 0.35);
+        // the house comes up out of the ground; Owen lands beside it and the key hops into his beak
+        const tHeld = tHouse + 0.45;
+        gsap.set($(".holds"), { opacity: 0 }); lands(".waits", tHouse - 0.4, { x: -900 / Z, y: -500 / Z }, { duration: 0.75, ease: "power3.out" });
+        tl.to($(".bigkey"), { x: OX - 960 + 226.500, y: -161, rotation: -8, scale: (0.8 * Z) / 2.7, duration: 0.7, ease: "power3.inOut" }, tHeld - 0.7).set($(".bigkey,.waits"), { opacity: 0 }, tHeld).set($(".holds"), { opacity: 1 }, tHeld);
         tl.fromTo($(".home"), { y: 480 }, { y: 0, duration: Film.LAND, ease: Film.land }, tHouse - 0.1);
         tip(".t1", tHouse - 0.05, tOwn - 0.55);
         gsap.set($(".room"), { opacity: 0 });
         $(".room").forEach((e, i) => { const t = tOwn - 0.35 + i * 0.12; tl.set(e, { opacity: 1 }, t).fromTo(e, { x: [-700, -520, 420, 640, -640, 700][i], y: [-420, -640, -700, -380, 120, 160][i], rotation: [-60, 40, -30, 60, 45, -45][i] }, { x: 0, y: 0, rotation: 0, duration: 0.42, ease: "power3.in" }, t).fromTo(e, { scale: 1 }, { scale: 1.08, duration: 0.08, repeat: 1, yoyo: true, immediateRender: false }, t + 0.42); });
         lands(".logo", tOwn - 0.05, { y: -420 });
         tip(".t2", at("b2", "agentic") - 0.2, null);
-        gsap.set($(".perched"), { opacity: 0 }); tl.set($(".perched"), { opacity: 1 }, tOwn + 0.55).set($(".key"), { opacity: 0 }, tOwn + 0.55).fromTo($(".perched"), { y: -34 }, { y: 0, duration: 0.5, ease: Film.land, immediateRender: false }, tOwn + 0.55);
         tl.fromTo($(".home .door"), { scaleX: 1, svgOrigin: "0 0" }, { scaleX: 0.32, duration: 0.6, ease: "power3.inOut" }, tHome - 0.2);
         lands(".luna", at("b2", "running"), { y: -760, x: 420 }, { duration: 0.8, ease: "power3.out" });
-        nod(".perched", tOwn + 1.3, 8); blink(".perched", [tOwn + 2.2, tOwn + 4]); blink(".luna", [tHome + 0.6]);
+        nod(".holds", tOwn + 0.2, 8); blink(".holds", [tOwn + 1.2, tOwn + 3]); blink(".luna", [tHome + 0.6]);
       });
     </script>
   </div>

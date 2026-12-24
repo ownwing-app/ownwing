@@ -61,7 +61,7 @@ struct ContactsHome: View {
                     letterSection(s).id(s.letter)
                 }
                 if sections.isEmpty && !model.contacts.isLoading {
-                    MessageView(model.query.isEmpty ? .owen : .owenThink,
+                    MessageView(model.query.isEmpty ? .noContacts : .nothingFound,
                                 title: model.query.isEmpty ? t("ios.contacts.empty", "No contacts") : t("ios.contacts.search.none", "No contacts match “{q}”.", ["q": model.query]),
                                 message: model.query.isEmpty ? t("ios.contacts.empty_note", "Add one with +, or import a file from the menu.") : nil)
                         .listRowInsets(.sheet).listRowSeparator(.hidden)

@@ -180,7 +180,7 @@ export function PasskeyDetail({ me, id }: PaneProps & { id: string }) {
   const p = data?.passkeys.find((x) => x.id === id);
   useTitle(p ? passkeyTitle(p) : t("passkey.one", "Passkey"));
   if (!data) return <NavBar back={security()} title={<Spinner />} />;
-  if (!p) return (<><NavBar back={security()} title={t("passkey.one", "Passkey")} /><EmptyState bird="owen-think" title={t("passkey.gone", "This passkey is gone.")} /></>);
+  if (!p) return (<><NavBar back={security()} title={t("passkey.one", "Passkey")} /><EmptyState bird="gone" title={t("passkey.gone", "This passkey is gone.")} /></>);
   async function remove() {
     if (!(await confirm({ title: t("passkey.remove.title", "Remove this passkey?"), message: t("passkey.remove.message", "{unlock} won't sign you in to OwnWing with it any more.", { unlock: kindUnlock(p!.device) }), confirm: t("ui.remove", "Remove"), destructive: true }))) return;
     const r = await call<{ signedOut?: boolean }>("DELETE", "/api/passkeys", { id });
@@ -304,7 +304,7 @@ export function DeviceDetail({ me, id }: PaneProps & { id: string }) {
   const d = data ? signedIn(data.devices, data.browsers ?? [], data.current ?? null).find((x) => x.id === id) : undefined;
   useTitle(d?.title ?? t("device.one", "Device"));
   if (!data) return <NavBar back={back} title={<Spinner />} />;
-  if (!d) return (<><NavBar back={back} title={t("device.one", "Device")} /><EmptyState bird="owen-think" title={t("device.gone", "It isn't signed in any more.")} /></>);
+  if (!d) return (<><NavBar back={back} title={t("device.one", "Device")} /><EmptyState bird="gone" title={t("device.gone", "It isn't signed in any more.")} /></>);
   async function out() {
     const ok = await confirm({
       title: d!.current ? t("device.signout.this.title", "Sign out of this browser?") : t("device.signout.title", "Sign out {title}?", { title: d!.title }),

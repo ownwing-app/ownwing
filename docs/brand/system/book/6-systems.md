@@ -11,7 +11,7 @@ Same rooms, same words, same order, same colours. Each system keeps its own cont
 | Main action | Capsule at the top of the sidebar | Round button beside the bar | Extended or square floating button |
 | Lists | Rows with hairlines on the sheet | Rows with inset hairlines | Segmented tiles, 2 dp apart |
 | Switches, menus, sheets | Ours, from this system | The system's, tinted | Material 3 Expressive, tinted |
-| Outline on controls | 2 px ink on main buttons | None | None |
+| Outline on controls | None | None | None |
 | App logo | Tile with a line | Tile with a line, full bleed on the home screen | Tile with a line, adaptive icon on the home screen |
 
 ## What must match

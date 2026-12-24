@@ -3,6 +3,26 @@ import OwnWingCore
 import OwnWingUI
 import PhotosCore
 
+extension TimelineQuery {
+    /// What the page says when it has no photos.
+    var emptyBird: Drawing {
+        switch self {
+        case .favorites: .noHeart
+        case .videos, .live: .noVideos
+        case .trash: .trashEmpty
+        case .pets: .noPets
+        case .private: .locked
+        case .archive, .folder: .folderEmpty
+        case .person: .noFaces
+        case .album, .sharedAlbum: .noAlbums
+        case .similar: .nothingFound
+        case .range: .noMemories
+        case .missing: .allSorted
+        case .library, .space, .bbox: .noPhotos
+        }
+    }
+}
+
 /// Any list of photos (the web's PhotoList): a head, the count and the view switcher, the grid,
 /// selection with its action bar, and the viewer. Library, collections, people, albums, folders,
 /// memories and search results are all this.
@@ -52,7 +72,7 @@ struct PhotoListScreen<Head: View>: View {
                 if let list = items.value {
                     if showViewBar && !flat { ViewBar(count: list.count, view: gridView) }
                     if list.isEmpty {
-                        PhotosEmpty(text: emptyText)
+                        PhotosEmpty(bird: fileAs ? .allSorted : query.emptyBird, text: emptyText)
                     } else {
                         PhotoGrid(items: list, view: gridView, dayLabels: model.dayLabels, selection: $selection, selecting: readonly ? .constant(false) : $selecting, zoom: zoom,
                                   onLayout: { gridLayout = $0 }) { i in

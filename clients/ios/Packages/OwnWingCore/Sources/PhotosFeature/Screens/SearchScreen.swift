@@ -117,7 +117,7 @@ struct SearchScreen: View {
         .padding(.horizontal, Metrics.gutter)
         if let items = result.value?.items {
             if items.isEmpty {
-                PhotosEmpty(text: t("ios.photos.nothing_matches_yet_try_other", "Nothing matches yet. Try other words, or another language."), bird: .owenThink)
+                PhotosEmpty(bird: .nothingFound, text: t("ios.photos.nothing_matches_yet_try_other", "Nothing matches yet. Try other words, or another language."))
             } else {
                 PhotoGrid(items: items, view: Binding(get: { byDate ? .gridM : .flat }, set: { _ in }), dayLabels: model.dayLabels, selection: $selection, selecting: $selecting, zoom: zoom) { i in
                     viewerHost.open(items, i, zoom: zoom)

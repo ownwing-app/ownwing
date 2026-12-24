@@ -94,7 +94,7 @@ struct FolderScreen: View {
         let readonly = listing?.folder.readonly ?? false
         Group {
             if listing == nil, let e = state.error {
-                Moment(.owenSleep, title: t("ios.files.folder.missing", "This folder isn't here"), message: e.localizedDescription, floor: 0.52, height: 200) {
+                Moment(.gone, title: t("ios.files.folder.missing", "This folder isn't here"), message: e.localizedDescription, floor: 0.52, height: 200) {
                     Button(t("ios.files.try_again", "Try again")) { Task { await model.load(id) } }.buttonStyle(.room(.ink))
                 }
             } else if listing == nil {
@@ -217,7 +217,7 @@ struct FolderScreen: View {
 
     func empty(readonly: Bool) -> some View {
         VStack(spacing: 14) {
-            MessageView(.owen, title: id == 1 ? t("ios.files.empty.drive", "Your drive is empty") : t("ios.files.empty.folder", "This folder is empty"),
+            MessageView(.folderEmpty, title: id == 1 ? t("ios.files.empty.drive", "Your drive is empty") : t("ios.files.empty.folder", "This folder is empty"),
                         message: readonly ? t("ios.files.empty.app", "Its app puts files here.") : t("ios.files.empty.hint", "Add pictures from Photos, files from Files, or a folder."))
             if !readonly {
                 HStack(spacing: 10) {
@@ -279,7 +279,7 @@ struct NodeListScreen: View {
         let items = kind == .starred ? (FilesSort(rawValue: sortRaw) ?? .name).sorted(state.value ?? [], descending: desc) : (state.value ?? [])
         Group {
             if state.value == nil, let e = state.error {
-                Moment(.owenSleep, title: t("ios.files.list.failed", "Couldn't load {title}", ["title": title]), message: e.localizedDescription, floor: 0.52, height: 200) {
+                Moment(.offline, title: t("ios.files.list.failed", "Couldn't load {title}", ["title": title]), message: e.localizedDescription, floor: 0.52, height: 200) {
                     Button(t("ios.files.try_again", "Try again")) { Task { await load() } }.buttonStyle(.room(.ink))
                 }
             } else if state.value == nil {
@@ -303,7 +303,7 @@ struct NodeListScreen: View {
                         if let note { Text(note).textCase(nil).font(.subheadline).foregroundStyle(Palette.label2).listRowInsets(.sheet).padding(.bottom, 4) }
                     }
                     if items.isEmpty {
-                        MessageView(.owen, title: emptyText).listRowInsets(.sheet).listRowSeparator(.hidden)
+                        MessageView(emptyBird, title: emptyText).listRowInsets(.sheet).listRowSeparator(.hidden)
                     }
                 }
                 .refreshable { await load() }
@@ -339,6 +339,14 @@ struct NodeListScreen: View {
         case .recent: t("ios.files.note.recent", "What you added, changed or opened lately.")
         case .starred: nil
         case .trash: t("ios.files.note.trash", "Items are deleted for good {n, plural, one {# day} other {# days}} after they were trashed. Until then, Restore puts them back.", ["n": model.me.value?.trashDays ?? 30])
+        }
+    }
+
+    var emptyBird: Drawing {
+        switch kind {
+        case .recent: .nothingRecent
+        case .starred: .noStar
+        case .trash: .trashEmpty
         }
     }
 

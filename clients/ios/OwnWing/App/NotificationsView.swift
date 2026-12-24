@@ -84,10 +84,10 @@ struct NotificationsScreen: View {
     @ViewBuilder var nothing: some View {
         Group {
             if let failed {
-                MessageView(.owenSleep, title: t("ios.notifications.failed", "Couldn't load your notifications"), message: failed,
+                MessageView(.offline, title: t("ios.notifications.failed", "Couldn't load your notifications"), message: failed,
                             action: (t("ios.notifications.try_again", "Try again"), { Task { await load() } }))
             } else {
-                MessageView(.owen, title: t("ios.notifications.empty", "No notifications"),
+                MessageView(.quiet, title: t("ios.notifications.empty", "No notifications"),
                             message: t("ios.notifications.empty_message", "When your apps have something to tell you, it shows up here."))
             }
         }

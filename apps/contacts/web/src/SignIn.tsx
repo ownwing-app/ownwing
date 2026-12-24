@@ -5,7 +5,7 @@ import { signIn, stayHere } from "./api";
 import { appName } from "./shell";
 import { t } from "./i18n";
 
-function Moment({ bird, children }: { bird: "owen" | "owen-sleep"; children: ReactNode }) {
+function Moment({ bird, children }: { bird: string; children: ReactNode }) {
   return (
     <main className="ow-moment">
       <div className="ow-sky">
@@ -22,7 +22,7 @@ function Moment({ bird, children }: { bird: "owen" | "owen-sleep"; children: Rea
 /** Signed out (after Sign out, or a cancelled trip): the button, never an automatic bounce. */
 export function Login() {
   return (
-    <Moment bird="owen">
+    <Moment bird="owen-key">
       <h1 className="ow-title">{t("contacts.signin.title", "Sign in to {app}", { app: appName })}</h1>
       <p className="ow-text">{t("contacts.signin.intro", "Your people on your own server, shared with your family, synced with your phone, on OwnWing.")}</p>
       <button type="button" className="ow-btn" onClick={signIn}>
@@ -35,7 +35,7 @@ export function Login() {
 /** Off to OwnWing (signIn() already left); after 3 s, a way back to the button. */
 export function Leaving({ onCancel }: { onCancel: () => void }) {
   return (
-    <Moment bird="owen">
+    <Moment bird="owen-key">
       <p className="ow-wait" role="status">
         <span className="ow-spin" aria-hidden />
         {t("contacts.signin.leaving", "Taking you to OwnWing to sign in…")}
@@ -57,7 +57,7 @@ export function Leaving({ onCancel }: { onCancel: () => void }) {
 /** The app couldn't say who you are (the server, the network). */
 export function CantOpen({ error }: { error: string }) {
   return (
-    <Moment bird="owen-sleep">
+    <Moment bird="broken">
       <h1 className="ow-title">{t("contacts.signin.cant_open", "{app} couldn''t open", { app: appName })}</h1>
       <p className="ow-text" role="alert">
         {error}

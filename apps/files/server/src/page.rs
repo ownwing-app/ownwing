@@ -33,12 +33,13 @@ pub enum Symbol {
 }
 
 impl Symbol {
-    /// Owen asleep when nothing answers, Owen thinking when it took too long, Luna at a locked door.
+    /// What each page says, as its scene: Tap mending it, the plug out of the wall, the sand run through, Luna at the gate.
     fn bird(self) -> &'static str {
         match self {
-            Symbol::Failed | Symbol::Offline => include_str!("moment/owen-sleep.svg"),
-            Symbol::Expired => include_str!("moment/owen-think.svg"),
-            Symbol::Locked => include_str!("moment/luna.svg"),
+            Symbol::Failed => include_str!("moment/broken.svg"),
+            Symbol::Offline => include_str!("moment/offline.svg"),
+            Symbol::Expired => include_str!("moment/not-ready.svg"),
+            Symbol::Locked => include_str!("moment/not-yours.svg"),
         }
     }
 }

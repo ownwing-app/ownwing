@@ -156,8 +156,8 @@ struct FreeUpSheet: View {
 
     var bird: Drawing {
         switch freeUp.phase {
-        case .finished: return .owenCheer
-        case .failed: return .owenSleep
+        case .finished: return .allTidy
+        case .failed: return .broken
         default: return .bill
         }
     }

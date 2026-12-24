@@ -97,7 +97,7 @@ export function ask<T extends string>(title: string, body: string, choices: Choi
 }
 
 /** Nothing here: a bird, a line, a way on. */
-export function Empty({ bird = "owen", title, text, children }: { bird?: "owen" | "owen-think" | "owen-sleep"; title: string; text?: string; children?: ReactNode }) {
+export function Empty({ bird, title, text, children }: { bird: string; title: string; text?: string; children?: ReactNode }) {
   return (
     <div className="empty">
       <div className="empty-art" aria-hidden>

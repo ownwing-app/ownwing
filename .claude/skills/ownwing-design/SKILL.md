@@ -1,6 +1,6 @@
 ---
 name: ownwing-design
-description: "Applies OwnWing's brand to a screen on the web, iPhone and Android: one house, every app a room with walls in its own pale colour and the content on a plain sheet, ink-line drawings, the flock on quiet pages, Gabarito titles, the shared tokens and stylesheet, the app shell every web app shares (top row, collapsible sidebar, search, bell, avatar menu, phone header and tab bar), settings screens kept the same on each system, Home with its app library, sign-in, waiting and error pages. Use when designing or restyling any OwnWing screen or page, changing an app's top row, sidebar, search field, avatar or account menu, building a settings screen, styling sign-in, consent, setup or account pages, an app's sign-in or error page, Home and its search, the notifications, or when a page looks off-brand. Icons and logos: ownwing-icons."
+description: "Applies OwnWing's brand to a screen on the web, iPhone and Android: one house, every app a room with walls in its own pale colour and the content on a plain sheet, flat drawings with no outlines, the flock on quiet pages, Gabarito titles, the shared tokens and stylesheet, the app shell every web app shares (top row, collapsible sidebar, search, bell, avatar menu, phone header and tab bar), settings screens kept the same on each system, Home with its app library, sign-in, waiting and error pages. Use when designing or restyling any OwnWing screen or page, changing an app's top row, sidebar, search field, avatar or account menu, building a settings screen, styling sign-in, consent, setup or account pages, an app's sign-in or error page, Home and its search, the notifications, or when a page looks off-brand. Icons and logos: ownwing-icons."
 ---
 
 # OwnWing design
@@ -8,8 +8,8 @@ description: "Applies OwnWing's brand to a screen on the web, iPhone and Android
 **The brand book is `docs/brand/system/book/`** (start at its `README.md`: the idea, the seven principles,
 the quick rules; then voice, logo, colour, flock, room, systems, adding). It wins over anything here. In one
 breath: your cloud is a house of your own; every app is a room whose walls are its pale colour, its logo and buttons the full one; the content lies
-on a plain sheet; things are drawn in an ink line, rooms are flat colour; one bird stands on the quiet
-pages; the logo stands free; only the house is a puzzle.
+on a plain sheet; everything is flat colour and nothing has an outline (no dark border on a button, card, window or drawing); one bird stands on the quiet
+pages; the logo, a flat blue bird that is a house, stands free; nothing is a puzzle.
 
 ## Where the look lives
 
@@ -67,7 +67,7 @@ Chromium; `CHROME=<path>` picks one). It rewrites every copy on every system.
 
 - No glass, gradient, glow, texture or water; no shadow but `--shadow-float` under what floats.
 - No logo in a box: only a phone's or a Mac's home-screen icon has the blue ground.
-- No puzzle piece inside an app: a count is a row of plain bars (`Steps`), an app's logo is a tile, and the sign-in's
-  house has straight rooms. The puzzle house belongs to the website and films.
+- No puzzle piece, anywhere: a count is a row of plain bars (`Steps`), an app's logo is a tile, and in the house an app
+  is a lit window (`flock.js` `house()`).
 - No second avatar, menu order, search field, button or empty state: the shared one.
 - No navigation in the top row; no settings page that is one long form.

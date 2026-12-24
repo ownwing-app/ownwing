@@ -74,7 +74,7 @@ fun SimilarScreen(model: PhotosModel, open: OpenViewer, back: () -> Unit) {
 
     PhotosScreen(t("android.photos.similar_photos", "Similar photos"), back) {
         if (data != null && groups.isEmpty()) {
-            EmptyState(t("android.photos.similar_photos", "Similar photos"), t("android.photos.no_near_duplicates", "No near-duplicates left. Bursts and retakes show up here as you take them."), Modifier.fillMaxSize(), Bird.Cheer)
+            EmptyState(Bird.NoDuplicates, t("android.photos.similar_photos", "Similar photos"), t("android.photos.no_near_duplicates", "No near-duplicates left. Bursts and retakes show up here as you take them."), Modifier.fillMaxSize())
             return@PhotosScreen
         }
         LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(14.dp), contentPadding = androidx.compose.foundation.layout.PaddingValues(top = 16.dp, bottom = 24.dp)) {

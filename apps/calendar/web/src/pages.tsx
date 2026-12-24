@@ -199,7 +199,7 @@ export function SearchPage() {
           </div>
         </div>
       ) : data.length === 0 ? (
-        <Empty bird="owen-think" title={t("calendar.search.none", "Nothing found")} text={t("calendar.search.none_text", "Try other words.")} />
+        <Empty bird="nothing-found" title={t("calendar.search.none", "Nothing found")} text={t("calendar.search.none_text", "Try other words.")} />
       ) : (
         <ul className="cells">
           {data.map((it) => (

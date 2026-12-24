@@ -460,7 +460,7 @@ export function ListView({ from, events, colorOf }: { from: Date; events: CalEve
     const list = events.filter((e) => onDay(e, day)).sort((a, b) => Number(b.allDay) - Number(a.allDay) || evStart(a).getTime() - evStart(b).getTime());
     if (list.length) days.push({ day, list });
   }
-  if (!days.length) return <Empty title={t("calendar.list.empty", "Nothing coming up")} text={t("calendar.list.empty_text", "No events in the next 60 days.")} />;
+  if (!days.length) return <Empty bird="free-day" title={t("calendar.list.empty", "Nothing coming up")} text={t("calendar.list.empty_text", "No events in the next 60 days.")} />;
   return (
     <div className="agenda">
       {days.map(({ day, list }) => (

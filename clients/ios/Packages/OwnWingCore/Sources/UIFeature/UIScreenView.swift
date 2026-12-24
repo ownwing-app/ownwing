@@ -159,11 +159,11 @@ struct UIScreenView: View {
             case .loading:
                 ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
             case .failed(let why):
-                Moment(.owenSleep, title: t("ios.ui.cant_open", "Couldn't open this"), message: why, height: 200) {
+                Moment(.broken, title: t("ios.ui.cant_open", "Couldn't open this"), message: why, height: 200) {
                     Button(t("ios.ui.try_again", "Try again")) { Task { await model.reload() } }.buttonStyle(.room(.ink))
                 }
             case .tooLarge:
-                Moment(.owenThink, title: t("ios.ui.screen_too_large", "This screen is too large"))
+                Moment(.broken, title: t("ios.ui.screen_too_large", "This screen is too large"))
             case .newer:
                 UIPlaceholder().padding()
             case .ready:

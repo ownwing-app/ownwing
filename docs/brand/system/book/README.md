@@ -6,7 +6,7 @@ OwnWing is your agentic private cloud: your photos, files, notes and plans live 
 
 Everything we draw comes from that one sentence:
 
-- **The house** is your cloud. It is a puzzle: every app is a piece, the roof is OwnWing, and one slot is always open for the app you add.
+- **The house** is your cloud. White walls, a blue roof, a gold door with a keyhole window above it. Every app is a lit window, and one is always still being fitted, for the app you add.
 - **The key** is your sign-in. One key opens every room, and nobody else holds a copy.
 - **The flock** are the helpers. They carry, build, guard and share. They never own your things.
 - **The wall** is the colour of a room. Every app's walls are a pale tone of its own colour, so you always know whose room you are in, and its logo stands out on them.
@@ -25,7 +25,7 @@ Everything we draw comes from that one sentence:
 
 1. **One house.** Every app looks like a room of the same house. Same frame, same words, same places for things.
 2. **One colour at a time.** A screen has ink, white, sky and one app colour. OwnWing itself is blue. Gold is only for keys, light, doors and the one thing that matters in a logo.
-3. **Things are drawn in line. Rooms are flat colour.** The logo, birds, houses, keys and pieces have an ink outline. The wall has none, and its edges are straight.
+3. **Everything is flat colour. Nothing has an outline.** Birds, houses, keys, logos, buttons, cards and windows are shapes, told apart by their colours, never by a dark line around them. A wall’s edges are straight.
 4. **Progress is plain.** Things you can count fill a row of bars: reminders done, rounds of a timer, a backup.
 5. **Content is calm.** Lists, forms and reading sit on a plain sheet. The colour stays around the content, never behind long text.
 6. **Drawn once.** A key, a cloud, a wing or an app's symbol has one master drawing. Place it, turn it, resize it. Never redraw it.

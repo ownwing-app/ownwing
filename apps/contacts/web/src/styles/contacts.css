@@ -96,7 +96,6 @@ textarea.field.notes { min-height: 96px; resize: vertical; line-height: 1.45; }
 .lists-home .ct-nav-row[data-active="true"] { background: none; color: inherit; }
 .lists-home .ct-nav-row + .ct-nav-row { border-top: 1px solid var(--line); }
 .lists-home .ct-nav-link { height: 56px; padding: 0; }
-.lists-home .ct-dot, .lists-home .ct-nav-row[data-active="true"] .ct-dot { border-color: var(--ink); }
 .lists-home .ct-nav-count { color: var(--ink-3); }
 .lists-home .ct-nav-more { width: 44px; height: 44px; color: var(--accent-text); opacity: 1; }
 .lists-home .ct-nav-empty { padding: 12px 0; color: var(--ink-3); }

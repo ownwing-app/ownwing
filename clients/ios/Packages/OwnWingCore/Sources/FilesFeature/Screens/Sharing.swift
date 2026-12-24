@@ -130,7 +130,7 @@ struct SharedFolderScreen: View {
                         .font(.subheadline).foregroundStyle(Palette.label2)
                 }
             } else if let e = listing.error {
-                MessageView(.owenThink, title: t("ios.files.shared.gone", "This isn't shared with you any more"), message: e.localizedDescription, action: (t("ios.files.try_again", "Try again"), { Task { await load() } }))
+                MessageView(.gone, title: t("ios.files.shared.gone", "This isn't shared with you any more"), message: e.localizedDescription, action: (t("ios.files.try_again", "Try again"), { Task { await load() } }))
                     .listRowInsets(.sheet).listRowSeparator(.hidden)
             } else {
                 ProgressView().frame(maxWidth: .infinity)

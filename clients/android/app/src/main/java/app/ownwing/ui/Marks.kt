@@ -99,14 +99,11 @@ fun MarkImage(bitmap: ImageBitmap, size: Dp) {
     Image(bitmap, null, contentScale = ContentScale.Fit, modifier = Modifier.size(size))
 }
 
-/** An app with no picture: the first letter of its [name] on a tile of its [color], with the line of every logo. */
+/** An app with no picture: the first letter of its [name] on a tile of its [color], flat like every logo. */
 @Composable
 fun MonogramMark(name: String, color: String?, size: Dp) {
-    // the drawings' own measures on their 120 units: the line 4.6 wide, half of it from the edge, corners of 28
-    val unit = size / 120
     Box(
-        Modifier.size(size).clip(RoundedCornerShape(unit * 30.3f)).background(RoomColors.of(ModuleSeed.of(color)).piece)
-            .border(unit * 4.6f, Brand.ink.day, RoundedCornerShape(unit * 30.3f)),
+        Modifier.size(size).clip(RoundedCornerShape(size / 4)).background(RoomColors.of(ModuleSeed.of(color)).piece),
         contentAlignment = Alignment.Center,
     ) { Letter(name, size * 0.5f) }
 }

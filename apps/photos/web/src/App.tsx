@@ -176,17 +176,17 @@ export function App() {
   else if (path === "/memories") page = <MemoriesPage />;
   else if (path.startsWith("/memories/")) {
     const sp = new URLSearchParams(loc.split("?")[1] ?? "");
-    page = <PhotoList query={`view=range&from=${sp.get("from")}&to=${sp.get("to")}`} head={<PageHead title={sp.get("title") ?? t("photos.memory.title", "Memory")} note={sp.get("note") ?? undefined} />} />;
+    page = <PhotoList query={`view=range&from=${sp.get("from")}&to=${sp.get("to")}`} emptyBird="no-memories" head={<PageHead title={sp.get("title") ?? t("photos.memory.title", "Memory")} note={sp.get("note") ?? undefined} />} />;
   }
-  else if (path === "/favorites") page = <PhotoList query="view=favorites" head={<PageHead title={t("photos.favorites.title", "Favorites")} />} emptyText={t("photos.favorites.empty", "Tap the heart on a photo to keep it here.")} />;
-  else if (path === "/videos") page = <PhotoList query="view=videos" head={<PageHead title={t("photos.videos.title", "Videos")} />} />;
-  else if (path === "/live") page = <PhotoList query="view=live" head={<PageHead title={t("photos.live.title", "Live Photos")} note={t("photos.live.note", "Photos with their few seconds of motion. Hold LIVE in the viewer to play one.")} />} />;
-  else if (path === "/archive") page = <PhotoList query="view=archive" head={<PageHead title={t("photos.archive.title", "Archive")} note={t("photos.archive.note", "Archived photos stay in their folders but leave the library timeline.")} />} emptyText={t("photos.archive.empty", "Nothing archived.")} />;
+  else if (path === "/favorites") page = <PhotoList query="view=favorites" emptyBird="no-heart" head={<PageHead title={t("photos.favorites.title", "Favorites")} />} emptyText={t("photos.favorites.empty", "Tap the heart on a photo to keep it here.")} />;
+  else if (path === "/videos") page = <PhotoList query="view=videos" emptyBird="no-videos" head={<PageHead title={t("photos.videos.title", "Videos")} />} />;
+  else if (path === "/live") page = <PhotoList query="view=live" emptyBird="no-videos" head={<PageHead title={t("photos.live.title", "Live Photos")} note={t("photos.live.note", "Photos with their few seconds of motion. Hold LIVE in the viewer to play one.")} />} />;
+  else if (path === "/archive") page = <PhotoList query="view=archive" emptyBird="folder-empty" head={<PageHead title={t("photos.archive.title", "Archive")} note={t("photos.archive.note", "Archived photos stay in their folders but leave the library timeline.")} />} emptyText={t("photos.archive.empty", "Nothing archived.")} />;
   else if (path === "/similar") page = <SimilarPage />;
-  else if (path === "/pets") page = <PhotoList query="view=pets" head={<PageHead title={t("photos.pets.title", "Pets")} note={t("photos.pets.note", "Cats and dogs, as the image model sees them in your photos.")} />} emptyText={t("photos.pets.empty", "No pets found yet.")} />;
-  else if (path.startsWith("/like/")) page = <PhotoList query={`view=similar&id=${Number(path.split("/")[2])}`} flat head={<PageHead title={t("photos.like.title", "More like this")} note={t("photos.like.note", "The photos the image model finds closest to this one, closest first.")} />} />;
-  else if (path === "/private") page = <PhotoList query="view=private" emptyBird="luna" head={<PageHead title={t("photos.private.title", "Private")} note={t("photos.private.note", "ID documents, cards and other photos found by Photos or marked by you: they stay in their folders, but never show on Home, in Memories or in a share link.")} />} emptyText={t("photos.private.empty", "Nothing private yet. Photos marks ID documents and cards it reads; you can mark any photo from its details.")} />;
-  else if (path === "/trash") page = <PhotoList query="view=trash" trash emptyBird="owen-cheer" head={<TrashHead />} emptyText={t("photos.trash.empty", "The trash is empty.")} />;
+  else if (path === "/pets") page = <PhotoList query="view=pets" emptyBird="no-pets" head={<PageHead title={t("photos.pets.title", "Pets")} note={t("photos.pets.note", "Cats and dogs, as the image model sees them in your photos.")} />} emptyText={t("photos.pets.empty", "No pets found yet.")} />;
+  else if (path.startsWith("/like/")) page = <PhotoList query={`view=similar&id=${Number(path.split("/")[2])}`} emptyBird="nothing-found" flat head={<PageHead title={t("photos.like.title", "More like this")} note={t("photos.like.note", "The photos the image model finds closest to this one, closest first.")} />} />;
+  else if (path === "/private") page = <PhotoList query="view=private" emptyBird="locked" head={<PageHead title={t("photos.private.title", "Private")} note={t("photos.private.note", "ID documents, cards and other photos found by Photos or marked by you: they stay in their folders, but never show on Home, in Memories or in a share link.")} />} emptyText={t("photos.private.empty", "Nothing private yet. Photos marks ID documents and cards it reads; you can mark any photo from its details.")} />;
+  else if (path === "/trash") page = <PhotoList query="view=trash" trash emptyBird="trash-empty" head={<TrashHead />} emptyText={t("photos.trash.empty", "The trash is empty.")} />;
   else if (path.startsWith("/folders")) page = <Folders path={decodeURIComponent(path.slice("/folders".length).replace(/^\//, ""))} />;
   else if (path === "/albums") page = <Albums />;
   else if (path === "/search") {
@@ -208,7 +208,7 @@ export function App() {
   else page = (
     <>
       <PageHead title={t("photos.notfound.title", "Not found")} />
-      <Empty bird="owen-think" title={t("photos.notfound.note", "That page does not exist.")} />
+      <Empty bird="lost" title={t("photos.notfound.note", "That page does not exist.")} />
     </>
   );
 
@@ -331,7 +331,7 @@ function Folders({ path }: { path: string }) {
           ))}
         </div>
       )}
-      {list && list.count > 0 && <PhotoList query={`view=folder&folder=${encodeURIComponent(path)}`} />}
+      {list && list.count > 0 && <PhotoList query={`view=folder&folder=${encodeURIComponent(path)}`} emptyBird="folder-empty" />}
     </>
   );
 }
@@ -407,7 +407,7 @@ function Albums() {
         <button className="btn primary" onClick={create}><Plus size={17} weight="bold" /> {t("photos.albums.new", "New album")}</button>
       </PageHead>
       {!albums && <CardsSkeleton count={3} className="albums" />}
-      {albums && albums.length === 0 && <Empty title={t("photos.albums.none", "No albums yet")}><p>{t("photos.albums.empty_hint", "Select photos in the library and choose Add to an album.")}</p></Empty>}
+      {albums && albums.length === 0 && <Empty bird="no-albums" title={t("photos.albums.none", "No albums yet")}><p>{t("photos.albums.empty_hint", "Select photos in the library and choose Add to an album.")}</p></Empty>}
       <div ref={ref} className="cards albums">
         {albums?.map((a) => (
           <a key={a.id} data-enter className="card" href={`/albums/${a.id}`} onClick={(e) => link(e, `/albums/${a.id}`)}>
@@ -446,7 +446,7 @@ function AlbumPage({ id }: { id: number }) {
     navigate("/albums");
   };
   return (
-    <PhotoList query={`view=album&album=${id}`} head={
+    <PhotoList query={`view=album&album=${id}`} emptyBird="no-albums" head={
       <PageHead title={album?.name ?? t("photos.albums.default_name", "Album")} note={album?.description ?? undefined}>
         <ShareAlbumButton id={id} title={album?.name} />
         <button className="btn" onClick={rename}>{t("photos.common.rename", "Rename")}</button>

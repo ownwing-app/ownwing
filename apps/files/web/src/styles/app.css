@@ -61,7 +61,6 @@
 .sel-btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: var(--r-pill); font: 800 15px/1 var(--display); white-space: nowrap; }
 .sel-btn:hover, .sel-x:hover { background: var(--hover); }
 .sel-btn.danger { color: var(--danger); }
-.sel-bar :focus-visible { outline-color: var(--ink); }
 
 /* ---------- dialogs' own parts ---------- */
 .picker-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin-bottom: 10px; }

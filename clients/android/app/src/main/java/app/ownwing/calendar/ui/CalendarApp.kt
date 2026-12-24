@@ -662,7 +662,7 @@ internal fun ListView(model: CalendarModel, open: (CalEvent) -> Unit, state: and
     val zone = model.zone
     val agenda = remember(model.events, model.hiddenIds, model.anchor) { CalLayout.agenda(model.shown, model.anchor, CalendarModel.LIST_DAYS, zone) }
     if (agenda.isEmpty()) {
-        EmptyState(t("android.calendar.nothing", "Nothing planned."), modifier = Modifier.fillMaxSize(), bird = Bird.Cheer)
+        EmptyState(Bird.FreeDay, t("android.calendar.nothing", "Nothing planned."), modifier = Modifier.fillMaxSize())
         return
     }
     val today = calToday()

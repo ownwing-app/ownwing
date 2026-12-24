@@ -17,7 +17,7 @@ struct ContactDetail: View {
         if let c = model.contact(id) {
             card(c)
         } else {
-            Moment(.owenThink, title: t("ios.contacts.gone", "This contact isn't here any more."))
+            Moment(.gone, title: t("ios.contacts.gone", "This contact isn't here any more."))
                 .task { if model.contacts.value == nil { await model.loadContacts() } }
         }
     }

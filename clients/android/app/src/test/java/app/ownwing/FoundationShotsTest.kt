@@ -86,7 +86,7 @@ object FoundationShots {
                         OwnWingFab(s("New note", "ملاحظة جديدة"), Sym.Edit, {}, expanded = true)
                         OwnWingFab(s("New note", "ملاحظة جديدة"), Sym.Edit, {}, expanded = false)
                     }
-                    EmptyState(s("No photos yet", "لا صور بعد"), s("Photos you back up show up here.", "الصور التي تحفظها تظهر هنا."), bird = Bird.Nest, action = s("Back up now", "احفظ الآن") to {})
+                    EmptyState(Bird.NoPhotos, s("No photos yet", "لا صور بعد"), s("Photos you back up show up here.", "الصور التي تحفظها تظهر هنا."), action = s("Back up now", "احفظ الآن") to {})
                     LoadingState()
                     Snackbar(action = { Text(s("Undo", "تراجع"), color = MaterialTheme.colorScheme.inversePrimary) }) { Text(s("Moved to trash", "نُقل إلى المهملات")) }
                 }
@@ -111,6 +111,19 @@ object FoundationShots {
                         OwnWingRow(if (arabic) "الإشعارات" else "Notifications", icon = { SettingsIcon(Sym.Notifications) }, onClick = {})
                         OwnWingRow(if (arabic) "الأمان" else "Security", supporting = if (arabic) "رمز المرور والبصمة" else "Passcode and fingerprint", icon = { SettingsIcon(Sym.Lock) }, onClick = {})
                     }
+                }
+            }
+        }
+    }
+
+    /** Every quiet page's bird, on the pale wall and on dusk. */
+    @Composable
+    fun Birds() {
+        Surface(Modifier.fillMaxSize(), color = MaterialTheme.room.wall) {
+            Column(Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                for (row in Bird.entries.chunked(3)) Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    for (b in row) androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(b.art), null, Modifier.weight(1f).height(80.dp))
+                    repeat(3 - row.size) { Box(Modifier.weight(1f)) }
                 }
             }
         }
@@ -141,6 +154,7 @@ class FoundationLightShotsTest {
     @get:Rule val paparazzi = Paparazzi(deviceConfig = FoundationShots.phone, theme = "android:Theme.Material.Light.NoActionBar", maxPercentDifference = 0.1)
     @Test fun gallery() = paparazzi.snapshot("gallery_light") { OwnWingTheme("light") { FoundationShots.Gallery() } }
     @Test fun pushed() = paparazzi.snapshot("pushed_light") { OwnWingTheme("light") { FoundationShots.Pushed() } }
+    @Test fun birds() = paparazzi.snapshot("birds_light") { OwnWingTheme("light") { FoundationShots.Birds() } }
     @Test fun schemes() = paparazzi.snapshot("schemes_light") { OwnWingTheme("light") { FoundationShots.Schemes() } }
     @Test fun fabMenu() = paparazzi.snapshot("fab_menu_light") {
         OwnWingTheme("light") {
@@ -155,6 +169,7 @@ class FoundationDarkShotsTest {
     @get:Rule val paparazzi = Paparazzi(deviceConfig = FoundationShots.phone, theme = "android:Theme.Material.NoActionBar", maxPercentDifference = 0.1)
     @Test fun gallery() = paparazzi.snapshot("gallery_dark") { OwnWingTheme("dark") { FoundationShots.Gallery() } }
     @Test fun pushed() = paparazzi.snapshot("pushed_dark") { OwnWingTheme("dark") { FoundationShots.Pushed() } }
+    @Test fun birds() = paparazzi.snapshot("birds_dark") { OwnWingTheme("dark") { FoundationShots.Birds() } }
     @Test fun schemes() = paparazzi.snapshot("schemes_dark") { OwnWingTheme("dark") { FoundationShots.Schemes() } }
 }
 

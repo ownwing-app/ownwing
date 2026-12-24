@@ -1,6 +1,6 @@
 ---
 // ownwing.app's home: the page is a moving day, ten sections. You arrive at a house, see why you'd leave the
-// old one, move in, find out what holds it up, see how the pieces fit, add one, share it with the street,
+// old one, move in, find out what holds it up, see every app light a window, add one, share it with the street,
 // sleep well, give everyone a key, and start. Each has one bird, one idea and one movement that shows it.
 // The drawings: src/scripts/scenes.js (from docs/brand/flock); the movement: src/scripts/home.js. With
 // reduced motion every scene is its finished picture; the words read without scripts.
@@ -37,26 +37,26 @@ import { DISCORD, INTRO, INSTALL, RELEASES } from "../lib/site";
 </div></section>
 
 <section class="rooms" id="apps" data-scene="rooms">
-  <div class="copy mid"><h2>Every app is a piece of home.</h2><p>Six fit together from the first day, on hardware you own.<span class="mouse"> Pick one up if you like.</span></p></div>
+  <div class="copy mid"><h2>Every app is a room at home.</h2><p>Six are lit from the first day, on hardware you own. One window is waiting for yours.</p></div>
   <div class="home">
     <div class="perch" aria-hidden="true"></div>
     <div class="top" aria-hidden="true"></div>
     <ul>
-    <li class="piece photo"><div class="p"><div class="pic" data-room="photo"></div><h3>Photos</h3><p>Timeline, albums, places and faces, with the phones’ backup.</p><small>Instead of iCloud Photos, Google Photos</small></div></li>
-    <li class="piece file"><div class="p"><div class="pic" data-room="file"></div><h3>Files</h3><p>Your folder, shared by link, a drive on your computer.</p><small>Instead of iCloud Drive, Dropbox</small></div></li>
-    <li class="piece cal"><div class="p"><div class="pic" data-room="cal"></div><h3>Calendar</h3><p>A family calendar, synced with the phones’ own.</p><small>Instead of Google Calendar</small></div></li>
-    <li class="piece note"><div class="p"><div class="pic" data-room="note"></div><h3>Notes</h3><p>Rich notes, edited together, offline too.</p><small>Instead of Apple Notes, Google Keep</small></div></li>
-    <li class="piece todo"><div class="p"><div class="pic" data-room="todo"></div><h3>Reminders</h3><p>Shared lists, groceries and chores.</p><small>Instead of Google Tasks, iCloud Reminders</small></div></li>
-    <li class="piece door" aria-hidden="true"><div class="p"></div></li>
-    <li class="piece who"><div class="p"><div class="pic" data-room="who"></div><h3>Contacts</h3><p>The family address book, on every phone.</p><small>Instead of Google Contacts</small></div></li>
-    <li class="piece slot"><a class="p" href="#yours"><h3>Your app</h3><p>The piece only your home needs.</p></a></li>
+    <li class="photo"><div class="pane" data-room="photo"></div><h3>Photos</h3><p>Timeline, albums, places and faces, with the phones’ backup.</p><small>Instead of iCloud Photos, Google Photos</small></li>
+    <li class="file"><div class="pane" data-room="file"></div><h3>Files</h3><p>Your folder, shared by link, a drive on your computer.</p><small>Instead of iCloud Drive, Dropbox</small></li>
+    <li class="cal"><div class="pane" data-room="cal"></div><h3>Calendar</h3><p>A family calendar, synced with the phones’ own.</p><small>Instead of Google Calendar</small></li>
+    <li class="note"><div class="pane" data-room="note"></div><h3>Notes</h3><p>Rich notes, edited together, offline too.</p><small>Instead of Apple Notes, Google Keep</small></li>
+    <li class="todo"><div class="pane" data-room="todo"></div><h3>Reminders</h3><p>Shared lists, groceries and chores.</p><small>Instead of Google Tasks, iCloud Reminders</small></li>
+    <li class="door" aria-hidden="true"></li>
+    <li class="who"><div class="pane" data-room="who"></div><h3>Contacts</h3><p>The family address book, on every phone.</p><small>Instead of Google Contacts</small></li>
+    <li class="slot"><a href="#yours"><span class="pane" aria-hidden="true">+</span><h3>Your app</h3><p>The one only your home needs.</p></a></li>
     </ul>
   </div>
   <div class="named" aria-hidden="true"></div>
 </section>
 
 <section class="make two" id="yours" data-scene="make">
-  <div class="copy"><h2>Add the app nobody sells.</h2><p>Describe it to your coding agent. It builds the piece; sign-in and storage are already there.</p>
+  <div class="copy"><h2>Add the app nobody sells.</h2><p>Describe it to your coding agent. It builds the app; sign-in and storage are already there.</p>
     <form id="make"><label for="idea">What would you add?</label><div class="row"><input id="idea" maxlength="14" autocomplete="off" placeholder="Chores"><button class="btn blue">Build it</button></div></form>
     <div class="ideas" role="group" aria-label="Ideas"><button type="button">Chores</button><button type="button">Garden log</button><button type="button">Setlists</button><button type="button">Wine cellar</button></div>
     <div class="log" aria-live="polite"><code>$ ./ownwing ext new <span id="slug">chores</span></code><ul><li>Sign-in and roles</li><li>Storage and backups</li><li>Screens on the web, iPhone and Android</li></ul></div>

@@ -91,7 +91,7 @@ fun AlbumsScreen(model: PhotosModel, push: Push, back: () -> Unit) {
 @Composable
 fun AlbumsContent(model: PhotosModel, albums: List<Album>, shared: List<SharedAlbum>, push: Push) {
     if (albums.isEmpty() && shared.isEmpty()) {
-        EmptyState(t("android.photos.no_albums", "No albums yet"), t("android.photos.empty.albums_text", "Select photos in your library and choose Add to an album."), Modifier.fillMaxSize())
+        EmptyState(Bird.NoAlbums, t("android.photos.no_albums", "No albums yet"), t("android.photos.empty.albums_text", "Select photos in your library and choose Add to an album."), Modifier.fillMaxSize())
         return
     }
     LazyVerticalGrid(
@@ -148,7 +148,7 @@ fun AlbumScreen(model: PhotosModel, album: Album, open: OpenViewer, back: () -> 
 fun AlbumBody(model: PhotosModel, items: List<app.ownwing.photos.TimelineItem>?, selection: Selection, open: OpenViewer, sharedAlbum: Long? = null) {
     when {
         items == null -> LoadingState(Modifier.fillMaxSize())
-        items.isEmpty() -> EmptyState(t("android.photos.empty_album", "This album is empty"), t("android.photos.empty.album_text", "Select photos in the library and choose Add to an album."), Modifier.fillMaxSize(), if (sharedAlbum != null) Bird.Nest else Bird.Owen)
+        items.isEmpty() -> EmptyState(Bird.NoAlbums, t("android.photos.empty_album", "This album is empty"), t("android.photos.empty.album_text", "Select photos in the library and choose Add to an album."), Modifier.fillMaxSize())
         else -> PhotoGrid(model, items, selection, byDay = false, onOpen = { open(items, it, sharedAlbum) }, sharedAlbum = sharedAlbum)
     }
 }
@@ -227,7 +227,7 @@ fun PlacesScreen(model: PhotosModel, open: OpenViewer, push: Push, back: () -> U
         val pts = points
         when {
             pts == null -> LoadingState(Modifier.fillMaxSize())
-            pts.isEmpty() -> EmptyState(t("android.photos.no_photos_with_place", "No photos with a place yet"), modifier = Modifier.fillMaxSize())
+            pts.isEmpty() -> EmptyState(Bird.Lost, t("android.photos.no_photos_with_place", "No photos with a place yet"), modifier = Modifier.fillMaxSize())
             else -> Box(Modifier.fillMaxSize()) {
                 PlacesMap(model, pts, controller) { pin = it }
                 PlacesOverlay(pts.size, controller)

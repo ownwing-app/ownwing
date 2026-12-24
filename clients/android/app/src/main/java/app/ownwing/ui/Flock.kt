@@ -1,6 +1,5 @@
 package app.ownwing.ui
 
-import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -38,24 +37,6 @@ import androidx.compose.ui.unit.coerceIn
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import app.ownwing.R
-
-/** The birds of the quiet screens (book/4-flock.md), one a screen, each with its own job. */
-enum class Bird(@param:DrawableRes internal val art: Int, internal val ratio: Float) {
-    /** nothing here yet */
-    Owen(R.drawable.flock_owen, 510f / 430f),
-    /** no results */
-    Think(R.drawable.flock_owen_think, 560f / 440f),
-    /** all done */
-    Cheer(R.drawable.flock_owen_cheer, 510f / 440f),
-    /** the server isn't answering */
-    Sleep(R.drawable.flock_owen_sleep, 570f / 460f),
-    /** locked, private */
-    Luna(R.drawable.flock_luna, 380f / 400f),
-    /** backup, uploads */
-    Bill(R.drawable.flock_bill, 660f / 486f),
-    /** people, sharing */
-    Nest(R.drawable.flock_nest, 830f / 410f),
-}
 
 /** How far under the paint's edge a bird's drawing ends, so its feet stand on the paint. */
 private val Feet = 24.dp
@@ -112,7 +93,7 @@ fun ColumnScope.MomentText(title: String, text: String?) {
 
 /** Nothing here (yet, or for these words), or something went wrong: a [bird], a [title], one sentence and at most one button. */
 @Composable
-fun EmptyState(title: String, text: String? = null, modifier: Modifier = Modifier, bird: Bird = Bird.Owen, action: Pair<String, () -> Unit>? = null) {
+fun EmptyState(bird: Bird, title: String, text: String? = null, modifier: Modifier = Modifier, action: Pair<String, () -> Unit>? = null) {
     FloorScene(bird, modifier.fillMaxWidth()) {
         MomentText(title, text)
         if (action != null) InkButton(action.first, action.second, Modifier.padding(top = 12.dp))
@@ -122,10 +103,10 @@ fun EmptyState(title: String, text: String? = null, modifier: Modifier = Modifie
 /** The house as a picture, for the first screens. */
 @Composable
 fun HousePicture(height: Dp, modifier: Modifier = Modifier) {
-    Image(painterResource(R.drawable.flock_house), null, modifier.height(height).aspectRatio(480f / 446f, matchHeightConstraintsFirst = true))
+    Image(painterResource(R.drawable.flock_house), null, modifier.height(height).aspectRatio(540f / 440f, matchHeightConstraintsFirst = true))
 }
 
 @Composable
 fun OwenWithKey(height: Dp, modifier: Modifier = Modifier) {
-    Image(painterResource(R.drawable.flock_owen_key), null, modifier.height(height).aspectRatio(690f / 430f, matchHeightConstraintsFirst = true))
+    Image(painterResource(R.drawable.flock_owen_key), null, modifier.height(height).aspectRatio(740f / 430f, matchHeightConstraintsFirst = true))
 }

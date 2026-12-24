@@ -14,7 +14,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
@@ -82,13 +82,13 @@ fun SignInFrame(title: String, subtitle: String, content: @Composable ColumnScop
         val top = WindowInsets.safeDrawing.asPaddingValues().calculateTopPadding()
         val page = maxHeight
         val art = (page * 0.3f).coerceIn(150.dp, 264.dp)
-        val house = art * 0.91f
+        val house = art * 0.86f
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).drawBehind {
             drawRect(room.paint, Offset(0f, (top + art - 38.dp).toPx()))
         }.heightIn(min = page)) {
             Box(Modifier.fillMaxWidth().padding(top = top).height(art + 46.dp).clearAndSetSemantics {}) {
-                HousePicture(house, Modifier.align(Alignment.TopCenter).offset(x = 34.dp, y = art - house))
-                OwenWithKey(house * 0.48f, Modifier.align(Alignment.TopCenter).offset(x = house * -0.4f, y = art + 9.dp - house * 0.48f))
+                HousePicture(house, Modifier.align(Alignment.TopCenter).absoluteOffset(x = 48.dp, y = art - house))
+                OwenWithKey(house * 0.47f, Modifier.align(Alignment.TopCenter).absoluteOffset(x = house * -0.43f, y = art + 9.dp - house * 0.47f))
             }
             Column(
                 Modifier.heightIn(min = page - (top + art + 46.dp)).fillMaxWidth().clip(SheetShape).background(p.surface).navigationBarsPadding().imePadding().padding(horizontal = 20.dp, vertical = 26.dp),

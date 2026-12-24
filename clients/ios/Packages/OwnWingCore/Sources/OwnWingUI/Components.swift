@@ -264,7 +264,7 @@ public struct LoadableView<Value, Content: View>: View {
                 content(v)
             }
         } else if let e = state.error {
-            MessageView(e.isUnauthorized ? .luna : .owenSleep, title: e.isUnauthorized ? t("ios.ui.signed_out", "Signed out") : t("ios.ui.couldnt_load", "Couldn't load"), message: e.localizedDescription, action: (t("ios.ui.try_again", "Try again"), retry))
+            MessageView(e.isUnauthorized ? .locked : .offline, title: e.isUnauthorized ? t("ios.ui.signed_out", "Signed out") : t("ios.ui.couldnt_load", "Couldn't load"), message: e.localizedDescription, action: (t("ios.ui.try_again", "Try again"), retry))
         } else {
             VStack(spacing: Metrics.gap) {
                 ForEach(0..<3, id: \.self) { _ in

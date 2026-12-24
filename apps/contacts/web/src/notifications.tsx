@@ -263,7 +263,7 @@ export function NotificationsPage() {
       />
       {offer && <Banner onDone={() => setOffer(false)} />}
       {error && !items && <p className="muted pad">{error}</p>}
-      {items && !items.length && <Empty title={t("contacts.notify.empty", "No notifications")} text={t("contacts.notify.empty_body", "When your apps have something to tell you, it shows up here.")} />}
+      {items && !items.length && <Empty bird="quiet" title={t("contacts.notify.empty", "No notifications")} text={t("contacts.notify.empty_body", "When your apps have something to tell you, it shows up here.")} />}
       {days.map((d) => (
         <section key={d.key} className="notif-day">
           <h2 className="notif-day-title">{dayTitle(d.time)}</h2>

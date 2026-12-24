@@ -19,7 +19,7 @@ function recentlyTried() {
 }
 
 /** A quiet page: OwnWing's logo, a bird, a line and one thing to do. */
-export function Moment({ bird, children }: { bird: "owen" | "owen-think" | "owen-sleep" | "luna"; children: ReactNode }) {
+export function Moment({ bird, children }: { bird: string; children: ReactNode }) {
   return (
     <main className="ow-moment">
       <div className="ow-sky">
@@ -50,7 +50,7 @@ export function Login({ auto }: { auto: boolean }) {
   }, [go]);
   if (go) {
     return (
-      <Moment bird="owen">
+      <Moment bird="owen-key">
         <p className="ow-wait" role="status">
           <span className="ow-spin" aria-hidden />
           {t("photos.login.going", "Taking you to OwnWing to sign in…")}
@@ -70,7 +70,7 @@ export function Login({ auto }: { auto: boolean }) {
     );
   }
   return (
-    <Moment bird="owen">
+    <Moment bird="owen-key">
       <h1 className="ow-title">{t("photos.login.title", "Sign in to Photos")}</h1>
       <p className="ow-text">{t("photos.login.lede", "Your library on your own server. Sign in with a passkey (Face ID, Touch ID, Windows Hello or your phone) or your OwnWing passcode.")}</p>
       <button type="button" className="ow-btn" onClick={signInWithOwnWing} autoFocus>

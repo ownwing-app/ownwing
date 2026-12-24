@@ -210,7 +210,7 @@ export function DuplicatesPage() {
           </div>
         </div>
       ) : data.length === 0 ? (
-        <Empty title={t("contacts.dup.none", "No duplicates")} text={t("contacts.dup.none_text", "Every card is its own person.")} />
+        <Empty bird="no-duplicates" title={t("contacts.dup.none", "No duplicates")} text={t("contacts.dup.none_text", "Every card is its own person.")} />
       ) : (
         <div className="ct-dups">
           {data.map((s) => (

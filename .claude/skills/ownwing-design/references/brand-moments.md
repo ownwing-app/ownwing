@@ -12,9 +12,14 @@ empty state.
   floor under it. The logo free at the top start, a title, one sentence, one ink button. Used for waiting ("Signing you in…" with
   a ring; Cancel after 3 s), for what failed and for what isn't allowed. The same markup in every app, in each
   server's `page.rs`, in Pomodoro's `pages.ts` and in OwnWing Drive's page. Never a blank page or raw JSON.
-- **Which bird**: Owen with the key, on the way in · Owen asleep, the server isn't answering · Owen thinking, a link
-  or an address that doesn't work · Owen cheering, done · Luna, something locked or not yours · Bill, moving things in ·
-  Tap, an app being built · Mabel, inviting people. Magnus never appears in an app.
+- **Which bird**: the scene that says this message, never a bird that just stands there. The scenes are in
+  `docs/brand/flock/scenes.js` (listed in the book's *Flock*): `offline`, `gone`, `not-yours`, `not-ready`, `broken`, `locked`, `trash-empty`,
+  `nothing-found`, … The door and signing in keep Owen with the key. Magnus never appears in an app.
+- **A new message gets its own scene**: write what it says and what the bird does, add it to `scenes.js`, run
+  `node docs/brand/system/assets.mjs` (and `… <id>` for an extension that draws its own pages), then name it: on the web `bird="trash-empty"` (the generator
+  copies in only the scenes an app's code names, so run it after naming one too), on the iPhone `.trashEmpty`, on Android `Bird.TrashEmpty`. An
+  extension's `empty` block takes its scene from its icon (`packages/contracts/ui/scenes.json`). Look at all of them on the phones: the route `marks`,
+  the Paparazzi picture `birds`.
 - **An empty state** (`.empty`) is a small one on the sheet: the bird, what goes here, one sentence, one button.
 - It says what happened and what to do, in OwnWing's voice (the book's *Voice*): "Your server isn't answering.
   Check that it's on."

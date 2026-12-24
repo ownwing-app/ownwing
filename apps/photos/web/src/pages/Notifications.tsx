@@ -168,7 +168,7 @@ export function Notifications() {
       ) : !items.length ? (
         <div className="empty">
           <div className="empty-art" aria-hidden>
-            <img src="/flock/owen.svg" alt="" />
+            <img src="/flock/quiet.svg" alt="" />
           </div>
           <strong>{t("photos.notifications.empty", "No notifications")}</strong>
           <p>{t("photos.notifications.empty_note", "When your apps have something to tell you, it shows up here.")}</p>

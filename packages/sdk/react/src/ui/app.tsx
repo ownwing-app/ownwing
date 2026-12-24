@@ -594,7 +594,7 @@ function EntryView(p: {
         <div className="ow-center" role="status" aria-label={t("ui.loading", "Loading")}><span className="ow-spinner" /></div>
       ) : state.s === "error" ? (
         <div className="ow-center">
-          <Bird name="think" />
+          <Bird scene="broken" />
           <p className="ow-center-msg">{state.message}</p>
           <button type="button" className="ow-btn is-secondary" onClick={() => setAttempt((n) => n + 1)}>{t("ui.retry", "Try again")}</button>
           {p.mode === "sheet" ? <button type="button" className="ow-btn is-plain" onClick={() => host.back()}>{t("ui.close", "Close")}</button> : null}
@@ -618,7 +618,7 @@ function SignedOut({ app }: { app: AppInfo }) {
     <main className="ow-quiet">
       <div className="ow-quiet-sky">
         <img className="ow-quiet-mark" src={app.icon ?? "/icon.svg"} alt="" width={52} height={52} />
-        <Bird name="sleep" />
+        <Bird scene="locked" />
       </div>
       <div className="ow-quiet-column">
         <h1>{t("ui.signedOut.title", "You're signed out")}</h1>

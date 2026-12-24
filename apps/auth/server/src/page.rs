@@ -58,7 +58,7 @@ fn esc(s: &str) -> String {
 
 /// The page itself: no script but the one line that honours Appearance on OwnWing's own host.
 pub fn render(p: &Problem) -> String {
-    let bird = if p.danger { include_str!("moment/owen-sleep.svg") } else { include_str!("moment/owen-think.svg") };
+    let bird = if p.danger { include_str!("moment/broken.svg") } else { include_str!("moment/gone.svg") };
     let l = current();
     format!(
         r#"<!doctype html><html lang="{lang}" dir="{dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><title>{title} · OwnWing</title><script>{THEME}</script><style>{CSS}</style></head><body><main class="ow-moment"><div class="ow-sky"><span class="ow-logo">{LOGO}</span>{bird}</div><div class="ow-column"><h1 class="ow-title">{title}</h1><p class="ow-text">{text}</p><a class="ow-btn" href="{href}">{label}</a></div></main></body></html>"#,

@@ -596,23 +596,12 @@ fun ProgressBlock(b: Block, ctx: Ctx) {
     }
 }
 
-/** The bird for a document's `empty`, from what its icon says. */
-private fun birdFor(icon: String?): Bird = when (icon) {
-    "search" -> Bird.Think
-    "check", "checkCircle", "checkmark" -> Bird.Cheer
-    "warning" -> Bird.Sleep
-    "lock", "key" -> Bird.Luna
-    "person", "people", "group", "share" -> Bird.Nest
-    "upload", "download" -> Bird.Bill
-    else -> Bird.Owen
-}
-
 @Composable
 fun EmptyBlock(b: Block, ctx: Ctx) {
     val btn = ctx.p(b, "button") as? Map<*, *>
     val raw = b["button"] as? Map<*, *>
     EmptyState(
-        ctx.str(b, "title") ?: "", ctx.str(b, "message"), bird = birdFor(ctx.str(b, "icon")),
+        Bird.forIcon(ctx.str(b, "icon")), ctx.str(b, "title") ?: "", ctx.str(b, "message"),
         action = btn?.let { Values.str(it["label"]) to { ctx.run(raw?.get("action")) } },
     )
 }

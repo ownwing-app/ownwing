@@ -3,13 +3,13 @@
 @font-face { font-family: "Geist"; src: url("gallery/fonts/geist-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
 @font-face { font-family: "Geist Mono"; src: url("gallery/fonts/geist-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
 :root {
-  --ground: #F5F7FF; --surface: #FFFFFF; --well: #EAEFFD; --ink: #14183D; --ink-2: #434A77; --edge: #7E87B4;
+  --ground: #DCE6FF; --surface: #FFFFFF; --well: #EAEFFD; --ink: #14183D; --ink-2: #434A77; --edge: #7E87B4;
   --blue: #3667F6; --gold: #FFC83D; --night: #0A0D26; --dusk: #323B78;
   --photos: #FF7FA8; --files: #36A9FF; --notes: #9A7BFF; --calendar: #FF6152; --reminders: #2DBE8D; --contacts: #17B8C4;
   --font: "Geist", system-ui, sans-serif; --display: "Gabarito", system-ui, sans-serif; --mono: "Geist Mono", ui-monospace, monospace;
 }
 * { box-sizing: border-box; margin: 0; }
-/* a page's ground, and the ink or white that stands on it. Pictures of an app stand on the plain ground: its pale frame
+/* a page's ground, and the ink or white that stands on it. Pictures of an app stand on the pale blue ground: its pale frame
    and its full-colour logo then both stand out (docs/brand/system/book/3-colour.md) */
 .on { --paint: var(--ground); --on: var(--ink); --on-2: var(--ink-2); background: var(--paint); color: var(--on); }
 .on.blue { --paint: var(--blue); --on: #FFFFFF; --on-2: #FFFFFF; }

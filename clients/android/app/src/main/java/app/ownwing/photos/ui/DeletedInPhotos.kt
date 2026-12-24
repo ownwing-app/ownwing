@@ -83,7 +83,7 @@ fun DeletedInPhotosScreen(model: PhotosModel, back: () -> Unit) {
     val items = list
     PhotosScreen(t("android.photos.deleted_in_photos", "Deleted in OwnWing Photos"), back) {
         if (items == null) { LoadingState(Modifier.fillMaxSize()); return@PhotosScreen }
-        if (items.isEmpty()) { EmptyState(t("android.photos.deleted_in_photos", "Deleted in OwnWing Photos"), t("android.photos.deleted_note", "These are on your phone but no longer in OwnWing Photos: in the OwnWing Photos trash, or deleted. Free up space leaves them alone."), Modifier.fillMaxSize(), Bird.Bill); return@PhotosScreen }
+        if (items.isEmpty()) { EmptyState(Bird.AllTidy, t("android.photos.deleted_in_photos", "Deleted in OwnWing Photos"), t("android.photos.deleted_note", "These are on your phone but no longer in OwnWing Photos: in the OwnWing Photos trash, or deleted. Free up space leaves them alone."), Modifier.fillMaxSize()); return@PhotosScreen }
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(t("android.photos.deleted_note", "These are on your phone but no longer in OwnWing Photos: in the OwnWing Photos trash, or deleted. Free up space leaves them alone."), color = p.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(horizontal = 4.dp))
             run {

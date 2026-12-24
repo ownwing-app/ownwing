@@ -393,7 +393,7 @@ export function ContactsApp({ me }: { me: Me }) {
       ))}
     </div>
   ) : nothingYet ? (
-    <Empty title={t("contacts.list.empty", "No contacts yet")} text={t("contacts.list.empty_text", "Add one, import a file, or add your OwnWing address book to your phone.")}>
+    <Empty bird="no-contacts" title={t("contacts.list.empty", "No contacts yet")} text={t("contacts.list.empty_text", "Add one, import a file, or add your OwnWing address book to your phone.")}>
       <button type="button" className="btn pill primary" onClick={startNew}>
         <Plus size={16} weight="bold" /> {t("contacts.shell.new", "New contact")}
       </button>
@@ -403,9 +403,9 @@ export function ContactsApp({ me }: { me: Me }) {
     </Empty>
   ) : (
     q ? (
-      <Empty bird="owen-think" title={t("contacts.search.none", "Nothing found")} text={t("contacts.search.none_text", "Try other words.")} />
+      <Empty bird="nothing-found" title={t("contacts.search.none", "Nothing found")} text={t("contacts.search.none_text", "Try other words.")} />
     ) : (
-      <Empty title={scope.kind === "favorites" ? t("contacts.list.no_favorites", "Tap the star on a card to keep someone here.") : t("contacts.list.none_here", "No one here yet.")} />
+      <Empty bird={scope.kind === "favorites" ? "no-star" : "no-contacts"} title={scope.kind === "favorites" ? t("contacts.list.no_favorites", "Tap the star on a card to keep someone here.") : t("contacts.list.none_here", "No one here yet.")} />
     )
   );
 
@@ -419,7 +419,9 @@ export function ContactsApp({ me }: { me: Me }) {
     )
   ) : secs.length === 0 ? null : (
     <div className="ct-placeholder">
-      <img src={`/flock/${open && all ? "owen-think" : "owen"}.svg`} alt="" />
+      <span className="empty-art">
+        <img src={`/flock/${open && all ? "gone" : "pick-one"}.svg`} alt="" />
+      </span>
       <p>{open && all ? t("contacts.card.gone", "That contact isn't here any more.") : t("contacts.card.pick", "Pick someone from the list.")}</p>
     </div>
   );

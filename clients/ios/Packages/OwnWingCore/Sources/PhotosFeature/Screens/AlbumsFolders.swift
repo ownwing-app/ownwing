@@ -17,7 +17,7 @@ struct AlbumsScreen: View {
                     Button { naming = true } label: { Label(t("ios.photos.new_album", "New album"), systemImage: "plus") }.buttonStyle(.photos(.primary, compact: true))
                 }
                 if let list = albums.value {
-                    if list.isEmpty { PhotosEmpty(text: t("ios.photos.no_albums_yet_select_photos", "No albums yet. Select photos in the library and choose Add to an album.")) }
+                    if list.isEmpty { PhotosEmpty(bird: .noAlbums, text: t("ios.photos.no_albums_yet_select_photos", "No albums yet. Select photos in the library and choose Add to an album.")) }
                     LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 16) {
                         ForEach(list) { a in
                             NavigationLink(value: PhotosRoute.album(a)) {

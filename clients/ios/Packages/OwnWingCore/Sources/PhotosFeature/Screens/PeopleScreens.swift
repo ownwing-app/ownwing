@@ -41,7 +41,7 @@ struct PeopleScreen: View {
                 }
                 if !pairs.isEmpty && !merging { suggestions }
                 if people.value != nil {
-                    if visible.isEmpty { PhotosEmpty(text: t("ios.photos.no_people_yet_faces_appear", "No people yet. Faces appear here as photos are scanned.")) }
+                    if visible.isEmpty { PhotosEmpty(bird: .noFaces, text: t("ios.photos.no_people_yet_faces_appear", "No people yet. Faces appear here as photos are scanned.")) }
                     if !named.isEmpty { grid(named) }
                     if !unnamed.isEmpty {
                         SectionHead(t("ios.photos.not_named_yet", "Not named yet"))

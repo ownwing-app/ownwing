@@ -35,10 +35,10 @@ struct ModuleScreen: View {
                 NavigationStack {
                     Group {
                         if !app.isSetUp(module) {
-                            Moment(.owenThink, title: t("ios.app.root.not_set_up", "{app} isn't set up on this server", ["app": module.title]),
+                            Moment(.notReady, title: t("ios.app.root.not_set_up", "{app} isn't set up on this server", ["app": module.title]),
                                    message: t("ios.app.root.ask_admin", "Ask whoever runs your OwnWing to turn it on, or enter its address in Settings › Apps › {app}.", ["app": module.title]))
                         } else if let e = app.connectErrors[module] {
-                            Moment(.owenSleep, title: t("ios.app.root.cant_reach", "Couldn't reach {app}", ["app": module.title]), message: e, floor: 0.52, height: 200) {
+                            Moment(.offline, title: t("ios.app.root.cant_reach", "Couldn't reach {app}", ["app": module.title]), message: e, floor: 0.52, height: 200) {
                                 Button(t("ios.app.root.try_again", "Try again")) { Task { await app.connect(module) } }.buttonStyle(.room(.ink))
                             }
                         } else {

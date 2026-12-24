@@ -7,7 +7,7 @@ public extension ModuleID { static let <id> = ModuleID(rawValue: "<id>") }   // 
 
 public extension Drawing {                            // the logo, tile and symbol, on the 120 grid: one shape a line,
     static let <id> = Drawing(0, 0, 120, 120, """     // fill|stroke|width|rule|part|jointX|jointY|clip|path (OwnWingUI/Drawing.swift)
-    FFFFFF|14183D|4.6||||||M…Z
+    FFFFFF|FFFFFF|4.6||||||M…Z
     """)
 }
 

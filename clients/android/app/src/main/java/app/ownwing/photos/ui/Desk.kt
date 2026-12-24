@@ -338,7 +338,7 @@ fun ReviewScreen(model: PhotosModel, start: Long?, prefill: Boolean, back: () ->
             if (tab == 1) HistoryList(model, items, labels, { id -> items.indexOfFirst { it.id.toString() == id }.takeIf { it >= 0 }?.let { index = it; tab = 0 } }) { id -> setLabels(labels - id) }
             else if (current != null) Deck(model, review!!, current, labels, ::label, ::prev, ::next, history.isNotEmpty(), { setLabels(labels - items.getOrNull(history.lastOrNull() ?: -1)?.id.toString()); prev() })
             else if (error != null) Text(error!!, color = p.error, modifier = Modifier.padding(16.dp))
-            else if (review != null) EmptyState(if (labels.isEmpty()) t("android.photos.nothing_in_to_review", "Nothing waiting in To review.") else t("android.photos.last_one", "That was the last one. Apply your labels when you're ready."), modifier = Modifier.fillMaxSize(), bird = Bird.Cheer)
+            else if (review != null) EmptyState(Bird.AllSorted, if (labels.isEmpty()) t("android.photos.nothing_in_to_review", "Nothing waiting in To review.") else t("android.photos.last_one", "That was the last one. Apply your labels when you're ready."), modifier = Modifier.fillMaxSize())
             else LoadingState(Modifier.fillMaxSize())
         }
     }
@@ -410,7 +410,7 @@ private fun Deck(
 @Composable
 private fun HistoryList(model: PhotosModel, items: List<SorterReview.Item>, labels: Map<String, String>, open: (String) -> Unit, remove: (String) -> Unit) {
     val p = MaterialTheme.colorScheme
-    if (labels.isEmpty()) { EmptyState(t("android.photos.no_labels_yet", "No labels yet. Pick a folder for a photo and it shows up here."), modifier = Modifier.fillMaxSize()); return }
+    if (labels.isEmpty()) { EmptyState(Bird.NoTag, t("android.photos.no_labels_yet", "No labels yet. Pick a folder for a photo and it shows up here."), modifier = Modifier.fillMaxSize()); return }
     val byId = items.associateBy { it.id.toString() }
     LazyColumn(Modifier.fillMaxSize()) {
         items(labels.entries.sortedBy { it.key.toLongOrNull() ?: 0 }, key = { it.key }) { (id, cat) ->

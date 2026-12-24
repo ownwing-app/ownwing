@@ -344,7 +344,7 @@ function ListPage({ source, lists, defaultList }: { source: Source; lists: Calen
       {data && (
         <div className="rem-column">
           {finished && (
-            <Empty bird="owen-cheer" title={t("reminders.done.title", "That’s today done")} text={t("reminders.done.text", "{done} of {total}. Nothing left until tomorrow.", figures)}>
+            <Empty bird="today-done" title={t("reminders.done.title", "That’s today done")} text={t("reminders.done.text", "{done} of {total}. Nothing left until tomorrow.", figures)}>
               <button type="button" className="btn primary" onClick={() => navigate("/scheduled")}>
                 {t("reminders.done.tomorrow", "See tomorrow")}
               </button>
@@ -357,8 +357,8 @@ function ListPage({ source, lists, defaultList }: { source: Source; lists: Calen
             </section>
           ))}
           {canAdd && target && <AddRow list={target} defaults={defaults} />}
-          {smart === "completed" && !done.length && <Empty title={t("reminders.empty.completed", "Nothing completed yet")} />}
-          {!canAdd && smart !== "completed" && !all.length && <Empty title={t("reminders.empty.title", "All done")} />}
+          {smart === "completed" && !done.length && <Empty bird="nothing-ticked" title={t("reminders.empty.completed", "Nothing completed yet")} />}
+          {!canAdd && smart !== "completed" && !all.length && <Empty bird="all-sorted" title={t("reminders.empty.title", "All done")} />}
           {done.length > 0 && (
             <section className="group">
               {smart !== "completed" && (

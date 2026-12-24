@@ -136,13 +136,13 @@ export function NotificationsPage({ feed, app, confirm, onBack }: { feed: Feed; 
           ) : st.items.length === 0 ? (
             st.failed ? (
               <div className="ow-center">
-                <Bird name="think" />
+                <Bird scene="broken" />
                 <p className="ow-center-msg">{t("ui.error.generic", "Something went wrong")}</p>
                 <button type="button" className="ow-btn is-secondary" onClick={() => void feed.load()}>{t("ui.retry", "Try again")}</button>
               </div>
             ) : (
               <div className="ow-empty is-alone">
-                <Bird name="sleep" />
+                <Bird scene="quiet" />
                 <h2 className="ow-empty-title">{t("ui.notifications.empty", "No notifications")}</h2>
                 <p className="ow-empty-msg">{t("ui.notifications.empty.body", "When your apps have something to tell you, it shows up here.")}</p>
               </div>

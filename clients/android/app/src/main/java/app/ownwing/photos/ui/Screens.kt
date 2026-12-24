@@ -183,10 +183,10 @@ fun LibraryContent(
                 items.isEmpty() -> Column(Modifier.fillMaxSize()) {
                     PhotosSearchField({ push(PhotosPlace.SearchPage()) }, Modifier.padding(top = 16.dp))
                     EmptyState(
-                        t("android.photos.empty_library", "No photos yet"),
+                        Bird.NoPhotos, t("android.photos.empty_library", "No photos yet"),
                         if (space == LibrarySpace.FAMILY) t("android.photos.empty.family_text", "The family library is empty. Select photos in your library and choose Move to the family library, or let your phone's backup add them (Settings › Family library).")
                         else t("android.photos.empty.library_text", "Turn on Backup on your phone, or add some to your library folder, and they appear here."),
-                        Modifier.weight(1f), if (space == LibrarySpace.FAMILY) Bird.Nest else Bird.Bill,
+                        Modifier.weight(1f),
                         action = t("android.photos.backup", "Backup") to { push(PhotosPlace.Backup) },
                     )
                 }
@@ -226,6 +226,20 @@ fun SpaceSwitch(space: LibrarySpace, set: (LibrarySpace) -> Unit) {
 
 // --- Collections (Favorites, Videos, Trash, a range, an area…) ---
 
+/** What the page says when it has no photos. */
+private val TimelineQuery.emptyBird: Bird get() = when (this) {
+    TimelineQuery.Favorites -> Bird.NoHeart
+    TimelineQuery.Videos, TimelineQuery.Live -> Bird.NoVideos
+    TimelineQuery.Trash -> Bird.TrashEmpty
+    TimelineQuery.Private -> Bird.Locked
+    TimelineQuery.Archive, is TimelineQuery.Folder -> Bird.FolderEmpty
+    is TimelineQuery.Person -> Bird.NoFaces
+    is TimelineQuery.Album, is TimelineQuery.SharedAlbum -> Bird.NoAlbums
+    is TimelineQuery.Similar -> Bird.NothingFound
+    is TimelineQuery.Range -> Bird.NoMemories
+    TimelineQuery.Library, is TimelineQuery.Space, is TimelineQuery.Bbox -> Bird.NoPhotos
+}
+
 @Composable
 fun CollectionScreen(model: PhotosModel, title: String, query: TimelineQuery, note: String?, open: OpenViewer, back: () -> Unit) {
     val p = MaterialTheme.colorScheme
@@ -245,8 +259,8 @@ fun CollectionScreen(model: PhotosModel, title: String, query: TimelineQuery, no
             Box(Modifier.weight(1f)) {
                 when {
                     items == null -> LoadingState(Modifier.fillMaxSize())
-                    items.isEmpty() -> if (inTrash) EmptyState(t("android.photos.empty_trash_title", "The trash is empty"), t("android.photos.empty.trash", "The trash is empty."), Modifier.fillMaxSize(), Bird.Sleep)
-                        else EmptyState(t("android.photos.empty", "Nothing here"), t("android.photos.empty.default", "Nothing here yet."), Modifier.fillMaxSize())
+                    items.isEmpty() -> if (inTrash) EmptyState(Bird.TrashEmpty, t("android.photos.empty_trash_title", "The trash is empty"), t("android.photos.empty.trash", "The trash is empty."), Modifier.fillMaxSize())
+                        else EmptyState(query.emptyBird, t("android.photos.empty", "Nothing here"), t("android.photos.empty.default", "Nothing here yet."), Modifier.fillMaxSize())
                     else -> PhotoGrid(model, items, selection, byDay = query !is TimelineQuery.Range, onOpen = { open(items, it, null) })
                 }
             }
@@ -271,7 +285,7 @@ fun MemoriesScreen(model: PhotosModel, open: OpenViewer, push: Push) {
 @Composable
 fun MemoriesContent(model: PhotosModel, feed: MemoryFeed, push: Push) {
     if (feed.featured.isEmpty() && feed.shelves.isEmpty()) {
-        EmptyState(t("android.photos.tab.memories", "Memories"), t("android.photos.no_memories", "Memories appear as your library grows"), Modifier.fillMaxSize())
+        EmptyState(Bird.NoMemories, t("android.photos.tab.memories", "Memories"), t("android.photos.no_memories", "Memories appear as your library grows"), Modifier.fillMaxSize())
         return
     }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = 16.dp, bottom = 24.dp)) {
@@ -308,7 +322,7 @@ fun PeopleContent(model: PhotosModel, people: List<Person>, pairs: List<app.ownw
     val p = MaterialTheme.colorScheme
     val shown = people.filter { it.hidden == showHidden && (showHidden || (it.count ?: 0) > 0) }
     if (shown.isEmpty() && pairs.isEmpty()) {
-        EmptyState(t("android.photos.tab.people", "People"), t("android.photos.empty.people", "People appear here once Photos has found faces in your library."), Modifier.fillMaxSize(), Bird.Nest)
+        EmptyState(Bird.NoFaces, t("android.photos.tab.people", "People"), t("android.photos.empty.people", "People appear here once Photos has found faces in your library."), Modifier.fillMaxSize())
         return
     }
     LazyVerticalGrid(GridCells.Adaptive(104.dp), Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -445,7 +459,7 @@ fun FolderScreen(model: PhotosModel, path: String, open: OpenViewer, push: Push,
                         }
                     }
                     if (items != null && items.isNotEmpty()) PhotoGrid(model, items, selection, byDay = false, onOpen = { open(items, it, null) })
-                    else if (items != null && list.folders.isEmpty()) EmptyState(t("android.photos.empty_folder", "Empty folder"), modifier = Modifier.fillMaxSize())
+                    else if (items != null && list.folders.isEmpty()) EmptyState(Bird.FolderEmpty, t("android.photos.empty_folder", "Empty folder"), modifier = Modifier.fillMaxSize())
                 }
             }
         }
@@ -480,7 +494,7 @@ fun SearchScreen(model: PhotosModel, initial: String, open: OpenViewer, back: ()
                     item { FilterChip(selected = byDate, onClick = { byDate = true }, label = { Text(t("android.photos.by_date", "By date")) }) }
                 }
                 Box(Modifier.weight(1f)) {
-                    if (r.first.isEmpty()) EmptyState(t("android.photos.no_results", "No photos found"), t("android.photos.nothing_matches_yet", "Nothing matches yet. Try other words, or another language."), Modifier.fillMaxSize(), Bird.Think)
+                    if (r.first.isEmpty()) EmptyState(Bird.NothingFound, t("android.photos.no_results", "No photos found"), t("android.photos.nothing_matches_yet", "Nothing matches yet. Try other words, or another language."), Modifier.fillMaxSize())
                     else PhotoGrid(model, r.first, selection, byDay = false, onOpen = { open(r.first, it, null) })
                 }
             } else if (error != null) Text(error!!, color = p.error, modifier = Modifier.padding(16.dp))

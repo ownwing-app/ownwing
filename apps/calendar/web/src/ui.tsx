@@ -25,7 +25,7 @@ export function store<T>(initial: T) {
 }
 
 /** Nothing here: a bird on the sheet, a line. */
-export function Empty({ bird = "owen", title, text, children }: { bird?: "owen" | "owen-think" | "owen-cheer"; title: string; text?: string; children?: ReactNode }) {
+export function Empty({ bird, title, text, children }: { bird: string; title: string; text?: string; children?: ReactNode }) {
   return (
     <div className="empty">
       <div className="empty-art" aria-hidden>

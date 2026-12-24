@@ -67,7 +67,7 @@ function Results({ query, sort, q, tl, info, setSort }: { query: string; sort: "
     <PhotoList
       query={query}
       flat={sort === "relevance"}
-      emptyBird="owen-think"
+      emptyBird="nothing-found"
       emptyText={t("photos.search.empty", "Nothing matches yet. Try other words, or another language.")}
       head={
         <>

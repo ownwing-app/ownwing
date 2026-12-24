@@ -8,7 +8,7 @@ import { isMap, truthyJson } from "../runtime/values.ts";
 import { Frame, useRun } from "./frame.tsx";
 import { BlockView, ChildLayout, Kids, Slot, register, type BlockProps } from "./block.tsx";
 import { useApp, useEval, useScreen } from "./context.tsx";
-import { Bird } from "./bird.tsx";
+import { Bird, sceneFor } from "./bird.tsx";
 import { Icon } from "./icons.tsx";
 import { Menu, resolveMenu, useMenuState, type Item } from "./menu.tsx";
 import { useSrc } from "./content.tsx";
@@ -271,7 +271,7 @@ function Empty({ block }: BlockProps) {
   const icon = block.icon === undefined ? "" : str(x.val(block.icon));
   return (
     <Frame block={block} className="ow-empty">
-      <Bird name={/search|filter/i.test(icon) ? "think" : /check|moon|bell/i.test(icon) ? "sleep" : "owen"} />
+      <Bird scene={sceneFor(icon)} />
       {icon ? <span className="ow-tile is-mid" aria-hidden><Icon name={icon} size={24} /></span> : null}
       <h2 className="ow-empty-title">{str(x.val(block.title))}</h2>
       {block.message !== undefined ? <p className="ow-empty-msg">{str(x.val(block.message))}</p> : null}

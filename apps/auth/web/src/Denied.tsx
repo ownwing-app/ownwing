@@ -23,7 +23,7 @@ export function Denied() {
   }, [app]);
   return (
     <ErrorView
-      bird={notReady ? "owen-think" : "luna"}
+      bird={notReady ? "not-ready" : "not-yours"}
       badge={<AppMark id={app} size={56} site={found?.site} />}
       title={notReady ? t("denied.soon.title", "{app} is coming soon", { app: cap(name) }) : t("denied.title", "You don't have {app}", { app: name })}
       text={notReady ? t("denied.soon.text", "{app} doesn't keep everyone's things apart yet, so for now only the owner can open it.", { app: cap(name) }) : t("denied.text", "Ask your OwnWing admin to give you {app}.", { app: name })}

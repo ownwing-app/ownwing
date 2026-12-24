@@ -215,7 +215,7 @@ export function PersonPage({ me, sub }: PaneProps & { sub: string }) {
   const p = people?.find((x) => x.sub === sub);
   useTitle(p?.name ?? t("person.one", "Person"));
   if (!people || !catalog) return <NavBar back={people_()} title={<Spinner />} />;
-  if (!p) return (<><NavBar back={people_()} title={t("person.one", "Person")} /><EmptyState bird="owen-think" title={t("person.gone", "No one with this account any more.")} /></>);
+  if (!p) return (<><NavBar back={people_()} title={t("person.one", "Person")} /><EmptyState bird="gone" title={t("person.gone", "No one with this account any more.")} /></>);
   return <PersonForm key={p.sub} p={p} me={me.user!.sub} catalog={catalog} groups={groups} onChanged={reload} />;
 }
 
@@ -360,7 +360,7 @@ export function GroupPage({ id }: PaneProps & { id: string }) {
   const existing = id === "new" ? null : groups.find((g) => g.id === id);
   useTitle(existing?.name ?? t("group.new", "New group"));
   if (!people || !catalog || (id !== "new" && !existing && groups.length === 0)) return <NavBar back={people_()} title={<Spinner />} />;
-  if (id !== "new" && !existing) return (<><NavBar back={people_()} title={t("group.one", "Group")} /><EmptyState bird="owen-think" title={t("group.gone", "This group is gone.")} /></>);
+  if (id !== "new" && !existing) return (<><NavBar back={people_()} title={t("group.one", "Group")} /><EmptyState bird="gone" title={t("group.gone", "This group is gone.")} /></>);
   return <GroupForm key={existing?.id ?? "new"} existing={existing ?? null} catalog={catalog} people={people} onChanged={reload} />;
 }
 

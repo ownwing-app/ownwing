@@ -3,7 +3,6 @@ package app.ownwing.ui
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -226,13 +225,12 @@ fun ChoiceRow(title: String, current: String, options: List<Pair<String, String>
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun SwatchPicker(selected: String, onPick: (String) -> Unit) {
-    val ring = MaterialTheme.colorScheme.onSurface
     OwnWingTile {
         androidx.compose.foundation.layout.FlowRow(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             SWATCHES.forEach { hex ->
                 val on = hex.equals(selected, ignoreCase = true)
                 Box(
-                    Modifier.size(44.dp).clip(CircleShape).background(parseHex(hex)).let { if (on) it.border(3.dp, ring, CircleShape) else it }.clickable { onPick(hex) },
+                    Modifier.size(44.dp).clip(CircleShape).background(parseHex(hex)).clickable { onPick(hex) },
                     contentAlignment = Alignment.Center,
                 ) { if (on) Icon(Sym.Check, null, tint = Brand.ink.day, modifier = Modifier.size(22.dp)) }
             }

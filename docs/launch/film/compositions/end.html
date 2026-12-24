@@ -11,7 +11,7 @@
           + `<div class="cmd" style="position:absolute;left:460px;top:440px;width:1000px;height:150px;border-radius:75px;background:var(--ink);color:#fff;font:600 60px/150px 'Geist Mono';text-align:center;white-space:pre"><span style="color:var(--gold)">$ </span><span class="typed"></span></div>`
           + say("t2", "Your agent does the rest", 0, 936, "left:0;width:1920px;text-align:center;font-size:80px;color:#fff;z-index:2")
           + `<div class="blue" style="position:absolute;left:0;right:0;top:${FLOOR}px;bottom:0;background:var(--blue)"></div>`
-          + svg(put(-260, FLOOR + 6, 0.5, () => g("mover", F.bill())) + flock.map(([x, z, d, fl]) => put(x, FLOOR + 6, z, () => g("bird", d()), fl)).join(""))
+          + svg(put(-260, FLOOR + 6, 0.5, () => g("mover", F.bill())) + flock.map(([x, z, d, fl], i) => put(x, FLOOR + 6, z, () => g(i < 6 ? "bird" : "bird late", d()), fl)).join(""))
           + `<img class="logo" src="assets/brand/ownwing-logo.svg" alt="" style="position:absolute;left:530px;top:110px;width:860px">`
           + say("t0", "Free. Open source. Yours.", 0, 220, "left:0;width:1920px;text-align:center;font-size:150px") + say("t3", "Come on in", 0, 350, "left:0;width:1920px;text-align:center;font-size:120px") + `<div class="url" style="position:absolute;left:0;right:0;top:940px;text-align:center;color:#fff;font:800 60px Gabarito;letter-spacing:-.01em">ownwing.app</div>`;
         const tF = at("f2", "free"), tO = at("f2", "ownwing"), a = at("f1", "one") - 0.1;
@@ -23,7 +23,8 @@
         // Bill carries everything over, hop by hop, while the agent does the rest
         const go = at("f1", "command") - 0.2, hops = 9, step = (tF - 0.1 - go) / hops;
         for (let i = 0; i < hops; i++) tl.to($(".mover"), { x: ((2440 / 0.5) * (i + 1)) / hops, duration: step, ease: "sine.inOut" }, go + i * step).fromTo($(".mover"), { y: 0 }, { y: -90, duration: step / 2, repeat: 1, yoyo: true, ease: "power2.out", immediateRender: false }, go + i * step);
-        lands(".bird", tF - 0.05, { y: -1300 }, { duration: 0.7, ease: "bounce.out", stagger: 0.13 });
+        lands(".bird:not(.late)", tF - 0.05, { y: -1300 }, { duration: 0.7, ease: "bounce.out", stagger: 0.13 });
+        lands(".late", tF + 0.6, { x: -900 }, { duration: 0.7, ease: "power3.out" }); // Tap walks in from the side: from above he would cross the words
         lands(".logo", tO - 0.12, { y: -460 }); tip(".t3", at("f2", "come") - 0.03, null); pop(".url", at("f2", "in", { edge: 1 }) + 0.1);
         nod(".bird", tO + 0.6, 6, 0.7, 2); blink(".bird", [tO + 1.4, tO + 3.1]);
       });

@@ -33,7 +33,6 @@
 .cal-check input:checked + .cal-box { background: var(--ink); border-color: var(--ink); color: var(--c); }
 .cal-check input:checked + .cal-box svg { display: block; }
 .cal-check input:focus-visible + .cal-box { outline: 3px solid var(--focus); outline-offset: 2px; }
-.side .cal-check input:focus-visible + .cal-box { outline-color: var(--ink); }
 .cal-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cal-shared { flex: none; }
 .cal-more { opacity: 0; }

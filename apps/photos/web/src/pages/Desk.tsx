@@ -207,7 +207,7 @@ export function DeskPage() {
             onPreview={(id) => navigate(`/desk?photo=${id}`, { replace: true })} />
         </Suspense>
       )}
-      <PhotoList query="view=folder&folder=To%20review" fileAs emptyBird="owen-cheer" onOpenPhoto={(id) => setReviewing({ start: id })} emptyText={t("photos.desk.empty", "Nothing waiting. The sorter was sure about everything.")} />
+      <PhotoList query="view=folder&folder=To%20review" fileAs emptyBird="all-sorted" onOpenPhoto={(id) => setReviewing({ start: id })} emptyText={t("photos.desk.empty", "Nothing waiting. The sorter was sure about everything.")} />
     </>
   );
 }

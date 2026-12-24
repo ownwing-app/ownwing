@@ -612,7 +612,7 @@ struct VaultScreen: View {
                     FolderScreen(id: node.id, name: node.name, root: false)
                         .safeAreaInset(edge: .top) { openBar(v) }
                 } else {
-                    Moment(.luna, title: v.node == nil ? t("ios.files.vault.make_title", "Keep private files behind {biometry}", ["biometry": Biometry.name]) : t("ios.files.vault.locked", "The Vault is locked"),
+                    Moment(.locked, title: v.node == nil ? t("ios.files.vault.make_title", "Keep private files behind {biometry}", ["biometry": Biometry.name]) : t("ios.files.vault.locked", "The Vault is locked"),
                            message: v.node == nil
                                ? t("ios.files.vault.make_text", "The Vault stays locked until you confirm it's you, then stays open for {minutes} minutes on this iPhone. Its files never show in Recent, Starred or search.", ["minutes": v.openMinutes])
                                : t("ios.files.vault.locked_text", "Confirm it's you to open it for {minutes} minutes.", ["minutes": v.openMinutes]), floor: 0.4) {

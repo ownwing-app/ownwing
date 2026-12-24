@@ -13,14 +13,14 @@ const pomodoro = process.env.POMODORO ?? store + "pomodoro/raw";
 const community = process.env.COMMUNITY ?? store + readdirSync(store).find((d) => d !== "pomodoro" && existsSync(`${store}${d}/raw/web-1-light.png`)) + "/raw";
 const copy = (from, to) => { mkdirSync(film + to.replace(/[^/]+$/, ""), { recursive: true }); cpSync(from, film + to); };
 copy(brand + "flock/flock.js", "assets/brand/flock.js");
-for (const f of ["ownwing-logo", "ownwing-logo-dark"]) copy(`${brand}${f}.svg`, `assets/brand/${f}.svg`);
+for (const f of ["ownwing-logo", "ownwing-logo-blue"]) copy(`${brand}${f}.svg`, `assets/brand/${f}.svg`);
 for (const f of ["gabarito", "geist", "geist-mono"]) copy(`${launch}gallery/fonts/${f}-latin-wght-normal.woff2`, `assets/fonts/${f}.woff2`);
 for (const f of ["web-home", "web-photos", "web-files", "web-calendar", "ios-photos", "ios-calendar", "and-calendar"]) copy(`${launch}gallery/shots/${f}.webp`, `assets/shots/${f}.webp`);
 for (const [f, to] of [["web-2-light", "pomodoro-web"], ["iphone-1-light", "pomodoro-ios"], ["android-3-light", "pomodoro-and"]]) copy(`${pomodoro}/${f}.png`, `assets/shots/${to}.png`);
 copy(`${community}/web-1-light.png`, "assets/shots/community-web.png");
 
 // how wide each word is, at 100 px
-const words = ["Your", "photos", "files", "plans", "in someone else’s", "cloud", "Every", "photo", "file", "reminder", "note", "contact", "plan", "Missing an", "app?"];
+const words = ["Your", "photos", "files", "plans", "On their", "cloud", "Every", "photo", "file", "reminder", "note", "contact", "plan", "Missing an", "app?"];
 const font = readFileSync(film + "assets/fonts/gabarito.woff2").toString("base64");
 const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {}), p = await b.newPage();
 await p.setContent(`<style>@font-face{font-family:G;src:url(data:font/woff2;base64,${font});font-weight:400 900}span{font:800 100px/1 G;letter-spacing:-.035em;white-space:pre;position:absolute}</style>${words.map((w) => `<span>${w}</span>`).join("")}`);

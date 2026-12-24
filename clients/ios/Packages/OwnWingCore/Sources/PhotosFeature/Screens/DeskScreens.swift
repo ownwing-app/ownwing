@@ -400,7 +400,7 @@ struct ReviewDeck: View {
             ErrorBanner(e) { Task { await load() } }.padding(16)
             Spacer()
         } else if review.value != nil {
-            PhotosEmpty(text: labels.isEmpty ? t("ios.photos.nothing_in_to_review", "Nothing waiting in To review.") : t("ios.photos.last_one", "That was the last one. Apply your labels when you're ready."))
+            PhotosEmpty(bird: .allSorted, text: labels.isEmpty ? t("ios.photos.nothing_in_to_review", "Nothing waiting in To review.") : t("ios.photos.last_one", "That was the last one. Apply your labels when you're ready."))
             Spacer()
         } else {
             ProgressView().frame(maxHeight: .infinity)
@@ -482,7 +482,7 @@ struct ReviewDeck: View {
             }
         }
         .scrollContentBackground(.hidden)
-        .overlay { if labels.isEmpty { PhotosEmpty(text: t("ios.photos.no_labels_yet_pick_a", "No labels yet. Pick a folder for a photo and it shows up here.")) } }
+        .overlay { if labels.isEmpty { PhotosEmpty(bird: .noTag, text: t("ios.photos.no_labels_yet_pick_a", "No labels yet. Pick a folder for a photo and it shows up here.")) } }
     }
 
     func label(_ it: SorterReview.Item, _ cat: String) {

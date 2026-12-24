@@ -234,7 +234,7 @@ export function MemoriesPage() {
       {!feed && <CardsSkeleton count={4} className="albums" />}
       {feed?.featured && <Hero m={feed.featured} />}
       {feed?.shelves.map((s) => <Shelf key={s.id} shelf={s} />)}
-      {feed && !feed.shelves.length && <Empty title={t("photos.memories.none", "No memories yet")}><p>{t("photos.memories.empty_hint", "They appear as the library fills up: trips need photos with a place, moments need the search model.")}</p></Empty>}
+      {feed && !feed.shelves.length && <Empty bird="no-memories" title={t("photos.memories.none", "No memories yet")}><p>{t("photos.memories.empty_hint", "They appear as the library fills up: trips need photos with a place, moments need the search model.")}</p></Empty>}
       </div>
     </>
   );

@@ -272,7 +272,7 @@ struct AgendaView: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 18) {
                 if days.isEmpty && !model.events(in: model.visibleRange).isLoading {
-                    MessageView(.owen, title: t("ios.calendar.list_empty", "Nothing in the next month"))
+                    MessageView(.freeDay, title: t("ios.calendar.list_empty", "Nothing in the next month"))
                         .padding(.top, 40)
                 }
                 ForEach(days, id: \.day) { d in

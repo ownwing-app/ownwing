@@ -100,7 +100,7 @@ fun SearchScreen(ctl: FilesController, nav: FilesNav) {
         if (found == null) Text(t("android.files.search.hint_words", "Search every name in your drive, and the words inside your documents."), color = p.onSurfaceVariant, fontSize = 14.sp, modifier = Modifier.padding(24.dp))
         else {
             if (found.isNotEmpty()) Text(t("android.files.search.count", "{count, plural, one {# result} other {# results}}", mapOf("count" to found.size)), color = p.onSurfaceVariant, fontSize = 13.sp, modifier = Modifier.padding(start = 20.dp, bottom = 4.dp))
-            if (found.isEmpty()) EmptyState(t("android.files.search.none", "No matches"), modifier = Modifier.weight(1f), bird = Bird.Think)
+            if (found.isEmpty()) EmptyState(Bird.NothingFound, t("android.files.search.none", "No matches"), modifier = Modifier.weight(1f))
             else NodeCollection(
                 ctl, found, FilesSpace.Own, true, null, false, "", selecting, selected, { selected = it; selecting = it.isNotEmpty() },
                 open = { n, list -> if (n.folder) nav.push(FilesRoute.Folder(n.id, n.name)) else nav.view(list.filter { !it.folder }, list.filter { !it.folder }.indexOfFirst { it.id == n.id }.coerceAtLeast(0), FilesSpace.Own, "owner") },

@@ -12,7 +12,7 @@ for (const app of ["photos", "files", "calendar", "reminders", "contacts", "note
 }
 // Pomodoro, the example extension that ships with OwnWing, keeps its icon in its own folder
 copyFileSync(new URL("../../../extensions/pomodoro/icon.svg", import.meta.url), new URL("marks/pomodoro.svg", pub));
-for (const bird of ["owen-think", "tap", "nest"]) {
-  copyFileSync(new URL(`../../../apps/auth/web/public/flock/${bird}.svg`, import.meta.url), new URL(`flock/${bird}.svg`, pub));
+for (const bird of ["tap"]) {
+  copyFileSync(new URL(`flock/svg/${bird}.svg`, brand), new URL(`flock/${bird}.svg`, pub));
 }
 writeFileSync(new URL("../src/scripts/flock.js", import.meta.url), `${readFileSync(new URL("flock/flock.js", brand), "utf8")}\nexport default Flock;\n`);

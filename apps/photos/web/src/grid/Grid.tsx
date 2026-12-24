@@ -9,7 +9,7 @@ import { FLAG, api, keyHex, thumbUrl, type Timeline } from "../api";
 import { bytes, clock, dateline, datelineShort, duration, monthLine } from "../format";
 import { t } from "../i18n";
 import type { Layout, View } from "./layout";
-import { Empty, type Bird } from "../shell";
+import { Empty } from "../shell";
 import { Scrubber } from "./Scrubber";
 
 // The grid's words. They live out here because the drawing code below names its tiles `t`.
@@ -43,7 +43,7 @@ interface Props {
   onLongPress(index: number): void;
   emptyText?: string;
   /** the bird over it */
-  emptyBird?: Bird;
+  emptyBird?: string;
   hidden?: number; // asset id hidden while the viewer shows it
   dayLabels?: Record<string, string>; // day number -> main place that day
 }
@@ -499,7 +499,7 @@ export const Grid = forwardRef<GridHandle, Props>(function Grid(props, ref) {
   return (
     <div className={`grid-wrap view-${view}${props.selecting ? " selecting" : ""}`}>
       <div className="grid" ref={host} style={{ height: lay?.height ?? 0 }} aria-label={gridLabel()} role="list" />
-      {tl.n === 0 && <Empty bird={props.emptyBird}><p>{props.emptyText ?? emptyLabel()}</p></Empty>}
+      {tl.n === 0 && <Empty bird={props.emptyBird ?? "no-photos"}><p>{props.emptyText ?? emptyLabel()}</p></Empty>}
       {lay && tl.n > 30 && view !== "flat" && <Scrubber layout={lay} timeline={tl} hostRef={host} />}
     </div>
   );

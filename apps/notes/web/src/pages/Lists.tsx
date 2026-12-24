@@ -193,7 +193,7 @@ export function NoteGrid({ notes, empty, keepOrder = false }: { notes: NoteSumma
 }
 
 /** Nothing here: a bird, a line, a way on. */
-export function Empty({ bird = "owen", title, text, action }: { bird?: "owen" | "owen-think" | "owen-sleep" | "luna"; title: string; text: string; action?: ReactNode }) {
+export function Empty({ bird, title, text, action }: { bird: string; title: string; text: string; action?: ReactNode }) {
   return (
     <div className="empty">
       <div className="empty-art" aria-hidden>
@@ -230,12 +230,12 @@ export function Place({ view, trashDays }: { view: View; trashDays: number }) {
     here.set(null);
   }, [title]);
   const empties: Record<View, ReactNode> = {
-    all: <Empty bird="owen" title={t("notes.empty.all.title", "No notes yet")} text={t("notes.empty.all.text", "Write one, or bring yours from Google Keep, Evernote or Markdown files (New › Import).")} action={<NewButton />} />,
-    pinned: <Empty bird="owen" title={t("notes.empty.pinned.title", "Nothing pinned")} text={t("notes.empty.pinned.text", "Pin the notes you open often: they stay at the top of every list.")} />,
-    recent: <Empty bird="owen" title={t("notes.empty.recent.title", "Nothing recent")} text={t("notes.empty.recent.text", "The notes you change show here.")} />,
-    shared: <Empty bird="owen" title={t("notes.empty.shared.title", "Nothing shared with you")} text={t("notes.empty.shared.text", "When someone in your home shares a note or a folder with you, it shows here.")} />,
-    locked: <Empty bird="luna" title={t("notes.empty.locked.title", "No locked notes")} text={t("notes.empty.locked.text", "Lock a note from its menu: opening it then needs a fresh check with OwnWing. It isn't encryption: whoever runs the server can still read it.")} />,
-    trash: <Empty bird="owen" title={t("notes.empty.trash.title", "The trash is empty")} text={t("notes.empty.trash.text", "Notes you delete stay here for {days} days, then go for good.", { days: trashDays })} />,
+    all: <Empty bird="first-note" title={t("notes.empty.all.title", "No notes yet")} text={t("notes.empty.all.text", "Write one, or bring yours from Google Keep, Evernote or Markdown files (New › Import).")} action={<NewButton />} />,
+    pinned: <Empty bird="nothing-pinned" title={t("notes.empty.pinned.title", "Nothing pinned")} text={t("notes.empty.pinned.text", "Pin the notes you open often: they stay at the top of every list.")} />,
+    recent: <Empty bird="nothing-recent" title={t("notes.empty.recent.title", "Nothing recent")} text={t("notes.empty.recent.text", "The notes you change show here.")} />,
+    shared: <Empty bird="nothing-shared" title={t("notes.empty.shared.title", "Nothing shared with you")} text={t("notes.empty.shared.text", "When someone in your home shares a note or a folder with you, it shows here.")} />,
+    locked: <Empty bird="locked" title={t("notes.empty.locked.title", "No locked notes")} text={t("notes.empty.locked.text", "Lock a note from its menu: opening it then needs a fresh check with OwnWing. It isn't encryption: whoever runs the server can still read it.")} />,
+    trash: <Empty bird="trash-empty" title={t("notes.empty.trash.title", "The trash is empty")} text={t("notes.empty.trash.text", "Notes you delete stay here for {days} days, then go for good.", { days: trashDays })} />,
   };
   return (
     <div className="page">
@@ -331,7 +331,7 @@ export function FolderPage({ id }: { id: string }) {
       )}
       <NoteGrid
         notes={notes}
-        empty={<Empty bird="owen" title={t("notes.empty.folder.title", "No notes in this folder")} text={t("notes.empty.folder.text", "New notes made here stay in it.")} action={folder && folder.role !== "viewer" ? <NewButton folder={id} /> : undefined} />}
+        empty={<Empty bird="first-note" title={t("notes.empty.folder.title", "No notes in this folder")} text={t("notes.empty.folder.text", "New notes made here stay in it.")} action={folder && folder.role !== "viewer" ? <NewButton folder={id} /> : undefined} />}
       />
     </div>
   );
@@ -343,7 +343,7 @@ export function TagPage({ tag }: { tag: string }) {
   return (
     <div className="page">
       <PageHead kicker={t("notes.tag.kicker", "Tag")} title={`#${tag}`} sub={notes ? noteCount(notes.length) : undefined} tools={<ViewToggle />} />
-      <NoteGrid notes={notes} empty={<Empty bird="owen-think" title={t("notes.empty.tag.title", "No notes with this tag")} text={t("notes.empty.tag.text", "Write #{tag} in a note to find it here.", { tag })} />} />
+      <NoteGrid notes={notes} empty={<Empty bird="no-tag" title={t("notes.empty.tag.title", "No notes with this tag")} text={t("notes.empty.tag.text", "Write #{tag} in a note to find it here.", { tag })} />} />
     </div>
   );
 }
@@ -381,9 +381,9 @@ export function SearchPage() {
     <div className="page">
       <PageHead title={q ? t("notes.search.title", "“{q}”", { q }) : t("notes.search", "Search")} sub={notes ? noteCount(notes.length) : undefined} tools={<ViewToggle />} />
       {q ? (
-        <NoteGrid notes={notes} keepOrder empty={<Empty bird="owen-think" title={t("notes.search.none.title", "Nothing found")} text={t("notes.search.none.text", "No note has these words. Try fewer, or another spelling.")} />} />
+        <NoteGrid notes={notes} keepOrder empty={<Empty bird="nothing-found" title={t("notes.search.none.title", "Nothing found")} text={t("notes.search.none.text", "No note has these words. Try fewer, or another spelling.")} />} />
       ) : (
-        <Empty bird="owen" title={t("notes.search.start.title", "Search every note")} text={t("notes.search.start.text", "Titles, text, checklists and #tags.")} />
+        <Empty bird="nothing-found" title={t("notes.search.start.title", "Search every note")} text={t("notes.search.start.text", "Titles, text, checklists and #tags.")} />
       )}
     </div>
   );

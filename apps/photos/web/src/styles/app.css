@@ -28,7 +28,7 @@
 .sel-actions { display: flex; align-items: center; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .sel-btn { display: inline-flex; align-items: center; gap: 8px; flex: none; height: 44px; padding: 0 16px; border-radius: var(--r-pill); font: 800 15px/1 var(--display); white-space: nowrap; }
 .sel-btn:hover { background: var(--hover); } .sel-btn:disabled { opacity: .4; }
-.sel-bar :focus-visible { outline-color: var(--ink); outline-offset: -3px; }
+.sel-bar :focus-visible { outline-offset: -3px; }
 .to-top { position: fixed; z-index: 34; inset-inline-end: 84px; bottom: calc(28px + var(--safe-b)); display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--accent-soft); color: var(--ink); box-shadow: var(--shadow-float); opacity: 0; translate: 0 14px; pointer-events: none; transition: opacity .2s, translate .35s var(--spring); }
 .to-top.shown { opacity: 1; translate: 0 0; pointer-events: auto; }
 body:has(.sel-bar) .to-top { display: none; }
@@ -278,7 +278,7 @@ html.scrubbing { cursor: grabbing; user-select: none; }
 
 /* the review: a photo at a time, on its own sheet */
 .review-deck { --rv-gap: 20px; position: fixed; z-index: 65; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--accent); color: var(--ink); outline: 0; animation: fade-in .18s; }
-.rv-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--rv-gap); padding: 16px 20px 14px 28px; color: var(--ink); } .rv-top :focus-visible { outline-color: var(--ink); }
+.rv-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--rv-gap); padding: 16px 20px 14px 28px; color: var(--ink); }
 .rv-heading { display: flex; align-items: baseline; gap: 14px; } .rv-title { font-size: 32px; line-height: 1.1; letter-spacing: -0.03em; } .rv-count { font-weight: 600; }
 .rv-bar { justify-self: end; width: min(100%, 320px); height: 14px; border-radius: 99px; background: var(--surface); overflow: hidden; } .rv-bar span { display: block; height: 100%; border-radius: 99px; background: var(--ink); transition: width .5s var(--spring); }
 .rv-close { width: 44px; height: 44px; color: inherit; }

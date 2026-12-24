@@ -235,7 +235,7 @@ private fun Results(results: HubResults, now: () -> Float, reduced: Boolean) {
     val c = MaterialTheme.colorScheme
     if (results.searching) { Note(t("android.hub.searching", "Searching…")); return }
     if (results.groups.isEmpty()) EmptyState(
-        t("android.hub.no_results_for", "No results for “{query}”", mapOf("query" to results.query)), bird = Bird.Think,
+        Bird.NothingFound, t("android.hub.no_results_for", "No results for “{query}”", mapOf("query" to results.query)),
         modifier = Modifier.padding(top = SectionGap).arrive { HubEntrance.resultRow(0, now(), reduced) },
     )
     var first = 0

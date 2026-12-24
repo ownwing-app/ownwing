@@ -200,8 +200,8 @@ fun NotesSearchContent(query: String, onQuery: (String) -> Unit, results: List<a
     }) {
         error?.let { ErrorBanner(it, Modifier.padding(horizontal = 16.dp)) }
         when {
-            results == null -> EmptyState(t("android.notes.search_prompt", "Search your notes"), t("android.notes.search_hint", "Search the titles and words of your notes."), Modifier.weight(1f), Bird.Think)
-            results.isEmpty() -> EmptyState(t("android.notes.search_none", "No matches"), modifier = Modifier.weight(1f), bird = Bird.Think)
+            results == null -> EmptyState(Bird.NothingFound, t("android.notes.search_prompt", "Search your notes"), t("android.notes.search_hint", "Search the titles and words of your notes."), Modifier.weight(1f))
+            results.isEmpty() -> EmptyState(Bird.NothingFound, t("android.notes.search_none", "No matches"), modifier = Modifier.weight(1f))
             else -> LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 itemsIndexed(results, key = { _, i -> i.id }) { index, i ->
                     Column(

@@ -132,9 +132,9 @@ struct NoteListScreen: View {
         .overlay {
             if notes.isEmpty && sub.isEmpty {
                 if let e = state.error {
-                    Moment(.owenSleep, title: t("ios.notes.down", "Notes isn't answering"), message: e.localizedDescription, floor: 0.52, height: 200)
+                    Moment(.offline, title: t("ios.notes.down", "Notes isn't answering"), message: e.localizedDescription, floor: 0.52, height: 200)
                 } else if !state.isLoading, state.value != nil {
-                    Moment(place == .view(.locked) ? .luna : .owen, title: empty.title, message: empty.text)
+                    Moment(empty.bird, title: empty.title, message: empty.text)
                 } else {
                     ProgressView()
                 }
@@ -158,13 +158,13 @@ struct NoteListScreen: View {
         }
     }
 
-    var empty: (title: String, text: String) {
+    var empty: (bird: Drawing, title: String, text: String) {
         switch place {
-        case .view(.trash): (t("ios.notes.empty.trash", "The trash is empty"), t("ios.notes.empty.trash_text", "Deleted notes stay here for 30 days."))
-        case .view(.shared): (t("ios.notes.empty.shared", "Nothing shared with you"), t("ios.notes.empty.shared_text", "Notes and folders others share with you show here."))
-        case .view(.locked): (t("ios.notes.empty.locked", "No locked notes"), t("ios.notes.empty.locked_text", "Lock a note from its menu to keep it behind {biometry}.", ["biometry": Biometry.name]))
-        case .view(.pinned): (t("ios.notes.empty.pinned", "No pinned notes"), t("ios.notes.empty.pinned_text", "Pin a note to keep it at the top."))
-        default: (t("ios.notes.empty.notes", "No notes yet"), t("ios.notes.empty.notes_text", "Write the first one. It stays in your house."))
+        case .view(.trash): (.trashEmpty, t("ios.notes.empty.trash", "The trash is empty"), t("ios.notes.empty.trash_text", "Deleted notes stay here for 30 days."))
+        case .view(.shared): (.nothingShared, t("ios.notes.empty.shared", "Nothing shared with you"), t("ios.notes.empty.shared_text", "Notes and folders others share with you show here."))
+        case .view(.locked): (.locked, t("ios.notes.empty.locked", "No locked notes"), t("ios.notes.empty.locked_text", "Lock a note from its menu to keep it behind {biometry}.", ["biometry": Biometry.name]))
+        case .view(.pinned): (.nothingPinned, t("ios.notes.empty.pinned", "No pinned notes"), t("ios.notes.empty.pinned_text", "Pin a note to keep it at the top."))
+        default: (.firstNote, t("ios.notes.empty.notes", "No notes yet"), t("ios.notes.empty.notes_text", "Write the first one. It stays in your house."))
         }
     }
 }
@@ -250,11 +250,11 @@ struct NotesSearchScreen: View {
         } }
         .overlay {
             if let error {
-                MessageView(.owenSleep, title: t("ios.notes.down", "Notes isn't answering"), message: error).padding(16)
+                MessageView(.offline, title: t("ios.notes.down", "Notes isn't answering"), message: error).padding(16)
             } else if query.isEmpty {
-                MessageView(.owen, title: t("ios.notes.search.title", "Search your notes"), message: t("ios.notes.search.text", "Words inside every note, and #tags.")).padding(16)
+                MessageView(.nothingFound, title: t("ios.notes.search.title", "Search your notes"), message: t("ios.notes.search.text", "Words inside every note, and #tags.")).padding(16)
             } else if results.isEmpty {
-                MessageView(.owenThink, title: t("ios.notes.search.none", "No results for “{query}”", ["query": query])).padding(16)
+                MessageView(.nothingFound, title: t("ios.notes.search.none", "No results for “{query}”", ["query": query])).padding(16)
             }
         }
         .notesShell()

@@ -4,9 +4,7 @@ import type { ReactNode } from "react";
 import { signIn, signOut, stayHere, type Me } from "./api";
 import { t } from "./i18n";
 
-type Bird = "owen" | "owen-think" | "owen-sleep" | "luna" | "bill";
-
-export function Moment({ bird, children }: { bird: Bird; children: ReactNode }) {
+export function Moment({ bird, children }: { bird: string; children: ReactNode }) {
   return (
     <main className="ow-moment">
       <div className="ow-sky">
@@ -23,7 +21,7 @@ export function Moment({ bird, children }: { bird: Bird; children: ReactNode }) 
 /** Signed out (after Sign out, or a cancelled trip): the button, never an automatic bounce. */
 export function Login() {
   return (
-    <Moment bird="owen">
+    <Moment bird="owen-key">
       <h1 className="ow-title">{t("files.signin.title", "Sign in to Files")}</h1>
       <p className="ow-text">{t("files.signin.intro", "Your files on your own server: one drive for you, on OwnWing.")}</p>
       <button type="button" className="ow-btn" onClick={signIn}>
@@ -36,7 +34,7 @@ export function Login() {
 /** Off to OwnWing (signIn() already left); after 3 s, a way back to the button. */
 export function Leaving({ onCancel }: { onCancel: () => void }) {
   return (
-    <Moment bird="owen">
+    <Moment bird="owen-key">
       <p className="ow-wait" role="status">
         <span className="ow-spin" aria-hidden />
         {t("files.signin.leaving", "Taking you to OwnWing to sign in…")}
@@ -56,7 +54,7 @@ export function Leaving({ onCancel }: { onCancel: () => void }) {
 }
 
 /** What stops Files from opening: a bird, a title, one sentence, one button. */
-function Problem({ bird, title, text, action, onAction }: { bird: Bird; title: string; text: string; action: string; onAction: () => void }) {
+function Problem({ bird, title, text, action, onAction }: { bird: string; title: string; text: string; action: string; onAction: () => void }) {
   return (
     <Moment bird={bird}>
       <h1 className="ow-title">{title}</h1>
@@ -72,7 +70,7 @@ function Problem({ bird, title, text, action, onAction }: { bird: Bird; title: s
 
 /** Files couldn't say who you are (the server, the network). */
 export function CantOpen({ error }: { error: string }) {
-  return <Problem bird="owen-sleep" title={t("files.cant_open.title", "Files couldn't open")} text={error} action={t("files.try_again", "Try again")} onAction={signIn} />;
+  return <Problem bird="broken" title={t("files.cant_open.title", "Files couldn't open")} text={error} action={t("files.try_again", "Try again")} onAction={signIn} />;
 }
 
 /** Signed in, but the OwnWing role has no drive of their own. */
@@ -80,7 +78,7 @@ export function NoDrive({ me }: { me: Me }) {
   const first = me.person.name.split(" ")[0];
   return (
     <Problem
-      bird="luna"
+      bird="not-yours"
       title={t("files.no_drive.title", "No drive for you yet, {name}", { name: first })}
       text={t("files.no_drive.text", "Your OwnWing role doesn't include a drive of your own, and sharing comes in a later version of Files. Ask an admin for the “Own drive” role.")}
       action={t("files.menu.sign_out", "Sign out")}

@@ -7,7 +7,7 @@ This system is a product with versions, so later changes stay cheap. `tokens.jso
 1. Pick its colour from the reserved list below. If none fits, the new one must keep 4.5:1 with `ink`, and sit clearly apart from its neighbours.
 2. Add its colour, paint, text and soft tokens for both themes. The build works them out from the one bright colour and refuses a pair that fails.
 3. Draw its symbol in the flock's line, about 72 units wide on the 120 tile: a thing people know, white first, one part gold. It must read at 20 px.
-4. Decide if its main page counts something. If it does, show it as a row of pieces.
+4. Decide if its main page counts something. If it does, show it as a row of plain bars.
 5. Preview its main screen on the web, iPhone and Android, light and dark, before building.
 
 **Reserved colours:** lime `#A3D43B`, clay `#D9A066`, orchid `#D986EA`, steel `#8FA9CC`.
@@ -41,4 +41,4 @@ A replacement removes what it replaces in the same change. We don't keep an old 
 - [ ] Every control has a name, a focus ring and 44 px of room
 - [ ] Finished without motion when reduced motion is on
 - [ ] The same words and order on the web, iPhone and Android
-- [ ] The logo reads at 20 px, and its symbol stays clear of the tile's edge and the room's joints
+- [ ] The logo reads at 20 px, and its symbol stays clear of the tile's edge

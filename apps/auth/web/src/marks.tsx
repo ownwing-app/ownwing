@@ -37,7 +37,7 @@ export function AppMark({ id, size = 40, plain = false, site = false, name, colo
 /** An app with no icon of its own: its first letter in ink on a tile of its colour, with the family's line. */
 export function LetterMark({ name, color, size = 40 }: { name: string; color: string; size?: number }) {
   return (
-    <span aria-hidden className="letter-mark" style={{ width: size, height: size, borderRadius: "25%", borderWidth: Math.max(1, size * 0.038), background: piece(color), fontSize: size * 0.52 }}>
+    <span aria-hidden className="letter-mark" style={{ width: size, height: size, borderRadius: "25%", background: piece(color), fontSize: size * 0.52 }}>
       {letterOf(name)}
     </span>
   );

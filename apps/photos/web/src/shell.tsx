@@ -709,10 +709,9 @@ export function PageHead({ title, note, children }: { title: ReactNode; note?: R
   );
 }
 
-export type Bird = "owen" | "owen-think" | "owen-cheer" | "owen-sleep" | "luna" | "bill";
 
 /** Nothing here: a bird, a line, and what fills the page. */
-export function Empty({ bird = "owen", title, children }: { bird?: Bird; title?: ReactNode; children?: ReactNode }) {
+export function Empty({ bird, title, children }: { bird: string; title?: ReactNode; children?: ReactNode }) {
   return (
     <div className="empty">
       <div className="empty-art" aria-hidden>

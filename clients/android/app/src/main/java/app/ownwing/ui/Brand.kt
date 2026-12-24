@@ -46,7 +46,7 @@ object Brand {
     val gold = DayNight(Color(0xFFFFC83D), Color(0xFFFFC83D))
     /** The ground of a warning, with `ink` text. */
     val goldSoft = DayNight(Color(0xFFFFF1CC), Color(0xFF4A3D1C))
-    /** The dark ground a bird can stand on. */
+    /** The night ground a bird stands on. */
     val dusk = DayNight(Color(0xFF323B78), Color(0xFF323B78))
     /** Destructive words, errors, on `surface`, `ground` and `danger-soft`. */
     val danger = DayNight(Color(0xFFB4233A), Color(0xFFFF9CA6))

@@ -284,7 +284,7 @@ struct GroupsScreen: View {
     }
 
     var emptyGroups: some View {
-        MessageView(.nest, title: t("ios.contacts.groups.empty", "No groups"), message: t("ios.contacts.groups.empty_note", "A group is a label you put on contacts, like Family or Work."))
+        MessageView(.noTag, title: t("ios.contacts.groups.empty", "No groups"), message: t("ios.contacts.groups.empty_note", "A group is a label you put on contacts, like Family or Work."))
     }
 }
 
@@ -386,7 +386,7 @@ struct DuplicatesScreen: View {
     var noDuplicates: Bool { (model.duplicates.value ?? []).isEmpty && !model.duplicates.isLoading }
 
     var emptyDuplicates: some View {
-        MessageView(.owenCheer, title: t("ios.contacts.duplicates.none", "No duplicates"), message: t("ios.contacts.duplicates.none_note", "Contacts with the same name, email or phone show here."))
+        MessageView(.noDuplicates, title: t("ios.contacts.duplicates.none", "No duplicates"), message: t("ios.contacts.duplicates.none_note", "Contacts with the same name, email or phone show here."))
     }
 
     static func reason(_ r: String) -> String {
@@ -416,7 +416,7 @@ struct PhotosLinkSheet: View {
                     if let e = people.error { ErrorBanner(e) { Task { await load() } } }
                     let list = people.value ?? []
                     if list.isEmpty && !people.isLoading && people.error == nil {
-                        MessageView(.owen, title: t("ios.contacts.photos.none", "No people in Photos yet"))
+                        MessageView(.noFaces, title: t("ios.contacts.photos.none", "No people in Photos yet"))
                     }
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 92), spacing: 14)], spacing: 14) {
                         ForEach(list) { p in

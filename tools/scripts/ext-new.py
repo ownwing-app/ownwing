@@ -83,15 +83,14 @@ def bright(color: str) -> str:
 
 
 # a placeholder logo: a page with a list (the drawing docs/brand/system/assets.mjs makes from MARK)
-ICON = '''<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect x="2.300" y="2.300" width="115.400" height="115.400" rx="28" fill="{color}" stroke="#14183D" stroke-width="4.6"/><g transform="translate(60 60) rotate(0) scale(1 1)"><g transform="scale(1)"><path d="M-26 -36H26Q32 -36 32 -30V30Q32 36 26 36H-26Q-32 36 -32 30V-30Q-32 -36 -26 -36Z" fill="#fff" stroke="#14183D" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="-17" cy="-17" r="6" fill="#FFC83D" stroke="#14183D" stroke-width="4.6"/><path d="M-3 -17H18" fill="none" stroke="#14183D" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M-19 2H18M-19 19H8" fill="none" stroke="#14183D" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/></g></g></svg>'''
+ICON = '''<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" rx="30" fill="{color}"/><g transform="translate(60 60) rotate(0) scale(1 1)"><g transform="scale(1)"><path d="M-22 -36H8L26 -18V30Q26 36 20 36H-22Q-28 36 -28 30V-30Q-28 -36 -22 -36Z" fill="#fff" stroke="#fff" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="-13" cy="-15" r="6.5" fill="#FFC83D" /><path d="M-14 4H13M-14 20H5" fill="none" stroke="#323B78" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g></g></svg>'''
 
 MARK = '''// {name}'s logo: a placeholder (a page with a list) until it has its own; the ownwing-icons skill says how to
 // draw one. Then `node docs/brand/system/assets.mjs {id}` writes icon.svg{and_swift}.
 export default {{
   color: '{color}',
-  symbol: F => F.p('M-26 -36H26Q32 -36 32 -30V30Q32 36 26 36H-26Q-32 36 -32 30V-30Q-32 -36 -26 -36Z', F.w, 4.6)
-    + F.o(-17, -17, 6, F.y, 4.6) + F.l('M-3 -17H18', F.k, 4.6)
-    + F.l('M-19 2H18M-19 19H8', F.k, 4.6),{swift}
+  symbol: F => F.p('M-22 -36H8L26 -18V30Q26 36 20 36H-22Q-28 36 -28 30V-30Q-28 -36 -22 -36Z', F.w, 4.6)
+    + F.o(-13, -15, 6.5, F.y) + F.l('M-14 4H13M-14 20H5', F.k2, 5),{swift}
 }};
 '''
 
@@ -375,7 +374,7 @@ def main(argv=None):
         if not re.fullmatch(r"#[0-9A-F]{6}", color):
             die(f"--color {a.color!r}: #RRGGBB")
         if bright(color) != color:
-            print(f"ownwing: {color} is too dark for a logo's ink line; using {bright(color)}", file=sys.stderr)
+            print(f"ownwing: {color} is too dark for the dark words on it; using {bright(color)}", file=sys.stderr)
             color = bright(color)
     orders = [m.get("launcher", {}).get("order", 0) for _, m in manifests()]
     order = a.order if a.order is not None else (max(orders + [0]) // 10 + 1) * 10

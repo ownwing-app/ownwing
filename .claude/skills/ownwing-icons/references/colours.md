@@ -5,7 +5,7 @@ bright colour, and a pair that fails contrast stops the build.
 
 | App | Colour | Symbol | Gold is |
 |---|---|---|---|
-| OwnWing | `#3B6CFF` (home-screen ground, the roof) | cloud, folder, wing | the folder |
+| OwnWing | `#3B6CFF` (home-screen ground, the roof) | a bird that is a house | the beak |
 | Photos | `#FF7FA8` | a picture of hills | the sun |
 | Files | `#36A9FF` | an open folder with a page | the folder |
 | Notes | `#9A7BFF` | a page and a feather | nothing: the feather is pale blue |
@@ -19,5 +19,5 @@ bright colour, and a pair that fails contrast stops the build.
 until ink reads on it. An app without a known logo gets four squares on steel; an extension without an icon, its
 first letter in ink on its colour.
 
-The line and the symbol: ink `#14183D`, white, gold `#FFC83D`, pale blue `#A9C4FF`; blue `#3B6CFF` and its deep
+The symbol: white, gold `#FFC83D`, pale blue `#A9C4FF`; blue `#3B6CFF` and its deep
 `#2347D9` sparingly inside a symbol.
