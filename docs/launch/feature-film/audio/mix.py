@@ -26,18 +26,17 @@ bed[-int(0.4 * SR):] *= np.linspace(1, 0, int(0.4 * SR))[:, None]
 bed *= 10 ** (-3 / 20)
 
 # (effect, bar, dB) ; db is the effect's peak against full scale
-CUES = [("pop", 0.02, -17), ("pop", 0.52, -17), ("pop", 1.02, -17), ("click", 1.62, -15),
-        ("whoosh-short", 3.44, -18), ("click", 3.5, -10), ("click-soft", 3.86, -11), ("impact-bass-1", 4.0, -9), ("whoosh", 4.02, -17),
-        ("whoosh-short", 5.95, -17), ("whoosh", 6.82, -17), ("whoosh-short", 8.03, -19), ("whoosh-short", 9.0, -20), ("whoosh", 9.82, -18),
-        ("whoosh-short", 11.0, -20), ("pop", 11.52, -18), ("pop", 11.77, -18), ("pop", 12.02, -18), ("whoosh", 12.82, -18),
-        ("pop", 12.95, -21), ("pop", 13.08, -21), ("pop", 13.2, -21), ("pop", 13.33, -21), ("whoosh-short", 13.58, -19), ("whoosh-short", 14.65, -20),
-        ("whoosh-short", 15.65, -20), ("pop", 16.69, -15), ("click", 17.0, -10), ("click-soft", 17.25, -9), ("click-soft", 17.5, -9), ("click-soft", 17.75, -9), ("click", 18.0, -9),
-        ("pop", 18.04, -14), ("whoosh-short", 18.35, -20), ("whoosh", 18.55, -18), ("whoosh", 19.05, -16), ("whoosh-short", 20.3, -19),
-        ("pop", 20.54, -16), ("pop", 20.79, -16), ("whoosh", 21.82, -17), ("whoosh-short", 22.8, -18)]
-CUES += [("pop", 22.87 + i * 0.07 / BAR, -23 + (i % 2)) for i in range(8)]
-CUES += [("whoosh", 24.03, -17), ("pop", 24.14, -17), ("pop", 25.74, -13)]
-TYPED = "Build me a focus timer"
-CUES += [("key-press", 15.85 + (i + 1) * 0.9 / len(TYPED), -24 - 2 * (i % 3)) for i, c in enumerate(TYPED) if c != " "]
+CUES = [("whoosh-short", 2.75, -23), ("click", 3.04, -12), ("whoosh-short", 3.86, -18), ("impact-bass-1", 4.0, -9), ("whoosh", 4.03, -17), ("whoosh-short", 4.68, -20),
+        ("whoosh", 6.22, -15), ("click", 7.98, -9), ("whoosh-short", 8.06, -17), ("whoosh", 9.78, -18), ("whoosh-short", 11.05, -19), ("whoosh-short", 11.2, -21),
+        ("whoosh-short", 12.38, -19), ("pop", 12.63, -14), ("pop", 12.9, -18), ("click", 14.2, -9), ("whoosh", 14.42, -18), ("whoosh-short", 15.05, -20),
+        ("pop", 15.64, -15), ("whoosh-short", 15.86, -20), ("click-soft", 16.02, -8), ("chime", 16.2, -19), ("whoosh-short", 17.42, -19), ("pop", 17.65, -18),
+        ("click", 18.92, -9), ("whoosh-short", 19.08, -18), ("pop", 19.66, -13), ("impact-bass-1", 20.0, -13), ("whoosh", 20.05, -17), ("whoosh-short", 21.08, -19), ("whoosh-short", 21.2, -21),
+        ("whoosh-short", 22.06, -18), ("whoosh-short", 22.28, -19), ("pop", 22.5, -12), ("whoosh", 23.74, -15), ("whoosh-short", 24.14, -20),
+        ("click-soft", 24.5, -10), ("click-soft", 24.75, -10), ("click-soft", 25.25, -10), ("pop", 25.52, -14)]
+CUES += [("pop", 6.42 + (i * 0.055 + 0.08) / BAR, -22 + (i % 2)) for i in range(7)] + [("pop", 8.2 + i * 0.075, -24) for i in range(6)] + [("pop", 9.82 + i * 0.075, -25) for i in range(5)]
+# every sentence that is typed, key by key: (words, from, to)
+for text, a, z in [("re do your photos live?", 0.04, 0.74), ("x" * 7, 1.4, 1.54), ("On somebody else's computer.", 1.6, 2.28), ("your own", 3.12, 3.4), ("Move the design review to Friday", 13.02, 13.9), ("Build me a focus timer", 17.95, 18.62)]:
+    CUES += [("key-press", a + (i + 1) * (z - a) / len(text), -21 - 2 * (i * 7 % 3)) for i, c in enumerate(text) if c != " "]
 fx = np.zeros((n, 2)); got = {}
 for name, bar, db in CUES:
     if name not in got:

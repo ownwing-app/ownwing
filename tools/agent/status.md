@@ -59,7 +59,7 @@ The product's state. An install's own state (what's deployed where, its open ite
 Newest first; git log has the detail.
 
 - **2026-12-24** · A colour never sits on itself: on every system an app's frame is its pale colour and its logo keeps the full one; listings, posts and launch pictures stand on the plain ground around it.
-- **2026-12-24** · The feature film (`docs/launch/feature-film/`): 55 seconds, no voice, one shape that becomes every screen. Not on YouTube or the site yet.
+- **2026-12-24** · The feature film (`docs/launch/feature-film/`): the main film, 55 seconds, no voice: a product reveal on white with the real screens. Not on YouTube or the site yet.
 - **2026-12-24** · Community apps in the new brand: the repository's page and words, its index's page, every listed app at its rebranded commit, and ownwing.app/apps on the pale sky with each app's feature graphic on its card.
 - **2026-12-24** · 0.3.0, prepared: the rebrand (a house of your own, the flock, every app a room in its colour, Home's app
   library) on every client, and a new introduction film (`docs/launch/film/`, 1:30). Left for the owner: the tag, the npm

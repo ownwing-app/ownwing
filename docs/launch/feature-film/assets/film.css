@@ -7,22 +7,24 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #fff; 
 #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #fff; }
 #root > .clip { position: absolute; inset: 0; }
 .stage { position: absolute; inset: 0; overflow: hidden; background: #fff; color: #14183D; }
-.stage > * { position: absolute; }
-/* the one thing in the middle, and the two that stand beside it */
-.hero, .side { left: 0; top: 0; overflow: hidden; border-style: solid; border-color: #DCE6FF; background: #fff; }
-.lay { position: absolute; inset: 0; overflow: hidden; }
-.lay > svg { position: absolute; left: 50%; top: 50%; }
-.screen { position: absolute; left: 50%; top: 0; transform-origin: 0 0; }
-.screen > img { position: absolute; left: 0; top: 0; width: 100%; display: block; }
-.screen > i, .screen > b { position: absolute; display: block; }
-.side img { display: block; width: 100%; }
-/* words */
-.t { left: 0; top: 0; white-space: pre; font: 800 100px/1 "Gabarito", sans-serif; letter-spacing: -.035em; }
-.roll { overflow: hidden; height: 1.5em; } .roll > span { position: absolute; left: 0; top: .25em; }
-.line { left: 0; width: 1920px; text-align: center; white-space: pre; font: 800 100px/1 "Gabarito", sans-serif; letter-spacing: -.035em; }
+.stage > * { position: absolute; left: 0; top: 0; }
+/* titles */
+.t { white-space: pre; font: 800 100px/1 "Gabarito", sans-serif; letter-spacing: -.035em; }
+.line { width: 1920px; text-align: center; white-space: pre; font: 800 100px/1 "Gabarito", sans-serif; letter-spacing: -.035em; }
 .line span { display: inline-block; }
-.pill { position: absolute; left: 72px; top: 0; height: 100%; display: flex; align-items: center; font: 600 80px/1 "Geist", sans-serif; letter-spacing: -.03em; white-space: pre; }
-.pill u { display: inline-block; width: 5px; height: 88px; margin-left: 7px; background: #3667F6; }
-.send { position: absolute; right: 24px; top: 50%; width: 122px; height: 122px; margin-top: -61px; border-radius: 61px; background: #3667F6; }
-.cmd { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font: 600 54px/1 "Geist Mono", monospace; white-space: pre; }
+.mask { overflow: hidden; } .mask > div { position: absolute; left: 0; top: 0; white-space: pre; }
+/* the sentence that is typed, chosen and written again */
+.write { width: 1920px; height: 1080px; } .write > * { position: absolute; left: 0; top: 0; }
+.write .chosen { background: #DCE6FF; border-radius: 14px; }
+.cursor { background: #3B6CFF; }
+/* a page of an app: its own wall colour is its edge */
+.page { overflow: hidden; border-style: solid; background: #fff; }
+.sheet { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform-origin: 0 0; }
+.sheet > * { position: absolute; display: block; } .sheet > img { left: 0; top: 0; width: 1440px; height: 900px; }
+.page.phone img { display: block; width: 100%; }
+/* the box you ask in */
+.ask { overflow: hidden; background: #DCE6FF; }
+.ask > .in { position: absolute; left: 0; top: 50%; white-space: pre; font: 600 100px/1 "Geist", sans-serif; letter-spacing: -.03em; transform-origin: 0 50%; }
+.ask > svg, .ask > img { position: absolute; }
+.cmd { display: flex; align-items: center; justify-content: center; background: #14183D; color: #fff; font: 600 50px/1 "Geist Mono", monospace; white-space: pre; }
 .cmd s { color: #FFC83D; text-decoration: none; }
