@@ -1,121 +1,143 @@
 ---
-// ownwing.app's home: the page is a moving day, eleven sections. You arrive at a house, ask it something, see why you'd leave the
-// old one, move in, find out what holds it up, see every app light a window, add one, share it with the street,
-// sleep well, give everyone a key, and start. Each has one bird, one idea and one movement that shows it.
-// The drawings: src/scripts/scenes.js (from docs/brand/flock); the movement: src/scripts/home.js. With
-// reduced motion every scene is its finished picture; the words read without scripts.
+// ownwing.app's home: twelve sections, each one screen, and one scroll is one action: the next thing happens
+// where you are, or the next section comes. data-steps says how many things happen in a section. You arrive at a
+// house, ask it something, see its rooms, describe an app, see why that is quick, share it, see why you'd leave the
+// old place, move in, sleep well, give everyone a key, keep the gate closed, and start. Each has one idea and one
+// movement that shows it. The drawings: src/scripts/scenes.js (from docs/brand/flock); the movement and the
+// scroll: src/scripts/home.js. With reduced motion, a short window or no scripts the page simply scrolls and
+// every scene is its finished picture.
 import Base from "../layouts/Base.astro";
 import "../styles/home.css";
 import { DISCORD, INTRO, INSTALL, RELEASES } from "../lib/site";
+const lock = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7.5 11V8a4.500 4.500 0 0 1 9 0v3" fill="none" stroke="currentColor" stroke-width="3"/><rect x="4" y="10.500" width="16" height="11" rx="3" fill="currentColor"/></svg>';
 ---
 
 <Base home title="OwnWing: your agentic private cloud" description="Photos, files, calendar and notes on your own server, on the web, iPhone and Android. Stop looking and just ask: your AI agent finds it or does it. Missing an app? Describe it, and your coding agent builds it. Free and open source.">
-<section class="hero" data-scene="hero">
+<section class="hero" data-scene="hero"><div class="stick">
   <h1><span>Your agentic</span> <span>private</span> <span>cloud.</span></h1>
   <div class="art" id="s-hero"></div>
   <div class="copy">
     <p>Everything you keep, on your own server. Ask, and your agent finds it or does it. Missing an app? Describe it, and it gets built. All open source.</p>
-    <div class="row"><button type="button" class="cmd" data-copy={INSTALL}><span>{INSTALL}</span><b>Copy</b></button><a class="btn" href={DISCORD}>Join us on Discord</a></div>
-    <p class="fine"><a href={INTRO.youtube}>Watch the introduction ({INTRO.length})</a><a href="/docs/install/">An ongoing project: keep it off the internet for now</a></p>
+    <div class="row"><button type="button" class="cmd" data-copy={INSTALL}><span>{INSTALL}</span><b>Copy</b></button><a class="btn" href={INTRO.youtube}>Watch the introduction</a></div>
+    <a class="notice" href="#safe"><i set:html={lock} /><span><b>Early version: home network only.</b> Don’t open it to the internet yet.</span></a>
   </div>
-</section>
+  <button type="button" class="next" aria-label="Next"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 5v14M5.5 12.5L12 19l6.5-6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div></section>
 
-<section class="ask two" id="ask" data-scene="ask">
+<section class="ask" id="ask" data-scene="ask" data-steps="3"><div class="stick split">
   <div class="copy"><h2>Stop looking. Just ask.</h2><p>Your AI agent finds the note, moves the meeting and writes the list, in the apps on your own server.</p>
-    <p class="asked done"><span>What size are the kitchen shelves?</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i></p>
+    <p class="asked"><span>What size are the kitchen shelves?</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i></p>
     <div class="ideas" role="group" aria-label="Things to ask"><button type="button" aria-pressed="true" data-ask="What size are the kitchen shelves?">Find something</button><button type="button" aria-pressed="false" data-ask="Move the design review to Friday">Move a meeting</button><button type="button" aria-pressed="false" data-ask="Make reminders from my meeting notes">Make a list</button></div>
-    <p class="fine"><span>Use the agent you already have, or a model that runs at home. It sees only the apps you allow. <a href="/docs/mcp/">How it works</a></span></p>
+    <p class="fine"><span>Use the agent you already have, or a model that runs at home.</span> It sees only the apps you allow. <a href="/docs/mcp/">How it works</a></p>
   </div>
   <div class="art fetch"><div class="bird" aria-hidden="true"></div><div class="answers">
     <div class="answer note"><p><img src="/marks/notes.svg" alt="" width="32" height="32">Notes</p><h3>Kitchen</h3><p>Shelves: <mark>82 × 30 cm</mark></p><p>Wood: oiled oak</p></div>
     <div class="answer cal" hidden><p><img src="/marks/calendar.svg" alt="" width="32" height="32">Calendar</p><h3>Design review</h3><p><s>Thursday, 10:00</s></p><p><b>Friday, 10:00</b></p></div>
     <div class="answer todo" hidden><p><img src="/marks/reminders.svg" alt="" width="32" height="32">Reminders</p><ul><li>Send Bob the new logo</li><li>Book the room</li><li>Reply to the printer</li><li>Pick three photos</li></ul></div>
   </div></div>
-</section>
-
-<section class="rent two" data-scene="rent">
-  <div class="copy"><h2>You’re paying rent on your own photos.</h2><p>They live in somebody else’s house. The bill comes every month, and it only gets longer.</p></div>
-  <div class="art" id="s-rent"></div>
-</section>
-
-<section class="moving tall" data-scene="moving"><div class="stick">
-  <div class="copy mid"><h2>Bring everything with you.</h2><p>Bill moves you in from Google, iCloud, Outlook, Notion, Evernote and Keep. <a href="/docs/bring-your-data/">See what each app imports</a></p></div>
-  <div class="giant" aria-hidden="true"><b></b></div>
-  <div class="art" id="s-moving"></div>
 </div></section>
 
-<section class="plumbing tall" data-scene="plumbing"><div class="stick">
-  <div class="copy mid"><h2><span>The idea took a weekend.</span> <span>The plumbing took a month.</span></h2><p class="swap"><span>Every app I built needed all of this, again.</span><span>Now it’s built once, and every app gets it.</span></p></div>
-  <div class="art" id="s-plumbing"></div>
-</div></section>
-
-<section class="rooms" id="apps" data-scene="rooms">
-  <div class="copy mid"><h2>Every app is a room at home.</h2><p>Six are lit from the first day, on hardware you own. One window is waiting for yours.</p></div>
+<section class="rooms" id="apps" data-scene="rooms"><div class="stick mid">
+  <div class="copy"><h2>Every app is a room at home.</h2><p>Six are lit from the first day. One window is waiting for yours.</p></div>
   <div class="home">
     <div class="perch" aria-hidden="true"></div>
     <div class="top" aria-hidden="true"></div>
     <ul>
-    <li class="photo"><div class="pane" data-room="photo"></div><h3>Photos</h3><p>Timeline, albums, places and faces, with the phones’ backup.</p><small>Instead of iCloud Photos, Google Photos</small></li>
-    <li class="file"><div class="pane" data-room="file"></div><h3>Files</h3><p>Your folder, shared by link, a drive on your computer.</p><small>Instead of iCloud Drive, Dropbox</small></li>
-    <li class="cal"><div class="pane" data-room="cal"></div><h3>Calendar</h3><p>A family calendar, synced with the phones’ own.</p><small>Instead of Google Calendar</small></li>
-    <li class="note"><div class="pane" data-room="note"></div><h3>Notes</h3><p>Rich notes, edited together, offline too.</p><small>Instead of Apple Notes, Google Keep</small></li>
-    <li class="todo"><div class="pane" data-room="todo"></div><h3>Reminders</h3><p>Shared lists, groceries and chores.</p><small>Instead of Google Tasks, iCloud Reminders</small></li>
-    <li class="door" aria-hidden="true"></li>
-    <li class="who"><div class="pane" data-room="who"></div><h3>Contacts</h3><p>The family address book, on every phone.</p><small>Instead of Google Contacts</small></li>
+    <li class="photo"><div class="pane" data-room="photo"></div><h3>Photos</h3><p>Timeline, albums, places and faces, with the phones’ backup. <span>Instead of iCloud Photos or Google Photos.</span></p></li>
+    <li class="file"><div class="pane" data-room="file"></div><h3>Files</h3><p>Your folders, shared by link, and a drive on your computer. <span>Instead of iCloud Drive or Dropbox.</span></p></li>
+    <li class="cal"><div class="pane" data-room="cal"></div><h3>Calendar</h3><p>A family calendar, synced with the phones’ own. <span>Instead of Google Calendar.</span></p></li>
+    <li class="note"><div class="pane" data-room="note"></div><h3>Notes</h3><p>Rich notes, edited together, offline too. <span>Instead of Apple Notes or Google Keep.</span></p></li>
+    <li class="todo"><div class="pane" data-room="todo"></div><h3>Reminders</h3><p>Shared lists, groceries and chores. <span>Instead of Google Tasks or iCloud Reminders.</span></p></li>
+    <li class="who"><div class="pane" data-room="who"></div><h3>Contacts</h3><p>The family address book, on every phone. <span>Instead of Google Contacts.</span></p></li>
     <li class="slot"><a href="#yours"><span class="pane" aria-hidden="true">+</span><h3>Your app</h3><p>The one only your home needs.</p></a></li>
+    <li class="door" aria-hidden="true"></li>
     </ul>
   </div>
-  <div class="named" aria-hidden="true"></div>
-</section>
+  <div class="named" aria-hidden="true"><div class="giant"><b></b></div><p class="what"></p></div>
+</div></section>
 
-<section class="make two" id="yours" data-scene="make">
-  <div class="copy"><h2>Missing an app? Describe it.</h2><p>Tell your coding agent what you want, in your own words. Sign-in, storage and backups are already there, so it only builds the part that’s yours.</p>
+<section class="make" id="yours" data-scene="make" data-steps="2"><div class="stick split">
+  <div class="copy"><h2>Missing an app? Describe it.</h2><p>Tell your coding agent what you want, in your own words. It builds the app, and the app opens on the web, iPhone and Android.</p>
     <form id="make"><label for="idea">What would you add?</label><div class="row"><input id="idea" maxlength="14" autocomplete="off" placeholder="Chores"><button class="btn blue">Build it</button></div></form>
     <div class="ideas" role="group" aria-label="Ideas"><button type="button">Chores</button><button type="button">Garden log</button><button type="button">Setlists</button><button type="button">Wine cellar</button></div>
     <div class="log" aria-live="polite"><code>$ ./ownwing ext new <span id="slug">chores</span></code><ul><li>Sign-in and roles</li><li>Storage and backups</li><li>Screens on the web, iPhone and Android</li></ul></div>
   </div>
-  <div class="art"><div class="giant" aria-hidden="true"><b></b></div><div id="s-make"></div></div>
-</section>
+  <div class="art"><div id="s-make"></div><div class="giant" aria-hidden="true"><b></b></div></div>
+</div></section>
 
-<section class="street" id="community" data-scene="street">
-  <div class="copy mid"><h2>Every home is missing some small app.</h2><p>Build yours once, share it, and every other home can add it.</p></div>
+<section class="plumbing" id="plumbing" data-scene="plumbing" data-steps="3"><div class="stick mid">
+  <div class="says">
+    <div class="copy"><h2>The idea took a weekend.</h2><p>One small app, for one home.</p></div>
+    <div class="copy"><h2>The plumbing took a month.</h2><p>Sign-in, people, backups, HTTPS, sync, phones. Every new app needed all of it, again.</p></div>
+    <div class="copy"><h2>So it’s laid once, for every app.</h2><p>The next app connects to the same pipes. Your agent builds only the part that’s yours.</p></div>
+  </div>
+  <div class="art" id="s-plumbing"></div>
+</div></section>
+
+<section class="street" id="community" data-scene="street" data-steps="3"><div class="stick mid">
+  <div class="copy"><h2>Every home is missing some small app.</h2><p>Build yours once, share it, and every other home can add it.</p></div>
   <div class="art" id="s-street"></div>
-  <ol class="steps">
-    <li><h3>Your agent builds it</h3><code>./ownwing ext new chores</code></li>
-    <li><h3>You share it</h3><code>./ownwing ext publish</code><p>A person reads it before it’s listed.</p></li>
-    <li><h3>Every home adds it</h3><code>./ownwing ext add pomodoro</code><p>Its data stays on that home’s server.</p></li>
-  </ol>
-  <p class="row centre"><a class="btn blue" href="/apps/">Browse Community apps</a><a class="btn" href="/apps/publish/">Publish yours</a></p>
-</section>
+  <div class="deal">
+    <ol class="steps">
+      <li class="now"><h3>Your agent builds it</h3><code>./ownwing ext new chores</code></li>
+      <li><h3>You share it</h3><code>./ownwing ext publish</code></li>
+      <li><h3>Every home adds it</h3><code>./ownwing ext add pomodoro</code></li>
+    </ol>
+    <p class="row"><a class="btn blue" href="/apps/">Browse Community apps</a><a class="btn" href="/apps/publish/">Publish yours</a></p>
+  </div>
+</div></section>
 
-<section class="night two" data-scene="night">
+<section class="rent" data-scene="rent"><div class="stick split">
+  <div class="copy"><h2>You’re paying rent on your own photos.</h2><p>They live in somebody else’s house. The bill comes every month, and it only gets longer.</p></div>
+  <div class="art" id="s-rent"></div>
+</div></section>
+
+<section class="moving" data-scene="moving"><div class="stick mid">
+  <div class="copy"><h2>Bring everything with you.</h2><p>Bill moves you in from Google, iCloud, Outlook, Notion, Evernote and Keep. <a href="/docs/bring-your-data/">See what each app imports</a></p></div>
+  <div class="giant" aria-hidden="true"><b></b></div>
+  <div class="art" id="s-moving"></div>
+</div></section>
+
+<section class="night" data-scene="night" data-steps="2" data-tone="light"><div class="stick split">
   <div class="copy"><h2 data-cut>Still just folders.</h2><p data-cut>Luna’s lantern shows what your photos really are: plain files on your own disk. Any backup tool sees the same ones, and you can leave anytime.</p>
     <div class="seg" role="group" aria-label="Show"><i class="blob" aria-hidden="true"></i><button type="button" data-look="0">In Photos</button><button type="button" data-look="1" aria-pressed="true">Both</button><button type="button" data-look="2">On your disk</button></div>
     <div class="lit"><div class="art" id="s-night"></div><p data-cut><b class="count">6</b> of 12 shown as files</p></div></div>
   <div class="wall" id="wall"></div>
   <button type="button" class="pull" role="slider" aria-orientation="vertical" aria-label="How far the light reaches" aria-valuemin="0" aria-valuemax="12" aria-valuenow="6"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 9l5-5 5 5M7 15l5 5 5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-</section>
+</div></section>
 
-<section class="keys" data-scene="keys">
-  <div class="copy mid"><h2>One key opens every device.</h2><p>Sign in once with Face ID, a fingerprint or a passkey. Everyone at home gets a key of their own.</p></div>
-  <div class="devices">
-    <figure class="web"><div class="frame"><img src="/shots/photos-web.webp" width="1280" height="800" alt="Photos in a web browser" loading="lazy"><i class="lock"></i></div></figure>
-    <figure class="phone"><div class="frame"><img src="/shots/photos-iphone.webp" width="585" height="1266" alt="Photos on the iPhone" loading="lazy"><i class="lock"></i></div></figure>
-    <div class="art" id="s-family"></div>
+<section class="keys" data-scene="keys"><div class="stick split">
+  <div class="copy"><h2>One key opens every device.</h2><p>Sign in once with Face ID, a fingerprint or a passkey. Everyone at home gets a key of their own.</p>
+    <ul class="get">
+      <li><h3>Web</h3><p>Any computer. Files is also a drive in Finder and File Explorer.</p><a href="/docs/computers/">Web guide</a></li>
+      <li><h3>iPhone</h3><p>Build it with Xcode today. App Store: coming soon.</p><a href="/docs/iphone/">iPhone guide</a></li>
+      <li><h3>Android</h3><p>Install the APK today. F-Droid: coming soon.</p><a href={RELEASES}>Android download</a></li>
+    </ul>
   </div>
-  <ul class="get">
-    <li><h3>Web</h3><p>Any computer. Files is also a drive in Finder and File Explorer.</p><a href="/docs/computers/">Read the guide</a></li>
-    <li><h3>iPhone</h3><p>Build it with Xcode today. App Store: coming soon.</p><a href="/docs/iphone/">Read the guide</a></li>
-    <li><h3>Android</h3><p>Install the APK today. F-Droid: coming soon.</p><a href={RELEASES}>Download</a></li>
-  </ul>
-</section>
+  <div class="art devices">
+    <figure class="web"><div class="frame"><img src="/shots/photos-web.webp" width="1280" height="800" alt="Photos in a web browser"><i class="lock"></i></div></figure>
+    <figure class="phone"><div class="frame"><img src="/shots/photos-iphone.webp" width="585" height="1266" alt="Photos on the iPhone"><i class="lock"></i></div></figure>
+    <div id="s-family"></div>
+  </div>
+</div></section>
 
-<section class="start" data-scene="start">
+<section class="safe" id="safe" data-scene="safe"><div class="stick split">
+  <div class="copy"><h2>Keep it off the internet, for now.</h2><p>OwnWing is young and changes quickly. Run it on your home network, and keep a backup of what you put in it.</p>
+    <ul class="rules">
+      <li class="yes"><b>At home: yes.</b> Every device on your own network.</li>
+      <li class="yes"><b>Away from home: yes,</b> through a private network such as Tailscale. <a href="/docs/tailnet/">Set it up</a></li>
+      <li class="no"><b>Open to the internet: not yet.</b> No open port, no public address.</li>
+    </ul>
+  </div>
+  <div class="art" id="s-safe"></div>
+</div></section>
+
+<section class="start" id="start" data-scene="start"><div class="stick mid">
   <div class="art" id="s-start"></div>
-  <div class="copy mid"><h2 class="one">Come home.</h2><p>Free and open source, MIT. Your coding agent asks a few questions, then builds the rest.</p>
-  <div class="row centre"><button type="button" class="cmd big" data-copy={INSTALL}><span>{INSTALL}</span><b>Copy</b></button></div>
-  <p class="fine centre"><span>Works with Claude Code, Codex, Cursor, Gemini CLI, OpenCode and GitHub Copilot CLI</span></p></div>
-</section>
+  <div class="copy"><h2>Come home.</h2><p>Free and open source, MIT. Your coding agent asks a few questions, then builds the rest.</p>
+  <div class="row centre"><button type="button" class="cmd big" data-copy={INSTALL}><span>{INSTALL}</span><b>Copy</b></button><a class="btn" href={DISCORD}>Join us on Discord</a></div>
+  <p class="fine">Works with Claude Code, Codex, Cursor, Gemini CLI, OpenCode and GitHub Copilot CLI</p></div>
+</div></section>
 </Base>
 
 <script>

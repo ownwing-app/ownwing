@@ -2,13 +2,13 @@
 // A scene is drawn finished: motion.js decides where things start.
 import Flock from './flock.js';
 export default (()=>{
-const F=Flock,{p,f,l,o,at,T,size,card,k,w,b,d,lb,m,y,g,k2,APP}=F;
+const PALE2='#A9C4FF',F=Flock,{p,f,l,o,at,T,size,card,k,w,b,d,lb,m,y,g,k2,APP}=F;
 const G=(cls,s,a='')=>`<g class="${cls}" ${a}>${s}</g>`,put=(x,yy,z,draw,fl=1)=>`<g transform="translate(${x} ${yy}) scale(${fl} 1)">${size(z,draw)}</g>`;
 const svg=(vb,s,label,cls='')=>`<svg viewBox="${vb}" class="${cls}" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'}>${s}</svg>`;
 const drift=(x,yy,z,n)=>at(x,yy,G('drift d'+n,F.cloud(0,0,z)));
 
 // GROUND: where the ground lies in each scene, in the scene's units
-const GROUND={hero:ph=>ph?640:760,rent:()=>846,moving:ph=>ph?930:700,plumbing:ph=>ph?728:656,make:()=>728,street:()=>352,start:ph=>ph?372:372};
+const GROUND={hero:ph=>ph?640:760,rent:()=>846,moving:ph=>ph?930:700,plumbing:ph=>ph?250:230,safe:()=>600,make:()=>728,street:()=>352,start:ph=>ph?372:372};
 const HERO=ph=>{const g0=GROUND.hero(ph)+14;return{O:ph?[133,g0,.47]:[752,g0,.6],H:ph?[492,g0,1]:[1184,g0,1.2]}};
 // where the house's chimney is in the hero, for the page to keep it clear of the bar
 const chimney=ph=>{const[x,yy,z]=HERO(ph).H;return[x-168*z,yy-428*z]};
@@ -24,18 +24,35 @@ const rent=()=>{const rows=['Photos','Files','Notes','Calendar'],row=i=>T(rows[i
 
 const moving=ph=>{const B=ph?[210,930,.78]:[350,700,1],H=ph?[330,560,1.06]:[1050,700,1.2],mouth=[B[0]+215*B[2],B[1]-290*B[2]];
  const loads=F.ROOMS.map((q,i)=>{const[x,yy]=F.spot(q),X=H[0]+H[2]*x,Y=H[1]+H[2]*yy;return at(n(X),n(Y),G('load',size(H[2],()=>F.room(q)),`data-x="${n(mouth[0]+(i-2)*14-X)}" data-y="${n(mouth[1]-Y)}"`))}).join('');
- return svg(ph?'0 0 700 960':'0 0 1600 760',(ph?drift(80,120,.6,1)+drift(620,90,.5,2):drift(150,120,.7,2)+drift(1510,110,.6,3))
- +(ph?`<path d="M-20 556H720V640C560 610 180 600 -20 660Z" fill="${lb}"/>`:'')+put(...H,()=>F.house({lit:false}))+G('bill',put(...B,()=>F.bill()))+loads+G('cheer',put(ph?620:1530,ph?920:716,ph?.5:.56,()=>F.poses.cheer(),-1)),'Bill the pelican empties his beak, and each app lights a window of the house')};
+ return svg(ph?'0 0 700 960':'0 0 1600 760',(ph?`<path d="M-500 556H1200V640C900 610 180 600 -500 660Z" fill="${lb}"/>`:'')+put(...H,()=>F.house({lit:false}))+G('bill',put(...B,()=>F.bill()))+loads+G('cheer',put(ph?620:1530,ph?920:716,ph?.5:.56,()=>F.poses.cheer(),-1)),'Bill the pelican empties his beak, and each app lights a window of the house')};
 const n=v=>+v.toFixed(1);
 
-const BR=['Sign-in','Users','Backups','HTTPS','Sync','Phone app'];
-const plumbing=ph=>{const W=ph?640:1200,bw=ph?200:180,x0=ph?20:60,yy=ph?560:548,h=62;
- const spot=i=>ph?[x0+i%3*bw,yy+(i/3|0)*h]:[x0+i*bw,yy],piles=ph?[112,320,528]:[250,600,950],lean=[[-2,-4],[2,5],[-1,-3],[3,6],[-2,-5],[2,3]];
- const base=yy+(ph?2:1)*h,floor=base+58;
- const bricks=piles.map((P,q)=>BR.map((t,i)=>{const[x,Y]=spot(i),X=P-bw/2+lean[(i+q)%6][1]*(ph?1:2),YY=floor-52-i*54;return at(x,Y,G('brick',`<rect class="face" width="${bw}" height="${h}" rx="4" fill="${b}"/><text x="${bw/2}" y="${h/2+8}" font-family="Gabarito,sans-serif" font-weight="800" font-size="24" text-anchor="middle" fill="${w}">${t}</text>`,`data-x="${n(X-x)}" data-y="${n(YY-Y)}" data-r="${lean[(i+q)%6][0]}" data-i="${i}"`))}).join('')).join('');
- const apps=['cal','note','photo','file','food','todo','timer'],cz=ph?1:1.6,gap=64*cz,cx=ph?186:360;
- const cards=apps.map((a,i)=>{const X=cx+i*gap,Y=yy-37*cz-3,P=[2,3,4].indexOf(i);return at(X,Y,G(P<0?'late':'early',size(cz,()=>at(-32,-37,card(a))),P<0?'':`data-x="${n(piles[P]-X)}" data-y="${n(floor-52-5*54-37*cz-4-Y)}"`))}).join('');
- return svg(`0 ${ph?130:90} ${W} ${ph?640:590}`,bricks+G('bar',at(x0,base,`<rect width="${W-2*x0}" height="56" fill="${k}"/>`+T('OwnWing',(W-2*x0)/2,38,30,w)))+cards+G('owenland',put(ph?84:160,yy-3,ph?.36:.52,()=>F.owen())),'Three piles of plumbing become one foundation that carries every app')};
+// a pipe: straight runs with round elbows, through the points given
+const bend=(P,r=26)=>{let a=`M${P[0][0]} ${P[0][1]}`;for(let i=1;i<P.length-1;i++){const[x0,y0]=P[i-1],[x,yy]=P[i],[x1,y1]=P[i+1],u=Math.hypot(x-x0,yy-y0),v=Math.hypot(x1-x,y1-yy),q=Math.min(r,u/2,v/2);
+ a+=`L${n(x-(x-x0)/u*q)} ${n(yy-(yy-y0)/u*q)}Q${x} ${yy} ${n(x+(x1-x)/v*q)} ${n(yy+(y1-yy)/v*q)}`}const e=P[P.length-1];return a+`L${e[0]} ${e[1]}`};
+const pipe=(cls,P,c,W,r)=>`<path class="${cls}" pathLength="1" d="${bend(P,r)}" fill="none" stroke="${c}" stroke-width="${W}"/>`;
+const PIPES=['Sign-in','People','Backups','HTTPS','Sync','Phones'];
+// The ground is open. First one little app stands on it; then everything it needs is down there, in a tangle; then the
+// tangle is one main pipe, and every app stands on it. Each .part ends where it belongs; data-x, data-y is where it was
+const plumbing=ph=>{const Y=GROUND.plumbing(ph),z=ph?1.66:1.9,half=37*z,first=ph?500:800;
+ const at0=ph?[[142,480],[400,480],[658,480],[142,634],[400,634],[658,634]]:[0,1,2,3,4,5].map(i=>[175+i*250,545]);
+ const to=ph?[[142,420],[400,420],[658,420],[142,546],[400,546],[658,546]]:[0,1,2,3,4,5].map(i=>[175+i*250,440]);
+ const bw=ph?224:204,bh=ph?80:74,fs=ph?37:32,colours=[w,y,PALE2,w,PALE2,y],order=[5,3,1,4,2,0],turnx=ph?[60,740,250,560,790,30]:[520,1290,230,1100,400,1420];
+ // from the app down, off to the wrong side, down again, and back: six pipes that all cross
+ const mess=order.map((q,i)=>{const[x,yy]=at0[q],sx=first+(i-2.5)*(ph?18:23),a=Y+24+i*(ph?17:21),c=yy-bh/2-18-(ph?i%3*15:i*17),X=x+(i%2?20:-20),mid=ph&&q>2?[[turnx[i],c],[X,c]]:[[turnx[i],c],[X,c]];
+  return pipe('mess',[[sx,Y-6],[sx,a],[turnx[i],a],...mid,[X,yy-bh/2]],colours[i],ph?11:13,18)}).join('');
+ const main=ph?pipe('main',[[-900,420],[772,420],[772,546],[-900,546]],PALE2,52,50):pipe('main',[[-1600,440],[3200,440]],PALE2,54);
+ const apps=ph?['timer','cal','photo','note']:['food','cal','note','timer','photo','file','todo'],xs=ph?[300,438,576,714]:[410,583,756,929,1102,1275,1448],lead=apps.indexOf('timer');
+ const risers=xs.map(x=>pipe('riser',[[x,to[0][1]-24],[x,Y-4]],PALE2,ph?20:24)).join('');
+ const boxes=PIPES.map((t,i)=>at(...to[i],G('box',p(F.round4(-bw/2,-bh/2,bw,bh,16),w)+T(t,0,fs*.35,fs),`data-y="${at0[i][1]-to[i][1]}"`))).join('');
+ const tiles=apps.map((a,i)=>at(xs[i],Y-half,G(i===lead?'lead':'more',size(z,()=>at(-32,-37,card(a))),i===lead?`data-x="${first-xs[i]}"`:''))).join('');
+ const owen=ph?[112,.46,first-half-110-112]:[190,.6,first-half-142-190];
+ return svg(ph?'0 0 800 700':'0 0 1600 600',G('view',main+risers+mess+boxes+tiles+at(owen[0],Y,G('owenby',size(owen[1],()=>F.owen({eye:'happy'})),`data-x="${n(owen[2])}"`)),`data-at="${first-(ph?90:110)} ${Y}"`),'One small app needs a tangle of pipes: sign-in, people, backups, HTTPS, sync and phones. Laid once as one main pipe, they serve every app')};
+
+// Luna minds the gate: it is down, and the house is behind it
+const safe=()=>svg('0 0 900 640',drift(120,90,.6,2)+put(560,GROUND.safe()+6,.98,()=>F.house())
+ +l(`M858 ${GROUND.safe()}V${GROUND.safe()-118}`,k2,22)+at(284,GROUND.safe(),p(F.round4(-30,-196,60,196,12),k2)+at(0,-140,G('gate',p(F.round4(-64,-25,670,50,14),w)+[0,1,2,3,4].map(i=>f(`M${66+i*108} -25H${116+i*108}L${92+i*108} 25H${42+i*108}Z`,APP.cal)).join('')+o(0,0,17,y))))
+ +put(104,GROUND.safe(),.68,()=>G('luna',F.luna())),'Luna the owl beside a lowered gate, with the house behind it');
 
 const rooms={
  photo:()=>svg('30 14 600 300',`<clipPath id="pc"><rect x="150" y="34" width="460" height="262" rx="14"/></clipPath><g clip-path="url(#pc)"><rect x="150" y="34" width="460" height="262" fill="${m}"/>${at(470,150,G('sun',o(0,0,44,y,5)))}${drift(270,90,.5,1)}${p('M90 330L270 150L370 250L430 200L640 330Z',w)}${at(0,190,G('cross',put(0,0,.26,()=>F.fly({hold:0}))))}</g>${`<rect x="150" y="34" width="460" height="262" rx="14" fill="none" stroke="${k}" stroke-width="6"/>`}${at(96,296,put(0,0,.34,()=>G('hop h1',F.owen({eye:'up'}))))}`),
@@ -72,5 +89,5 @@ const family=()=>svg('-300 -300 760 310',put(0,0,.8,()=>G('hop h1',F.mabel()))+p
 const gathered=ph=>svg(ph?'0 60 800 330':'0 60 1400 330',(ph?[[120,.4,F.luna,1],[290,.42,()=>F.owen({eye:'happy',open:1}),1],[455,.36,F.mabel,-1],[585,.42,()=>F.chick(0,.42),-1],[700,.38,F.tap,-1]]:[[130,.52,F.bill,1],[415,.5,F.luna,1],[620,.58,()=>F.owen({eye:'happy',open:1}),1],[870,.48,F.mabel,-1],[1010,.5,()=>F.chick(0,.42),-1],[1090,.5,()=>F.chick(0,.34,'happy'),-1],[1275,.5,F.tap,-1]]).map(([x,z,draw,fl])=>at(x,386,G('lands',put(0,0,z,()=>draw(),fl)))).join(''),'The whole flock, side by side');
 const leaving=()=>svg('-330 -450 760 460',put(0,0,.9,()=>F.magnus())+put(330,0,.9,()=>F.box()),'Magnus with his box');
 const feather=()=>svg('-40 -110 80 120',F.petal(b,100));
-return{eaves,door,perch,fetch,hero,chimney,rent,moving,plumbing,rooms,tap,fitted,HIT,street,night,family,gathered,GROUND,leaving,key:()=>svg('-6 -114 328 120',F.key()),feather};
+return{eaves,door,perch,fetch,safe,hero,chimney,rent,moving,plumbing,rooms,tap,fitted,HIT,street,night,family,gathered,GROUND,leaving,key:()=>svg('-6 -114 328 120',F.key()),feather};
 })();

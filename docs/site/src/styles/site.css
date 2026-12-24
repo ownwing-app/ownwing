@@ -5,7 +5,7 @@
 
 :root { --sky: var(--blue-soft); --mist: var(--blue-soft); --out: var(--ease-out); --land: cubic-bezier(.34, 1.56, .64, 1); --gut: clamp(20px, 5vw, 72px); --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; accent-color: var(--blue); }
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; --bar-h: 72px; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--sky); color: var(--ink); font: 400 17px/1.6 var(--font); overflow-x: clip; }
 ::selection { background: var(--gold); color: #14183D; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
@@ -20,15 +20,18 @@ code { font: 500 15px/1.5 var(--mono); overflow-wrap: anywhere; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .visually-hidden:focus { position: fixed; z-index: 30; inset: 12px auto auto 12px; width: auto; height: auto; clip-path: none; padding: 12px 18px; border-radius: 99px; background: var(--gold); color: #14183D; }
 
-/* the bar: ink, floating; a drop of colour sits on the place you are in */
-.nav { position: fixed; inset: 12px 0 auto; z-index: 20; display: grid; justify-items: center; padding: 0 12px; pointer-events: none; }
-.dock { pointer-events: auto; display: flex; align-items: center; justify-content: space-between; gap: clamp(16px, 6vw, 88px); height: 60px; padding: 0 8px 0 14px; background: var(--bar); color: #fff; border-radius: 99px; }
-.dock :focus-visible { outline-color: var(--gold); border-radius: 99px; }
-.dock nav { position: relative; display: flex; align-items: center; gap: 2px; }
-.dock nav a { position: relative; display: flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 99px; font: 800 17px/1 var(--display); text-decoration: none; transition: color .3s ease-out; }
-.dock nav a.here, .dock nav a[aria-current] { color: #14183D; } .dock nav a[aria-current] { background: var(--pale); }
-.dock .btn.small { background: #fff; color: #14183D; border: 0; margin-left: 8px; }
-.blob { position: absolute; left: 0; top: 0; width: var(--w, 0px); height: 44px; border-radius: 99px; background: var(--c, var(--pale)); transform: translateX(var(--x, 0px)) scale(var(--s, 0)); transition: transform .6s var(--land), width .6s var(--land), background-color .3s ease-out; }
+/* the header: the page's full width, the logo and the places on the left, the ways out and the one button on the right.
+   On the home it lies on the section's own colour; everywhere else it is a plain white bar */
+.nav { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; gap: clamp(20px, 3vw, 44px); height: var(--bar-h); padding-inline: var(--gut); background: var(--surface); color: var(--ink); font: 500 16px/1 var(--font); transition: color .3s ease-out, transform .3s var(--out); }
+.nav.away { transform: translateY(-100%); } .nav.away:focus-within { transform: none; }
+.snap .nav { background: none; } .snap .nav[data-tone="light"] { color: #fff; }
+.nav > nav, .side-links { display: flex; align-items: center; gap: clamp(16px, 2vw, 30px); } .side-links { margin-inline-start: auto; }
+.nav > nav a, .side-links a:not(.btn) { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
+.nav a:not(.btn):not(.logo):hover, .nav a[aria-current], .nav a[data-here] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+.nav .btn { min-height: 44px; padding: 0 20px; background: var(--ink); color: var(--on-ink); font: 600 16px/1 var(--font); } .snap .nav[data-tone="light"] .btn { background: #fff; color: #14183D; } .nav[data-tone="light"] :focus-visible { outline-color: var(--gold); }
+.menu { display: none; position: relative; } .menu summary { display: grid; place-items: center; width: 44px; height: 44px; margin-inline-end: -10px; list-style: none; cursor: pointer; } .menu summary::-webkit-details-marker { display: none; }
+.menu > nav { position: fixed; inset: var(--bar-h) 0 auto; display: grid; padding: 8px var(--gut) 20px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow-float); }
+.menu > nav a { padding: 15px 0; font-size: 19px; text-decoration: none; }
 .logo { display: flex; align-items: center; gap: 10px; font: 800 22px/1 var(--display); letter-spacing: -.02em; text-decoration: none; }
 
 /* buttons, and a command to copy */
@@ -64,7 +67,7 @@ img.bird { position: absolute; right: 24px; bottom: -3px; width: clamp(130px, 15
 .sheet :not(pre) > code { padding: 2px 7px; border-radius: 6px; background: var(--well); font-size: .88em; }
 
 @media (max-width: 900px) {
-  .nav { inset-block-start: 8px; } .dock { width: 100%; height: 56px; } .dock .blob, .dock nav a.wide { display: none; } .dock nav a { padding: 0 14px; } .dock .btn.small { margin-left: 2px; }
+  html { --bar-h: 60px; } .nav > nav, .side-links a:not(.btn) { display: none; } .menu { display: block; } .nav { gap: 12px; }
   .room { padding: 88px 0 0; } .room .head { padding-inline: 20px; } img.bird { right: 16px; width: 116px; } .room .head.has-bird { padding-bottom: 96px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
