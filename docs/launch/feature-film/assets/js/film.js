@@ -2,7 +2,10 @@
 // things that visit it are functions of the same clock. Times are in bars of the music, B(4) is the drop.
 window.OneThing = (stage) => {
   const F = Flock, WIDE = window.WIDE, BAR = 240 / 125.003, B = (b) => b * BAR, CX = 960, CY = 540;
-  const INK = "#14183D", BLUE = "#3667F6", GOLD = "#FFC83D", STONE = "#C8CDDC", APP = F.APP;
+  const INK = "#14183D", BLUE = "#3667F6", GOLD = "#FFC83D", STONE = "#C8CDDC", SOFT = "#DCE6FF", APP = F.APP;
+  // a page's edge is its app's own wall colour, so on white there is never a line round it
+  const WALL = { photos: "#FFE8F0", files: "#DBEFFF", calendar: "#FEE3E1", home: "#DDE7FF", pomodoro: "#FCE0EC", community: "#FFEDDC" };
+  const edge = (src) => WALL[Object.keys(WALL).find((k) => src.includes(k))];
   // ---- time ----
   const cl = (v) => Math.min(1, Math.max(0, v)), mix = (a, b, k) => a + (b - a) * k;
   const spring = (zeta, resp) => (s) => { if (s <= 0) return 0; const w = (2 * Math.PI) / resp;
@@ -33,7 +36,7 @@ window.OneThing = (stage) => {
   const inline = (fill) => tile(TS, fill);
   const win = (w = 1560, o = {}) => ({ w, h: w * 0.625, rad: 34, bw: 8, x: CX, y: CY, fill: "#FFFFFF", ...o });
   const phone = (w = 640, o = {}) => ({ w, h: w * 2.1633, rad: w * 0.13, bw: 9, x: CX, y: 110 + (w * 2.1633) / 2, fill: "#FFFFFF", ...o });
-  const pill = (w, h, o = {}) => ({ w, h, rad: h / 2, bw: 0, x: CX, y: CY, fill: "#FFFFFF", ...o });
+  const pill = (w, h, o = {}) => ({ w, h, rad: h / 2, bw: 0, x: CX, y: CY, fill: SOFT, ...o });
   const pose = [
     [-9, tile(2, APP.photo), glide],
     [-0.12, inline(APP.photo), land], [B(0.5), inline(APP.file), land], [B(1), inline(APP.cal), land],
@@ -43,8 +46,8 @@ window.OneThing = (stage) => {
     [B(9) - 0.05, inline(APP.file), soft], [B(9.75), win(), soft],
     [B(11) - 0.05, inline(APP.todo), soft], [B(11.5), inline(APP.note), land], [B(11.75), inline(APP.who), land], [B(12), inline(APP.cal), land],
     [B(12.75), win(), soft], [B(13.5), win(1120, { y: 610 }), soft],
-    [B(14.62), inline("#FFFFFF"), soft], [B(15.6), pill(1460, 184), soft],
-    [B(17) - 0.02, inline("#FFFFFF"), soft], [B(18), inline(APP.timer), land], [B(18.5), phone(600, { fill: APP.timer }), soft], [B(19) - 0.06, phone(300, { x: CX - 640, y: 610, fill: APP.timer, bw: 8, rad: 42 }), soft],
+    [B(14.62), inline(SOFT), soft], [B(15.6), pill(1460, 184), soft],
+    [B(17) - 0.02, inline(SOFT), soft], [B(18), inline(APP.timer), land], [B(18.5), phone(600, { fill: APP.timer }), soft], [B(19) - 0.06, phone(300, { x: CX - 640, y: 610, fill: APP.timer, bw: 8, rad: 42 }), soft],
     [B(20.25), tile(TS, APP.timer, { x: CX - 300 }), soft], [B(21.5), tile(TS, APP.timer, { x: -420 }), soft],
     [B(24) - 0.02, { ...pill(1040, 136, { y: 772 }), fill: INK, bw: 0 }, soft],
   ];
@@ -74,6 +77,7 @@ window.OneThing = (stage) => {
       e.innerHTML = `<div class="screen" style="width:${d.w}px;height:${d.h}px"><img src="${img}" alt="">` + d.parts.map(([x, y, w, h, dx]) => `<i style="left:${x - 1}px;top:${y - 1}px;width:${w + 2}px;height:${h + 2}px;background:${dx ? `url(${img}) ${-(x - 1 + dx)}px ${-(y - 1)}px / ${d.w}px auto` : d.cover}"></i>`).join("") + d.parts.map(([x, y, w, h]) => `<b style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:url(${img}) ${-x}px ${-y}px / ${d.w}px auto"></b>`).join("") + "</div>"; }
     else e.innerHTML = d.html;
     box.appendChild(e); return { t0, how, d, e, scr: e.querySelector(".screen"), g: e.querySelector("svg"), covers: [...e.querySelectorAll("i")], parts: [...e.querySelectorAll("b")] }; });
+  const edgeOf = (L, t) => { let c = SOFT; for (const l of L) if (l.scr && t >= l.t0) c = edge(l.d.src); return c; };
   const fillIn = (L, t, S) => L.forEach((l, i) => { const next = L[i + 1], gone = next ? next.t0 + (next.how === "roll" ? 0.45 : 0.3) : Infinity, on = t >= l.t0 && t < gone; l.e.style.display = on ? "block" : "none"; if (!on) return;
     let y = 0, o = 1, b = 0, grow = 0;
     if (l.how === "roll") y = 100 * (1 - quick(t - l.t0)); if (l.how === "fade") { o = u(t, l.t0 + 0.04, 0.2); b = 14 * (1 - u(t, l.t0 + 0.04, 0.3)); }
@@ -91,7 +95,8 @@ window.OneThing = (stage) => {
   const sideL = [["ios-calendar.webp", B(13.5), B(14.55)]].concat([]).map((s) => [el("side", `<img src="assets/shots/${s[0]}" alt="">`), ...s.slice(1)]);
   const sideR = [["and-calendar.webp", B(13.5) + 0.08, B(14.55)], ["pomodoro-and.png", B(19) + 0.13, B(20.2)]].map((s) => [el("side", `<img src="assets/shots/${s[0]}" alt="">`), ...s.slice(1)]);
   const behind = el("side", `<img src="assets/shots/pomodoro-web.png" alt="">`);
-  const slot = el("", svg("0 0 260 260", `<rect x="5" y="5" width="250" height="250" rx="62" fill="#fff" stroke="#A9C4FF" stroke-width="9" stroke-dasharray="24 17" stroke-linecap="round"/><g transform="translate(130 130) scale(2.100)">${PLUS}</g>`, 260, 260));
+  for (const [e, src] of [...sideL.map(([e]) => [e, "calendar"]), [sideR[0][0], "calendar"], [sideR[1][0], "pomodoro"], [behind, "pomodoro"]]) e.style.borderColor = edge(src);
+  const slot = el("", svg("0 0 260 260", `<rect x="5" y="5" width="250" height="250" rx="62" fill="${SOFT}" stroke="#A9C4FF" stroke-width="9" stroke-dasharray="24 17" stroke-linecap="round"/><g transform="translate(130 130) scale(2.100)">${PLUS}</g>`, 260, 260));
   const hero = el("hero"), hero2 = el("hero");
   const TYPED = "Build me a focus timer";
   const inHero = inside(hero, [
@@ -101,8 +106,8 @@ window.OneThing = (stage) => {
     [B(9) - 0.05, "fade", glyph("file", APP.file)], [B(9.75), "fade", screen("web-files.webp", 1600, 1000, FILES)],
     [B(11) - 0.05, "fade", glyph("todo", APP.todo)], [B(11.5), "roll", glyph("note", APP.note)], [B(11.75), "roll", glyph("who", APP.who)], [B(12), "roll", glyph("cal", APP.cal)],
     [B(12.75), "fade", screen("web-calendar.webp", 1600, 1000, WEEK, "#fff", { step: BAR / 8, after: 0.24, from: -90 })],
-    [B(14.62), "fade", glyph("", "#fff", PLUS)], [B(15.6), "fade", { kind: "html", html: `<div class="pill"><span></span><u></u></div><div class="send">${svg("0 0 108 108", '<path d="M54 78V32M34 52L54 31L74 52" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>', 122, 122)}</div>` }],
-    [B(17) - 0.02, "fade", glyph("", "#fff", `<g class="dots">${[-26, 0, 26].map((x) => `<circle cx="${x}" cy="4" r="8.500" fill="${INK}"/>`).join("")}</g>`)], [B(18), "roll", glyph("timer", APP.timer)],
+    [B(14.62), "fade", glyph("", SOFT, PLUS)], [B(15.6), "fade", { kind: "html", html: `<div class="pill"><span></span><u></u></div><div class="send">${svg("0 0 108 108", '<path d="M54 78V32M34 52L54 31L74 52" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>', 122, 122)}</div>` }],
+    [B(17) - 0.02, "fade", glyph("", SOFT, `<g class="dots">${[-26, 0, 26].map((x) => `<circle cx="${x}" cy="4" r="8.500" fill="${INK}"/>`).join("")}</g>`)], [B(18), "roll", glyph("timer", APP.timer)],
     [B(18.5), "fade", screen("pomodoro-ios.png", 1170, 2532)], [B(20.25), "fade", glyph("timer", APP.timer)],
   ]);
   const inHero2 = inside(hero2, [
@@ -115,7 +120,8 @@ window.OneThing = (stage) => {
   const line = (text, fs, y, colour = INK, gap = 0.075) => { const e = el("line", text.split(" ").map((w) => `<span>${w}</span>`).join(" ")); Object.assign(e.style, { fontSize: fs + "px", top: y - fs / 2 + "px", color: colour }); const w = [...e.children]; return (t, a, z) => { const on = t > a - 0.05 && t < z + 0.35; e.style.visibility = on ? "visible" : "hidden"; if (!on) return;
     w.forEach((s, i) => { const p = u(t, a + i * gap, 0.3, out), q = u(t, z + i * 0.02, 0.2, inn); s.style.opacity = p * (1 - q); s.style.transform = `translateY(${((1 - p) * 0.35 - q * 0.35) * fs}px)`; s.style.filter = p < 1 || q > 0 ? `blur(${(10 * (1 - p) + 8 * q).toFixed(1)}px)` : "none"; }); }; };
   const agentic = line("Your agentic private cloud", 104, 730, "#FFFFFF"), devices = line("Web, iPhone, Android", 116, 128), shared = line("Or add one from the community", 128, 800), free = line("Free. Open source. Yours.", 136, 424, INK, BAR / 4), url = line("ownwing.app", 60, 926);
-  const bird = (draw) => el("", svg("-300 -470 780 480", draw, 780, 480));
+  // on a white ground what is white on a bird is pale blue, so it keeps its shape without a line round it
+  const bird = (draw) => el("", svg("-300 -470 780 480", draw.replaceAll("#fff", SOFT), 780, 480));
   const tap = bird(F.tap()), owen = bird(F.owen({ hold: 1 })), arm = tap.querySelector(".arm");
   const stand = (e, x, y, s, r = 0, flip = 1, o = 1) => { e.style.transformOrigin = "300px 470px"; e.style.visibility = o ? "visible" : "hidden"; e.style.transform = `translate(${x - 300}px,${y - 470}px) rotate(${r}deg) scale(${s * flip},${s})`; };
   // the blows of the hammer: on the send button, then on the tile; each is a fall and a rebound
@@ -131,7 +137,7 @@ window.OneThing = (stage) => {
     const second = t >= B(20.5) - 0.02;
     hero.style.visibility = t < B(22.4) ? "visible" : "hidden"; hero2.style.visibility = second ? "visible" : "hidden";
     box(hero, H, t < B(4.3) && t > B(3.7) ? -12 * u(t, B(4) - 0.12, 0.1) * (1 - u(t, B(4), 0.3)) : 0, 1 + squash, 1 - squash); box(hero2, H2);
-    fillIn(inHero, t, H); fillIn(inHero2, t, H2);
+    fillIn(inHero, t, H); fillIn(inHero2, t, H2); hero.style.borderColor = edgeOf(inHero, t); hero2.style.borderColor = edgeOf(inHero2, t);
     // the key comes to the keyhole, goes in until its teeth are gone, turns a quarter, and the lock takes it as it opens
     { const come = u(t, B(3.02), B(0.27), out), push = u(t, tKey - 0.34, 0.34, io), take = u(t, B(4) - 0.15, 0.15, inn);
       key.style.transformOrigin = "0 108px"; key.style.visibility = t > B(3.02) && t < B(4) ? "visible" : "hidden";

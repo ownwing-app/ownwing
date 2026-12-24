@@ -31,10 +31,11 @@ narrator. This one is for a page that plays without sound, a post, a store.
 
 ## Rules
 - **The logo stays put.** From app to app its tile keeps its place and its size; only what is around it changes.
-- **Pale blue ground, no outlines.** White things stand on it without a line around them; the one full colour is the drop.
+- **White ground, no outlines.** What would be white on it is pale blue instead (a device's edge, the empty tile, the box you type in, a bird's
+  belly), and a page's edge is its app's own wall colour, so each keeps its shape without a line around it; the one full colour is the drop.
 - **Centred.** The thing in the middle is at the middle of the frame, or in the middle of its sentence.
 - **Every change has a cause**: the tile grows and pushes the words apart, the beak hits and the tile changes.
 - **Titles**: Gabarito, at most five words, still once they land. No voice, no captions, no feature list.
 - **The product is real**: every screen is a picture of the app with made-up data. The apps shown as the community's exist.
-- Flat paint, no outlines, on a pale blue ground. No glow, glass, gradient, 3D or blur left on a thing at rest.
+- Flat paint, no outlines, on a white ground. No glow, glass, gradient, 3D or blur left on a thing at rest.
 - Two birds, each with a job: Tap builds, Owen brings the key home. Never more.
