@@ -77,7 +77,7 @@ final class HubSearch {
     }
 }
 
-/// Home's search on the paint: a magnifier, a clear button once something is typed.
+/// Home's search on the wall: a magnifier, a clear button once something is typed.
 struct HubSearchField: View {
     @Bindable var search: HubSearch
     @Environment(AppModel.self) private var app

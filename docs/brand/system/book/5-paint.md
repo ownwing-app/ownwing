@@ -1,29 +1,30 @@
-# The paint
+# The room
 
-Every app is a room of the house, painted in its own colour. The paint is one flat colour with straight edges, and it never moves.
+Every app is a room of the house. Its **wall** is the app's pale tone, calm enough for the logo and the words to stand out. Its **paint** is the app's full colour, for the few things that must be seen first. Both are flat, with straight edges, and they never move.
 
 ## Where it goes
 
-| Screen | The paint is |
+| Screen | The colour is |
 |---|---|
-| Inside an app | The whole frame: top row, title, and the sidebar on the web. The content lies on a plain sheet on top |
-| Home | The top of the page: the greeting, the search, Owen. The apps and the day lie on the sheet |
-| Sign-in, first run | The floor the house stands on |
-| Empty, locked, finished, offline | The floor the bird stands on, with the words on it |
-| A timer | The whole screen |
+| Inside an app | The wall is the whole frame: top row, title, and the sidebar on the web. The content lies on a plain sheet on top |
+| Home | The wall is the top of the page: the greeting, the search, Owen. The apps and the day lie on the sheet |
+| Sign-in, first run | The paint is the floor the house stands on |
+| Empty, locked, finished, offline | The paint is the floor the bird stands on, with the words on it |
+| A timer | The wall is the whole screen |
+| Anywhere | The paint is the main button, the open tab, today, a tick, the round button |
 
 ## How it is built
 
-- `ow-paint` fills the screen behind everything, in `app-<name>-paint`. OwnWing's own pages use `paint`.
-- The large title sits on it in `on-app-<name>-paint`.
+- The wall fills the screen behind everything, in `app-<name>-soft`. OwnWing's own pages use `blue-soft`.
+- The large title, the top row and the sidebar sit on it in `ink`.
 - The content sheet has `radius-sheet` corners at the top and runs to the bottom.
-- An app's logo keeps its own tile on it. The ink line sets it apart.
-- No waves, outline, gradient, shadow or pattern. One paint per screen.
-- When you scroll, the title shrinks into the top row and the paint stays behind both.
+- An app's logo keeps its own tile, in full colour. Never put it on its own paint.
+- No waves, outline, gradient, shadow or pattern. One wall per screen.
+- When you scroll, the title shrinks into the top row and the wall stays behind both.
 
 ## Amounts
 
-The paint never shows an amount. An amount you can count is a row of puzzle pieces (`Steps`): reminders done today, rounds of a timer, tenths of a backup. Anything else is a `Meter`. The numbers are always written next to it.
+The colour never shows an amount. An amount you can count is a row of puzzle pieces (`Steps`): reminders done today, rounds of a timer, tenths of a backup. Anything else is a `Meter`. The numbers are always written next to it.
 
 ## Motion
 
@@ -36,7 +37,7 @@ The paint never shows an amount. An amount you can count is a row of puzzle piec
 | `ripple` | 16 ms between letters | A title that arrives |
 
 - **Things land. They don't fade in.** A piece clicks, a sheet settles, a bird touches down.
-- **Pieces, sheets and birds move. The paint doesn't.** When the room changes, its colour changes in place with `fade`.
+- **Pieces, sheets and birds move. The wall doesn't.** When the room changes, its colour changes in place with `fade`.
 - **Things you do a hundred times a day don't perform.** Opening a file, ticking a box and typing get `spring-firm` or nothing.
 - **One big moment** per film or page. In an app only for finishing: the last piece of the day clicks in and Owen cheers.
 - Motion can be interrupted at any point and never blocks a tap.

@@ -58,7 +58,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -119,7 +118,7 @@ private val SheetCorner = 28.dp
 
 /**
  * Home's picture, drawn from plain data (the screenshots draw it without a server), the same as the web's and the
- * iPhone's: on the paint the logo with the bell and the avatar, the date, the greeting big on two lines ([hello], then the
+ * iPhone's: on the wall the logo with the bell and the avatar, the date, the greeting big on two lines ([hello], then the
  * [name]; read aloud as [spoken]), and the search field with Owen standing on it; on the sheet either the [results] or the
  * library of [apps] and [today]; [emptyText] says so when there is no app. It all scrolls as one page.
  *
@@ -142,8 +141,8 @@ fun HubLayout(
     val resultsKey = results?.takeIf { !it.searching }?.let { r -> r.query + "|" + r.groups.joinToString(",") { g -> g.key + ":" + g.rows.size } }
     val resultsClock = rememberHubClock(resultsKey, arrival != null && resultsKey != null, HubEntrance.resultsEnd(results?.groups?.sumOf { it.rows.size } ?: 0))
     val resultsNow = { resultsClock.value }
-    SystemBarIcons(darkStatus = room.onPaint.luminance() < 0.5f, darkNavigation = !c.isDark)
-    BoxWithConstraints(Modifier.fillMaxSize().background(room.paint).testTag("hub")) {
+    SystemBarIcons(!c.isDark)
+    BoxWithConstraints(Modifier.fillMaxSize().background(room.wall).testTag("hub")) {
         val insets = WindowInsets.safeDrawing.asPaddingValues()
         val dir = LocalLayoutDirection.current
         val page = maxHeight
@@ -152,7 +151,7 @@ fun HubLayout(
         val side = Modifier.padding(start = gutter + insets.calculateStartPadding(dir), end = gutter + insets.calculateEndPadding(dir)).widthIn(max = MaxContent).fillMaxWidth()
         OwnWingRefresh(refreshing, onRefresh, Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).testTag("hub.list"), horizontalAlignment = Alignment.CenterHorizontally) {
-                CompositionLocalProvider(LocalContentColor provides room.onPaint) {
+                CompositionLocalProvider(LocalContentColor provides room.ink) {
                     Column(side.padding(top = insets.calculateTopPadding() + 2.dp)) {
                         Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).arrive { HubEntrance.topRow(now(), reduced) }, verticalAlignment = Alignment.CenterVertically) {
                             Box(Modifier.offset(x = (-4).dp)) { OwnWingMark(36.dp) }
@@ -279,7 +278,7 @@ private fun Greeting(lines: List<String>, spoken: String, clear: Dp, modifier: M
     }
 }
 
-/** The search: a full-width 56 dp field of the sheet's colour on the paint; the magnifier at the start, a clear button once typed in. */
+/** The search: a full-width 56 dp field of the sheet's colour on the wall; the magnifier at the start, a clear button once typed in. */
 @Composable
 private fun SearchField(query: String, onQuery: (String) -> Unit, modifier: Modifier) {
     val c = MaterialTheme.colorScheme

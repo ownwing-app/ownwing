@@ -495,7 +495,9 @@ fun ButtonBlock(b: Block, ctx: Ctx) {
     }
     if (iconOnly) {
         val tint = if (style == "destructive") p.error else p.primary
-        when (style) {
+        // a `background` replaces the style's fill (Frame draws it)
+        if (b.has("background")) IconButton(onClick = click, enabled = !disabled, modifier = Modifier.size(maxOf(height, 48.dp)).semanticsLabel(label)) { Icon(AdaptiveIcons.of(icon), null, Modifier.size(20.dp), tint = if (LocalInk.current != null) p.onSurface else tint) }
+        else when (style) {
             // one 20 dp glyph in a 48 dp target (the web's and the iPhone's 20 in 44)
             "primary" -> FilledIconButton(onClick = click, enabled = !disabled, shapes = IconButtonDefaults.shapes(), colors = IconButtonDefaults.filledIconButtonColors(containerColor = accent, contentColor = inkOnAccent(accent)), modifier = Modifier.semanticsLabel(label)) { Icon(AdaptiveIcons.of(icon), null, Modifier.size(20.dp)) }
             "secondary" -> FilledTonalIconButton(onClick = click, enabled = !disabled, shapes = IconButtonDefaults.shapes(), modifier = Modifier.semanticsLabel(label)) { Icon(AdaptiveIcons.of(icon), null, Modifier.size(20.dp)) }

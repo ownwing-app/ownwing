@@ -2131,6 +2131,7 @@
   "ios.reminders.toast.deleted": "Deleted “{title}”",
   "ios.reminders.undo": "Undo",
   "ios.reminders.unflag": "Unflag",
+  "ios.room.more": "More",
   "ios.settings.about": "About",
   "ios.settings.about.build": "Build",
   "ios.settings.about.footer": "A native app for your own server: every screen is drawn on this iPhone, and it talks to nothing but your server.",

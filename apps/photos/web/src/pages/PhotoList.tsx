@@ -326,7 +326,7 @@ export function PhotoList({ query, head, trash, emptyText, emptyBird, flat, file
   );
 }
 
-/** How the photos are shown, on the paint beside the page's title: Stories, Grid, Squares or List, and the size of
+/** How the photos are shown, on the wall beside the page's title: Stories, Grid, Squares or List, and the size of
  *  the sized ones. Phones have one round button and a menu. */
 function ViewTools({ count, kind, sized, size, noList, onKind, onZoom }: { count: number; kind: Kind; sized: boolean; size: Size; noList: boolean; onKind(k: Kind): void; onZoom(d: 1 | -1): void }) {
   const shown = noList ? kinds().filter((k) => k.kind !== "list") : kinds();

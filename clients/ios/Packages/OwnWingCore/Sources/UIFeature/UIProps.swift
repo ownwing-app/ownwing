@@ -67,7 +67,7 @@ struct UICtx {
     }
 
     /// The default colour of text and icons: `ink`, which on a gradient or a body of colour is its ink.
-    var defaultInk: Color { onSolid ?? ink.flatMap { Color(uiHex: $0.tokens.ink) } ?? Color.primary }
+    var defaultInk: Color { onSolid ?? ink.flatMap { Color(uiHex: $0.tokens.ink) } ?? Brand.ink }
 
     func space(_ j: JSON?, _ d: CGFloat = 0) -> CGFloat {
         let v = eval(j)
@@ -206,7 +206,7 @@ enum UIStyle {
         case "title": return .display(.moment)
         case "title2": return .display(.title)
         case "title3": return .display(.heading)
-        case "headline": return .headline
+        case "headline": return .display(.button)
         case "callout": return .callout
         case "subheadline": return .subheadline
         case "footnote": return .footnote
@@ -215,6 +215,9 @@ enum UIStyle {
         default: return .body
         }
     }
+
+    /// Gabarito comes in one weight: asking for another would fall back to the system's font.
+    static func isDisplay(_ style: String?) -> Bool { ["largeTitle", "title", "title2", "title3", "headline"].contains(style ?? "body") }
 
     static func weight(_ s: String?) -> Font.Weight? {
         switch s {

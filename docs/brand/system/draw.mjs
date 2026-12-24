@@ -7,8 +7,8 @@ export const svg=(vb,inner,cls='',st='',label)=>`<svg viewBox="${vb}" ${cls?`cla
 // clip paths need names of their own in every picture on a page
 let n=0;export const own=s=>{const k='c'+n++;return s.replace(/(id="|url\(#)fl(\d+)/g,`$1${k}-$2`)};
 
-/* the paint: an app's one flat colour, straight edges, never moving. top: where it starts; h: only a floor of that height */
-export const paint=({top=0,h}={})=>`<div class="ow-paint" style="${h?`top:auto;height:${h}px`:`top:${top}px`}"></div>`;
+/* the wall: an app's pale colour behind the frame. With top (where it starts) or h (its height) it is a floor, in the paint: straight edges, never moving */
+export const paint=({top=0,h}={})=>`<div class="ow-paint${top||h?' floor':''}" style="${h?`top:auto;height:${h}px`:`top:${top}px`}"></div>`;
 
 /* the apps' logos: one symbol per app (flock.js), on a tile of its colour */
 const extra={};

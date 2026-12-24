@@ -54,15 +54,13 @@ private fun DrawScope.piece(p: Path, fill: Color, width: Float = LineWidth, line
 /** The most pieces that can be counted at a glance: a larger amount is a [Meter]. */
 const val MaxSteps = 14
 
-/** A counted amount as a row of pieces joined together: [done] of [total] (up to [MaxSteps]) are in: white on the paint, the app's own colour on the ground of a quiet moment. */
+/** A counted amount as a row of pieces joined together: [done] of [total] (up to [MaxSteps]) are in: in the app's own colour. */
 @Composable
 fun PuzzleSteps(done: Int, total: Int, modifier: Modifier = Modifier, height: Dp = 34.dp) {
     val room = MaterialTheme.room
-    val dark = MaterialTheme.colorScheme.isDark
+    val rest = MaterialTheme.colorScheme.surface
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    val frame = LocalRoomFrame.current
     Canvas(modifier.fillMaxWidth().height(height + 6.dp)) {
-        val filled = if (dark || frame?.quiet == true) room.piece else Color.White
         val s = density
         val w = (size.width / s - 6f) / total
         val h = height.value
@@ -71,7 +69,7 @@ fun PuzzleSteps(done: Int, total: Int, modifier: Modifier = Modifier, height: Dp
             // from the last to the first: a piece's knob lies over the next one
             for (i in total - 1 downTo 0) {
                 val p = jig(w, h, Edges(0, if (i < total - 1) 1 else 0, 0, if (i > 0) -1 else 0), knob, knob * 0.6f, w / 2, h / 2)
-                withTransform({ translate(i * w, 0f) }) { piece(p, if (i < done) filled else room.paint, 3f, room.onPaint) }
+                withTransform({ translate(i * w, 0f) }) { piece(p, if (i < done) room.piece else rest, 3f, room.ink) }
             }
         }
     }

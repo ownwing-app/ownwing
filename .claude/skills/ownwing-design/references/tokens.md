@@ -18,7 +18,7 @@ them for each system:
 | `line`, `line-strong`, `edge` | a hairline, a stronger one, a control's outline (3:1) |
 | `ink`, `ink-2`, `ink-3`, `on-ink` | text in three strengths; text on ink |
 | `bar`, `on-bar` | the phone's floating bar |
-| `accent`, `accent-ink`, `accent-text`, `accent-soft`, `accent-wash` | the app's paint, text on it, it as text, soft fills |
+| `accent`, `accent-ink`, `accent-text`, `accent-soft`, `accent-wash` | the app's paint (the main button, what is chosen), text on it, it as text, the wall behind the frame and soft fills |
 | `piece` | the app's bright colour, the same in both themes, ink on it |
 | `paint`, `on-paint`, `blue-text`, `blue-soft` | OwnWing's own blue, wherever an app speaks for OwnWing |
 | `gold`, `gold-soft` | a key, a light, a door, the one thing that matters |
@@ -36,7 +36,7 @@ paint the text is ink by day and white by night; only blue carries white in both
 ## Motion
 
 `--spring` for `--spring-t` for what lands (a piece, a sheet, the drop in the bar), `--ease-out` 120–240 ms for the
-rest, a press is scale 0.97. The paint never moves. Reduced motion: only opacity.
+rest, a press is scale 0.97. The wall never moves. Reduced motion: only opacity.
 
 ## Spacing and components
 
@@ -50,7 +50,7 @@ Web `--space-*`, iPhone `Space.*`, Android `Space.*`.
 
 | What | Rule |
 |---|---|
-| Page gutter on a phone | 16 inside the sheet, 20 for the title on the paint |
+| Page gutter on a phone | 16 inside the sheet, 20 for the title on the wall |
 | Row | 56 at least; 14 between its icon, words and value; a hairline from the words' start |
 | Group | its title 8 above, its footer 8 under, 24 to the next |
 | Buttons | 48 (52 wide ones, 44 small); fields 52 |

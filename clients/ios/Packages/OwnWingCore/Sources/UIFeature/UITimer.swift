@@ -47,13 +47,13 @@ struct UITimerBlock: View {
     @ViewBuilder private func face(_ spec: UITimerSpec, _ format: String, now: Double) -> some View {
         let locale = ctx.screen.env.snapshot.locale
         let text = spec.text(now: now, format: format, locale: locale) ?? ""
-        let weight = UIStyle.weight(ctx.text(block, "weight"))
         let align = ctx.text(block, "align") ?? "start"
         let spoken = UIDuration.spoken(spec.shownMillis(now: now, format: format), locale: locale)
         let value = spec.running ? spoken : spoken + ", " + t("ios.ui.timer_paused", "Paused")
         // revision 4: `size` fixes the digits' size (8–400 points, Dynamic Type doesn't scale it); wider than the block they shrink, never below 30 %
         let size = ctx.number(block, "size").flatMap { $0.isFinite ? min(400, max(8, $0)) : nil }
-        let font = size.map { Font.system(size: CGFloat($0)) } ?? ctx.font(block)
+        let weight = size != nil || UIStyle.isDisplay(ctx.text(block, "style")) ? nil : UIStyle.weight(ctx.text(block, "weight"))
+        let font = size.map { Font.display(fixed: CGFloat($0)) } ?? ctx.font(block)
         let digits = Text(verbatim: text)
             .font(font.monospacedDigit())
             .fontWeight(weight)

@@ -1,6 +1,6 @@
 // The room, the same in every OwnWing web app (.claude/skills/ownwing-design/references/app-shell.md): the page is
-// painted in Photos' colour; along the top its icon and name, search and the bell; a sidebar on the paint with every
-// place, in the iPhone's groups, that opens with labels or closes to a rail, you at its foot; the title on the paint
+// painted in Photos' colour; along the top its icon and name, search and the bell; a sidebar on the wall with every
+// place, in the iPhone's groups, that opens with labels or closes to a rail, you at its foot; the title on the wall
 // and one sheet under it. Phones get a slim header and a floating ink bar with the open place as a drop of colour.
 // Settings and Sign out are in the account menu; light or dark is the person's OwnWing setting
 // (packages/contracts/auth § Light or dark).
@@ -80,7 +80,7 @@ let look: Look = (() => {
   const a = read("photos-accent");
   return { theme: asTheme(read(THEME_KEY)), accent: ACCENTS.some((x) => x.id === a) ? (a as Accent) : "pink" };
 })();
-/** The browser's own bar takes the colour of the room's paint. */
+/** The browser's own bar takes the colour of the room. */
 function paintBar() {
   const paint = getComputedStyle(document.documentElement).backgroundColor;
   document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((el) => {
@@ -685,14 +685,14 @@ const onHeadSlot = (fn: () => void) => {
   return () => void slotListeners.delete(fn);
 };
 
-/** Tools of what the page shows, beside its title; over the content on a page with no title on the paint,
+/** Tools of what the page shows, beside its title; over the content on a page with no title on the wall,
  *  and for a list that is only a part of its page (`inline`). */
 export function HeadTools({ inline, children }: { inline?: boolean; children: ReactNode }) {
   const slot = useSyncExternalStore(onHeadSlot, () => headSlot);
   return slot && !inline ? createPortal(children, slot) : <div className="list-tools">{children}</div>;
 }
 
-/** A page's title on the paint: a line beside it, tools at the end. It stands first in the page: the sheet starts at
+/** A page's title on the wall: a line beside it, tools at the end. It stands first in the page: the sheet starts at
  *  its foot. */
 export function PageHead({ title, note, children }: { title: ReactNode; note?: ReactNode; children?: ReactNode }) {
   return (

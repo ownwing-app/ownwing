@@ -1,10 +1,10 @@
 import SwiftUI
 
-// A room's title: 40 pt on the paint under the top row. As the page scrolls it slides up under the bar with the
+// A room's title: 40 pt on the wall under the top row. As the page scrolls it slides up under the bar with the
 // paint, the sheet's shoulders come to rest on the bar, and the title shows in the top row.
 
 public extension View {
-    /// The page's title on the paint, and what belongs under it (Reminders' day). The page has its scroll view inside.
+    /// The page's title on the wall, and what belongs under it (Reminders' day). The page has its scroll view inside.
     func roomTitle<Under: View>(_ title: String, @ViewBuilder under: () -> Under) -> some View { modifier(RoomTitle(title: title, under: under())) }
     /// `fixed`: it stays, for a page whose scroll view is under tools of its own (Calendar's week).
     func roomTitle(_ title: String, fixed: Bool = false) -> some View { modifier(RoomTitle(title: title, under: EmptyView(), fixed: fixed)) }
@@ -69,12 +69,12 @@ private struct Painted<Under: View>: View {
             Text(text).typeface(.page).lineLimit(2).minimumScaleFactor(0.6).accessibilityAddTraits(.isHeader)
             under
         }
-        .foregroundStyle(room.on)
+        .foregroundStyle(Brand.ink)
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 20).padding(.top, 2).padding(.bottom, 12)
-        .background(room.paint)
+        .background(room.soft)
         .overlay(alignment: .bottom) {
-            SheetShoulders().fill(room.paint).frame(height: Metrics.sheetRadius).offset(y: Metrics.sheetRadius).allowsHitTesting(false)
+            SheetShoulders().fill(room.soft).frame(height: Metrics.sheetRadius).offset(y: Metrics.sheetRadius).allowsHitTesting(false)
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { scrolled.height = $0 }
         .offset(y: -min(scrolled.by, scrolled.height))
@@ -85,12 +85,11 @@ private struct InBar: View {
     let text: String
     let quiet: Bool
     let scrolled: Scrolled
-    @Environment(\.room) private var room
     @Environment(\.accessibilityReduceMotion) private var still
 
     var body: some View {
         let shown = scrolled.gone && !quiet
-        Text(text).typeface(.heading).lineLimit(1).foregroundStyle(room.on)
+        Text(text).typeface(.heading).lineLimit(1).foregroundStyle(Brand.ink)
             .opacity(shown ? 1 : 0)
             .offset(y: shown || still ? 0 : 8)
             .animation(.easeOut(duration: 0.18), value: shown)

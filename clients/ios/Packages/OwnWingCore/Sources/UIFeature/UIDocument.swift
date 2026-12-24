@@ -115,9 +115,9 @@ struct UIDocumentBlock: View {
     @ViewBuilder private func failure(_ p: UIDocLimits.Problem) -> some View {
         placeholder {
             VStack(spacing: 8) {
-                Image(systemName: UIStyle.symbol("doc")).font(.title).foregroundStyle(.secondary)
+                Image(systemName: UIStyle.symbol("doc")).font(.title).foregroundStyle(Brand.ink2)
                 Text(t("ios.ui.doc_cant_show", "Can't show this document")).font(.headline)
-                Text(reason(p)).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                Text(reason(p)).font(.footnote).foregroundStyle(Brand.ink2).multilineTextAlignment(.center)
                 Button(t("ios.ui.retry", "Retry")) { Task { await load(request()) } }.buttonStyle(.pill)
             }
             .padding(16)
@@ -199,7 +199,7 @@ struct UIDocumentBlock: View {
             Spacer(minLength: 8)
             if bar.pages, pages > 0 {
                 Text(verbatim: t("ios.ui.doc_page_of", "{page} / {pages}", ["page": min(max(1, current), pages), "pages": pages]))
-                    .font(.footnote.monospacedDigit()).foregroundStyle(.secondary)
+                    .font(.footnote.monospacedDigit()).foregroundStyle(Brand.ink2)
                     .accessibilityLabel(t("ios.ui.doc_page_a11y", "Page {page} of {pages}", ["page": min(max(1, current), pages), "pages": pages]))
                 Spacer(minLength: 8)
             }

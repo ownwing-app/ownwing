@@ -25,7 +25,7 @@ Haptics, light or dark) live only in Your OwnWing account.
   title scrolls away (the web's `titled` header state at 72 px).
 - Viewer: darkroom, zoom transition from the tile (the web's "lift"), swipe, pinch 1–8×,
   double-tap 2.5×, swipe down to close, full resolution above 1.4×.
-- Colours and type: the brand's (`docs/brand/system/tokens.mjs`, decision 0025). Photos is a room painted pink
+- Colours and type: the brand's (`docs/brand/system/tokens.mjs`, decision 0025). Photos is a room with pale pink walls
   (`ModuleStyle.photos`); `Theme/PhotosTheme.swift` holds the other colours a person can paint it, each worked
   out by the same rule. Titles in Gabarito, the rest in the system font (SF).
 - Motion: springs, critically damped by default (response 0.35), a little bounce only after a

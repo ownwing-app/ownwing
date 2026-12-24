@@ -1,5 +1,5 @@
 // The room, the same in every OwnWing web app: the page is painted in Contacts' colour; along the top the app's icon
-// and name, search and the bell; a sidebar on the paint that opens and closes (a rail of icons): the primary
+// and name, search and the bell; a sidebar on the wall that opens and closes (a rail of icons): the primary
 // action, the places with a sliding ink capsule, the address books and groups, and you at the foot; the title on
 // the paint and one sheet under it. Phones get a slim header, a floating ink bar with the open tab as a drop of the
 // app's colour, and a round primary button.
@@ -427,7 +427,7 @@ function TabBar({ tabs }: { tabs: Place[] }) {
   );
 }
 
-/** A page's title on the paint: an optional line above, the count beside it, tools at the end. */
+/** A page's title on the wall: an optional line above, the count beside it, tools at the end. */
 export function PageHead({ kicker, title, sub, tools }: { kicker?: ReactNode; title: string; sub?: ReactNode; tools?: ReactNode }) {
   return (
     <div className="page-head">

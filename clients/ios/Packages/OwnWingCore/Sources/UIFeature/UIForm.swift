@@ -108,7 +108,7 @@ struct UIFieldBlock: View {
         let error = ctx.form.flatMap { f in name.map { f.error($0).value.string } } ?? nil
         VStack(alignment: .leading, spacing: 4) {
             control(label)
-            if let help = ctx.text(block, "help") { Text(verbatim: help).font(.footnote).foregroundStyle(.secondary) }
+            if let help = ctx.text(block, "help") { Text(verbatim: help).font(.footnote).foregroundStyle(Brand.ink2) }
             if let error { Text(verbatim: error).font(.footnote).foregroundStyle(Palette.danger).accessibilityLabel(t("ios.ui.error_label", "Error: {message}", ["message": error])) }
         }
         // the first value, and again when its result changes while the field hasn't been edited (§ 7)
@@ -125,7 +125,7 @@ struct UIFieldBlock: View {
             Toggle(label, isOn: Binding(get: { b.wrappedValue.truthy }, set: { b.wrappedValue = .bool($0) })).tint(ctx.accent)
         case "multiline":
             VStack(alignment: .leading, spacing: 4) {
-                Text(verbatim: label).font(.subheadline).foregroundStyle(.secondary)
+                Text(verbatim: label).font(.subheadline).foregroundStyle(Brand.ink2)
                 TextField(ctx.text(block, "placeholder") ?? "", text: Binding(get: { b.wrappedValue.string ?? "" }, set: { b.wrappedValue = .string($0) }), axis: .vertical).lineLimit(3...8)
             }
         case "number":
@@ -138,7 +138,7 @@ struct UIFieldBlock: View {
         case "stepper":
             let lo = ctx.number(block, "min") ?? -1e9, hi = ctx.number(block, "max") ?? 1e9, step = ctx.number(block, "step") ?? 1
             Stepper(value: Binding(get: { b.wrappedValue.number ?? lo.clamped(to: lo...hi) }, set: { b.wrappedValue = .number($0) }), in: lo...hi, step: step) {
-                entry(label) { Text(verbatim: JSON.esNumber(b.wrappedValue.number ?? 0)).monospacedDigit().foregroundStyle(.secondary).fixedSize() }
+                entry(label) { Text(verbatim: JSON.esNumber(b.wrappedValue.number ?? 0)).monospacedDigit().foregroundStyle(Brand.ink2).fixedSize() }
             }
         case "slider":
             let lo = ctx.number(block, "min") ?? 0, hi = ctx.number(block, "max") ?? 1
@@ -201,7 +201,7 @@ struct UIFieldBlock: View {
         switch style {
         case "segmented":
             VStack(alignment: .leading, spacing: 6) {
-                Text(verbatim: label).font(.subheadline).foregroundStyle(.secondary)
+                Text(verbatim: label).font(.subheadline).foregroundStyle(Brand.ink2)
                 SegmentedPicker(label, selection: sel, options: options.map { (Expr.str($0["value"] ?? .null), $0["label"]?.string ?? "") })
             }
         case "inline": Picker(label, selection: sel) { content }.pickerStyle(.inline)
@@ -277,7 +277,7 @@ struct UIFieldBlock: View {
         HStack {
             Text(verbatim: label)
             Spacer()
-            if count > 0 { Text(verbatim: t("ios.ui.files_chosen", "{n, plural, one {# file} other {# files}}", ["n": count])).foregroundStyle(.secondary) }
+            if count > 0 { Text(verbatim: t("ios.ui.files_chosen", "{n, plural, one {# file} other {# files}}", ["n": count])).foregroundStyle(Brand.ink2) }
             Button(t("ios.ui.choose", "Choose")) { importing = true }
         }
         .fileImporter(isPresented: $importing, allowedContentTypes: accept.isEmpty ? [.item] : accept, allowsMultipleSelection: multiple) { r in
@@ -307,7 +307,7 @@ struct UIFieldBlock: View {
             HStack {
                 Text(verbatim: label)
                 Spacer()
-                if count > 0 { Text(verbatim: t("ios.ui.files_chosen", "{n, plural, one {# file} other {# files}}", ["n": count])).foregroundStyle(.secondary) }
+                if count > 0 { Text(verbatim: t("ios.ui.files_chosen", "{n, plural, one {# file} other {# files}}", ["n": count])).foregroundStyle(Brand.ink2) }
                 if scan {
                     Button(t("ios.ui.scan", "Scan")) { openScanner() }
                 } else if source == "camera" {

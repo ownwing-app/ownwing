@@ -11,92 +11,77 @@
   },
   "days": [
     {
-      "day": "2026-11-23",
+      "day": "2026-12-11",
       "pomodoros": 8,
       "focusMinutes": 200
     },
     {
-      "day": "2026-11-24",
+      "day": "2026-12-12",
       "pomodoros": 9,
       "focusMinutes": 225
     },
     {
-      "day": "2026-11-25",
+      "day": "2026-12-13",
       "pomodoros": 8,
       "focusMinutes": 225
     },
     {
-      "day": "2026-11-26",
+      "day": "2026-12-14",
       "pomodoros": 10,
       "focusMinutes": 250
     },
     {
-      "day": "2026-11-27",
+      "day": "2026-12-15",
       "pomodoros": 8,
       "focusMinutes": 200
     },
     {
-      "day": "2026-11-28",
+      "day": "2026-12-16",
       "pomodoros": 9,
       "focusMinutes": 250
     },
     {
-      "day": "2026-11-29",
+      "day": "2026-12-17",
       "pomodoros": 3,
       "focusMinutes": 75
     },
     {
-      "day": "2026-11-30",
+      "day": "2026-12-18",
       "pomodoros": 0,
       "focusMinutes": 0
     },
     {
-      "day": "2026-12-01",
+      "day": "2026-12-19",
       "pomodoros": 8,
       "focusMinutes": 225
     },
     {
-      "day": "2026-12-02",
+      "day": "2026-12-20",
       "pomodoros": 9,
       "focusMinutes": 225
     },
     {
-      "day": "2026-12-03",
+      "day": "2026-12-21",
       "pomodoros": 11,
       "focusMinutes": 275
     },
     {
-      "day": "2026-12-04",
+      "day": "2026-12-22",
       "pomodoros": 8,
       "focusMinutes": 225
     },
     {
-      "day": "2026-12-05",
+      "day": "2026-12-23",
       "pomodoros": 10,
       "focusMinutes": 250
     },
     {
-      "day": "2026-12-06",
+      "day": "2026-12-24",
       "pomodoros": 5,
       "focusMinutes": 125
     }
   ],
   "weeks": [
-    {
-      "week": "2026-09-14",
-      "pomodoros": 0,
-      "focusMinutes": 0
-    },
-    {
-      "week": "2026-09-21",
-      "pomodoros": 0,
-      "focusMinutes": 0
-    },
-    {
-      "week": "2026-09-28",
-      "pomodoros": 0,
-      "focusMinutes": 0
-    },
     {
       "week": "2026-10-05",
       "pomodoros": 0,
@@ -129,18 +114,33 @@
     },
     {
       "week": "2026-11-16",
-      "pomodoros": 5,
-      "focusMinutes": 150
+      "pomodoros": 0,
+      "focusMinutes": 0
     },
     {
       "week": "2026-11-23",
-      "pomodoros": 55,
-      "focusMinutes": 1425
+      "pomodoros": 0,
+      "focusMinutes": 0
     },
     {
       "week": "2026-11-30",
-      "pomodoros": 51,
-      "focusMinutes": 1325
+      "pomodoros": 0,
+      "focusMinutes": 0
+    },
+    {
+      "week": "2026-12-07",
+      "pomodoros": 30,
+      "focusMinutes": 800
+    },
+    {
+      "week": "2026-12-14",
+      "pomodoros": 47,
+      "focusMinutes": 1225
+    },
+    {
+      "week": "2026-12-21",
+      "pomodoros": 34,
+      "focusMinutes": 875
     }
   ],
   "tasks": [

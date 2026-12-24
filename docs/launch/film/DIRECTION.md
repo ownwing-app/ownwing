@@ -15,7 +15,7 @@ charming, he is never a named company, and he never has blue or gold.
 |---|---|---|
 | 1 Rent (`compositions/rent.html`) | a1 a2 a3 | Owen's photo, file and calendar hop into Magnus's locked boxes. The rent bill unrolls to the floor. Night falls: one box as big as a wall, and Owen on the wrong side of it |
 | 2 The key (`key.html`) | b1 b2 | The gold key falls and lights the page. The house rises, six rooms click in on « OwnWing », the door opens, Luna takes the roof |
-| 3 Rooms (`rooms.html`) | c1 to c4 | Photos' room grows until it is the whole screen. Files, Calendar and Notes slide in as puzzle pieces and click onto the one before, each in its own colour with its real screens |
+| 3 Rooms (`rooms.html`) | c1 to c4 | Photos' room grows until it is the whole screen. Files, Calendar and Notes slide in as puzzle pieces and click onto the one before, each plain with a floor in its own colour, so a logo and its screens never stand on their own colour |
 | 4 Home (`home.html`) | d1 d2 | Home on a laptop, a gold line round your apps, today and the search as they are named. Mabel and the chicks come with their keys, and the iPhone and Android stand beside the web |
 | 5 One more room (`build.html`) | e1 e2 e3 | The open slot. A sentence is typed; Tap the woodpecker pecks; the new room clicks in and becomes Pomodoro's real screens on every device |
 | 6 Come on in (`end.html`) | f1 f2 | One command; Bill carries everything over, hop by hop. The whole flock lands under the logo |

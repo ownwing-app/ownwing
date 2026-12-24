@@ -6,7 +6,7 @@ extension drawn from screen data gets it from the renderer (`packages/sdk/react`
 
 ## Wide (from 768)
 
-Everything of the frame sits straight on the paint: no cards, no pills round it.
+Everything of the frame sits straight on the wall: no cards, no pills round it.
 
 1. **Top row**: the app's logo (46) and its name, a link to the app's first page, with the sidebar's toggle
    beside it; then, at the end, the app's own tools if it has any, **search** (a white capsule, `/` focuses it,
@@ -14,7 +14,7 @@ Everything of the frame sits straight on the paint: no cards, no pills round it.
 2. **Sidebar**: the main action first (a white capsule with an ink outline: New), then the places in groups (a small title above every
    group but the first), the open one an ink capsule that slides; a count at the item's end; the app's extras
    (Files' storage); **you at the foot**, which opens the account menu.
-3. **The page**: its title large on the paint with one line beside it (a count, a status) and the page's
+3. **The page**: its title large on the wall with one line beside it (a count, a status) and the page's
    tools at the end; then the sheet, to the bottom of the window.
 
 ### Open and close
@@ -33,17 +33,17 @@ a line, **Sign out** in `danger`.
 
 ## Phones (under 768)
 
-- **Header** on the paint: the logo and the name, then search (the field takes the logo's place), the bell, the avatar.
+- **Header** on the wall: the logo and the name, then search (the field takes the logo's place), the bell, the avatar.
 - The title at 40, the sheet under it.
-- **Tab bar**: a floating ink bar, at most four places and **More** (a sheet with the rest, in the sidebar's
+- **Tab bar**: a floating bar in the header's pale colour (light by day, deep at night; ink icons), at most four places and **More** (a sheet with the rest, in the sidebar's
   groups); the open one is a drop of the app's colour with its word. The main action is a round button in
   the app's colour beside it.
 
 ## OwnWing in the frame
 
-OwnWing's own pages (`apps/auth/web`) are a room too, in `paint`:
+OwnWing's own pages (`apps/auth/web`) are a room too, in `blue-soft`:
 
-- **Home** has no sidebar and no paint around it: [home.md](home.md).
+- **Home** has no sidebar and no wall around it: [home.md](home.md).
 - **Settings** has the shell: search "Search settings, apps and people" (Enter opens the first, the arrows
   move); the places Apps, Notifications, Your account, Sign-in & security; for admins People & groups, Single
   sign-on, Activity; then General, Server. The phone's bar: Apps, Notifications, Your account, Sign-in &

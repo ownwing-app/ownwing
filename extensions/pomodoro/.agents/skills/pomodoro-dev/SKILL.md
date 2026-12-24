@@ -12,15 +12,15 @@ run and look at it. Pomodoro is the template every new extension starts from, so
 What its screens keep, on the web, the iPhone and Android alike:
 
 - **The frame is the renderers'**, never Pomodoro's: on the web the app shell of every OwnWing app (its logo and
-  the sidebar toggle on its pink paint, the places Timer, Tasks, Stats and Settings in the sidebar, you at its foot; the phone's
+  the sidebar toggle on its pale pink wall, the places Timer, Tasks, Stats and Settings in the sidebar, you at its foot; the phone's
   header and floating bar below 768 wide, whatever the height), drawn by `packages/sdk/react` from the home
   screen's `tabs`. The page is named by the open place in a large title (the document's `title` follows
   `state.tab`, `largeTitle`), as OwnWing's pages are. `ownwing-design` `references/brand.md` § 9 is the checklist.
-- **Content is centred.** The timer paints its page in the accent and is one centred composition: the phase, the
-  digits as big as the page takes, the current task, the rounds as joined pieces, then Reset, Start and Skip. The other
-  phases and +5 min are in the "…" menu; today and the streak are in Stats. Only a phone on its side (wider than tall
-  and under 500 points tall) puts the digits beside the rest. Stats is a centred 760-point column on the title's edge.
-  Nothing is pinned to a far edge with empty space between.
+- **Content stands on the sheet, in cards.** The timer is a card: the three phases, the ring with the digits in it, the
+  rounds as joined pieces, then Reset, Start and Skip (+5 min is in the "…" menu). From 900 points wide the page is two
+  columns: today, the current task and the next ones stand beside the timer; below that they follow it. Tasks and Stats
+  are laid out the same way. Only a phone on its side (wider than tall and under 500 points tall) puts the ring beside
+  the controls. Nothing is pinned to a far edge with empty space between.
 - **Full screen (idle mode, `/api/ui/idle`) is dark by default**, true black, for the battery and the night, whatever
   the app's or OwnWing's appearance. The sun beside Close switches that full screen to light (the moon back), remembered
   on the device per app; it never changes the app's or OwnWing's light or dark. The renderers do this for every

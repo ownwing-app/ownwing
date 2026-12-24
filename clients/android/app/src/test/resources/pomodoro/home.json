@@ -78,6 +78,24 @@
         "to": "/api/ui/idle",
         "present": "fullScreen"
       }
+    },
+    {
+      "id": "extend",
+      "label": "+5 min",
+      "icon": "add",
+      "placement": "secondary",
+      "if": "=state.tab == 'timer'",
+      "action": {
+        "do": "http",
+        "method": "POST",
+        "path": "/api/timer/extend",
+        "body": {
+          "minutes": 5
+        },
+        "refresh": [
+          "s"
+        ]
+      }
     }
   ],
   "shortcuts": [
@@ -206,1001 +224,831 @@
         "icon": "timer",
         "body": {
           "type": "scroll",
+          "onRefresh": {
+            "do": "refresh",
+            "sources": [
+              "s"
+            ]
+          },
           "children": [
             {
-              "type": "switch",
-              "default": {
-                "type": "vstack",
-                "spacing": "lg",
-                "align": "center",
-                "padding": {
-                  "horizontal": "lg",
-                  "vertical": "xl"
-                },
-                "children": [
-                  {
-                    "type": "vstack",
-                    "spacing": "sm",
-                    "align": "center",
-                    "children": [
-                      {
-                        "type": "timer",
-                        "until": "=coalesce(data.s.timer.endsAt, 0)",
-                        "running": "=data.s.timer.status == 'running'",
-                        "base": "=coalesce(data.s.timer.remaining, 0)",
-                        "format": "ms",
-                        "size": "=min(64, (max(160, min(if(coalesce(env.width, 360) >= 600, 320, 280), coalesce(env.width, 360) - 64, coalesce(env.height, 800) - 330))) / 5)",
-                        "weight": "semibold",
-                        "align": "center",
-                        "width": "=max(160, min(if(coalesce(env.width, 360) >= 600, 320, 280), coalesce(env.width, 360) - 64, coalesce(env.height, 800) - 330))",
-                        "height": "=max(160, min(if(coalesce(env.width, 360) >= 600, 320, 280), coalesce(env.width, 360) - 64, coalesce(env.height, 800) - 330))",
-                        "ring": {
-                          "total": "=coalesce(data.s.timer.total, 0)",
-                          "width": 10,
-                          "color": "=if(data.s.timer.phase == 'focus', 'accent', 'teal')",
-                          "track": "surface3"
-                        },
-                        "a11y": {
-                          "label": "=if(data.s.timer.phase == 'short', \"Short break\", if(data.s.timer.phase == 'long', \"Long break\", \"Focus\"))"
-                        },
-                        "fallback": {
-                          "type": "text",
-                          "style": "largeTitle",
-                          "monospacedDigits": true,
-                          "text": "=formatDuration(coalesce(data.s.timer.remaining, 0), 'ms')"
-                        }
-                      },
-                      {
-                        "type": "vstack",
-                        "spacing": "xs",
-                        "align": "center",
-                        "children": [
-                          {
-                            "type": "hstack",
-                            "spacing": "xs",
-                            "a11y": {
-                              "hidden": true
-                            },
-                            "children": [
-                              {
-                                "type": "repeat",
-                                "items": "=range(coalesce(data.s.settings.longEvery, 4))",
-                                "key": "=dot",
-                                "as": "dot",
-                                "template": {
-                                  "type": "shape",
-                                  "shape": "circle",
-                                  "width": 8,
-                                  "height": 8,
-                                  "fill": "=if(dot < min(data.s.timer.round, data.s.settings.longEvery), 'accent', 'surface3')"
-                                }
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "style": "footnote",
-                            "color": "ink2",
-                            "text": "=replace(replace(\"Round {round} of {rounds}\", \"{round}\", formatNumber(if(data.s.timer.phase == 'focus', min(data.s.timer.round + 1, data.s.settings.longEvery), if(data.s.timer.phase == 'long', data.s.settings.longEvery, max(data.s.timer.round, 1))))), \"{rounds}\", formatNumber(data.s.settings.longEvery))"
-                          }
-                        ]
-                      }
-                    ]
+              "type": "vstack",
+              "align": "center",
+              "children": [
+                {
+                  "type": "vstack",
+                  "spacing": "lg",
+                  "align": "stretch",
+                  "padding": {
+                    "horizontal": "=if(env.sizeClass == 'regular', 28, 16)",
+                    "vertical": "lg"
                   },
-                  {
-                    "type": "hstack",
-                    "spacing": "xs",
-                    "padding": "xs",
-                    "background": "surface3",
-                    "cornerRadius": "pill",
-                    "width": "fill",
-                    "maxWidth": 420,
-                    "children": [
-                      {
-                        "type": "hstack",
-                        "grow": 1,
-                        "padding": {
-                          "vertical": "sm",
-                          "horizontal": "sm"
-                        },
-                        "background": "=if(data.s.timer.phase == 'focus', 'surface', 'clear')",
-                        "cornerRadius": "pill",
-                        "shadow": "=if(data.s.timer.phase == 'focus', 'sm', 'none')",
-                        "a11y": {
-                          "label": "Focus",
-                          "role": "button",
-                          "value": "=if(data.s.timer.phase == 'focus', \"Selected\", \"\")"
-                        },
-                        "onTap": {
-                          "do": "http",
-                          "method": "POST",
-                          "path": "/api/timer/phase",
-                          "body": {
-                            "phase": "focus"
-                          },
-                          "refresh": [
-                            "s"
-                          ],
-                          "if": "=not (data.s.timer.phase == 'focus')"
-                        },
-                        "children": [
-                          {
-                            "type": "text",
-                            "style": "subheadline",
-                            "weight": "=if(data.s.timer.phase == 'focus', 'semibold', 'regular')",
-                            "color": "=if(data.s.timer.phase == 'focus', 'ink', 'ink2')",
-                            "align": "center",
-                            "lines": 1,
-                            "width": "fill",
-                            "text": "Focus"
-                          }
-                        ]
-                      },
-                      {
-                        "type": "hstack",
-                        "grow": 1,
-                        "padding": {
-                          "vertical": "sm",
-                          "horizontal": "sm"
-                        },
-                        "background": "=if(data.s.timer.phase == 'short', 'surface', 'clear')",
-                        "cornerRadius": "pill",
-                        "shadow": "=if(data.s.timer.phase == 'short', 'sm', 'none')",
-                        "a11y": {
-                          "label": "Short break",
-                          "role": "button",
-                          "value": "=if(data.s.timer.phase == 'short', \"Selected\", \"\")"
-                        },
-                        "onTap": {
-                          "do": "http",
-                          "method": "POST",
-                          "path": "/api/timer/phase",
-                          "body": {
-                            "phase": "short"
-                          },
-                          "refresh": [
-                            "s"
-                          ],
-                          "if": "=not (data.s.timer.phase == 'short')"
-                        },
-                        "children": [
-                          {
-                            "type": "text",
-                            "style": "subheadline",
-                            "weight": "=if(data.s.timer.phase == 'short', 'semibold', 'regular')",
-                            "color": "=if(data.s.timer.phase == 'short', 'ink', 'ink2')",
-                            "align": "center",
-                            "lines": 1,
-                            "width": "fill",
-                            "text": "Short break"
-                          }
-                        ]
-                      },
-                      {
-                        "type": "hstack",
-                        "grow": 1,
-                        "padding": {
-                          "vertical": "sm",
-                          "horizontal": "sm"
-                        },
-                        "background": "=if(data.s.timer.phase == 'long', 'surface', 'clear')",
-                        "cornerRadius": "pill",
-                        "shadow": "=if(data.s.timer.phase == 'long', 'sm', 'none')",
-                        "a11y": {
-                          "label": "Long break",
-                          "role": "button",
-                          "value": "=if(data.s.timer.phase == 'long', \"Selected\", \"\")"
-                        },
-                        "onTap": {
-                          "do": "http",
-                          "method": "POST",
-                          "path": "/api/timer/phase",
-                          "body": {
-                            "phase": "long"
-                          },
-                          "refresh": [
-                            "s"
-                          ],
-                          "if": "=not (data.s.timer.phase == 'long')"
-                        },
-                        "children": [
-                          {
-                            "type": "text",
-                            "style": "subheadline",
-                            "weight": "=if(data.s.timer.phase == 'long', 'semibold', 'regular')",
-                            "color": "=if(data.s.timer.phase == 'long', 'ink', 'ink2')",
-                            "align": "center",
-                            "lines": 1,
-                            "width": "fill",
-                            "text": "Long break"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "vstack",
-                    "spacing": "md",
-                    "align": "center",
-                    "children": [
-                      {
-                        "type": "button",
-                        "style": "primary",
-                        "size": "large",
-                        "icon": "=if(data.s.timer.status == 'running', 'pause', 'play')",
-                        "width": 220,
-                        "label": "=if(data.s.timer.status == 'running', \"Pause\", if(data.s.timer.status == 'paused', \"Resume\", \"Start\"))",
-                        "action": [
-                          {
-                            "do": "http",
-                            "method": "POST",
-                            "path": "/api/timer/toggle",
-                            "refresh": [
-                              "s"
-                            ]
-                          },
-                          {
-                            "do": "haptic",
-                            "style": "light"
-                          }
-                        ]
-                      },
-                      {
-                        "type": "hstack",
-                        "spacing": "sm",
-                        "children": [
-                          {
-                            "type": "button",
-                            "icon": "replay",
-                            "style": "secondary",
-                            "disabled": "=data.s.timer.status == 'idle' and data.s.timer.remaining == data.s.timer.total",
-                            "label": "Reset",
-                            "action": {
-                              "do": "http",
-                              "method": "POST",
-                              "path": "/api/timer/reset",
-                              "refresh": [
-                                "s"
-                              ]
-                            }
-                          },
-                          {
-                            "type": "button",
-                            "icon": "skip",
-                            "style": "secondary",
-                            "label": "Skip",
-                            "action": {
-                              "do": "http",
-                              "method": "POST",
-                              "path": "/api/timer/skip",
-                              "refresh": [
-                                "s"
-                              ]
-                            }
-                          },
-                          {
-                            "type": "button",
-                            "icon": "add",
-                            "style": "secondary",
-                            "label": "+5 min",
-                            "action": {
-                              "do": "http",
-                              "method": "POST",
-                              "path": "/api/timer/extend",
-                              "body": {
-                                "minutes": 5
-                              },
-                              "refresh": [
-                                "s"
-                              ]
-                            }
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "hstack",
-                    "spacing": "md",
-                    "padding": {
-                      "vertical": "md",
-                      "horizontal": "lg"
-                    },
-                    "background": "surface",
-                    "cornerRadius": "card",
-                    "width": "fill",
-                    "maxWidth": 420,
-                    "a11y": {
-                      "label": "Current task",
-                      "value": "=coalesce(data.s.currentTask.title, \"No task\")",
-                      "role": "button"
-                    },
-                    "onTap": {
-                      "do": "navigate",
-                      "to": "/api/ui/tasks/pick",
-                      "present": "sheet"
-                    },
-                    "children": [
-                      {
-                        "type": "icon",
-                        "color": "=if(data.s.currentTask == null, 'ink3', 'accent')",
-                        "size": 18,
-                        "name": "=if(data.s.currentTask == null, 'circle', 'target')"
-                      },
-                      {
-                        "type": "vstack",
-                        "spacing": "xxs",
-                        "align": "start",
-                        "grow": 1,
-                        "children": [
-                          {
-                            "type": "text",
-                            "style": "body",
-                            "weight": "medium",
-                            "lines": 1,
-                            "truncate": "end",
-                            "text": "=coalesce(data.s.currentTask.title, \"Pick a task\")"
-                          },
-                          {
-                            "type": "if",
-                            "cond": "=data.s.currentTask != null",
-                            "then": {
-                              "type": "text",
-                              "style": "footnote",
-                              "color": "ink2",
-                              "text": "=formatNumber(data.s.currentTask.done) + ' / ' + formatNumber(data.s.currentTask.estimate)"
-                            }
-                          }
-                        ]
-                      },
-                      {
-                        "type": "icon",
-                        "color": "ink3",
-                        "size": 14,
-                        "name": "chevronEnd"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "hstack",
-                    "spacing": "sm",
-                    "width": "fill",
-                    "maxWidth": 420,
-                    "children": [
-                      {
-                        "type": "hstack",
-                        "spacing": "md",
-                        "padding": {
-                          "vertical": "md",
-                          "horizontal": "lg"
-                        },
-                        "background": "surface",
-                        "cornerRadius": "card",
-                        "grow": 1,
-                        "a11y": {
-                          "label": "Today",
-                          "value": "=replace(replace(\"{done} of {goal}\", \"{done}\", formatNumber(coalesce(data.s.today.pomodoros, 0))), \"{goal}\", formatNumber(coalesce(data.s.today.goal, 0)))"
-                        },
-                        "children": [
-                          {
-                            "type": "icon",
-                            "color": "accent",
-                            "size": 18,
-                            "name": "target"
-                          },
-                          {
-                            "type": "vstack",
-                            "spacing": "xxs",
-                            "align": "start",
-                            "children": [
-                              {
-                                "type": "text",
-                                "style": "headline",
-                                "monospacedDigits": true,
-                                "text": "=replace(replace(\"{done} of {goal}\", \"{done}\", formatNumber(coalesce(data.s.today.pomodoros, 0))), \"{goal}\", formatNumber(coalesce(data.s.today.goal, 0)))"
-                              },
-                              {
-                                "type": "text",
-                                "style": "caption",
-                                "color": "ink2",
-                                "text": "Today"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "hstack",
-                        "spacing": "md",
-                        "padding": {
-                          "vertical": "md",
-                          "horizontal": "lg"
-                        },
-                        "background": "surface",
-                        "cornerRadius": "card",
-                        "grow": 1,
-                        "a11y": {
-                          "label": "Day streak",
-                          "value": "=formatNumber(coalesce(data.s.streak.current, 0))"
-                        },
-                        "children": [
-                          {
-                            "type": "icon",
-                            "color": "orange",
-                            "size": 18,
-                            "name": "flame"
-                          },
-                          {
-                            "type": "vstack",
-                            "spacing": "xxs",
-                            "align": "start",
-                            "children": [
-                              {
-                                "type": "text",
-                                "style": "headline",
-                                "monospacedDigits": true,
-                                "text": "=formatNumber(coalesce(data.s.streak.current, 0))"
-                              },
-                              {
-                                "type": "text",
-                                "style": "caption",
-                                "color": "ink2",
-                                "text": "Day streak"
-                              }
-                            ]
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "if",
-                    "cond": "=env.notifications == 'default'",
-                    "then": {
-                      "type": "hstack",
-                      "spacing": "md",
-                      "padding": {
-                        "vertical": "sm",
-                        "horizontal": "lg"
-                      },
-                      "background": "accentSoft",
-                      "cornerRadius": "card",
-                      "width": "fill",
-                      "maxWidth": 420,
-                      "children": [
-                        {
-                          "type": "icon",
-                          "color": "accent",
-                          "size": 18,
-                          "name": "bell"
-                        },
-                        {
-                          "type": "text",
-                          "style": "footnote",
-                          "color": "ink2",
-                          "grow": 1,
-                          "text": "Get a notification when a round ends"
-                        },
-                        {
-                          "type": "button",
-                          "style": "plain",
-                          "size": "small",
-                          "label": "Allow",
-                          "action": {
-                            "do": "allowNotifications"
-                          }
-                        }
-                      ]
-                    }
-                  }
-                ]
-              },
-              "value": "=if(coalesce(env.orientation, 'portrait') == 'landscape' and coalesce(env.height, 800) < 500, 'side', 'column')",
-              "cases": {
-                "side": {
-                  "type": "hstack",
-                  "spacing": "xl",
-                  "align": "center",
-                  "padding": "lg",
+                  "maxWidth": "=if(coalesce(env.width, 360) >= 900, 1160, 760)",
+                  "width": "fill",
+                  "alignSelf": "center",
                   "children": [
                     {
-                      "type": "vstack",
-                      "spacing": "sm",
-                      "align": "center",
+                      "type": "grid",
+                      "columns": 12,
+                      "spacing": "lg",
+                      "rowSpacing": "lg",
                       "children": [
                         {
-                          "type": "timer",
-                          "until": "=coalesce(data.s.timer.endsAt, 0)",
-                          "running": "=data.s.timer.status == 'running'",
-                          "base": "=coalesce(data.s.timer.remaining, 0)",
-                          "format": "ms",
-                          "size": "=min(64, (min(320, coalesce(env.height, 400) - 96, coalesce(env.width, 800) / 2 - 48)) / 5)",
-                          "weight": "semibold",
-                          "align": "center",
-                          "width": "=min(320, coalesce(env.height, 400) - 96, coalesce(env.width, 800) / 2 - 48)",
-                          "height": "=min(320, coalesce(env.height, 400) - 96, coalesce(env.width, 800) / 2 - 48)",
-                          "ring": {
-                            "total": "=coalesce(data.s.timer.total, 0)",
-                            "width": 10,
-                            "color": "=if(data.s.timer.phase == 'focus', 'accent', 'teal')",
-                            "track": "surface3"
-                          },
-                          "a11y": {
-                            "label": "=if(data.s.timer.phase == 'short', \"Short break\", if(data.s.timer.phase == 'long', \"Long break\", \"Focus\"))"
-                          },
-                          "fallback": {
-                            "type": "text",
-                            "style": "largeTitle",
-                            "monospacedDigits": true,
-                            "text": "=formatDuration(coalesce(data.s.timer.remaining, 0), 'ms')"
-                          }
-                        },
-                        {
                           "type": "vstack",
-                          "spacing": "xs",
-                          "align": "center",
+                          "spacing": "lg",
+                          "align": "stretch",
+                          "span": "=if(coalesce(env.width, 360) >= 900, 7, 12)",
                           "children": [
                             {
-                              "type": "hstack",
-                              "spacing": "xs",
-                              "a11y": {
-                                "hidden": true
-                              },
-                              "children": [
-                                {
-                                  "type": "repeat",
-                                  "items": "=range(coalesce(data.s.settings.longEvery, 4))",
-                                  "key": "=dot",
-                                  "as": "dot",
-                                  "template": {
-                                    "type": "shape",
-                                    "shape": "circle",
-                                    "width": 8,
-                                    "height": 8,
-                                    "fill": "=if(dot < min(data.s.timer.round, data.s.settings.longEvery), 'accent', 'surface3')"
-                                  }
-                                }
-                              ]
-                            },
-                            {
-                              "type": "text",
-                              "style": "footnote",
-                              "color": "ink2",
-                              "text": "=replace(replace(\"Round {round} of {rounds}\", \"{round}\", formatNumber(if(data.s.timer.phase == 'focus', min(data.s.timer.round + 1, data.s.settings.longEvery), if(data.s.timer.phase == 'long', data.s.settings.longEvery, max(data.s.timer.round, 1))))), \"{rounds}\", formatNumber(data.s.settings.longEvery))"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "type": "vstack",
-                      "spacing": "md",
-                      "align": "center",
-                      "grow": 1,
-                      "children": [
-                        {
-                          "type": "hstack",
-                          "spacing": "xs",
-                          "padding": "xs",
-                          "background": "surface3",
-                          "cornerRadius": "pill",
-                          "width": "fill",
-                          "maxWidth": 420,
-                          "children": [
-                            {
-                              "type": "hstack",
-                              "grow": 1,
-                              "padding": {
-                                "vertical": "sm",
-                                "horizontal": "sm"
-                              },
-                              "background": "=if(data.s.timer.phase == 'focus', 'surface', 'clear')",
-                              "cornerRadius": "pill",
-                              "shadow": "=if(data.s.timer.phase == 'focus', 'sm', 'none')",
-                              "a11y": {
-                                "label": "Focus",
-                                "role": "button",
-                                "value": "=if(data.s.timer.phase == 'focus', \"Selected\", \"\")"
-                              },
-                              "onTap": {
-                                "do": "http",
-                                "method": "POST",
-                                "path": "/api/timer/phase",
-                                "body": {
-                                  "phase": "focus"
-                                },
-                                "refresh": [
-                                  "s"
-                                ],
-                                "if": "=not (data.s.timer.phase == 'focus')"
-                              },
-                              "children": [
-                                {
-                                  "type": "text",
-                                  "style": "subheadline",
-                                  "weight": "=if(data.s.timer.phase == 'focus', 'semibold', 'regular')",
-                                  "color": "=if(data.s.timer.phase == 'focus', 'ink', 'ink2')",
-                                  "align": "center",
-                                  "lines": 1,
-                                  "width": "fill",
-                                  "text": "Focus"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "hstack",
-                              "grow": 1,
-                              "padding": {
-                                "vertical": "sm",
-                                "horizontal": "sm"
-                              },
-                              "background": "=if(data.s.timer.phase == 'short', 'surface', 'clear')",
-                              "cornerRadius": "pill",
-                              "shadow": "=if(data.s.timer.phase == 'short', 'sm', 'none')",
-                              "a11y": {
-                                "label": "Short break",
-                                "role": "button",
-                                "value": "=if(data.s.timer.phase == 'short', \"Selected\", \"\")"
-                              },
-                              "onTap": {
-                                "do": "http",
-                                "method": "POST",
-                                "path": "/api/timer/phase",
-                                "body": {
-                                  "phase": "short"
-                                },
-                                "refresh": [
-                                  "s"
-                                ],
-                                "if": "=not (data.s.timer.phase == 'short')"
-                              },
-                              "children": [
-                                {
-                                  "type": "text",
-                                  "style": "subheadline",
-                                  "weight": "=if(data.s.timer.phase == 'short', 'semibold', 'regular')",
-                                  "color": "=if(data.s.timer.phase == 'short', 'ink', 'ink2')",
-                                  "align": "center",
-                                  "lines": 1,
-                                  "width": "fill",
-                                  "text": "Short break"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "hstack",
-                              "grow": 1,
-                              "padding": {
-                                "vertical": "sm",
-                                "horizontal": "sm"
-                              },
-                              "background": "=if(data.s.timer.phase == 'long', 'surface', 'clear')",
-                              "cornerRadius": "pill",
-                              "shadow": "=if(data.s.timer.phase == 'long', 'sm', 'none')",
-                              "a11y": {
-                                "label": "Long break",
-                                "role": "button",
-                                "value": "=if(data.s.timer.phase == 'long', \"Selected\", \"\")"
-                              },
-                              "onTap": {
-                                "do": "http",
-                                "method": "POST",
-                                "path": "/api/timer/phase",
-                                "body": {
-                                  "phase": "long"
-                                },
-                                "refresh": [
-                                  "s"
-                                ],
-                                "if": "=not (data.s.timer.phase == 'long')"
-                              },
-                              "children": [
-                                {
-                                  "type": "text",
-                                  "style": "subheadline",
-                                  "weight": "=if(data.s.timer.phase == 'long', 'semibold', 'regular')",
-                                  "color": "=if(data.s.timer.phase == 'long', 'ink', 'ink2')",
-                                  "align": "center",
-                                  "lines": 1,
-                                  "width": "fill",
-                                  "text": "Long break"
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "type": "vstack",
-                          "spacing": "md",
-                          "align": "center",
-                          "children": [
-                            {
-                              "type": "button",
-                              "style": "primary",
-                              "size": "large",
-                              "icon": "=if(data.s.timer.status == 'running', 'pause', 'play')",
-                              "width": 220,
-                              "label": "=if(data.s.timer.status == 'running', \"Pause\", if(data.s.timer.status == 'paused', \"Resume\", \"Start\"))",
-                              "action": [
-                                {
-                                  "do": "http",
-                                  "method": "POST",
-                                  "path": "/api/timer/toggle",
-                                  "refresh": [
-                                    "s"
-                                  ]
-                                },
-                                {
-                                  "do": "haptic",
-                                  "style": "light"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "hstack",
-                              "spacing": "sm",
-                              "children": [
-                                {
-                                  "type": "button",
-                                  "icon": "replay",
-                                  "style": "secondary",
-                                  "disabled": "=data.s.timer.status == 'idle' and data.s.timer.remaining == data.s.timer.total",
-                                  "label": "Reset",
-                                  "action": {
-                                    "do": "http",
-                                    "method": "POST",
-                                    "path": "/api/timer/reset",
-                                    "refresh": [
-                                      "s"
-                                    ]
-                                  }
-                                },
-                                {
-                                  "type": "button",
-                                  "icon": "skip",
-                                  "style": "secondary",
-                                  "label": "Skip",
-                                  "action": {
-                                    "do": "http",
-                                    "method": "POST",
-                                    "path": "/api/timer/skip",
-                                    "refresh": [
-                                      "s"
-                                    ]
-                                  }
-                                },
-                                {
-                                  "type": "button",
-                                  "icon": "add",
-                                  "style": "secondary",
-                                  "label": "+5 min",
-                                  "action": {
-                                    "do": "http",
-                                    "method": "POST",
-                                    "path": "/api/timer/extend",
-                                    "body": {
-                                      "minutes": 5
-                                    },
-                                    "refresh": [
-                                      "s"
-                                    ]
-                                  }
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "type": "if",
-                          "cond": "=coalesce(env.height, 800) >= 360",
-                          "then": {
-                            "type": "hstack",
-                            "spacing": "md",
-                            "padding": {
-                              "vertical": "md",
-                              "horizontal": "lg"
-                            },
-                            "background": "surface",
-                            "cornerRadius": "card",
-                            "width": "fill",
-                            "maxWidth": 420,
-                            "a11y": {
-                              "label": "Current task",
-                              "value": "=coalesce(data.s.currentTask.title, \"No task\")",
-                              "role": "button"
-                            },
-                            "onTap": {
-                              "do": "navigate",
-                              "to": "/api/ui/tasks/pick",
-                              "present": "sheet"
-                            },
-                            "children": [
-                              {
-                                "type": "icon",
-                                "color": "=if(data.s.currentTask == null, 'ink3', 'accent')",
-                                "size": 18,
-                                "name": "=if(data.s.currentTask == null, 'circle', 'target')"
-                              },
-                              {
+                              "type": "switch",
+                              "default": {
                                 "type": "vstack",
-                                "spacing": "xxs",
-                                "align": "start",
-                                "grow": 1,
+                                "spacing": "lg",
+                                "align": "center",
+                                "padding": {
+                                  "horizontal": "lg",
+                                  "vertical": "xl"
+                                },
+                                "background": "surface",
+                                "cornerRadius": "card",
                                 "children": [
                                   {
-                                    "type": "text",
-                                    "style": "body",
-                                    "weight": "medium",
-                                    "lines": 1,
-                                    "truncate": "end",
-                                    "text": "=coalesce(data.s.currentTask.title, \"Pick a task\")"
+                                    "type": "hstack",
+                                    "padding": "xs",
+                                    "background": "surface2",
+                                    "cornerRadius": "pill",
+                                    "width": "fill",
+                                    "maxWidth": 420,
+                                    "children": [
+                                      {
+                                        "type": "hstack",
+                                        "grow": 1,
+                                        "align": "center",
+                                        "height": 36,
+                                        "padding": {
+                                          "horizontal": "xs"
+                                        },
+                                        "background": "=if(data.s.timer.phase == 'focus', 'accent', 'clear')",
+                                        "cornerRadius": "pill",
+                                        "a11y": {
+                                          "label": "Focus",
+                                          "role": "button",
+                                          "value": "=if(data.s.timer.phase == 'focus', \"Selected\", \"\")"
+                                        },
+                                        "onTap": {
+                                          "do": "http",
+                                          "method": "POST",
+                                          "path": "/api/timer/phase",
+                                          "body": {
+                                            "phase": "focus"
+                                          },
+                                          "refresh": [
+                                            "s"
+                                          ],
+                                          "if": "=not (data.s.timer.phase == 'focus')"
+                                        },
+                                        "children": [
+                                          {
+                                            "type": "text",
+                                            "style": "subheadline",
+                                            "weight": "semibold",
+                                            "color": "=if(data.s.timer.phase == 'focus', 'ink', 'ink2')",
+                                            "align": "center",
+                                            "lines": 1,
+                                            "width": "fill",
+                                            "text": "Focus"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "type": "hstack",
+                                        "grow": 1,
+                                        "align": "center",
+                                        "height": 36,
+                                        "padding": {
+                                          "horizontal": "xs"
+                                        },
+                                        "background": "=if(data.s.timer.phase == 'short', 'accent', 'clear')",
+                                        "cornerRadius": "pill",
+                                        "a11y": {
+                                          "label": "Short break",
+                                          "role": "button",
+                                          "value": "=if(data.s.timer.phase == 'short', \"Selected\", \"\")"
+                                        },
+                                        "onTap": {
+                                          "do": "http",
+                                          "method": "POST",
+                                          "path": "/api/timer/phase",
+                                          "body": {
+                                            "phase": "short"
+                                          },
+                                          "refresh": [
+                                            "s"
+                                          ],
+                                          "if": "=not (data.s.timer.phase == 'short')"
+                                        },
+                                        "children": [
+                                          {
+                                            "type": "text",
+                                            "style": "subheadline",
+                                            "weight": "semibold",
+                                            "color": "=if(data.s.timer.phase == 'short', 'ink', 'ink2')",
+                                            "align": "center",
+                                            "lines": 1,
+                                            "width": "fill",
+                                            "text": "Short break"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "type": "hstack",
+                                        "grow": 1,
+                                        "align": "center",
+                                        "height": 36,
+                                        "padding": {
+                                          "horizontal": "xs"
+                                        },
+                                        "background": "=if(data.s.timer.phase == 'long', 'accent', 'clear')",
+                                        "cornerRadius": "pill",
+                                        "a11y": {
+                                          "label": "Long break",
+                                          "role": "button",
+                                          "value": "=if(data.s.timer.phase == 'long', \"Selected\", \"\")"
+                                        },
+                                        "onTap": {
+                                          "do": "http",
+                                          "method": "POST",
+                                          "path": "/api/timer/phase",
+                                          "body": {
+                                            "phase": "long"
+                                          },
+                                          "refresh": [
+                                            "s"
+                                          ],
+                                          "if": "=not (data.s.timer.phase == 'long')"
+                                        },
+                                        "children": [
+                                          {
+                                            "type": "text",
+                                            "style": "subheadline",
+                                            "weight": "semibold",
+                                            "color": "=if(data.s.timer.phase == 'long', 'ink', 'ink2')",
+                                            "align": "center",
+                                            "lines": 1,
+                                            "width": "fill",
+                                            "text": "Long break"
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "timer",
+                                    "until": "=coalesce(data.s.timer.endsAt, 0)",
+                                    "running": "=data.s.timer.status == 'running'",
+                                    "base": "=coalesce(data.s.timer.remaining, 0)",
+                                    "format": "ms",
+                                    "size": "=(max(168, min(280, coalesce(env.width, 360) - 96, coalesce(env.height, 800) - 300))) / 4.4",
+                                    "weight": "semibold",
+                                    "align": "center",
+                                    "width": "=max(168, min(280, coalesce(env.width, 360) - 96, coalesce(env.height, 800) - 300))",
+                                    "height": "=max(168, min(280, coalesce(env.width, 360) - 96, coalesce(env.height, 800) - 300))",
+                                    "ring": {
+                                      "total": "=coalesce(data.s.timer.total, 0)",
+                                      "width": 12,
+                                      "color": "=if(data.s.timer.phase == 'focus', 'accent', 'teal')",
+                                      "track": "surface3"
+                                    },
+                                    "a11y": {
+                                      "label": "=if(data.s.timer.phase == 'short', \"Short break\", if(data.s.timer.phase == 'long', \"Long break\", \"Focus\"))"
+                                    },
+                                    "fallback": {
+                                      "type": "text",
+                                      "style": "largeTitle",
+                                      "monospacedDigits": true,
+                                      "text": "=formatDuration(coalesce(data.s.timer.remaining, 0), 'ms')"
+                                    }
+                                  },
+                                  {
+                                    "type": "vstack",
+                                    "spacing": "sm",
+                                    "align": "center",
+                                    "children": [
+                                      {
+                                        "type": "absolute",
+                                        "width": "=coalesce(data.s.settings.longEvery, 4) * if(coalesce(data.s.settings.longEvery, 4) <= 4, 78, if(coalesce(data.s.settings.longEvery, 4) <= 6, 52, 26)) * 0.6",
+                                        "height": 26.4,
+                                        "a11y": {
+                                          "hidden": true
+                                        },
+                                        "children": [
+                                          {
+                                            "type": "repeat",
+                                            "items": "=range(coalesce(data.s.settings.longEvery, 4))",
+                                            "key": "=part",
+                                            "as": "part",
+                                            "template": {
+                                              "type": "path",
+                                              "d": "=if(coalesce(data.s.settings.longEvery, 4) <= 4, if(part == 0, \"M0 0H78V18.4A6 6 0 1 1 78 25.6V44H0Z\", if(part == coalesce(data.s.settings.longEvery, 4) - 1, \"M0 0H78V44H0V25.6A6 6 0 1 0 0 18.4Z\", \"M0 0H78V18.4A6 6 0 1 1 78 25.6V44H0V25.6A6 6 0 1 0 0 18.4Z\")), if(coalesce(data.s.settings.longEvery, 4) <= 6, if(part == 0, \"M0 0H52V18.4A6 6 0 1 1 52 25.6V44H0Z\", if(part == coalesce(data.s.settings.longEvery, 4) - 1, \"M0 0H52V44H0V25.6A6 6 0 1 0 0 18.4Z\", \"M0 0H52V18.4A6 6 0 1 1 52 25.6V44H0V25.6A6 6 0 1 0 0 18.4Z\")), if(part == 0, \"M0 0H26V19.4A4.333333333333333 4.333333333333333 0 1 1 26 24.6V44H0Z\", if(part == coalesce(data.s.settings.longEvery, 4) - 1, \"M0 0H26V44H0V24.6A4.333333333333333 4.333333333333333 0 1 0 0 19.4Z\", \"M0 0H26V19.4A4.333333333333333 4.333333333333333 0 1 1 26 24.6V44H0V24.6A4.333333333333333 4.333333333333333 0 1 0 0 19.4Z\"))))",
+                                              "viewBox": [
+                                                78,
+                                                44
+                                              ],
+                                              "fill": "=if(part < min(data.s.timer.round, coalesce(data.s.settings.longEvery, 4)), 'accent', 'canvas')",
+                                              "stroke": "ink",
+                                              "strokeWidth": 3,
+                                              "frame": {
+                                                "x": "=part * if(coalesce(data.s.settings.longEvery, 4) <= 4, 78, if(coalesce(data.s.settings.longEvery, 4) <= 6, 52, 26)) * 0.6",
+                                                "y": 0,
+                                                "width": 46.8,
+                                                "height": 26.4
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "type": "text",
+                                        "style": "footnote",
+                                        "color": "ink2",
+                                        "text": "=replace(replace(\"Round {round} of {rounds}\", \"{round}\", formatNumber(if(data.s.timer.phase == 'focus', min(data.s.timer.round + 1, data.s.settings.longEvery), if(data.s.timer.phase == 'long', data.s.settings.longEvery, max(data.s.timer.round, 1))))), \"{rounds}\", formatNumber(data.s.settings.longEvery))"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "hstack",
+                                    "spacing": "md",
+                                    "align": "center",
+                                    "children": [
+                                      {
+                                        "type": "button",
+                                        "icon": "replay",
+                                        "size": "large",
+                                        "background": "surface2",
+                                        "iconOnly": true,
+                                        "disabled": "=data.s.timer.status == 'idle' and data.s.timer.remaining == data.s.timer.total",
+                                        "label": "Reset",
+                                        "action": {
+                                          "do": "http",
+                                          "method": "POST",
+                                          "path": "/api/timer/reset",
+                                          "refresh": [
+                                            "s"
+                                          ]
+                                        }
+                                      },
+                                      {
+                                        "type": "button",
+                                        "icon": "=if(data.s.timer.status == 'running', 'pause', 'play')",
+                                        "style": "primary",
+                                        "size": "large",
+                                        "minWidth": 168,
+                                        "label": "=if(data.s.timer.status == 'running', \"Pause\", if(data.s.timer.status == 'paused', \"Resume\", \"Start\"))",
+                                        "action": [
+                                          {
+                                            "do": "http",
+                                            "method": "POST",
+                                            "path": "/api/timer/toggle",
+                                            "refresh": [
+                                              "s"
+                                            ]
+                                          },
+                                          {
+                                            "do": "haptic",
+                                            "style": "light"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "type": "button",
+                                        "icon": "skip",
+                                        "size": "large",
+                                        "background": "surface2",
+                                        "iconOnly": true,
+                                        "label": "Skip",
+                                        "action": {
+                                          "do": "http",
+                                          "method": "POST",
+                                          "path": "/api/timer/skip",
+                                          "refresh": [
+                                            "s"
+                                          ]
+                                        }
+                                      }
+                                    ]
                                   },
                                   {
                                     "type": "if",
-                                    "cond": "=data.s.currentTask != null",
+                                    "cond": "=env.notifications == 'default'",
                                     "then": {
-                                      "type": "text",
-                                      "style": "footnote",
-                                      "color": "ink2",
-                                      "text": "=formatNumber(data.s.currentTask.done) + ' / ' + formatNumber(data.s.currentTask.estimate)"
+                                      "type": "button",
+                                      "style": "plain",
+                                      "icon": "bell",
+                                      "label": "Get a notification when a round ends",
+                                      "action": {
+                                        "do": "allowNotifications"
+                                      }
                                     }
                                   }
                                 ]
                               },
-                              {
-                                "type": "icon",
-                                "color": "ink3",
-                                "size": 14,
-                                "name": "chevronEnd"
+                              "value": "=if(coalesce(env.orientation, 'portrait') == 'landscape' and coalesce(env.height, 800) < 500, 'side', 'upright')",
+                              "cases": {
+                                "side": {
+                                  "type": "vstack",
+                                  "spacing": "md",
+                                  "align": "stretch",
+                                  "padding": "lg",
+                                  "background": "surface",
+                                  "cornerRadius": "card",
+                                  "children": [
+                                    {
+                                      "type": "hstack",
+                                      "spacing": "xl",
+                                      "align": "center",
+                                      "children": [
+                                        {
+                                          "type": "timer",
+                                          "until": "=coalesce(data.s.timer.endsAt, 0)",
+                                          "running": "=data.s.timer.status == 'running'",
+                                          "base": "=coalesce(data.s.timer.remaining, 0)",
+                                          "format": "ms",
+                                          "size": "=(min(240, max(120, coalesce(env.height, 400) - 136))) / 4.4",
+                                          "weight": "semibold",
+                                          "align": "center",
+                                          "width": "=min(240, max(120, coalesce(env.height, 400) - 136))",
+                                          "height": "=min(240, max(120, coalesce(env.height, 400) - 136))",
+                                          "ring": {
+                                            "total": "=coalesce(data.s.timer.total, 0)",
+                                            "width": 10,
+                                            "color": "=if(data.s.timer.phase == 'focus', 'accent', 'teal')",
+                                            "track": "surface3"
+                                          },
+                                          "a11y": {
+                                            "label": "=if(data.s.timer.phase == 'short', \"Short break\", if(data.s.timer.phase == 'long', \"Long break\", \"Focus\"))"
+                                          },
+                                          "fallback": {
+                                            "type": "text",
+                                            "style": "largeTitle",
+                                            "monospacedDigits": true,
+                                            "text": "=formatDuration(coalesce(data.s.timer.remaining, 0), 'ms')"
+                                          }
+                                        },
+                                        {
+                                          "type": "vstack",
+                                          "spacing": "md",
+                                          "align": "center",
+                                          "grow": 1,
+                                          "children": [
+                                            {
+                                              "type": "hstack",
+                                              "padding": "xs",
+                                              "background": "surface2",
+                                              "cornerRadius": "pill",
+                                              "width": "fill",
+                                              "maxWidth": 420,
+                                              "children": [
+                                                {
+                                                  "type": "hstack",
+                                                  "grow": 1,
+                                                  "align": "center",
+                                                  "height": 36,
+                                                  "padding": {
+                                                    "horizontal": "xs"
+                                                  },
+                                                  "background": "=if(data.s.timer.phase == 'focus', 'accent', 'clear')",
+                                                  "cornerRadius": "pill",
+                                                  "a11y": {
+                                                    "label": "Focus",
+                                                    "role": "button",
+                                                    "value": "=if(data.s.timer.phase == 'focus', \"Selected\", \"\")"
+                                                  },
+                                                  "onTap": {
+                                                    "do": "http",
+                                                    "method": "POST",
+                                                    "path": "/api/timer/phase",
+                                                    "body": {
+                                                      "phase": "focus"
+                                                    },
+                                                    "refresh": [
+                                                      "s"
+                                                    ],
+                                                    "if": "=not (data.s.timer.phase == 'focus')"
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "type": "text",
+                                                      "style": "subheadline",
+                                                      "weight": "semibold",
+                                                      "color": "=if(data.s.timer.phase == 'focus', 'ink', 'ink2')",
+                                                      "align": "center",
+                                                      "lines": 1,
+                                                      "width": "fill",
+                                                      "text": "Focus"
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "type": "hstack",
+                                                  "grow": 1,
+                                                  "align": "center",
+                                                  "height": 36,
+                                                  "padding": {
+                                                    "horizontal": "xs"
+                                                  },
+                                                  "background": "=if(data.s.timer.phase == 'short', 'accent', 'clear')",
+                                                  "cornerRadius": "pill",
+                                                  "a11y": {
+                                                    "label": "Short break",
+                                                    "role": "button",
+                                                    "value": "=if(data.s.timer.phase == 'short', \"Selected\", \"\")"
+                                                  },
+                                                  "onTap": {
+                                                    "do": "http",
+                                                    "method": "POST",
+                                                    "path": "/api/timer/phase",
+                                                    "body": {
+                                                      "phase": "short"
+                                                    },
+                                                    "refresh": [
+                                                      "s"
+                                                    ],
+                                                    "if": "=not (data.s.timer.phase == 'short')"
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "type": "text",
+                                                      "style": "subheadline",
+                                                      "weight": "semibold",
+                                                      "color": "=if(data.s.timer.phase == 'short', 'ink', 'ink2')",
+                                                      "align": "center",
+                                                      "lines": 1,
+                                                      "width": "fill",
+                                                      "text": "Short break"
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "type": "hstack",
+                                                  "grow": 1,
+                                                  "align": "center",
+                                                  "height": 36,
+                                                  "padding": {
+                                                    "horizontal": "xs"
+                                                  },
+                                                  "background": "=if(data.s.timer.phase == 'long', 'accent', 'clear')",
+                                                  "cornerRadius": "pill",
+                                                  "a11y": {
+                                                    "label": "Long break",
+                                                    "role": "button",
+                                                    "value": "=if(data.s.timer.phase == 'long', \"Selected\", \"\")"
+                                                  },
+                                                  "onTap": {
+                                                    "do": "http",
+                                                    "method": "POST",
+                                                    "path": "/api/timer/phase",
+                                                    "body": {
+                                                      "phase": "long"
+                                                    },
+                                                    "refresh": [
+                                                      "s"
+                                                    ],
+                                                    "if": "=not (data.s.timer.phase == 'long')"
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "type": "text",
+                                                      "style": "subheadline",
+                                                      "weight": "semibold",
+                                                      "color": "=if(data.s.timer.phase == 'long', 'ink', 'ink2')",
+                                                      "align": "center",
+                                                      "lines": 1,
+                                                      "width": "fill",
+                                                      "text": "Long break"
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "type": "vstack",
+                                              "spacing": "sm",
+                                              "align": "center",
+                                              "children": [
+                                                {
+                                                  "type": "absolute",
+                                                  "width": "=coalesce(data.s.settings.longEvery, 4) * if(coalesce(data.s.settings.longEvery, 4) <= 4, 78, if(coalesce(data.s.settings.longEvery, 4) <= 6, 52, 26)) * 0.6",
+                                                  "height": 26.4,
+                                                  "a11y": {
+                                                    "hidden": true
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "type": "repeat",
+                                                      "items": "=range(coalesce(data.s.settings.longEvery, 4))",
+                                                      "key": "=part",
+                                                      "as": "part",
+                                                      "template": {
+                                                        "type": "path",
+                                                        "d": "=if(coalesce(data.s.settings.longEvery, 4) <= 4, if(part == 0, \"M0 0H78V18.4A6 6 0 1 1 78 25.6V44H0Z\", if(part == coalesce(data.s.settings.longEvery, 4) - 1, \"M0 0H78V44H0V25.6A6 6 0 1 0 0 18.4Z\", \"M0 0H78V18.4A6 6 0 1 1 78 25.6V44H0V25.6A6 6 0 1 0 0 18.4Z\")), if(coalesce(data.s.settings.longEvery, 4) <= 6, if(part == 0, \"M0 0H52V18.4A6 6 0 1 1 52 25.6V44H0Z\", if(part == coalesce(data.s.settings.longEvery, 4) - 1, \"M0 0H52V44H0V25.6A6 6 0 1 0 0 18.4Z\", \"M0 0H52V18.4A6 6 0 1 1 52 25.6V44H0V25.6A6 6 0 1 0 0 18.4Z\")), if(part == 0, \"M0 0H26V19.4A4.333333333333333 4.333333333333333 0 1 1 26 24.6V44H0Z\", if(part == coalesce(data.s.settings.longEvery, 4) - 1, \"M0 0H26V44H0V24.6A4.333333333333333 4.333333333333333 0 1 0 0 19.4Z\", \"M0 0H26V19.4A4.333333333333333 4.333333333333333 0 1 1 26 24.6V44H0V24.6A4.333333333333333 4.333333333333333 0 1 0 0 19.4Z\"))))",
+                                                        "viewBox": [
+                                                          78,
+                                                          44
+                                                        ],
+                                                        "fill": "=if(part < min(data.s.timer.round, coalesce(data.s.settings.longEvery, 4)), 'accent', 'canvas')",
+                                                        "stroke": "ink",
+                                                        "strokeWidth": 3,
+                                                        "frame": {
+                                                          "x": "=part * if(coalesce(data.s.settings.longEvery, 4) <= 4, 78, if(coalesce(data.s.settings.longEvery, 4) <= 6, 52, 26)) * 0.6",
+                                                          "y": 0,
+                                                          "width": 46.8,
+                                                          "height": 26.4
+                                                        }
+                                                      }
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "type": "text",
+                                                  "style": "footnote",
+                                                  "color": "ink2",
+                                                  "text": "=replace(replace(\"Round {round} of {rounds}\", \"{round}\", formatNumber(if(data.s.timer.phase == 'focus', min(data.s.timer.round + 1, data.s.settings.longEvery), if(data.s.timer.phase == 'long', data.s.settings.longEvery, max(data.s.timer.round, 1))))), \"{rounds}\", formatNumber(data.s.settings.longEvery))"
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "type": "hstack",
+                                              "spacing": "md",
+                                              "align": "center",
+                                              "children": [
+                                                {
+                                                  "type": "button",
+                                                  "icon": "replay",
+                                                  "size": "large",
+                                                  "background": "surface2",
+                                                  "iconOnly": true,
+                                                  "disabled": "=data.s.timer.status == 'idle' and data.s.timer.remaining == data.s.timer.total",
+                                                  "label": "Reset",
+                                                  "action": {
+                                                    "do": "http",
+                                                    "method": "POST",
+                                                    "path": "/api/timer/reset",
+                                                    "refresh": [
+                                                      "s"
+                                                    ]
+                                                  }
+                                                },
+                                                {
+                                                  "type": "button",
+                                                  "icon": "=if(data.s.timer.status == 'running', 'pause', 'play')",
+                                                  "style": "primary",
+                                                  "size": "large",
+                                                  "minWidth": 168,
+                                                  "label": "=if(data.s.timer.status == 'running', \"Pause\", if(data.s.timer.status == 'paused', \"Resume\", \"Start\"))",
+                                                  "action": [
+                                                    {
+                                                      "do": "http",
+                                                      "method": "POST",
+                                                      "path": "/api/timer/toggle",
+                                                      "refresh": [
+                                                        "s"
+                                                      ]
+                                                    },
+                                                    {
+                                                      "do": "haptic",
+                                                      "style": "light"
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "type": "button",
+                                                  "icon": "skip",
+                                                  "size": "large",
+                                                  "background": "surface2",
+                                                  "iconOnly": true,
+                                                  "label": "Skip",
+                                                  "action": {
+                                                    "do": "http",
+                                                    "method": "POST",
+                                                    "path": "/api/timer/skip",
+                                                    "refresh": [
+                                                      "s"
+                                                    ]
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
                               }
-                            ]
-                          }
+                            }
+                          ]
                         },
                         {
-                          "type": "if",
-                          "cond": "=coalesce(env.height, 800) >= 480",
-                          "then": {
-                            "type": "hstack",
-                            "spacing": "sm",
-                            "width": "fill",
-                            "maxWidth": 420,
-                            "children": [
-                              {
-                                "type": "hstack",
-                                "spacing": "md",
-                                "padding": {
-                                  "vertical": "md",
-                                  "horizontal": "lg"
-                                },
-                                "background": "surface",
-                                "cornerRadius": "card",
-                                "grow": 1,
-                                "a11y": {
-                                  "label": "Today",
-                                  "value": "=replace(replace(\"{done} of {goal}\", \"{done}\", formatNumber(coalesce(data.s.today.pomodoros, 0))), \"{goal}\", formatNumber(coalesce(data.s.today.goal, 0)))"
-                                },
-                                "children": [
-                                  {
-                                    "type": "icon",
-                                    "color": "accent",
-                                    "size": 18,
-                                    "name": "target"
-                                  },
-                                  {
-                                    "type": "vstack",
-                                    "spacing": "xxs",
-                                    "align": "start",
-                                    "children": [
-                                      {
-                                        "type": "text",
-                                        "style": "headline",
-                                        "monospacedDigits": true,
-                                        "text": "=replace(replace(\"{done} of {goal}\", \"{done}\", formatNumber(coalesce(data.s.today.pomodoros, 0))), \"{goal}\", formatNumber(coalesce(data.s.today.goal, 0)))"
-                                      },
-                                      {
-                                        "type": "text",
-                                        "style": "caption",
-                                        "color": "ink2",
-                                        "text": "Today"
-                                      }
-                                    ]
-                                  }
-                                ]
-                              },
-                              {
-                                "type": "hstack",
-                                "spacing": "md",
-                                "padding": {
-                                  "vertical": "md",
-                                  "horizontal": "lg"
-                                },
-                                "background": "surface",
-                                "cornerRadius": "card",
-                                "grow": 1,
-                                "a11y": {
-                                  "label": "Day streak",
-                                  "value": "=formatNumber(coalesce(data.s.streak.current, 0))"
-                                },
-                                "children": [
-                                  {
-                                    "type": "icon",
-                                    "color": "orange",
-                                    "size": 18,
-                                    "name": "flame"
-                                  },
-                                  {
-                                    "type": "vstack",
-                                    "spacing": "xxs",
-                                    "align": "start",
-                                    "children": [
-                                      {
-                                        "type": "text",
-                                        "style": "headline",
-                                        "monospacedDigits": true,
-                                        "text": "=formatNumber(coalesce(data.s.streak.current, 0))"
-                                      },
-                                      {
-                                        "type": "text",
-                                        "style": "caption",
-                                        "color": "ink2",
-                                        "text": "Day streak"
-                                      }
-                                    ]
-                                  }
-                                ]
-                              }
-                            ]
-                          }
-                        },
-                        {
-                          "type": "if",
-                          "cond": "=coalesce(env.height, 800) >= 480",
-                          "then": {
-                            "type": "if",
-                            "cond": "=env.notifications == 'default'",
-                            "then": {
-                              "type": "hstack",
+                          "type": "vstack",
+                          "spacing": "lg",
+                          "align": "stretch",
+                          "span": "=if(coalesce(env.width, 360) >= 900, 5, 12)",
+                          "children": [
+                            {
+                              "type": "vstack",
                               "spacing": "md",
-                              "padding": {
-                                "vertical": "sm",
-                                "horizontal": "lg"
-                              },
-                              "background": "accentSoft",
+                              "align": "stretch",
+                              "padding": "lg",
+                              "background": "surface",
                               "cornerRadius": "card",
-                              "width": "fill",
-                              "maxWidth": 420,
                               "children": [
                                 {
-                                  "type": "icon",
-                                  "color": "accent",
-                                  "size": 18,
-                                  "name": "bell"
-                                },
-                                {
                                   "type": "text",
-                                  "style": "footnote",
-                                  "color": "ink2",
-                                  "grow": 1,
-                                  "text": "Get a notification when a round ends"
+                                  "style": "headline",
+                                  "text": "Today"
                                 },
                                 {
-                                  "type": "button",
-                                  "style": "plain",
-                                  "size": "small",
-                                  "label": "Allow",
-                                  "action": {
-                                    "do": "allowNotifications"
+                                  "type": "hstack",
+                                  "spacing": "md",
+                                  "align": "top",
+                                  "children": [
+                                    {
+                                      "type": "vstack",
+                                      "spacing": "xxs",
+                                      "align": "start",
+                                      "grow": 1,
+                                      "a11y": {
+                                        "label": "Pomodoros",
+                                        "value": "=formatNumber(coalesce(data.s.today.pomodoros, 0)) + ' / ' + formatNumber(coalesce(data.s.today.goal, 8))"
+                                      },
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "style": "title2",
+                                          "weight": "bold",
+                                          "monospacedDigits": true,
+                                          "lines": 1,
+                                          "text": "=formatNumber(coalesce(data.s.today.pomodoros, 0)) + ' / ' + formatNumber(coalesce(data.s.today.goal, 8))"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "style": "caption",
+                                          "color": "ink2",
+                                          "lines": 1,
+                                          "text": "Pomodoros"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "vstack",
+                                      "spacing": "xxs",
+                                      "align": "start",
+                                      "grow": 1,
+                                      "a11y": {
+                                        "label": "Focus time",
+                                        "value": "=formatDuration(coalesce(data.s.today.focusMinutes, 0) * 60000, 'compact')"
+                                      },
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "style": "title2",
+                                          "weight": "bold",
+                                          "monospacedDigits": true,
+                                          "lines": 1,
+                                          "text": "=formatDuration(coalesce(data.s.today.focusMinutes, 0) * 60000, 'compact')"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "style": "caption",
+                                          "color": "ink2",
+                                          "lines": 1,
+                                          "text": "Focus time"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "vstack",
+                                      "spacing": "xxs",
+                                      "align": "start",
+                                      "grow": 1,
+                                      "a11y": {
+                                        "label": "Day streak",
+                                        "value": "=formatNumber(coalesce(data.s.streak.current, 0))"
+                                      },
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "style": "title2",
+                                          "weight": "bold",
+                                          "monospacedDigits": true,
+                                          "lines": 1,
+                                          "text": "=formatNumber(coalesce(data.s.streak.current, 0))"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "style": "caption",
+                                          "color": "ink2",
+                                          "lines": 1,
+                                          "text": "Day streak"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "progress",
+                                  "style": "bar",
+                                  "value": "=min(coalesce(data.s.today.pomodoros, 0) / max(coalesce(data.s.today.goal, 8), 1), 1)",
+                                  "a11y": {
+                                    "hidden": true
                                   }
                                 }
                               ]
+                            },
+                            {
+                              "type": "list",
+                              "style": "insetGrouped",
+                              "children": [
+                                {
+                                  "type": "section",
+                                  "header": "Working on",
+                                  "children": [
+                                    {
+                                      "type": "row",
+                                      "title": "=coalesce(data.s.currentTask.title, \"Pick a task\")",
+                                      "subtitle": "=if(coalesce(data.s.currentTask.notes, '') == '', null, data.s.currentTask.notes)",
+                                      "value": "=if(data.s.currentTask == null, null, formatNumber(data.s.currentTask.done) + ' / ' + formatNumber(data.s.currentTask.estimate))",
+                                      "icon": "target",
+                                      "iconColor": "accent",
+                                      "accessory": "chevron",
+                                      "a11y": {
+                                        "label": "Current task",
+                                        "value": "=coalesce(data.s.currentTask.title, \"No task\")",
+                                        "role": "button"
+                                      },
+                                      "onTap": {
+                                        "do": "navigate",
+                                        "to": "/api/ui/tasks/pick",
+                                        "present": "sheet"
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "section",
+                                  "header": "Up next",
+                                  "children": [
+                                    {
+                                      "type": "repeat",
+                                      "items": "=slice(filter(coalesce(data.s.tasks, []), x => not x.completed and x.id != data.s.timer.taskId), 0, 4)",
+                                      "key": "=task.id",
+                                      "as": "task",
+                                      "template": {
+                                        "type": "row",
+                                        "title": "=task.title",
+                                        "value": "=formatNumber(task.done) + ' / ' + formatNumber(task.estimate)",
+                                        "icon": "circle",
+                                        "iconColor": "ink3",
+                                        "onTap": {
+                                          "do": "http",
+                                          "method": "POST",
+                                          "path": "/api/timer/task",
+                                          "body": {
+                                            "id": "=task.id"
+                                          },
+                                          "refresh": [
+                                            "s"
+                                          ],
+                                          "then": {
+                                            "do": "toast",
+                                            "message": "Now the current task",
+                                            "style": "success"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "row",
+                                      "title": "New task",
+                                      "icon": "add",
+                                      "iconColor": "accent",
+                                      "onTap": {
+                                        "do": "navigate",
+                                        "to": "/api/ui/tasks/new",
+                                        "present": "sheet"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
                             }
-                          }
+                          ]
                         }
                       ]
                     }
                   ]
                 }
-              }
+              ]
             }
           ]
         }
@@ -1227,7 +1075,7 @@
             }
           },
           "else": {
-            "type": "list",
+            "type": "scroll",
             "onRefresh": {
               "do": "refresh",
               "sources": [
@@ -1236,250 +1084,417 @@
             },
             "children": [
               {
-                "type": "section",
-                "header": "To do",
-                "footer": "Pomodoros done / estimated. Swipe to complete, delete or work on a task.",
+                "type": "vstack",
+                "align": "center",
                 "children": [
                   {
-                    "type": "row",
-                    "title": "New task",
-                    "icon": "add",
-                    "iconColor": "accent",
-                    "onTap": {
-                      "do": "navigate",
-                      "to": "/api/ui/tasks/new",
-                      "present": "sheet"
-                    }
-                  },
-                  {
-                    "type": "repeat",
-                    "items": "=filter(data.s.tasks, x => not x.completed)",
-                    "key": "=task.id",
-                    "as": "task",
-                    "template": {
-                      "type": "row",
-                      "title": "=task.title",
-                      "subtitle": "=if(task.notes == '', null, task.notes)",
-                      "value": "=formatNumber(task.done) + ' / ' + formatNumber(task.estimate)",
-                      "icon": "=if(task.id == data.s.timer.taskId, 'target', 'circle')",
-                      "iconColor": "=if(task.id == data.s.timer.taskId, 'accent', 'ink3')",
-                      "accessory": "chevron",
-                      "onTap": {
-                        "do": "navigate",
-                        "to": "='/api/ui/tasks/' + task.id",
-                        "present": "sheet"
-                      },
-                      "leadingSwipe": [
-                        {
-                          "label": "Complete",
-                          "icon": "check",
-                          "tint": "green",
-                          "action": {
-                            "do": "http",
-                            "method": "POST",
-                            "path": "='/api/tasks/' + task.id + '/complete'",
-                            "refresh": [
-                              "s"
-                            ],
-                            "then": {
-                              "do": "haptic",
-                              "style": "success"
-                            }
-                          }
-                        }
-                      ],
-                      "swipe": [
-                        {
-                          "label": "Delete",
-                          "icon": "trash",
-                          "role": "destructive",
-                          "action": {
-                            "do": "confirm",
-                            "title": "Delete this task?",
-                            "message": "=task.title",
-                            "confirm": "Delete",
-                            "role": "destructive",
-                            "then": {
-                              "do": "http",
-                              "method": "DELETE",
-                              "path": "='/api/tasks/' + task.id",
-                              "refresh": [
-                                "s"
-                              ]
-                            }
-                          }
-                        },
-                        {
-                          "label": "Set as current",
-                          "icon": "target",
-                          "tint": "accent",
-                          "if": "=task.id != data.s.timer.taskId",
-                          "action": {
-                            "do": "http",
-                            "method": "POST",
-                            "path": "/api/timer/task",
-                            "body": {
-                              "id": "=task.id"
-                            },
-                            "refresh": [
-                              "s"
-                            ],
-                            "then": {
-                              "do": "toast",
-                              "message": "Now the current task",
-                              "style": "success"
-                            }
-                          }
-                        }
-                      ],
-                      "menu": [
-                        {
-                          "label": "Set as current",
-                          "icon": "target",
-                          "if": "=task.id != data.s.timer.taskId",
-                          "action": {
-                            "do": "http",
-                            "method": "POST",
-                            "path": "/api/timer/task",
-                            "body": {
-                              "id": "=task.id"
-                            },
-                            "refresh": [
-                              "s"
-                            ],
-                            "then": {
-                              "do": "toast",
-                              "message": "Now the current task",
-                              "style": "success"
-                            }
-                          }
-                        },
-                        {
-                          "label": "Complete",
-                          "icon": "check",
-                          "action": {
-                            "do": "http",
-                            "method": "POST",
-                            "path": "='/api/tasks/' + task.id + '/complete'",
-                            "refresh": [
-                              "s"
+                    "type": "vstack",
+                    "spacing": "lg",
+                    "align": "stretch",
+                    "padding": {
+                      "horizontal": "=if(env.sizeClass == 'regular', 28, 16)",
+                      "vertical": "lg"
+                    },
+                    "maxWidth": "=if(coalesce(env.width, 360) >= 900, 1160, 760)",
+                    "width": "fill",
+                    "alignSelf": "center",
+                    "children": [
+                      {
+                        "type": "grid",
+                        "columns": 12,
+                        "spacing": "lg",
+                        "rowSpacing": "lg",
+                        "children": [
+                          {
+                            "type": "vstack",
+                            "spacing": "lg",
+                            "align": "stretch",
+                            "span": "=if(coalesce(env.width, 360) >= 900, 7, 12)",
+                            "children": [
+                              {
+                                "type": "list",
+                                "style": "insetGrouped",
+                                "children": [
+                                  {
+                                    "type": "section",
+                                    "header": "To do",
+                                    "footer": "Pomodoros done / estimated. Swipe to complete, delete or work on a task.",
+                                    "children": [
+                                      {
+                                        "type": "row",
+                                        "title": "New task",
+                                        "icon": "add",
+                                        "iconColor": "accent",
+                                        "onTap": {
+                                          "do": "navigate",
+                                          "to": "/api/ui/tasks/new",
+                                          "present": "sheet"
+                                        }
+                                      },
+                                      {
+                                        "type": "repeat",
+                                        "items": "=filter(data.s.tasks, x => not x.completed)",
+                                        "key": "=task.id",
+                                        "as": "task",
+                                        "template": {
+                                          "type": "row",
+                                          "title": "=task.title",
+                                          "subtitle": "=if(task.notes == '', null, task.notes)",
+                                          "value": "=formatNumber(task.done) + ' / ' + formatNumber(task.estimate)",
+                                          "icon": "=if(task.id == data.s.timer.taskId, 'target', 'circle')",
+                                          "iconColor": "=if(task.id == data.s.timer.taskId, 'accent', 'ink3')",
+                                          "accessory": "chevron",
+                                          "onTap": {
+                                            "do": "navigate",
+                                            "to": "='/api/ui/tasks/' + task.id",
+                                            "present": "sheet"
+                                          },
+                                          "leadingSwipe": [
+                                            {
+                                              "label": "Complete",
+                                              "icon": "check",
+                                              "tint": "green",
+                                              "action": {
+                                                "do": "http",
+                                                "method": "POST",
+                                                "path": "='/api/tasks/' + task.id + '/complete'",
+                                                "refresh": [
+                                                  "s"
+                                                ],
+                                                "then": {
+                                                  "do": "haptic",
+                                                  "style": "success"
+                                                }
+                                              }
+                                            }
+                                          ],
+                                          "swipe": [
+                                            {
+                                              "label": "Delete",
+                                              "icon": "trash",
+                                              "role": "destructive",
+                                              "action": {
+                                                "do": "confirm",
+                                                "title": "Delete this task?",
+                                                "message": "=task.title",
+                                                "confirm": "Delete",
+                                                "role": "destructive",
+                                                "then": {
+                                                  "do": "http",
+                                                  "method": "DELETE",
+                                                  "path": "='/api/tasks/' + task.id",
+                                                  "refresh": [
+                                                    "s"
+                                                  ]
+                                                }
+                                              }
+                                            },
+                                            {
+                                              "label": "Set as current",
+                                              "icon": "target",
+                                              "tint": "accent",
+                                              "if": "=task.id != data.s.timer.taskId",
+                                              "action": {
+                                                "do": "http",
+                                                "method": "POST",
+                                                "path": "/api/timer/task",
+                                                "body": {
+                                                  "id": "=task.id"
+                                                },
+                                                "refresh": [
+                                                  "s"
+                                                ],
+                                                "then": {
+                                                  "do": "toast",
+                                                  "message": "Now the current task",
+                                                  "style": "success"
+                                                }
+                                              }
+                                            }
+                                          ],
+                                          "menu": [
+                                            {
+                                              "label": "Set as current",
+                                              "icon": "target",
+                                              "if": "=task.id != data.s.timer.taskId",
+                                              "action": {
+                                                "do": "http",
+                                                "method": "POST",
+                                                "path": "/api/timer/task",
+                                                "body": {
+                                                  "id": "=task.id"
+                                                },
+                                                "refresh": [
+                                                  "s"
+                                                ],
+                                                "then": {
+                                                  "do": "toast",
+                                                  "message": "Now the current task",
+                                                  "style": "success"
+                                                }
+                                              }
+                                            },
+                                            {
+                                              "label": "Complete",
+                                              "icon": "check",
+                                              "action": {
+                                                "do": "http",
+                                                "method": "POST",
+                                                "path": "='/api/tasks/' + task.id + '/complete'",
+                                                "refresh": [
+                                                  "s"
+                                                ]
+                                              }
+                                            },
+                                            {
+                                              "divider": true
+                                            },
+                                            {
+                                              "label": "Delete",
+                                              "icon": "trash",
+                                              "role": "destructive",
+                                              "action": {
+                                                "do": "confirm",
+                                                "title": "Delete this task?",
+                                                "message": "=task.title",
+                                                "confirm": "Delete",
+                                                "role": "destructive",
+                                                "then": {
+                                                  "do": "http",
+                                                  "method": "DELETE",
+                                                  "path": "='/api/tasks/' + task.id",
+                                                  "refresh": [
+                                                    "s"
+                                                  ]
+                                                }
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "vstack",
+                            "spacing": "lg",
+                            "align": "stretch",
+                            "span": "=if(coalesce(env.width, 360) >= 900, 5, 12)",
+                            "children": [
+                              {
+                                "type": "vstack",
+                                "spacing": "md",
+                                "align": "stretch",
+                                "padding": "lg",
+                                "background": "surface",
+                                "cornerRadius": "card",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "style": "headline",
+                                    "text": "Today"
+                                  },
+                                  {
+                                    "type": "hstack",
+                                    "spacing": "md",
+                                    "align": "top",
+                                    "children": [
+                                      {
+                                        "type": "vstack",
+                                        "spacing": "xxs",
+                                        "align": "start",
+                                        "grow": 1,
+                                        "a11y": {
+                                          "label": "Pomodoros",
+                                          "value": "=formatNumber(coalesce(data.s.today.pomodoros, 0)) + ' / ' + formatNumber(coalesce(data.s.today.goal, 8))"
+                                        },
+                                        "children": [
+                                          {
+                                            "type": "text",
+                                            "style": "title2",
+                                            "weight": "bold",
+                                            "monospacedDigits": true,
+                                            "lines": 1,
+                                            "text": "=formatNumber(coalesce(data.s.today.pomodoros, 0)) + ' / ' + formatNumber(coalesce(data.s.today.goal, 8))"
+                                          },
+                                          {
+                                            "type": "text",
+                                            "style": "caption",
+                                            "color": "ink2",
+                                            "lines": 1,
+                                            "text": "Pomodoros"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "type": "vstack",
+                                        "spacing": "xxs",
+                                        "align": "start",
+                                        "grow": 1,
+                                        "a11y": {
+                                          "label": "Focus time",
+                                          "value": "=formatDuration(coalesce(data.s.today.focusMinutes, 0) * 60000, 'compact')"
+                                        },
+                                        "children": [
+                                          {
+                                            "type": "text",
+                                            "style": "title2",
+                                            "weight": "bold",
+                                            "monospacedDigits": true,
+                                            "lines": 1,
+                                            "text": "=formatDuration(coalesce(data.s.today.focusMinutes, 0) * 60000, 'compact')"
+                                          },
+                                          {
+                                            "type": "text",
+                                            "style": "caption",
+                                            "color": "ink2",
+                                            "lines": 1,
+                                            "text": "Focus time"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "type": "vstack",
+                                        "spacing": "xxs",
+                                        "align": "start",
+                                        "grow": 1,
+                                        "a11y": {
+                                          "label": "Day streak",
+                                          "value": "=formatNumber(coalesce(data.s.streak.current, 0))"
+                                        },
+                                        "children": [
+                                          {
+                                            "type": "text",
+                                            "style": "title2",
+                                            "weight": "bold",
+                                            "monospacedDigits": true,
+                                            "lines": 1,
+                                            "text": "=formatNumber(coalesce(data.s.streak.current, 0))"
+                                          },
+                                          {
+                                            "type": "text",
+                                            "style": "caption",
+                                            "color": "ink2",
+                                            "lines": 1,
+                                            "text": "Day streak"
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "progress",
+                                    "style": "bar",
+                                    "value": "=min(coalesce(data.s.today.pomodoros, 0) / max(coalesce(data.s.today.goal, 8), 1), 1)",
+                                    "a11y": {
+                                      "hidden": true
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "list",
+                                "style": "insetGrouped",
+                                "children": [
+                                  {
+                                    "type": "section",
+                                    "header": "Completed",
+                                    "if": "=some(data.s.tasks, x => x.completed)",
+                                    "children": [
+                                      {
+                                        "type": "repeat",
+                                        "items": "=filter(data.s.tasks, x => x.completed)",
+                                        "key": "=task.id",
+                                        "as": "task",
+                                        "template": {
+                                          "type": "row",
+                                          "title": "=task.title",
+                                          "value": "=formatNumber(task.done) + ' / ' + formatNumber(task.estimate)",
+                                          "icon": "checkCircle",
+                                          "iconColor": "green",
+                                          "onTap": {
+                                            "do": "navigate",
+                                            "to": "='/api/ui/tasks/' + task.id",
+                                            "present": "sheet"
+                                          },
+                                          "leadingSwipe": [
+                                            {
+                                              "label": "Reopen",
+                                              "icon": "undo",
+                                              "tint": "accent",
+                                              "action": {
+                                                "do": "http",
+                                                "method": "POST",
+                                                "path": "='/api/tasks/' + task.id + '/uncomplete'",
+                                                "refresh": [
+                                                  "s"
+                                                ]
+                                              }
+                                            }
+                                          ],
+                                          "swipe": [
+                                            {
+                                              "label": "Delete",
+                                              "icon": "trash",
+                                              "role": "destructive",
+                                              "action": {
+                                                "do": "confirm",
+                                                "title": "Delete this task?",
+                                                "message": "=task.title",
+                                                "confirm": "Delete",
+                                                "role": "destructive",
+                                                "then": {
+                                                  "do": "http",
+                                                  "method": "DELETE",
+                                                  "path": "='/api/tasks/' + task.id",
+                                                  "refresh": [
+                                                    "s"
+                                                  ]
+                                                }
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "section",
+                                    "if": "=some(data.s.tasks, x => x.completed)",
+                                    "children": [
+                                      {
+                                        "type": "button",
+                                        "style": "destructive",
+                                        "icon": "trash",
+                                        "label": "Clear completed",
+                                        "action": {
+                                          "do": "confirm",
+                                          "title": "Clear every completed task?",
+                                          "message": "Their focus time stays in your history.",
+                                          "confirm": "Clear completed",
+                                          "role": "destructive",
+                                          "then": {
+                                            "do": "http",
+                                            "method": "POST",
+                                            "path": "/api/tasks/clear",
+                                            "refresh": [
+                                              "s"
+                                            ]
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
                             ]
                           }
-                        },
-                        {
-                          "divider": true
-                        },
-                        {
-                          "label": "Delete",
-                          "icon": "trash",
-                          "role": "destructive",
-                          "action": {
-                            "do": "confirm",
-                            "title": "Delete this task?",
-                            "message": "=task.title",
-                            "confirm": "Delete",
-                            "role": "destructive",
-                            "then": {
-                              "do": "http",
-                              "method": "DELETE",
-                              "path": "='/api/tasks/' + task.id",
-                              "refresh": [
-                                "s"
-                              ]
-                            }
-                          }
-                        }
-                      ]
-                    }
-                  }
-                ]
-              },
-              {
-                "type": "section",
-                "header": "Completed",
-                "if": "=some(data.s.tasks, x => x.completed)",
-                "children": [
-                  {
-                    "type": "repeat",
-                    "items": "=filter(data.s.tasks, x => x.completed)",
-                    "key": "=task.id",
-                    "as": "task",
-                    "template": {
-                      "type": "row",
-                      "title": "=task.title",
-                      "value": "=formatNumber(task.done) + ' / ' + formatNumber(task.estimate)",
-                      "icon": "checkCircle",
-                      "iconColor": "green",
-                      "onTap": {
-                        "do": "navigate",
-                        "to": "='/api/ui/tasks/' + task.id",
-                        "present": "sheet"
-                      },
-                      "leadingSwipe": [
-                        {
-                          "label": "Reopen",
-                          "icon": "undo",
-                          "tint": "accent",
-                          "action": {
-                            "do": "http",
-                            "method": "POST",
-                            "path": "='/api/tasks/' + task.id + '/uncomplete'",
-                            "refresh": [
-                              "s"
-                            ]
-                          }
-                        }
-                      ],
-                      "swipe": [
-                        {
-                          "label": "Delete",
-                          "icon": "trash",
-                          "role": "destructive",
-                          "action": {
-                            "do": "confirm",
-                            "title": "Delete this task?",
-                            "message": "=task.title",
-                            "confirm": "Delete",
-                            "role": "destructive",
-                            "then": {
-                              "do": "http",
-                              "method": "DELETE",
-                              "path": "='/api/tasks/' + task.id",
-                              "refresh": [
-                                "s"
-                              ]
-                            }
-                          }
-                        }
-                      ]
-                    }
-                  }
-                ]
-              },
-              {
-                "type": "section",
-                "if": "=some(data.s.tasks, x => x.completed)",
-                "children": [
-                  {
-                    "type": "button",
-                    "style": "destructive",
-                    "icon": "trash",
-                    "label": "Clear completed",
-                    "action": {
-                      "do": "confirm",
-                      "title": "Clear every completed task?",
-                      "message": "Their focus time stays in your history.",
-                      "confirm": "Clear completed",
-                      "role": "destructive",
-                      "then": {
-                        "do": "http",
-                        "method": "POST",
-                        "path": "/api/tasks/clear",
-                        "refresh": [
-                          "s"
                         ]
                       }
-                    }
+                    ]
                   }
                 ]
               }
@@ -1513,79 +1528,214 @@
                     "horizontal": "=if(env.sizeClass == 'regular', 28, 16)",
                     "vertical": "lg"
                   },
-                  "maxWidth": 760,
+                  "maxWidth": "=if(coalesce(env.width, 360) >= 900, 1160, 760)",
                   "width": "fill",
                   "alignSelf": "center",
                   "children": [
                     {
-                      "type": "vstack",
-                      "spacing": "md",
-                      "align": "stretch",
-                      "padding": "lg",
-                      "background": "surface",
-                      "cornerRadius": "card",
+                      "type": "grid",
+                      "columns": 12,
+                      "spacing": "lg",
+                      "rowSpacing": "lg",
                       "children": [
                         {
-                          "type": "text",
-                          "style": "headline",
-                          "text": "Today"
-                        },
-                        {
-                          "type": "chart",
-                          "kind": "gauge",
-                          "arc": 270,
-                          "value": "=coalesce(data.stats.today.pomodoros, 0)",
-                          "min": 0,
-                          "max": "=coalesce(data.stats.today.goal, 8)",
-                          "color": "accent",
-                          "centerText": "=formatNumber(coalesce(data.stats.today.pomodoros, 0)) + ' / ' + formatNumber(coalesce(data.stats.today.goal, 8))",
-                          "label": "=formatDuration(coalesce(data.stats.today.focusMinutes, 0) * 60000, 'compact')",
-                          "height": 180,
-                          "a11y": {
-                            "label": "=replace(replace(\"Today: {done} of {goal} pomodoros\", \"{done}\", formatNumber(coalesce(data.stats.today.pomodoros, 0))), \"{goal}\", formatNumber(coalesce(data.stats.today.goal, 8)))"
-                          }
-                        },
-                        {
-                          "type": "hstack",
-                          "spacing": "md",
+                          "type": "vstack",
+                          "spacing": "lg",
+                          "align": "stretch",
+                          "span": "=if(coalesce(env.width, 360) >= 900, 5, 12)",
                           "children": [
                             {
                               "type": "vstack",
-                              "spacing": "xxs",
-                              "align": "center",
-                              "grow": 1,
+                              "spacing": "md",
+                              "align": "stretch",
+                              "padding": "lg",
+                              "background": "surface",
+                              "cornerRadius": "card",
                               "children": [
                                 {
                                   "type": "text",
-                                  "style": "title2",
-                                  "weight": "bold",
-                                  "text": "=formatNumber(coalesce(data.stats.streak.current, 0))"
+                                  "style": "headline",
+                                  "text": "Today"
                                 },
                                 {
-                                  "type": "text",
-                                  "style": "caption",
-                                  "color": "ink2",
-                                  "text": "Day streak"
+                                  "type": "chart",
+                                  "kind": "gauge",
+                                  "arc": 270,
+                                  "value": "=coalesce(data.stats.today.pomodoros, 0)",
+                                  "min": 0,
+                                  "max": "=coalesce(data.stats.today.goal, 8)",
+                                  "color": "accent",
+                                  "centerText": "=formatNumber(coalesce(data.stats.today.pomodoros, 0)) + ' / ' + formatNumber(coalesce(data.stats.today.goal, 8))",
+                                  "label": "=formatDuration(coalesce(data.stats.today.focusMinutes, 0) * 60000, 'compact')",
+                                  "height": 180,
+                                  "a11y": {
+                                    "label": "=replace(replace(\"Today: {done} of {goal} pomodoros\", \"{done}\", formatNumber(coalesce(data.stats.today.pomodoros, 0))), \"{goal}\", formatNumber(coalesce(data.stats.today.goal, 8)))"
+                                  }
+                                },
+                                {
+                                  "type": "hstack",
+                                  "spacing": "md",
+                                  "children": [
+                                    {
+                                      "type": "vstack",
+                                      "spacing": "xxs",
+                                      "align": "center",
+                                      "grow": 1,
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "style": "title2",
+                                          "weight": "bold",
+                                          "text": "=formatNumber(coalesce(data.stats.streak.current, 0))"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "style": "caption",
+                                          "color": "ink2",
+                                          "text": "Day streak"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "vstack",
+                                      "spacing": "xxs",
+                                      "align": "center",
+                                      "grow": 1,
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "style": "title2",
+                                          "weight": "bold",
+                                          "text": "=formatNumber(coalesce(data.stats.streak.best, 0))"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "style": "caption",
+                                          "color": "ink2",
+                                          "text": "Best streak"
+                                        }
+                                      ]
+                                    }
+                                  ]
                                 }
                               ]
-                            },
+                            }
+                          ]
+                        },
+                        {
+                          "type": "vstack",
+                          "spacing": "lg",
+                          "align": "stretch",
+                          "span": "=if(coalesce(env.width, 360) >= 900, 7, 12)",
+                          "children": [
                             {
                               "type": "vstack",
-                              "spacing": "xxs",
-                              "align": "center",
-                              "grow": 1,
+                              "spacing": "md",
+                              "align": "stretch",
+                              "padding": "lg",
+                              "background": "surface",
+                              "cornerRadius": "card",
                               "children": [
                                 {
-                                  "type": "text",
-                                  "style": "title2",
-                                  "weight": "bold",
-                                  "text": "=formatNumber(coalesce(data.stats.streak.best, 0))"
+                                  "type": "hstack",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "style": "headline",
+                                      "grow": 1,
+                                      "text": "Over time"
+                                    }
+                                  ]
                                 },
                                 {
-                                  "type": "text",
-                                  "style": "caption",
-                                  "color": "ink2",
-                                  "text": "Best streak"
+                                  "type": "switch",
+                                  "default": {
+                                    "type": "vstack",
+                                    "spacing": "sm",
+                                    "align": "stretch",
+                                    "children": [
+                                      {
+                                        "type": "segmented",
+                                        "bind": "by",
+                                        "options": [
+                                          {
+                                            "value": "focusMinutes",
+                                            "label": "Focus time"
+                                          },
+                                          {
+                                            "value": "pomodoros",
+                                            "label": "Pomodoros"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "type": "segmented",
+                                        "bind": "span",
+                                        "options": [
+                                          {
+                                            "value": "days",
+                                            "label": "14 days"
+                                          },
+                                          {
+                                            "value": "weeks",
+                                            "label": "12 weeks"
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  "value": "=if(coalesce(env.width, 400) >= 560, 'wide', 'narrow')",
+                                  "cases": {
+                                    "wide": {
+                                      "type": "hstack",
+                                      "spacing": "sm",
+                                      "children": [
+                                        {
+                                          "type": "segmented",
+                                          "bind": "by",
+                                          "options": [
+                                            {
+                                              "value": "focusMinutes",
+                                              "label": "Focus time"
+                                            },
+                                            {
+                                              "value": "pomodoros",
+                                              "label": "Pomodoros"
+                                            }
+                                          ],
+                                          "grow": 1
+                                        },
+                                        {
+                                          "type": "segmented",
+                                          "bind": "span",
+                                          "options": [
+                                            {
+                                              "value": "days",
+                                              "label": "14 days"
+                                            },
+                                            {
+                                              "value": "weeks",
+                                              "label": "12 weeks"
+                                            }
+                                          ],
+                                          "grow": 1
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "chart",
+                                  "kind": "bar",
+                                  "data": "=if(state.span == 'weeks', data.stats.weeks, data.stats.days)",
+                                  "x": "=if(state.span == 'weeks', item.week, item.day)",
+                                  "y": "=if(state.by == 'pomodoros', item.pomodoros, item.focusMinutes)",
+                                  "xType": "date",
+                                  "color": "accent",
+                                  "height": 220,
+                                  "a11y": {
+                                    "label": "=if(state.by == 'pomodoros', \"Pomodoros per day or week\", \"Focus minutes per day or week\")"
+                                  }
                                 }
                               ]
                             }
@@ -1594,175 +1744,94 @@
                       ]
                     },
                     {
-                      "type": "vstack",
-                      "spacing": "md",
-                      "align": "stretch",
-                      "padding": "lg",
-                      "background": "surface",
-                      "cornerRadius": "card",
+                      "type": "grid",
+                      "columns": 12,
+                      "spacing": "lg",
+                      "rowSpacing": "lg",
                       "children": [
                         {
-                          "type": "hstack",
+                          "type": "vstack",
+                          "spacing": "lg",
+                          "align": "stretch",
+                          "span": "=if(coalesce(env.width, 360) >= 900, 5, 12)",
                           "children": [
                             {
-                              "type": "text",
-                              "style": "headline",
-                              "grow": 1,
-                              "text": "Over time"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "switch",
-                          "default": {
-                            "type": "vstack",
-                            "spacing": "sm",
-                            "align": "stretch",
-                            "children": [
-                              {
-                                "type": "segmented",
-                                "bind": "by",
-                                "options": [
-                                  {
-                                    "value": "focusMinutes",
-                                    "label": "Focus time"
-                                  },
-                                  {
-                                    "value": "pomodoros",
-                                    "label": "Pomodoros"
-                                  }
-                                ]
-                              },
-                              {
-                                "type": "segmented",
-                                "bind": "span",
-                                "options": [
-                                  {
-                                    "value": "days",
-                                    "label": "14 days"
-                                  },
-                                  {
-                                    "value": "weeks",
-                                    "label": "12 weeks"
-                                  }
-                                ]
-                              }
-                            ]
-                          },
-                          "value": "=if(coalesce(env.width, 400) >= 560, 'wide', 'narrow')",
-                          "cases": {
-                            "wide": {
-                              "type": "hstack",
-                              "spacing": "sm",
+                              "type": "list",
+                              "style": "insetGrouped",
                               "children": [
                                 {
-                                  "type": "segmented",
-                                  "bind": "by",
-                                  "options": [
+                                  "type": "section",
+                                  "header": "All time",
+                                  "children": [
                                     {
-                                      "value": "focusMinutes",
-                                      "label": "Focus time"
+                                      "type": "row",
+                                      "title": "Pomodoros",
+                                      "icon": "timer",
+                                      "iconColor": "accent",
+                                      "value": "=formatNumber(coalesce(data.stats.totals.pomodoros, 0))"
                                     },
                                     {
-                                      "value": "pomodoros",
-                                      "label": "Pomodoros"
-                                    }
-                                  ],
-                                  "grow": 1
-                                },
-                                {
-                                  "type": "segmented",
-                                  "bind": "span",
-                                  "options": [
-                                    {
-                                      "value": "days",
-                                      "label": "14 days"
+                                      "type": "row",
+                                      "title": "Focus time",
+                                      "icon": "hourglass",
+                                      "iconColor": "teal",
+                                      "value": "=formatDuration(coalesce(data.stats.totals.focusMinutes, 0) * 60000, 'compact')"
                                     },
                                     {
-                                      "value": "weeks",
-                                      "label": "12 weeks"
+                                      "type": "row",
+                                      "title": "Tasks completed",
+                                      "icon": "checkCircle",
+                                      "iconColor": "green",
+                                      "value": "=formatNumber(coalesce(data.stats.totals.tasksCompleted, 0))"
+                                    },
+                                    {
+                                      "type": "row",
+                                      "title": "History",
+                                      "icon": "clock",
+                                      "iconColor": "gray",
+                                      "accessory": "chevron",
+                                      "onTap": {
+                                        "do": "navigate",
+                                        "to": "/api/ui/history"
+                                      }
                                     }
-                                  ],
-                                  "grow": 1
+                                  ]
                                 }
                               ]
                             }
-                          }
-                        },
-                        {
-                          "type": "chart",
-                          "kind": "bar",
-                          "data": "=if(state.span == 'weeks', data.stats.weeks, data.stats.days)",
-                          "x": "=if(state.span == 'weeks', item.week, item.day)",
-                          "y": "=if(state.by == 'pomodoros', item.pomodoros, item.focusMinutes)",
-                          "xType": "date",
-                          "color": "accent",
-                          "height": 220,
-                          "a11y": {
-                            "label": "=if(state.by == 'pomodoros', \"Pomodoros per day or week\", \"Focus minutes per day or week\")"
-                          }
-                        }
-                      ]
-                    },
-                    {
-                      "type": "list",
-                      "style": "insetGrouped",
-                      "children": [
-                        {
-                          "type": "section",
-                          "header": "Focus time by task",
-                          "if": "=not isEmpty(data.stats.tasks)",
-                          "children": [
-                            {
-                              "type": "repeat",
-                              "items": "=coalesce(data.stats.tasks, [])",
-                              "key": "=task.id",
-                              "as": "task",
-                              "template": {
-                                "type": "row",
-                                "title": "=task.title",
-                                "value": "=formatDuration(task.focusMinutes * 60000, 'compact')",
-                                "icon": "target",
-                                "iconColor": "accent"
-                              }
-                            }
                           ]
                         },
                         {
-                          "type": "section",
-                          "header": "All time",
+                          "type": "vstack",
+                          "spacing": "lg",
+                          "align": "stretch",
+                          "span": "=if(coalesce(env.width, 360) >= 900, 7, 12)",
                           "children": [
                             {
-                              "type": "row",
-                              "title": "Pomodoros",
-                              "icon": "timer",
-                              "iconColor": "accent",
-                              "value": "=formatNumber(coalesce(data.stats.totals.pomodoros, 0))"
-                            },
-                            {
-                              "type": "row",
-                              "title": "Focus time",
-                              "icon": "hourglass",
-                              "iconColor": "teal",
-                              "value": "=formatDuration(coalesce(data.stats.totals.focusMinutes, 0) * 60000, 'compact')"
-                            },
-                            {
-                              "type": "row",
-                              "title": "Tasks completed",
-                              "icon": "checkCircle",
-                              "iconColor": "green",
-                              "value": "=formatNumber(coalesce(data.stats.totals.tasksCompleted, 0))"
-                            },
-                            {
-                              "type": "row",
-                              "title": "History",
-                              "icon": "clock",
-                              "iconColor": "gray",
-                              "accessory": "chevron",
-                              "onTap": {
-                                "do": "navigate",
-                                "to": "/api/ui/history"
-                              }
+                              "type": "list",
+                              "style": "insetGrouped",
+                              "children": [
+                                {
+                                  "type": "section",
+                                  "header": "Focus time by task",
+                                  "if": "=not isEmpty(data.stats.tasks)",
+                                  "children": [
+                                    {
+                                      "type": "repeat",
+                                      "items": "=coalesce(data.stats.tasks, [])",
+                                      "key": "=task.id",
+                                      "as": "task",
+                                      "template": {
+                                        "type": "row",
+                                        "title": "=task.title",
+                                        "value": "=formatDuration(task.focusMinutes * 60000, 'compact')",
+                                        "icon": "target",
+                                        "iconColor": "accent"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
                             }
                           ]
                         }

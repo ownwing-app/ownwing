@@ -1,0 +1,10 @@
+# generated or downloaded; README § Render it again rebuilds them
+renders/
+.hyperframes/
+audio/music/
+assets/audio/
+# copies: tools/assets.mjs brings them in
+assets/brand/
+assets/fonts/
+assets/shots/
+.qc/

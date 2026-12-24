@@ -55,7 +55,7 @@ public extension View {
     /// The floating bar steps aside while this page is on screen (and `on`).
     func hidesRoomBar(_ on: Bool = true) -> some View { modifier(HidesRoomBar(on: on)) }
 
-    /// An app's places in the floating ink bar, over its `TabView` (each tab `.roomTab()`), and its round main
+    /// An app's places in the floating bar, over its `TabView` (each tab `.roomTab()`), and its round main
     /// button beside it. `reselect`: a tap on the open place (nil: back to its first page, else to its top).
     func roomBar<ID: Hashable, Main: View>(_ places: [RoomPlace<ID>], selection: Binding<ID>, reselect: ((ID) -> Void)? = nil, @ViewBuilder main: () -> Main) -> some View {
         modifier(RoomBarFrame(bar: RoomBar(places: places, selection: selection, reselect: reselect), main: main()))
@@ -113,7 +113,7 @@ private struct RoomBarFrame<ID: Hashable, Main: View>: ViewModifier {
     }
 }
 
-/// The bar itself: the open place is a drop of the app's bright colour with its name; the others their icons.
+/// The bar itself, the wall's colour like the header (light by day, deep at night): the open place is a drop of the app's bright colour with its name; the others their icons.
 struct RoomBar<ID: Hashable>: View {
     let places: [RoomPlace<ID>]
     @Binding var selection: ID
@@ -121,45 +121,77 @@ struct RoomBar<ID: Hashable>: View {
     @Environment(\.room) private var room
     @Namespace private var drop
 
+    /// Six places or more: the first four, then More with the rest (as on the web and Android).
+    private var shown: [RoomPlace<ID>] { places.count > 5 ? Array(places.prefix(4)) : places }
+    private var rest: [RoomPlace<ID>] { Array(places.dropFirst(shown.count)) }
+
     var body: some View {
         HStack(spacing: 0) {
-            ForEach(places) { place in
+            ForEach(shown) { place in
                 let on = place.id == selection
-                Button {
-                    Haptics.selection()
-                    if !on {
-                        withAnimation(OwnWingMotion.everyday) { selection = place.id }
-                    } else if let reselect { reselect(place.id) } else { RoomTop.show() }
-                } label: {
-                    Group {
-                        if on {
-                            // five places beside the main button leave no room for both: its name says it
-                            ViewThatFits(in: .horizontal) {
-                                HStack(spacing: 8) { icon(place, on: true); name(place) }
-                                name(place).minimumScaleFactor(0.7)
-                            }
-                        } else { icon(place, on: false) }
-                    }
-                    .foregroundStyle(on ? Brand.night : Brand.onBar)
-                    .padding(.horizontal, on ? 16 : 0)
-                    .frame(maxWidth: on ? nil : .infinity)
-                    .frame(minWidth: 44, minHeight: 52)
-                    .background { if on { Capsule().fill(room.piece).matchedGeometryEffect(id: "drop", in: drop) } }
-                    .contentShape(Rectangle())
+                Button { choose(place) } label: { face(place, on: on) }
+                    .buttonStyle(.plain)
+                    .layoutPriority(on ? 1 : 0)
+                    .accessibilityLabel(place.badge.map { "\(place.title), \($0)" } ?? place.title)
+                    .accessibilityAddTraits(on ? [.isButton, .isSelected] : .isButton)
+                    .accessibilityIdentifier(place.identifier ?? "room.place.\(place.id)")
+                    .accessibilityShowsLargeContentViewer { Label(place.title, systemImage: place.symbol) }
+            }
+            if !rest.isEmpty {
+                if rest.contains(where: { $0.id == selection }) {
+                    more(on: true).fixedSize().layoutPriority(1)
+                } else {
+                    // a menu doesn't shrink as a button does: the slot does, and the menu lies over it
+                    Color.clear.frame(minWidth: 44, maxWidth: .infinity, minHeight: 52, maxHeight: 52).overlay { more(on: false) }
                 }
-                .buttonStyle(.plain)
-                .layoutPriority(on ? 1 : 0)
-                .accessibilityLabel(place.badge.map { "\(place.title), \($0)" } ?? place.title)
-                .accessibilityAddTraits(on ? [.isButton, .isSelected] : .isButton)
-                .accessibilityIdentifier(place.identifier ?? "room.place.\(place.id)")
-                .accessibilityShowsLargeContentViewer { Label(place.title, systemImage: place.symbol) }
             }
         }
         .padding(6)
         .frame(maxWidth: .infinity, minHeight: Metrics.barHeight)
-        .background(Brand.bar, in: Capsule())
+        .background(room.soft, in: Capsule())
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .accessibilityElement(children: .contain)
+    }
+
+    private func more(on: Bool) -> some View {
+        let more = RoomPlace(selection, t("ios.room.more", "More"), symbol: "ellipsis")
+        return Menu {
+            Picker(more.title, selection: Binding(get: { selection }, set: { id in if let place = rest.first(where: { $0.id == id }) { choose(place) } })) {
+                ForEach(rest) { Label($0.title, systemImage: $0.symbol).tag($0.id) }
+            }
+            .pickerStyle(.inline)
+            .labelsHidden()
+        } label: { face(more, on: on) }
+            .menuIndicator(.hidden)
+            .buttonStyle(.plain)
+            .accessibilityLabel(more.title)
+            .accessibilityAddTraits(on ? .isSelected : [])
+            .accessibilityIdentifier("room.more")
+    }
+
+    private func choose(_ place: RoomPlace<ID>) {
+        Haptics.selection()
+        if place.id != selection {
+            withAnimation(OwnWingMotion.everyday) { selection = place.id }
+        } else if let reselect { reselect(place.id) } else { RoomTop.show() }
+    }
+
+    private func face(_ place: RoomPlace<ID>, on: Bool) -> some View {
+        Group {
+            if on {
+                // five places beside the main button leave no room for both: its name says it
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 6) { icon(place, on: true).frame(width: 26); name(place) } // a whole width: a symbol's fraction of a point fails the fit
+                    name(place).minimumScaleFactor(0.7)
+                }
+            } else { icon(place, on: false) }
+        }
+        .foregroundStyle(on ? Brand.night : Brand.ink)
+        .padding(.horizontal, on ? 14 : 0)
+        .frame(maxWidth: on ? nil : .infinity)
+        .frame(minWidth: 44, minHeight: 52)
+        .background { if on { Capsule().fill(room.piece).matchedGeometryEffect(id: "drop", in: drop) } }
+        .contentShape(Rectangle())
     }
 
     func icon(_ place: RoomPlace<ID>, on: Bool) -> some View {

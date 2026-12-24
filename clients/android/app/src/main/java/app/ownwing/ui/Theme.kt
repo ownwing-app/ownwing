@@ -85,7 +85,7 @@ val ColorScheme.isDark: Boolean get() = surface.luminance() < 0.5f
 private val LocalRoom = staticCompositionLocalOf { Room.of(RoomColors.OwnWing, false) }
 private val LocalRoomColors = staticCompositionLocalOf { RoomColors.OwnWing }
 
-/** The room's own colours beside Material's roles: `MaterialTheme.room.paint`, `.piece`, `.bar`. */
+/** The room's own colours beside Material's roles: `MaterialTheme.room.wall`, `.paint`, `.piece`, `.bar`. */
 val MaterialTheme.room: Room @Composable @ReadOnlyComposable get() = LocalRoom.current
 
 /** The logo at the start of the room's top row, drawn at the height asked: the module's, an extension's, or OwnWing's own. */
@@ -131,7 +131,7 @@ fun OwnWingTheme(
     val logo = mark ?: module?.let { m -> @Composable { h: Dp -> ModuleMark(m, h) } } ?: LocalRoomMark.current
     CompositionLocalProvider(
         LocalThemeSettings provides settings, LocalExtendedColors provides if (dark) ExtendedColors.dark else ExtendedColors.light,
-        LocalRoom provides room, LocalRoomColors provides colors, LocalRoomMark provides logo, LocalRoomFrame provides null, LocalOnPaint provides false,
+        LocalRoom provides room, LocalRoomColors provides colors, LocalRoomMark provides logo, LocalRoomFrame provides null, LocalOnWall provides false,
     ) {
         MaterialExpressiveTheme(colorScheme = scheme, motionScheme = MotionScheme.expressive(), shapes = OwnWingShapes, typography = if (LocalLayoutDirection.current == LayoutDirection.Rtl) OwnWingTypeJoined else OwnWingType) {
             CompositionLocalProvider(LocalContentColor provides scheme.onSurface, LocalTextSelectionColors provides TextSelectionColors(scheme.primary, Brand.gold.day.copy(alpha = if (dark) 0.35f else 0.6f))) {

@@ -5,7 +5,7 @@ import RemindersCore
 import CalendarFeature
 
 /// Reminders, full screen inside OwnWing: Today, Scheduled, Flagged and your lists in the floating bar, with
-/// New beside it; Today counts what is done on the paint; a list has completion circles, an empty row to
+/// New beside it; Today counts what is done on the wall; a list has completion circles, an empty row to
 /// add to and indented subtasks; a reminder opens in a sheet.
 public struct RemindersApp: View {
     @State private var model: RemindersModel
@@ -307,14 +307,14 @@ struct ReminderListScreen: View {
     }
 }
 
-/// "3 of 7 done" on the paint, a piece of the row in place for each.
+/// "3 of 7 done" under the title, a piece of the row in place for each.
 struct DayDone: View {
     let done: Int
     let total: Int
     var body: some View {
         HStack(spacing: 14) {
             Text(t("ios.reminders.n_done", "{done} of {total} done", ["done": done, "total": total])).typeface(.label).fixedSize()
-            if total <= 14 { PuzzleSteps(done: done, total: total, width: 220) } else { Meter(Double(done) / Double(total)).frame(maxWidth: 220) }
+            if total <= 14 { PuzzleSteps(done: done, total: total, width: 220) } else { Meter(Double(done) / Double(total), track: Brand.surface).frame(maxWidth: 220) }
         }
         .accessibilityElement(children: .combine)
     }

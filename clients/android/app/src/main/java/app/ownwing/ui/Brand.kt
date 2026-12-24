@@ -28,19 +28,19 @@ object Brand {
     val ink3 = DayNight(Color(0xFF5B6390), Color(0xFF9CA5D8))
     /** Text on `ink` fills. */
     val onInk = DayNight(Color(0xFFFFFFFF), Color(0xFF14183D))
-    /** The floating bar on phones and in films. */
+    /** What floats for a moment over a page: a toast, a label. */
     val bar = DayNight(Color(0xFF14183D), Color(0xFF323B78))
     /** Icons and labels on `bar`. */
     val onBar = DayNight(Color(0xFFFFFFFF), Color(0xFFFFFFFF))
     /** OwnWing blue: the logo tile, the roof, drawings. White on it only at 24 px and up. */
     val blue = DayNight(Color(0xFF3B6CFF), Color(0xFF3B6CFF))
-    /** OwnWing’s own body of colour, and its main button. */
+    /** OwnWing’s main button, and the floor of its quiet pages. */
     val paint = DayNight(Color(0xFF3667F6), Color(0xFF2347D9))
     /** Text on `paint`, any size. */
     val onPaint = DayNight(Color(0xFFFFFFFF), Color(0xFFFFFFFF))
     /** Links and OwnWing’s small icons on `ground`, `surface`, `well` and `blue-soft`. */
     val blueText = DayNight(Color(0xFF2347D9), Color(0xFF9DB7FF))
-    /** Chips and selected rows in OwnWing’s own pages. */
+    /** The wall of OwnWing’s own pages, chips and selected rows. */
     val blueSoft = DayNight(Color(0xFFDCE6FF), Color(0xFF24306B))
     /** Keys, light, doors, text selection. Ink on it. */
     val gold = DayNight(Color(0xFFFFC83D), Color(0xFFFFC83D))

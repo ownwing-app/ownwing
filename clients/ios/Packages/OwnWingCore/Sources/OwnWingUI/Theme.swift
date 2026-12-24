@@ -75,13 +75,13 @@ public struct ModuleStyle: Sendable, Equatable {
     public let colors: RoomColors
     /// The bright colour, the same day and night: its place in the bar, its puzzle piece. Ink on it.
     public let piece: Color
-    /// The room, and the app's main button.
+    /// The app's main button, what is chosen, and the floor of a quiet page.
     public let paint: Color
     /// Text and icons on `paint`.
     public let on: Color
     /// Links and small icons, on the sheet or on `soft`.
     public let text: Color
-    /// Chips, icons' tiles, selected rows.
+    /// The room itself, behind the top row and the title (`Brand.ink` on it); chips, icons' tiles, selected rows.
     public let soft: Color
 
     public init(_ colors: RoomColors) {

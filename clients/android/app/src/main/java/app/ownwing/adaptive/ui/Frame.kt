@@ -148,7 +148,8 @@ fun Frame(b: Block, ctx: Ctx, modifier: Modifier, content: @Composable () -> Uni
     if (!ctx.inAbsolute) ctx.num(b, "zIndex")?.let { m = m.zIndex(it.toFloat()) }
 
     // background, corner radius, border, shadow, clip
-    val shape = shapeOf(b, ctx) ?: androidx.compose.ui.graphics.RectangleShape
+    // (a button with its own background keeps a button's round ends, as on the web and the iPhone)
+    val shape = shapeOf(b, ctx) ?: if (b.type == "button") androidx.compose.foundation.shape.CircleShape else androidx.compose.ui.graphics.RectangleShape
     val shadow = when (ctx.p(b, "shadow")) { "sm" -> 2.dp; "md" -> 6.dp; "lg" -> 14.dp; else -> 0.dp }
     if (shadow > 0.dp) m = m.shadow(shadow, shape, clip = false)
     val bg = ctx.fill(b, "background", p, dir == androidx.compose.ui.unit.LayoutDirection.Rtl)

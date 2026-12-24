@@ -366,7 +366,7 @@ extension UIBodySize {
     }
 }
 
-/// A screen's large title, with its subtitle, on the paint.
+/// A screen's large title, with its subtitle, on the wall.
 private struct UILargeTitle: ViewModifier {
     let title: String?
     let subtitle: String?

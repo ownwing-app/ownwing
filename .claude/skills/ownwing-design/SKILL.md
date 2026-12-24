@@ -1,14 +1,14 @@
 ---
 name: ownwing-design
-description: "Applies OwnWing's brand to a screen on the web, iPhone and Android: one house, every app a room painted in its own colour with the content on a plain sheet, ink-line drawings, the flock on quiet pages, Gabarito titles, the shared tokens and stylesheet, the app shell every web app shares (top row, collapsible sidebar, search, bell, avatar menu, phone header and tab bar), settings screens kept the same on each system, Home with its app library, sign-in, waiting and error pages. Use when designing or restyling any OwnWing screen or page, changing an app's top row, sidebar, search field, avatar or account menu, building a settings screen, styling sign-in, consent, setup or account pages, an app's sign-in or error page, Home and its search, the notifications, or when a page looks off-brand. Icons and logos: ownwing-icons."
+description: "Applies OwnWing's brand to a screen on the web, iPhone and Android: one house, every app a room with walls in its own pale colour and the content on a plain sheet, ink-line drawings, the flock on quiet pages, Gabarito titles, the shared tokens and stylesheet, the app shell every web app shares (top row, collapsible sidebar, search, bell, avatar menu, phone header and tab bar), settings screens kept the same on each system, Home with its app library, sign-in, waiting and error pages. Use when designing or restyling any OwnWing screen or page, changing an app's top row, sidebar, search field, avatar or account menu, building a settings screen, styling sign-in, consent, setup or account pages, an app's sign-in or error page, Home and its search, the notifications, or when a page looks off-brand. Icons and logos: ownwing-icons."
 ---
 
 # OwnWing design
 
 **The brand book is `docs/brand/system/book/`** (start at its `README.md`: the idea, the seven principles,
-the quick rules; then voice, logo, colour, flock, paint, systems, adding). It wins over anything here. In one
-breath: your cloud is a house of your own; every app is a room painted one flat colour; the content lies
-on a plain sheet; things are drawn in an ink line, rooms are flat paint; one bird stands on the quiet
+the quick rules; then voice, logo, colour, flock, room, systems, adding). It wins over anything here. In one
+breath: your cloud is a house of your own; every app is a room whose walls are its pale colour, its logo and buttons the full one; the content lies
+on a plain sheet; things are drawn in an ink line, rooms are flat colour; one bird stands on the quiet
 pages; the logo stands free; only the house is a puzzle.
 
 ## Where the look lives
@@ -42,7 +42,7 @@ Chromium; `CHROME=<path>` picks one). It rewrites every copy on every system.
 
 ## A settings screen
 
-1. The page's title on the paint; a person's or app's page carries its avatar or logo beside its name.
+1. The page's title on the wall; a person's or app's page carries its avatar or logo beside its name.
 2. **Groups of rows** straight on the sheet, in one centred column (720 at most on the web): a small title,
    rows with hairlines, a footer with the consequence in one or two plain sentences. A row: an icon on a
    soft tile of the app's colour, a label, a value at the end, a chevron when it opens a page, or a switch.
@@ -54,8 +54,8 @@ Chromium; `CHROME=<path>` picks one). It rewrites every copy on every system.
 
 ## The checklist
 
-- [ ] One paint on the screen, flat, straight-edged and still; text on it in `--accent-ink`.
-- [ ] Everything read or filled in is on the sheet, on `ground` inside it, or on a well; never on the paint.
+- [ ] One wall on the screen (`--accent-soft`), flat, straight-edged and still, `--ink` on it; `--accent` only for the logo, the main button and what is chosen.
+- [ ] Everything read or filled in is on the sheet, on `ground` inside it, or on a well; never on the wall.
 - [ ] Text 4.5:1, large text and icons 3:1, light and dark; the bright app colour is never text (`--accent-text`).
 - [ ] Every control 44 px (48 dp), a name, a focus ring; no text under 13.
 - [ ] Distances from the scale (2, 4, 8, 12, 16, 24, 32); a grid's gap 10.

@@ -499,14 +499,14 @@ internal fun RoundCheck(checked: Boolean, color: Color, onToggle: () -> Unit, la
     }
 }
 
-/** How far a list is, on the paint under its title: "3 of 7 done" and its pieces, a meter past twelve. */
+/** How far a list is, under its title: "3 of 7 done" and its pieces, a meter past twelve. */
 @Composable
 private fun DoneSteps(done: Int, total: Int) {
     val room = MaterialTheme.room
     Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        Text(t("android.reminders.done_of", "{done} of {total} done", mapOf("done" to done, "total" to total)), style = MaterialTheme.typography.titleMedium, color = room.onPaint)
+        Text(t("android.reminders.done_of", "{done} of {total} done", mapOf("done" to done, "total" to total)), style = MaterialTheme.typography.titleMedium, color = room.ink)
         if (total <= MaxSteps) PuzzleSteps(done, total, Modifier.weight(1f))
-        else Meter(done.toFloat() / total, Modifier.weight(1f), track = if (MaterialTheme.colorScheme.isDark) room.ground else room.onInk, color = room.ink)
+        else Meter(done.toFloat() / total, Modifier.weight(1f), track = MaterialTheme.colorScheme.surface, color = MaterialTheme.colorScheme.primary)
     }
 }
 

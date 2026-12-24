@@ -1,6 +1,6 @@
 // The room, the same in every OwnWing web app: the page is painted in Notes' colour; along the top the app's icon
-// and name, search and the bell; a sidebar on the paint that opens and closes (a rail of icons): New, the places
-// with a sliding ink capsule, the folders and tags, and you at the foot; the title on the paint and one sheet
+// and name, search and the bell; a sidebar on the wall that opens and closes (a rail of icons): New, the places
+// with a sliding ink capsule, the folders and tags, and you at the foot; the title on the wall and one sheet
 // under it. Settings, the OwnWing account and Sign out live in the avatar menu. Phones get a slim header, a
 // floating ink bar with the open tab as a drop of the app's colour, and a round New button.
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -418,7 +418,7 @@ export function TabBar() {
   );
 }
 
-/** A page's title on the paint: an optional line above, the count beside it, tools at the end. */
+/** A page's title on the wall: an optional line above, the count beside it, tools at the end. */
 export function PageHead({ kicker, title, sub, tools }: { kicker?: ReactNode; title: string; sub?: ReactNode; tools?: ReactNode }) {
   return (
     <div className="page-head">

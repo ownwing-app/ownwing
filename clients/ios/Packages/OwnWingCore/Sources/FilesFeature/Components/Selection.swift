@@ -170,7 +170,7 @@ struct FilesSelectMode: ViewModifier {
                     }
                 }
             }
-            .inkBar(selection.on) { if trash { trashBar(chosen) } else { bar(chosen) } }
+            .toolsBar(selection.on) { if trash { trashBar(chosen) } else { bar(chosen) } }
             .holdsBack(selection.on)
             .onChange(of: items.map(\.id)) { _, ids in
                 let kept = selection.ids.intersection(ids)
@@ -203,7 +203,7 @@ struct FilesSelectMode: ViewModifier {
             if chosen.count == 1 {
                 Button(t("ios.files.info.details", "Details"), systemImage: "info.circle") { end(); model.sheet = .info(chosen[0]) }
             }
-        } label: { Image(systemName: "ellipsis").font(.system(size: 20, weight: .medium)).foregroundStyle(Brand.onBar).frame(maxWidth: .infinity, minHeight: 52).contentShape(Rectangle()) }
+        } label: { Image(systemName: "ellipsis").font(.system(size: 20, weight: .medium)).foregroundStyle(Brand.ink).frame(maxWidth: .infinity, minHeight: 52).contentShape(Rectangle()) }
         .accessibilityLabel(t("ios.files.select.more", "More"))
         .disabled(none)
         Button(t("ios.files.swipe.trash", "Trash" /* verb */), systemImage: "trash", role: .destructive) { run { await model.moveToTrash(chosen) } }

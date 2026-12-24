@@ -7,7 +7,7 @@ import UIKit
 public enum Typeface {
     /// What it is used for, with its size at the usual text size.
     public enum Use: Sendable {
-        /// a page's title on the paint
+        /// a page's title on the wall
         case page
         /// the title of a floor page (empty, done, locked)
         case moment
@@ -89,6 +89,9 @@ public enum Typeface {
 public extension Font {
     /// Gabarito for `use`. On a view, `typeface(_:)` also sets the spacing.
     static func display(_ use: Typeface.Use) -> Font { Typeface.font(use) }
+
+    /// Gabarito at a size the layout fixes (a clock's digits in a ring): the person's text size doesn't change it.
+    static func display(fixed size: CGFloat) -> Font { _ = Typeface.registered; return .custom(Typeface.name, fixedSize: size) }
 }
 
 public extension View {

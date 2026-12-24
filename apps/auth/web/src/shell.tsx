@@ -1,5 +1,5 @@
 // The room every OwnWing web app shares (.claude/skills/ownwing-design/references/app-shell.md), here OwnWing's
-// own blue: along the top the logo and its name (Home), the search and the bell; a sidebar on the paint
+// own blue: along the top the logo and its name (Home), the search and the bell; a sidebar on the wall
 // that opens and closes (a rail, which peeks open over the sheet under a resting pointer): the places in
 // groups, the open one an ink capsule, and you at the foot. Phones get a header (the logo, search, the
 // bell, the avatar) and a floating tab bar with More. Home has its own top (Home.tsx).

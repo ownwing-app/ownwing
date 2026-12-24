@@ -53,15 +53,15 @@
 .drag-ghost { position: fixed; top: -100px; inset-inline-start: 0; padding: 12px 18px; border-radius: 99px; background: var(--ink); color: var(--on-ink); font: 800 14px/1 var(--display); white-space: nowrap; }
 .page.folder-page { min-height: calc(100dvh - var(--bar-h)); }
 
-/* the selection: an ink bar */
-.sel-bar { position: fixed; z-index: 45; left: calc(50% + var(--dx) * (var(--side-w) + 20px) / 2); bottom: 24px; translate: -50% 0; display: flex; align-items: center; gap: 4px; height: 60px; padding: 8px; border-radius: var(--r-pill); background: var(--bar); color: var(--on-bar); box-shadow: var(--shadow-float); animation: rise .35s var(--spring); }
+/* the selection: a floating bar in the app's pale colour */
+.sel-bar { position: fixed; z-index: 45; left: calc(50% + var(--dx) * (var(--side-w) + 20px) / 2); bottom: 24px; translate: -50% 0; display: flex; align-items: center; gap: 4px; height: 60px; padding: 8px; border-radius: var(--r-pill); background: var(--accent-soft); color: var(--ink); box-shadow: var(--shadow-float); animation: rise .35s var(--spring); }
 @keyframes rise { from { opacity: 0; translate: -50% 20px; } }
 .sel-x { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
 .sel-count { padding-inline-end: 8px; font: 800 15px/1 var(--display); white-space: nowrap; }
 .sel-btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: var(--r-pill); font: 800 15px/1 var(--display); white-space: nowrap; }
 .sel-btn:hover, .sel-x:hover { background: var(--hover); }
-.sel-btn.danger { color: #FF9CA6; }
-.sel-bar :focus-visible { outline-color: var(--gold); }
+.sel-btn.danger { color: var(--danger); }
+.sel-bar :focus-visible { outline-color: var(--ink); }
 
 /* ---------- dialogs' own parts ---------- */
 .picker-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin-bottom: 10px; }

@@ -74,15 +74,21 @@ try {
   ];
   for (const size of sizes) {
     const ctx = await browser.newContext({ ...size, timezoneId: TIME_ZONE, locale: LOCALE });
-    for (const shot of listing.screenshots) {
+    // four pages at a time; each screen once
+    const queue = [...new Set(listing.screenshots.map((s) => s.screen))];
+    const take = async () => {
+      const screen = queue.shift();
+      if (!screen) return;
       const page = await ctx.newPage();
-      await page.goto(`http://127.0.0.1:${previewPort}/?entry=${encodeURIComponent(shot.screen)}`);
-      await page.waitForSelector(".ow-body *, .ow-ambient *", { timeout: 15_000 });
+      await page.goto(`http://127.0.0.1:${previewPort}/?entry=${encodeURIComponent(screen)}`);
+      await page.waitForSelector(".ow-body *, .ow-ambient *", { timeout: 30_000 });
       await page.waitForTimeout(2500); // every source answered (the event stream never goes idle)
       // every picture too, those below the fold included: a phone's screen may show more of the page
       await page.evaluate(() => Promise.all([...document.images].map((i) => ((i.loading = "eager"), i.decode().catch(() => {})))));
       await page.close();
-    }
+      await take();
+    };
+    await Promise.all(Array.from({ length: 4 }, take));
     await ctx.close();
   }
   // the app's logo as the phones get it from a server (`/api/apps`' `mark`): a PNG of the manifest's icon

@@ -133,7 +133,7 @@ export function FieldRow({ label, value, onChange, ...rest }: { label: string; v
   );
 }
 
-/** A page's top on the paint: back to where it came from (a detail page), the title (beside what it is
+/** A page's top on the wall: back to where it came from (a detail page), the title (beside what it is
  * about: a person, an app), a line under it, and the page's own action at the end. */
 export function NavBar({ back, art, title, sub, trailing }: { back?: { href: string; label: string }; art?: ReactNode; title: ReactNode; sub?: ReactNode; trailing?: ReactNode }) {
   return (

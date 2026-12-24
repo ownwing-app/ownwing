@@ -25,10 +25,14 @@ try {
   const problems = [];
   for (const theme of ["light", "dark"]) {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, colorScheme: theme, timezoneId: rec.timeZone, locale: rec.locale ?? LOCALE });
-    for (const shot of rec.shots.filter((s) => s.platform === "web")) {
+    await ctx.clock.setFixedTime(new Date(rec.now)); // one clock for every page of the context
+    // four pages at a time
+    const queue = rec.shots.filter((s) => s.platform === "web");
+    const take = async () => {
+      const shot = queue.shift();
+      if (!shot) return;
       const page = await ctx.newPage();
       page.on("pageerror", (e) => problems.push(`${shot.screen}: ${e.message}`));
-      await page.clock.setFixedTime(new Date(rec.now));
       await page.goto(`http://127.0.0.1:${port}/?entry=${encodeURIComponent(shot.screen)}`);
       await page.waitForSelector(".ow-body *, .ow-ambient *", { timeout: 15_000 });
       await page.waitForTimeout(1200); // counting numbers and charts settle
@@ -36,7 +40,9 @@ try {
       await page.screenshot({ path: out });
       console.log(out);
       await page.close();
-    }
+      await take();
+    };
+    await Promise.all(Array.from({ length: 4 }, take));
     await ctx.close();
   }
   await browser.close();

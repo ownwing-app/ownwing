@@ -44,7 +44,7 @@ struct UISecretField: View {
                 .privacySensitive()
                 Button { shown.toggle() } label: { Image(systemName: shown ? "eye.slash" : "eye") }
                     .buttonStyle(.borderless)
-                    .tint(.secondary)
+                    .tint(Brand.ink2)
                     .accessibilityLabel(shown ? t("ios.ui.hide_password", "Hide password") : t("ios.ui.show_password", "Show password"))
             }
         }
@@ -108,7 +108,7 @@ struct UISearchablePicker: View {
         NavigationLink {
             UIPickerList(label: label, block: block, ctx: ctx, value: $value, remember: { seen[$0.id] = $0.label })
         } label: {
-            LabeledContent(label) { Text(verbatim: shown).foregroundStyle(value.isNull ? .tertiary : .secondary).multilineTextAlignment(.trailing) }
+            LabeledContent(label) { Text(verbatim: shown).foregroundStyle(value.isNull ? Brand.ink3 : Brand.ink2).multilineTextAlignment(.trailing) }
         }
         .onChange(of: opts.items, initial: true) { _, items in for o in items { seen[o.id] = o.label } }
         .accessibilityElement(children: .combine)
@@ -146,8 +146,8 @@ struct UIPickerList: View {
                     HStack(spacing: 12) {
                         if let icon = o.icon { Image(systemName: UIStyle.symbol(icon)).frame(width: 24).foregroundStyle(ctx.accentText) }
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(verbatim: o.label).foregroundStyle(.primary)
-                            if let s = o.subtitle, !s.isEmpty { Text(verbatim: s).font(.subheadline).foregroundStyle(.secondary) }
+                            Text(verbatim: o.label).foregroundStyle(Brand.ink)
+                            if let s = o.subtitle, !s.isEmpty { Text(verbatim: s).font(.subheadline).foregroundStyle(Brand.ink2) }
                         }
                         Spacer()
                         if o.id == Expr.str(value), !value.isNull { Image(systemName: "checkmark").foregroundStyle(ctx.accentText).accessibilityLabel(t("ios.ui.selected", "Selected")) }
@@ -164,7 +164,7 @@ struct UIPickerList: View {
                 HStack { Spacer(); ProgressView(); Spacer() }.listRowBackground(Color.clear)
             }
             if !opts.loading && items.isEmpty {
-                Text(t("ios.ui.no_results", "No results")).foregroundStyle(.secondary).frame(maxWidth: .infinity).listRowBackground(Color.clear)
+                Text(t("ios.ui.no_results", "No results")).foregroundStyle(Brand.ink2).frame(maxWidth: .infinity).listRowBackground(Color.clear)
             }
         }
         .navigationTitle(label)
@@ -241,7 +241,7 @@ struct UITokensField: View {
                 .frame(minWidth: 120)
                 .overlay(alignment: .leading) {
                     // the mark ahead of the text keeps the field from being empty, so its placeholder is drawn by hand
-                    if chosen.isEmpty, typed.isEmpty, let p = ctx.text(block, "placeholder") { Text(verbatim: p).foregroundStyle(.tertiary).allowsHitTesting(false).accessibilityHidden(true) }
+                    if chosen.isEmpty, typed.isEmpty, let p = ctx.text(block, "placeholder") { Text(verbatim: p).foregroundStyle(Brand.edge).allowsHitTesting(false).accessibilityHidden(true) }
                 }
                 .disabled(chosen.count >= maxItems)
                 .accessibilityLabel(label)
@@ -254,8 +254,8 @@ struct UITokensField: View {
                             draft = Self.sentinel
                         } label: {
                             VStack(alignment: .leading, spacing: 0) {
-                                Text(verbatim: s.label).foregroundStyle(.primary)
-                                if s.label != s.value { Text(verbatim: s.value).font(.footnote).foregroundStyle(.secondary) }
+                                Text(verbatim: s.label).foregroundStyle(Brand.ink)
+                                if s.label != s.value { Text(verbatim: s.value).font(.footnote).foregroundStyle(Brand.ink2) }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 6).contentShape(Rectangle())
                         }
@@ -275,7 +275,7 @@ struct UITokensField: View {
                 .buttonStyle(.borderless)
                 .accessibilityLabel(t("ios.ui.remove_token", "Remove {item}", ["item": token]))
         }
-        .foregroundStyle(valid ? Color.primary : Palette.danger)
+        .foregroundStyle(valid ? Brand.ink : Palette.danger)
         .padding(.leading, 10).padding(.trailing, 6).padding(.vertical, 5)
         .background((valid ? Palette.card2 : Brand.dangerSoft), in: Capsule())
         .accessibilityElement(children: .combine)

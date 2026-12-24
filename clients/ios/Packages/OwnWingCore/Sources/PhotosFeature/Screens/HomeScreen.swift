@@ -3,7 +3,7 @@ import OwnWingCore
 import OwnWingUI
 import PhotosCore
 
-/// Photos' Home (apps/photos/web/src/pages/Home.tsx): the greeting on the paint, search, photos drifting by, then Recently, For you, Browse, People and Places you have been.
+/// Photos' Home (apps/photos/web/src/pages/Home.tsx): the greeting on the wall, search, photos drifting by, then Recently, For you, Browse, People and Places you have been.
 struct PhotosHomeScreen: View {
     @Environment(PhotosModel.self) private var model
     @Environment(\.photos) private var style

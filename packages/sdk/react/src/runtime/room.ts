@@ -125,7 +125,7 @@ export function shadesOf(hex: string): CSSProperties {
 /** Paint the page: the extension's colour and the named ones on the root. */
 export function paintRoom(color: string, root: HTMLElement = document.documentElement): void {
   for (const [k, v] of Object.entries({ ...pieceVars(), ...roomVars(color) })) root.style.setProperty(k, v);
-  // the browser's own bar takes the paint
+  // the browser's own bar takes the room's pale colour
   const r = roomOf(color);
   for (const [i, scheme] of (["light", "dark"] as const).entries()) {
     let meta = document.head.querySelector<HTMLMetaElement>(`meta[name="theme-color"][media*="${scheme}"]`);
@@ -136,6 +136,6 @@ export function paintRoom(color: string, root: HTMLElement = document.documentEl
       document.head.appendChild(meta);
     }
     const forced = root.dataset.theme;
-    meta.content = r.paint[forced === "dark" ? 1 : forced === "light" ? 0 : i]!;
+    meta.content = r.soft[forced === "dark" ? 1 : forced === "light" ? 0 : i]!;
   }
 }

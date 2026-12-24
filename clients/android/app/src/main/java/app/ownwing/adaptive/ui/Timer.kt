@@ -33,9 +33,11 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.repeatOnLifecycle
+import app.ownwing.ui.BrandFont
 import app.ownwing.adaptive.Durations
 import app.ownwing.adaptive.TimerMath
 import app.ownwing.adaptive.TimerSpec
@@ -86,7 +88,9 @@ fun TimerBlock(b: Block, ctx: Ctx) {
     val size = ctx.num(b, "size")?.takeIf { it.isFinite() }?.coerceIn(8.0, 400.0)
     val style = base.copy(
         color = ctx.textColor(b, "color", p, p.onSurface)!!,
-        fontWeight = Tokens.weight(ctx.p(b, "weight")) ?: base.fontWeight,
+        // digits at a size of their own are a big number: Gabarito, as on the web and the iPhone
+        fontFamily = if (size != null) BrandFont.display else base.fontFamily,
+        fontWeight = if (size != null) FontWeight.ExtraBold else Tokens.weight(ctx.p(b, "weight")) ?: base.fontWeight,
         fontFeatureSettings = "tnum",
         fontSize = if (size != null) (size / density.fontScale).sp else base.fontSize,
         lineHeight = if (size != null) (size * 1.15 / density.fontScale).sp else base.lineHeight,

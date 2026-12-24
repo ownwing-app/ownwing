@@ -1,7 +1,7 @@
 /* The room an extension's screens are drawn in, and every block (packages/contracts/ui/README.md). The values are
    tokens.css (generated) and the extension's own colour (runtime/room.ts, on the page's root); the measures are the core
    apps' (docs/brand/system/shell.css, kit.css). The page is painted in the extension's colour; its icon, search, title and
-   places stand on the paint, and the content lies on one sheet that runs to the bottom. */
+   places stand on the wall, and the content lies on one sheet that runs to the bottom. */
 :root {
   --side-open: 216px; --side-w: var(--side-open); --side-t: 240ms; --bar-h: 80px; --head-h: 76px;
   /* inside the sheet: 28, 16 on a phone */
@@ -46,11 +46,11 @@ kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; 
 [data-bg="accentSoft"] { --track: var(--surface); --backing: var(--accent-soft); }
 
 /* ---- the room ---- */
-.ow-root { height: 100dvh; display: flow-root; background: var(--accent); }
+.ow-root { height: 100dvh; display: flow-root; background: var(--accent-soft); }
 .ow-shell { height: 100%; display: grid; grid-template-columns: 0 minmax(0, 1fr); grid-template-rows: var(--bar-h) minmax(0, 1fr); padding-inline: 24px; }
 .ow-shell.has-side { grid-template-columns: var(--side-w) minmax(0, 1fr); column-gap: 24px; padding-inline-start: 20px; transition: grid-template-columns var(--side-t) var(--ease-out); }
-.ow-top, .ow-side, .ow-nav { color: var(--accent-ink); }
-:is(.ow-top, .ow-side, .ow-nav) :focus-visible { outline-color: var(--accent-ink); }
+.ow-top, .ow-side, .ow-nav { color: var(--ink); }
+:is(.ow-top, .ow-side, .ow-nav) :focus-visible { outline-color: var(--ink); }
 .ow-top { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; min-width: 0; padding-block: 16px 8px; }
 .ow-brand-bar { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex: none; min-width: 0; max-width: 100%; }
 .ow-brand-bar { padding-inline-start: 4px; }
@@ -64,7 +64,7 @@ kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; 
 .ow-top-gap { flex: 1; }
 .ow-search-slot { display: contents; }
 .ow-search { min-width: 0; display: flex; align-items: center; gap: 10px; width: clamp(220px, 28vw, 360px); height: 48px; padding: 0 18px; border-radius: var(--r-pill); background: var(--surface); color: var(--ink-3); cursor: text; }
-.ow-search:focus-within { outline: 3px solid var(--accent-ink); outline-offset: 2px; }
+.ow-search:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
 .ow-search input { flex: 1; min-width: 0; padding: 0; border: 0; outline: 0; background: none; color: var(--ink); font-size: 15px; text-overflow: ellipsis; }
 .ow-search input::-webkit-search-cancel-button { display: none; }
 .ow-search input::placeholder { color: var(--ink-3); opacity: 1; }
@@ -114,14 +114,14 @@ kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; 
 :root[data-sidebar="closed"] .ow-side:not([data-peek]) .ow-new { height: 48px; padding: 0; gap: 0; }
 :root[data-sidebar="closed"] .ow-side:not([data-peek]) .ow-new .ow-place-label { width: 0; }
 /* a peek while closed: the rail opens over the sheet on its own paint (app.tsx useSidebarPeek); the page doesn't move */
-.ow-side::before { content: ""; position: absolute; z-index: -1; inset: -12px -12px 0; border-radius: var(--r-sheet) var(--r-sheet) 0 0; background: var(--accent); box-shadow: var(--shadow-float); opacity: 0; transition: opacity var(--side-t) var(--ease-out); pointer-events: none; }
+.ow-side::before { content: ""; position: absolute; z-index: -1; inset: -12px -12px 0; border-radius: var(--r-sheet) var(--r-sheet) 0 0; background: var(--accent-soft); box-shadow: var(--shadow-float); opacity: 0; transition: opacity var(--side-t) var(--ease-out); pointer-events: none; }
 .ow-side[data-peek] { width: var(--side-open); }
 .ow-side[data-peek]::before { opacity: 1; }
 /* the Notifications page is open: none of the app's own places is */
 .ow-shell.is-notes .ow-side-nav .ow-slide-ind { opacity: 0 !important; }
 .ow-shell.is-notes .ow-side-nav button.is-on { background: none; color: inherit; }
 
-/* the page: its title on the paint, its content on the sheet */
+/* the page: its title on the wall, its content on the sheet */
 .ow-main { grid-column: 2; grid-row: 2; position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
 .ow-entry, .ow-screen { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .ow-entry[hidden] { display: none; }
@@ -148,8 +148,8 @@ kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; 
 .ow-body.is-wrapped > * { flex: 0 0 auto; }
 /* a page of colour (its content's background is the accent) has no sheet and says its name in the sidebar: the title is
    there to be heard */
-.ow-body:has(> [data-bg="accent"], > .ow-tabs > .ow-tabpanel > [data-bg="accent"]) { background: var(--accent); }
-.is-page:not(.is-pushed):has(> .ow-body > [data-bg="accent"], > .ow-body > .ow-tabs > .ow-tabpanel > [data-bg="accent"]) .ow-nav-title > * { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ow-body:has(> [data-bg="accentSoft"], > .ow-tabs > .ow-tabpanel > [data-bg="accentSoft"]) { background: var(--accent-soft); }
+.is-page:not(.is-pushed):has(> .ow-body > [data-bg="accentSoft"], > .ow-body > .ow-tabs > .ow-tabpanel > [data-bg="accentSoft"]) .ow-nav-title > * { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .ow-center { flex: 1; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 32px; text-align: center; color: var(--ink-2); }
 .ow-center-msg { margin: 0; max-width: 40ch; font: 800 20px/1.25 var(--display); color: var(--ink); text-wrap: balance; }
 .ow-entry > .ow-center { margin-top: var(--head-h); border-radius: var(--r-sheet) var(--r-sheet) 0 0; background: var(--surface); }
@@ -435,7 +435,7 @@ kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; 
 .ow-sheet :is(.ow-list-inner, .ow-form-inner, .ow-detail) { padding-top: 8px; }
 /* a sheet opened from inside a stack: its own list or form keeps the gutter */
 .ow-sheet-body > :is(.ow-list, .ow-form) :is(.ow-list-inner, .ow-form-inner) { padding: 8px var(--gutter) 40px; }
-.ow-fullscreen { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; background: var(--accent); }
+.ow-fullscreen { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; background: var(--accent-soft); }
 .ow-fullscreen[open] { display: flex; flex-direction: column; animation: ow-in 200ms; }
 .ow-fullscreen .ow-nav { padding: 20px 24px 16px; }
 .ow-fullscreen .ow-nav-title h1 { font-size: 40px; }
@@ -482,13 +482,13 @@ kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; 
 @media (max-width: 767px) {
   .ow-tablist, [dir="rtl"] .ow-tablist {
     position: fixed; z-index: 6; inset-inline: max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-right)); bottom: calc(14px + env(safe-area-inset-bottom));
-    flex-direction: row; justify-content: space-between; gap: 0; width: auto; height: 64px; padding: 6px; overflow: visible; border-radius: var(--r-pill); background: var(--bar); color: var(--on-bar); box-shadow: var(--shadow-float);
+    flex-direction: row; justify-content: space-between; gap: 0; width: auto; height: 64px; padding: 6px; overflow: visible; border-radius: var(--r-pill); background: var(--accent-soft); color: var(--ink); box-shadow: var(--shadow-float);
   }
   .ow-tablist .ow-slide-ind, .ow-tablist:not([data-slide-ready]) button.is-on { background: var(--piece); }
   .ow-tablist button { flex: 1 1 0; width: auto; min-width: 0; height: 52px; justify-content: center; gap: 7px; padding: 0; overflow: visible; font-size: 15px; }
   .ow-tablist button.is-on { flex: none; max-width: 56%; padding: 0 16px; color: #14183D; }
   .ow-tablist button:not(.is-on) .ow-place-label { display: none; }
-  .ow-tablist :focus-visible { outline-color: var(--gold); outline-offset: -3px; }
+  .ow-tablist :focus-visible { outline-color: var(--ink); outline-offset: -3px; }
   .ow-tablist .ow-count { position: absolute; inset-block-start: 4px; inset-inline-end: calc(50% - 24px); margin: 0; background: var(--piece); color: #14183D; }
   .ow-tablist button.is-on .ow-count { position: static; background: #14183D; color: #FFFFFF; }
   /* the page ends above it: the bar (64), its 14 margin and 8 more */

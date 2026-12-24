@@ -1,7 +1,7 @@
 // The room, the same in every OwnWing web app (Files' shell.tsx is the model): the page is painted in the
-// app's colour; along the top the app's icon and name, search and the bell; a sidebar on the paint that opens
+// app's colour; along the top the app's icon and name, search and the bell; a sidebar on the wall that opens
 // and closes (a rail of icons): the primary action, the places, the app's extras (the mini month and calendars,
-// or the smart lists and lists) and you at the foot; the title on the paint and one sheet under it. Phones get a
+// or the smart lists and lists) and you at the foot; the title on the wall and one sheet under it. Phones get a
 // slim header, a floating ink bar with the open tab as a drop of the app's colour, and a round primary button.
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import * as Dropdown from "@radix-ui/react-dropdown-menu";
@@ -419,7 +419,7 @@ function TabBar({ tabs }: { tabs: Place[] }) {
   );
 }
 
-/** A page's title on the paint: an optional line beside it, tools at the end. */
+/** A page's title on the wall: an optional line beside it, tools at the end. */
 export function PageHead({ title, sub, tools }: { title: string; sub?: ReactNode; tools?: ReactNode }) {
   return (
     <div className="page-head">

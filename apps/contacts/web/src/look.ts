@@ -27,7 +27,7 @@ const asMode = (t: unknown): Mode => (t === "light" || t === "dark" ? t : "syste
 
 let mode: Mode = asMode(read("ownwing-theme"));
 
-/** The browser's own bar takes the colour of the room's paint. */
+/** The browser's own bar takes the colour of the room. */
 export function paintBar() {
   const paint = getComputedStyle(document.documentElement).backgroundColor;
   document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((el) => {

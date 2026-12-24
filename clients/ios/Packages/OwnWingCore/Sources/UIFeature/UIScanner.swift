@@ -386,12 +386,12 @@ struct UIScannerBlock: View {
             if icon {
                 Image(systemName: UIIcons.symbol("barcode"))
                     .font(.system(size: 32, weight: .regular))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Brand.ink2)
                     .accessibilityHidden(true)
             }
             Text(verbatim: message)
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Brand.ink2)
                 .multilineTextAlignment(.center)
             button()
         }

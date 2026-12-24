@@ -9,7 +9,7 @@
 .ow :focus-visible{outline:3px solid var(--focus);outline-offset:3px}.ow ::selection{background:var(--gold);color:#14183D}
 .ow h1,.ow h2,.ow h3,.ow-num,.ow-name{font-family:var(--font-display);font-weight:800;letter-spacing:-.02em;text-wrap:balance}
 .ow-cap{font-size:13px;line-height:1.4;color:var(--ink-3)}.ow-sub{color:var(--ink-2)}.ow-grow{flex:1;min-width:0}.ow-cut{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ow-paint{position:absolute;inset:0;background:var(--a);pointer-events:none}.ow .ow-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ow-paint{position:absolute;inset:0;background:var(--as);pointer-events:none}.ow-paint.floor{background:var(--a)}.ow .ow-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
 /* buttons */
 .ow .ow-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:var(--radius-control);font:800 16px/1 var(--font-display);white-space:nowrap;transition:transform .12s,background-color .16s}
@@ -42,17 +42,17 @@
 .ow-card{border-radius:var(--radius-card);background:var(--ground);padding:16px}.ow .ow-group{font:800 15px/1.2 var(--font-display);color:var(--ink-2);margin:0 0 8px}
 .ow-avatar{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;flex:none;background:var(--as);color:var(--at);font:800 15px/1 var(--font-display)}.ow .ow-avatar.me{background:var(--ink);color:var(--on-ink)}
 
-/* the content sheet lies on the paint */
+/* the content sheet lies on the wall */
 .ow-sheet{position:relative;background:var(--surface);border-radius:var(--radius-sheet) var(--radius-sheet) 0 0}
 
-/* where you are: a drop of colour in the ink bar (iPhone), a pill (Android), an ink capsule (web) */
-.ow-bar{display:flex;align-items:center;height:64px;padding:6px;border-radius:99px;background:var(--bar);color:var(--on-bar);box-shadow:var(--shadow-float)}.ow .ow-bar>a{display:flex;align-items:center;justify-content:center;gap:7px;flex:1;height:52px;border-radius:99px;font:800 14px/1 var(--font-display)}.ow .ow-bar>a.on{background:var(--app-colour,#fff);color:#14183D;flex:none;padding:0 16px}
+/* where you are: a drop of colour in the pale bar (iPhone), a pill (Android), an ink capsule (web) */
+.ow-bar{display:flex;align-items:center;height:64px;padding:6px;border-radius:99px;background:var(--as);color:var(--ink);box-shadow:var(--shadow-float)}.ow .ow-bar>a{display:flex;align-items:center;justify-content:center;gap:7px;flex:1;height:52px;border-radius:99px;font:800 14px/1 var(--font-display)}.ow .ow-bar>a.on{background:var(--app-colour,#fff);color:#14183D;flex:none;padding:0 16px}
 .ow-nav{display:flex;height:80px;padding:12px 8px 0;background:var(--surface);border-top:1px solid var(--line)}.ow .ow-nav>a{flex:1;display:grid;justify-items:center;align-content:start;gap:4px;font-size:13px;color:var(--ink-2)}.ow-nav>a>span{display:grid;place-items:center;width:60px;height:32px;border-radius:99px}.ow .ow-nav>a.on{color:var(--ink);font-weight:700}.ow-nav>a.on>span{background:var(--a);color:var(--on)}
 .ow .ow-fab{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:64px;height:64px;border-radius:50%;background:var(--app-colour,var(--paint));color:var(--on-piece,#14183D);font:800 16px/1 var(--font-display);box-shadow:var(--shadow-float)}.ow[data-system=android] .ow-fab{min-width:60px;height:60px;border-radius:20px;padding:0 18px}
-.ow-side{display:grid;gap:2px;align-content:start;color:var(--on)}.ow .ow-side a{display:flex;align-items:center;gap:12px;height:44px;padding:0 16px;border-radius:99px;font:800 16px/1 var(--font-display)}.ow .ow-side a:hover{background:color-mix(in srgb,currentColor 10%,transparent)}.ow .ow-side a.on{background:var(--ink);color:var(--on-ink)}.ow-side a>small{margin-left:auto;font:600 14px/1 var(--text)}.ow-side h2{font-size:14px;letter-spacing:0;padding:16px 16px 6px}
+.ow-side{display:grid;gap:2px;align-content:start;color:var(--ink)}.ow .ow-side a{display:flex;align-items:center;gap:12px;height:44px;padding:0 16px;border-radius:99px;font:800 16px/1 var(--font-display)}.ow .ow-side a:hover{background:color-mix(in srgb,currentColor 10%,transparent)}.ow .ow-side a.on{background:var(--ink);color:var(--on-ink)}.ow-side a>small{margin-left:auto;font:600 14px/1 var(--text)}.ow-side h2{font-size:14px;letter-spacing:0;padding:16px 16px 6px}
 
 /* amounts: a row of pieces for steps you can count, a bar for the rest */
-.ow-steps path{fill:none;stroke:var(--on);stroke-width:3;stroke-linejoin:round}.ow-steps .in{fill:#fff}[data-theme=dark] .ow-steps .in{fill:var(--app-colour)}
+.ow-steps path{fill:var(--surface);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}.ow-steps .in{fill:var(--app-colour)}
 .ow-meter{position:relative;height:14px;border-radius:99px;background:var(--line);overflow:hidden}.ow-meter>i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--a)}
 .ow-menu{width:240px;padding:8px;border-radius:var(--radius-card);background:var(--surface);box-shadow:var(--shadow-float);border:1px solid var(--line)}.ow .ow-menu>*{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border-radius:12px}.ow .ow-menu>:hover,.ow .ow-menu>.on{background:var(--well)}.ow .ow-menu>.danger{color:var(--danger)}
 .ow-dialog{width:min(360px,100%);padding:24px;border-radius:var(--radius-sheet);background:var(--surface);box-shadow:var(--shadow-float);display:grid;gap:10px}.ow-dialog h2{font-size:24px;line-height:1.15}.ow-dialog>div{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}

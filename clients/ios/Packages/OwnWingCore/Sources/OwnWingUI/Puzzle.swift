@@ -52,7 +52,6 @@ public struct PuzzleSteps: View {
     var width: CGFloat
     var height: CGFloat
     @Environment(\.room) private var room
-    @Environment(\.colorScheme) private var scheme
 
     public init(done: Int, total: Int, width: CGFloat = 280, height: CGFloat = 34) { self.done = done; self.total = max(1, total); self.width = width; self.height = height }
 
@@ -62,8 +61,8 @@ public struct PuzzleSteps: View {
             // from the last to the first: each piece's knob lies over the next one
             ForEach((0..<total).reversed(), id: \.self) { i in
                 let shape = PuzzlePiece(.init(right: i < total - 1 ? 1 : 0, left: i > 0 ? -1 : 0), knob: knob, neck: knob * 0.6)
-                shape.fill(i < done ? (scheme == .dark ? room.piece : .white) : room.paint)
-                    .overlay(shape.stroke(room.on, style: StrokeStyle(lineWidth: 3, lineCap: .round, lineJoin: .round)))
+                shape.fill(i < done ? room.piece : Brand.surface)
+                    .overlay(shape.stroke(Brand.ink, style: StrokeStyle(lineWidth: 3, lineCap: .round, lineJoin: .round)))
                     .frame(width: w, height: height)
                     .offset(x: 3 + w * CGFloat(i))
             }

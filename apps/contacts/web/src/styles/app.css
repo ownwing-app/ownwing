@@ -2,7 +2,7 @@
    list and the open person side by side in the one sheet. Forms and the other pages are contacts.css. Logical
    properties throughout (right to left mirrors by itself). */
 
-/* ---------- the sidebar: address books and groups, on the paint ---------- */
+/* ---------- the sidebar: address books and groups, on the wall ---------- */
 .side-extras { display: grid; grid-template-columns: minmax(0, 1fr); transition: opacity var(--side-t) var(--ease-out), visibility var(--side-t); }
 :root[data-sidebar="closed"] .side:not([data-peek]) .side-extras { opacity: 0; visibility: hidden; }
 .ct-books, .ct-nav-group { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
@@ -20,7 +20,7 @@
 .ct-nav-shared { flex: none; }
 .ct-nav-count { font: 600 14px/1 var(--font); font-variant-numeric: tabular-nums; }
 .ct-nav-empty { padding: 4px 16px; font-size: 13px; color: inherit; }
-/* a book's colour, ringed so any colour reads on the paint */
+/* a book's colour, ringed so any colour reads on the wall */
 .ct-dot { flex: none; width: 16px; height: 16px; margin-inline: 2px; border-radius: 50%; background: var(--c); border: 2px solid var(--ink); }
 .ct-nav-row[data-active="true"] .ct-dot { border-color: var(--on-ink); }
 .ct-nav-more { flex: none; width: 32px; height: 32px; color: inherit; opacity: 0; }

@@ -116,7 +116,7 @@ struct UIEmbeddedList: View {
         VStack(alignment: .leading, spacing: 6) {
             if let h = c.text(b, "header") { SectionHead(h) }
             card(c.expand(b.children))
-            if let f = c.text(b, "footer") { Text(verbatim: f).font(.footnote).foregroundStyle(.secondary).padding(.horizontal, Self.inset) }
+            if let f = c.text(b, "footer") { Text(verbatim: f).font(.footnote).foregroundStyle(Brand.ink2).padding(.horizontal, Self.inset) }
         }
     }
 
@@ -228,8 +228,8 @@ struct UIRow: View {
             } else {
                 // as long as the words need, as on the web and Android: a cooking step cut short is no use
                 VStack(alignment: .leading, spacing: 2) {
-                    if let title { Text(verbatim: title).foregroundStyle(destructive ? Palette.danger : Color.primary) }
-                    if let subtitle, !subtitle.isEmpty { Text(verbatim: subtitle).font(.subheadline).foregroundStyle(.secondary) }
+                    if let title { Text(verbatim: title).foregroundStyle(destructive ? Palette.danger : Brand.ink) }
+                    if let subtitle, !subtitle.isEmpty { Text(verbatim: subtitle).font(.subheadline).foregroundStyle(Brand.ink2) }
                 }
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
@@ -238,13 +238,13 @@ struct UIRow: View {
             if let trailing = block.block("trailing") {
                 UIBlockView(node: UINode(id: "trailing", block: trailing, ctx: ctx))
             } else if let value, !value.isEmpty {
-                Text(verbatim: value).foregroundStyle(.secondary).lineLimit(1)
+                Text(verbatim: value).foregroundStyle(Brand.ink2).lineLimit(1)
             }
             if let badge, !badge.isEmpty {
                 Text(verbatim: badge).font(.caption.weight(.bold)).foregroundStyle(Brand.night).padding(.horizontal, 7).padding(.vertical, 2).background(Brand.gold, in: Capsule())
             }
             switch accessory {
-            case "chevron": Image(systemName: "chevron.forward").font(.system(size: 13, weight: .semibold)).foregroundStyle(.tertiary).accessibilityHidden(true)
+            case "chevron": Image(systemName: "chevron.forward").font(.system(size: 13, weight: .semibold)).foregroundStyle(Brand.edge).accessibilityHidden(true)
             case "check": Image(systemName: "checkmark").foregroundStyle(ctx.accentText).accessibilityHidden(true)
             case "info": Image(systemName: "info.circle").foregroundStyle(ctx.accentText).accessibilityHidden(true)
             default: EmptyView()
@@ -289,7 +289,7 @@ struct UIDetail: View {
                                 .frame(width: 72, height: 72).background((ctx.color(block["iconColor"]) ?? ctx.accent).room.soft, in: RoundedRectangle(cornerRadius: 22))
                         }
                         if let title { Text(verbatim: title).typeface(.title).multilineTextAlignment(.center) }
-                        if let subtitle, !subtitle.isEmpty { Text(verbatim: subtitle).font(.subheadline).foregroundStyle(.secondary) }
+                        if let subtitle, !subtitle.isEmpty { Text(verbatim: subtitle).font(.subheadline).foregroundStyle(Brand.ink2) }
                     }
                     .frame(maxWidth: .infinity)
                     .accessibilityElement(children: .combine)
@@ -365,7 +365,7 @@ struct UIButtonBlock: View {
                 }
                 .buttonStyle(.plain)
                 .fontWeight(style == "primary" ? .semibold : nil)
-                .foregroundStyle(style == "destructive" ? Palette.danger : (style == "plain" && !iconOnly ? Color.primary : ctx.accentText))
+                .foregroundStyle(style == "destructive" ? Palette.danger : (style == "plain" && !iconOnly ? Brand.ink : ctx.accentText))
             } else if let bg {
                 // a background replaces the style's fill: the button draws it, in the ink that reads on it
                 Button(role: style == "destructive" ? .destructive : nil) { ctx.fire(actions, owner: block.id ?? label) } label: {
@@ -447,11 +447,18 @@ struct UITabs: View {
         let selection = Binding<String>(
             get: { ids.contains(current) ? current : (ids.first ?? "") },
             set: { v in if let bind { ctx.screen.setState([(bind, .string(v))], animate: nil) } else { local = v } })
-        TabView(selection: selection) {
-            ForEach(Array(tabs.enumerated()), id: \.offset) { i, tab in
-                Tab(ctx.text(tab["label"]) ?? "", systemImage: UIStyle.symbol(ctx.text(tab["icon"]) ?? "circle"), value: ids[i]) {
+        // six places or more: the first four, and a fifth tab that shows the open one of the rest (the bar's More lists
+        // them). A TabView of six would put the last ones inside the system's own More list
+        let open = ids.firstIndex(of: selection.wrappedValue) ?? 0
+        let over = tabs.count > 5
+        let slot = Binding<Int>(get: { over ? min(open, 4) : open }, set: { i in if ids.indices.contains(i), !over || i < 4 { selection.wrappedValue = ids[i] } })
+        TabView(selection: slot) {
+            ForEach(0..<(over ? 5 : tabs.count), id: \.self) { s in
+                let i = over && s == 4 ? max(open, 4) : s
+                let tab = tabs[i]
+                Tab(ctx.text(tab["label"]) ?? "", systemImage: UIStyle.symbol(ctx.text(tab["icon"]) ?? "circle"), value: s) {
                     if let body = tab["body"].flatMap(UIBlock.init) {
-                        page(i, body).roomTab()
+                        page(i, body).id(i).roomTab()
                     }
                 }
             }
@@ -601,7 +608,7 @@ struct UIToolbarContent: ToolbarContent {
         items.compactMap(\.map).filter { ctx.eval($0["if"]).isNull || ctx.eval($0["if"]).truthy }
     }
 
-    /// on the paint (a screen's own bar); a sheet's bar is the system's
+    /// on the wall (a screen's own bar); a sheet's bar is the system's
     var painted = false
 
     var body: some ToolbarContent {

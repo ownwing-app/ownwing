@@ -6,16 +6,16 @@ are one screen: the same parts, order, words and behaviour. Change the three tog
 
 ## What it holds
 
-OwnWing's own room: the greeting on the blue paint (`--paint`, white on it), the rest on one sheet (`surface`, its top
+OwnWing's own room: the greeting on the pale blue wall (`--blue-soft`, ink on it), the rest on one sheet (`surface`, its top
 corners 28) that runs to the bottom and scrolls with the page.
 
-1. **The top row**, on the paint: the logo and "OwnWing" (the logo alone on phones), the bell, the avatar. No search
+1. **The top row**, on the wall: the logo and "OwnWing" (the logo alone on phones), the bell, the avatar. No search
    button, no sidebar, no tab bar.
 2. **The date** (`Monday, December 7`), then **the greeting** in the display face: one line on wide screens (`Good
    morning, Alice`, 72 at most), two on phones (`Good morning` / `Alice`, 44), smaller when a word needs it, never
    wrapped: the greeting of the hour (night before 5, morning before 12, afternoon before 18, evening after) and the
    first name. Read aloud as one sentence.
-3. **Search**: `Search your apps`, a white field on the paint, the page's own. From 2 characters (trimmed; 250 ms after
+3. **Search**: `Search your apps`, a white field on the wall, the page's own. From 2 characters (trimmed; 250 ms after
    the typing stops) the **results** take the place of everything on the sheet: OwnWing's `GET /api/search?q=&limit=5`
    (`packages/contracts/workspace/README.md` § Search), one group per app in the apps' order, headed by its logo and
    name; a row is a thumbnail or the logo, a title and a subtitle. `Searching…`, `No results for “{query}”`, a footer

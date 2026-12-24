@@ -170,7 +170,7 @@ fun NotificationMark(app: AppModel?, id: String, name: String, color: String?, s
 }
 
 /**
- * The bell: `Notifications` with the unread [count] as a badge (ink on the paint, `99+` above 99, none at 0); read aloud as
+ * The bell: `Notifications` with the unread [count] as a badge (ink on the wall, `99+` above 99, none at 0); read aloud as
  * `Notifications, {count} unread`.
  */
 @Composable

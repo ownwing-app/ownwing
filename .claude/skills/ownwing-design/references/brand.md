@@ -18,7 +18,7 @@ comments and rules are the measures. Reference screens: Files (content), OwnWing
 <nav class="tab-bar pill">…</nav>
 ```
 
-- `html` is the paint (`--accent`). The sheet is drawn by `.page-head::after`: a page only writes its head and
+- `html` is the wall (`--accent-soft`, `--ink` on it). The sheet is drawn by `.page-head::after`: a page only writes its head and
   its content. A page without a `.page-head` is wholly a sheet.
 - `.page.settings` centres everything but the head in 720.
 - What sits inside the sheet and needs a ground of its own uses `--ground` (`.panel` does) or `--well`; there are
@@ -28,7 +28,7 @@ comments and rules are the measures. Reference screens: Files (content), OwnWing
 
 ## 3. Colour
 
-[tokens.md](tokens.md). The app's colour comes in as `--accent` (the paint), `--accent-ink` (text on it),
+[tokens.md](tokens.md). The app's colour comes in as `--accent` (the paint: the main button, what is chosen), `--accent-ink` (text on it),
 `--accent-text` (it as text), `--accent-soft`, `--accent-wash`, `--accent-tick`; OwnWing's own pages have the blue
 there. `--piece` is the logo's bright colour in both themes, with ink on it.
 

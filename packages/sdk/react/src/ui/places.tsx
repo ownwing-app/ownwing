@@ -1,6 +1,6 @@
 // The shell's places (ownwing-design references/app-shell.md): the first page's `tabs` block is the app's places.
 // From 768 × 500 its list moves into the shell's sidebar (a portal into the sidebar's nav); below, it is the phone's
-// floating tab bar. Either way one indicator (an ink capsule on the paint, a drop of the app's colour in the phone's ink bar) slides to the open place.
+// floating tab bar. Either way one indicator (an ink capsule on the wall, a drop of the app's colour in the phone's ink bar) slides to the open place.
 import { createContext, useCallback, useEffect, useLayoutEffect, useRef } from "react";
 
 export interface PlacesHost {

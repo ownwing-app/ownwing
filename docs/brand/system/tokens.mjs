@@ -19,16 +19,16 @@ const color=[],add=(name,light,dark,usage)=>color.push({name,value:{light,dark},
 const use={ground:'Page background on Home, sign-in and quiet screens.',surface:'The content sheet, cards, menus and fields on `ground`.',well:'Hover, pressed rows, search fields and quiet fills on `surface`.',line:'Hairlines between rows. Decoration only, never the only edge of a control.',edge:'Borders of fields, checkboxes and quiet buttons. 3:1 on `surface` and `ground`.',ink:'Text, outlines and the capsule of the open place, on `ground`, `surface` and `well`.','ink-2':'Secondary text on `ground`, `surface` and `well`.','ink-3':'Captions, placeholders and dates on `ground`, `surface` and `well`.'};
 for(const k in L)add(k,L[k],D[k],use[k]);
 add('on-ink','#FFFFFF','#14183D','Text on `ink` fills.');
-add('bar','#14183D','#323B78','The floating bar on phones and in films.');add('on-bar','#FFFFFF','#FFFFFF','Icons and labels on `bar`.');
+add('bar','#14183D','#323B78','What floats for a moment over a page: a toast, a label.');add('on-bar','#FFFFFF','#FFFFFF','Icons and labels on `bar`.');
 add('blue','#3B6CFF','#3B6CFF','OwnWing blue: the logo tile, the roof, drawings. White on it only at 24 px and up.');
-add('paint','#3667F6','#2347D9','OwnWing’s own body of colour, and its main button.');add('on-paint','#FFFFFF','#FFFFFF','Text on `paint`, any size.');
-add('blue-text','#2347D9','#9DB7FF','Links and OwnWing’s small icons on `ground`, `surface`, `well` and `blue-soft`.');add('blue-soft','#DCE6FF','#24306B','Chips and selected rows in OwnWing’s own pages.');
+add('paint','#3667F6','#2347D9','OwnWing’s main button, and the floor of its quiet pages.');add('on-paint','#FFFFFF','#FFFFFF','Text on `paint`, any size.');
+add('blue-text','#2347D9','#9DB7FF','Links and OwnWing’s small icons on `ground`, `surface`, `well` and `blue-soft`.');add('blue-soft','#DCE6FF','#24306B','The wall of OwnWing’s own pages, chips and selected rows.');
 add('gold','#FFC83D','#FFC83D','Keys, light, doors, text selection. Ink on it.');add('gold-soft','#FFF1CC','#4A3D1C','The ground of a warning, with `ink` text.');
 add('dusk','#323B78','#323B78','The dark ground a bird can stand on.');add('rent-grey','#C8CDDC','#4A5075','Somebody else’s house. Website and films only.');
 add('danger','#B4233A','#FF9CA6','Destructive words, errors, on `surface`, `ground` and `danger-soft`.');add('danger-soft','#FFE3E6','#4B1B33','The ground of an error message.');
 add('success','#0B6E4F','#62D9AE','A finished state’s check and word, on `surface` and `ground`.');add('focus','#14183D','#FFC83D','The focus ring: solid, 3 px, 3 px away.');
 export const all={...APPS};
-const appTokens=(id,[c,n])=>{const a=app(c);add(`app-${id}`,c,c,`${n}’s logo. Never text.`);add(`app-${id}-paint`,...a.paint,`${n}’s body of colour and main button.`);add(`on-app-${id}-paint`,...a.on,`Text and icons on \`app-${id}-paint\`.`);add(`app-${id}-text`,...a.text,`${n}’s colour as text, links and thin icons on \`ground\`, \`surface\`, \`well\` and \`app-${id}-soft\`.`);add(`app-${id}-soft`,...a.soft,`Chips, selected rows and events in ${n}, with \`ink\` or \`app-${id}-text\`.`)};
+const appTokens=(id,[c,n])=>{const a=app(c);add(`app-${id}`,c,c,`${n}’s logo. Never text.`);add(`app-${id}-paint`,...a.paint,`${n}’s main button, what is chosen, and the floor of a quiet page.`);add(`on-app-${id}-paint`,...a.on,`Text and icons on \`app-${id}-paint\`.`);add(`app-${id}-text`,...a.text,`${n}’s colour as text, links and thin icons on \`ground\`, \`surface\`, \`well\` and \`app-${id}-soft\`.`);add(`app-${id}-soft`,...a.soft,`Chips, selected rows and events in ${n}, with \`ink\` or \`app-${id}-text\`.`)};
 for(const id in APPS)appTokens(id,APPS[id]);
 for(const id in RESERVED)add(`reserved-${id}`,RESERVED[id][0],RESERVED[id][0],`Kept for a new app (${RESERVED[id][1]}). Ink on it. See Adding to the system.`);
 
@@ -37,7 +37,7 @@ export const tokens={name:'OwnWing',version:1,color:{themes:[{id:'light',name:'D
 type:{families:{display:'"Gabarito", "Trebuchet MS", sans-serif',text:'"Geist", system-ui, sans-serif',ios:'-apple-system, "SF Pro Text", "Inter", system-ui, sans-serif',android:'"Google Sans Flex", "Google Sans", Roboto, system-ui, sans-serif',code:'ui-monospace, "SF Mono", Menlo, Consolas, monospace'},groups:[
 {name:'Display',family:'display',styles:[
  {name:'poster',fontSize:'120px',lineHeight:.92,letterSpacing:'-0.04em',fontWeight:800,sample:'Your agentic private cloud',usage:'Website headlines, films, covers.'},
- {name:'title-1',fontSize:'64px',lineHeight:.95,letterSpacing:'-0.04em',fontWeight:800,sample:'My Drive',usage:'An app’s title, on the paint, on the web.'},
+ {name:'title-1',fontSize:'64px',lineHeight:.95,letterSpacing:'-0.04em',fontWeight:800,sample:'My Drive',usage:'An app’s title, on the wall, on the web.'},
  {name:'title-2',fontSize:'40px',lineHeight:1,letterSpacing:'-0.03em',fontWeight:800,sample:'Library',usage:'The same title on phones, and big numbers.'},
  {name:'title-3',fontSize:'24px',lineHeight:1.15,letterSpacing:'-0.02em',fontWeight:800,sample:'November 2026',usage:'Section titles, dialogs.'},
  {name:'heading',fontSize:'18px',lineHeight:1.25,letterSpacing:'-0.01em',fontWeight:800,sample:'Packing for Lisbon',usage:'Card titles and app names.'},

@@ -4,12 +4,13 @@ import UIKit
 public extension View {
     /// What can be done with the page's own things (chosen files, a list's tools), in the place and the shape of the
     /// floating bar, which steps aside while it shows.
-    func inkBar<Tools: View>(_ shown: Bool = true, @ViewBuilder _ tools: () -> Tools) -> some View {
-        modifier(InkBar(shown: shown, tools: tools()))
+    func toolsBar<Tools: View>(_ shown: Bool = true, @ViewBuilder _ tools: () -> Tools) -> some View {
+        modifier(ToolsBar(shown: shown, tools: tools()))
     }
 }
 
-private struct InkBar<Tools: View>: ViewModifier {
+private struct ToolsBar<Tools: View>: ViewModifier {
+    @Environment(\.room) private var room
     let shown: Bool
     let tools: Tools
 
@@ -19,13 +20,13 @@ private struct InkBar<Tools: View>: ViewModifier {
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 if shown {
                     HStack(spacing: 0) { tools }
-                        .buttonStyle(InkBarButtonStyle())
+                        .buttonStyle(ToolsBarButtonStyle())
                         .menuIndicator(.hidden)
                         .labelStyle(.iconOnly)
-                        .tint(Brand.onBar)
+                        .tint(Brand.ink)
                         .padding(6)
                         .frame(maxWidth: 560, minHeight: Metrics.barHeight)
-                        .background(Brand.bar, in: Capsule())
+                        .background(room.soft, in: Capsule())
                         .floats()
                         .padding(.horizontal, 14)
                         .padding(.top, 8)
@@ -45,16 +46,16 @@ enum ScreenEdge {
     }
 }
 
-/// A tool on the ink: an icon (or a word) in white, 52 high, sharing the width.
-public struct InkBarButtonStyle: ButtonStyle {
+/// A tool in the bar: an icon (or a word) in ink, 52 high, sharing the width.
+public struct ToolsBarButtonStyle: ButtonStyle {
     @Environment(\.isEnabled) private var enabled
     public init() {}
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.system(size: 20, weight: .medium))
-            .foregroundStyle(Brand.onBar.opacity(enabled ? 1 : 0.4))
+            .foregroundStyle(Brand.ink.opacity(enabled ? 1 : 0.4))
             .frame(maxWidth: .infinity, minHeight: 52)
-            .background(.white.opacity(configuration.isPressed ? 0.14 : 0), in: Capsule())
+            .background(Brand.ink.opacity(configuration.isPressed ? 0.14 : 0), in: Capsule())
             .contentShape(Rectangle())
     }
 }

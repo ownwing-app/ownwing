@@ -120,7 +120,7 @@ const draw=()=>{
      .set('.arriving',{display:'none'},2.4).set('.perched',{opacity:1},2.4)
      .fromTo('#s-hero .door',{scaleX:1},{scaleX:.32,duration:.7,ease:'power3.inOut'},2.7).fromTo('#s-hero .win',{opacity:0,scale:.6},{opacity:1,scale:1,duration:LAND,stagger:.13,ease:land},2.85).add(()=>flown=true);
     }
-    G.fromTo('.hero .copy>*,.hero .row>*',{y:64},{y:0,duration:LAND,ease:land,stagger:.045,delay:1});
+    G.fromTo('.hero .copy>*',{y:64},{y:0,duration:LAND,ease:land,stagger:.045,delay:1});
 
     /* 2 */
     G.fromTo('.unroll',{y:-560},{y:0,ease:'none',scrollTrigger:scrub('.rent','top 70%','bottom 75%')});

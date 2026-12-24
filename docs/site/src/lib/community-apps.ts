@@ -114,11 +114,15 @@ export function markdown(src = "") {
   return out.join("");
 }
 
-/** Community apps' own room: the pale sky, where Tap's blue crest and belt can be seen */
-export const SKY = roomOf({ color: "#A9C4FF" });
+const colours = (a: Pick<CommunityApp, "color">) => roles(a.color && /^#[0-9a-f]{6}$/i.test(a.color) ? a.color : undefined);
 
-/** the room an app is shown in: its paint, what stands on it, as every OwnWing screen works them out from its colour */
+/** Community apps' own room: the pale sky, where Tap's blue crest and belt can be seen */
+const sky = colours({ color: "#A9C4FF" });
+export const SKY = { paint: sky.paint as [string, string], style: `--room:light-dark(${sky.paint.join(",")});--on-room:light-dark(${sky.on.join(",")})` };
+
+/** what a page or a card about an app stands on: the app's pale colour, with ink on it. Its logo and its painted screens are
+ *  in the full colour, and a colour never sits on itself (docs/brand/system/book/3-colour.md) */
 export function roomOf(a: Pick<CommunityApp, "color">) {
-  const r = roles(a.color && /^#[0-9a-f]{6}$/i.test(a.color) ? a.color : undefined);
-  return { paint: r.paint as [string, string], style: `--room:light-dark(${r.paint.join(",")});--on-room:light-dark(${r.on.join(",")});--piece:${r.piece}` };
+  const r = colours(a);
+  return { paint: r.soft as [string, string], style: `--room:light-dark(${r.soft.join(",")});--on-room:var(--ink);--piece:${r.piece}` };
 }

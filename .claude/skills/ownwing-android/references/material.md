@@ -7,7 +7,7 @@ paint, ink, words and birds. It has the same screens, words and features as the 
 (`tools/agent/decisions/0012-android-material-expressive.md`).
 
 **Never on Android:** trailing chevrons on rows, iOS segmented controls, centred iOS-style titles, sheets with a
-"Done" in the corner, Apple's greys. **Never in the brand:** a gradient, a wave on the paint, the OwnWing mark in a box, an app's
+"Done" in the corner, Apple's greys. **Never in the brand:** a gradient, a wave on the wall, the OwnWing mark in a box, an app's
 logo as a puzzle piece (only the house is a puzzle), a tint generated from a seed.
 
 ## Foundation (`app/src/main/java/app/ownwing/ui/`)
@@ -20,7 +20,7 @@ logo as a puzzle piece (only the house is a puzzle), a tint generated from a see
 | Shape | M3 Expressive's scale; the sheet's top corners 28 dp; buttons and chips fully round | `ui/Shapes.kt` |
 | Motion | `MotionScheme.expressive()` springs; pieces, sheets, birds, keys and words move, the paint never does; shape morph on press; predictive back; shared elements from a grid cell to its viewer. Reduced motion: things are simply there | |
 | Edge to edge | `enableEdgeToEdge()`, transparent bars; `SystemBarIcons` sets the icons from the paint under them; content pads with `WindowInsets` | `ui/Frame.kt`, `MainActivity.kt` |
-| Sizes | from 600 dp a `NavigationRail` standing on the paint, and list-detail panes where the iPhone has a list and a detail (Files, Notes, Contacts, Settings) | `OwnWingNavigationRail`, `RoomRow`, `RoomPane` |
+| Sizes | from 600 dp a `NavigationRail` standing on the wall, and list-detail panes where the iPhone has a list and a detail (Files, Notes, Contacts, Settings) | `OwnWingNavigationRail`, `RoomRow`, `RoomPane` |
 
 No hex in a screen: a Material role, or `MaterialTheme.room`. `primary` is the room's colour **as words** (4.5:1 on every
 ground); a fill of the app's colour is `room.paint` or `room.piece`.
@@ -42,7 +42,7 @@ puts the whole frame on `ground`, and the paint is then only the floor its bird 
 
 | Need | Use | Not |
 |---|---|---|
-| A root screen's title | `RootTopBar` on the paint (above) | a title over a grey page |
+| A root screen's title | `RootTopBar` on the wall (above) | a title over a grey page |
 | A pushed screen | `PushedTopBar` / `TitledTopBar` | centred titles |
 | Search | `OwnWingSearchBar`: a 56 dp pill on `well` at the top of the sheet, expanding to its results | an outlined text box |
 | Groups of rows | **segmented lists**: `OwnWingGroup { OwnWingRow(…) }`, each row a tile on `ground`, 2 dp apart, the group's outer corners 20 dp, inner 4 dp; a `SectionHeader` in ink above | cards with hairlines |
@@ -52,7 +52,7 @@ puts the whole frame on `ground`, and the paint is then only the floor its bird 
 | Switching views (Day/Week/Month, Grid/List) | `OwnWingSegmented`, a connected button group: the chosen one takes the room's paint | iOS segmented control |
 | Actions on a selection, an editor's tools, a viewer's tools | `HorizontalFloatingToolbar` in ink (`roomToolbarColors`), at the bottom, above the navigation bar | a bottom sheet of icons |
 | Tags, filters | `FilterChip` (ours, `ui/Controls.kt`: chosen = the room's paint, no check), `AssistChip`, `InputChip` | coloured text pills |
-| Navigation between a module's places | `OwnWingNavigationBar` (3–5 places, the chosen one on a pill of paint); from 600 dp `OwnWingNavigationRail` on the paint | tab bars with tinted icons only |
+| Navigation between a module's places | `OwnWingNavigationBar` (3–5 places, the chosen one on a pill of paint); from 600 dp `OwnWingNavigationRail` on the wall | tab bars with tinted icons only |
 | Loading | `LoadingState` (`LoadingIndicator`), `OwnWingRefresh`; a known amount is a `Meter`, a small count (up to `MaxSteps`) `PuzzleSteps`: joined pieces filling in | a wavy line, a spinner over a grey box |
 | Choosing among few | `ModalBottomSheet` with a drag handle, a title and rows; a dialog (`AlertDialog`, `BasicAlertDialog`) only to confirm something destructive, with its icon | iOS action sheets |
 | A date or time | `DatePickerDialog`, `DateRangePicker`, `TimePicker` (dial or input) | wheels |
@@ -89,7 +89,7 @@ inside cards. Touch targets 48 dp.
 
 ## Each place (the iPhone's screens, the Pixel's idiom)
 
-- **Hub** (Home, the same screen as the web's and the iPhone's: `.claude/skills/ownwing-design/references/home.md`): on the paint
+- **Hub** (Home, the same screen as the web's and the iPhone's: `.claude/skills/ownwing-design/references/home.md`): on the wall
   OwnWing's mark, the bell and the person, the date, the greeting on two lines, the search field with Owen on it; on the sheet the
   app library (`app/HubLibrary.kt`: logos of 64, names, unread badges, a tonal `Add an app`), then Today (what's next on its app's
   colour, the rest as a segmented list). Results replace the sheet.

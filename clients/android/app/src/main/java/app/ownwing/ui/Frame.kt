@@ -38,7 +38,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
@@ -46,14 +45,14 @@ import androidx.core.view.WindowCompat
 import java.util.WeakHashMap
 
 /*
- * The frame every screen has: the room painted edge to edge behind the status bar and the top row, the content on a plain
+ * The frame every screen has: the room's pale colour edge to edge behind the status bar and the top row, the content on a plain
  * sheet that runs to the bottom. A quiet moment inside it (nothing here, locked) puts the whole frame on the ground.
  */
 
-/** The sheet's corners on the paint. */
+/** The sheet's corners on the wall. */
 val SheetShape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
 
-/** One frame's state: [quiet] while an [EmptyState] fills it, and then the paint is only the floor its bird stands on. */
+/** One frame's state: [quiet] while an [EmptyState] fills it, and then the room is only the floor its bird stands on. */
 @Stable
 class RoomFrame {
     internal var moments by mutableIntStateOf(0)
@@ -63,28 +62,28 @@ class RoomFrame {
 /** The frame around this, null outside one (a pane, a bottom sheet). */
 val LocalRoomFrame = compositionLocalOf<RoomFrame?> { null }
 
-/** True on the paint of a frame (its top row, its rail), false on the sheet, in a pane and in a bottom sheet. */
-internal val LocalOnPaint = compositionLocalOf { false }
+/** True on the wall of a frame (its top row, its rail), false on the sheet, in a pane and in a bottom sheet. */
+internal val LocalOnWall = compositionLocalOf { false }
 
-/** True inside a [RoomPane]: a screen shown there lies on the pane's sheet and paints no frame of its own. */
+/** True inside a [RoomPane]: a screen shown there lies on the pane's sheet and draws no frame of its own. */
 private val LocalInPane = compositionLocalOf { false }
 
-/** What a bar here lies on and what is written on it: the paint, the ground of a quiet moment, or the sheet. */
+/** What a bar here lies on and what is written on it: the wall, the ground of a quiet moment, or the sheet. */
 internal val barGround: Color
-    @Composable get() = if (!LocalOnPaint.current) MaterialTheme.colorScheme.surface else if (LocalRoomFrame.current?.quiet == true) MaterialTheme.room.ground else MaterialTheme.room.paint
+    @Composable get() = if (!LocalOnWall.current) MaterialTheme.colorScheme.surface else if (LocalRoomFrame.current?.quiet == true) MaterialTheme.room.ground else MaterialTheme.room.wall
 internal val onBarGround: Color
-    @Composable get() = if (!LocalOnPaint.current) MaterialTheme.colorScheme.onSurface else if (LocalRoomFrame.current?.quiet == true) MaterialTheme.room.ink else MaterialTheme.room.onPaint
+    @Composable get() = if (LocalOnWall.current) MaterialTheme.room.ink else MaterialTheme.colorScheme.onSurface
 
-/** [barGround] behind a frame, read while drawing: a moment that fills the page takes the paint away in the same frame. */
+/** [barGround] behind a frame, read while drawing: a moment that fills the page takes the wall away in the same frame. */
 @Composable
 private fun Modifier.frameGround(): Modifier {
     val frame = LocalRoomFrame.current
     val room = MaterialTheme.room
-    if (!LocalOnPaint.current || frame == null) return background(barGround)
-    return drawBehind { drawRect(if (frame.quiet) room.ground else room.paint) }
+    if (!LocalOnWall.current || frame == null) return background(barGround)
+    return drawBehind { drawRect(if (frame.quiet) room.ground else room.wall) }
 }
 
-/** A `Scaffold` whose top bar lies on the paint and whose content is the sheet; [content] gets the padding of what is left (the bottom bar, the sides). */
+/** A `Scaffold` whose top bar lies on the wall and whose content is the sheet; [content] gets the padding of what is left (the bottom bar, the sides). */
 @Composable
 fun RoomScaffold(
     modifier: Modifier = Modifier,
@@ -112,7 +111,7 @@ fun RoomScaffold(
     }
 }
 
-/** The same frame as a column, for a screen inside a module that has its own `Scaffold`: [topBar] on the paint, then the sheet. */
+/** The same frame as a column, for a screen inside a module that has its own `Scaffold`: [topBar] on the wall, then the sheet. */
 @Composable
 fun RoomPage(topBar: @Composable () -> Unit, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Framed {
@@ -123,7 +122,7 @@ fun RoomPage(topBar: @Composable () -> Unit, modifier: Modifier = Modifier, cont
     }
 }
 
-/** From 600 dp a rail or two panes side by side stand on one painted ground; the screens in it share its frame. */
+/** From 600 dp a rail or two panes side by side stand on one wall; the screens in it share its frame. */
 @Composable
 fun RoomRow(modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
     Framed { Row(modifier.fillMaxSize().frameGround(), content = content) }
@@ -133,8 +132,8 @@ fun RoomRow(modifier: Modifier = Modifier, content: @Composable RowScope.() -> U
 private fun Framed(content: @Composable () -> Unit) {
     if (LocalInPane.current) return content()
     val frame = LocalRoomFrame.current ?: remember { RoomFrame() }
-    CompositionLocalProvider(LocalRoomFrame provides frame, LocalOnPaint provides true) {
-        SystemBarIcons(darkStatus = onBarGround.luminance() < 0.5f, darkNavigation = !MaterialTheme.colorScheme.isDark)
+    CompositionLocalProvider(LocalRoomFrame provides frame, LocalOnWall provides true) {
+        SystemBarIcons(!MaterialTheme.colorScheme.isDark)
         content()
     }
 }
@@ -144,7 +143,7 @@ private fun Framed(content: @Composable () -> Unit) {
 fun RoomSheet(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
     val frame = LocalRoomFrame.current
     val sheet = MaterialTheme.colorScheme.surface
-    CompositionLocalProvider(LocalOnPaint provides false) {
+    CompositionLocalProvider(LocalOnWall provides false) {
         Box(modifier.fillMaxHeight().clip(SheetShape).drawBehind { if (frame?.quiet != true) drawRect(sheet) }, content = content)
     }
 }
@@ -152,7 +151,7 @@ fun RoomSheet(modifier: Modifier = Modifier, content: @Composable BoxScope.() ->
 /** The second pane of a [RoomRow]: a sheet of its own under the status bar, with no frame around what it shows. */
 @Composable
 fun RoomPane(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
-    CompositionLocalProvider(LocalRoomFrame provides null, LocalOnPaint provides false, LocalInPane provides true) {
+    CompositionLocalProvider(LocalRoomFrame provides null, LocalOnWall provides false, LocalInPane provides true) {
         Box(modifier.fillMaxHeight().windowInsetsPadding(WindowInsets.statusBars).padding(top = 12.dp).clip(SheetShape).background(MaterialTheme.colorScheme.surface), content = content)
     }
 }

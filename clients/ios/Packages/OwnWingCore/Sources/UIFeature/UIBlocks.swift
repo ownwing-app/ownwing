@@ -133,7 +133,7 @@ struct UIBlockView: View {
 struct UIPlaceholder: View {
     var body: some View {
         VStack(spacing: 6) {
-            Text(t("ios.ui.needs_newer", "This needs a newer version of the app")).font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
+            Text(t("ios.ui.needs_newer", "This needs a newer version of the app")).font(.subheadline).foregroundStyle(Brand.ink2).multilineTextAlignment(.center)
             Link(t("ios.ui.update", "Update"), destination: URL(string: "https://apps.apple.com/app/id0")!).font(.subheadline.weight(.semibold))
         }
         .padding(16)
@@ -667,7 +667,7 @@ struct UIText: View {
         let figure = block["lines"] == nil && s.count <= 12 && s.contains(where: \.isNumber) && !s.contains(where: \.isWhitespace)
         let lines = figure ? 1 : ctx.int(block, "lines")
         let trunc = ctx.text(block, "truncate") ?? "end"
-        let weight = UIStyle.weight(ctx.text(block, "weight"))
+        let weight = UIStyle.isDisplay(ctx.text(block, "style")) ? nil : UIStyle.weight(ctx.text(block, "weight"))
         let count = block["count"] != nil ? ctx.prop(block, "count") : .null
         let counting = count["value"].number != nil
         let styled: (String) -> Text = { str in
@@ -773,7 +773,7 @@ struct UIImageBlock: View {
         // same address: the session's headers; another host: none (the token never leaves)
         let same = url.flatMap { u in origin.map { $0.host == u.host } } ?? false
         RemoteImage(url, headers: same ? headers : [:], maxPixel: 1200, contentMode: fit ? .fit : .fill, placeholder: Palette.card2)
-            .overlay { if url == nil, let p = ctx.text(block, "placeholder") { Image(systemName: UIStyle.symbol(p)).foregroundStyle(.secondary) } }
+            .overlay { if url == nil, let p = ctx.text(block, "placeholder") { Image(systemName: UIStyle.symbol(p)).foregroundStyle(Brand.ink2) } }
             .accessibilityLabel(ctx.text(block, "alt") ?? "")
             .accessibilityHidden(decorative)
             .accessibilityAddTraits(.isImage)

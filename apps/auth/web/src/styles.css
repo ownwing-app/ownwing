@@ -97,7 +97,7 @@
 
 /* ---------- Home ---------- */
 :root:has(.home, .door) { background: var(--ground); scrollbar-gutter: auto; scrollbar-color: var(--edge) transparent; }
-.home { --x: 48px; --w: 1180px; min-height: 100dvh; display: grid; grid-template-rows: auto auto 1fr; color: var(--on-paint); background: var(--paint); }
+.home { --x: 48px; --w: 1180px; min-height: 100dvh; display: grid; grid-template-rows: auto auto 1fr; color: var(--ink); background: var(--accent-soft); }
 .home-top { display: flex; align-items: center; gap: 12px; min-height: 88px; padding: 0 30px 0 28px; }
 /* the words and the field at the start, Owen standing on the sheet's edge at the end */
 .home-head { position: relative; display: grid; align-content: end; gap: 14px; width: min(100%, var(--w) + 2 * var(--x)); margin-inline: auto; padding: 12px var(--x) 44px; }

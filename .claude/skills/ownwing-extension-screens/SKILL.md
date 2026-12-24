@@ -81,7 +81,7 @@ week planner built only from primitives, a diet and gym app: `fitness-*.json`, a
 ## Rules that save a round trip
 
 - **The frame is the renderer's.** On the web your screens sit in OwnWing's app shell, the same as OwnWing's and
-  Files', painted in your colour (`launcher.color`; `ownwing-design` `references/app-shell.md`): your logo and name and the sidebar toggle on the paint,
+  Files', its wall your pale colour (`launcher.color`; `ownwing-design` `references/app-shell.md`): your logo and name and the sidebar toggle on the wall,
   your first screen's `tabs` as the sidebar's places (a place with id `settings` also opens from the avatar menu),
   you at the sidebar's foot, your content on the sheet, the phone's header and floating bar. Don't draw a frame, a title bar or a menu of
   your own; name each place's page with the document's `title` (it can follow the open tab). Don't draw a
@@ -89,7 +89,7 @@ week planner built only from primitives, a diet and gym app: `fitness-*.json`, a
   relay (`docs/extensions.md` § Notifications).
 - **The phone's shell below 768 wide** (the layout follows the width only, as OwnWing and Files do): a
   header with your logo, a round 44 search button when the screen has `search`, the bell and the avatar;
-  the places in the floating ink bar (the first four and **More**, a sheet of the rest, when there are more than
+  the places in the floating bar (the first four and **More**, a sheet of the rest, when there are more than
   four); the page ends above the tab bar and the accessory. Every target is 44 at least.
 - **OwnWing's type and parts on the web**: body 15 / 1.5 in Geist, page titles in Gabarito 40 / 800 (32 on phones; set
   `largeTitle` for a place's page), the segmented control 40 tall with a 4 inset, toasts in ink at the

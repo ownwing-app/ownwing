@@ -83,7 +83,7 @@ internal fun roomBarColors(): TopAppBarColors {
 }
 
 /**
- * A root screen's bar: the room's logo and the tools in the top row, the large [title] on the paint (40 sp) with an optional
+ * A root screen's bar: the room's logo and the tools in the top row, the large [title] on the wall (40 sp) with an optional
  * [subtitle] ("Friday, December 4"), collapsing beside the logo on scroll. [navigationIcon] stands before the logo.
  * [below] is a line of the paint under the title that goes away with it. Put the avatar ([ModuleAccountMenu]) last in [actions].
  */
@@ -120,7 +120,7 @@ fun RootTopBar(
 fun BarButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, strong: Boolean = false) {
     val on = onBarGround
     val room = MaterialTheme.room
-    val (fill, inFill) = if (LocalOnPaint.current) room.ink to room.onInk else room.paint to room.onPaint
+    val (fill, inFill) = if (LocalOnWall.current) room.ink to room.onInk else room.paint to room.onPaint
     if (strong) Button(
         onClick, modifier.padding(end = 8.dp), enabled,
         colors = ButtonDefaults.buttonColors(fill, inFill, fill.copy(alpha = 0.4f), inFill),
@@ -133,7 +133,7 @@ fun BarButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, 
 fun PickedTopBar(text: String, close: String, onClose: () -> Unit, actions: @Composable RowScope.() -> Unit = {}) =
     TitledTopBar(text, null, null, { IconButton(onClose) { Icon(Sym.Close, close) } }, actions)
 
-/** A pushed screen's bar on the paint: the back arrow (none when [onBack] is null) and a start-aligned [title]. */
+/** A pushed screen's bar on the wall: the back arrow (none when [onBack] is null) and a start-aligned [title]. */
 @Composable
 fun PushedTopBar(title: String, onBack: (() -> Unit)?, scrollBehavior: TopAppBarScrollBehavior? = null, actions: @Composable RowScope.() -> Unit = {}) {
     TitledTopBar(title, null, scrollBehavior, { if (onBack != null) IconButton(onBack) { Icon(Sym.ArrowBack, t("android.bars.back", "Back")) } }, actions)
@@ -200,7 +200,7 @@ fun rememberFabExpanded(state: LazyListState): Boolean {
 /** The floating button's corners. */
 private val FabShape = RoundedCornerShape(20.dp)
 
-/** True at the head of a rail, where a create button stands on the paint itself. */
+/** True at the head of a rail, where a create button stands on the wall itself. */
 private val LocalInRail = compositionLocalOf { false }
 
 /** The create button's two colours: the room's bright one, or ink where that would be paint on paint (a rail, a moment's floor). */
@@ -271,19 +271,19 @@ fun RowScope.OwnWingNavigationItem(selected: Boolean, onClick: () -> Unit, icon:
     )
 }
 
-/** The places from 600 dp: the rail stands on the paint. */
+/** The places from 600 dp: the rail stands on the wall. */
 @Composable
 fun OwnWingNavigationRail(modifier: Modifier = Modifier, header: @Composable (ColumnScope.() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
     NavigationRail(modifier, containerColor = Color.Transparent, contentColor = onBarGround, header = header?.let { h -> { CompositionLocalProvider(LocalInRail provides true) { h() } } }, content = content)
 }
 
-/** A place in the rail: the open one an ink capsule on the paint. */
+/** A place in the rail: the open one an ink capsule on the wall. */
 @Composable
 fun OwnWingRailItem(selected: Boolean, onClick: () -> Unit, icon: @Composable () -> Unit, modifier: Modifier = Modifier, label: @Composable (() -> Unit)? = null) {
     val room = MaterialTheme.room
     val on = onBarGround
     // inside a sheet the open place is the paint, as in the bottom bar
-    val (pill, inPill) = if (LocalOnPaint.current) room.ink to room.onInk else room.paint to room.onPaint
+    val (pill, inPill) = if (LocalOnWall.current) room.ink to room.onInk else room.paint to room.onPaint
     NavigationRailItem(
         selected, onClick, icon, modifier, label = label?.let { l -> { PlaceName(selected, l) } },
         colors = NavigationRailItemDefaults.colors(

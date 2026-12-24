@@ -91,7 +91,7 @@ sealed interface SettingsPage {
 @Composable
 fun SettingsScreen(app: AppModel, nav: Nav, page: SettingsPage) {
     LaunchedEffect(Unit) { app.refreshAccount() }
-    BoxWithConstraints(Modifier.fillMaxSize().background(MaterialTheme.room.paint)) {
+    BoxWithConstraints(Modifier.fillMaxSize().background(MaterialTheme.room.wall)) {
         if (maxWidth < 600.dp) {
             SettingsPane(app, nav, page, onBack = nav.pop)
         } else {

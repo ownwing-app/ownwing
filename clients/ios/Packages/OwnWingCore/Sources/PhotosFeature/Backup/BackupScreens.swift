@@ -673,13 +673,13 @@ struct BackupAvatarRing: View {
         let busy = backup.settings.enabled && backup.counts.pending > 0
         ZStack {
             if busy {
-                Ring(backup.counts.fraction, tint: style.room.on, lineWidth: 2.5)
+                Ring(backup.counts.fraction, tint: style.room.text, lineWidth: 2.5)
                     .frame(width: 44, height: 44)
             }
         }
         .overlay(alignment: .topTrailing) {
             if backup.settings.enabled && !backup.issues.isEmpty {
-                Circle().fill(Palette.danger).frame(width: 9, height: 9).overlay(Circle().stroke(style.room.paint, lineWidth: 1.5)).offset(x: 2, y: -2)
+                Circle().fill(Palette.danger).frame(width: 9, height: 9).overlay(Circle().stroke(style.room.soft, lineWidth: 1.5)).offset(x: 2, y: -2)
             }
         }
         .allowsHitTesting(false)

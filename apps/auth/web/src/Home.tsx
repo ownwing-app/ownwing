@@ -1,5 +1,5 @@
 // Home: OwnWing's start page, the same screen as the iPhone's and Android's hub
-// (.claude/skills/ownwing-design/references/home.md): the greeting and one search across the apps on the paint,
+// (.claude/skills/ownwing-design/references/home.md): the greeting and one search across the apps on the wall,
 // then on the sheet the app library (every app as its logo) and Today. Search and Today come from OwnWing
 // (`/api/search`, `/api/hub`), the same answers the phones draw. It has no sidebar: the library is the way to everything.
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";

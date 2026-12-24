@@ -59,14 +59,15 @@ struct SelectionBar: View {
         }
     }
 
-    /// The floating bar, in ink, in the place of the app's.
+    /// The floating bar, in the place of the app's and in its colour.
     private struct BarPlacement: ViewModifier {
+        @Environment(\.room) private var room
         func body(content: Content) -> some View {
             content
                 .buttonStyle(.plain)
-                .foregroundStyle(Brand.onBar)
+                .foregroundStyle(Brand.ink)
                 .padding(.horizontal, 12).padding(.vertical, 12)
-                .background(Brand.bar, in: RoundedRectangle(cornerRadius: Metrics.sheetRadius))
+                .background(room.soft, in: RoundedRectangle(cornerRadius: Metrics.sheetRadius))
                 .floats()
                 .padding(.horizontal, 14)
         }

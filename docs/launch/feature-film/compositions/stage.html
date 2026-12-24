@@ -1,0 +1,15 @@
+<template>
+  <div data-composition-id="stage" data-width="1920" data-height="1080">
+    <div class="stage" data-layout-allow-overflow></div>
+    <script>
+      // one shape, drawn whole for any second: assets/js/film.js
+      (() => {
+        const draw = OneThing(document.querySelector('[data-composition-id="stage"] .stage') ?? document.querySelector(".stage"));
+        const clock = { t: 0 }, tl = gsap.timeline({ paused: true });
+        tl.fromTo(clock, { t: 0 }, { t: 55.6, duration: 55.6, ease: "none", onUpdate: () => draw(clock.t) }, 0);
+        draw(0);
+        (window.__timelines = window.__timelines || {})["stage"] = tl;
+      })();
+    </script>
+  </div>
+</template>

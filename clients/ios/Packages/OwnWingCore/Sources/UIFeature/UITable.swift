@@ -199,7 +199,7 @@ struct UITableBlock: View {
                     let entries = cols.enumerated().filter { !f.cells[$0.offset].isEmpty }
                     ForEach(Array(entries.enumerated()), id: \.offset) { n, e in
                         HStack {
-                            Text(verbatim: e.element.title).foregroundStyle(.secondary)
+                            Text(verbatim: e.element.title).foregroundStyle(Brand.ink2)
                             Spacer()
                             Text(verbatim: f.cells[e.offset]).font(.body.weight(.semibold)).monospacedDigit()
                         }
@@ -217,7 +217,7 @@ struct UITableBlock: View {
         let hasOwnTap = !template.actions("onTap").isEmpty
         let items = block["rowActions"]?.list ?? []
         HStack(spacing: 10) {
-            if mode == "multi" { Image(systemName: selected ? "checkmark.circle.fill" : "circle").foregroundStyle(selected ? ctx.accentText : Color.secondary).imageScale(.large) }
+            if mode == "multi" { Image(systemName: selected ? "checkmark.circle.fill" : "circle").foregroundStyle(selected ? ctx.accentText : Brand.ink2).imageScale(.large) }
             UIBlockView(node: UINode(id: "row-\(r.id)", block: template, ctx: c)).environment(\.uiInList, false)
             if mode == "single", selected { Image(systemName: "checkmark").foregroundStyle(ctx.accentText) }
         }
@@ -369,8 +369,8 @@ struct UITableBlock: View {
         private func headerLabel(_ c: Col, _ arrow: String?, _ font: Font) -> some View {
             HStack(spacing: 4) {
                 if c.align == "end" { Spacer(minLength: 0) }
-                Text(verbatim: c.title).font(font.weight(.semibold)).lineLimit(1).foregroundStyle(.secondary)
-                if let arrow { Image(systemName: arrow).font(.caption2.weight(.bold)).foregroundStyle(.secondary) }
+                Text(verbatim: c.title).font(font.weight(.semibold)).lineLimit(1).foregroundStyle(Brand.ink2)
+                if let arrow { Image(systemName: arrow).font(.caption2.weight(.bold)).foregroundStyle(Brand.ink2) }
                 if c.align != "end" && c.align != "center" || c.align == "center" { Spacer(minLength: 0) }
             }
             .padding(.horizontal, 12).padding(.trailing, 12)
@@ -390,14 +390,14 @@ struct UITableBlock: View {
                         pinned(bg) {
                             if leading > 0 {
                                 Image(systemName: owner.mode == "single" ? (selected ? "checkmark.circle.fill" : "circle") : (selected ? "checkmark.circle.fill" : "circle"))
-                                    .foregroundStyle(selected ? ctx.accentText : Color.secondary).frame(width: leading, height: height)
+                                    .foregroundStyle(selected ? ctx.accentText : Brand.ink2).frame(width: leading, height: height)
                             }
                             cell
                         }
                     } else { cell }
                 }
                 if trailing > 0 {
-                    Menu { UIMenuItems(items: items, ctx: c) } label: { Image(systemName: "ellipsis").foregroundStyle(.secondary).frame(width: trailing, height: height).contentShape(Rectangle()) }
+                    Menu { UIMenuItems(items: items, ctx: c) } label: { Image(systemName: "ellipsis").foregroundStyle(Brand.ink2).frame(width: trailing, height: height).contentShape(Rectangle()) }
                         .accessibilityLabel(t("ios.ui.table_row_actions", "Row actions"))
                 }
             }

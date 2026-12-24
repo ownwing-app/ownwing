@@ -1,7 +1,7 @@
 /* Notes' own parts, on the room every OwnWing app shares (shell.css): the sidebar's folders and tags, the cards and
    the list, the sheets, the storage figures. The note page is notes.css. */
 
-/* ---------- the sidebar: folders and tags, on the paint ---------- */
+/* ---------- the sidebar: folders and tags, on the wall ---------- */
 .side-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
 .side-section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
 .side-section-head .icon-btn { color: inherit; }

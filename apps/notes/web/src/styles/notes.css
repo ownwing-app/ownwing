@@ -1,4 +1,4 @@
-/* A note: its header on the paint, then a calm reading page on the sheet (the title in the display face), the
+/* A note: its header on the wall, then a calm reading page on the sheet (the title in the display face), the
    formatting bar floating over it, and the version history beside it. */
 .note-head { flex-wrap: nowrap; align-items: center; justify-content: flex-start; gap: 8px; }
 .note-back { margin-inline-start: -10px; }
@@ -10,7 +10,7 @@
 .note-tools { display: flex; align-items: center; gap: 4px; }
 .note-tools .tool-btn[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
 .peers { display: flex; flex: none; }
-.peers .peer { margin-inline-start: -8px; box-shadow: 0 0 0 2px var(--accent); color: #14183D; }
+.peers .peer { margin-inline-start: -8px; box-shadow: 0 0 0 2px var(--accent-soft); color: #14183D; }
 .peers .peer.more { background: var(--ink); color: var(--on-ink); }
 .avatar.small { width: 32px; height: 32px; font-size: 13px; }
 .note-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }

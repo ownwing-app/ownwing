@@ -1,0 +1,28 @@
+/* The film's look: the brand's values (docs/brand/system/tokens.mjs) at 1920 x 1080. */
+@font-face { font-family: "Gabarito"; src: url("fonts/gabarito.woff2") format("woff2"); font-weight: 400 900; font-display: block; }
+@font-face { font-family: "Geist"; src: url("fonts/geist.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "Geist Mono"; src: url("fonts/geist-mono.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #fff; }
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #fff; }
+#root > .clip { position: absolute; inset: 0; }
+.stage { position: absolute; inset: 0; overflow: hidden; background: #fff; color: #14183D; }
+.stage > * { position: absolute; }
+/* the one thing in the middle, and the two that stand beside it */
+.hero, .side { left: 0; top: 0; overflow: hidden; border-style: solid; border-color: #14183D; background: #fff; }
+.lay { position: absolute; inset: 0; overflow: hidden; }
+.lay > svg { position: absolute; left: 50%; top: 50%; }
+.screen { position: absolute; left: 50%; top: 0; transform-origin: 0 0; }
+.screen > img { position: absolute; left: 0; top: 0; width: 100%; display: block; }
+.screen > i, .screen > b { position: absolute; display: block; }
+.side img { display: block; width: 100%; }
+/* words */
+.t { left: 0; top: 0; white-space: pre; font: 800 100px/1 "Gabarito", sans-serif; letter-spacing: -.035em; }
+.roll { overflow: hidden; height: 1.5em; } .roll > span { position: absolute; left: 0; top: .25em; }
+.line { left: 0; width: 1920px; text-align: center; white-space: pre; font: 800 100px/1 "Gabarito", sans-serif; letter-spacing: -.035em; }
+.line span { display: inline-block; }
+.pill { position: absolute; left: 72px; top: 0; height: 100%; display: flex; align-items: center; font: 600 80px/1 "Geist", sans-serif; letter-spacing: -.03em; white-space: pre; }
+.pill u { display: inline-block; width: 5px; height: 88px; margin-left: 7px; background: #3667F6; }
+.send { position: absolute; right: 24px; top: 50%; width: 122px; height: 122px; margin-top: -61px; border-radius: 61px; background: #3667F6; }
+.cmd { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font: 600 54px/1 "Geist Mono", monospace; white-space: pre; }
+.cmd s { color: #FFC83D; text-decoration: none; }

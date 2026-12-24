@@ -22,7 +22,7 @@ struct UITabTitle {
     let titles: UITabTitles
 }
 
-/// Over a tab's page: the title on the paint, above the content and moving with it.
+/// Over a tab's page: the title on the room, above the content and moving with it.
 struct UITabTitleZone: ViewModifier {
     let title: UITabTitle?
     @State private var height: CGFloat = 64
@@ -72,9 +72,8 @@ struct UITabTitleScroll: ViewModifier {
 struct UITabBarTitle: View {
     let text: String
     let titles: UITabTitles
-    @Environment(\.room) private var room
     var body: some View {
-        Text(verbatim: text).typeface(.heading).foregroundStyle(room.on).lineLimit(1)
+        Text(verbatim: text).typeface(.heading).foregroundStyle(Brand.ink).lineLimit(1)
             .opacity(titles.collapsed ? 1 : 0)
             .animation(.easeOut(duration: 0.2), value: titles.collapsed)
             .accessibilityHidden(!titles.collapsed)

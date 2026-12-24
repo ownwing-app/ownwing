@@ -98,7 +98,7 @@ struct UIChartBlock: View {
                 .scaleEffect(x: direction == .rightToLeft ? -1 : 1)
                 .chartBackground { _ in
                     if let centerText, !centerText.isEmpty {
-                        Text(verbatim: centerText).font(.headline).multilineTextAlignment(.center).lineLimit(2)
+                        Text(verbatim: centerText).typeface(.heading).multilineTextAlignment(.center).lineLimit(2)
                             .frame(maxWidth: 120 * max(0.3, inner + 0.25))
                     }
                 }
@@ -320,7 +320,7 @@ struct UIGaugeBlock: View {
         let stroke = StrokeStyle(lineWidth: lineWidth, lineCap: .round)
         // the frame is the arc's bounding box: half the diameter and the cap for 180°, about 0.85 of it for 270°, all of it for a ring
         let box: CGFloat = arc == 180 ? diameter / 2 + lineWidth / 2 : (arc == 270 ? diameter * 0.854 + lineWidth / 2 : diameter)
-        let valueFont = Font.system(size: diameter * 0.2, weight: .semibold)
+        let valueFont = Font.display(fixed: diameter * 0.2)
         VStack(spacing: 4) {
             ZStack {
                 ZStack {
@@ -331,15 +331,15 @@ struct UIGaugeBlock: View {
                 .scaleEffect(x: direction == .rightToLeft ? -1 : 1)
                 .frame(width: diameter, height: box, alignment: .top)
                 VStack(spacing: 2) {
-                    Text(verbatim: valueText).font(valueFont).monospacedDigit().lineLimit(1).minimumScaleFactor(0.5)
-                    if let label, arc != 180 { Text(verbatim: label).font(.footnote).foregroundStyle(.secondary).lineLimit(1) }
+                    Text(verbatim: valueText).font(valueFont).monospacedDigit().foregroundStyle(Brand.ink).lineLimit(1).minimumScaleFactor(0.5)
+                    if let label, arc != 180 { Text(verbatim: label).font(.footnote).foregroundStyle(Brand.ink2).lineLimit(1) }
                 }
                 .padding(.horizontal, lineWidth + 4)
                 .frame(width: diameter, height: box, alignment: arc == 180 ? .bottom : .center)
             }
             .frame(width: diameter, height: box)
             // a half gauge's label goes under its baseline
-            if let label, arc == 180 { Text(verbatim: label).font(.footnote).foregroundStyle(.secondary).lineLimit(1) }
+            if let label, arc == 180 { Text(verbatim: label).font(.footnote).foregroundStyle(Brand.ink2).lineLimit(1) }
         }
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .ignore)

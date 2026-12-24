@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 import OwnWingCore
 
-// An app's room (docs/brand/system/book/5-paint.md): the paint behind the top row and the title, the content on a
+// An app's room (docs/brand/system/book/5-paint.md): the app's pale colour behind the top row and the title, the content on a
 // sheet with round shoulders. The bar is the system's, painted: Back and its swipe and pull to refresh are iOS's own.
 
 public extension View {
@@ -11,10 +11,10 @@ public extension View {
         environment(\.room, style).tint(style.text)
     }
 
-    /// On the first page of a navigation stack: every page of the stack gets the painted bar and the sheet.
-    func roomStack() -> some View { modifier(RoomStack()) }
+    /// On the first page of a navigation stack: every page of the stack gets the room's bar and the sheet.
+    func roomStack() -> some View { background(RoomProbe(quiet: false)) }
 
-    /// Round a page pushed on that stack: the same, with Back on the paint. `back`: false for one shown first (a sheet's).
+    /// Round a page pushed on that stack: the same, with Back in its bar. `back`: false for one shown first (a sheet's).
     func roomPage(back: Bool = true) -> some View { modifier(RoomPage(back: back)) }
 
     /// While choosing several: no way back until done.
@@ -22,23 +22,6 @@ public extension View {
 
     /// On a page that stands on the ground instead of a sheet (empty, done, locked): the bar goes quiet.
     func quietRoom(_ quiet: Bool = true) -> some View { background { if quiet { RoomProbe(quiet: true) } }.preference(key: QuietPage.self, value: quiet) }
-}
-
-private struct RoomStack: ViewModifier {
-    @Environment(\.room) private var room
-    @Environment(\.colorScheme) private var scheme
-    func body(content: Content) -> some View {
-        content
-            .background(RoomProbe(quiet: false))
-            // white on the paint by day too: the clock and the battery as well
-            .toolbarColorScheme(room.colors.on.light == 0xFFFFFF ? .dark : nil, for: .navigationBar)
-            .environment(\.pageScheme, scheme)
-    }
-}
-
-private extension EnvironmentValues {
-    /// Day or night on the page, for its tools: the bar's own can differ (`RoomStack`).
-    @Entry var pageScheme: ColorScheme?
 }
 
 private struct HoldsBack: PreferenceKey {
@@ -120,7 +103,7 @@ private struct RoomProbe: UIViewControllerRepresentable {
             guard let nav = navigationController else { return }
             Back.keepsSwipe(nav)
             // the page's day or night, not the bar's
-            let paint = UIColor(style.paint).resolvedColor(with: traitCollection), on = UIColor(style.on).resolvedColor(with: traitCollection)
+            let wall = UIColor(style.soft).resolvedColor(with: traitCollection), on = UIColor(Brand.ink).resolvedColor(with: traitCollection)
             if quiet {
                 guard let page else { return }
                 let a = RoomBarLook.appearance(ground: nil, text: UIColor(Brand.ink)), item = page.navigationItem
@@ -129,11 +112,11 @@ private struct RoomProbe: UIViewControllerRepresentable {
                 standsIn = page
                 if nav.topViewController === page { Shoulders.show(false, on: nav.navigationBar) }
             } else {
-                let a = RoomBarLook.appearance(ground: paint, text: on)
+                let a = RoomBarLook.appearance(ground: wall, text: on)
                 let bar = nav.navigationBar
                 bar.standardAppearance = a; bar.compactAppearance = a; bar.scrollEdgeAppearance = a
                 bar.tintColor = on
-                Shoulders.on(bar, colour: paint)
+                Shoulders.on(bar, colour: wall)
                 Shoulders.show(!(page.map(Self.quietPages.contains) ?? false), on: bar)
             }
         }
@@ -162,7 +145,7 @@ public enum RoomBarLook {
         let page = Typeface.uiFont(.page, maximum: 52), heading = Typeface.uiFont(.heading, maximum: 24)
         a.largeTitleTextAttributes = [.font: page, .foregroundColor: text, .kern: -0.03 * page.pointSize]
         a.titleTextAttributes = [.font: heading, .foregroundColor: text]
-        // left to itself the system tints the line under the title, unreadable on a paint of its own colour
+        // left to itself the system tints the line under the title, unreadable on a ground of its own colour
         a.subtitleTextAttributes = [.foregroundColor: text]
         return a
     }
@@ -174,7 +157,7 @@ public enum RoomBarLook {
     }
 }
 
-/// The sheet's round shoulders: two corners of paint that hang from the bar, over the content that scrolls under it.
+/// The sheet's round shoulders: two corners of the room that hang from the bar, over the content that scrolls under it.
 private final class Shoulders: UIView {
     static func show(_ on: Bool, on bar: UINavigationBar) { bar.subviews.first { $0 is Shoulders }?.isHidden = !on }
 
@@ -216,47 +199,36 @@ private final class Shoulders: UIView {
     }
 }
 
-/// A tool in the top row, on the paint: no glass behind it, in the paint's own text colour.
+/// A tool in the top row: no glass behind it, in ink.
 public struct RoomTool<Content: View>: ToolbarContent {
     let placement: ToolbarItemPlacement
     let content: Content
     public init(_ placement: ToolbarItemPlacement = .topBarTrailing, @ViewBuilder content: () -> Content) { self.placement = placement; self.content = content() }
     public var body: some ToolbarContent {
-        ToolbarItem(placement: placement) { OnPaint { content } }
+        ToolbarItem(placement: placement) { content.font(.system(size: 19, weight: .medium)).foregroundStyle(Brand.ink).tint(Brand.ink) }
             .sharedBackgroundVisibility(.hidden)
     }
 }
 
-/// Icons and words on the paint.
-private struct OnPaint<Content: View>: View {
-    @Environment(\.room) private var room
-    @Environment(\.colorScheme) private var bar
-    @Environment(\.pageScheme) private var page
-    @ViewBuilder let content: Content
-    var body: some View {
-        content.font(.system(size: 19, weight: .medium)).foregroundStyle(room.on).tint(room.on).environment(\.colorScheme, page ?? bar)
-    }
-}
-
-/// More paint under the title, for what belongs to the whole page (Reminders' day): then the sheet's shoulders.
+/// More of the room under the title, for what belongs to the whole page (Reminders' day): then the sheet's shoulders.
 public struct RoomZone<Content: View>: View {
     @Environment(\.room) private var room
     let content: Content
     public init(@ViewBuilder content: () -> Content) { self.content = content() }
     public var body: some View {
         content
-            .foregroundStyle(room.on)
+            .foregroundStyle(Brand.ink)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 20)
             .padding(.bottom, 14)
-            .background(room.paint)
+            .background(room.soft)
             .overlay(alignment: .bottom) {
-                SheetShoulders().fill(room.paint).frame(height: Metrics.sheetRadius).offset(y: Metrics.sheetRadius).allowsHitTesting(false)
+                SheetShoulders().fill(room.soft).frame(height: Metrics.sheetRadius).offset(y: Metrics.sheetRadius).allowsHitTesting(false)
             }
     }
 }
 
-/// The two corners of paint above a sheet.
+/// The two corners of the room above a sheet.
 public struct SheetShoulders: Shape {
     public init() {}
     public func path(in rect: CGRect) -> Path {

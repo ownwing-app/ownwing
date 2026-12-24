@@ -349,7 +349,7 @@ app's colour, is the `ownwing-icons` skill, `.claude/skills/ownwing-icons/SKILL.
 
 - a tile of **your own bright colour**, flat, corners `rx="28"`, with an ink line (`#14183D`, 4.6). The colours kept
   free for new apps are lime `#A3D43B`, clay `#D9A066`, orchid `#D986EA`, food `#FF9A3D` and steel `#8FA9CC`. Ink has to
-  read on it: the same colour is your app's paint on the web and its logo's tile on Home;
+  read on it: your logo's tile and main button take it, and a pale tone of it is the wall behind your app's screens;
 - **one symbol** in the same ink line, about 72 units wide in the middle, at least 20 from every edge;
 - white first, **one part gold** (`#FFC83D`), the thing that matters. No gradient, shadow or letters.
 

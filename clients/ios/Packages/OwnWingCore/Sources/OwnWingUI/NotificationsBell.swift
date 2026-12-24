@@ -27,7 +27,7 @@ public struct NotificationsBell: View {
     }
 }
 
-/// A count on a tool of the top row: ink on the paint, and what is opposite to ink on it.
+/// A count on a tool of the top row: ink on the wall, and what is opposite to ink on it.
 public struct ToolBadge: View {
     let text: String
     public init(_ text: String) { self.text = text }

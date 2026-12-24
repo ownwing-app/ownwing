@@ -4,10 +4,10 @@ Same rooms, same words, same order, same colours. Each system keeps its own cont
 
 | | Web | iPhone | Android |
 |---|---|---|---|
-| Title | Gabarito, 64 px on the paint | Gabarito large title, 40 pt | Gabarito in the large top app bar, 40 sp |
+| Title | Gabarito, 64 px on the wall | Gabarito large title, 40 pt | Gabarito in the large top app bar, 40 sp |
 | Reading text | Geist | SF Pro | Google Sans Flex |
 | Icons | Solar | SF Symbols | Material Symbols Rounded |
-| Places | Sidebar on the paint, the open one an ink capsule | Floating ink bar, the open one a drop of colour | Navigation bar, the open one a pill of colour |
+| Places | Sidebar on the wall, the open one an ink capsule | Floating bar in the pale colour (light by day, deep at night), the open one a drop of the full one | Navigation bar, the open one a pill of colour |
 | Main action | Capsule at the top of the sidebar | Round button beside the bar | Extended or square floating button |
 | Lists | Rows with hairlines on the sheet | Rows with inset hairlines | Segmented tiles, 2 dp apart |
 | Switches, menus, sheets | Ours, from this system | The system's, tinted | Material 3 Expressive, tinted |

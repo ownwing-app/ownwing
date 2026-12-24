@@ -9,14 +9,10 @@
   --font: "Geist", system-ui, sans-serif; --display: "Gabarito", system-ui, sans-serif; --mono: "Geist Mono", ui-monospace, monospace;
 }
 * { box-sizing: border-box; margin: 0; }
-/* a page's paint, and the ink or white that stands on it */
+/* a page's ground, and the ink or white that stands on it. Pictures of an app stand on the plain ground: its pale frame
+   and its full-colour logo then both stand out (docs/brand/system/book/3-colour.md) */
 .on { --paint: var(--ground); --on: var(--ink); --on-2: var(--ink-2); background: var(--paint); color: var(--on); }
 .on.blue { --paint: var(--blue); --on: #FFFFFF; --on-2: #FFFFFF; }
 .on.night { --paint: var(--night); --on: #F3F5FF; --on-2: #C3CAF0; }
 .on.gold { --paint: var(--gold); --on-2: var(--ink); }
-.on.photos { --paint: var(--photos); --on-2: var(--ink); }
-.on.files { --paint: var(--files); --on-2: var(--ink); }
-.on.notes { --paint: var(--notes); --on-2: var(--ink); }
-.on.calendar { --paint: var(--calendar); --on-2: var(--ink); }
-.on.reminders { --paint: var(--reminders); --on-2: var(--ink); }
 h1, h2 { font-family: var(--display); font-weight: 800; letter-spacing: -0.03em; line-height: 0.98; text-wrap: balance; }

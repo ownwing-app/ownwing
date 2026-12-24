@@ -13,7 +13,6 @@
 .side .mini-day[data-out] { color: inherit; opacity: .85; }
 .mini-day[data-today] { box-shadow: inset 0 0 0 2px currentColor; }
 .mini-day[data-selected] { background: var(--ink); color: var(--on-ink); }
-.side .mini-day[data-selected] { background: var(--accent-ink); color: var(--accent); }
 .mini-day[data-mark] { position: relative; }
 .mini-day[data-mark]::after { content: ""; position: absolute; bottom: 1px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent-text); }
 .mini-day[data-selected][data-mark]::after { background: currentColor; }
@@ -32,10 +31,9 @@
 .cal-box { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 2px solid currentColor; }
 .cal-box svg { display: none; }
 .cal-check input:checked + .cal-box { background: var(--ink); border-color: var(--ink); color: var(--c); }
-.side .cal-check input:checked + .cal-box { background: var(--accent-ink); border-color: var(--accent-ink); }
 .cal-check input:checked + .cal-box svg { display: block; }
 .cal-check input:focus-visible + .cal-box { outline: 3px solid var(--focus); outline-offset: 2px; }
-.side .cal-check input:focus-visible + .cal-box { outline-color: var(--accent-ink); }
+.side .cal-check input:focus-visible + .cal-box { outline-color: var(--ink); }
 .cal-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cal-shared { flex: none; }
 .cal-more { opacity: 0; }
@@ -188,10 +186,10 @@
 .rem-page .page-head { min-height: 76px; }
 .rem-page .page-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
 .steps { max-width: 100%; height: auto; }
-.steps path { fill: none; stroke: var(--accent-ink); stroke-width: 3; stroke-linejoin: round; }
-.steps .in { fill: light-dark(#FFFFFF, #2DBE8D); }
-.rem-meter { width: min(300px, 100%); background: color-mix(in srgb, var(--accent-ink) 25%, transparent); }
-.rem-meter span { background: light-dark(#FFFFFF, #2DBE8D); }
+.steps path { fill: var(--surface); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.steps .in { fill: var(--piece); }
+.rem-meter { width: min(300px, 100%); background: var(--surface); }
+.rem-meter span { background: var(--accent-text); }
 .rem-column { max-width: 760px; margin-inline: auto; }
 .rem-column > .group + .add, .rem-column > .add { margin-top: 0; }
 .rem-column > .add + .group, .rem-column > .empty + .group { margin-top: 28px; }

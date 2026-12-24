@@ -96,7 +96,7 @@ struct UIRichBlockView: View {
         case .quote(let inner):
             HStack(alignment: .top, spacing: 12) {
                 Rectangle().fill(Palette.label3).frame(width: 3)
-                UIRichBlocks(blocks: inner, ctx: ctx, depth: depth + 1).foregroundStyle(.secondary)
+                UIRichBlocks(blocks: inner, ctx: ctx, depth: depth + 1).foregroundStyle(Brand.ink2)
             }
             .fixedSize(horizontal: false, vertical: true)
         case .divider:

@@ -21,19 +21,19 @@ public enum Brand {
     public static let ink3 = Color(light: 0x5B6390, dark: 0x9CA5D8)
     /// Text on `ink` fills.
     public static let onInk = Color(light: 0xFFFFFF, dark: 0x14183D)
-    /// The floating bar on phones and in films.
+    /// What floats for a moment over a page: a toast, a label.
     public static let bar = Color(light: 0x14183D, dark: 0x323B78)
     /// Icons and labels on `bar`.
     public static let onBar = Color(light: 0xFFFFFF, dark: 0xFFFFFF)
     /// OwnWing blue: the logo tile, the roof, drawings. White on it only at 24 px and up.
     public static let blue = Color(light: 0x3B6CFF, dark: 0x3B6CFF)
-    /// OwnWing’s own body of colour, and its main button.
+    /// OwnWing’s main button, and the floor of its quiet pages.
     public static let paint = Color(light: 0x3667F6, dark: 0x2347D9)
     /// Text on `paint`, any size.
     public static let onPaint = Color(light: 0xFFFFFF, dark: 0xFFFFFF)
     /// Links and OwnWing’s small icons on `ground`, `surface`, `well` and `blue-soft`.
     public static let blueText = Color(light: 0x2347D9, dark: 0x9DB7FF)
-    /// Chips and selected rows in OwnWing’s own pages.
+    /// The wall of OwnWing’s own pages, chips and selected rows.
     public static let blueSoft = Color(light: 0xDCE6FF, dark: 0x24306B)
     /// Keys, light, doors, text selection. Ink on it.
     public static let gold = Color(light: 0xFFC83D, dark: 0xFFC83D)

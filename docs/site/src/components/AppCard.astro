@@ -1,5 +1,5 @@
 ---
-// One community app: a card in its own colour, with its feature graphic (or its logo), name, summary and who made it.
+// One community app: a card on its pale colour, with its feature graphic (or its logo), name, summary and who made it.
 import { PLATFORMS, listingOf, roomOf, type CommunityApp } from "../lib/community-apps";
 interface Props { app: CommunityApp }
 const { app } = Astro.props;
@@ -17,7 +17,7 @@ const text = [app.name, app.summary, app.author.name, app.author.github, ...(app
 <style>
   .card { position: relative; display: grid; align-content: start; justify-items: start; gap: 10px; padding: 24px; border-radius: var(--r-sheet); background: var(--room); color: var(--on-room); transition: transform .35s var(--spring); }
   @media (hover: hover) and (pointer: fine) { .card:hover { transform: translateY(-4px); } }
-  /* the graphic is painted in the same colour, so it is the card's own top */
+  /* the graphic stands on the same pale colour, so it is the card's own top */
   .feature { width: calc(100% + 48px); margin: -24px -24px 0; } .feature img { display: block; width: 100%; height: auto; border-radius: var(--r-sheet) var(--r-sheet) 0 0; }
   .logo-tile { display: grid; place-items: center; width: 88px; height: 88px; margin-bottom: 6px; }
   .logo-tile b { display: grid; place-items: center; width: 100%; height: 100%; border: 4px solid #14183D; border-radius: 22px; background: var(--piece); color: #14183D; font: 800 44px/1 var(--display); }

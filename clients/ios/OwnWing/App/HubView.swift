@@ -33,8 +33,8 @@ struct HubView: View {
             .scrollIndicators(.hidden)
             .scrollDismissesKeyboard(.immediately)
             .refreshable { await today.load(app) }
-            // pulled down there is more paint, pulled up more of the sheet
-            .background { VStack(spacing: 0) { Brand.paint; Brand.surface }.ignoresSafeArea() }
+            // pulled down there is more of the room, pulled up more of the sheet
+            .background { VStack(spacing: 0) { ModuleStyle.ownwing.soft; Brand.surface }.ignoresSafeArea() }
             #if DEBUG
             .task {
                 let r = ProcessInfo.processInfo.environment["OWNWING_DEV_ROUTE"] ?? ""
@@ -74,7 +74,7 @@ struct HubView: View {
     /// Between the page's edges.
     var width: CGFloat { min(size.width - 40, 720) }
 
-    /// The page: the greeting and the search on the paint, then the sheet to the bottom of the screen.
+    /// The page: the greeting and the search on the room, then the sheet to the bottom of the screen.
     var page: some View {
         VStack(spacing: 0) {
             RoomZone {

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Step 3 of a listing's pictures: the feature graphic and the captioned screenshots, composed in HTML and CSS
-// (the raw shots in device frames on the app's own paint, the headline in Gabarito, the app's logo and name) and
+// (the raw shots in device frames on the brand's plain ground, so the app's pale frame and its full-colour logo stand out, the headline in Gabarito, the app's logo and name) and
 // photographed by Playwright, light and dark, as WebP into the extension's store/ folder; then the listing's
 // `generated` block (the pictures and the digest of what they were made from).
 //
@@ -12,7 +12,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { pathToFileURL } from "node:url";
-import { D, L, RESERVED, app } from "../../../docs/brand/system/tokens.mjs";
+import { D, L } from "../../../docs/brand/system/tokens.mjs";
 import { RENDERER, REPO, playwright, readExtension } from "./lib.mjs";
 
 const [dir, work] = process.argv.slice(2);
@@ -21,7 +21,6 @@ if (!dir || !work) {
   process.exit(2);
 }
 const { ext, manifest, listing } = readExtension(dir);
-const room = app(manifest.launcher?.color ?? RESERVED.steel[0]);
 const icon = join(ext, manifest.launcher?.icon ?? "icon.svg");
 const face = (family) => {
   const dir = join(RENDERER, "node_modules/@fontsource-variable", family, "files");
@@ -40,17 +39,18 @@ const raw = (platform, n, theme) => {
 };
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-// The app's room: its paint, flat, with the words on it and the device drawn in the brand's ink line (docs/brand/system)
+// A picture of the app stands on the app's pale colour, never on its paint: the painted screen and the logo are in the full
+// colour, and a colour never sits on itself (docs/brand/system/book/3-colour.md)
 function page(theme, [w, h], body) {
   const dark = theme === "dark" ? 1 : 0;
   const t = dark ? D : L;
   return `<!doctype html><meta charset="utf-8"><style>
 @font-face { font-family: Gabarito; src: url("${FONTS.display}") format("woff2"); font-weight: 400 900; }
 @font-face { font-family: Geist; src: url("${FONTS.text}") format("woff2"); font-weight: 100 900; }
-:root { --surface: ${t.surface}; --well: ${t.well}; --ink-3: ${t["ink-3"]}; --line: ${L.ink}; --paint: ${room.paint[dark]}; --on: ${room.on[dark]}; color-scheme: ${theme}; }
+:root { --surface: ${t.surface}; --well: ${t.well}; --ink-3: ${t["ink-3"]}; --line: ${L.ink}; --ground: ${t.ground}; --on: ${t.ink}; color-scheme: ${theme}; }
 * { box-sizing: border-box; margin: 0; }
 html, body { width: ${w}px; height: ${h}px; overflow: hidden; }
-body { position: relative; background: var(--paint); color: var(--on); font-family: Geist, sans-serif; -webkit-font-smoothing: antialiased; }
+body { position: relative; background: var(--ground); color: var(--on); font-family: Geist, sans-serif; -webkit-font-smoothing: antialiased; }
 .brand { display: flex; align-items: center; gap: 0.45em; font: 800 1em/1 Gabarito, sans-serif; letter-spacing: -0.03em; }
 .brand img { width: 1.9em; height: 1.9em; }
 h1 { font-family: Gabarito, sans-serif; font-weight: 800; letter-spacing: -0.035em; line-height: 1; text-wrap: balance; }

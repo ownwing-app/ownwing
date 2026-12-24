@@ -22,7 +22,7 @@ parts, order and words, each in its own look (Android: Material 3 Expressive). C
 
 1. **Toolbar**: `Mark all as read` (only when something is unread) and `Clear all` (only when the
    list isn't empty; asks first: `Clear all notifications?`, `They're removed for good.`, buttons
-   `Clear` and `Cancel`). The web puts them at the end of the title, on the paint; the iPhone in
+   `Clear` and `Cancel`). The web puts them at the end of the title, on the wall; the iPhone in
    the toolbar (a `…` menu on the iPhone); Android in the top app bar's overflow.
 2. **Sections by day**, newest first: `Today`, `Yesterday`, then the date in the person's language
    (weekday, day and month; the year only when it isn't this year).

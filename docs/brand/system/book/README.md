@@ -9,7 +9,7 @@ Everything we draw comes from that one sentence:
 - **The house** is your cloud. It is a puzzle: every app is a piece, the roof is OwnWing, and one slot is always open for the app you add.
 - **The key** is your sign-in. One key opens every room, and nobody else holds a copy.
 - **The flock** are the helpers. They carry, build, guard and share. They never own your things.
-- **The paint** is the colour of a room. Every app is painted in its own colour, so you always know whose room you are in.
+- **The wall** is the colour of a room. Every app's walls are a pale tone of its own colour, so you always know whose room you are in, and its logo stands out on them.
 
 ## Who we are
 
@@ -25,7 +25,7 @@ Everything we draw comes from that one sentence:
 
 1. **One house.** Every app looks like a room of the same house. Same frame, same words, same places for things.
 2. **One colour at a time.** A screen has ink, white, sky and one app colour. OwnWing itself is blue. Gold is only for keys, light, doors and the one thing that matters in a logo.
-3. **Things are drawn in line. Rooms are flat paint.** The logo, birds, houses, keys and pieces have an ink outline. The paint has none, and its edges are straight.
+3. **Things are drawn in line. Rooms are flat colour.** The logo, birds, houses, keys and pieces have an ink outline. The wall has none, and its edges are straight.
 4. **Progress is a piece clicking in.** Things you can count fill a row of puzzle pieces: reminders done, rounds of a timer, a backup.
 5. **Content is calm.** Lists, forms and reading sit on a plain sheet. The colour stays around the content, never behind long text.
 6. **Drawn once.** A key, a cloud, a wing or an app's symbol has one master drawing. Place it, turn it, resize it. Never redraw it.
@@ -34,10 +34,10 @@ Everything we draw comes from that one sentence:
 ## Quick rules for building
 
 - Page ground `ground`, content on `surface`, text in `ink`, secondary text in `ink-2`, captions in `ink-3`.
-- The paint is `app-<name>-paint` with `on-app-<name>-paint` on it. For OwnWing's own pages it is `paint` with `on-paint`.
+- The wall is `app-<name>-soft` with `ink` on it (`blue-soft` for OwnWing's own pages). The main button and what is chosen are `app-<name>-paint` with `on-app-<name>-paint` on it (`paint` with `on-paint`).
 - An app's colour as text or a small icon is `app-<name>-text`, never the bright colour itself.
 - Titles, buttons, big numbers and app names are set in Gabarito (`display`). Reading text uses the system's own face: `text` on the web, SF on iPhone, Google Sans Flex on Android.
-- The place you are in is a drop of the app's colour in the ink bar (phones) or an ink capsule (the web's sidebar).
+- The place you are in is a drop of the app's colour in the pale bar (phones) or an ink capsule (the web's sidebar).
 - Corners: `radius-sheet` for the content sheet, `radius-card` inside it, `radius-control` for anything you press.
 - Nothing you can press is smaller than 44 px on the web and iPhone, or 48 dp on Android. No text under 13 px.
 - No glass, no gradients, no glow, no drop shadow on colour. `shadow-float` only under things that really float.
@@ -51,4 +51,4 @@ Everything we draw comes from that one sentence:
 - Gabarito, Geist, Google Sans Flex and Inter load from Google Fonts. Inter only stands in for SF in previews; an iPhone uses its own SF.
 - `assets` has the logo, the app logos, the flock and the web’s icons as SVG.
 
-Read next: Voice, Logo, Colour, The flock, The paint, Three systems, and Adding to the system.
+Read next: Voice, Logo, Colour, The flock, The room, Three systems, and Adding to the system.
