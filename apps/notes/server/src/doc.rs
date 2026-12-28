@@ -13,7 +13,7 @@ use serde::{Deserialize, Serialize};
 use yrs::types::Attrs;
 use yrs::updates::decoder::Decode;
 use yrs::updates::encoder::Encode;
-use yrs::{Any, Doc, GetString, Number, OffsetKind, Options, Out, ReadTxn, StateVector, Text, Transact, TransactionMut, Update, Xml, XmlElementPrelim, XmlElementRef, XmlFragment, XmlFragmentRef, XmlOut, XmlTextPrelim};
+use yrs::{Any, Doc, GetString, Number, OffsetKind, Options, Out, ReadTxn, Snapshot, StateVector, Text, Transact, TransactionMut, Update, Xml, XmlElementPrelim, XmlElementRef, XmlFragment, XmlFragmentRef, XmlOut, XmlTextPrelim};
 
 /// The fragment y-prosemirror (TipTap's Collaboration) binds to.
 pub const FRAGMENT: &str = "default";
@@ -161,16 +161,22 @@ pub fn version(d: &Doc) -> Vec<u8> {
     d.transact().state_vector().encode_v1()
 }
 
+/// What the document has that it hadn't at `before`, as an update; empty when nothing. A deletion moves no clock, so the state vector alone
+/// doesn't show it: the snapshot holds what is deleted too.
+fn added(t: &impl ReadTxn, before: &Snapshot) -> Vec<u8> {
+    if t.snapshot() == *before { vec![] } else { t.encode_state_as_update_v1(&before.state_map) }
+}
+
 /// Applies a client's v1 update. Answers what the update added (empty when nothing was new).
 pub fn apply_update(d: &Doc, update: &[u8]) -> anyhow::Result<Vec<u8>> {
     let u = Update::decode_v1(update).map_err(|e| anyhow::anyhow!("not a Yjs update: {e}"))?;
-    let before = d.transact().state_vector();
+    let before = d.transact().snapshot();
     {
         let mut t = d.transact_mut();
         t.apply_update(u).map_err(|e| anyhow::anyhow!("the update doesn't apply: {e}"))?;
     }
     let t = d.transact();
-    Ok(if t.state_vector() == before { vec![] } else { t.encode_state_as_update_v1(&before) })
+    Ok(added(&t, &before))
 }
 
 fn fragment(d: &Doc) -> XmlFragmentRef {
@@ -641,7 +647,7 @@ pub fn apply_blocks(d: &Doc, base: Option<&[Block]>, mine: &[Block]) -> Vec<u8> 
         after.entry(anchor).or_default().push(m);
     }
     let f = fragment(d);
-    let before = d.transact().state_vector();
+    let before = d.transact().snapshot();
     {
         let mut txn = d.transact_mut();
         for c in (0..kc.len()).rev() {
@@ -665,7 +671,7 @@ pub fn apply_blocks(d: &Doc, base: Option<&[Block]>, mine: &[Block]) -> Vec<u8> 
         }
     }
     let t = d.transact();
-    if t.state_vector() == before { vec![] } else { t.encode_state_as_update_v1(&before) }
+    added(&t, &before)
 }
 
 /// A new document holding `blocks`.

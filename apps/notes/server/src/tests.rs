@@ -129,6 +129,32 @@ fn digest_titles_tags_and_words() {
 
 /// Two people edit the same note at once, each from the same state: Yjs merges both edits.
 #[test]
+fn an_edit_that_only_deletes_is_an_update() {
+    let mine = doc::from_blocks(&["Milk and eggs", "Bread"].map(|x| Block::of("paragraph", vec![Run::plain(x)])));
+    let theirs = doc::load(&doc::state(&mine)).unwrap();
+    let server = doc::load(&doc::state(&mine)).unwrap();
+    // a word taken out by an editor
+    {
+        let f = mine.get_or_insert_xml_fragment(doc::FRAGMENT);
+        let mut t = mine.transact_mut();
+        let Some(XmlOut::Element(p)) = f.get(&t, 0) else { panic!() };
+        let Some(XmlOut::Text(x)) = p.get(&t, 0) else { panic!() };
+        x.remove_range(&mut t, 4, 9);
+    }
+    let update = doc::apply_update(&server, &doc::state(&mine)).unwrap();
+    assert!(!update.is_empty(), "a deletion is something new");
+    doc::apply_update(&theirs, &update).unwrap();
+    assert_eq!(doc::blocks(&theirs).iter().map(Block::plain).collect::<Vec<_>>(), ["Milk", "Bread"]);
+    assert!(doc::apply_update(&server, &update).unwrap().is_empty(), "the same again adds nothing");
+    // a paragraph taken out as blocks
+    let base = doc::blocks(&server);
+    let update = doc::apply_blocks(&server, Some(&base), &base[..1]);
+    assert!(!update.is_empty());
+    doc::apply_update(&theirs, &update).unwrap();
+    assert_eq!(doc::blocks(&theirs).iter().map(Block::plain).collect::<Vec<_>>(), ["Milk"]);
+}
+
+#[test]
 fn two_concurrent_edits_merge() {
     let start = doc::from_blocks(&[Block::paragraph("Shopping"), Block::paragraph("Milk")]);
     let state = doc::state(&start);
