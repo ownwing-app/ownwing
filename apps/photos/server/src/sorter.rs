@@ -8,8 +8,8 @@
 //! Photos without camera info). Destination by date taken: Camera/YYYY/YYYY-MM or <Category>/YYYY
 //! ("Unknown date" when nothing dates it). An exact copy of a library photo goes to Duplicates.
 //!
-//! Modes (kv sorter_mode): "shadow" decides and logs but moves nothing (while the old inbox service
-//! still runs), "active" moves, "off" does nothing.
+//! Modes (kv sorter_mode): "active" moves (the default), "shadow" decides and logs but moves nothing,
+//! "off" does nothing.
 use crate::dates;
 use crate::db;
 use crate::exif::Meta;
@@ -281,15 +281,9 @@ pub fn plan_assets(ctx: &Ctx, ids: &[i64]) -> Result<Vec<(i64, String, String, S
     Ok(out)
 }
 
+/// Files uploads until somebody says otherwise: what waits in the inbox is not in the library.
 pub fn mode(ctx: &Ctx) -> String {
-    ctx.db.read(|c| db::kv_get(c, "sorter_mode")).ok().flatten().unwrap_or_else(default_mode)
-}
-
-/// "shadow" was for the owner's library while the old inbox service still ran; a person's new
-/// library behind the gateway (ADR 0006) has no other sorter, so it files their backups at once.
-fn default_mode() -> String {
-    let person = crate::auth::behind_gateway() && std::env::var("PHOTOS_LIBRARY_ID").is_ok_and(|id| !id.is_empty() && id != "owner");
-    if person { "active".into() } else { "shadow".into() }
+    ctx.db.read(|c| db::kv_get(c, "sorter_mode")).ok().flatten().unwrap_or_else(|| "active".into())
 }
 
 struct Seen {

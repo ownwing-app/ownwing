@@ -75,7 +75,10 @@ impl Fake {
             )
             .route(
                 "/api/today",
-                get(move || async move { Json(json!({ "app": f.id, "items": today(f.id) })) }),
+                get(move |Query(q): Query<std::collections::HashMap<String, String>>| async move {
+                    f.log(format!("today {} {}", q["days"], q.get("tz").map_or("-", |z| z)));
+                    Json(json!({ "app": f.id, "items": today(f.id) }))
+                }),
             )
             .route("/t/{id}/{size}", get(|| async { ([("content-type", "image/jpeg")], "JPEG").into_response() }))
             .route(
@@ -289,8 +292,14 @@ async fn the_hub() {
     assert_eq!(s, 200, "{v}");
     assert_eq!(v["data"], json!({ "today": [] }));
     // Calendar here (the fake answers today): its events by time, addresses made absolute, one off its origin dropped
-    let url = fake(&t, "calendar").await;
+    let calendar = Fake { id: "calendar", key: t.st.key.verifying_key(), calls: Arc::default(), fail: Arc::default() };
+    let url = calendar.clone().start().await;
     t.st.apps.update("calendar", &json!({ "enabled": true, "eventsUrl": url })).unwrap();
+    // the device's zone goes with the question; what isn't one doesn't
+    for (tz, said) in [("?tz=America%2FToronto", "today 1 America/Toronto"), ("?tz=x%26days%3D9", "today 1 -")] {
+        t.get(&format!("/api/hub{tz}"), Some(&owner)).await;
+        assert_eq!(calendar.calls.lock().unwrap().last().unwrap(), said);
+    }
     let (_, v) = t.get("/api/hub", Some(&owner)).await;
     let today = v["data"]["today"].as_array().unwrap();
     assert_eq!(today.iter().map(|x| x["title"].as_str().unwrap()).collect::<Vec<_>>(), ["Standup", "Dentist"], "{v}");

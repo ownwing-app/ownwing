@@ -276,7 +276,7 @@ const LINES = 4;
 
 /** Today (`GET /api/hub`): what's next, large, in its app's colour; then the rest of the day in order. */
 function Today({ apps }: { apps: AppAccess[] }) {
-  const { data } = useApi<{ today: TodayItem[] }>("/api/hub");
+  const { data } = useApi<{ today: TodayItem[] }>(`/api/hub?tz=${Intl.DateTimeFormat().resolvedOptions().timeZone ?? ""}`);
   const [now] = useState(() => Date.now());
   if (!data || data.today.length === 0) return null;
   // the first event of the day still to come, else the first reminder due

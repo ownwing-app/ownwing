@@ -284,7 +284,8 @@ fn missing_dates_and_places_are_filled_from_the_phone_never_overwritten() {
 #[test]
 fn the_sorter_files_it_at_once_and_it_reaches_the_catalogue() {
     let t = setup();
-    t.ctx.db.write(|c| db::kv_set(c, "sorter_mode", "active")).unwrap();
+    // as on a new install: nobody chose a mode
+    t.ctx.db.write(|c| Ok(c.execute("DELETE FROM kv WHERE k='sorter_mode'", [])?)).unwrap();
     let dev = device(&t, "install-aaaa-1111", "iPhone");
     let mut m = manifest(dev, "fav", vec![res("photo", "IMG_0008.JPG", TINY)]);
     m.favorite = true;

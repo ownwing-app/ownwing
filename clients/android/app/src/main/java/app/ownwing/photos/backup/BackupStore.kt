@@ -61,6 +61,11 @@ class BackupStore(context: Context, name: String = "photos-backup.db") : SQLiteO
     @Synchronized
     fun clear() { writableDatabase.delete("items", null, null) }
 
+    /** Every photo is asked about again; what the server has is not sent twice. */
+    fun recheck() {
+        for (i in all().values) if (i.state != BackupItemState.SKIPPED) put(i.copy(state = BackupItemState.QUEUED, attempts = 0, nextTry = 0, error = null, serverAsset = null))
+    }
+
     /** done, failed, uploading+verifying, queued counts. */
     fun counts(): Map<BackupItemState, Int> = readableDatabase.rawQuery("SELECT state, COUNT(*) FROM items GROUP BY state", null).use { c ->
         buildMap { while (c.moveToNext()) put(BackupItemState.valueOf(c.getString(0)), c.getInt(1)) }

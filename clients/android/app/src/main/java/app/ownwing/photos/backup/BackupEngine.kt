@@ -82,11 +82,17 @@ class BackupEngine(private val b: PhotosBackend, private val now: () -> Long = S
         val overview = b.session { api.backupOverview() }
         b.clearHealth() // the server answered: what was remembered about it is over
         var deviceId = b.backupPrefs.deviceId
-        if (deviceId == null || overview.devices.none { it.id == deviceId }) {
-            deviceId = b.session { api.registerBackupDevice(b.backupPrefs.installId, b.deviceName, android.os.Build.MODEL) }.id
+        val since = b.backupPrefs.deviceSince
+        var device = overview.devices.firstOrNull { it.id == deviceId && (since == null || it.created == since) }
+        if (device == null) {
+            device = b.session { api.registerBackupDevice(b.backupPrefs.installId, b.deviceName, android.os.Build.MODEL) }
+            // a server that doesn't know this phone any more (new, or put back from a backup) is asked about every photo again
+            if (deviceId != null) store.recheck()
+            deviceId = device.id
             b.backupPrefs.deviceId = deviceId
         }
-        if (overview.devices.firstOrNull { it.id == deviceId }?.paused == true) return Outcome.Stopped(Why.PAUSED_IN_PHOTOS)
+        b.backupPrefs.deviceSince = device.created
+        if (device.paused) return Outcome.Stopped(Why.PAUSED_IN_PHOTOS)
 
         // photos on their way from an earlier pass: did the server finish them?
         for (it in store.all().values.filter { it.state == BackupItemState.VERIFYING && it.serverAsset != null }) {

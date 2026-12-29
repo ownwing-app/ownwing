@@ -251,7 +251,7 @@ extension OwnWingID {
 
     /// Home's Today, from OwnWing.
     public func hub() async throws -> HubAnswer {
-        try await call("GET", "/api/hub", as: HubAnswer.self)
+        try await call("GET", "/api/hub?tz=\(TimeZone.current.identifier)", as: HubAnswer.self)
     }
 
     /// The headers that let a request read OwnWing as this phone (a search hit's thumbnail,

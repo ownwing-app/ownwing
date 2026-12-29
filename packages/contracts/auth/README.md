@@ -712,7 +712,7 @@ OwnWing sends them) is `packages/contracts/workspace/README.md`.
 
 ```
 GET  /api/search?q=&limit=                   the session or the phone's access token → {groups:[{app,name,url,items}],unavailable}   (search.json)
-GET  /api/hub                                the session or the phone's access token → {today:[…]}, Home's Today   (hub.json; packages/contracts/workspace § Home)
+GET  /api/hub?tz=                            the session or the phone's access token → {today:[…]}, Home's Today   (hub.json; packages/contracts/workspace § Home)
 GET  /api/hub/thumb?app=&path=               the session or the phone's access token → a search hit's picture, from the app as the person
 GET  /api/account/storage                    the person's own (session or the phone's access token)
 GET  /api/admin/storage                      admin → {people:[…]}

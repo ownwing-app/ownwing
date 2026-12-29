@@ -38,6 +38,11 @@ class BackupPrefs(private val kv: KeyValueStore) {
         get() = kv.string(DEVICE)?.toLongOrNull()
         set(v) = kv.set(DEVICE, v?.toString())
 
+    /** When it was registered there: another server's device of the same number has another. */
+    var deviceSince: Long?
+        get() = kv.string(DEVICE_SINCE)?.toLongOrNull()
+        set(v) = kv.set(DEVICE_SINCE, v?.toString())
+
     var lastBackup: Long?
         get() = kv.string(LAST)?.toLongOrNull()
         set(v) = kv.set(LAST, v?.toString())
@@ -73,6 +78,7 @@ class BackupPrefs(private val kv: KeyValueStore) {
         const val FREE_UP = "photos.freeup.options"
         const val INSTALL = "photos.backup.install"
         const val DEVICE = "photos.backup.device"
+        const val DEVICE_SINCE = "photos.backup.device_since"
         const val LAST = "photos.backup.last"
     }
 }

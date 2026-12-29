@@ -543,13 +543,17 @@ public final class PhotosBackup {
         conditions.serverFull = ov.storage.free < ov.storage.floor
         if conditions.serverFull { problemAt = Date() }
         let installID = PhotosBackup.installID()
-        if let id = store.string("device").flatMap(Int64.init), let d = ov.devices.first(where: { $0.id == id }) {
+        let known = store.string("device").flatMap(Int64.init), since = store.string("device_since").flatMap(Int64.init)
+        if let known, let d = ov.devices.first(where: { $0.id == known && (since == nil || $0.created == since) }) {
             device = d
         } else {
             let d = try await api.registerBackupDevice(installID: installID, name: UIDevice.current.name, model: PhotosBackup.modelIdentifier())
+            // a server that doesn't know this iPhone any more (new, or put back from a backup) is asked about every photo again
+            if known != nil { store.resetChecks(); recount() }
             store.setString(String(d.id), "device")
             device = d
         }
+        if let created = device?.created { store.setString(String(created), "device_since") }
         conditions.serverPaused = device?.paused ?? false
     }
 

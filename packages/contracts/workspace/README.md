@@ -130,7 +130,7 @@ from Calendar's and Reminders' `/api/today`, read by OwnWing as the person. Left
 is the person's or has anything. Nothing else: Home is minimal (2026-12-06).
 
 ```
-GET https://<id host>/api/hub        the browser session, or the phone's access token
+GET https://<id host>/api/hub?tz=America/Toronto   (the device's zone, whose day it is)   the browser session, or the phone's access token
   → {"today":[…today items, url absolute, with "app"]}     by time (an event's start, a reminder's due)
 ```
 

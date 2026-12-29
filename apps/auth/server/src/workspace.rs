@@ -370,16 +370,24 @@ async fn thumb(State(st): St, headers: HeaderMap, Query(q): Query<ThumbQ>) -> Re
     StatusCode::NOT_FOUND.into_response()
 }
 
-/// `GET /api/hub`: what Home shows above the apps on every system: Today, the next events and the
+#[derive(Deserialize)]
+struct HubQ {
+    tz: Option<String>,
+}
+
+/// `GET /api/hub?tz=America/Toronto`: what Home shows above the apps on every system: Today, the next events and the
 /// reminders due (`calendar`, `reminders`: `/api/today?days=1`), by time; empty when neither app is
-/// the person's or has anything. The browser's session or the phone's.
-async fn hub(State(st): St, headers: HeaderMap) -> Response {
+/// the person's or has anything. `tz` is the device's zone, whose day it is (without it, each server's own). The browser's session
+/// or the phone's.
+async fn hub(State(st): St, headers: HeaderMap, Query(q): Query<HubQ>) -> Response {
     let Some(who) = Asker::of(&st, &headers) else { return signed_out() };
     let apps = usable(&st, &who.user);
+    let zone = q.tz.filter(|z| z.len() <= 64 && z.bytes().all(|b| b.is_ascii_alphanumeric() || b"/_-".contains(&b))).map(|z| format!("&tz={z}")).unwrap_or_default();
+    let day = format!("/api/today?days=1{zone}");
     let mut today = vec![];
     for id in ["calendar", "reminders"] {
         let Some((a, scopes)) = apps.iter().find(|(a, _)| a.id == id) else { continue };
-        if let Answer::Json(v) = ask_as(&st, &who, a, scopes, "/api/today?days=1").await {
+        if let Answer::Json(v) = ask_as(&st, &who, a, scopes, &day).await {
             let origin = a.home_url();
             for it in v["items"].as_array().into_iter().flatten().take(20) {
                 let Some(url) = it["url"].as_str().and_then(|u| absolute(&origin, u)) else { continue };

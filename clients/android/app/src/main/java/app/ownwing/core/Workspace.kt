@@ -177,7 +177,7 @@ suspend fun OwnWingID.search(q: String, limit: Int = WorkspaceSearch.LIMIT): Wor
     data(call("GET", "/api/search?q=${enc(q)}&limit=$limit"))
 
 /** Home's Today, from OwnWing. */
-suspend fun OwnWingID.hub(): HubData = data(call("GET", "/api/hub"))
+suspend fun OwnWingID.hub(): HubData = data(call("GET", "/api/hub?tz=${java.time.ZoneId.systemDefault().id}"))
 
 /** A hit's picture: its `thumb`, a path on OwnWing (`/api/hub/thumb?app=&path=`). */
 suspend fun OwnWingID.thumb(path: String): ByteArray = bytes(path)
