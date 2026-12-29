@@ -7,7 +7,9 @@ import UICore
 
 /// One state variable (§ 7): a block that reads it is drawn again when it changes, and only then.
 @Observable final class UIBox {
-    var value: JSON
+    var value: JSON { didSet { written = true } }
+    /// false: an expression only looked for this name, nothing put a value there
+    @ObservationIgnored private(set) var written = false
     init(_ v: JSON) { value = v }
 }
 
@@ -126,9 +128,13 @@ import UICore
         errors[n] = b
         return b
     }
+    /// A name an expression only looked for isn't one of them: a server takes null for another thing than nothing.
     var values: JSON {
         var m = JSONMap()
-        for k in boxes.keys.sorted() { m[k] = boxes[k]!.value }
+        for k in boxes.keys.sorted() {
+            let v = boxes[k]!.value
+            if boxes[k]!.written { m[k] = v }
+        }
         return .map(m)
     }
 }
@@ -751,7 +757,9 @@ final class UIScreenModel: UIActionHost {
         case "replace":
             if let i = navigator.stack.lastIndex(where: { navigator.screens[$0.id] === self }) {
                 navigator.stack[i] = UIScreenRef(path: path)
-            } else if navigator.isModal, !navigator.stack.isEmpty { navigator.stack[navigator.stack.count - 1] = UIScreenRef(path: path) }
+            } else if !navigator.stack.isEmpty {
+                navigator.stack[navigator.stack.count - 1] = UIScreenRef(path: path)
+            } else { navigator.replaceFirst?(UIScreenRef(path: path)) }
         default: navigator.stack.append(UIScreenRef(path: path))
         }
     }

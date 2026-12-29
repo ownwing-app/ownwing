@@ -16,6 +16,7 @@ struct AdaptiveRootView: View {
         let ref = root ?? UIScreenRef(path: module.entry)
         NavigationStack(path: $nav.stack) {
             UIScreenHost(ref: ref, navigator: navigator, context: module.context, isRoot: true)
+                .id(ref.id)
                 .roomStack()
                 .navigationDestination(for: UIScreenRef.self) { r in
                     UIScreenHost(ref: r, navigator: navigator, context: module.context, isRoot: false).roomPage()
@@ -27,6 +28,7 @@ struct AdaptiveRootView: View {
         .environment(\.layoutDirection, module.context.language.rightToLeft ? .rightToLeft : .leftToRight)
         .onAppear {
             if root == nil { root = ref }
+            navigator.replaceFirst = { root = $0 }
             if accessory == nil, let path = module.accessory { accessory = UIAccessoryHost(path: path, context: module.context, navigator: navigator) }
         }
         .onDisappear { accessory?.stop(); accessory = nil }
@@ -35,6 +37,7 @@ struct AdaptiveRootView: View {
         .onReceive(NotificationCenter.default.publisher(for: AdaptiveModule.openNotification)) { n in
             if n.object as? String == module.appID { pushPendingOpen() }
         }
+        .onChange(of: ref.id) { navigator.prune(keeping: Set(navigator.stack.map(\.id) + [ref.id])) }
         .onChange(of: navigator.stack) {
             navigator.prune(keeping: Set(navigator.stack.map(\.id) + [ref.id]))
             // a failed accessory is tried again with the next screen (§ 2.1)
@@ -71,11 +74,18 @@ struct UIModal: View {
     let parent: UINavigator
     let context: AdaptiveContext
     @State private var navigator: UINavigator?
+    /// what `replace` put in the first screen's place
+    @State private var first: UIScreenRef?
 
     var body: some View {
+        let ref = first ?? self.ref
         let nav = navigator ?? UINavigator(isModal: true, parent: parent)
         ModalStack(ref: ref, navigator: nav, context: context)
-            .onAppear { if navigator == nil { navigator = nav } }
+            .onAppear {
+                if navigator == nil { navigator = nav }
+                nav.replaceFirst = { first = $0 }
+            }
+            .onChange(of: ref.id) { nav.prune(keeping: Set(nav.stack.map(\.id) + [ref.id])) }
     }
 }
 
@@ -86,6 +96,7 @@ private struct ModalStack: View {
     var body: some View {
         NavigationStack(path: $navigator.stack) {
             UIScreenHost(ref: ref, navigator: navigator, context: context, isRoot: true)
+                .id(ref.id)
                 .navigationDestination(for: UIScreenRef.self) { r in UIScreenHost(ref: r, navigator: navigator, context: context, isRoot: false) }
         }
         .environment(\.uiInSheet, true)

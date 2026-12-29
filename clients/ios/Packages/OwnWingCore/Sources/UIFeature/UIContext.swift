@@ -306,6 +306,8 @@ final class UINavigator {
     /// `sheet` and `cover` open their own stack with their own navigator
     @ObservationIgnored var children: [UUID: UINavigator] = [:]
     let isModal: Bool
+    /// `replace` on the first screen, which isn't on the stack: another first screen
+    @ObservationIgnored var replaceFirst: ((UIScreenRef) -> Void)?
 
     init(isModal: Bool = false, parent: UINavigator? = nil) { self.isModal = isModal; self.parent = parent }
 
