@@ -209,6 +209,13 @@ Every other request goes through one middleware: it takes a browser's cookie or 
 write from another site: one without the renderers' `X-OwnWing-UI: 1` header (step 9), or a
 browser's whose `Origin` isn't Pomodoro's own address.
 
+OwnWing's server asks an app things too, with an `X-OwnWing-Service` token in place of a person's
+session: what someone takes (`GET /api/usage`), and before they are removed for good, everything of
+theirs (`POST /api/export`, then `/api/erase`). Pomodoro answers 404, "nothing kept here": its data is
+in the person's own folder (step 5), which Files counts, exports and erases. An app that keeps
+people's data anywhere else answers them itself (`packages/contracts/workspace/README.md`); a 401
+stops the removal.
+
 ## 3. Roles
 
 The ID token's `scope` holds **this person's roles in your app**, as the role names from your

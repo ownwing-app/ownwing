@@ -177,6 +177,9 @@ export function createApp(config: Config, deps: { fetch?: typeof fetch; clock?: 
     const bearer = bearerOf(c);
     const s = sessions.get(bearer ?? getCookie(c, SESSION_COOKIE));
     if (!s) {
+      // OwnWing itself, asking what someone takes here, or for everything of theirs before they are removed for good: this app
+      // keeps it all in their own folder, which Files counts, exports and erases. 404 says so; a 401 would stop the removal
+      if (c.req.header("x-ownwing-service")) return c.json({ ok: false, error: "nothing kept here" }, 404);
       if (c.req.path.startsWith("/api/")) return c.json({ ok: false, error: "signed out" }, 401);
       return c.redirect(`/auth/login?next=${encodeURIComponent(c.req.method === "GET" ? c.req.path : "/")}`, 302);
     }

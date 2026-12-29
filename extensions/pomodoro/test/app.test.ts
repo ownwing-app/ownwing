@@ -817,6 +817,11 @@ describe("the phone (POST /api/auth/phone and the JSON API)", () => {
     expect((await get("/api/state", web.session!)).timer.status).toBe("running");
   });
 
+  it("answers 404 when OwnWing itself asks what someone takes, or for theirs to be exported or erased: their folder is Files'", async () => {
+    for (const [method, evt] of [["GET", "usage"], ["POST", "export"], ["POST", "erase"]] as const)
+      expect((await app.request(`/api/${evt}`, { method, headers: { "x-ownwing-service": id.sign({ aud: "pomodoro", sub: SAM.sub, evt }) } })).status).toBe(404);
+  });
+
   it("answers 401 JSON when signed out, after a revoke, and after DELETE /api/session", async () => {
     expect((await app.request("/api/state")).status).toBe(401);
     const { session } = (await (await exchange(deviceToken())).json()) as { session: string };
