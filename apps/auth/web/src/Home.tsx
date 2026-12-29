@@ -266,6 +266,8 @@ function HitPicture({ src, app }: { src?: string; app: string }) {
 function when(x: TodayItem, now: number): string | undefined {
   if (x.kind === "event") return x.allDay ? t("home.all_day", "All day") : x.start ? tr().date(x.start, { hour: "numeric", minute: "2-digit" }) : undefined;
   if (!x.due) return t("home.today_due", "Today");
+  // a day without a time is late only once it is over
+  if (x.allDay) return x.due < new Date(now).setHours(0, 0, 0, 0) ? t("home.overdue", "Overdue") : t("home.today_due", "Today");
   return x.due < now ? t("home.overdue", "Overdue") : tr().date(x.due, { hour: "numeric", minute: "2-digit" });
 }
 

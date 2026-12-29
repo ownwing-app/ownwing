@@ -957,7 +957,8 @@ pub(crate) fn listing(s: &Space, c: &rusqlite::Connection, sql: &str, args: &[&d
     Ok(rows
         .into_iter()
         .map(|n| {
-            let pid = if n.trashed_at.is_some() { None } else { n.parent };
+            // a trashed item says the folder it was in, unless that one is gone too or is in the Vault
+            let pid = n.parent.filter(|p| n.trashed_at.is_none() || !s.is_gone(c, *p).unwrap_or(true) && !crate::vault::inside(c, *p));
             let folder = pid.map(|p| {
                 names
                     .entry(p)

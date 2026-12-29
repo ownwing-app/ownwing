@@ -120,7 +120,7 @@ GET <app>/api/today?days=<1..7>     the person's own session, as search
 
 The hub's Today card: the next events from now to the end of `days` (default 1) days, the
 reminders due by then (overdue ones too), not done. `start`/`end` for an event, `due` for a
-reminder (absent: no time, today), `color` its calendar or list `#RRGGBB`, `url` a path on the
+reminder (absent: no time, today; with `allDay` the day it is for, from its start in the person's zone: late once that day is over), `color` its calendar or list `#RRGGBB`, `url` a path on the
 app's address (the event or the reminder). Sorted by time. Fixture: `today.json`.
 
 ## Home

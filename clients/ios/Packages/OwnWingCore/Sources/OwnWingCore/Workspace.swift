@@ -318,8 +318,9 @@ public struct TodayItem: Decodable, Sendable, Hashable, Identifiable {
     }
 
     public func when(now: Date = Date()) -> When {
-        if isReminder, let d = due, d < now.timeIntervalSince1970 * 1000 { return .overdue }
-        if isAllDay { return .allDay }
+        // a day without a time is late only once it is over
+        if isReminder, let d = due, d < (allDay == true ? Calendar.current.startOfDay(for: now) : now).timeIntervalSince1970 * 1000 { return .overdue }
+        if isAllDay { return isReminder ? .today : .allDay }
         guard let ms = time else { return .today }
         return .at(Date(timeIntervalSince1970: ms / 1000))
     }

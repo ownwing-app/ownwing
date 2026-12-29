@@ -49,7 +49,8 @@ data class HubTodayItem(
     val isReminder: Boolean get() = kind == "reminder"
     /** When it starts (an event) or is due (a reminder). */
     val time: Long? get() = if (isReminder) due else start
-    fun overdue(now: Long): Boolean = isReminder && due != null && due < now
+    /** A day without a time is late only once it is over. */
+    fun overdue(now: Long, zone: java.time.ZoneId): Boolean = isReminder && due != null && due < if (allDay) java.time.Instant.ofEpochMilli(now).atZone(zone).toLocalDate().atStartOfDay(zone).toInstant().toEpochMilli() else now
 }
 
 /** OwnWing's `GET /api/hub`: Today, sorted by time. */

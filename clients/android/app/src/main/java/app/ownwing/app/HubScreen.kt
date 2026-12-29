@@ -171,9 +171,9 @@ internal fun hubToday(items: List<HubTodayItem>, now: Long, zone: ZoneId, mark: 
 
 /** A Today line's end: the time (`9:00 AM`), `All day`, `Overdue`, or `Today` for a reminder with no time. */
 internal fun whenText(i: HubTodayItem, now: Long, zone: ZoneId): String {
-    if (i.overdue(now)) return t("android.hub.today.overdue", "Overdue")
-    if (i.allDay) return t("android.hub.today.all_day", "All day")
-    val ms = i.time ?: return t("android.hub.today.today", "Today")
+    if (i.overdue(now, zone)) return t("android.hub.today.overdue", "Overdue")
+    if (i.allDay && !i.isReminder) return t("android.hub.today.all_day", "All day")
+    val ms = i.time?.takeUnless { i.allDay } ?: return t("android.hub.today.today", "Today")
     return DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(appLocale).format(Instant.ofEpochMilli(ms).atZone(zone))
 }
 

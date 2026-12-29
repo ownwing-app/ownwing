@@ -526,6 +526,12 @@ async fn today_answers_the_next_events_and_reminders_due() {
     assert_eq!(items.iter().map(|i| i["title"].as_str().unwrap()).collect::<Vec<_>>(), ["Overdue"]);
     assert_eq!((items[0]["kind"].as_str(), items[0]["subtitle"].as_str()), (Some("reminder"), Some("Reminders")));
     assert!(items[0]["due"].as_i64().is_some() && items[0]["url"].as_str().unwrap().starts_with("/reminder/alice/reminders/"));
+    // a day without a time is that day in the person's zone, and says so
+    t.ok(&rem, "create_reminder", json!({"title": "Plants", "due": now.with_timezone(&chrono_tz::America::Toronto).format("%Y-%m-%d").to_string(), "allDay": true}));
+    let day = api_get(&t, &tok, "/api/today?tz=America/Toronto", "reminders.example.com").await;
+    let plants = day["items"].as_array().unwrap().iter().find(|i| i["title"] == "Plants").unwrap().clone();
+    let start = crate::model::day_start(now.with_timezone(&chrono_tz::America::Toronto).date_naive(), chrono_tz::America::Toronto);
+    assert_eq!((plants["allDay"].as_bool(), plants["due"].as_i64()), (Some(true), Some(start.timestamp_millis())));
     // the contract's fixture has the same keys
     let load = |f: &str| -> Value { serde_json::from_str(&std::fs::read_to_string(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../packages/contracts/calendar").join(f)).unwrap()).unwrap() };
     let (fixture, rfixture) = (load("today.json"), load("today-reminders.json"));

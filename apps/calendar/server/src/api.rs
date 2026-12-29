@@ -1177,7 +1177,10 @@ pub(crate) fn today_op(a: &App, w: &Who, which: Which, days: i64, tz: Option<&st
             if r["completed"] != false {
                 continue;
             }
-            let Some(due) = r["due"].as_str().and_then(model::api_instant) else { continue };
+            let Some(said) = r["due"].as_str() else { continue };
+            // a day without a time is the person's own day, from its start
+            let all_day = r["allDay"] == true;
+            let Some(due) = (if all_day { said.parse::<NaiveDate>().ok().map(|d| model::day_start(d, z)) } else { model::api_instant(said) }) else { continue };
             if due >= end {
                 continue;
             }
@@ -1185,6 +1188,9 @@ pub(crate) fn today_op(a: &App, w: &Who, which: Which, days: i64, tz: Option<&st
             let list = r["list"].as_str().unwrap_or_default();
             let mut item = json!({ "id": id, "title": r["title"], "kind": "reminder", "url": format!("/reminder/{id}") });
             item["due"] = json!(due.timestamp_millis());
+            if all_day {
+                item["allDay"] = json!(true);
+            }
             if let Some(c) = color(list) {
                 item["color"] = json!(c);
             }

@@ -398,6 +398,16 @@ async fn trash_restore_and_delete_for_good() {
     let (_, trash) = t.call("GET", "/api/trash", &owner, None).await;
     assert_eq!(trash["items"].as_array().unwrap().len(), 1);
     assert_eq!(trash["items"][0]["name"], "keep.txt");
+    // it says the folder it was in, until that folder is trashed too
+    let (_, letters) = t.call("POST", "/api/nodes", &owner, Some(json!({ "name": "Letters" }))).await;
+    let h = t.put(&owner, letters["node"]["id"].as_i64().unwrap(), "to sara.txt", b"s", json!({})).await;
+    t.call("POST", "/api/nodes/trash", &owner, Some(json!({ "ids": [h["id"]] }))).await;
+    let from = |trash: &serde_json::Value| trash["items"].as_array().unwrap().iter().map(|n| (n["name"].as_str().unwrap().to_string(), n["folderName"].clone())).collect::<std::collections::HashMap<_, _>>();
+    let (_, trash) = t.call("GET", "/api/trash", &owner, None).await;
+    assert_eq!((&from(&trash)["to sara.txt"], &from(&trash)["keep.txt"]), (&json!("Letters"), &json!("My Drive")));
+    t.call("POST", "/api/nodes/trash", &owner, Some(json!({ "ids": [letters["node"]["id"]] }))).await;
+    let (_, trash) = t.call("GET", "/api/trash", &owner, None).await;
+    assert_eq!((&from(&trash)["to sara.txt"], &from(&trash)["Letters"]), (&json!(null), &json!("My Drive")));
 }
 
 #[tokio::test(flavor = "multi_thread")]

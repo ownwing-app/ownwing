@@ -9,6 +9,7 @@ import app.ownwing.core.FoundTarget
 import app.ownwing.core.FlowChallenge
 import app.ownwing.core.HomeText
 import app.ownwing.core.HubData
+import app.ownwing.core.HubTodayItem
 import app.ownwing.core.ModuleID
 import app.ownwing.core.OAuthError
 import app.ownwing.core.OidcConfiguration
@@ -191,11 +192,15 @@ class ContractTests {
         val reminder = today.first { it.isReminder }
         assertNotNull(reminder.due)
         assertEquals(reminder.due, reminder.time)
-        assertTrue(reminder.overdue(reminder.due!! + 1))
-        assertFalse(reminder.overdue(reminder.due!! - 1))
+        assertTrue(reminder.overdue(reminder.due!! + 1, java.time.ZoneOffset.UTC))
+        assertFalse(reminder.overdue(reminder.due!! - 1, java.time.ZoneOffset.UTC))
+        // a day without a time is late only once that day is over
+        val day = HubTodayItem(kind = "reminder", allDay = true, due = 86_400_000)
+        assertFalse(day.overdue(2 * 86_400_000L - 1, java.time.ZoneOffset.UTC))
+        assertTrue(day.overdue(2 * 86_400_000L, java.time.ZoneOffset.UTC))
         val event = today.first { !it.isReminder }
         assertNotNull(event.start)
-        assertFalse(event.overdue(Long.MAX_VALUE))
+        assertFalse(event.overdue(Long.MAX_VALUE, java.time.ZoneOffset.UTC))
         // sorted by time
         val times = today.mapNotNull { it.time }
         assertEquals(times.sorted(), times)
